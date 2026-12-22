@@ -1,0 +1,140 @@
+extends SceneTree
+## Measures the running game in a window. Prints one line per scene; asserts nothing.
+##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- world [preset]
+##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- industry [preset]
+## Untyped on purpose: the "world" part also runs against the released v0.2.0 sources.
+
+const SHOP = ["crank", "shaft", "gears", "shaft", "crusher"]
+
+var app
+var w
+
+
+func _initialize():
+	_run.call_deferred()
+
+
+func _run():
+	var args = OS.get_cmdline_user_args()
+	InputSetup.register()
+	Settings.reset_defaults()
+	Settings.apply_preset(int(args[1]) if args.size() > 1 else 2)
+	Settings.vsync = false
+	Settings.apply(root)
+	Engine.max_fps = 0
+	RenderingServer.viewport_set_measure_render_time(root.get_viewport_rid(), true)
+	print("BENCH %s, %s, %s, preset %d" % [RenderingServer.get_video_adapter_name(), OS.get_processor_name(), root.size, Settings.preset])
+	w = WorldView.new()
+	root.add_child(w)
+	w.start(GameSession.create_new(42, "creative"))
+	if args[0] == "world":
+		await _world()
+	else:
+		await _industry()
+	quit()
+
+
+func _settle():
+	var t0 = Time.get_ticks_msec()
+	var n = 0
+	while n < 40 or ((w.chunks._jobs.size() + w.chunks.pending_count() + w.far.pending() + w.cover._jobs.size() > 0) and Time.get_ticks_msec() - t0 < 9000):
+		await process_frame
+		n += 1
+
+
+func _look(fp, at, yaw, pitch, dist = 20.0):
+	var rig = w.rig
+	rig.first_person = fp
+	rig.focus = at
+	rig.fp_pos = at
+	rig._snap_focus()
+	rig.fp_pos.y = w.gen.height(at.x, at.z)
+	rig.yaw = deg_to_rad(yaw)
+	rig.fp_pitch = deg_to_rad(pitch)
+	rig.pitch = deg_to_rad(pitch)
+	rig.distance = dist
+	rig._target_distance = dist
+	await _settle()
+
+
+func _measure(name_, extra = "", move = Vector3.ZERO):
+	var ms = []
+	var cpu = 0.0
+	var gpu = 0.0
+	var last = Time.get_ticks_usec()
+	for i in 300:
+		w.rig.focus += move
+		w.rig.fp_pos += move
+		await process_frame
+		var now = Time.get_ticks_usec()
+		ms.append((now - last) / 1000.0)
+		last = now
+		cpu += RenderingServer.viewport_get_measured_render_time_cpu(root.get_viewport_rid())
+		gpu += RenderingServer.viewport_get_measured_render_time_gpu(root.get_viewport_rid())
+	var sum = 0.0
+	for v in ms:
+		sum += v
+	ms.sort()
+	print("BENCH %-22s avg %.2f ms (%.0f fps) p95 %.2f p99 %.2f max %.1f | cpu %.2f gpu %.2f | draws %d prims %.2fM chunks %d | ram %d vram %d MB %s" % [
+		name_, sum / 300.0, 300000.0 / sum, ms[285], ms[297], ms[299], cpu / 300.0, gpu / 300.0,
+		Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME), Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME) / 1.0e6,
+		w.chunks.chunks.size(), OS.get_static_memory_usage() / 1048576, Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576, extra])
+
+
+func _world():
+	await _look(true, Vector3(4, 0, 4), 200, -4)
+	await _measure("grassland, first person")
+	await _look(true, Vector3(-60, 0, -40), 60, 2)
+	await _measure("forest, first person")
+	await _look(true, Vector3(142, 0, 0), 180, -3)
+	await _measure("river valley")
+	for i in SHOP.size():
+		w.build.place(SHOP[i], Vector2i(2 + i, 6), 0)
+	w.sim.set_crank_driven(Vector2i(2, 6), true)
+	await _look(false, Vector3(4, 0, 6), 25, 40, 12.0)
+	await _measure("small workshop")
+	await _look(true, Vector3(4, 0, 8), 0, -20)
+	await _measure("machine, first person")
+	for alt in [500.0, 3000.0, 10000.0]:
+		await _look(false, Vector3(0, 0, 20), 35, 60, alt)
+		await _measure("altitude %d m" % alt)
+	await _look(false, Vector3(300, 0, 300), 35, 40, 40.0)
+	await _measure("flight 20 m per frame", "", Vector3(20, 0, 3))
+
+
+## Synthetic lines of ten: crank or wheel-less source, transmission, junctions and two loads.
+func _industry():
+	var kinds = ["crank", "flywheel", "clutch", "gearbox", "shaft", "junction", "shaft", "brake", "junction", "crusher"]
+	await _look(false, Vector3(20, 0, 20), 35, 50, 45.0)
+	var count = 0
+	var s = w.session
+	w.sim.set_physics_process(false)
+	for target in [10, 20, 100, 500, 1000]:
+		while count < target:
+			var row = count / 10
+			var cell = Vector2i(count % 10 + 12 * (row % 5) - 10, (row / 5) * 2 - 10)
+			s.buildings[cell] = {"kind": kinds[count % 10], "rot": 0}
+			if count % 10 == 9:
+				s.crusher_entry(cell)["hopper"] = 50
+			w.build._spawn(cell)
+			count += 1
+		var t = Time.get_ticks_usec()
+		w.sim.mark_dirty()
+		w.sim.refresh()
+		var rebuild = (Time.get_ticks_usec() - t) / 1000.0
+		var core = Time.get_ticks_usec()
+		for i in 100:
+			(SimBridge as GDScript).call("net_step", w.sim._inputs, 1)
+		core = (Time.get_ticks_usec() - core) / 100000.0
+		for cell in s.buildings:
+			if s.buildings[cell]["kind"] == "crank":
+				w.sim.set_crank_driven(cell, true)
+		var made = int(s.stats.get("made:crushed_ore", 0))
+		t = Time.get_ticks_usec()
+		for i in 600:
+			w.sim.advance(1.0 / 60.0)
+		var tick = (Time.get_ticks_usec() - t) / 600000.0
+		w.sim.set_physics_process(true)
+		await _measure("%d components" % count, "| networks %d, rebuild %.2f ms, whole tick %.3f ms, native step %.4f ms, %d pieces in 10 s" % [
+			w.sim.net_count, rebuild, tick, core, int(s.stats.get("made:crushed_ore", 0)) - made])
+		w.sim.set_physics_process(false)

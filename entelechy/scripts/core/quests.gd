@@ -36,7 +36,7 @@ const TIERS: Array[Dictionary] = [
 		"why": "A river works day and night. It is slow and strong, so gear it up.",
 		"goals": [
 			["wheel", "Place a waterwheel on the bank of a river (follow the ground down, east of the start)", "live", 1],
-			["watt", "Take 100 W from a waterwheel", "live", 100],
+			["watt", "Gear a waterwheel up and take 80 W from it", "live", 80],
 			["water", "Make 20 pieces with water power", "made_by_water", 20]]},
 	{"name": "Industrial automation", "unlocks": ["hopper", "chute", "conveyor"],
 		"why": "Power, transport and storage joined: the line works while you look elsewhere.",
@@ -126,6 +126,7 @@ static func update(s: GameSession, sim: MechSim) -> PackedStringArray:
 static func _live(id: String, s: GameSession, sim: MechSim) -> int:
 	if sim == null or sim.net == null:
 		return 0
+	sim.refresh()
 	var best: int = 0
 	var working: Dictionary = {} # network id -> {cell: kind} of processing machines at work
 	for cell: Vector2i in sim.net.node_of:

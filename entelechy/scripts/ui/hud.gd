@@ -283,6 +283,8 @@ func craft(kind: String) -> void:
 	var r: Dictionary = Crafting.craft(session, kind)
 	if r["ok"]:
 		show_toast("Crafted %s" % ItemDB.item_name(kind), 1)
+		if not session.hotbar.has(kind) and session.hotbar.has(""):
+			assign_slot(session.hotbar.find(""), kind) # ready to place without a trip through the list
 	else:
 		show_toast(String(r["reason"]), 2)
 

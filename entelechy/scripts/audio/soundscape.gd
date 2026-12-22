@@ -117,9 +117,11 @@ func _machines() -> void:
 	var near: Array = []
 	if world.sim.net != null:
 		for cell: Vector2i in world.sim.net.node_of:
+			if maxf(absf(cell.x - ear.x), absf(cell.y - ear.z)) > MACHINE_RANGE:
+				continue
 			var rpm: float = absf(world.sim.rpm_of(cell))
 			if rpm > 0.5 and world.build.nodes.has(cell):
-				var away: float = world.build.model_position(cell).distance_to(ear)
+				var away: float = (world.build.nodes[cell] as Node3D).global_position.distance_to(ear)
 				if away < MACHINE_RANGE:
 					near.append([away, cell, rpm])
 	near.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])

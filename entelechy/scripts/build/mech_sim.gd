@@ -13,6 +13,8 @@ const TICK: float = 1.0 / 60.0
 const MAX_TICKS_PER_FRAME: int = 5
 const OUT: int = 7 # doubles per node from net_step
 const RPM: float = 60.0 / TAU
+const LOADS: PackedStringArray = ["load", "brake", "conveyor", "crusher", "sawmill"] # see load_of()
+const SEEN: float = 160.0 # m from the camera within which machines are animated
 const HISTORY: int = 120 # samples kept for the inspected machine, 10 per second
 const FAULT_OK: int = 0
 
@@ -33,6 +35,8 @@ var _inputs: PackedFloat64Array = PackedFloat64Array()
 var _flow: Dictionary = {} # waterwheel cell -> water speed driving it forward, m/s
 var _driven: Dictionary = {} # crank cell -> true while held
 var _driver: Dictionary = {} # network id -> node index of its source
+var _loaded: Array[Vector2i] = [] # machines that can resist
+var _lamps: Dictionary = {} # cell -> what its lamp shows
 var _acc: float = 0.0
 var _dirty: bool = true
 var _core_ok: bool = false
@@ -118,6 +122,11 @@ func _rebuild() -> void:
 	_inputs.resize(net.cell_of_node.size() * 2)
 	_flow.clear()
 	_driver.clear()
+	_loaded.clear()
+	_lamps.clear()
+	for cell: Vector2i in net.node_of:
+		if LOADS.has(session.buildings[cell]["kind"]):
+			_loaded.append(cell)
 	for i in net.cell_of_node.size():
 		_out[i * OUT] = net.nodes[i * 6 + 4]
 		_out[i * OUT + 1] = net.nodes[i * 6 + 5]
@@ -162,7 +171,7 @@ func _gather_inputs() -> void:
 			_inputs[(net.node_of[cell] as Vector2i).x * 2] = 1.0
 	for cell: Vector2i in _flow:
 		_inputs[(net.node_of[cell] as Vector2i).x * 2] = _flow[cell]
-	for cell: Vector2i in net.node_of:
+	for cell: Vector2i in _loaded:
 		_inputs[(net.node_of[cell] as Vector2i).y * 2 + 1] = load_of(cell)
 
 
@@ -218,7 +227,11 @@ func _process_machines() -> void:
 func _animate() -> void:
 	if net == null:
 		return
+	var cam: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
+	var eye: Vector3 = cam.global_position if cam != null else Vector3.ZERO
 	for cell: Vector2i in net.node_of:
+		if cam != null and maxf(absf(cell.x - eye.x), absf(cell.y - eye.z)) > SEEN:
+			continue
 		var n: Vector2i = net.node_of[cell]
 		if build.nodes.has(cell) and (build.nodes[cell] as Node3D).visible:
 			var turning: bool = _out[n.x * OUT] != 0.0 or _out[n.y * OUT] != 0.0
@@ -233,7 +246,10 @@ func _animate() -> void:
 func _indicate_all() -> void:
 	for cell: Vector2i in net.node_of:
 		if build.nodes.has(cell):
-			MachineLoader.indicate(build.nodes[cell], lamp_state(cell), not (net.joined[cell] as Array).is_empty())
+			var shows: String = lamp_state(cell)
+			if _lamps.get(cell) != shows:
+				_lamps[cell] = shows
+				MachineLoader.indicate(build.nodes[cell], shows, not (net.joined[cell] as Array).is_empty())
 
 
 func lamp_state(cell: Vector2i) -> String:
@@ -278,22 +294,29 @@ func angle_of(cell: Vector2i) -> float:
 	return _out[(net.node_of[cell] as Vector2i).y * OUT + 1]
 
 
+## Questions asked between a change and the next tick must see the machines as they are now.
+func refresh() -> void:
+	if _dirty and session != null:
+		_rebuild()
+
+
 ## Why the line of this machine cannot run at all, or "".
 func fault_of(cell: Vector2i) -> String:
+	refresh()
 	if not _core_ok:
 		return "The mechanics core is not running"
-	if not net.node_of.has(cell): # placed this frame, not yet part of a network
-		return ""
 	var n: Vector2i = net.node_of[cell]
 	return MechNetwork.status_text(_meta[3 + 2 * n.x])
 
 
 func network_of(cell: Vector2i) -> int:
+	refresh()
 	return _meta[2 + 2 * (net.node_of[cell] as Vector2i).x] if _core_ok and net.node_of.has(cell) else -1
 
 
 ## Kind of the power source on this machine's line, "" when there is none.
 func source_kind(cell: Vector2i) -> String:
+	refresh()
 	var id: int = network_of(cell)
 	return String(session.buildings[net.cell_of_node[_driver[id]]]["kind"]) if _driver.has(id) else ""
 
@@ -303,6 +326,7 @@ func source_kind(cell: Vector2i) -> String:
 ##   torque      what is really delivered here
 ##   source      {} or {kind, torque, power, stall, peak, input}
 func readings(cell: Vector2i) -> Dictionary:
+	refresh()
 	if net == null or not net.node_of.has(cell):
 		return {}
 	var n: Vector2i = net.node_of[cell]
@@ -361,6 +385,7 @@ func _held_by(cell: Vector2i) -> String:
 
 ## One line saying what a machine is doing and, when it is not working, exactly why.
 func diagnose(cell: Vector2i) -> String:
+	refresh()
 	var b: Dictionary = session.buildings[cell]
 	var kind: String = b["kind"]
 	if not net.node_of.has(cell):

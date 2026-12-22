@@ -34,7 +34,7 @@ func operate(cell: Vector2i, kind: String) -> void:
 		"gearbox":
 			var r: Dictionary = i.sim.readings(cell)
 			if minf(absf(float(r.get("rpm", 0.0))), absf(float(r.get("rpm_in", 0.0)))) * TAU / 60.0 > BuildingDB.SHIFT_MAX_RAD_S:
-				i.toast.emit("The gearbox is turning. Stop it or open a clutch before shifting.", 2)
+				i.toast.emit("The gearbox is turning. Open a clutch between it and the power source, or stop the line, then shift.", 2)
 				return
 			var gear: int = (int(b.get("gear", 0)) + 1) % BuildingDB.GEARBOX.size()
 			i.build.configure(cell, "gear", gear)

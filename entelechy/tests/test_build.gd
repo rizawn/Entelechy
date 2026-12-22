@@ -145,6 +145,8 @@ func test_inspect_before_rebuild() -> void:
 	bm.place("shaft", Vector2i(1, 0), 0)
 	eq(sim.fault_of(Vector2i(1, 0)), "", "no fault before the rebuild")
 	eq(Inspector.describe(session, sim, Vector2i(1, 0))["title"], "Shaft", "described")
+	bm.remove(Vector2i(0, 0))
+	eq(sim.diagnose(Vector2i(1, 0)).left(13), "NOT CONNECTED", "asked right after its neighbour is gone")
 	sim.free()
 
 

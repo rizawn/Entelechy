@@ -159,7 +159,7 @@ func test_sim_bridge_absent_means_no_simulation() -> void:
 func test_sim_bridge_validates_provider_output() -> void:
 	var bad: BadProvider = BadProvider.new()
 	SimBridge.provider = bad
-	eq(SimBridge.net_step(PackedFloat64Array(), 1).size(), 0, "wrong-size step is dropped")
+	eq(SimBridge.net_step(PackedFloat64Array(), 1).size(), 0, "a step of the wrong type is dropped (MechSim checks the size)")
 	eq(SimBridge.crusher_step(PackedInt64Array([0, 0, 0, 0]), 1.0, 1).size(), 0, "wrong-size state is dropped")
 	eq(SimBridge.crush_full(), 0, "non-positive crush_full is dropped")
 
@@ -180,8 +180,8 @@ func test_ui_controls_construct() -> void:
 class BadProvider:
 	extends RefCounted
 
-	func net_step(_i: PackedFloat64Array, _t: int) -> PackedFloat64Array:
-		return PackedFloat64Array([1.0, 2.0])
+	func net_step(_handle: int, _inputs: PackedFloat64Array, _ticks: int) -> Variant:
+		return "broken"
 
 	func crusher_step(_s: PackedInt64Array, _r: float, _t: int) -> PackedInt64Array:
 		return PackedInt64Array([1])

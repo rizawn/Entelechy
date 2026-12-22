@@ -54,7 +54,7 @@ const INFO: Dictionary = {
 	"gears": {"name": "Gear pair", "group": "Transmission", "ports": [0, 2], "inertia": 0.4, "friction": 0.1, "halves": true,
 		"role": "Half speed, double torque, reversed direction. Turned around it doubles the speed."},
 	"gearbox": {"name": "Gearbox", "group": "Transmission", "ports": [0, 2], "inertia": 0.4, "friction": 0.15, "halves": true,
-		"role": "Selectable ratio. Shift it only when it stands still or is unloaded by a clutch."},
+		"role": "Selectable ratio. It shifts only at a standstill, so put a clutch between it and the power source."},
 	"junction": {"name": "Shaft junction", "group": "Transmission", "ports": [0, 1, 2, 3], "inertia": 0.3, "friction": 0.1,
 		"role": "Bevel gears join four shafts at one speed. Each branch takes the torque its own load needs."},
 	"pulley": {"name": "Belt pulley", "group": "Transmission", "ports": [0, 2], "inertia": 0.5, "friction": 0.08,
