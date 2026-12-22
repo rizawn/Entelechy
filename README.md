@@ -1,15 +1,18 @@
-﻿# Entelechy | Genesis Foundation
+# Entelechy | Genesis Foundation
 
 Windows development build in progress. Existing Godot root is entelechy/. Run tests\validation\native\build.cmd from the repository on this machine for the isolated MSVC probe. Check GODOT and tool paths in the script on other machines. See docs/ROADMAP.md for acceptance and docs/reports for evidence.
 
-## Candidate build
-Run native\build.cmd with Godot console path. Copy build/native/godot/Release/bin/mechanical_bridge.dll to entelechy/bin/. Before first import create entelechy/.godot/extension_list.cfg containing res://mechanical_bridge.gdextension (ASCII). Create builds/windows/v0.2.0 then run the Godot 4.7.2 console from repository root with each argument set:
-- --headless --path entelechy --import
-- --headless --path entelechy -s res://tests/run_tests.gd
-- --headless --path entelechy --export-release "Windows Desktop" ../builds/windows/v0.2.0/Entelechy.exe
+## Build
+1. `native\build.cmd [path to the Godot 4.7.2 console exe]` compiles the core and the bridge, runs the native tests in Debug and Release and copies `mechanical_bridge.dll` to `entelechy/bin/`. It builds in `%TEMP%\entelechy-build`.
+2. Before the first import create `entelechy/.godot/extension_list.cfg` containing `res://mechanical_bridge.gdextension` (ASCII).
+3. From the repository root, with the Godot console:
+   - `--headless --path entelechy --import`
+   - `--headless --path entelechy -s res://tests/run_tests.gd`, then the same with `visual_check.gd`
+   - `--headless --path entelechy --export-release "Windows Desktop" ../builds/windows/v0.3.0/Entelechy.exe` (create the folder first)
 
-Keep the DLL beside the EXE. WASD pan, Q/E rotate, Tab inspect, I craft, 1 2 3 2 5 place aligned crank, shafts, gearbox and crusher. Feed crusher, hold F on crank for eight seconds per ore, collect at crusher. F5 saves.
-
+## 0.3.0 | 2026-12-23
+Mechanical industry: rivers, waterwheel, transmission, sawmill, automatic transport, workshop kit, stages. See docs/releases/v0.3.0.md, docs/design/MECHANICAL_INDUSTRY.md, docs/architecture/MECHANICAL_NETWORKS.md.
+Checks in a real window (do not touch the mouse meanwhile): `play_check.gd -- <folder>`, `career_check.gd -- <folder>` and again with `reload`, `bench.gd -- world` or `industry`.
 
 ## 0.2.0 | 2026-12-23
 Photographic terrain, vegetation, rocks and sky, rebuilt machines, gloved first-person hands with tools, event-driven sound, graphics presets, zoom from a bolt to the horizon. See docs/releases/v0.2.0.md.

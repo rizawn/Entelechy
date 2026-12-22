@@ -1,3 +1,14 @@
+# 0.3.0 | 2026-12-23
+- Inventory: the mouse pointer is free while it is open. Tabs for building, items, crates and the journal; drag machines onto ten hotbar slots.
+- Roadmap: six stages with goals open new machines. The tracker is on screen, J opens the journal with the eras to come.
+- Mechanics: a new native network simulation with inertia, friction, losses, stall and slip. Branches, several loads and any number of separate lines.
+- Power: rivers and a waterwheel. Transmission: gearbox, junction, belt pulleys. Control: clutch, brake, flywheel.
+- Production: sawmill, storage crate, hopper, chute, conveyor. A line can run by itself from river to storage.
+- Workshop: foundation, floor, wall, doorway, railing, post, beam, roof.
+- Inspector: asked and delivered torque, power, limits of the source, reason for standing still, live graph. N shows the power lines.
+- World: new worlds have rivers (recipe 3). Worlds from 0.1.0 and 0.2.0 keep their terrain and have none. The square forest edge seen from the air is gone.
+- Saves: format 2. Older saves are converted on load and the original is kept. 0.2.0 cannot open worlds saved by 0.3.0.
+
 # 0.2.0 | 2026-12-23
 - World: photo-based ground, rock, trees, bushes, grass, ore and sky; mountains and lakes (world recipe 2); forests and land drawn to the horizon.
 - Machines: all five models rebuilt with bearings, bolts, bracing and stone footings. Ports, sizes, axes and simulation are unchanged.

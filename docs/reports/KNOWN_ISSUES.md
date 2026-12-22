@@ -1,3 +1,16 @@
+# Known issues | 0.3.0
+- One save slot. One power source per network; loops are refused. Belts join parallel pulleys on one level only.
+- Above about 500 machines in view the frame rate falls (1000: about 30 FPS on the test PC). Changing a line that large causes a short hitch.
+- Rivers exist only in worlds created with 0.3.0. Their banks look stepped from 500 m up, and from 10 km they are thin lines.
+- From 60 km up, the finer terrain in the middle is faintly visible as a square.
+- Bushes cannot be cleared; build beside them.
+- No stairs or ramps. No progress for the time the game was closed.
+- Hands are detached or jitter at extreme coordinates (seen at 2,000 km). No origin shifting.
+- The camera eye passes through leaves; trees and rocks block walking by simple shapes only.
+- All machine, tool and water sounds are synthesised and have been checked by level and event, not by ear.
+- A tree felled in this session can still show as a distant impostor from more than 500 m away.
+- Tested on one PC (Ryzen AI 7 350, RTX 5060 Laptop). Integrated and AMD graphics are untested.
+
 # Known issues | 0.2.0
 - Hands are detached or jitter at extreme coordinates (seen at 2,000 km). No origin shifting.
 - The camera eye passes through leaves; trees and rocks block walking by simple shapes only.

@@ -1,5 +1,5 @@
 {
- "manifest": "Entelechy visuals, audio and UI theme (0.2.0)",
+ "manifest": "Entelechy visuals, audio and UI theme (0.3.0)",
  "author": "Prism (OpenBot agent) for the Entelechy project",
  "created": "2026-12-22",
  "origin": "Machines, tools marked Forma, trees, shaders, terrain and synthesised sounds are original work. Third-party sources, all CC0 1.0 unless stated, are listed under third_party.",
@@ -15,6 +15,51 @@
  "release": "All entries are release assets. The VAL-P validation rotor is NOT part of this manifest and stays out of release.",
  "models": [
   {
+   "file": "models/beam.glb",
+   "bytes": 3668,
+   "sha256": "585ed27b9e4857e69e9eafe7a8434ca5349ff7d3252af5cb797c09bd526721e1",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"beam\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/brake.glb",
+   "bytes": 167244,
+   "sha256": "2502a6e80a8c0e4aa346b1f17c3aa085f5bc4584a924999e031461a209f0f424",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"brake\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/chute.glb",
+   "bytes": 10984,
+   "sha256": "93d32165f164a57ceafa0275e621b9d62683ab63e08070ab70b56cc10d7a6888",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"chute\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/clutch.glb",
+   "bytes": 188800,
+   "sha256": "0d5c5f9e5a0b146a0443b0134955b195164e37ac367b27124396daa8676f9c9d",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"clutch\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/conveyor.glb",
+   "bytes": 75204,
+   "sha256": "70a0cda7d4e557bb36ef6e5bb60e93dfb4711c505899ef24c5d9aeeb65a3334e",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"conveyor\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/crank.glb",
    "bytes": 361312,
    "sha256": "5f02218d4a909a89613b08c6690428f86a66b64ab32691546de086934e731582",
@@ -25,6 +70,15 @@
     "Spin_Main"
    ],
    "description": "Hand crank with spoked flywheel on pedestal bearings, timber skids"
+  },
+  {
+   "file": "models/crate.glb",
+   "bytes": 23792,
+   "sha256": "808561a759008773c9c6fcfd5b24418ea9f2678427e5fe986073ed098119ebdb",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"crate\", built by source/bake_forma.py"
   },
   {
    "file": "models/crusher.glb",
@@ -40,6 +94,33 @@
    "description": "Twin fluted roller crusher with spur drive pair, timber hopper and bin, stone piers (terminal)"
   },
   {
+   "file": "models/doorway.glb",
+   "bytes": 4984,
+   "sha256": "a537495622615f8a96cae9afb5d54b55d08899e80749d069599c990c03912bb8",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"doorway\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/floor.glb",
+   "bytes": 12508,
+   "sha256": "dbabdccf62f5128f7a331247a51163352ec3b937d5cae0fcc182388602b8cfd7",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"floor\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/flywheel.glb",
+   "bytes": 141900,
+   "sha256": "cb097f8b32aed985e8e6bb8f61f61a2755b8ab836502617b1dc4cb946639d97d",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"flywheel\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/foundation.glb",
    "bytes": 7548,
    "sha256": "0906e884bf892153778609d214cb908ed68823ec8967995d7cf831a31ce8312b",
@@ -47,6 +128,24 @@
    "source_bytes": 510,
    "source_sha256": "2d97574d35e58b9536ea0abf5a95af97a181344780b6b9edbc10ca4c69f3dcfe",
    "description": "Stone footing under every machine"
+  },
+  {
+   "file": "models/foundation_block.glb",
+   "bytes": 8720,
+   "sha256": "e8ad5be7fac2e3f162b66cd5733d4c8508fab1ce1fdd52c051ebb0b65ff7935c",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"foundation block\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/gearbox.glb",
+   "bytes": 144856,
+   "sha256": "f6b0dda69556526c24b6769ad44704f41d64fb99d5fda5fcc6e99f6633d10e6f",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"gearbox\", built by source/bake_forma.py"
   },
   {
    "file": "models/gears.glb",
@@ -63,6 +162,24 @@
     "Spin_Planet3"
    ],
    "description": "Planetary reducer: sun input, fixed carrier, ring output (-2:1)"
+  },
+  {
+   "file": "models/hopper.glb",
+   "bytes": 11912,
+   "sha256": "440cd6d3759f3e56c66b6f5aa74a1e0f775cae3db87cc5883d37ce30235ca8e0",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"hopper\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/junction.glb",
+   "bytes": 153288,
+   "sha256": "b27aa8907d4ed07d2df0cdf955c8941db909ea9c7a040aa44de9846569fabaab",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"junction\", built by source/bake_forma.py"
   },
   {
    "file": "models/load.glb",
@@ -86,6 +203,51 @@
    "description": "Pickaxe held in first person"
   },
   {
+   "file": "models/post.glb",
+   "bytes": 3840,
+   "sha256": "531ef1aa58feca6b39dc53af8b8797722f31a33e7550212b5d207abeb76d956e",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"post\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/pulley.glb",
+   "bytes": 159928,
+   "sha256": "9c035acdea631eae1c67ba16a890852d12f75619ce4ebd2f0a9e0fd1e4dd4e76",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"pulley\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/railing.glb",
+   "bytes": 4488,
+   "sha256": "4e498b2d6404ba475c340748ad063834404d082aa6fc9204397aa762a229e43e",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"railing\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/roof.glb",
+   "bytes": 5932,
+   "sha256": "9c63905290c132494ccfc456a644aa234f25189834fce69de0e06b3679c78d5b",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"roof\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/sawmill.glb",
+   "bytes": 170940,
+   "sha256": "410fbb05223a245299cdae51bea5ad92c364f1c4f2b73ae086c3e60877495e09",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"sawmill\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/shaft.glb",
    "bytes": 232660,
    "sha256": "0f16dc3acc518d3ddafdedbc336aa06bafc1c21d75e590bc28931c0b71e73ab9",
@@ -105,6 +267,24 @@
    "source_bytes": 44597,
    "source_sha256": "8be2f6c44c705598eed21194d5220e132331633eb6b791a56406a8a581a8c47a",
    "description": "Jacket sleeve of the first-person arms"
+  },
+  {
+   "file": "models/wall.glb",
+   "bytes": 10280,
+   "sha256": "f509cfade55e4ff895bd25877d4c650245ee361f49b5e2cff3a00c355b79aa7a",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"wall\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/waterwheel.glb",
+   "bytes": 196504,
+   "sha256": "8cdff2170eb8c4a45ad26b5cbe97744347b35dc3148bc23fa623bb87d44a1d27",
+   "source": "source/parts.forma",
+   "source_bytes": 15925,
+   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "description": "v0.3.0 industry part \"waterwheel\", built by source/bake_forma.py"
   }
  ],
  "materials": {
@@ -179,8 +359,8 @@
  "code": [
   {
    "file": "machines.gd",
-   "bytes": 8658,
-   "sha256": "e4d8a2479bd91179a633bf1ebf22434d02af288773b3a58ab599bf4f8cc1b2fe"
+   "bytes": 11418,
+   "sha256": "6a565d7b089729676f7d93e28d4d16ced9aa6e79effbbac774bcd0841e279452"
   },
   {
    "file": "material_library.gd",
@@ -481,8 +661,13 @@
  "third_party_processing": "Processed by source/bake_textures.py, source/bake_nature.gd and source/bake_audio.py; originals downloaded 2026-12-22/23 and not shipped.",
  "audio": {
   "generator": "source/bake_audio.py",
-  "origin": "Original synthesis except birds_loop.ogg",
+  "origin": "Original synthesis (including belt_loop, saw_loop and water_loop of 0.3.0) except birds_loop.ogg",
   "files": [
+   {
+    "file": "audio/belt_loop.ogg",
+    "bytes": 8028,
+    "sha256": "de3c1c4c54841d3f3611d2be879db6dff048c62bf57e57d2b865fcb966802024"
+   },
    {
     "file": "audio/birds_loop.ogg",
     "bytes": 980669,
@@ -547,6 +732,11 @@
     "file": "audio/rustle_2.ogg",
     "bytes": 9498,
     "sha256": "acd46d75f80b6078a90c2d64c1e258e7119cddd25c4dc029eb6cd459e3d750b7"
+   },
+   {
+    "file": "audio/saw_loop.ogg",
+    "bytes": 20377,
+    "sha256": "6ee1a1363e9cb2833a3778d95ad045a7a94ffe8b9a03ef81f1247e3b48d3c51c"
    },
    {
     "file": "audio/shaft_loop.ogg",
@@ -647,6 +837,11 @@
     "file": "audio/tree_fall.ogg",
     "bytes": 30743,
     "sha256": "4b160d405576c612e5ca62a23d2908b2059d9ccc0835ebdd15622bd65b68565f"
+   },
+   {
+    "file": "audio/water_loop.ogg",
+    "bytes": 126506,
+    "sha256": "e7ae361a282d35c3e166d8ed1b8489f696a3a4d983b3cc11dc460d484b53f2e7"
    },
    {
     "file": "audio/wind_loop.ogg",
