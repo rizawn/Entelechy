@@ -88,7 +88,7 @@ func test_inventory_rules() -> void:
 
 
 func test_item_and_recipe_consistency() -> void:
-	for kind: String in BuildingDB.KINDS:
+	for kind: String in ItemDB.placeables():
 		check(ItemDB.is_item(kind), "%s is an item" % kind)
 		check(ItemDB.RECIPES.has(kind), "%s has a recipe" % kind)
 	for kind: String in ItemDB.RECIPES:
@@ -97,7 +97,7 @@ func test_item_and_recipe_consistency() -> void:
 	for res: String in ItemDB.RESOURCES:
 		var item: String = ItemDB.RESOURCES[res]["item"]
 		check(item == "" or ItemDB.is_item(item), "resource %s yields a real item" % res)
-	eq(BuildingDB.HOTBAR.size(), 5, "hotbar has five slots")
+	eq(GameSession.DEFAULT_HOTBAR.size(), Hotbar.COUNT, "ten hotbar slots")
 
 
 func test_crafting_survival_and_creative() -> void:
@@ -120,7 +120,7 @@ func test_crafting_survival_and_creative() -> void:
 
 func test_machine_loader_falls_back_to_placeholder() -> void:
 	MachineLoader.reset()
-	for kind: String in BuildingDB.KINDS:
+	for kind: String in BuildingDB.kinds():
 		var m: Node3D = MachineLoader.make(kind)
 		check(m != null and m is Node3D, "%s model created" % kind)
 		check(m.get_child_count() > 0, "%s model has geometry" % kind)
@@ -150,7 +150,7 @@ func test_sim_bridge_absent_means_no_simulation() -> void:
 	SimBridge.provider = null
 	if SimBridge.available():
 		return # a real native bridge is loaded: nothing to assert about absence
-	eq(SimBridge.sample(2, 0, 1.0, true).size(), 0, "no data without the native bridge")
+	eq(SimBridge.net_step(PackedFloat64Array(), 1).size(), 0, "no data without the native bridge")
 	eq(SimBridge.crusher_step(PackedInt64Array([0, 0, 0, 0]), 60.0, 1).size(), 0, "no crusher without native")
 	eq(SimBridge.crush_full(), 0, "no crush_full without native")
 	eq(SimBridge.source_name(), "unavailable", "source name says unavailable")
@@ -159,11 +159,9 @@ func test_sim_bridge_absent_means_no_simulation() -> void:
 func test_sim_bridge_validates_provider_output() -> void:
 	var bad: BadProvider = BadProvider.new()
 	SimBridge.provider = bad
-	eq(SimBridge.sample(1, 0, 0.0, true).size(), 0, "wrong-size sample is dropped")
+	eq(SimBridge.net_step(PackedFloat64Array(), 1).size(), 0, "wrong-size step is dropped")
 	eq(SimBridge.crusher_step(PackedInt64Array([0, 0, 0, 0]), 1.0, 1).size(), 0, "wrong-size state is dropped")
 	eq(SimBridge.crush_full(), 0, "non-positive crush_full is dropped")
-	SimBridge.provider = MockBridge.new()
-	eq(SimBridge.sample(1, 0, 0.0, true).size(), 3, "valid provider passes through")
 
 
 func test_ui_controls_construct() -> void:
@@ -182,7 +180,7 @@ func test_ui_controls_construct() -> void:
 class BadProvider:
 	extends RefCounted
 
-	func sample(_a: int, _b: int, _c: float, _d: bool) -> PackedFloat64Array:
+	func net_step(_i: PackedFloat64Array, _t: int) -> PackedFloat64Array:
 		return PackedFloat64Array([1.0, 2.0])
 
 	func crusher_step(_s: PackedInt64Array, _r: float, _t: int) -> PackedInt64Array:

@@ -1,50 +1,65 @@
 class_name MechSim
 extends Node
-## Orchestrates the mechanical chains at a fixed 60 Hz. It owns NO physics: every speed,
-## torque, power and crusher-progress number comes from SimBridge (native MechanicalBridge).
-## When the native side is missing the machines stay still and report "unavailable".
+## Runs all machinery at a fixed 60 Hz. It owns NO physics: speeds, torques, stalls and
+## processing progress come from SimBridge (native MechanicalBridge). This class feeds the core
+## (which crank is held, how fast the river runs, which loads are on) and reads the result.
 ##
-## Per chain, a snapshot is exposed to the UI:
-##   {status, reason, driven, rpm, torque, power, available, stalled, crusher: Vector2i}
+## Off-screen policy: every machine keeps running in real time however far away the player is.
+## Nothing runs while the game is paused or closed.
 
-signal crushed(cell: Vector2i)
+signal produced(cell: Vector2i, item: String, amount: int)
 
 const TICK: float = 1.0 / 60.0
 const MAX_TICKS_PER_FRAME: int = 5
+const OUT: int = 7 # doubles per node from net_step
+const RPM: float = 60.0 / TAU
+const HISTORY: int = 120 # samples kept for the inspected machine, 10 per second
+const FAULT_OK: int = 0
 
 var session: GameSession = null
 var build: BuildManager = null
-var chains: Array[Dictionary] = []
-var by_cell: Dictionary = {}
-var snapshots: Array[Dictionary] = []
-
-var _driven: Dictionary = {} # crank cell -> bool
-var _element_rpm: Array = [] # per chain: Array[float]
-var _angles: Dictionary = {} # cell -> float
-var _acc: float = 0.0
-var _structure_dirty: bool = true
-var _sig: Array[String] = [] # per chain: last (structure+driven) signature
+var logistics: Logistics = null
+var net: MechNetwork = null
 var ticks_run: int = 0
+var rebuilds: int = 0
+var net_count: int = 0
+## cell -> PackedFloat64Array of delivered torque, speed (rpm) pairs for the inspector graph.
+var watched: Variant = null
+var history: Array[Vector2] = []
+
+var _out: PackedFloat64Array = PackedFloat64Array()
+var _meta: PackedInt32Array = PackedInt32Array() # per node: network id, status
+var _inputs: PackedFloat64Array = PackedFloat64Array()
+var _flow: Dictionary = {} # waterwheel cell -> water speed driving it forward, m/s
+var _driven: Dictionary = {} # crank cell -> true while held
+var _driver: Dictionary = {} # network id -> node index of its source
+var _acc: float = 0.0
+var _dirty: bool = true
+var _core_ok: bool = false
 
 
 func setup(game_session: GameSession, builder: BuildManager) -> void:
 	session = game_session
 	build = builder
+	logistics = Logistics.new(session)
 	build.buildings_changed.connect(mark_dirty)
 	mark_dirty()
 
 
+## Call after any change of machines, links or controls.
 func mark_dirty() -> void:
-	_structure_dirty = true
+	_dirty = true
 
 
 func set_crank_driven(cell: Vector2i, on: bool) -> void:
-	if bool(_driven.get(cell, false)) != on:
-		_driven[cell] = on
+	if on:
+		_driven[cell] = true
+	else:
+		_driven.erase(cell)
 
 
 func is_crank_driven(cell: Vector2i) -> bool:
-	return bool(_driven.get(cell, false))
+	return _driven.has(cell)
 
 
 func release_all() -> void:
@@ -58,208 +73,332 @@ func _physics_process(delta: float) -> void:
 ## Advance the simulation by `delta` seconds (fixed ticks). Public so tests can drive it.
 func advance(delta: float) -> void:
 	_acc = minf(_acc + delta, TICK * MAX_TICKS_PER_FRAME)
-	while _acc >= TICK:
+	var ran: bool = false
+	while _acc >= TICK - 1.0e-9:
 		_acc -= TICK
 		_tick()
+		ran = true
+	if ran:
+		_animate()
 
 
 func _tick() -> void:
 	if session == null:
 		return
-	if _structure_dirty:
+	if _dirty:
 		_rebuild()
 	ticks_run += 1
-	for i in chains.size():
-		_refresh_chain(i)
-		var chain: Dictionary = chains[i]
-		var snap: Dictionary = snapshots[i]
-		var rpms: Array = _element_rpm[i]
-		var cells: Array = chain["cells"]
-		for k in cells.size():
-			var r: float = rpms[k] if k < rpms.size() else 0.0
-			if r != 0.0:
-				var cell: Vector2i = cells[k]
-				var a: float = fposmod(float(_angles.get(cell, 0.0)) + r * TAU / 60.0 * TICK, TAU)
-				_angles[cell] = a
-				build.set_angle(cell, a)
-		if chain["status"] == ChainSolver.STATUS_OK:
-			_step_crusher(chain, float(snap["rpm"]))
+	if not _core_ok:
+		return
+	_gather_inputs()
+	var out: PackedFloat64Array = SimBridge.net_step(_inputs, 1)
+	if out.size() != net.cell_of_node.size() * OUT:
+		_core_ok = false
+		AppLog.error("sim", "the mechanics core refused a step")
+		return
+	_out = out
+	_process_machines()
+	if ticks_run % Logistics.TICKS == 0:
+		logistics.step(func(cell: Vector2i) -> float: return absf(rpm_of(cell)))
+		_sample_history()
 
 
 func _rebuild() -> void:
-	_structure_dirty = false
-	var solved: Dictionary = ChainSolver.solve(session.buildings)
-	chains = solved["chains"]
-	by_cell = solved["by_cell"]
-	snapshots.clear()
-	_element_rpm.clear()
-	_sig.clear()
-	for chain: Dictionary in chains:
-		if chain["status"] == ChainSolver.STATUS_OK and SimBridge.available():
-			_validate_native(chain)
-		snapshots.append(_empty_snapshot(chain))
-		_element_rpm.append([])
-		_sig.append("")
+	_dirty = false
+	rebuilds += 1
+	store_spin()
+	net = MechNetwork.solve(session.buildings, session.spin)
+	_meta = SimBridge.net_build(net.nodes, net.edges)
+	_core_ok = _meta.size() == 2 + 2 * net.cell_of_node.size() and _meta[0] == 0
+	if not _core_ok:
+		AppLog.error("sim", "the mechanics core refused the machines (%d)" % (_meta[0] if not _meta.is_empty() else -999))
+	net_count = _meta[1] if _core_ok else 0
+	_out = PackedFloat64Array()
+	_out.resize(net.cell_of_node.size() * OUT)
+	_inputs.resize(net.cell_of_node.size() * 2)
+	_flow.clear()
+	_driver.clear()
+	for i in net.cell_of_node.size():
+		_out[i * OUT] = net.nodes[i * 6 + 4]
+		_out[i * OUT + 1] = net.nodes[i * 6 + 5]
+		var cell: Vector2i = net.cell_of_node[i]
+		if int(net.nodes[i * 6 + 3]) != BuildingDB.SOURCE_NONE and _core_ok:
+			_driver[_meta[2 + 2 * i]] = i
+		if session.buildings[cell]["kind"] == "waterwheel":
+			_flow[cell] = wheel_flow(build.chunks.gen, cell, int(session.buildings[cell]["rot"]))
 	for cell: Vector2i in _driven.keys():
 		if not session.buildings.has(cell):
 			_driven.erase(cell)
-	for cell: Vector2i in _angles.keys():
-		if not session.buildings.has(cell):
-			_angles.erase(cell)
+	logistics.refresh()
+	_indicate_all()
 
 
-func _empty_snapshot(chain: Dictionary) -> Dictionary:
-	return {
-		"status": chain["status"], "reason": chain["reason"], "driven": false,
-		"rpm": 0.0, "torque": 0.0, "power": 0.0,
-		"available": SimBridge.available(), "stalled": false,
-		"crusher": chain["crusher"], "load_nm": float(chain["load_nm"]),
-		"shafts": int(chain["shafts"]), "gears": int(chain["gears"]),
-	}
+## Water speed (m/s) that turns a wheel standing on `cell` forward; negative turns it backward.
+static func wheel_flow(gen: WorldGen, cell: Vector2i, rot: int) -> float:
+	var axis: Vector2 = Vector2(BuildingDB.dir_of(rot + 1))
+	var cubes: float = 0.0 # power goes with v^3, so a wheel half in the stream gives half the power
+	for side: float in [-0.4, 0.0, 0.4]:
+		var p: Vector2 = Vector2(cell) + Vector2(0.5, 0.5) + Vector2(BuildingDB.dir_of(rot)) * (BuildingDB.WHEEL_X + side)
+		cubes += pow(gen.flow(p.x, p.y).dot(axis), 3.0) / 3.0
+	# The rim passes the water at the bottom, so it runs against the axle's right-hand rule.
+	return -signf(cubes) * pow(absf(cubes), 1.0 / 3.0)
 
 
-## The native core has the last word on whether a spatially valid line is a valid network
-## (ADR 002). Loads are sent as resisting shafts and a gear pair as two single gears. The
-## native shaft/gear counts replace the solver's own. A rejection turns the chain invalid.
-func _validate_native(chain: Dictionary) -> void:
-	var kinds: PackedInt32Array = PackedInt32Array()
-	var element_of: PackedInt32Array = PackedInt32Array() # native node index -> chain element
-	var names: Array = chain["kinds"]
-	for i in names.size():
-		match String(names[i]):
-			"crank":
-				kinds.append(0)
-				element_of.append(i)
-			"shaft", "load":
-				kinds.append(1)
-				element_of.append(i)
-			"gears":
-				kinds.append(2)
-				kinds.append(2)
-				element_of.append(i)
-				element_of.append(i)
-			"crusher":
-				kinds.append(3)
-				element_of.append(i)
-	var r: Dictionary = SimBridge.validate_network(kinds)
-	if r.is_empty():
-		_reject(chain, "The mechanics model did not answer for this line")
+## Copies speeds and angles into the session: before every rebuild and before saving.
+func store_spin() -> void:
+	if net == null or _out.size() != net.cell_of_node.size() * OUT:
 		return
-	if int(r["status"]) != 0:
-		var reason: String = SimBridge.status_text(int(r["status"]))
-		var idx: int = int(r["error_index"])
-		if idx >= 0 and idx < element_of.size():
-			var cell: Vector2i = chain["cells"][element_of[idx]]
-			reason += " (at %d, %d)" % [cell.x, cell.y]
-		AppLog.debug("sim", "native rejected line from crank %s: status %d, node %d" % [
-			chain["crank"], int(r["status"]), idx])
-		_reject(chain, reason)
+	session.spin.clear()
+	for i in net.cell_of_node.size():
+		var cell: Vector2i = net.cell_of_node[i]
+		if session.buildings.has(cell) and (_out[i * OUT] != 0.0 or _out[i * OUT + 1] != 0.0):
+			session.spin[MechNetwork.key(cell, i - (net.node_of[cell] as Vector2i).x)] = Vector2(_out[i * OUT], _out[i * OUT + 1])
+
+
+func _gather_inputs() -> void:
+	_inputs.fill(0.0)
+	for cell: Vector2i in _driven:
+		if net.node_of.has(cell):
+			_inputs[(net.node_of[cell] as Vector2i).x * 2] = 1.0
+	for cell: Vector2i in _flow:
+		_inputs[(net.node_of[cell] as Vector2i).x * 2] = _flow[cell]
+	for cell: Vector2i in net.node_of:
+		_inputs[(net.node_of[cell] as Vector2i).y * 2 + 1] = load_of(cell)
+
+
+## Resisting torque a machine asks for right now, N*m.
+func load_of(cell: Vector2i) -> float:
+	var b: Dictionary = session.buildings[cell]
+	match String(b["kind"]):
+		"load":
+			return BuildingDB.LOAD_BLOCK_NM
+		"brake":
+			return BuildingDB.BRAKE_NM if b.get("on", false) else 0.0
+		"conveyor":
+			return 0.4 * (b.get("items", []) as Array).size()
+		"crusher", "sawmill":
+			return float(BuildingDB.PROCESS[b["kind"]]["load"]) if _can_work(cell, b["kind"]) else 0.0
+	return 0.0
+
+
+func _can_work(cell: Vector2i, kind: String) -> bool:
+	var e: Dictionary = session.crusher_entry(cell)
+	return int(e["hopper"]) > 0 and int(e["output"]) + int(BuildingDB.PROCESS[kind]["yield"]) <= GameSession.HOPPER_MAX
+
+
+func _process_machines() -> void:
+	for cell: Vector2i in session.crushers:
+		if not net.node_of.has(cell):
+			continue
+		var kind: String = session.buildings[cell]["kind"]
+		var rpm: float = rpm_of(cell)
+		if rpm == 0.0 or not _can_work(cell, kind):
+			continue
+		var e: Dictionary = session.crushers[cell]
+		var state: PackedInt64Array = e["state"]
+		var next: PackedInt64Array = SimBridge.crusher_step(state, rpm, 1)
+		if next.size() != GameSession.CRUSHER_STATE_SIZE:
+			continue
+		var done: int = mini(int(next[2]) - int(state[2]), int(e["hopper"]))
+		e["state"] = next
+		session.dirty = true
+		if done > 0:
+			var made: int = done * int(BuildingDB.PROCESS[kind]["yield"])
+			e["hopper"] = int(e["hopper"]) - done
+			e["output"] = int(e["output"]) + made
+			var item: String = BuildingDB.PROCESS[kind]["out"]
+			session.count_stat("made:" + item, made)
+			if source_kind(cell) == "waterwheel":
+				session.count_stat("made_by_water", made)
+			produced.emit(cell, item, made)
+
+
+# ---------------------------------------------------------------- views
+
+func _animate() -> void:
+	if net == null:
 		return
-	chain["shafts"] = int(r["shafts"])
-	chain["gears"] = int(r["gears"])
+	for cell: Vector2i in net.node_of:
+		var n: Vector2i = net.node_of[cell]
+		if build.nodes.has(cell) and (build.nodes[cell] as Node3D).visible:
+			var turning: bool = _out[n.x * OUT] != 0.0 or _out[n.y * OUT] != 0.0
+			var node: Node3D = build.nodes[cell]
+			if turning or not node.has_meta("posed"):
+				node.set_meta("posed", true)
+				MachineLoader.animate(node, _out[n.y * OUT + 1], _out[n.x * OUT + 1])
+	if ticks_run % 12 == 0:
+		_indicate_all()
 
 
-func _reject(chain: Dictionary, reason: String) -> void:
-	chain["status"] = ChainSolver.STATUS_INVALID
-	chain["reason"] = reason
-	chain["shafts"] = 0
-	chain["gears"] = 0
-	chain["load_nm"] = 0.0
+func _indicate_all() -> void:
+	for cell: Vector2i in net.node_of:
+		if build.nodes.has(cell):
+			MachineLoader.indicate(build.nodes[cell], lamp_state(cell), not (net.joined[cell] as Array).is_empty())
 
 
-## Re-query the native model only when the chain or its crank state changed.
-func _refresh_chain(i: int) -> void:
-	var chain: Dictionary = chains[i]
-	var driven: bool = is_crank_driven(chain["crank"])
-	var sig: String = "%s|%d|%d|%s|%s|%s" % [chain["status"], chain["shafts"], chain["gears"],
-		chain["load_nm"], driven, SimBridge.available()]
-	if sig == _sig[i]:
-		return
-	_sig[i] = sig
-	var snap: Dictionary = _empty_snapshot(chain)
-	snap["driven"] = driven
-	var rpms: Array = []
-	var cells: Array = chain["cells"]
-	rpms.resize(cells.size())
-	rpms.fill(0.0)
-	if chain["status"] == ChainSolver.STATUS_OK and snap["available"]:
-		var s: PackedFloat64Array = SimBridge.sample(chain["shafts"], chain["gears"], chain["load_nm"], driven)
-		if s.size() == 3:
-			snap["rpm"] = s[0]
-			snap["torque"] = s[1]
-			snap["power"] = s[2]
-			snap["stalled"] = driven and SimBridge.is_stalled(chain["shafts"], chain["gears"], chain["load_nm"], driven)
-			if s[0] != 0.0:
-				for k in cells.size():
-					var pc: Vector2i = ChainSolver.prefix_counts(chain, k)
-					# Include the downstream shaft when sampling the gearbox output.
-					if chain["kinds"][k] == "gears":
-						pc.x += 1
-					var ps: PackedFloat64Array = SimBridge.sample(pc.x, pc.y, 0.0, driven)
-					rpms[k] = ps[0] if ps.size() == 3 else 0.0
-		else:
-			snap["status"] = ChainSolver.STATUS_INVALID
-			snap["reason"] = "Simulation rejected this chain"
-	elif chain["status"] == ChainSolver.STATUS_OK:
-		snap["reason"] = "Simulation unavailable (native MechanicalBridge missing)"
-	for k in cells.size():
-		if build != null and build.nodes.has(cells[k]):
-			var valid: bool = snap["status"] == ChainSolver.STATUS_OK
-			var state: String = "invalid" if not valid else ("stalled" if snap["stalled"] else ("running" if rpms[k] != 0.0 else "idle"))
-			MachineLoader.indicate(build.nodes[cells[k]], state, valid and k > 0, valid and k + 1 < cells.size())
-	snapshots[i] = snap
-	_element_rpm[i] = rpms
+func lamp_state(cell: Vector2i) -> String:
+	if not _core_ok or fault_of(cell) != "":
+		return "invalid"
+	var n: Vector2i = net.node_of[cell]
+	if _out[n.x * OUT + 5] != 0.0 or _out[n.y * OUT + 5] != 0.0:
+		return "stalled"
+	return "running" if _out[n.x * OUT] != 0.0 or _out[n.y * OUT] != 0.0 else "idle"
 
 
-func _step_crusher(chain: Dictionary, rpm: float) -> void:
-	var cell: Vector2i = chain["crusher"]
-	if not session.crushers.has(cell):
-		session.crusher_entry(cell)
-	var e: Dictionary = session.crushers[cell]
-	if rpm == 0.0 or int(e["hopper"]) <= 0 or not SimBridge.has_crusher_step():
-		return
-	# A full output buffer pauses the crusher (progress is kept) instead of destroying ore.
-	if int(e["output"]) >= GameSession.HOPPER_MAX:
-		return
-	var state: PackedInt64Array = e["state"]
-	var next: PackedInt64Array = SimBridge.crusher_step(state, rpm, 1)
-	if next.size() != GameSession.CRUSHER_STATE_SIZE:
-		return
-	var done: int = int(next[2]) - int(state[2])
-	e["state"] = next
-	session.dirty = true
-	if done > 0:
-		var made: int = mini(done, int(e["hopper"]))
-		e["hopper"] = int(e["hopper"]) - made
-		e["output"] = int(e["output"]) + made
-		crushed.emit(cell)
+func _sample_history() -> void:
+	if watched is Vector2i and net.node_of.has(watched):
+		history.append(Vector2(absf(rpm_of(watched)), absf(_out[(net.node_of[watched] as Vector2i).y * OUT + 2])))
+		if history.size() > HISTORY:
+			history.remove_at(0)
 
 
-## ---------------------------------------------------------------- queries for UI / interaction
+## The machine whose speed and torque history is recorded (null for none).
+func watch(cell: Variant) -> void:
+	if cell != watched:
+		watched = cell
+		history.clear()
 
-func snapshot_for(cell: Vector2i) -> Dictionary:
-	if not by_cell.has(cell):
-		return {}
-	var idx: int = int(by_cell[cell]["chain"])
-	if idx < 0 or idx >= snapshots.size():
-		return {}
-	var snap: Dictionary = snapshots[idx].duplicate()
-	var element: int = int(by_cell[cell]["index"])
-	var rpms: Array = _element_rpm[idx]
-	snap["element_rpm"] = rpms[element] if element < rpms.size() else 0.0
-	snap["chain"] = idx
-	snap["index"] = element
-	return snap
+
+# ---------------------------------------------------------------- queries
+
+func has_native() -> bool:
+	return _core_ok
+
+
+## Signed speed of the output half, rpm.
+func rpm_of(cell: Vector2i) -> float:
+	if net == null or not net.node_of.has(cell):
+		return 0.0
+	return _out[(net.node_of[cell] as Vector2i).y * OUT] * RPM
 
 
 func angle_of(cell: Vector2i) -> float:
-	return float(_angles.get(cell, 0.0))
+	if net == null or not net.node_of.has(cell):
+		return 0.0
+	return _out[(net.node_of[cell] as Vector2i).y * OUT + 1]
 
 
-## Crusher progress 0..1 of the current ore piece, or -1 when the native side does not say.
+## Why the line of this machine cannot run at all, or "".
+func fault_of(cell: Vector2i) -> String:
+	if not _core_ok:
+		return "The mechanics core is not running"
+	if not net.node_of.has(cell): # placed this frame, not yet part of a network
+		return ""
+	var n: Vector2i = net.node_of[cell]
+	return MechNetwork.status_text(_meta[3 + 2 * n.x])
+
+
+func network_of(cell: Vector2i) -> int:
+	return _meta[2 + 2 * (net.node_of[cell] as Vector2i).x] if _core_ok and net.node_of.has(cell) else -1
+
+
+## Kind of the power source on this machine's line, "" when there is none.
+func source_kind(cell: Vector2i) -> String:
+	var id: int = network_of(cell)
+	return String(session.buildings[net.cell_of_node[_driver[id]]]["kind"]) if _driver.has(id) else ""
+
+
+## Everything the inspector shows about a turning machine. Torques are N*m, power W.
+##   demand      what the loads behind this point ask for
+##   torque      what is really delivered here
+##   source      {} or {kind, torque, power, stall, peak, input}
+func readings(cell: Vector2i) -> Dictionary:
+	if net == null or not net.node_of.has(cell):
+		return {}
+	var n: Vector2i = net.node_of[cell]
+	var a: int = n.x * OUT
+	var b: int = n.y * OUT
+	var r: Dictionary = {
+		"rpm_in": _out[a] * RPM, "rpm": _out[b] * RPM,
+		"torque": absf(_out[b + 2]), "torque_in": absf(_out[a + 2]), "demand": _out[b + 3],
+		"power": absf(_out[b] * _out[b + 2]), "power_in": absf(_out[a] * _out[a + 2]),
+		"stalled": _out[a + 5] != 0.0 or _out[b + 5] != 0.0,
+		"slipping": _out[a + 6] != 0.0 or _out[b + 6] != 0.0,
+		"energy": 0.5 * float(BuildingDB.INFO[session.buildings[cell]["kind"]]["inertia"]) * _out[b] * _out[b],
+		"network": network_of(cell), "source": {},
+	}
+	if _core_ok and _driver.has(r["network"]):
+		var s: int = _driver[r["network"]]
+		var kind: int = int(net.nodes[s * 6 + 3])
+		var curve: PackedFloat64Array = SimBridge.source_curve(kind, _inputs[s * 2])
+		r["source"] = {"kind": session.buildings[net.cell_of_node[s]]["kind"], "torque": absf(_out[s * OUT + 4]),
+			"demand": _out[s * OUT + 3], "power": absf(_out[s * OUT + 4] * _out[s * OUT]),
+			"stall": curve[0], "peak": curve[2], "input": _inputs[s * 2]}
+	return r
+
+
+## Progress 0..1 of the current piece, or -1 when the native side does not say.
 func crusher_progress(cell: Vector2i) -> float:
 	var full: int = SimBridge.crush_full()
 	if full <= 0 or not session.crushers.has(cell):
 		return -1.0
-	var st: PackedInt64Array = session.crushers[cell]["state"]
-	return clampf(float(posmod(int(st[1]), full)) / float(full), 0.0, 1.0)
+	return clampf(float(int(session.crushers[cell]["state"][1])) / float(full), 0.0, 1.0)
+
+
+## Follows the shafts from a standing machine: an open clutch or a closed brake on the way, or "".
+func _held_by(cell: Vector2i) -> String:
+	var seen: Dictionary = {cell: true}
+	var todo: Array[Vector2i] = [cell]
+	var clutch: bool = false
+	var brake: bool = false
+	var source: bool = false
+	while not todo.is_empty():
+		var c: Vector2i = todo.pop_back()
+		var b: Dictionary = session.buildings[c]
+		source = source or int(BuildingDB.INFO[b["kind"]].get("source", 0)) != 0
+		brake = brake or (b["kind"] == "brake" and b.get("on", false))
+		if b["kind"] == "clutch" and not b.get("on", true):
+			clutch = true
+			continue
+		for n: Vector2i in net.joined[c]:
+			if not seen.has(n):
+				seen[n] = true
+				todo.append(n)
+	if not source and clutch:
+		return "NO POWER: a clutch on this line is open"
+	return "HELD: a brake on this line is applied" if brake else ""
+
+
+## One line saying what a machine is doing and, when it is not working, exactly why.
+func diagnose(cell: Vector2i) -> String:
+	var b: Dictionary = session.buildings[cell]
+	var kind: String = b["kind"]
+	if not net.node_of.has(cell):
+		return logistics.diagnose(cell) if BuildingDB.group(kind) == "Logistics" else ""
+	if fault_of(cell) != "":
+		return "BLOCKED: " + fault_of(cell)
+	var r: Dictionary = readings(cell)
+	var src: Dictionary = r["source"]
+	if BuildingDB.PROCESS.has(kind):
+		var e: Dictionary = session.crusher_entry(cell)
+		if int(e["output"]) + int(BuildingDB.PROCESS[kind]["yield"]) > GameSession.HOPPER_MAX:
+			return "STOPPED: output is full. Collect it or lead it away."
+		if int(e["hopper"]) <= 0:
+			return "WAITING: no %s to work on" % ItemDB.item_name(BuildingDB.PROCESS[kind]["in"]).to_lower()
+	if kind == "brake" and b.get("on", false):
+		return "BRAKE ON: holding the shaft"
+	if bool(r["stalled"]):
+		if not src.is_empty() and float(src["demand"]) > float(src["stall"]):
+			return "STALLED: the load needs %.0f N·m at the %s, which gives at most %.0f N·m" % [
+				src["demand"], BuildingDB.display_name(src["kind"]).to_lower(), src["stall"]]
+		return "STALLED: too much load behind this point"
+	if bool(r["slipping"]):
+		return "SLIPPING: more torque asked than this coupling can hold"
+	if kind == "clutch" and not b.get("on", true):
+		return "CLUTCH OPEN: the far side gets no power"
+	if absf(float(r["rpm"])) < 0.5 and absf(float(r["rpm_in"])) < 0.5:
+		if net.hints.has(cell):
+			return "NOT CONNECTED: " + String(net.hints[cell])
+		if src.is_empty():
+			return "NO POWER: no source reaches this machine" if not (net.joined[cell] as Array).is_empty() else "NOT CONNECTED"
+		var held: String = _held_by(cell)
+		if held != "":
+			return held
+		if src["kind"] == "crank" and float(src["input"]) == 0.0:
+			return "IDLE: nobody is turning the crank"
+		if src["kind"] == "waterwheel" and absf(float(src["input"])) < BuildingDB.WHEEL_MIN_FLOW:
+			return "IDLE: the water here does not flow"
+		return "IDLE"
+	if BuildingDB.PROCESS.has(kind) and absf(float(r["rpm"])) < 5.0:
+		return "TOO SLOW: needs at least 5 rpm"
+	return "RUNNING"

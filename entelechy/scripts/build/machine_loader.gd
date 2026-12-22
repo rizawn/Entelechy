@@ -2,8 +2,9 @@ class_name MachineLoader
 extends RefCounted
 ## Loads machine visuals dynamically: res://visuals/machines.gd (Prism) when present,
 ## otherwise the built-in placeholder. Contract:
-##   new().make(kind: String) -> Node3D          kinds: crank shaft gears load crusher
-##   new().animate(model: Node3D, angle: float)  absolute signed radians of the OUTPUT shaft
+##   new().make(kind: String) -> Node3D          any BuildingDB kind
+##   new().animate(model: Node3D, angle: float, angle_in: float)  absolute signed radians of the
+##       output shaft and of the input half (the same unless the machine has two halves)
 ## Models are 1 m grid cells with the output along +X; gameplay yaws them about Y.
 
 const VISUALS_PATH: String = "res://visuals/machines.gd"
@@ -41,17 +42,23 @@ static func make(kind: String) -> Node3D:
 	return _fallback.call("make", kind)
 
 
-static func indicate(model: Node3D, state: String, linked_in: bool, linked_out: bool) -> void:
+static func indicate(model: Node3D, state: String, linked: bool) -> void:
 	if _impl != null and _impl.has_method("set_state"):
 		_impl.call("set_state", model, state)
-		_impl.call("set_connections", model, linked_in, linked_out)
+		_impl.call("set_connections", model, linked, linked)
 
 
-static func animate(model: Node3D, angle: float) -> void:
+static func configure(model: Node3D, b: Dictionary) -> void:
+	_resolve()
+	if _impl.has_method("configure"):
+		_impl.call("configure", model, b)
+
+
+static func animate(model: Node3D, angle: float, angle_in: float = 0.0) -> void:
 	if model == null or not is_instance_valid(model):
 		return
 	_resolve()
-	_impl.call("animate", model, angle)
+	_impl.call("animate", model, angle, angle_in)
 
 
 static func _resolve() -> void:

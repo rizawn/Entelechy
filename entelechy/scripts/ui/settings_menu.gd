@@ -81,6 +81,7 @@ func _display_tab() -> void:
 	_number(t, "Brightness", "brightness", 0.05, "%.2f")
 	_number(t, "Interface scale", "ui_scale", 0.05, "%.2f")
 	_toggle(t, "Show FPS counter", "show_fps")
+	_toggle(t, "Show current goals", "show_goals")
 
 
 func _game_tab() -> void:

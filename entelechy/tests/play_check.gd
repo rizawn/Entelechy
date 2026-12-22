@@ -167,13 +167,9 @@ func _run() -> void:
 	await _movement(rig)
 	await gather("wood", 18)
 	await gather("stone", 12)
-	await gather("ore", 4)
+	await gather("ore", 7)
 	check("contacts.heard", heard.has("tree") and heard.has("rock"), heard)
-	await tap(KEY_I)
-	await shot("inventory")
-	for kind: String in ["crank", "shaft", "shaft", "gears", "crusher"]:
-		app.hud.craft(kind)
-	await tap(KEY_I)
+	await _inventory()
 	check("craft.line", inv.count("crusher") == 1 and inv.count("shaft") == 2 and inv.count("gears") == 1)
 	var cells: Array[Vector2i] = await _build_line()
 	await _run_line(cells)
@@ -184,6 +180,33 @@ func _run() -> void:
 	app.quit_to_menu()
 	SaveManager.delete_all(SAVE)
 	quit(1 if failed > 0 else 0)
+
+
+## The founder's request: the pointer is free while the inventory is open, and the stage goals
+## open new machines.
+func _inventory() -> void:
+	var inv: Inventory = app.session.inventory
+	check("cursor.captured_in_first_person", Input.mouse_mode == Input.MOUSE_MODE_CAPTURED, Input.mouse_mode)
+	check("stage.gears_locked", not Quests.unlocked(app.session, "gears") and Quests.tier(app.session) == 1, app.hud.quest_text())
+	await tap(KEY_I)
+	check("cursor.free_in_inventory", Input.mouse_mode == Input.MOUSE_MODE_VISIBLE, Input.mouse_mode)
+	var yaw: float = app.world.rig.yaw
+	var move: InputEventMouseMotion = InputEventMouseMotion.new()
+	move.relative = Vector2(120, 0)
+	Input.parse_input_event(move)
+	await frames(3)
+	check("cursor.does_not_turn_head", app.world.rig.yaw == yaw)
+	await shot("inventory")
+	for kind: String in ["crank", "shaft", "shaft", "crusher"]:
+		app.hud.craft(kind)
+	await seconds(0.8)
+	check("stage.opens_gears", Quests.tier(app.session) == 2 and Quests.unlocked(app.session, "gears"), app.hud.toast_log[-1])
+	app.hud.craft("gears")
+	check("inventory.craft", inv.count("gears") == 1)
+	await tap(KEY_J)
+	await shot("journal")
+	await tap(KEY_J)
+	check("cursor.captured_again", not app.hud.crafting_open and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED, Input.mouse_mode)
 
 
 func _movement(rig: CameraRig) -> void:
@@ -240,7 +263,7 @@ func _build_line() -> Array[Vector2i]:
 	check("build.site", cells.size() == LINE.size(), cells)
 	for i in LINE.size():
 		await walk_to(w.build.model_position(cells[i]) + Vector3(0, 0, 2.6), 0.5)
-		await tap(KEY_1 + BuildingDB.HOTBAR.find(LINE[i]) as Key)
+		await tap(KEY_1 + app.session.hotbar.find(LINE[i]) as Key)
 		await aim_cell(cells[i], 0.0)
 		while w.interaction.build_rot != 0:
 			await tap(KEY_R)
@@ -280,14 +303,17 @@ func _run_line(cells: Array[Vector2i]) -> void:
 		if i in [5, 25]:
 			await shot("crank_%d" % i)
 	check("crank.hand_follows", w.hands.reach > 0.99 and worst < 0.06, "worst %.3f m" % worst)
-	check("crank.line_runs", float(w.sim.snapshot_for(cells[4]).get("element_rpm", 0.0)) != 0.0, w.sim.snapshot_for(cells[4]).get("element_rpm"))
+	check("crank.line_runs", w.sim.rpm_of(cells[4]) != 0.0, w.sim.rpm_of(cells[4]))
 	check("sound.machines", w.sound._voices.size() == LINE.size(), w.sound._voices.size())
 	var end: int = Time.get_ticks_msec() + 12000
 	while int(app.session.crusher_entry(cells[4])["output"]) < 1 and Time.get_ticks_msec() < end:
 		await frames(1)
 	key(KEY_F, false)
-	await seconds(0.4)
-	check("crank.stops", float(w.sim.snapshot_for(cells[4]).get("element_rpm", 0.0)) == 0.0 and w.sound._voices.is_empty() and w.rig.work_spot == null)
+	var free: int = Time.get_ticks_msec() + 25000 # inertia: an unloaded line runs down slowly
+	while w.sim.rpm_of(cells[4]) != 0.0 and Time.get_ticks_msec() < free:
+		await frames(1)
+	await seconds(0.3)
+	check("crank.stops", w.sim.rpm_of(cells[4]) == 0.0 and w.sound._voices.is_empty() and w.rig.work_spot == null)
 	await walk_to(w.build.model_position(cells[4]) + Vector3(0, 0, 2.2), 0.5)
 	await aim_cell(cells[4], 0.8)
 	await shot("workshop")

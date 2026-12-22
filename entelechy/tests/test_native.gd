@@ -1,6 +1,5 @@
 extends TestCase
-## REAL native mechanics core (no mock unless a test says so). Covers the C core numbers,
-## chain authority via validate_network, output-full pause, save around processing,
+## Native mechanics core: crusher numbers, output-full pause, save around processing,
 ## camera persistence, native-missing blocking, save quarantine and signed chunk edges.
 
 const SAVE: String = "user://test_native/world.json"
@@ -70,49 +69,6 @@ func test_native_api_is_present_and_pinned() -> void:
 	check(SimBridge.source_name().contains("native"), "source name: " + SimBridge.source_name())
 
 
-func test_direct_drive_numbers() -> void:
-	var r: Array = SimBridge.sample(2, 0, 6.0, true)
-	eq(r.size(), 3, "sample size")
-	near(r[0], 60.0, 0.001, "direct drive rpm")
-	near(r[1], 6.0, 0.001, "torque follows load")
-	near(r[2], 37.699, 0.01, "power = torque * omega")
-
-
-func test_gear_reduction_reversal_and_efficiency() -> void:
-	var one: Array = SimBridge.sample(3, 2, 6.0, true)
-	near(one[0], -30.0, 0.001, "one pair halves and reverses")
-	near(one[2], 18.85, 0.01, "power through one pair")
-	var two: Array = SimBridge.sample(4, 4, 6.0, true)
-	near(absf(two[0]), 15.0, 0.001, "two pairs quarter the speed")
-	check(two[0] > 0.0, "two reversals restore direction")
-
-
-func test_stall_and_invalid_inputs() -> void:
-	check(SimBridge.is_stalled(2, 0, 46.0, true), "46 N*m stalls the crank")
-	check(not SimBridge.is_stalled(2, 0, 6.0, true), "6 N*m runs")
-	var s: Array = SimBridge.sample(2, 0, 46.0, true)
-	near(s[0], 0.0, 0.0001, "stalled rpm")
-	near(s[2], 0.0, 0.0001, "stalled power")
-	var undriven: Array = SimBridge.sample(2, 0, 6.0, false)
-	check(undriven.is_empty() or is_zero_approx(float(undriven[0])), "undriven gives no rpm")
-
-
-func test_validate_network_codes() -> void:
-	var cases: Array = [
-		[[0, 1, 3], 0, 1, 0], [[0, 1, 2, 2, 1, 3], 0, 2, 2], [[0, 2, 2, 1, 3], -16, 0, 0],
-		[[0, 1, 2, 3], -15, 0, 0], [[0, 1, 1], -13, 0, 0], [[1, 3], -11, 0, 0],
-		[[0, 1, 3, 3], -14, 0, 0], [[0, 1, 9, 3], -10, 0, 0], [[], -11, 0, 0],
-	]
-	for c: Array in cases:
-		var v: Dictionary = SimBridge.validate_network(PackedInt32Array(c[0]))
-		eq(int(v.get("status", 999)), int(c[1]), "status of %s" % str(c[0]))
-		eq(int(v.get("shafts", -1)), int(c[2]), "shafts of %s" % str(c[0]))
-		eq(int(v.get("gears", -1)), int(c[3]), "gears of %s" % str(c[0]))
-		if int(c[1]) != 0:
-			check(SimBridge.status_text(int(c[1])) != "", "friendly text for %d" % int(c[1]))
-			check(not SimBridge.status_text(int(c[1])).contains("-1"), "no raw code in text")
-
-
 func test_crusher_determinism_and_rate() -> void:
 	var a: PackedInt64Array = SimBridge.crusher_initial_state()
 	var b: PackedInt64Array = SimBridge.crusher_initial_state()
@@ -129,55 +85,6 @@ func test_crusher_determinism_and_rate() -> void:
 	eq(int(slow[2]), 0, "below the minimum rpm nothing is crushed")
 
 
-# ------------------------------------------------------------------ chain authority
-
-func test_native_validates_chain_and_counts_are_native() -> void:
-	_world()
-	_line(["crank", "shaft", "gears", "shaft", "crusher"])
-	sim.set_crank_driven(Vector2i(-4, 0), true)
-	sim.advance(MechSim.TICK)
-	var s: Dictionary = sim.snapshot_for(Vector2i(-4, 0))
-	eq(s["status"], "ok", "gear chain valid")
-	eq(int(s["gears"]), 2, "a gear pair counts as two single gears")
-	eq(int(s["shafts"]), 2, "two shafts")
-	near(s["rpm"], -30.0, 0.01, "crusher side reversed and halved")
-
-
-func test_creative_mode_does_not_bypass_topology() -> void:
-	_world(GameSession.MODE_CREATIVE)
-	_line(["crank", "gears", "crusher"])
-	sim.advance(MechSim.TICK)
-	var s: Dictionary = sim.snapshot_for(Vector2i(-4, 0))
-	check(s["status"] != "ok", "creative still rejects a broken chain")
-	near(s["rpm"], 0.0, 0.0001, "no rotation on invalid chain")
-
-
-func test_native_rejection_wins_over_spatial_ok() -> void:
-	_world()
-	var mock: MockBridge = MockBridge.new()
-	mock.force_status = -15
-	SimBridge.provider = mock
-	_line(["crank", "shaft", "crusher"])
-	sim.set_crank_driven(Vector2i(-4, 0), true)
-	sim.advance(MechSim.TICK)
-	var s: Dictionary = sim.snapshot_for(Vector2i(-4, 0))
-	check(s["status"] != "ok", "native reject makes the chain invalid")
-	check(str(s["reason"]).length() > 0, "reason is given in words")
-	check(not str(s["reason"]).contains("-15"), "no raw code shown")
-	check(mock.calls_validate > 0, "validate_network was consulted")
-
-
-func test_load_block_adds_resistance_and_can_stall() -> void:
-	_world()
-	_line(["crank", "load", "shaft", "crusher"])
-	sim.set_crank_driven(Vector2i(-4, 0), true)
-	sim.advance(MechSim.TICK)
-	var s: Dictionary = sim.snapshot_for(Vector2i(-4, 0))
-	eq(s["status"], "ok", "chain with a load block is valid")
-	near(float(s["load_nm"]), 10.0, 0.001, "crusher 6 + one load 4")
-	near(s["rpm"], 60.0, 0.01, "runs below stall")
-
-
 # ------------------------------------------------------------------ output overflow
 
 func test_output_full_pauses_without_losing_ore() -> void:
@@ -192,7 +99,7 @@ func test_output_full_pauses_without_losing_ore() -> void:
 	eq(int(session.crushers[cell]["output"]), GameSession.HOPPER_MAX, "output stays capped")
 	eq(int(session.crushers[cell]["hopper"]), 5, "no ore destroyed while paused")
 	session.crushers[cell]["output"] = GameSession.HOPPER_MAX - 1
-	_run(250)
+	_run(400)
 	eq(int(session.crushers[cell]["output"]), GameSession.HOPPER_MAX, "resumes when room appears")
 	eq(int(session.crushers[cell]["hopper"]), 4, "exactly one ore consumed")
 
@@ -209,6 +116,7 @@ func _process_session(save_at: int, total: int) -> Dictionary:
 	if save_at >= 0:
 		_run(save_at)
 		ran = save_at
+		sim.store_spin()
 		var r: Dictionary = SaveManager.save_game(session, SAVE)
 		check(r["ok"], "save ok: %s" % str(r))
 		var l: Dictionary = SaveManager.load_game(SAVE)
@@ -232,7 +140,7 @@ func _process_session(save_at: int, total: int) -> Dictionary:
 
 
 func test_save_before_during_after_processing_has_no_duplicates() -> void:
-	var total: int = 240 * 3 + 100
+	var total: int = 1100
 	var base: Dictionary = _process_session(-1, total)
 	eq(base["output"], 3, "continuous run: three ores")
 	for at in [0, 100, 240, 500, total]:
@@ -355,28 +263,6 @@ func test_missing_native_blocks_new_game_and_logs() -> void:
 
 
 # ------------------------------------------------------------------ signed chunk edges
-
-func test_chain_across_negative_chunk_boundary() -> void:
-	_world()
-	var kinds: Array = ["crank", "shaft", "gears", "shaft", "crusher"]
-	for i in kinds.size():
-		session.buildings[Vector2i(-35 + i, -3)] = {"kind": kinds[i], "rot": 0}
-	sim.mark_dirty()
-	sim.set_crank_driven(Vector2i(-35, -3), true)
-	sim.advance(MechSim.TICK)
-	var s: Dictionary = sim.snapshot_for(Vector2i(-35, -3))
-	eq(s["status"], "ok", "chain crossing x=-32 is valid")
-	near(s["rpm"], -30.0, 0.01, "rpm identical across the boundary")
-	var s0: Dictionary = {}
-	_world()
-	for i in kinds.size():
-		session.buildings[Vector2i(4 + i, 4)] = {"kind": kinds[i], "rot": 0}
-	sim.mark_dirty()
-	sim.set_crank_driven(Vector2i(4, 4), true)
-	sim.advance(MechSim.TICK)
-	s0 = sim.snapshot_for(Vector2i(4, 4))
-	near(s0["rpm"], s["rpm"], 0.0001, "same result inside one chunk")
-
 
 func test_save_near_signed_boundary_and_reload() -> void:
 	_world(GameSession.MODE_SURVIVAL, 11)

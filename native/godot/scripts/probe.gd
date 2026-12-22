@@ -5,7 +5,6 @@ extends SceneTree
 ## from the model in genesis/mechanics.h, independent of the C17 implementation.
 
 const FULL: int = 72000000
-const TAU_60: float = TAU / 60.0
 
 var _failures: int = 0
 var _checks: int = 0
@@ -22,12 +21,6 @@ func _near(a: float, b: float, eps: float = 1.0e-9) -> bool:
 	return absf(a - b) <= eps
 
 
-func _sample_is(label: String, s: PackedFloat64Array, rpm: float, torque: float) -> void:
-	var ok: bool = s.size() == 3 and _near(s[0], rpm) and _near(s[1], torque) \
-		and _near(s[2], absf(rpm) * TAU_60 * torque)
-	_check(label, ok, "got=%s expected rpm=%f torque=%f" % [str(s), rpm, torque])
-
-
 func _state(a: PackedInt64Array, tick: int, progress: int, completed: int, stalled: int) -> bool:
 	return a.size() == 4 and a[0] == tick and a[1] == progress and a[2] == completed and a[3] == stalled
 
@@ -42,69 +35,45 @@ func _init() -> void:
 	_check("tick_hz", MechanicalBridge.tick_hz() == 60, "tick_hz=%d" % MechanicalBridge.tick_hz())
 	_check("crush_full", MechanicalBridge.crush_full() == FULL, "crush_full=%d" % MechanicalBridge.crush_full())
 
-	# ---- sample(): contract values (typed / ptrcall path) ----
-	_sample_is("direct_drive", MechanicalBridge.sample(2, 0, 1.0, true), 60.0, 1.0)
-	_sample_is("one_pair_halves_and_reverses", MechanicalBridge.sample(3, 2, 2.0, true), -30.0, 2.0)
-	_sample_is("two_pairs_quarter_forward", MechanicalBridge.sample(5, 4, 3.0, true), 15.0, 3.0)
-	_sample_is("zero_load", MechanicalBridge.sample(1, 0, 0.0, true), 60.0, 0.0)
-	var idle: PackedFloat64Array = MechanicalBridge.sample(3, 2, 2.0, false)
-	_check("undriven_all_zero", idle.size() == 3 and idle[0] == 0.0 and idle[1] == 0.0 and idle[2] == 0.0, str(idle))
-	_check("undriven_not_stalled", not MechanicalBridge.is_stalled(3, 2, 2.0, false), "undriven")
-
-	# ---- stalls ----
-	var stall: PackedFloat64Array = MechanicalBridge.sample(2, 0, 100.0, true)
-	_check("stall_zero_rpm_zero_power", stall.size() == 3 and stall[0] == 0.0 and stall[2] == 0.0, str(stall))
-	_check("stall_holding_torque", stall.size() == 3 and _near(stall[1], 39.9), str(stall))
-	_check("stall_flag", MechanicalBridge.is_stalled(2, 0, 100.0, true), "is_stalled")
-	_check("no_stall_flag_when_ok", not MechanicalBridge.is_stalled(2, 0, 1.0, true), "ok chain")
-	# One pair doubles the reflected load limit: 30 N*m fits one pair (reflected < 40)? 30/(2*0.95)+0.15 = 15.9.
-	_check("gear_reduction_avoids_stall", not MechanicalBridge.is_stalled(3, 2, 30.0, true), "30 Nm via 1 pair")
-	_check("high_load_through_gears_stalls", MechanicalBridge.is_stalled(3, 2, 200.0, true), "200 Nm via 1 pair")
-
-	# ---- invalid input returns an EMPTY array ----
-	var bad_cases: Array[Array] = [
-		[0, 0, 1.0, true], [65, 0, 1.0, true], [-1, 0, 1.0, true],
-		[2, 1, 1.0, true], [2, -2, 1.0, true], [2, 66, 1.0, true],
-		[1, 2, 1.0, true], [2, 0, -1.0, true], [2, 0, 2.0e6, true],
-		[2, 0, NAN, true], [2, 0, INF, true], [0, 0, 1.0, false],
-	]
-	for i: int in range(bad_cases.size()):
-		var c: Array = bad_cases[i]
-		var r: PackedFloat64Array = MechanicalBridge.sample(c[0], c[1], c[2], c[3])
-		_check("invalid_sample_%d" % i, r.is_empty() and not MechanicalBridge.is_stalled(c[0], c[1], c[2], c[3]), str(c))
+	# ---- rotating network: crank - 2:1 gear pair - loaded shaft ----
+	var nodes: PackedFloat64Array = PackedFloat64Array([
+		0.5, 0.0, 0.0, 1, 0.0, 0.0,
+		0.5, 0.0, 0.0, 0, 0.0, 0.0])
+	var edges: PackedFloat64Array = PackedFloat64Array([0, 1, 0, -0.5, 0.95, 0.0])
+	var built: PackedInt32Array = MechanicalBridge.net_build(0, nodes, edges)
+	_check("net_build", built == PackedInt32Array([0, 1, 0, 0, 0, 0]), str(built))
+	var o: PackedFloat64Array = MechanicalBridge.net_step(0, PackedFloat64Array([1, 0, 0, 38]), 1200)
+	# 38 N*m behind 2:1 at 95 % is 20 N*m at the crank: half its torque, half of 75 rpm.
+	_check("net_speed", o.size() == 14 and _near(o[0], TAU * 75.0 / 60.0 / 2.0, 1e-6) and _near(o[7], -o[0] / 2.0), str(o))
+	_check("net_torque", o.size() == 14 and _near(o[4], 20.0, 1e-6) and _near(o[3], 20.0) and _near(o[9], -38.0, 1e-6), str(o))
+	o = MechanicalBridge.net_step(0, PackedFloat64Array([1, 0, 0, 100]), 1200)
+	_check("net_stall", o.size() == 14 and o[0] == 0.0 and o[5] == 1.0 and o[12] == 1.0, str(o))
+	_check("net_slots_are_separate", MechanicalBridge.net_step(1, PackedFloat64Array([1, 0, 0, 0]), 1).is_empty(), "slot 1 not built")
+	edges.append_array(PackedFloat64Array([1, 0, 0, 1.0, 1.0, 0.0]))
+	built = MechanicalBridge.net_build(1, nodes, edges)
+	_check("net_loop_status", built[0] == 0 and built[3] == -20 and built[5] == -20, str(built))
+	for bad: Array in [
+		[0, PackedFloat64Array([1, 2]), PackedFloat64Array()], [9, nodes, PackedFloat64Array()], [-1, nodes, PackedFloat64Array()],
+		[0, nodes, PackedFloat64Array([0, 5, 0, 1, 1, 0])], [0, nodes, PackedFloat64Array([0, NAN, 0, 1, 1, 0])],
+		[0, nodes, PackedFloat64Array([0, 1.5, 0, 1, 1, 0])], [0, nodes, PackedFloat64Array([0, 1, 0, NAN, 1, 0])]]:
+		_check("net_build_rejects", MechanicalBridge.net_build(bad[0], bad[1], bad[2])[0] < 0, str(bad))
+	_check("net_survives_bad_build", MechanicalBridge.net_step(0, PackedFloat64Array([0, 0, 0, 0]), 1).size() == 14, "slot 0 still runs")
+	_check("net_step_bad_size", MechanicalBridge.net_step(0, PackedFloat64Array([0]), 1).is_empty(), "size 1")
+	_check("net_step_nan", MechanicalBridge.net_step(0, PackedFloat64Array([NAN, 0, 0, 0]), 1).is_empty(), "nan")
+	_check("net_step_ticks", MechanicalBridge.net_step(0, PackedFloat64Array([0, 0, 0, 0]), -1).is_empty(), "-1 ticks")
+	_check("net_empty", MechanicalBridge.net_build(2, PackedFloat64Array(), PackedFloat64Array())[0] == 0, "no machines")
+	var curve: PackedFloat64Array = MechanicalBridge.source_curve(2, 2.0)
+	_check("wheel_curve", curve.size() == 3 and _near(curve[0], 2016.0, 1e-6) and _near(curve[1], 1.25) and _near(curve[2], 630.0, 1e-6), str(curve))
+	_check("wheel_still_water", MechanicalBridge.source_curve(2, 0.0) == PackedFloat64Array([0, 0, 0]), "v=0")
 
 	# ---- dynamic (Variant call_func) path ----
 	var dyn: Variant = MechanicalBridge
-	var d1: Variant = dyn.sample(3, 2, 2.0, true)
-	_check("dynamic_sample_type", typeof(d1) == TYPE_PACKED_FLOAT64_ARRAY, "type=%d" % typeof(d1))
-	_check("dynamic_sample_value", d1.size() == 3 and _near(d1[0], -30.0) and _near(d1[1], 2.0), str(d1))
-	var d2: Variant = dyn.sample(3, 2, 2, true) # int literal accepted for the float parameter
-	_check("dynamic_int_for_float", d2.size() == 3 and _near(d2[1], 2.0), str(d2))
-	var d3: Variant = dyn.sample(0, 0, 1.0, true)
-	_check("dynamic_invalid_empty", typeof(d3) == TYPE_PACKED_FLOAT64_ARRAY and d3.is_empty(), str(d3))
-	_check("dynamic_is_stalled", dyn.is_stalled(2, 0, 100.0, true) == true, "dyn stalled")
+	var d1: Variant = dyn.net_build(3, nodes, PackedFloat64Array([0, 1, 0, -0.5, 0.95, 0.0]))
+	_check("dynamic_net_build", d1 == PackedInt32Array([0, 1, 0, 0, 0, 0]), str(d1))
+	var d2: Variant = dyn.net_step(3, PackedFloat64Array([1, 0, 0, 38]), 1200)
+	_check("dynamic_net_step", typeof(d2) == TYPE_PACKED_FLOAT64_ARRAY and d2.size() == 14 and _near(d2[4], 20.0, 1e-6), str(d2))
+	_check("dynamic_int_for_float", _near(dyn.source_curve(2, 2)[1], 1.25), "int accepted for float")
 	_check("dynamic_tick_hz", dyn.tick_hz() == 60, "dyn hz")
-
-	# ---- validate_network ----
-	var ok_net: PackedInt32Array = MechanicalBridge.validate_network(PackedInt32Array([0, 1, 2, 2, 1, 3]))
-	_check("network_valid", ok_net == PackedInt32Array([0, 2, 2, -1]), str(ok_net))
-	var counts: PackedInt32Array = ok_net
-	var from_net: PackedFloat64Array = MechanicalBridge.sample(counts[1], counts[2], 2.0, true)
-	_check("network_feeds_sample", from_net.size() == 3 and _near(from_net[0], -30.0), str(from_net))
-	var net_cases: Array[Array] = [
-		[[], -11, -1], [[0, 3], -11, -1], [[0, 1, 9, 3], -10, 2], [[0, 1, 3, 3], -14, 2],
-		[[0, 0, 1, 3], -14, 1], [[1, 1, 3], -12, 0], [[0, 1, 1], -13, 2],
-		[[0, 1, 2, 1, 3], -15, 2], [[0, 2, 2, 1, 3], -16, 1], [[0, 3, 3], -14, 1],
-	]
-	for i: int in range(net_cases.size()):
-		var nc: Array = net_cases[i]
-		var kinds: PackedInt32Array = PackedInt32Array(nc[0])
-		var r: PackedInt32Array = MechanicalBridge.validate_network(kinds)
-		_check("network_invalid_%d" % i, r.size() == 4 and r[0] == nc[1] and r[1] == 0 and r[2] == 0 and r[3] == nc[2], "%s -> %s" % [str(nc[0]), str(r)])
-	var huge: PackedInt32Array = PackedInt32Array()
-	huge.resize(300)
-	var rh: PackedInt32Array = MechanicalBridge.validate_network(huge)
-	_check("network_too_large", rh.size() == 4 and rh[0] == -11, str(rh))
 
 	# ---- crusher: fixed tick progress ----
 	var st0: PackedInt64Array = MechanicalBridge.crusher_initial_state()
@@ -152,12 +121,6 @@ func _init() -> void:
 	_check("dynamic_crusher_step", typeof(dyn_step) == TYPE_PACKED_INT64_ARRAY and dyn_step == full, str(dyn_step))
 	var dyn_init: Variant = dyn.crusher_initial_state()
 	_check("dynamic_crusher_initial", typeof(dyn_init) == TYPE_PACKED_INT64_ARRAY and dyn_init == st0, str(dyn_init))
-
-	# ---- pipeline: network -> sample -> crusher ----
-	var chain: PackedInt32Array = MechanicalBridge.validate_network(PackedInt32Array([0, 1, 2, 2, 1, 3]))
-	var out: PackedFloat64Array = MechanicalBridge.sample(chain[1], chain[2], 1.0, true)
-	var piped: PackedInt64Array = MechanicalBridge.crusher_step(st0, out[0], 480)
-	_check("pipeline_one_pair_480_ticks_one_ore", _state(piped, 480, 0, 1, 0), str(piped))
 
 	print("PROBE RESULT checks=%d failures=%d" % [_checks, _failures])
 	quit(0 if _failures == 0 else 1)

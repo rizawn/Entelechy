@@ -8,6 +8,7 @@ uniform float wind = 1.0;
 uniform float backlight = 0.55;
 // Far trees only: hide the ones standing on a chunk that has its real trees loaded.
 uniform bool far_trees = false;
+global uniform float tree_end;
 uniform sampler2D loaded_mask : filter_nearest, repeat_enable;
 uniform vec4 mask_info = vec4(32.0, 32.0, 0.0, 0.0); // cell size, mask width
 
@@ -27,6 +28,9 @@ void vertex() {
 		if (texture(loaded_mask, (cell + 0.5) / mask_info.y).r > 0.5) {
 			VERTEX = vec3(0.0, -1.0e5, 0.0);
 		}
+		// Each tree shrinks away at its own distance: no edge of the forest to be seen.
+		float gone = tree_end * mix(0.55, 0.95, fract(rnd * 7.13));
+		VERTEX *= 1.0 - smoothstep(gone, gone + tree_end * 0.05, distance(origin, CAMERA_POSITION_WORLD));
 	}
 }
 

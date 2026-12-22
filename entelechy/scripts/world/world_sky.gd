@@ -13,7 +13,7 @@ var _water: MeshInstance3D = null
 var _water_y: float = 0.0
 
 
-func setup(water_level: float) -> void:
+func setup(water_level: float, river: Vector3 = Vector3.ZERO) -> void:
 	sun.name = "Sun"
 	sun.rotation_degrees = Vector3(SUN_PITCH, SUN_YAW, 0.0)
 	sun.light_color = Color(1.0, 0.945, 0.86)
@@ -61,15 +61,16 @@ func setup(water_level: float) -> void:
 	add_child(we)
 	WorldAssets.ground_material().set_shader_parameter("water_level", water_level)
 	if water_level > -1000.0:
-		_make_water(water_level)
+		_make_water(water_level, river)
 	apply_settings()
 
 
-func _make_water(y: float) -> void:
+func _make_water(y: float, river: Vector3) -> void:
 	_water_y = y
 	var m: ShaderMaterial = ShaderMaterial.new()
 	m.shader = load("res://visuals/shaders/water.gdshader")
 	m.set_shader_parameter("ripple", WorldAssets.noise_texture(true, 0.03))
+	m.set_shader_parameter("river", river)
 	var plane: PlaneMesh = PlaneMesh.new()
 	plane.size = Vector2(2.0, 2.0)
 	plane.subdivide_width = 24

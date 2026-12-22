@@ -1,30 +1,35 @@
-// mechanical_bridge.cpp - GDExtension bridge for the C17 mechanics core (milestone 0.1.5).
+// mechanical_bridge.cpp - GDExtension bridge for the C17 mechanics core.
 //
 // Registers one abstract, static-only class `MechanicalBridge` through the raw
-// GDExtension C interface (godot-cpp is not available locally). All maths lives
-// in genesis/mechanics.h; this file only converts Variants and forwards.
+// GDExtension C interface (godot-cpp is not available locally). All maths lives in core/;
+// this file only converts Variants and forwards.
 //
-// API (all static; see core/include/genesis/mechanics.h for units and model):
+// API (all static; see genesis/network.h and genesis/mechanics.h for units and model):
 //
-//   MechanicalBridge.sample(shafts: int, gears: int, load: float, driven: bool)
-//       -> PackedFloat64Array [signed rpm, torque N*m, power W]; EMPTY on invalid input.
-//   MechanicalBridge.is_stalled(shafts, gears, load, driven) -> bool
-//       true only for a valid, driven chain the crank cannot turn. False on invalid input.
-//   MechanicalBridge.validate_network(kinds: PackedInt32Array)
-//       -> PackedInt32Array [status, shafts, gears, error_index]  (always 4 elements)
-//       kinds: 0 crank, 1 shaft, 2 gear, 3 crusher. status 0 = OK, else a negative mech_status.
-//   MechanicalBridge.crusher_initial_state() -> PackedInt64Array [tick, progress, completed, stalled_ticks]
-//   MechanicalBridge.crusher_step(state: PackedInt64Array, rpm: float, ticks: int)
+//   net_build(slot: int, nodes: PackedFloat64Array, edges: PackedFloat64Array)
+//       -> PackedInt32Array [status, networks, then per node: network id, node status]
+//       slot 0..3 selects one of four independent simulations (the game uses 0).
+//       nodes, 6 per node: inertia, friction, drag, source kind, speed, angle
+//       edges, 6 per edge: a, b, kind, ratio, efficiency, capacity
+//   net_step(slot: int, inputs: PackedFloat64Array, ticks: int) -> PackedFloat64Array
+//       inputs, 2 per node: source input, load torque
+//       result, 7 per node: speed, angle, torque, demand, source torque, stalled, slipping;
+//       EMPTY when the slot was never built or the inputs are invalid.
+//   source_curve(kind: int, input: float) -> PackedFloat64Array [stall N*m, free rad/s, peak W]
+//   crusher_initial_state() -> PackedInt64Array [tick, progress, completed, stalled_ticks]
+//   crusher_step(state: PackedInt64Array, rpm: float, ticks: int)
 //       -> PackedInt64Array (new state); EMPTY on invalid state / rpm / ticks. Input is never modified.
-//   MechanicalBridge.tick_hz() -> int          fixed simulation rate (60)
-//   MechanicalBridge.crush_full() -> int       progress units per ore piece
+//   tick_hz() -> int          fixed simulation rate (60)
+//   crush_full() -> int       progress units per piece
 #include <cstddef>
 #include <cstdint>
+#include <new>
 
 #include "gdextension_interface.h"
 
 extern "C" {
 #include "genesis/mechanics.h"
+#include "genesis/network.h"
 }
 
 namespace {
@@ -61,15 +66,13 @@ struct Api {
     GDExtensionInterfaceVariantGetPtrConstructor get_constructor = nullptr;
     GDExtensionInterfaceVariantGetPtrBuiltinMethod get_builtin_method = nullptr;
     GDExtensionInterfacePackedFloat64ArrayOperatorIndex f64_index = nullptr;
-    GDExtensionInterfacePackedInt32ArrayOperatorIndexConst i32_index_const = nullptr;
+    GDExtensionInterfacePackedFloat64ArrayOperatorIndexConst f64_index_const = nullptr;
     GDExtensionInterfacePackedInt32ArrayOperatorIndex i32_index = nullptr;
     GDExtensionInterfacePackedInt64ArrayOperatorIndexConst i64_index_const = nullptr;
     GDExtensionInterfacePackedInt64ArrayOperatorIndex i64_index = nullptr;
     GDExtensionVariantFromTypeConstructorFunc int_to_variant = nullptr;
-    GDExtensionVariantFromTypeConstructorFunc bool_to_variant = nullptr;
     GDExtensionTypeFromVariantConstructorFunc variant_to_int = nullptr;
     GDExtensionTypeFromVariantConstructorFunc variant_to_float = nullptr;
-    GDExtensionTypeFromVariantConstructorFunc variant_to_bool = nullptr;
 };
 
 Api g_api;
@@ -79,8 +82,8 @@ PackedOps g_i64;
 GDExtensionClassLibraryPtr g_library = nullptr;
 
 Opaque8 g_class_name, g_parent_name, g_empty_name, g_empty_string;
-Opaque8 g_n_shafts, g_n_gears, g_n_load, g_n_driven, g_n_kinds, g_n_state, g_n_rpm, g_n_ticks;
-Opaque8 g_m_sample, g_m_stalled, g_m_validate, g_m_initial, g_m_step, g_m_hz, g_m_full;
+Opaque8 g_n_slot, g_n_nodes, g_n_edges, g_n_inputs, g_n_kind, g_n_input, g_n_state, g_n_rpm, g_n_ticks;
+Opaque8 g_m_build, g_m_net_step, g_m_curve, g_m_initial, g_m_step, g_m_hz, g_m_full;
 
 // ---- Packed array helpers ---------------------------------------------------
 
@@ -113,48 +116,133 @@ bool packed_make(const PackedOps &ops, void *out, int64_t count)
 
 // ---- Core adapters (shared by the call and ptrcall paths) --------------------
 
-void fill_sample(void *out, int64_t shafts, int64_t gears, double load, bool driven)
+constexpr int64_t kSlots = 4;
+constexpr int64_t kNodeStride = 6, kEdgeStride = 6, kInputStride = 2, kOutStride = 7;
+
+// One simulation with the buffers a call needs; allocated on first use, freed at shutdown.
+struct Slot {
+    mech_net net;
+    mech_node_def nodes[MECH_NET_MAX_NODES];
+    mech_edge_def edges[MECH_NET_MAX_EDGES];
+    double source[MECH_NET_MAX_NODES], load[MECH_NET_MAX_NODES];
+    bool built;
+};
+Slot *g_slots[kSlots] = {};
+
+// A double that must be a small whole number (indices and enums travel as floats).
+bool to_index(double v, int32_t *out)
 {
-    mech_sample s;
-    if (mech_sample_chain(shafts, gears, load, driven, &s) != MECH_OK) {
-        g_f64.ctor(out, nullptr); // empty array = invalid input
+    if (!(v >= 0.0 && v <= 1e6)) {
+        return false;
+    }
+    *out = static_cast<int32_t>(v);
+    return static_cast<double>(*out) == v;
+}
+
+mech_net_status build_slot(int64_t slot, const void *nodes, const void *edges)
+{
+    if (slot < 0 || slot >= kSlots) {
+        return MECH_NET_ERR_SIZE;
+    }
+    const int64_t nv = packed_size(g_f64, nodes), ev = packed_size(g_f64, edges);
+    const int64_t nc = nv / kNodeStride, ec = ev / kEdgeStride;
+    if (nv % kNodeStride != 0 || ev % kEdgeStride != 0 || nc > MECH_NET_MAX_NODES ||
+        ec > MECH_NET_MAX_EDGES) {
+        return MECH_NET_ERR_SIZE;
+    }
+    if (g_slots[slot] == nullptr) {
+        g_slots[slot] = new (std::nothrow) Slot{};
+        if (g_slots[slot] == nullptr) {
+            return MECH_NET_ERR_NULL;
+        }
+    }
+    Slot &s = *g_slots[slot];
+    const double *n = nc > 0 ? g_api.f64_index_const(nodes, 0) : nullptr;
+    for (int64_t i = 0; i < nc; ++i, n += kNodeStride) {
+        mech_node_def &d = s.nodes[i];
+        d = {n[0], n[1], n[2], 0, n[4], n[5]};
+        if (!to_index(n[3], &d.source)) {
+            return MECH_NET_ERR_NODE;
+        }
+    }
+    const double *e = ec > 0 ? g_api.f64_index_const(edges, 0) : nullptr;
+    for (int64_t i = 0; i < ec; ++i, e += kEdgeStride) {
+        mech_edge_def &d = s.edges[i];
+        d = {0, 0, 0, e[3], e[4], e[5]};
+        if (!to_index(e[0], &d.a) || !to_index(e[1], &d.b) || !to_index(e[2], &d.kind)) {
+            return MECH_NET_ERR_EDGE;
+        }
+    }
+    const mech_net_status st = mech_net_build(&s.net, s.nodes, static_cast<int32_t>(nc),
+                                              s.edges, static_cast<int32_t>(ec));
+    s.built = s.built || st == MECH_NET_OK;
+    return st;
+}
+
+void fill_build(void *out, int64_t slot, const void *nodes, const void *edges)
+{
+    const mech_net_status st = build_slot(slot, nodes, edges);
+    const mech_net *net = st == MECH_NET_OK ? &g_slots[slot]->net : nullptr;
+    const int64_t count = net ? net->node_count : 0;
+    if (!packed_make(g_i32, out, 2 + 2 * count)) {
         return;
+    }
+    int32_t *w = g_api.i32_index(out, 0);
+    w[0] = static_cast<int32_t>(st);
+    w[1] = net ? net->net_count : 0;
+    for (int64_t i = 0; i < count; ++i) {
+        w[2 + 2 * i] = net->net_of[i];
+        w[3 + 2 * i] = net->status[i];
+    }
+}
+
+void fill_net_step(void *out, int64_t slot, const void *inputs, int64_t ticks)
+{
+    Slot *s = slot >= 0 && slot < kSlots ? g_slots[slot] : nullptr;
+    const int64_t count = s ? s->net.node_count : 0;
+    if (s == nullptr || !s->built || packed_size(g_f64, inputs) != count * kInputStride ||
+        ticks < 0 || ticks > MECH_NET_MAX_TICKS) {
+        g_f64.ctor(out, nullptr);
+        return;
+    }
+    const double *in = count > 0 ? g_api.f64_index_const(inputs, 0) : nullptr;
+    for (int64_t i = 0; i < count; ++i) {
+        s->source[i] = in[2 * i];
+        s->load[i] = in[2 * i + 1];
+    }
+    if (mech_net_step(&s->net, s->source, s->load, static_cast<int32_t>(ticks)) != MECH_NET_OK) {
+        g_f64.ctor(out, nullptr);
+        return;
+    }
+    if (!packed_make(g_f64, out, count * kOutStride) || count == 0) {
+        return;
+    }
+    double *w = g_api.f64_index(out, 0);
+    for (int64_t i = 0; i < count; ++i, w += kOutStride) {
+        const mech_node_out &o = s->net.out[i];
+        w[0] = o.omega;
+        w[1] = o.angle;
+        w[2] = o.torque;
+        w[3] = o.demand;
+        w[4] = o.source_torque;
+        w[5] = o.stalled;
+        w[6] = o.slipping;
+    }
+}
+
+void fill_curve(void *out, int64_t kind, double input)
+{
+    double v[3] = {0.0, 0.0, 0.0};
+    if (kind >= MECH_SOURCE_NONE && kind <= MECH_SOURCE_WHEEL && input >= -MECH_MAX_FLOW_M_S &&
+        input <= MECH_MAX_FLOW_M_S) {
+        mech_source_curve(static_cast<int32_t>(kind), input, &v[0], &v[1], &v[2]);
     }
     if (!packed_make(g_f64, out, 3)) {
         return;
     }
-    *g_api.f64_index(out, 0) = s.rpm;
-    *g_api.f64_index(out, 1) = s.torque_nm;
-    *g_api.f64_index(out, 2) = s.power_w;
-}
-
-bool core_stalled(int64_t shafts, int64_t gears, double load, bool driven)
-{
-    mech_sample s;
-    return mech_sample_chain(shafts, gears, load, driven, &s) == MECH_OK && s.stalled;
-}
-
-void fill_validate(void *out, const void *kinds_arr)
-{
-    int32_t kinds[MECH_MAX_NETWORK_NODES];
-    const int64_t size = packed_size(g_i32, kinds_arr);
-    mech_network_info info{0, 0, -1};
-    mech_status status;
-    if (size > MECH_MAX_NETWORK_NODES) {
-        status = MECH_ERR_NODE_COUNT;
-    } else {
-        for (int64_t i = 0; i < size; ++i) {
-            kinds[i] = *g_api.i32_index_const(kinds_arr, i);
-        }
-        status = mech_validate_network(kinds, size, &info);
+    for (int i = 0; i < 3; ++i) {
+        *g_api.f64_index(out, i) = v[i];
     }
-    if (!packed_make(g_i32, out, 4)) {
-        return;
-    }
-    *g_api.i32_index(out, 0) = static_cast<int32_t>(status);
-    *g_api.i32_index(out, 1) = info.shafts;
-    *g_api.i32_index(out, 2) = info.gears;
-    *g_api.i32_index(out, 3) = info.error_index;
 }
 
 void write_state(void *out, const mech_crusher &c)
@@ -234,13 +322,6 @@ double v_float(GDExtensionConstVariantPtr v)
     return out;
 }
 
-bool v_bool(GDExtensionConstVariantPtr v)
-{
-    uint8_t out = 0;
-    g_api.variant_to_bool(&out, const_cast<void *>(v));
-    return out != 0;
-}
-
 // Owns a packed array decoded from a Variant for the duration of one call.
 struct PackedArg {
     const PackedOps &ops;
@@ -266,42 +347,45 @@ void return_packed(const PackedOps &ops, GDExtensionVariantPtr ret, Fill fill)
 
 constexpr GDExtensionVariantType T_INT = GDEXTENSION_VARIANT_TYPE_INT;
 constexpr GDExtensionVariantType T_FLOAT = GDEXTENSION_VARIANT_TYPE_FLOAT;
-constexpr GDExtensionVariantType T_BOOL = GDEXTENSION_VARIANT_TYPE_BOOL;
 
 // ---- Dynamic (Variant) trampolines -------------------------------------------
 
-void call_sample(void *, GDExtensionClassInstancePtr, const GDExtensionConstVariantPtr *a,
-                 GDExtensionInt n, GDExtensionVariantPtr ret, GDExtensionCallError *err)
+constexpr GDExtensionVariantType T_F64 = GDEXTENSION_VARIANT_TYPE_PACKED_FLOAT64_ARRAY;
+
+void call_build(void *, GDExtensionClassInstancePtr, const GDExtensionConstVariantPtr *a,
+                GDExtensionInt n, GDExtensionVariantPtr ret, GDExtensionCallError *err)
 {
-    static const GDExtensionVariantType t[4] = {T_INT, T_INT, T_FLOAT, T_BOOL};
-    if (!check_args(a, n, t, 4, err)) {
+    static const GDExtensionVariantType t[3] = {T_INT, T_F64, T_F64};
+    if (!check_args(a, n, t, 3, err)) {
         return;
     }
-    return_packed(g_f64, ret, [&](void *out) {
-        fill_sample(out, v_int(a[0]), v_int(a[1]), v_float(a[2]), v_bool(a[3]));
+    PackedArg nodes(g_f64, a[1]), edges(g_f64, a[2]);
+    return_packed(g_i32, ret, [&](void *out) {
+        fill_build(out, v_int(a[0]), &nodes.storage, &edges.storage);
     });
 }
 
-void call_is_stalled(void *, GDExtensionClassInstancePtr, const GDExtensionConstVariantPtr *a,
-                     GDExtensionInt n, GDExtensionVariantPtr ret, GDExtensionCallError *err)
-{
-    static const GDExtensionVariantType t[4] = {T_INT, T_INT, T_FLOAT, T_BOOL};
-    if (!check_args(a, n, t, 4, err)) {
-        return;
-    }
-    const uint8_t r = core_stalled(v_int(a[0]), v_int(a[1]), v_float(a[2]), v_bool(a[3])) ? 1 : 0;
-    g_api.bool_to_variant(ret, const_cast<uint8_t *>(&r));
-}
-
-void call_validate(void *, GDExtensionClassInstancePtr, const GDExtensionConstVariantPtr *a,
+void call_net_step(void *, GDExtensionClassInstancePtr, const GDExtensionConstVariantPtr *a,
                    GDExtensionInt n, GDExtensionVariantPtr ret, GDExtensionCallError *err)
 {
-    static const GDExtensionVariantType t[1] = {GDEXTENSION_VARIANT_TYPE_PACKED_INT32_ARRAY};
-    if (!check_args(a, n, t, 1, err)) {
+    static const GDExtensionVariantType t[3] = {T_INT, T_F64, T_INT};
+    if (!check_args(a, n, t, 3, err)) {
         return;
     }
-    PackedArg kinds(g_i32, a[0]);
-    return_packed(g_i32, ret, [&](void *out) { fill_validate(out, &kinds.storage); });
+    PackedArg inputs(g_f64, a[1]);
+    return_packed(g_f64, ret, [&](void *out) {
+        fill_net_step(out, v_int(a[0]), &inputs.storage, v_int(a[2]));
+    });
+}
+
+void call_curve(void *, GDExtensionClassInstancePtr, const GDExtensionConstVariantPtr *a,
+                GDExtensionInt n, GDExtensionVariantPtr ret, GDExtensionCallError *err)
+{
+    static const GDExtensionVariantType t[2] = {T_INT, T_FLOAT};
+    if (!check_args(a, n, t, 2, err)) {
+        return;
+    }
+    return_packed(g_f64, ret, [&](void *out) { fill_curve(out, v_int(a[0]), v_float(a[1])); });
 }
 
 void call_initial(void *, GDExtensionClassInstancePtr, const GDExtensionConstVariantPtr *a,
@@ -355,26 +439,22 @@ T arg_as(const GDExtensionConstTypePtr *a, int i)
     return *static_cast<const T *>(a[i]);
 }
 
-void ptr_sample(void *, GDExtensionClassInstancePtr, const GDExtensionConstTypePtr *a,
-                GDExtensionTypePtr ret)
+void ptr_build(void *, GDExtensionClassInstancePtr, const GDExtensionConstTypePtr *a,
+               GDExtensionTypePtr ret)
 {
-    fill_sample(ret, arg_as<int64_t>(a, 0), arg_as<int64_t>(a, 1), arg_as<double>(a, 2),
-                arg_as<uint8_t>(a, 3) != 0);
+    fill_build(ret, arg_as<int64_t>(a, 0), a[1], a[2]);
 }
 
-void ptr_is_stalled(void *, GDExtensionClassInstancePtr, const GDExtensionConstTypePtr *a,
-                    GDExtensionTypePtr ret)
-{
-    *static_cast<uint8_t *>(ret) = core_stalled(arg_as<int64_t>(a, 0), arg_as<int64_t>(a, 1),
-                                                arg_as<double>(a, 2), arg_as<uint8_t>(a, 3) != 0)
-                                       ? 1
-                                       : 0;
-}
-
-void ptr_validate(void *, GDExtensionClassInstancePtr, const GDExtensionConstTypePtr *a,
+void ptr_net_step(void *, GDExtensionClassInstancePtr, const GDExtensionConstTypePtr *a,
                   GDExtensionTypePtr ret)
 {
-    fill_validate(ret, a[0]);
+    fill_net_step(ret, arg_as<int64_t>(a, 0), a[1], arg_as<int64_t>(a, 2));
+}
+
+void ptr_curve(void *, GDExtensionClassInstancePtr, const GDExtensionConstTypePtr *a,
+               GDExtensionTypePtr ret)
+{
+    fill_curve(ret, arg_as<int64_t>(a, 0), arg_as<double>(a, 1));
 }
 
 void ptr_initial(void *, GDExtensionClassInstancePtr, const GDExtensionConstTypePtr *,
@@ -458,22 +538,23 @@ void register_all()
     info.get_virtual_func = get_virtual;
     g_api.register_class(g_library, &g_class_name, &g_parent_name, &info);
 
-    GDExtensionPropertyInfo chain[4] = {make_info(T_INT, &g_n_shafts), make_info(T_INT, &g_n_gears),
-                                        make_info(T_FLOAT, &g_n_load), make_info(T_BOOL, &g_n_driven)};
-    GDExtensionClassMethodArgumentMetadata chain_meta[4] = {M_I64, M_I64, M_F64, M_NONE};
-    GDExtensionPropertyInfo kinds[1] = {
-        make_info(GDEXTENSION_VARIANT_TYPE_PACKED_INT32_ARRAY, &g_n_kinds)};
-    GDExtensionClassMethodArgumentMetadata kinds_meta[1] = {M_NONE};
+    GDExtensionPropertyInfo build[3] = {make_info(T_INT, &g_n_slot), make_info(T_F64, &g_n_nodes),
+                                        make_info(T_F64, &g_n_edges)};
+    GDExtensionClassMethodArgumentMetadata build_meta[3] = {M_I64, M_NONE, M_NONE};
+    GDExtensionPropertyInfo run[3] = {make_info(T_INT, &g_n_slot), make_info(T_F64, &g_n_inputs),
+                                      make_info(T_INT, &g_n_ticks)};
+    GDExtensionClassMethodArgumentMetadata run_meta[3] = {M_I64, M_NONE, M_I64};
+    GDExtensionPropertyInfo curve[2] = {make_info(T_INT, &g_n_kind), make_info(T_FLOAT, &g_n_input)};
+    GDExtensionClassMethodArgumentMetadata curve_meta[2] = {M_I64, M_F64};
     GDExtensionPropertyInfo step[3] = {
         make_info(GDEXTENSION_VARIANT_TYPE_PACKED_INT64_ARRAY, &g_n_state),
         make_info(T_FLOAT, &g_n_rpm), make_info(T_INT, &g_n_ticks)};
     GDExtensionClassMethodArgumentMetadata step_meta[3] = {M_NONE, M_F64, M_I64};
 
-    reg(&g_m_sample, call_sample, ptr_sample, GDEXTENSION_VARIANT_TYPE_PACKED_FLOAT64_ARRAY,
-        M_NONE, chain, chain_meta, 4);
-    reg(&g_m_stalled, call_is_stalled, ptr_is_stalled, T_BOOL, M_NONE, chain, chain_meta, 4);
-    reg(&g_m_validate, call_validate, ptr_validate, GDEXTENSION_VARIANT_TYPE_PACKED_INT32_ARRAY,
-        M_NONE, kinds, kinds_meta, 1);
+    reg(&g_m_build, call_build, ptr_build, GDEXTENSION_VARIANT_TYPE_PACKED_INT32_ARRAY, M_NONE,
+        build, build_meta, 3);
+    reg(&g_m_net_step, call_net_step, ptr_net_step, T_F64, M_NONE, run, run_meta, 3);
+    reg(&g_m_curve, call_curve, ptr_curve, T_F64, M_NONE, curve, curve_meta, 2);
     reg(&g_m_initial, call_initial, ptr_initial, GDEXTENSION_VARIANT_TYPE_PACKED_INT64_ARRAY,
         M_NONE, nullptr, nullptr, 0);
     reg(&g_m_step, call_step, ptr_step, GDEXTENSION_VARIANT_TYPE_PACKED_INT64_ARRAY, M_NONE, step,
@@ -493,6 +574,10 @@ void on_deinitialize(void *, GDExtensionInitializationLevel level)
 {
     if (level == GDEXTENSION_INITIALIZATION_SCENE) {
         g_api.unregister_class(g_library, &g_class_name);
+        for (Slot *&s : g_slots) {
+            delete s;
+            s = nullptr;
+        }
         GDExtensionPtrDestructor destroy_string = g_api.get_destructor(GDEXTENSION_VARIANT_TYPE_STRING);
         if (destroy_string != nullptr) {
             destroy_string(&g_empty_string);
@@ -542,8 +627,8 @@ extern "C" __declspec(dllexport) GDExtensionBool mechanical_bridge_init(
     g_api.get_constructor = proc<GDExtensionInterfaceVariantGetPtrConstructor>(get_proc, "variant_get_ptr_constructor");
     g_api.get_builtin_method = proc<GDExtensionInterfaceVariantGetPtrBuiltinMethod>(get_proc, "variant_get_ptr_builtin_method");
     g_api.f64_index = proc<GDExtensionInterfacePackedFloat64ArrayOperatorIndex>(get_proc, "packed_float64_array_operator_index");
+    g_api.f64_index_const = proc<GDExtensionInterfacePackedFloat64ArrayOperatorIndexConst>(get_proc, "packed_float64_array_operator_index_const");
     g_api.i32_index = proc<GDExtensionInterfacePackedInt32ArrayOperatorIndex>(get_proc, "packed_int32_array_operator_index");
-    g_api.i32_index_const = proc<GDExtensionInterfacePackedInt32ArrayOperatorIndexConst>(get_proc, "packed_int32_array_operator_index_const");
     g_api.i64_index = proc<GDExtensionInterfacePackedInt64ArrayOperatorIndex>(get_proc, "packed_int64_array_operator_index");
     g_api.i64_index_const = proc<GDExtensionInterfacePackedInt64ArrayOperatorIndexConst>(get_proc, "packed_int64_array_operator_index_const");
     auto get_from = proc<GDExtensionInterfaceGetVariantFromTypeConstructor>(get_proc, "get_variant_from_type_constructor");
@@ -552,18 +637,16 @@ extern "C" __declspec(dllexport) GDExtensionBool mechanical_bridge_init(
     if (!g_api.string_name_new || !g_api.string_new || !g_api.register_class ||
         !g_api.register_method || !g_api.unregister_class || !g_api.variant_get_type ||
         !g_api.get_destructor || !g_api.get_constructor || !g_api.get_builtin_method ||
-        !g_api.f64_index || !g_api.i32_index || !g_api.i32_index_const || !g_api.i64_index ||
+        !g_api.f64_index || !g_api.i32_index || !g_api.f64_index_const || !g_api.i64_index ||
         !g_api.i64_index_const || !get_from || !get_to) {
         return 0;
     }
 
     g_api.int_to_variant = get_from(GDEXTENSION_VARIANT_TYPE_INT);
-    g_api.bool_to_variant = get_from(GDEXTENSION_VARIANT_TYPE_BOOL);
     g_api.variant_to_int = get_to(GDEXTENSION_VARIANT_TYPE_INT);
     g_api.variant_to_float = get_to(GDEXTENSION_VARIANT_TYPE_FLOAT);
-    g_api.variant_to_bool = get_to(GDEXTENSION_VARIANT_TYPE_BOOL);
-    if (!g_api.int_to_variant || !g_api.bool_to_variant || !g_api.variant_to_int ||
-        !g_api.variant_to_float || !g_api.variant_to_bool) {
+    if (!g_api.int_to_variant || !g_api.variant_to_int ||
+        !g_api.variant_to_float) {
         return 0;
     }
 
@@ -579,10 +662,10 @@ extern "C" __declspec(dllexport) GDExtensionBool mechanical_bridge_init(
     struct Name { Opaque8 *slot; const char *text; };
     const Name names[] = {
         {&g_class_name, "MechanicalBridge"}, {&g_parent_name, "Object"}, {&g_empty_name, ""},
-        {&g_n_shafts, "shafts"}, {&g_n_gears, "gears"}, {&g_n_load, "load"},
-        {&g_n_driven, "driven"}, {&g_n_kinds, "kinds"}, {&g_n_state, "state"},
+        {&g_n_slot, "slot"}, {&g_n_nodes, "nodes"}, {&g_n_edges, "edges"}, {&g_n_inputs, "inputs"},
+        {&g_n_kind, "kind"}, {&g_n_input, "input"}, {&g_n_state, "state"},
         {&g_n_rpm, "rpm"}, {&g_n_ticks, "ticks"},
-        {&g_m_sample, "sample"}, {&g_m_stalled, "is_stalled"}, {&g_m_validate, "validate_network"},
+        {&g_m_build, "net_build"}, {&g_m_net_step, "net_step"}, {&g_m_curve, "source_curve"},
         {&g_m_initial, "crusher_initial_state"}, {&g_m_step, "crusher_step"},
         {&g_m_hz, "tick_hz"}, {&g_m_full, "crush_full"},
     };

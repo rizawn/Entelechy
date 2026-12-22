@@ -58,7 +58,19 @@ func _run() -> void:
 func _api_checks() -> void:
 	_ok("api.extends_refcounted", mv is RefCounted)
 	_ok("api.methods", mv.has_method("make") and mv.has_method("animate"))
-	_ok("api.kinds_match_atlas", Machines.kinds() == ATLAS_KINDS, str(Machines.kinds()))
+	_ok("api.kinds_match_atlas", Machines.kinds().slice(0, 5) == ATLAS_KINDS, str(Machines.kinds()))
+	for kind: String in ItemDB.placeables():
+		var m: Node3D = mv.make(kind)
+		_ok("api.%s_has_model" % kind, m != null and m.get_child_count() > 0)
+		if m != null:
+			if BuildingDB.turns(kind):
+				var pivots: Array = m.get_meta("spin_pivots", [])
+				var rest: Array = pivots.map(func(p: Node3D) -> Basis: return p.basis)
+				mv.animate(m, 0.7, 0.3)
+				_ok("api.%s_turns" % kind, not pivots.is_empty() and pivots.all(func(p: Node3D) -> bool: return not p.basis.is_equal_approx(rest[pivots.find(p)])))
+			for prop: Dictionary in [{"on": true, "gear": 0}, {"on": false, "gear": 3}]:
+				mv.configure(m, prop)
+			m.free()
 	_ok("api.unknown_kind_null", mv.make("windmill") == null, "push_error expected above")
 	var g := mv.make("gear")
 	_ok("api.alias_gear", g != null and g.get_meta("machine_kind") == "gears")

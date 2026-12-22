@@ -150,7 +150,7 @@ func test_binary_garbage_and_empty_file() -> void:
 
 
 func test_wrong_header_fields() -> void:
-	_write_envelope(PATH, _payload(), {"version": 2})
+	_write_envelope(PATH, _payload(), {"version": SaveManager.VERSION + 1})
 	check(not SaveManager.load_game(PATH)["ok"], "future version refused")
 	_write_envelope(PATH, _payload(), {"format": "something-else"})
 	check(not SaveManager.load_game(PATH)["ok"], "foreign format refused")

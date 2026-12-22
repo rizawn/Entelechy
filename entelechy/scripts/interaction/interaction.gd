@@ -8,6 +8,8 @@ signal state_changed
 ## An action the game accepted: tree, rock, ore, bush, place, remove, feed or collect.
 signal acted(action: String, pos: Vector3)
 signal felled(pos: Vector3)
+## The player opened a storage crate.
+signal crate_opened(cell: Vector2i)
 
 const GATHER_COOLDOWN: float = 0.45
 const REACH_FP: float = 4.5
@@ -37,6 +39,7 @@ var _holding: Vector2i = Vector2i(1 << 30, 1 << 30)
 var _holding_on: bool = false
 var _hl_node: MeshInstance3D = null
 var _ui_hover_fn: Callable = Callable()
+var use: MachineUse = MachineUse.new(self)
 
 
 func setup(s: GameSession, r: CameraRig, c: ChunkManager, b: BuildManager, m: MechSim, ui_hover: Callable) -> void:
@@ -72,13 +75,23 @@ func select_build(kind: String) -> void:
 	if kind == build_kind:
 		cancel_build()
 		return
-	if not BuildingDB.is_kind(kind):
+	if not BuildingDB.is_placeable(kind):
 		return
+	use.belt_from = null
 	build_kind = kind
 	state_changed.emit()
 
 
+## Hotbar slot 0..9; picking the active one puts it away.
+func select_slot(i: int) -> void:
+	if session.hotbar[i] != "":
+		select_build(session.hotbar[i])
+
+
 func cancel_build() -> bool:
+	if use.belt_from != null:
+		use.belt_from = null
+		return true
 	if build_kind == "":
 		return false
 	build_kind = ""
@@ -91,7 +104,10 @@ func toggle_build() -> void:
 	if build_kind != "":
 		cancel_build()
 	else:
-		select_build(BuildingDB.HOTBAR[0])
+		for i in session.hotbar.size():
+			if session.hotbar[i] != "":
+				select_slot(i)
+				return
 
 
 func rotate_build() -> void:
@@ -115,9 +131,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("remove"):
 		remove_hovered()
 	else:
-		for i in BuildingDB.HOTBAR.size():
+		for i in session.hotbar.size():
 			if event.is_action_pressed("hotbar_%d" % (i + 1)):
-				select_build(BuildingDB.HOTBAR[i])
+				select_slot(i)
 				return
 
 
@@ -140,6 +156,9 @@ func _drop_stale_hover() -> void:
 		var cell: Vector2i = hover["cell"]
 		if not session.buildings.has(cell) or String(session.buildings[cell]["kind"]) != String(hover["kind"]):
 			hover = {}
+	elif t == "part":
+		if not session.structures.has(hover["part"]):
+			hover = {}
 	elif t == "resource":
 		var src: Dictionary = chunks.get_resource(String(hover["id"]))
 		if src.is_empty():
@@ -155,6 +174,7 @@ func primary_press() -> void:
 		if r["ok"]:
 			_toast("Placed %s" % BuildingDB.display_name(build_kind), 1)
 			acted.emit("place", build.model_position(_target_cell))
+			state_changed.emit()
 		else:
 			_toast(String(r["reason"]), 2)
 		_hover_dirty = true
@@ -171,10 +191,8 @@ func primary_press() -> void:
 			sim.set_crank_driven(cell, true)
 			if rig.first_person:
 				rig.work_spot = _crank_spot(cell)
-		elif kind == "crusher":
-			_use_crusher(cell)
 		else:
-			_toast("%s has no direct action" % BuildingDB.display_name(kind), 0)
+			use.operate(cell, kind)
 
 
 func release_primary() -> void:
@@ -214,6 +232,14 @@ func remove_hovered() -> void:
 		cell = _target_cell
 	elif String(hover.get("type", "")) == "building":
 		cell = hover["cell"]
+	var part: Variant = hover.get("part")
+	if cell == null and part != null:
+		var pr: Dictionary = build.remove_part(part)
+		_toast("Removed %s" % BuildingDB.display_name(String(pr["kind"])) if pr["ok"] else String(pr["reason"]), 0 if pr["ok"] else 2)
+		if pr["ok"]:
+			hover = {}
+			acted.emit("remove", Vector3(part.x + 0.5, build.base_y(Vector2i(part.x, part.y)), part.y + 0.5))
+		return
 	if cell == null:
 		_toast("Nothing to remove here", 2)
 		return
@@ -243,36 +269,12 @@ func _gather(id: String) -> void:
 		felled.emit(src["pos"])
 	var stored: int = session.inventory.add(String(r["item"]), int(r["amount"]))
 	session.dirty = true
+	session.count_stat("gathered:" + String(r["item"]), stored)
 	if stored < int(r["amount"]):
 		_toast("%s stack is full" % ItemDB.item_name(String(r["item"])), 2)
 	else:
 		_toast("+%d %s" % [stored, ItemDB.item_name(String(r["item"]))], 1)
 	_hover_dirty = true
-
-
-func _use_crusher(cell: Vector2i) -> void:
-	var e: Dictionary = session.crusher_entry(cell)
-	var at: Vector3 = build.model_position(cell)
-	if int(e["output"]) > 0:
-		var n: int = int(e["output"])
-		var stored: int = session.inventory.add("crushed_ore", n)
-		e["output"] = n - stored
-		session.dirty = true
-		if stored > 0:
-			acted.emit("collect", at)
-		_toast("Collected %d crushed ore" % stored if stored > 0 else "Crushed ore stack is full", 1 if stored > 0 else 2)
-		return
-	if int(e["hopper"]) >= GameSession.HOPPER_MAX:
-		_toast("Hopper is full", 2)
-		return
-	if not session.is_creative():
-		if not session.inventory.remove("ore", 1):
-			_toast("You need ore to feed the crusher", 2)
-			return
-	e["hopper"] = int(e["hopper"]) + 1
-	session.dirty = true
-	acted.emit("feed", at)
-	_toast("Fed 1 ore into the crusher", 0)
 
 
 func _toast(text: String, level: int) -> void:
@@ -326,11 +328,15 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 	if use_building:
 		var bp: Vector3 = origin + dir.normalized() * float(bld["t"])
 		if _in_reach(bp, REACH_FP + 1.0 if fp else REACH_ENG):
-			hover = {"type": "building", "cell": bld["cell"], "kind": bld["kind"]}
-			_describe_building(bld["cell"], String(bld["kind"]))
+			if bld.has("part"):
+				hover = {"type": "part", "part": bld["part"], "kind": bld["kind"]}
+				prompt = "%s   [X] remove" % BuildingDB.display_name(bld["kind"])
+			else:
+				hover = {"type": "building", "cell": bld["cell"], "kind": bld["kind"]}
+				_describe_building(bld["cell"], String(bld["kind"]))
 		else:
 			prompt = "Too far away"
-		_highlight_building(null if _holding_on else hover.get("cell", null))
+		_highlight_building(null if _holding_on else hover.get("part", hover.get("cell", null)))
 		_highlight_resource(null)
 		return
 	_highlight_building(null)
@@ -357,7 +363,7 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 
 func _pick_build(origin: Vector3, dir: Vector3, fp: bool) -> void:
 	_highlight_resource(null)
-	var hit: Variant = chunks.raycast_terrain(origin, dir, 200.0)
+	var hit: Variant = _floor_hit(origin, dir)
 	if hit == null:
 		build.hide_preview()
 		_highlight_building(null)
@@ -375,7 +381,7 @@ func _pick_build(origin: Vector3, dir: Vector3, fp: bool) -> void:
 		_place_reason = "Too far away"
 	hover = {"type": "cell", "cell": _target_cell}
 	build.show_preview(build_kind, _target_cell, build_rot, _place_ok)
-	if session.buildings.has(_target_cell):
+	if session.buildings.has(_target_cell) and not BuildingDB.is_structure(build_kind):
 		build.hide_preview() # a red ghost would cover the machine just placed
 		_highlight_building(_target_cell)
 		var kind: String = String(session.buildings[_target_cell]["kind"])
@@ -384,57 +390,48 @@ func _pick_build(origin: Vector3, dir: Vector3, fp: bool) -> void:
 	else:
 		_highlight_building(null)
 		var head: String = "[LMB] Place %s" % BuildingDB.display_name(build_kind) if _place_ok else "Cannot place: %s" % _place_reason
+		if build_kind == "waterwheel" and _place_ok:
+			head += "   (river %.1f m/s here)" % absf(MechSim.wheel_flow(chunks.gen, _target_cell, build_rot))
 		prompt = "%s   [R] rotate (facing %s)   [B/Esc] stop" % [head, BuildingDB.DIR_NAMES[build_rot]]
 
 
+## Where the player aims: the terrain, or a raised floor in front of it.
+func _floor_hit(origin: Vector3, dir: Vector3) -> Variant:
+	var hit: Variant = chunks.raycast_terrain(origin, dir, 200.0)
+	var part: Dictionary = build.raycast_buildings(origin, dir, 60.0)
+	if part.has("part") and (part["part"] as Vector3i).z == 0:
+		var p: Vector3 = origin + dir.normalized() * float(part["t"])
+		if hit == null or p.distance_squared_to(origin) < (hit as Vector3).distance_squared_to(origin):
+			return p + dir.normalized() * 0.01
+	return hit
+
+
 func _describe_building(cell: Vector2i, kind: String) -> void:
-	var lines: Array[String] = []
-	lines.append(String(BuildingDB.INFO[kind]["role"]))
+	inspector = Inspector.describe(session, sim, cell)
+	sim.watch(cell if BuildingDB.turns(kind) else null)
+	if build_kind != "":
+		return
 	var b: Dictionary = session.buildings[cell]
-	lines.append("Facing %s" % BuildingDB.DIR_NAMES[posmod(int(b["rot"]), 4)])
-	var snap: Dictionary = sim.snapshot_for(cell)
-	if snap.is_empty():
-		lines.append("Not part of a crank-to-crusher line")
-	else:
-		lines.append("Line: %s" % _status_text(snap))
-		if snap["status"] == ChainSolver.STATUS_OK and snap["available"]:
-			lines.append("Speed here: %.1f rpm" % float(snap["element_rpm"]))
-			lines.append("Line output: %.1f rpm, %.1f N·m, %.1f W" % [float(snap["rpm"]), float(snap["torque"]), float(snap["power"])])
-			lines.append("Resisting load: %.1f N·m (crusher + load blocks)" % float(snap["load_nm"]))
-			if bool(snap["stalled"]):
-				lines.append("STALLED: the load is too heavy for the crank")
-		elif not snap["available"]:
-			lines.append("Native simulation unavailable, machines cannot run")
-	if kind == "crusher":
-		var e: Dictionary = session.crusher_entry(cell)
-		lines.append("Hopper: %d ore   Output: %d crushed ore" % [int(e["hopper"]), int(e["output"])])
-		if int(e["output"]) >= GameSession.HOPPER_MAX:
-			lines.append("OUTPUT FULL: collect the crushed ore, crushing is paused")
-		var prog: float = sim.crusher_progress(cell)
-		if prog >= 0.0:
-			lines.append("Crushing: %d%%" % int(prog * 100.0))
-		var action: String = "[LMB] Collect output" if int(e["output"]) > 0 else "[LMB] Feed 1 ore"
-		if build_kind == "":
-			prompt = "%s   (%s)" % [action, BuildingDB.display_name(kind)]
-	elif kind == "crank" and build_kind == "":
-		prompt = "Hold [LMB / F] to turn the crank"
-	elif build_kind == "":
-		prompt = BuildingDB.display_name(kind)
-	if build_kind == "":
-		prompt += "   [X] remove"
-	inspector = {"title": "%s  (%d, %d)" % [BuildingDB.display_name(kind), cell.x, cell.y], "lines": lines}
-
-
-func _status_text(snap: Dictionary) -> String:
-	match String(snap["status"]):
-		ChainSolver.STATUS_OK:
-			if not snap["available"]:
-				return "ready, simulation unavailable"
-			return "running" if (bool(snap["driven"]) and not bool(snap["stalled"])) else ("stalled" if bool(snap["stalled"]) else "idle (hold the crank)")
-		ChainSolver.STATUS_INCOMPLETE:
-			return "incomplete. %s" % String(snap["reason"])
+	match kind:
+		"crank":
+			prompt = "Hold [LMB / F] to turn the crank"
+		"crusher", "sawmill":
+			var p: Dictionary = BuildingDB.PROCESS[kind]
+			prompt = "%s   (%s)" % ["[LMB] Collect output" if int(session.crusher_entry(cell)["output"]) > 0
+				else "[LMB] Feed 1 %s" % ItemDB.item_name(p["in"]).to_lower(), BuildingDB.display_name(kind)]
+		"clutch":
+			prompt = "[LMB] %s the clutch" % ("Open" if b.get("on", true) else "Close")
+		"brake":
+			prompt = "[LMB] %s the brake" % ("Release" if b.get("on", false) else "Apply")
+		"gearbox":
+			prompt = "[LMB] Next gear   (now %s)" % BuildingDB.GEARBOX_NAMES[int(b.get("gear", 0))]
+		"pulley":
+			prompt = "[LMB] %s" % ("Hang the belt here" if use.belt_from != null else "Hang or take off a belt")
+		"crate":
+			prompt = "[LMB] Open the crate"
 		_:
-			return "invalid. %s" % String(snap["reason"])
+			prompt = BuildingDB.display_name(kind)
+	prompt += "   [X] remove"
 
 
 # ------------------------------------------------------------------ highlight

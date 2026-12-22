@@ -1,7 +1,7 @@
 cmake_minimum_required(VERSION 3.25)
 project(entelechy_native LANGUAGES C CXX)
 
-# Entelechy native build (milestone 0.1.5): C17 mechanics core, unit tests, and the
+# Entelechy native build : C17 mechanics core, unit tests, and the
 # GDExtension bridge. Scope: core/, native/, tests/unit/. The Godot runtime tests are
 # enabled only when GODOT_EXE points at a Godot 4.7.x console executable.
 
@@ -24,7 +24,7 @@ function(entelechy_strict tgt)
 endfunction()
 
 # ---- C17 core: no Godot headers, no allocation ----
-add_library(genesis_core STATIC core/src/mechanics.c)
+add_library(genesis_core STATIC core/src/mechanics.c core/src/network.c)
 target_include_directories(genesis_core PUBLIC core/include)
 if(NOT MSVC)
   target_link_libraries(genesis_core PUBLIC m)
@@ -35,19 +35,25 @@ entelechy_strict(genesis_core)
 add_executable(test_mechanics tests/unit/test_mechanics.c)
 target_link_libraries(test_mechanics PRIVATE genesis_core)
 entelechy_strict(test_mechanics)
+add_executable(test_network tests/unit/test_network.c)
+target_link_libraries(test_network PRIVATE genesis_core)
+entelechy_strict(test_network)
 
 # ---- GDExtension bridge (C++17 over the raw validated interface header) ----
 add_library(mechanical_bridge SHARED native/src/mechanical_bridge.cpp)
 target_include_directories(mechanical_bridge PRIVATE native/third_party/gdextension)
 target_link_libraries(mechanical_bridge PRIVATE genesis_core)
-set_target_properties(mechanical_bridge PROPERTIES PREFIX "")
+set_target_properties(mechanical_bridge PROPERTIES PREFIX ""
+  LINK_DEPENDS "${CMAKE_SOURCE_DIR}/native/godot/scripts/probe.gd") # restage an edited probe
 entelechy_strict(mechanical_bridge)
 
 enable_testing()
 foreach(cfg Debug Release)
-  add_test(NAME unit_mechanics_${cfg} COMMAND test_mechanics CONFIGURATIONS ${cfg})
-  set_tests_properties(unit_mechanics_${cfg} PROPERTIES
-    PASS_REGULAR_EXPRESSION "SUMMARY: [0-9]+ checks, 0 failed")
+  foreach(unit mechanics network)
+    add_test(NAME unit_${unit}_${cfg} COMMAND test_${unit} CONFIGURATIONS ${cfg})
+    set_tests_properties(unit_${unit}_${cfg} PROPERTIES
+      PASS_REGULAR_EXPRESSION "SUMMARY: [0-9]+ checks, 0 failed")
+  endforeach()
 endforeach()
 
 if(GODOT_EXE)

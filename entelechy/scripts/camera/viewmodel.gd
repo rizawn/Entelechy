@@ -51,6 +51,8 @@ const ACTIONS: Dictionary = {
 		[0.32, Vector3(0.0, 0.10, 0.08), Vector3(22, 0, 0)], [0.5, Vector3.ZERO, Vector3.ZERO]]],
 	"feed": [0.62, [[0.0, Vector3.ZERO, Vector3.ZERO], [0.2, Vector3(-0.10, 0.17, -0.18), Vector3(40, 24, 50)],
 		[0.36, Vector3(-0.10, 0.17, -0.20), Vector3(26, 24, 100)], [0.62, Vector3.ZERO, Vector3.ZERO]]],
+	"operate": [0.55, [[0.0, Vector3.ZERO, Vector3.ZERO], [0.18, Vector3(-0.08, 0.12, -0.20), Vector3(18, 10, 20)],
+		[0.34, Vector3(-0.06, 0.00, -0.12), Vector3(-26, 6, 14)], [0.55, Vector3.ZERO, Vector3.ZERO]]],
 	"collect": [0.6, [[0.0, Vector3.ZERO, Vector3.ZERO], [0.2, Vector3(-0.10, 0.04, -0.22), Vector3(22, 24, -60)],
 		[0.4, Vector3(-0.04, 0.10, -0.02), Vector3(30, 14, -60)], [0.6, Vector3.ZERO, Vector3.ZERO]]],
 }
@@ -186,7 +188,7 @@ func _wanted_tool(what: String = "") -> String:
 		return "hammer"
 	if TOOL_FOR.has(what):
 		return TOOL_FOR[what]
-	if what in ["feed", "collect"] or interaction.is_cranking():
+	if what in ["feed", "collect", "operate"] or interaction.is_cranking():
 		return ""
 	if interaction.build_kind != "":
 		return "hammer"

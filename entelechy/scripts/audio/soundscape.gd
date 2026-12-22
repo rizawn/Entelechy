@@ -6,19 +6,22 @@ extends Node
 const DIR: String = "res://audio/%s.ogg"
 const MACHINE_RANGE: float = 28.0
 const MACHINE_VOICES: int = 10
-const LOOPS: Dictionary = {"crank": "shaft_loop", "shaft": "shaft_loop", "load": "shaft_loop",
-	"gears": "gears_loop", "crusher": "crusher_loop"}
+## Machines with a voice of their own; every other turning part sounds like a shaft.
+const LOOPS: Dictionary = {"gears": "gears_loop", "gearbox": "gears_loop", "junction": "gears_loop",
+	"crusher": "crusher_loop", "sawmill": "saw_loop", "waterwheel": "water_loop", "conveyor": "belt_loop"}
+const RIVER_RANGE: float = 30.0
 ## contact -> [sound, variants, volume dB]
 const CONTACTS: Dictionary = {
 	"tree": ["chop", 3, 0.0], "rock": ["mine", 3, -4.0], "ore": ["mine", 3, -4.0],
 	"bush": ["rustle", 3, -6.0], "place": ["tap", 3, -4.0], "remove": ["tap", 3, -7.0],
-	"feed": ["stones", 3, -4.0], "collect": ["stones", 3, -8.0],
+	"operate": ["tap", 3, -5.0], "feed": ["stones", 3, -4.0], "collect": ["stones", 3, -8.0],
 }
 
 var world: WorldView = null
 
 var _wind: AudioStreamPlayer = null
 var _birds: AudioStreamPlayer = null
+var _stream: AudioStreamPlayer = null
 var _voices: Dictionary = {} # cell -> AudioStreamPlayer3D
 var _clock: float = 0.0
 
@@ -111,15 +114,18 @@ func _process(delta: float) -> void:
 func _machines() -> void:
 	var ear: Vector3 = world.rig.camera.global_position
 	var want: Dictionary = {}
-	for i in world.sim.chains.size():
-		if float(world.sim.snapshots[i]["rpm"]) == 0.0:
-			continue
-		for cell: Vector2i in world.sim.chains[i]["cells"]:
-			if want.size() < MACHINE_VOICES and world.build.nodes.has(cell) \
-					and world.build.model_position(cell).distance_to(ear) < MACHINE_RANGE:
-				var rpm: float = absf(float(world.sim.snapshot_for(cell).get("element_rpm", 0.0)))
-				if rpm > 0.0:
-					want[cell] = rpm
+	var near: Array = []
+	if world.sim.net != null:
+		for cell: Vector2i in world.sim.net.node_of:
+			var rpm: float = absf(world.sim.rpm_of(cell))
+			if rpm > 0.5 and world.build.nodes.has(cell):
+				var away: float = world.build.model_position(cell).distance_to(ear)
+				if away < MACHINE_RANGE:
+					near.append([away, cell, rpm])
+	near.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
+	for n: Array in near.slice(0, MACHINE_VOICES):
+		want[n[1]] = n[2]
+	_river(ear)
 	for cell: Vector2i in _voices.keys():
 		if not want.has(cell):
 			_voices[cell].queue_free()
@@ -128,12 +134,22 @@ func _machines() -> void:
 		if not _voices.has(cell):
 			var kind: String = world.session.buildings[cell]["kind"]
 			var p: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
-			p.stream = _looped(LOOPS[kind])
-			p.volume_db = -5.0 if kind == "crusher" else -11.0
+			p.stream = _looped(LOOPS.get(kind, "shaft_loop"))
+			p.volume_db = -5.0 if BuildingDB.PROCESS.has(kind) else -11.0
 			p.unit_size = 3.0
 			p.max_distance = MACHINE_RANGE + 4.0
 			add_child(p)
 			p.global_position = world.build.model_position(cell) + Vector3.UP * 0.5
 			p.play()
 			_voices[cell] = p
-		_voices[cell].pitch_scale = clampf(want[cell] / 60.0, 0.3, 2.0)
+		var full: float = 9.0 if world.session.buildings[cell]["kind"] == "waterwheel" else 60.0
+		_voices[cell].pitch_scale = clampf(want[cell] / full, 0.3, 2.0)
+
+
+## Running water, as loud as the nearest channel is close.
+func _river(ear: Vector3) -> void:
+	if _stream == null:
+		_stream = _loop("water_loop")
+	var gap: float = world.gen.river_distance(ear.x, ear.z)
+	var gain: float = clampf(1.0 - gap / RIVER_RANGE, 0.0, 1.0) * clampf(1.0 - (ear.y - WorldGen.WATER_Y) / RIVER_RANGE, 0.0, 1.0)
+	_stream.volume_db = linear_to_db(maxf(Settings.volume_ambience * gain * 0.5, 0.0001))

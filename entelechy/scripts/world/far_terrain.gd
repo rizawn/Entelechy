@@ -31,7 +31,6 @@ func setup(cm: ChunkManager) -> void:
 		var mat: ShaderMaterial = WorldAssets.ground_material().duplicate()
 		mat.set_shader_parameter("cut_loaded", true)
 		mat.set_shader_parameter("loaded_mask", tex)
-		mat.set_shader_parameter("canopy", 0.35 if i == 0 else 0.85)
 		mat.set_shader_parameter("mask_info", Vector4(32.0 if i == 0 else float(tile_size(i - 1)), MASK, 0, 0))
 		var trees: ShaderMaterial = tree_mat.duplicate()
 		trees.set_shader_parameter("loaded_mask", tex)
@@ -73,6 +72,11 @@ static func level_count(altitude: float) -> int:
 
 func pending() -> int:
 	return _jobs.size()
+
+
+## Distance up to which far trees are guaranteed to exist; shaders fade them out before it.
+func tree_end() -> float:
+	return maxf(tree_radius * TILE, mini(tree_radius - 2, 2) * tile_size(1))
 
 
 func update(focus: Vector3, altitude: float) -> void:
@@ -133,7 +137,7 @@ static func compute(key: Vector3i, gen: WorldGen, trees: bool, out: Dictionary) 
 	hs.resize(m * m)
 	for iz in m:
 		for ix in m:
-			hs[iz * m + ix] = gen.height(ox + (ix - 1) * step, oz + (iz - 1) * step)
+			hs[iz * m + ix] = gen.height(ox + (ix - 1) * step, oz + (iz - 1) * step, step)
 	var v: PackedVector3Array = PackedVector3Array()
 	var n: PackedVector3Array = PackedVector3Array()
 	var c: PackedColorArray = PackedColorArray()

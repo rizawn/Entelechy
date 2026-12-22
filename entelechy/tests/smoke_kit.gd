@@ -65,7 +65,7 @@ func _row_ok(s: Vector2i, strict: bool) -> bool:
 
 
 func _craft_button(kind: String) -> Button:
-	var idx: int = ItemDB.RECIPE_ORDER.find(kind)
+	var idx: int = Array(ItemDB.placeables()).filter(func(k: String) -> bool: return Quests.unlocked(app.session, k)).find(kind)
 	var btns: Array[Button] = []
 	for n: Node in app.hud.inventory_panel().find_children("*", "Button", true, false):
 		if (n as Button).text == "Craft" and not n.is_queued_for_deletion():
@@ -124,7 +124,7 @@ func _state_digest() -> Dictionary:
 
 
 func _crushing_pct(txt: String) -> int:
-	var re: RegEx = RegEx.create_from_string("Crushing: (\\d+)%")
+	var re: RegEx = RegEx.create_from_string("Current piece: (\\d+)%")
 	var m: RegExMatch = re.search(txt)
 	return int(m.get_string(1)) if m != null else -1
 

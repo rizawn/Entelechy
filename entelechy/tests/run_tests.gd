@@ -9,6 +9,7 @@ const SUITES: PackedStringArray = [
 	"res://tests/test_streaming.gd",
 	"res://tests/test_build.gd",
 	"res://tests/test_sim.gd",
+	"res://tests/test_industry.gd",
 	"res://tests/test_save.gd",
 	"res://tests/test_native.gd",
 	"res://tests/test_flow.gd",
@@ -34,7 +35,7 @@ func _run() -> void:
 	var started: int = Time.get_ticks_msec()
 	for path: String in SUITES:
 		var script: Variant = load(path)
-		if not (script is GDScript):
+		if not (script is GDScript) or not (script as GDScript).can_instantiate():
 			print("FAIL  %s could not be loaded (parse error?)" % path)
 			failed += 1
 			failed_names.append(path)

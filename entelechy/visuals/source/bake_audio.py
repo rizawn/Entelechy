@@ -121,6 +121,23 @@ gust = np.fft.irfft(spec, 24 * SR)
 g = 0.45 + 0.55 * (gust - gust.min()) / np.ptp(gust)
 save("wind_loop", wind / wind.std() * g**1.5 + leaves / leaves.std() * 0.16 * g**3, 0.6)
 
+# Sawmill blade: a steady ring over motor-less wood rasp; belt: soft slaps; river: broad babble.
+x = t(1.0)
+ring = sum(a * np.sin(2 * np.pi * f * x) for f, a in [(612, 0.5), (1224, 0.35), (1836, 0.16)])
+rasp = band(noise(1.0), 1400, 6800) * (0.65 + 0.35 * np.sign(np.sin(2 * np.pi * 36 * x)))
+save("saw_loop", rasp / rasp.std() * 0.22 + ring * 0.10 + shaft * 0.10, 0.5)
+slap = np.zeros(SR)
+for k in range(4):
+    s = burst(0.09, 120, 900, 0.003, 0.018) * R.uniform(0.6, 1)
+    slap[(np.arange(len(s)) + int(k * SR / 4)) % SR] += s
+save("belt_loop", slap * 0.6 + rumble / rumble.std() * 0.10, 0.45)
+flow = band(noise(9.0), 260, 2600)
+babble = np.zeros(9 * SR)
+for _ in range(900):
+    s = modes(0.05, [(R.uniform(380, 1500), 1, R.uniform(0.006, 0.018))]) * R.uniform(0.1, 1) ** 2
+    babble[(np.arange(len(s)) + R.integers(0, 9 * SR)) % (9 * SR)] += s
+save("water_loop", flow / flow.std() * 0.2 + babble * 0.35, 0.6)
+
 # Birds: 70 s of the recording, low rumble removed, ends cross-faded so it loops.
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", "40", "-t", "76", "-i", SRC, "-filter_complex",
                 "[0]highpass=f=700,asplit[a][b];[a]atrim=6:76,asetpts=PTS-STARTPTS[m];[b]atrim=0:6,asetpts=PTS-STARTPTS[h];"

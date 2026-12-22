@@ -19,8 +19,13 @@ var sound: Soundscape = Soundscape.new()
 var sky: WorldSky = WorldSky.new()
 var far: FarTerrain = FarTerrain.new()
 var cover: GroundCover = GroundCover.new()
+var views: MachineViews = MachineViews.new()
+
+## A goal or stage was finished.
+signal quests_changed
 
 var _running: bool = false
+var _quest_clock: float = 0.0
 
 
 ## Build the whole world for a session. `ui_hover` returns true while the pointer is over UI.
@@ -30,7 +35,7 @@ func start(s: GameSession, ui_hover: Callable = Callable()) -> void:
 	name = "WorldView"
 	sky.name = "Sky"
 	add_child(sky)
-	sky.setup(gen.water_level())
+	sky.setup(gen.water_level(), gen.river_uniform())
 	chunks.name = "Chunks"
 	chunks.threaded = true
 	add_child(chunks)
@@ -43,6 +48,7 @@ func start(s: GameSession, ui_hover: Callable = Callable()) -> void:
 	far.setup(chunks)
 	cover.name = "GroundCover"
 	add_child(cover)
+	cover.structures = session.structures
 	cover.setup(chunks, build, session.buildings)
 	sim.name = "MechSim"
 	add_child(sim)
@@ -50,6 +56,11 @@ func start(s: GameSession, ui_hover: Callable = Callable()) -> void:
 	rig.name = "CameraRig"
 	add_child(rig)
 	rig.setup(gen, func(cell: Vector2i) -> bool: return session.buildings.has(cell))
+	rig.wall_at = build.wall_at
+	rig.floor_y = build.walk_y
+	views.name = "MachineViews"
+	add_child(views)
+	views.setup(self)
 	rig.apply_session(session)
 	interaction.name = "Interaction"
 	add_child(interaction)
@@ -61,7 +72,6 @@ func start(s: GameSession, ui_hover: Callable = Callable()) -> void:
 	add_child(sound)
 	sound.setup(self)
 	interaction.toast.connect(func(t: String, l: int) -> void: toast.emit(t, l))
-	sim.crushed.connect(func(_cell: Vector2i) -> void: toast.emit("Crusher finished a piece of ore", 1))
 	rig.camera.current = true
 	apply_settings()
 	chunks.update_focus(rig.stream_point(), 0)
@@ -70,6 +80,7 @@ func start(s: GameSession, ui_hover: Callable = Callable()) -> void:
 func apply_settings() -> void:
 	chunks.set_render_distance(Settings.render_distance)
 	far.tree_radius = Settings.terrain_detail + 2
+	RenderingServer.global_shader_parameter_set("tree_end", far.tree_end())
 	cover.configure(Settings.vegetation_density, Settings.vegetation_distance)
 	sky.apply_settings()
 
@@ -84,6 +95,18 @@ func set_playing(on: bool) -> void:
 	else:
 		rig.release_mouse()
 		sim.release_all()
+
+
+## A HUD panel is open: the mouse is a pointer, the player stands still, machines keep running.
+func set_panel_open(on: bool) -> void:
+	if not _running:
+		return
+	rig.input_enabled = not on
+	interaction.set_enabled(not on)
+	if on:
+		rig.release_mouse()
+	else:
+		rig.restore_mouse()
 
 
 ## Streaming focus for the loading screen. Returns 0..1.
@@ -108,6 +131,15 @@ func is_loaded() -> bool:
 func _process(delta: float) -> void:
 	if session == null:
 		return
+	if _running:
+		_quest_clock -= delta
+		if _quest_clock <= 0.0:
+			_quest_clock = 0.5
+			var news: PackedStringArray = Quests.update(session, sim)
+			for line: String in news:
+				toast.emit(line, 1)
+			if not news.is_empty():
+				quests_changed.emit()
 	chunks.update_focus(rig.stream_point())
 	_update_scenery()
 	if _running:

@@ -10,6 +10,7 @@ const PER_M2: float = 5.0
 
 var chunks: ChunkManager = null
 var buildings: Dictionary = {}
+var structures: Dictionary = {}
 var density: float = 1.0
 var distance: float = 60.0
 
@@ -86,6 +87,9 @@ func _start(c: Vector2i) -> void:
 	for cell: Vector2i in buildings:
 		if absi(cell.x - c.x * 32 - 16) < 20 and absi(cell.y - c.y * 32 - 16) < 20:
 			solid[cell] = true
+	for key: Vector3i in structures:
+		if key.z == 0 and absi(key.x - c.x * 32 - 16) < 20 and absi(key.y - c.y * 32 - 16) < 20:
+			solid[Vector2i(key.x, key.y)] = true
 	var out: Dictionary = {}
 	var args: Array = [c, chunk.terrain, solid, chunk.stumps.duplicate(), density, chunks.gen.water_level(), out]
 	_jobs[c] = {"task": WorkerThreadPool.add_task(GroundCover.scatter.bindv(args)), "out": out}

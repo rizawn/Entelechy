@@ -3,7 +3,7 @@ extends RefCounted
 ## Text builders used by the HUD (static, so tests can call them without a scene).
 
 const HINT_ACTIONS: Array = [
-	[&"pause", "menu"], [&"inventory", "inventory"], [&"build_toggle", "build"],
+	[&"pause", "menu"], [&"inventory", "inventory"], [&"journal", "journal"], [&"build_toggle", "build"],
 	[&"toggle_camera", "camera"], [&"quick_save", "save"], [&"debug_overlay", "debug"]]
 
 

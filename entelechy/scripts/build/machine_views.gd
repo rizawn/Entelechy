@@ -1,0 +1,197 @@
+class_name MachineViews
+extends Node3D
+## Moving things that belong to no single machine model: belts between pulleys, pieces travelling
+## on movers, and the optional power-line overlay. It only shows simulation state.
+
+const CARGO_RANGE: float = 60.0
+const BELT_R: float = 0.30
+const BELT_W: float = 0.14
+const ITEM_Y: Dictionary = {"conveyor": 0.665, "chute": 0.60, "hopper": 0.55}
+const OVERLAY_COLORS: Dictionary = {"running": Color(0.25, 0.95, 0.40), "idle": Color(1.0, 0.75, 0.25),
+	"stalled": Color(1.0, 0.25, 0.18), "invalid": Color(1.0, 0.25, 0.75)}
+
+var world: WorldView = null
+var overlay_on: bool = false
+
+var _belts: Dictionary = {} # pulley cell -> MeshInstance3D
+var _cargo: Dictionary = {} # mover cell -> Array[MeshInstance3D]
+var _lines: MeshInstance3D = MeshInstance3D.new()
+var _meshes: Dictionary = {}
+var _clock: float = 0.0
+
+
+func setup(w: WorldView) -> void:
+	world = w
+	_lines.mesh = ImmediateMesh.new()
+	var m: StandardMaterial3D = StandardMaterial3D.new()
+	m.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	m.vertex_color_use_as_albedo = true
+	m.no_depth_test = true
+	m.render_priority = 10
+	_lines.material_override = m
+	_lines.visible = false
+	add_child(_lines)
+	world.build.buildings_changed.connect(_refresh_belts)
+	_refresh_belts()
+
+
+func toggle_overlay() -> void:
+	overlay_on = not overlay_on
+	_lines.visible = overlay_on
+	_clock = 0.0
+
+
+func _process(delta: float) -> void:
+	if world == null or world.sim.net == null:
+		return
+	_show_cargo(delta)
+	for cell: Vector2i in _belts:
+		# One turn of the pulley moves the belt by its circumference; the mark repeats every 0.5 m.
+		((_belts[cell] as MeshInstance3D).material_override as StandardMaterial3D).uv1_offset.x = \
+			fposmod(-world.sim.angle_of(cell) * BELT_R * 2.0, 1.0)
+	_clock -= delta
+	if overlay_on and _clock <= 0.0:
+		_clock = 0.2
+		_draw_overlay()
+
+
+# ---------------------------------------------------------------- belts
+
+func _refresh_belts() -> void:
+	for cell: Vector2i in _belts:
+		(_belts[cell] as Node).queue_free()
+	_belts.clear()
+	var all: Dictionary = world.session.buildings
+	for cell: Vector2i in all:
+		if all[cell].has("link") and MechNetwork.belt_problem(all, cell, all[cell]["link"]) == "":
+			_belts[cell] = _make_belt(world.build.model_position(cell), world.build.model_position(all[cell]["link"]))
+
+
+## Flat belt around two equal wheels whose axles cross the line a-b.
+func _make_belt(a: Vector3, b: Vector3) -> MeshInstance3D:
+	var along: Vector3 = (b - a).normalized()
+	var axle: Vector3 = along.cross(Vector3.UP).normalized()
+	var points: Array[Vector3] = []
+	for i in 13:
+		var t: float = PI * 0.5 + PI * i / 12.0
+		points.append(along * cos(t) * BELT_R + Vector3.UP * sin(t) * BELT_R)
+	for i in 13:
+		var t: float = PI * 1.5 + PI * i / 12.0
+		points.append(b - a + along * cos(t) * BELT_R + Vector3.UP * sin(t) * BELT_R)
+	points.append(points[0])
+	var st: SurfaceTool = SurfaceTool.new()
+	st.begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
+	var run: float = 0.0
+	for i in points.size():
+		if i > 0:
+			run += points[i].distance_to(points[i - 1])
+		var hub: Vector3 = Vector3.ZERO if i < 13 or i == points.size() - 1 else b - a
+		st.set_normal((points[i] - hub).normalized())
+		st.set_uv(Vector2(run * 2.0, 0.0))
+		st.add_vertex(points[i] - axle * BELT_W * 0.5)
+		st.set_uv(Vector2(run * 2.0, 1.0))
+		st.add_vertex(points[i] + axle * BELT_W * 0.5)
+	var mat: StandardMaterial3D = StandardMaterial3D.new()
+	mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	mat.roughness = 0.85
+	mat.albedo_texture = _belt_texture()
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	mi.mesh = st.commit()
+	mi.material_override = mat
+	add_child(mi)
+	mi.position = a + Vector3.UP * 0.5
+	return mi
+
+
+## Leather with a lacing mark, so the travel of the belt can be seen.
+func _belt_texture() -> Texture2D:
+	if not _meshes.has("belt"):
+		var g: Gradient = Gradient.new()
+		g.offsets = PackedFloat32Array([0.0, 0.44, 0.46, 0.54, 0.56, 1.0])
+		var leather: Color = Color(0.17, 0.10, 0.06)
+		var lace: Color = Color(0.42, 0.31, 0.20)
+		g.colors = PackedColorArray([leather, leather, lace, lace, leather, leather])
+		var t: GradientTexture2D = GradientTexture2D.new()
+		t.gradient = g
+		_meshes["belt"] = t
+	return _meshes["belt"]
+
+
+# ---------------------------------------------------------------- pieces on movers
+
+func _show_cargo(delta: float) -> void:
+	var eye: Vector3 = world.rig.camera.global_position
+	var all: Dictionary = world.session.buildings
+	for cell: Vector2i in _cargo.keys():
+		if not all.has(cell):
+			for mi: MeshInstance3D in _cargo[cell]:
+				mi.queue_free()
+			_cargo.erase(cell)
+	for cell: Vector2i in world.sim.logistics._movers:
+		if not all.has(cell):
+			continue
+		var b: Dictionary = all[cell]
+		var items: Array = Logistics.items_of(b)
+		var at: Vector3 = world.build.model_position(cell)
+		if at.distance_squared_to(eye) > CARGO_RANGE * CARGO_RANGE:
+			items = []
+		var shown: Array = _cargo.get_or_add(cell, [])
+		while shown.size() > items.size():
+			(shown.pop_front() as Node).queue_free() # the front piece leaves first
+		var turn: Basis = Basis(Vector3.UP, -int(b["rot"]) * PI * 0.5)
+		for i in items.size():
+			var x: float = float(items[i][1]) / Logistics.FULL - 0.5
+			var y: float = float(ITEM_Y[b["kind"]]) - (0.18 * (x + 0.5) if b["kind"] == "chute" else 0.0)
+			var goal: Vector3 = at + turn * Vector3(x, y, 0.0)
+			if i >= shown.size():
+				var fresh: MeshInstance3D = MeshInstance3D.new()
+				add_child(fresh)
+				fresh.position = goal
+				shown.append(fresh)
+			var mi: MeshInstance3D = shown[i]
+			if not mi.has_meta("item") or mi.get_meta("item") != items[i][0]:
+				mi.set_meta("item", items[i][0])
+				_dress(mi, items[i][0])
+			mi.basis = turn * (mi.get_meta("shape") as Basis)
+			mi.position = mi.position.lerp(goal, 1.0 - exp(-14.0 * delta))
+
+
+func _dress(mi: MeshInstance3D, id: String) -> void:
+	var shape: Basis = Basis.IDENTITY
+	match id:
+		"ore", "stone", "crushed_ore":
+			mi.mesh = WorldAssets.mesh("ore_0" if id == "ore" else "rock_0")
+			shape = Basis.from_scale(Vector3.ONE * (0.11 if id != "crushed_ore" else 0.07))
+		_:
+			if not _meshes.has("wood"):
+				var box: BoxMesh = BoxMesh.new()
+				box.size = Vector3(0.34, 0.09, 0.12)
+				box.material = load("res://visuals/materials/ent_timber.tres")
+				_meshes["wood"] = box
+			mi.mesh = _meshes["wood"]
+			shape = Basis.from_scale(Vector3(1.0, 0.35, 1.2) if id == "planks" else Vector3.ONE)
+	mi.set_meta("shape", shape)
+
+
+# ---------------------------------------------------------------- overlay
+
+func _draw_overlay() -> void:
+	var im: ImmediateMesh = _lines.mesh
+	im.clear_surfaces()
+	var net: MechNetwork = world.sim.net
+	if net.node_of.is_empty():
+		return
+	im.surface_begin(Mesh.PRIMITIVE_LINES)
+	for cell: Vector2i in net.node_of:
+		var c: Color = OVERLAY_COLORS[world.sim.lamp_state(cell)]
+		var p: Vector3 = world.build.model_position(cell) + Vector3.UP * 0.5
+		im.surface_set_color(c)
+		im.surface_add_vertex(p)
+		im.surface_set_color(c)
+		im.surface_add_vertex(p + Vector3.UP * 0.6)
+		for other: Vector2i in net.joined[cell]:
+			im.surface_set_color(c)
+			im.surface_add_vertex(p)
+			im.surface_set_color(c)
+			im.surface_add_vertex((p + world.build.model_position(other) + Vector3.UP * 0.5) * 0.5)
+	im.surface_end()

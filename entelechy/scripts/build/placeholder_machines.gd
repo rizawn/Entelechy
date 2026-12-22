@@ -55,7 +55,7 @@ func make(kind: String) -> Node3D:
 	return root
 
 
-func animate(model: Node3D, angle: float) -> void:
+func animate(model: Node3D, angle: float, _angle_in: float = 0.0) -> void:
 	var rotor: Node3D = model.get_node_or_null("Rotor") as Node3D
 	if rotor != null:
 		rotor.rotation.x = angle

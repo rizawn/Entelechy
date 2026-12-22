@@ -31,6 +31,9 @@ var camera: Camera3D = Camera3D.new()
 var gen: WorldGen = null
 ## Callable(cell: Vector2i) -> bool, true when the cell is solid for walking.
 var blocked: Callable = Callable()
+## Callable(x, z) -> bool for thin walls, and Callable(x, z) -> float for floors above the ground.
+var wall_at: Callable = Callable()
+var floor_y: Callable = Callable()
 var input_enabled: bool = false
 
 var first_person: bool = false
@@ -124,6 +127,8 @@ func restore_mouse() -> void:
 
 
 func _ground(x: float, z: float) -> float:
+	if floor_y.is_valid():
+		return floor_y.call(x, z)
 	return gen.height(x, z) if gen != null else 0.0
 
 
@@ -309,6 +314,8 @@ func _update_walk(delta: float, move: Vector2, sprint: bool) -> void:
 func is_blocked_at(p: Vector3) -> bool:
 	if gen != null and _ground(p.x, p.z) < gen.water_level() - WADE_DEPTH and _ground(p.x, p.z) < fp_pos.y:
 		return true # too deep; walking back towards the shore always works
+	if wall_at.is_valid() and bool(wall_at.call(p.x, p.z)) and not bool(wall_at.call(fp_pos.x, fp_pos.z)):
+		return true
 	if not blocked.is_valid():
 		return false
 	for off: Vector2 in [Vector2(PLAYER_RADIUS, 0), Vector2(-PLAYER_RADIUS, 0), Vector2(0, PLAYER_RADIUS), Vector2(0, -PLAYER_RADIUS)]:

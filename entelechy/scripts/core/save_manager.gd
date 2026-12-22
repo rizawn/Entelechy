@@ -2,7 +2,7 @@ class_name SaveManager
 extends RefCounted
 ## Single-slot save file with integrity checking.
 ##
-## File layout (JSON): {"format": "entelechy-save", "version": 1, "checksum": sha256(payload),
+## File layout (JSON): {"format": "entelechy-save", "version": 2, "checksum": sha256(payload),
 ##                      "payload": "<JSON text of GameSession.to_payload()>"}
 ## The payload is stored as a string so the checksum covers the exact bytes written
 ## (re-serialising parsed numbers would change "5" into "5.0").
@@ -12,7 +12,10 @@ extends RefCounted
 ## the .bak copy when the main file is damaged.
 
 const FORMAT: String = "entelechy-save"
-const VERSION: int = 1
+## Version 2 added workshop parts, item logistics, spin, quests and the hotbar. Version 1 files
+## still load; the first save over one keeps the original next to it (keep_original).
+const VERSION: int = 2
+const OLDEST_VERSION: int = 1
 const DEFAULT_PATH: String = "user://saves/world.json"
 const MAX_BYTES: int = 32 * 1024 * 1024
 
@@ -55,6 +58,8 @@ static func save_game(session: GameSession, path: String = DEFAULT_PATH) -> Dict
 	var main_abs: String = ProjectSettings.globalize_path(path)
 	var bak_abs: String = ProjectSettings.globalize_path(backup_path(path))
 	if FileAccess.file_exists(path):
+		if not keep_original(path):
+			return _fail("could not keep a copy of the save from the older version")
 		if _load_one(path)["ok"]:
 			DirAccess.copy_absolute(main_abs, bak_abs)
 		else:
@@ -68,6 +73,19 @@ static func save_game(session: GameSession, path: String = DEFAULT_PATH) -> Dict
 	session.dirty = false
 	AppLog.info("save", "saved %d buildings to %s" % [session.buildings.size(), path])
 	return {"ok": true, "error": ""}
+
+
+## Before a file of an older save version is replaced: copy it to "<name>.v<version>-original",
+## once. False only when a needed copy could not be made.
+static func keep_original(path: String) -> bool:
+	var r: Dictionary = _read_file(path)
+	if not r["ok"] or int(r["version"]) == VERSION:
+		return true
+	var dest: String = "%s.v%d-original" % [path, int(r["version"])]
+	if FileAccess.file_exists(dest):
+		return true
+	AppLog.info("save", "older save kept as %s" % dest)
+	return DirAccess.copy_absolute(ProjectSettings.globalize_path(path), ProjectSettings.globalize_path(dest)) == OK
 
 
 ## Returns {ok, session, error, used_backup}.
@@ -164,8 +182,8 @@ static func _read_file(path: String) -> Dictionary:
 	if e.get("format") != FORMAT:
 		return _fail("not an Entelechy save")
 	var ver: Variant = e.get("version")
-	if (typeof(ver) != TYPE_INT and typeof(ver) != TYPE_FLOAT) or int(ver) != VERSION:
-		return _fail("unsupported save version (%s; this build reads version %d)" % [str(ver), VERSION])
+	if (typeof(ver) != TYPE_INT and typeof(ver) != TYPE_FLOAT) or float(ver) != floorf(float(ver)) or int(ver) < OLDEST_VERSION or int(ver) > VERSION:
+		return _fail("unsupported save version (%s; this build reads versions %d to %d)" % [str(ver), OLDEST_VERSION, VERSION])
 	var payload_text: Variant = e.get("payload")
 	var checksum: Variant = e.get("checksum")
 	if typeof(payload_text) != TYPE_STRING or typeof(checksum) != TYPE_STRING:
@@ -175,7 +193,7 @@ static func _read_file(path: String) -> Dictionary:
 	var pj: JSON = JSON.new()
 	if pj.parse(payload_text) != OK:
 		return _fail("payload is not valid JSON")
-	return {"ok": true, "error": "", "payload": pj.data}
+	return {"ok": true, "error": "", "payload": pj.data, "version": int(ver)}
 
 
 static func _fail(reason: String) -> Dictionary:

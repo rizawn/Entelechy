@@ -97,7 +97,7 @@ func test_hand_rides_on_the_crank_grip() -> void:
 	check(w.rig.work_spot != null, "the player steps up to the crank")
 	for i in 60:
 		w.rig.update_rig(0.03, Vector2.ZERO)
-		w.build.set_angle(cell, i * 0.1)
+		w.sim.advance(MechSim.TICK)
 		w.hands._process(0.03)
 	var pivot: Node3D = w.build.nodes[cell].find_child("Pivot_Main", true, false)
 	var grip: Vector3 = pivot.global_transform * BuildingDB.CRANK_GRIP

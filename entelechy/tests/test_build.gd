@@ -1,5 +1,5 @@
 extends TestCase
-## Oriented straight chains, placement rules, removal refunds.
+## Placement rules, removal refunds.
 
 var cm: ChunkManager = null
 var bm: BuildManager = null
@@ -36,78 +36,6 @@ static func _line(kinds: Array, rot: int = 0, origin: Vector2i = Vector2i.ZERO) 
 	for i in kinds.size():
 		out[origin + step * i] = _b(kinds[i], rot)
 	return out
-
-
-# ------------------------------------------------------------------ ChainSolver
-
-func test_chain_ok_with_counts() -> void:
-	var r: Dictionary = ChainSolver.solve(_line(["crank", "shaft", "gears", "shaft", "load", "crusher"]))
-	eq(r["chains"].size(), 1, "one chain")
-	var c: Dictionary = r["chains"][0]
-	eq(c["status"], "ok", "status ok")
-	eq(c["shafts"], 3, "two shafts and a load block count as shafts")
-	eq(c["gears"], 2, "a gear pair is two gears")
-	near(c["load_nm"], BuildingDB.LOAD_BLOCK_NM + BuildingDB.CRUSHER_LOAD_NM, 0.0001, "load adds up")
-	eq(c["crusher"], Vector2i(5, 0), "crusher cell")
-	eq(r["by_cell"][Vector2i(2, 0)]["index"], 2, "by_cell index")
-
-
-func test_chain_works_in_all_four_directions() -> void:
-	for rot in 4:
-		var r: Dictionary = ChainSolver.solve(_line(["crank", "shaft", "crusher"], rot, Vector2i(3, -2)))
-		eq(r["chains"][0]["status"], "ok", "rotation %d is valid" % rot)
-		eq(r["chains"][0]["crusher"], Vector2i(3, -2) + BuildingDB.dir_of(rot) * 2, "crusher at the end for rot %d" % rot)
-
-
-func test_chain_incomplete_cases() -> void:
-	var open_end: Dictionary = ChainSolver.solve(_line(["crank", "shaft", "shaft"]))
-	eq(open_end["chains"][0]["status"], "incomplete", "no crusher yet")
-	var alone: Dictionary = ChainSolver.solve({Vector2i(0, 0): _b("crank")})
-	eq(alone["chains"][0]["status"], "incomplete", "lone crank")
-	var gap: Dictionary = _line(["crank", "shaft", "crusher"])
-	gap.erase(Vector2i(1, 0))
-	eq(ChainSolver.solve(gap)["chains"][0]["status"], "incomplete", "a gap breaks the chain")
-
-
-func test_chain_invalid_cases() -> void:
-	var wrong_dir: Dictionary = _line(["crank", "shaft", "crusher"])
-	wrong_dir[Vector2i(1, 0)] = _b("shaft", 1)
-	var r1: Dictionary = ChainSolver.solve(wrong_dir)["chains"][0]
-	eq(r1["status"], "invalid", "a shaft facing another way is invalid")
-	check(r1["reason"] != "", "invalid chains explain why")
-	var no_shaft: Dictionary = ChainSolver.solve(_line(["crank", "crusher"]))["chains"][0]
-	eq(no_shaft["status"], "invalid", "crank straight into crusher has no shaft")
-	var lone_gears: Dictionary = ChainSolver.solve(_line(["crank", "gears", "crusher"]))["chains"][0]
-	eq(lone_gears["status"], "invalid", "gears need shafts on both sides")
-	var gears_edge: Dictionary = ChainSolver.solve(_line(["crank", "shaft", "gears", "crusher"]))["chains"][0]
-	eq(gears_edge["status"], "invalid", "gears need a shaft before the crusher too")
-	var two_gear: Dictionary = ChainSolver.solve(_line(["crank", "shaft", "gears", "gears", "shaft", "crusher"]))["chains"][0]
-	eq(two_gear["status"], "invalid", "adjacent gear blocks are not valid")
-	var second: Dictionary = ChainSolver.solve(_line(["crank", "shaft", "crank", "shaft", "crusher"]))
-	eq(second["chains"][0]["status"], "invalid", "second crank in the line is invalid")
-	var long_kinds: Array = ["crank"]
-	for i in BuildingDB.MAX_CHAIN_LENGTH + 2:
-		long_kinds.append("shaft")
-	long_kinds.append("crusher")
-	eq(ChainSolver.solve(_line(long_kinds))["chains"][0]["status"], "invalid", "over-long chain is invalid")
-
-
-func test_chain_solver_is_deterministic_and_handles_two_chains() -> void:
-	var a: Dictionary = _line(["crank", "shaft", "crusher"], 0, Vector2i(0, 0))
-	a.merge(_line(["crank", "shaft", "gears", "shaft", "crusher"], 1, Vector2i(10, 10)))
-	var r: Dictionary = ChainSolver.solve(a)
-	eq(r["chains"].size(), 2, "two independent chains")
-	eq(r["chains"][0]["crank"], Vector2i(0, 0), "ordered by cell")
-	eq(r["chains"][1]["status"], "ok", "second chain is fine")
-	var r2: Dictionary = ChainSolver.solve(a)
-	eq(r2["chains"][1]["crusher"], r["chains"][1]["crusher"], "same input, same result")
-
-
-func test_prefix_counts_round_gears_down_to_pairs() -> void:
-	var c: Dictionary = ChainSolver.solve(_line(["crank", "shaft", "gears", "shaft", "crusher"]))["chains"][0]
-	eq(ChainSolver.prefix_counts(c, 0), Vector2i(1, 0), "crank only counts as a shaft")
-	eq(ChainSolver.prefix_counts(c, 2), Vector2i(1, 2), "after the gear pair")
-	eq(ChainSolver.prefix_counts(c, 4), Vector2i(2, 2), "at the crusher")
 
 
 # ------------------------------------------------------------------ placement
@@ -205,6 +133,19 @@ func test_raycast_buildings_and_rotation_node() -> void:
 	var miss: Dictionary = bm.raycast_buildings(Vector3(5.5, y + 5.0, 5.5), Vector3.DOWN)
 	check(miss.is_empty(), "ray elsewhere misses")
 	near(bm.nodes[Vector2i(0, 0)].rotation.y, -PI * 0.5, 0.0001, "rot 1 turns the model towards +Z")
+
+
+## The inspector reads a machine in the very frame it is placed, before the network is rebuilt.
+func test_inspect_before_rebuild() -> void:
+	session.mode = GameSession.MODE_CREATIVE
+	var sim: MechSim = MechSim.new()
+	sim.setup(session, bm)
+	bm.place("shaft", Vector2i(0, 0), 0)
+	sim.advance(1.0 / 60.0)
+	bm.place("shaft", Vector2i(1, 0), 0)
+	eq(sim.fault_of(Vector2i(1, 0)), "", "no fault before the rebuild")
+	eq(Inspector.describe(session, sim, Vector2i(1, 0))["title"], "Shaft", "described")
+	sim.free()
 
 
 func test_preview_ghost_lifecycle() -> void:

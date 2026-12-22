@@ -145,6 +145,9 @@ func _begin_world(s: GameSession) -> void:
 	world.start(session, hud.pointer_over_ui)
 	hud.bind(session, world.interaction, world.rig, _debug_text)
 	world.toast.connect(hud.show_toast)
+	hud.panel_toggled.connect(world.set_panel_open)
+	world.quests_changed.connect(hud.refresh_inventory)
+	world.interaction.crate_opened.connect(hud.open_crate)
 
 
 func _teardown_world() -> void:
@@ -188,12 +191,14 @@ func resume() -> void:
 	state = State.PLAYING
 	pause_menu.visible = false
 	world.set_playing(true)
+	world.set_panel_open(hud.crafting_open)
 
 
 func save_game(from_pause: bool = false) -> bool:
 	if session == null or world == null:
 		return false
 	world.rig.write_session(session)
+	world.sim.store_spin()
 	var r: Dictionary = SaveManager.save_game(session, save_path)
 	if r["ok"]:
 		if from_pause:
@@ -258,6 +263,10 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 		elif event.is_action_pressed("inventory"):
 			hud.toggle_crafting()
+		elif event.is_action_pressed("journal"):
+			hud.open_tab("Journal")
+		elif event.is_action_pressed("net_overlay"):
+			world.views.toggle_overlay()
 		elif event.is_action_pressed("debug_overlay"):
 			hud.toggle_debug()
 		elif event.is_action_pressed("quick_save"):
@@ -290,8 +299,8 @@ func _debug_text() -> String:
 		lines.append("Seed %d  %s  %s  at %.1f, %.1f, %.1f" % [
 			session.world_seed, session.mode, "first person" if world.rig.first_person else "engineering",
 			p.x, p.y, p.z])
-		lines.append("Machines %d  lines %d  sim ticks %d" % [
-			session.buildings.size(), world.sim.chains.size(), world.sim.ticks_run])
+		lines.append("Machines %d  parts %d  lines %d  rebuilds %d  sim ticks %d" % [session.buildings.size(),
+			session.structures.size(), world.sim.net_count, world.sim.rebuilds, world.sim.ticks_run])
 	lines.append("Simulation: %s" % SimBridge.source_name())
 	lines.append("Visuals: %s   UI theme: %s" % [MachineLoader.source_name(), UiKit.theme_source])
 	lines.append("Log: %d errors, %d warnings" % [AppLog.error_count(), AppLog.warn_count()])

@@ -59,6 +59,7 @@ const SCHEMA: Dictionary = {
 	"volume_master": ["audio", 0.0, 1.0],
 	"volume_ambience": ["audio", 0.0, 1.0],
 	"show_fps": ["ui", null, null],
+	"show_goals": ["ui", null, null],
 	"ui_scale": ["ui", UI_SCALE_MIN, UI_SCALE_MAX],
 }
 ## Window sizes for windowed mode; the first entry keeps whatever size the window has.
@@ -93,6 +94,7 @@ static var atmosphere: int = 1 # plain fog, + aerial perspective, + volumetric
 static var volume_master: float = 0.8
 static var volume_ambience: float = 0.6
 static var show_fps: bool = false
+static var show_goals: bool = true
 static var ui_scale: float = 1.0
 
 static var _defaults: Dictionary = {}

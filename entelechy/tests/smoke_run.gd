@@ -60,7 +60,7 @@ func _preconditions() -> bool:
 
 func _menu_and_world() -> void:
 	check("theme.source", UiKit.theme_source == "res://visuals/theme.tres", UiKit.theme_source)
-	check("menu.version", app.menu.version_label.text.contains("0.2.0") and app.menu.version_label.is_visible_in_tree(), app.menu.version_label.text)
+	check("menu.version", app.menu.version_label.text.contains("0.3.0") and app.menu.version_label.is_visible_in_tree(), app.menu.version_label.text)
 	check("menu.no_save_yet", app.menu.continue_button().disabled, app.menu.info_text())
 	await _shot("01_main_menu")
 	app.new_game(SEED, GameSession.MODE_SURVIVAL)
@@ -72,8 +72,11 @@ func _menu_and_world() -> void:
 	inv.add("stone", 12)
 	inv.add("ore", 8)
 	notes.append("Survival inventory seeded with 20 wood, 12 stone, 8 ore as test setup (gathering is covered by run_tests.gd).")
+	for g: Array in Quests.TIERS[0]["goals"]:
+		app.session.goals[Quests.goal_key(1, g[0])] = true # stage 1 done: opens the gear pair
 	app.hud.toggle_crafting()
 	await _frames(5)
+	check("cursor.free_in_inventory", Input.mouse_mode == Input.MOUSE_MODE_VISIBLE, "mode %d" % Input.mouse_mode)
 	var crafted: bool = true
 	for kind: String in ["crank", "shaft", "shaft", "gears", "crusher"]:
 		var b: Button = _craft_button(kind)
@@ -120,10 +123,10 @@ func _network() -> void:
 	check("crusher.fed_from_inventory", int(e["hopper"]) == 3 and app.session.inventory.count("ore") == 3, "hopper %d ore left %d" % [int(e["hopper"]), app.session.inventory.count("ore")])
 	await _drive(true)
 	await _seconds(0.3)
-	var snap0: Dictionary = w.sim.snapshot_for(row_cells[0])
-	var snap2: Dictionary = w.sim.snapshot_for(row_cells[2])
-	check("sim.native_running", bool(snap0.get("available", false)) and bool(snap0.get("driven", false)) and float(snap0.get("rpm", 0.0)) != 0.0, str(snap0))
-	check("sim.gearbox_reverses", float(snap0.get("element_rpm", 0.0)) > 0.0 and float(snap2.get("element_rpm", 0.0)) < 0.0, "crank %.1f rpm, gearbox %.1f rpm" % [float(snap0.get("element_rpm", 0.0)), float(snap2.get("element_rpm", 0.0))])
+	var rpm0: float = w.sim.rpm_of(row_cells[0])
+	var rpm2: float = w.sim.rpm_of(row_cells[2])
+	check("sim.native_running", w.sim.has_native() and w.sim.is_crank_driven(row_cells[0]) and rpm0 != 0.0, str(w.sim.readings(row_cells[0])))
+	check("sim.gearbox_reverses", rpm0 > 0.0 and rpm2 < 0.0, "crank %.1f rpm, gear pair out %.1f rpm" % [rpm0, rpm2])
 	await _signed_motion()
 	_aim_building(row_cells[0])
 	await _frames(3)
@@ -136,15 +139,15 @@ func _network() -> void:
 		await _frames(1)
 		txt = app.hud.inspector_text()
 		pct = _crushing_pct(txt)
-		if pct >= 15 and pct <= 85 and txt.contains("running"):
+		if pct >= 15 and pct <= 85 and txt.contains("RUNNING"):
 			break
-	check("crusher.progress_shown", pct >= 1 and pct <= 99 and txt.contains("Line: running"), txt.replace("\n", " | "))
+	check("crusher.progress_shown", pct >= 1 and pct <= 99 and txt.contains("RUNNING"), txt.replace("\n", " | "))
 	facts["inspector_crusher"] = txt
 	await _shot("08_operating_crusher")
 	_aim_building(row_cells[2])
 	await _frames(5)
 	var gt: String = app.hud.inspector_text()
-	check("inspector.gearbox_units", gt.contains("Speed here: -") and gt.contains("N·m") and gt.contains(" W") and gt.contains("rpm"), gt.replace("\n", " | "))
+	check("inspector.gearbox_units", gt.contains(", out -") and gt.contains("N·m") and gt.contains(" W") and gt.contains("rpm"), gt.replace("\n", " | "))
 	facts["inspector_gearbox"] = gt
 	await _shot("09_mechanical_inspector")
 	# Native rate: 72,000,000 units per piece, 5 units per tick per milli-rpm, so 8 s at 30 rpm.
@@ -190,7 +193,7 @@ func _first_person() -> void:
 func _release_check() -> void:
 	var w: WorldView = app.world
 	await _drive(false)
-	await _seconds(0.3)
+	await _seconds(3.0) # the line has inertia: it runs down, it does not freeze
 	var before: Dictionary = _pivot_angles()
 	await _seconds(0.5)
 	var after: Dictionary = _pivot_angles()
@@ -256,8 +259,7 @@ func _save_load() -> void:
 	await _frames(15)
 	await _drive(true)
 	await _seconds(0.5)
-	var snap: Dictionary = w.sim.snapshot_for(row_cells[2])
-	check("load.runs_again_native", float(snap.get("element_rpm", 0.0)) < 0.0 and bool(snap.get("available", false)), str(snap))
+	check("load.runs_again_native", w.sim.has_native() and w.sim.rpm_of(row_cells[2]) < 0.0, "%.1f rpm" % w.sim.rpm_of(row_cells[2]))
 	_aim_building(row_cells[2])
 	await _frames(3)
 	await _shot("10_save_load_3_reloaded")
@@ -363,7 +365,7 @@ func _signed_motion() -> void:
 	var bad: PackedStringArray = []
 	var rows: PackedStringArray = []
 	for cell: Vector2i in row_cells:
-		var rpm: float = float(app.world.sim.snapshot_for(cell).get("element_rpm", 0.0))
+		var rpm: float = app.world.sim.rpm_of(cell)
 		for p: Node in app.world.build.nodes[cell].find_children("Pivot_*", "Node3D", true, false):
 			var k: String = "%s/%s" % [str(cell), p.name]
 			var ratio: float = float(p.get_meta("spin_ratio", 1.0))

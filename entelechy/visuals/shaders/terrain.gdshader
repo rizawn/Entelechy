@@ -9,7 +9,7 @@ uniform sampler2DArray albedo_tex : source_color, filter_linear_mipmap_anisotrop
 uniform sampler2DArray normal_tex : filter_linear_mipmap_anisotropic, repeat_enable;
 uniform sampler2D macro_tex : filter_linear_mipmap, repeat_enable;
 uniform float water_level = -100000.0;
-uniform float canopy = 0.0; // far tiles without tree impostors: darken forests
+global uniform float tree_end; // trees thin out up to this distance; the ground takes over their colour
 // Far tiles are cut out wherever a finer tile is loaded.
 uniform bool cut_loaded = false;
 uniform sampler2D loaded_mask : filter_nearest, repeat_enable;
@@ -92,8 +92,8 @@ void fragment() {
 	float rock = smoothstep(0.20, 0.34, slope + edge + w.a * 0.05);
 	float grav = clamp(smoothstep(0.35, 0.75, w.a + edge * 2.0) + smoothstep(0.11, 0.2, slope + edge) * 0.8, 0.0, 1.0) * (1.0 - rock);
 	float above = wpos.y - water_level;
-	float sand = (1.0 - smoothstep(0.5, 1.6, above + (m2 - 0.5) * 1.6)) * (1.0 - rock);
-	float mud = (1.0 - smoothstep(1.0, 3.0, above + (m1 - 0.5) * 3.0)) * (1.0 - sand) * (1.0 - rock);
+	float sand = (1.0 - smoothstep(0.1, 0.42, above + (m2 - 0.5) * 0.35)) * (1.0 - rock);
+	float mud = (1.0 - smoothstep(0.2, 0.6, above + (m1 - 0.5) * 0.5)) * (1.0 - sand) * (1.0 - rock);
 	float rest = (1.0 - rock) * (1.0 - sand) * (1.0 - mud) * (1.0 - grav * 0.85);
 	float soil = smoothstep(0.35, 0.65, w.b + (m2 - 0.5) * 0.7) * rest;
 	float litter = smoothstep(0.35, 0.7, w.r + (m2 - 0.5) * 0.6) * (rest - soil);
@@ -115,6 +115,7 @@ void fragment() {
 	vec3 col = a.col / a.w;
 	// Macro variation: large patches of lighter, darker and warmer ground.
 	col *= mix(0.78, 1.22, m1) * mix(0.88, 1.12, m2) * mix(vec3(0.94, 1.0, 0.94), vec3(1.08, 1.0, 0.9), m3);
+	float canopy = 0.92 * smoothstep(tree_end * 0.45, tree_end, dist);
 	col = mix(col, vec3(0.043, 0.056, 0.017) * mix(0.5, 1.5, m2), canopy * mix(0.7, 1.0, smoothstep(0.0, 0.5, w.r))
 		* (1.0 - rock) * (1.0 - sand) * (1.0 - smoothstep(60.0, 85.0, wpos.y)));
 	float wet = 1.0 - smoothstep(0.0, 0.7, above);

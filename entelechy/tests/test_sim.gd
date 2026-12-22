@@ -1,12 +1,11 @@
 extends TestCase
-## MechSim orchestration. The numbers come from MockBridge, a TEST DOUBLE. These tests
-## prove that gameplay forwards counts and honours results, not that the physics is right.
+## Machines on the grid, driven through the real native core: every number here comes out of
+## the C17 solver. The core's own physics is tested in tests/unit/test_network.c.
 
 var cm: ChunkManager = null
 var bm: BuildManager = null
 var sim: MechSim = null
 var session: GameSession = null
-var mock: MockBridge = null
 
 
 func before_each() -> void:
@@ -15,166 +14,208 @@ func before_each() -> void:
 	tree.root.add_child(cm)
 	cm.setup(WorldGen.new(42), session.depleted, 2)
 	cm.load_all_around(Vector3.ZERO)
+	_clear_forest()
 	bm = BuildManager.new()
 	tree.root.add_child(bm)
 	bm.setup(session, cm)
 	sim = MechSim.new()
 	tree.root.add_child(sim)
 	sim.setup(session, bm)
-	mock = MockBridge.new()
-	SimBridge.provider = mock
 
 
 func after_each() -> void:
-	SimBridge.provider = null
 	for n: Node in [sim, bm, cm]:
 		if n != null:
 			n.free()
-	sim = null
-	bm = null
-	cm = null
+
+## Forest out of the way, so that tests can build anywhere on the start plateau.
+func _clear_forest() -> void:
+	for c: Vector2i in cm.chunks:
+		cm.get_chunk(c).resources.clear()
 
 
-## Run `seconds` of simulation in per-frame sized steps (advance() clamps a single hitch).
 func _run(seconds: float) -> void:
-	var n: int = int(round(seconds * 60.0))
-	for _i in n:
+	for _i in int(round(seconds * 60.0)):
 		sim.advance(MechSim.TICK)
 
 
-func _build_line(kinds: Array, origin: Vector2i = Vector2i(-4, 0), rot: int = 0) -> void:
-	var step: Vector2i = BuildingDB.dir_of(rot)
+func _line(kinds: Array, origin: Vector2i = Vector2i(-6, 0), rot: int = 0) -> void:
 	for i in kinds.size():
-		var r: Dictionary = bm.place(kinds[i], origin + step * i, rot)
+		var r: Dictionary = bm.place(kinds[i], origin + BuildingDB.dir_of(rot) * i, rot)
 		check(r["ok"], "place %s: %s" % [kinds[i], r["reason"]])
 
 
-func test_undriven_chain_stays_still() -> void:
-	_build_line(["crank", "shaft", "crusher"])
-	sim.advance(0.5)
-	var s: Dictionary = sim.snapshot_for(Vector2i(-4, 0))
-	eq(s["status"], "ok", "chain valid")
-	near(s["rpm"], 0.0, 0.0001, "no rpm without a driver")
-	near(sim.angle_of(Vector2i(-3, 0)), 0.0, 0.0001, "shaft does not rotate")
+func _crank(cell: Vector2i = Vector2i(-6, 0)) -> void:
+	sim.set_crank_driven(cell, true)
 
 
-func test_driven_chain_turns_and_reports_native_numbers() -> void:
-	_build_line(["crank", "shaft", "crusher"])
-	sim.set_crank_driven(Vector2i(-4, 0), true)
-	sim.advance(1.0 / 60.0 * 4.0)
-	var s: Dictionary = sim.snapshot_for(Vector2i(-3, 0))
-	near(s["rpm"], 60.0, 0.0001, "rpm is whatever the bridge returned")
-	check(s["torque"] > 0.0 and s["power"] > 0.0, "torque and power forwarded")
-	check(sim.angle_of(Vector2i(-3, 0)) > 0.0, "shaft angle advances")
-	check(mock.calls_sample > 0, "the bridge was consulted")
-	var calls: int = mock.calls_sample
-	sim.advance(0.2)
-	eq(mock.calls_sample, calls, "bridge is not re-queried while nothing changes")
-	sim.set_crank_driven(Vector2i(-4, 0), false)
-	sim.advance(0.05)
-	near(sim.snapshot_for(Vector2i(-3, 0))["rpm"], 0.0, 0.0001, "releasing the crank stops the chain")
+func test_undriven_line_stays_still() -> void:
+	_line(["crank", "shaft", "crusher"])
+	_run(0.5)
+	eq(sim.fault_of(Vector2i(-6, 0)), "", "the line is sound")
+	eq(sim.rpm_of(Vector2i(-5, 0)), 0.0, "no motion without a driver")
+	check(sim.diagnose(Vector2i(-6, 0)).begins_with("IDLE"), "and the inspector says so")
 
 
-func test_gear_pair_halves_speed_and_reverses() -> void:
-	_build_line(["crank", "shaft", "gears", "shaft", "crusher"])
-	sim.set_crank_driven(Vector2i(-4, 0), true)
-	sim.advance(0.1)
-	var before_gears: Dictionary = sim.snapshot_for(Vector2i(-3, 0))
-	var after_gears: Dictionary = sim.snapshot_for(Vector2i(-1, 0))
-	near(before_gears["element_rpm"], 60.0, 0.0001, "input side at full speed")
-	near(after_gears["element_rpm"], -30.0, 0.0001, "output side halves and reverses")
-	near(sim.snapshot_for(Vector2i(0, 0))["rpm"], -30.0, 0.0001, "chain output reports the final speed")
+func test_line_spins_up_with_inertia_and_runs_down() -> void:
+	_line(["crank", "shaft", "crusher"])
+	_crank()
+	_run(0.05)
+	var early: float = sim.rpm_of(Vector2i(-4, 0))
+	_run(4.0)
+	var full: float = sim.rpm_of(Vector2i(-4, 0))
+	check(early > 0.0 and early < full * 0.7, "speed builds up (%.1f then %.1f rpm)" % [early, full])
+	near(sim.rpm_of(Vector2i(-6, 0)), full, 0.01, "rigid shafts share one speed")
+	check(sim.angle_of(Vector2i(-5, 0)) != 0.0, "angle advances")
+	sim.release_all()
+	_run(0.05)
+	check(sim.rpm_of(Vector2i(-4, 0)) > 0.0, "it coasts after release")
+	_run(30.0)
+	eq(sim.rpm_of(Vector2i(-4, 0)), 0.0, "friction stops it completely")
 
 
-func test_heavy_load_stalls() -> void:
-	# 12 load blocks = 48 N*m plus the crusher's 6 exceeds the mock's 40 N*m of torque.
-	session.buildings[Vector2i(0, 0)] = {"kind": "crank", "rot": 0}
-	session.buildings[Vector2i(1, 0)] = {"kind": "shaft", "rot": 0}
-	for i in 12:
-		session.buildings[Vector2i(2 + i, 0)] = {"kind": "load", "rot": 0}
-	session.buildings[Vector2i(14, 0)] = {"kind": "crusher", "rot": 0}
+func test_works_in_all_four_directions() -> void:
+	for rot in 4:
+		_line(["crank", "gears", "crusher"], Vector2i(3, -2) + BuildingDB.dir_of(rot) * 2, rot)
+		_crank(Vector2i(3, -2) + BuildingDB.dir_of(rot) * 2)
+	_run(4.0)
+	for rot in 4:
+		var c: Vector2i = Vector2i(3, -2) + BuildingDB.dir_of(rot) * 4
+		check(sim.rpm_of(c) < -10.0, "rotation %d turns, reversed by the gears (%.1f rpm)" % [rot, sim.rpm_of(c)])
+	eq(sim.net_count, 4, "four independent lines")
+
+
+func test_gear_pair_halves_speed_and_loses_five_percent() -> void:
+	_line(["crank", "shaft", "gears", "shaft", "load", "crusher"])
+	session.crusher_entry(Vector2i(-1, 0))["hopper"] = 40
+	_crank()
+	_run(6.0)
+	near(sim.rpm_of(Vector2i(-3, 0)), -0.5 * sim.rpm_of(Vector2i(-5, 0)), 0.05, "half speed, reversed")
+	var r: Dictionary = sim.readings(Vector2i(-4, 0))
+	near(r["power"] / r["power_in"], 0.95, 0.03, "mesh efficiency")
+
+
+func test_two_sources_and_loops_are_refused_with_a_reason() -> void:
+	_line(["crank", "shaft"])
+	check(bm.place("crank", Vector2i(-4, 0), 2)["ok"], "second crank facing the first")
+	_crank()
+	_run(0.5)
+	eq(sim.rpm_of(Vector2i(-5, 0)), 0.0, "does not move")
+	check(sim.diagnose(Vector2i(-5, 0)).contains("Two power sources"), sim.diagnose(Vector2i(-5, 0)))
+	eq(sim.lamp_state(Vector2i(-5, 0)), "invalid", "lamp shows the fault")
+	for c: Vector2i in [Vector2i(3, 3), Vector2i(4, 3), Vector2i(3, 4), Vector2i(4, 4)]:
+		check(bm.place("junction", c, 0)["ok"], "junction %s" % c)
+	_run(0.1)
+	check(sim.diagnose(Vector2i(3, 3)).contains("closed loop"), sim.diagnose(Vector2i(3, 3)))
+
+
+func test_junction_shares_torque_by_load() -> void:
+	_line(["crank", "junction", "load"])
+	for z: int in [1, 2]:
+		check(bm.place("load", Vector2i(-5, z), 1)["ok"], "branch load")
+	_crank()
+	_run(5.0)
+	near(sim.readings(Vector2i(-4, 0))["torque"], 4.05, 0.1, "one block takes 4 N*m plus friction")
+	near(sim.readings(Vector2i(-5, 1))["torque"], 8.1, 0.2, "the branch with two takes twice that")
+	near(sim.rpm_of(Vector2i(-5, 2)), sim.rpm_of(Vector2i(-4, 0)), 0.01, "same speed on both branches")
+
+
+func test_belt_links_parallel_pulleys_and_reports_problems() -> void:
+	_line(["crank", "pulley"])
+	check(bm.place("pulley", Vector2i(-5, 4), 0)["ok"], "second pulley")
+	check(bm.place("load", Vector2i(-4, 4), 0)["ok"], "load on it")
+	bm.configure(Vector2i(-5, 0), "link", Vector2i(-5, 4))
+	_crank()
+	_run(4.0)
+	near(sim.rpm_of(Vector2i(-4, 4)), sim.rpm_of(Vector2i(-5, 0)), 1.0, "the belt carries the speed over")
+	var b: Dictionary = session.buildings
+	check(bm.place("crate", Vector2i(-5, 2), 0)["ok"], "a crate between them")
+	check(MechNetwork.belt_problem(b, Vector2i(-5, 0), Vector2i(-5, 4)).contains("in the way"), "blocked by it")
+	_run(30.0)
+	eq(sim.rpm_of(Vector2i(-4, 4)), 0.0, "the belt is off")
+	check(sim.diagnose(Vector2i(-5, 0)).contains("RUNNING"), "the driving pulley still turns")
+	check(MechNetwork.belt_problem(b, Vector2i(-5, 0), Vector2i(-5, 0)) != "", "not to itself")
+
+
+func test_clutch_brake_and_gearbox_controls() -> void:
+	_line(["crank", "clutch", "gearbox", "brake", "load"])
+	_crank()
+	_run(4.0)
+	check(sim.rpm_of(Vector2i(-2, 0)) > 20.0, "runs with the clutch closed")
+	bm.configure(Vector2i(-5, 0), "on", false)
+	bm.configure(Vector2i(-3, 0), "on", true)
+	_run(3.0)
+	eq(sim.rpm_of(Vector2i(-2, 0)), 0.0, "open clutch and brake: the far side stands")
+	check(sim.rpm_of(Vector2i(-6, 0)) > 50.0, "the crank side keeps turning")
+	check(sim.diagnose(Vector2i(-5, 0)).contains("CLUTCH OPEN"), "reason shown")
+	bm.configure(Vector2i(-4, 0), "gear", 1)
+	bm.configure(Vector2i(-3, 0), "on", false)
+	bm.configure(Vector2i(-5, 0), "on", true)
+	_run(6.0)
+	near(sim.rpm_of(Vector2i(-2, 0)) / sim.rpm_of(Vector2i(-6, 0)), 2.0, 0.02, "second ratio doubles the speed")
+
+
+func test_overload_stalls_and_says_why() -> void:
+	_line(["crank", "load", "load", "load", "load", "load", "load", "load", "load", "load", "load", "load", "load"])
+	_crank()
+	_run(3.0)
+	eq(sim.rpm_of(Vector2i(-6, 0)), 0.0, "48 N*m holds the crank still")
+	check(sim.diagnose(Vector2i(-6, 0)).begins_with("STALLED"), sim.diagnose(Vector2i(-6, 0)))
+	eq(sim.lamp_state(Vector2i(-6, 0)), "stalled", "lamp")
+
+
+func test_flywheel_stores_energy() -> void:
+	_line(["crank", "flywheel"])
+	_crank()
+	_run(25.0)
+	check(sim.readings(Vector2i(-5, 0))["energy"] > 200.0, "%.0f J stored" % sim.readings(Vector2i(-5, 0))["energy"])
+
+
+func test_rebuild_only_on_change_and_keeps_the_spin() -> void:
+	_line(["crank", "shaft", "shaft"])
+	_crank()
+	_run(4.0)
+	var n: int = sim.rebuilds
+	var rpm: float = sim.rpm_of(Vector2i(-5, 0))
+	_run(1.0)
+	eq(sim.rebuilds, n, "no rebuild while nothing changes")
+	bm.place("shaft", Vector2i(-3, 0), 0)
+	sim.advance(MechSim.TICK)
+	eq(sim.rebuilds, n + 1, "one rebuild for one edit")
+	check(sim.rpm_of(Vector2i(-5, 0)) > rpm * 0.7, "an edit does not stop the line")
+	bm.remove(Vector2i(-6, 0))
+	sim.advance(MechSim.TICK)
+	check(not sim.is_crank_driven(Vector2i(-6, 0)), "driver state is dropped with the crank")
+
+
+func test_line_across_a_negative_chunk_edge() -> void:
+	for origin: Vector2i in [Vector2i(-35, -3), Vector2i(4, 4)]:
+		for i in 5:
+			session.buildings[origin + Vector2i(i, 0)] = {"kind": ["crank", "shaft", "gears", "shaft", "crusher"][i], "rot": 0}
 	sim.mark_dirty()
-	sim.set_crank_driven(Vector2i(0, 0), true)
-	sim.advance(0.1)
-	var s: Dictionary = sim.snapshot_for(Vector2i(0, 0))
-	eq(s["status"], "ok", "the chain itself is valid")
-	check(s["stalled"], "native model said zero rpm while driven, so the UI shows a stall")
-	near(s["rpm"], 0.0, 0.0001, "no speed")
+	_crank(Vector2i(-35, -3))
+	_crank(Vector2i(4, 4))
+	_run(3.0)
+	check(sim.rpm_of(Vector2i(-31, -3)) < -10.0, "crosses x = -32")
+	eq(sim.rpm_of(Vector2i(-31, -3)), sim.rpm_of(Vector2i(8, 4)), "same result inside one chunk")
 
 
-func test_crusher_processes_ore_through_the_native_step() -> void:
-	_build_line(["crank", "shaft", "crusher"])
-	var cc: Vector2i = Vector2i(-2, 0)
-	var e: Dictionary = session.crusher_entry(cc)
-	e["hopper"] = 2
-	sim.set_crank_driven(Vector2i(-4, 0), true)
-	var done: Array = [0]
-	sim.crushed.connect(func(_c: Vector2i) -> void: done[0] += 1)
-	# FULL = 3600 units at 60 rpm per tick -> 60 ticks per piece, so 3 seconds covers two.
-	_run(3.5)
-	check(mock.calls_step > 0, "crusher progress comes from the bridge")
-	eq(int(e["hopper"]), 0, "hopper emptied")
-	eq(int(e["output"]), 2, "two crushed pieces came out")
-	eq(done[0], 2, "signal fired once per piece")
-	check(sim.crusher_progress(cc) >= 0.0, "inspector progress is available")
-
-
-func test_crusher_without_ore_or_drive_does_nothing() -> void:
-	_build_line(["crank", "shaft", "crusher"])
-	var e: Dictionary = session.crusher_entry(Vector2i(-2, 0))
-	_run(2.0)
-	eq(mock.calls_step, 0, "no step without a driver")
-	sim.set_crank_driven(Vector2i(-4, 0), true)
-	_run(1.0)
-	eq(mock.calls_step, 0, "no step with an empty hopper")
-	eq(int(e["output"]), 0, "nothing produced")
-
-
-func test_without_native_bridge_nothing_simulates() -> void:
-	SimBridge.provider = null
-	if SimBridge.available():
-		return # the real native bridge is loaded; this negative case does not apply
-	_build_line(["crank", "shaft", "crusher"])
-	var e: Dictionary = session.crusher_entry(Vector2i(-2, 0))
-	e["hopper"] = 3
-	sim.set_crank_driven(Vector2i(-4, 0), true)
-	_run(2.0)
-	var s: Dictionary = sim.snapshot_for(Vector2i(-4, 0))
-	check(not s["available"], "reported as unavailable")
-	near(s["rpm"], 0.0, 0.0001, "no speed is invented")
-	eq(int(e["output"]), 0, "no ore is crushed without the native model")
-	eq(int(e["hopper"]), 3, "ore stays in the hopper")
-	check(String(s["reason"]).contains("unavailable"), "the UI is told why")
-
-
-func test_invalid_chain_never_runs() -> void:
-	bm.place("crank", Vector2i(-4, 0), 0)
-	bm.place("crusher", Vector2i(-3, 0), 0)
-	var e: Dictionary = session.crusher_entry(Vector2i(-3, 0))
-	e["hopper"] = 1
-	sim.set_crank_driven(Vector2i(-4, 0), true)
-	_run(1.0)
-	eq(sim.snapshot_for(Vector2i(-4, 0))["status"], "invalid", "crank straight into crusher")
-	eq(int(e["output"]), 0, "invalid chains do not process")
-	eq(mock.calls_sample, 0, "the bridge is not asked about an invalid chain")
-
-
-func test_editing_rebuilds_chains_and_cleans_state() -> void:
-	_build_line(["crank", "shaft", "crusher"])
-	sim.set_crank_driven(Vector2i(-4, 0), true)
-	sim.advance(0.1)
-	check(sim.angle_of(Vector2i(-3, 0)) > 0.0, "turning")
-	bm.remove(Vector2i(-3, 0))
-	sim.advance(0.1)
-	eq(sim.snapshot_for(Vector2i(-4, 0))["status"], "incomplete", "removing a shaft breaks the chain")
-	near(sim.angle_of(Vector2i(-3, 0)), 0.0, 0.0001, "the removed machine's angle is forgotten")
-	bm.remove(Vector2i(-4, 0))
-	sim.advance(0.1)
-	check(not sim.is_crank_driven(Vector2i(-4, 0)), "driver state is dropped with the crank")
+func test_same_inputs_give_the_same_result() -> void:
+	var seen: Array = []
+	for _round in 2:
+		after_each()
+		before_each()
+		_line(["crank", "gearbox", "junction", "crusher"])
+		check(bm.place("load", Vector2i(-4, 1), 1)["ok"], "branch")
+		session.crusher_entry(Vector2i(-3, 0))["hopper"] = 9
+		_crank()
+		_run(7.3)
+		seen.append([sim.rpm_of(Vector2i(-3, 0)), sim.angle_of(Vector2i(-4, 1)), session.crushers[Vector2i(-3, 0)]["state"]])
+	eq(seen[0], seen[1], "bit for bit")
 
 
 func test_big_frame_does_not_spiral() -> void:
-	_build_line(["crank", "shaft", "crusher"])
-	sim.set_crank_driven(Vector2i(-4, 0), true)
+	_line(["crank", "shaft", "crusher"])
+	_crank()
 	sim.advance(1000.0)
 	check(sim.ticks_run <= MechSim.MAX_TICKS_PER_FRAME + 1, "a long hitch is clamped (%d ticks)" % sim.ticks_run)

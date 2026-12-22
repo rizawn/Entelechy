@@ -17,12 +17,16 @@ extends RefCounted
 ##   crusher roller A +1, roller B -1.
 
 const Lib := preload("material_library.gd")
-const KINDS: PackedStringArray = ["crank", "shaft", "gears", "load", "crusher"]
+const KINDS: PackedStringArray = ["crank", "shaft", "gears", "load", "crusher", "waterwheel", "gearbox",
+	"junction", "pulley", "clutch", "flywheel", "brake", "sawmill", "crate", "hopper", "chute", "conveyor",
+	"foundation", "floor", "wall", "doorway", "railing", "post", "beam", "roof"]
+## Kinds whose model file has another name (foundation.glb is the small footing below machines).
+const FILES: Dictionary = {"foundation": "foundation_block"}
 const ALIASES: Dictionary = {"gear": "gears", "crusher_rollers": "crusher"}
 const AXIS := Vector3(0.0, 0.5, 0.0)
 const PLANET_R := 0.216
 
-## kind -> { spin group name: [ratio, pivot] }
+## kind -> { spin group name: [ratio, pivot, follows the input half?, turns about Z instead of X?] }
 static var SPIN: Dictionary = {
 	"crank": {"Spin_Main": [1.0, AXIS]},
 	"shaft": {"Spin_Main": [1.0, AXIS]},
@@ -35,9 +39,21 @@ static var SPIN: Dictionary = {
 	},
 	"load": {"Spin_Main": [1.0, AXIS]},
 	"crusher": {"Spin_A": [1.0, AXIS], "Spin_B": [-1.0, Vector3(0.0, 0.5, 0.17)]},
+	"waterwheel": {"Spin_Main": [1.0, AXIS]},
+	"gearbox": {"Spin_In": [1.0, AXIS, true], "Spin_Out": [1.0, AXIS]},
+	"junction": {"Spin_Main": [1.0, AXIS], "Spin_Side": [1.0, AXIS, false, true]},
+	"pulley": {"Spin_Main": [1.0, AXIS]},
+	"clutch": {"Spin_In": [1.0, AXIS, true], "Spin_Out": [1.0, AXIS]},
+	"flywheel": {"Spin_Main": [1.0, AXIS]},
+	"brake": {"Spin_Main": [1.0, AXIS]},
+	"sawmill": {"Spin_Main": [1.0, AXIS]},
+	"conveyor": {"Spin_Side": [1.0, AXIS, false, true]},
 }
+## kind -> [lever pivot, axis]
+const LEVERS: Dictionary = {"gearbox": [Vector3(0.0, 0.66, 0.0), Vector3(0, 0, 1)],
+	"clutch": [Vector3(0.145, 0.35, 0.22), Vector3(0, 0, 1)], "brake": [Vector3(0.06, 0.53, 0.31), Vector3(1, 0, 0)]}
 
-const TERMINAL: PackedStringArray = ["crusher"]
+const TERMINAL: PackedStringArray = ["crusher", "sawmill"]
 const STATES: Dictionary = {
 	"running": [Color(0.24, 0.85, 0.32), 0.7],
 	"idle": [Color(0.95, 0.62, 0.18), 0.5],
@@ -83,10 +99,10 @@ static func spin_ratios(kind: String) -> Dictionary:
 ## Builds one machine. Returns null (and push_error) for an unknown kind.
 func make(kind: String) -> Node3D:
 	var k: String = ALIASES.get(kind, kind)
-	if not SPIN.has(k):
+	if not KINDS.has(k):
 		push_error("machines.make: unknown kind '%s' (expected %s)" % [kind, ", ".join(KINDS)])
 		return null
-	var ps := load("%s/models/%s.glb" % [_base, k]) as PackedScene
+	var ps := load("%s/models/%s.glb" % [_base, FILES.get(k, k)]) as PackedScene
 	if ps == null:
 		push_error("machines.make: missing model for '%s'" % k)
 		return null
@@ -94,7 +110,7 @@ func make(kind: String) -> Node3D:
 	root.name = "Machine_" + k
 	var body := root.get_child(0) as Node3D
 	var pivots: Array[Node3D] = []
-	var groups: Dictionary = SPIN[k]
+	var groups: Dictionary = SPIN.get(k, {})
 	for g: String in groups:
 		var spin := body.get_node_or_null(g) as Node3D
 		if spin == null:
@@ -104,6 +120,8 @@ func make(kind: String) -> Node3D:
 		pivot.name = "Pivot_" + g.trim_prefix("Spin_")
 		pivot.position = groups[g][1]
 		pivot.set_meta("spin_ratio", float(groups[g][0]))
+		pivot.set_meta("spin_in", (groups[g] as Array).size() > 2 and bool(groups[g][2]))
+		pivot.set_meta("spin_z", (groups[g] as Array).size() > 3)
 		body.add_child(pivot)
 		pivot.owner = root  # keeps ownership consistent (scene can be packed/saved)
 		body.remove_child(spin)
@@ -115,27 +133,64 @@ func make(kind: String) -> Node3D:
 	root.set_meta("machine_kind", k)
 	root.set_meta("spin_pivots", pivots)
 	_apply_materials(root)
-	_add_port(root, "PortIn", -0.5)
-	if not TERMINAL.has(k):
-		_add_port(root, "PortOut", 0.5)
+	if LEVERS.has(k):
+		var lever := body.get_node("Lever") as Node3D
+		var hinge := Node3D.new()
+		hinge.name = "Hinge"
+		hinge.position = LEVERS[k][0]
+		body.add_child(hinge)
+		hinge.owner = root
+		body.remove_child(lever)
+		lever.owner = null
+		hinge.add_child(lever)
+		lever.owner = root
+		lever.position -= hinge.position
+		root.set_meta("hinge", hinge)
+	if groups.has("Spin_Side") and k == "conveyor":
+		pass # driven from the sides; the flanges on the model mark the ends
+	elif not groups.is_empty():
+		if k != "waterwheel":
+			_add_port(root, "PortIn", -0.5)
+		if not TERMINAL.has(k):
+			_add_port(root, "PortOut", 0.5)
 	set_state(root, "idle")
 	return root
 
 
-## Absolute pose: angle = output shaft angle (radians, signed).
-func animate(model: Node3D, angle: float) -> void:
+## Shows the controls of a machine as set: clutch and brake lever, gear stick.
+func configure(model: Node3D, b: Dictionary) -> void:
+	if not model.has_meta("hinge"):
+		return
+	var hinge := model.get_meta("hinge") as Node3D
+	var kind: String = model.get_meta("machine_kind")
+	match kind:
+		"clutch":
+			var on: bool = b.get("on", true)
+			hinge.basis = Basis(LEVERS[kind][1], 0.0 if on else -0.32)
+			for p: Node3D in model.get_meta("spin_pivots"):
+				if p.name == "Pivot_Out":
+					p.position.x = 0.0 if on else 0.03 # a visible gap between the plates
+		"brake":
+			hinge.basis = Basis(LEVERS[kind][1], 0.42 if b.get("on", false) else 0.0)
+		"gearbox":
+			hinge.basis = Basis(LEVERS[kind][1], -0.4 + 0.16 * int(b.get("gear", 0)))
+
+
+## Absolute pose: angle = output shaft angle, angle_in = input half (radians, signed).
+func animate(model: Node3D, angle: float, angle_in: float = NAN) -> void:
 	if model == null or not model.has_meta("spin_pivots"):
 		return
 	for p: Node3D in model.get_meta("spin_pivots"):
 		var r: float = p.get_meta("spin_ratio", 1.0)
-		p.rotation = Vector3(wrapf(r * angle, -PI, PI), 0.0, 0.0)
+		var a: float = wrapf(r * (angle_in if p.get_meta("spin_in") and not is_nan(angle_in) else angle), -PI, PI)
+		p.rotation = Vector3(0.0, 0.0, a) if p.get_meta("spin_z") else Vector3(a, 0.0, 0.0)
 
 
 ## Status lamp: running | idle | stalled | invalid | off.
 func set_state(model: Node3D, state: String) -> void:
-	var lamp_mat := model.get_meta("lamp_material", null) as StandardMaterial3D
-	if lamp_mat == null:
+	if not model.has_meta("lamp_material"):
 		return
+	var lamp_mat := model.get_meta("lamp_material") as StandardMaterial3D
 	var s: Array = STATES.get(state, STATES["off"])
 	lamp_mat.emission = s[0]
 	lamp_mat.emission_energy_multiplier = s[1]

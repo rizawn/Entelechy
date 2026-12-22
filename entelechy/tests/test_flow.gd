@@ -1,7 +1,7 @@
 extends TestCase
 ## Whole-application flow, headless: menu -> new game -> gather -> craft -> build ->
 ## drive -> crush -> save -> quit -> continue. Uses the real Main, WorldView, Interaction.
-## Requires the native bridge. Each ore takes 480 ticks at 30 rpm.
+## Requires the native bridge.
 
 const SAVE: String = "user://test_flow/world.json"
 
@@ -73,7 +73,8 @@ func test_full_survival_loop_with_save_and_reload() -> void:
 	check(s.inventory.count("ore") >= 6, "ore gathered")
 	check(s.depleted.size() > 0, "depleted resources are tracked for saving")
 
-	# Craft.
+	# Craft (the roadmap is tested on its own: open the gear stage here).
+	Quests.grant_legacy(s)
 	for kind: String in ["crank", "shaft", "gears", "shaft", "crusher"]:
 		var r: Dictionary = Crafting.craft(s, kind)
 		check(r["ok"], "craft %s: %s" % [kind, r.get("reason", "")])
@@ -96,19 +97,16 @@ func test_full_survival_loop_with_save_and_reload() -> void:
 	eq(s.inventory.count("ore"), ore_before - 3, "ore leaves the inventory")
 	_press_building(Vector2i(-4, 0))
 	check(w.sim.is_crank_driven(Vector2i(-4, 0)), "holding the crank drives it")
-	w.sim.advance(MechSim.TICK)
-	var snap: Dictionary = w.sim.snapshot_for(cc)
-	check(is_equal_approx(snap["rpm"], -30.0), "signed output rpm")
-	check(is_equal_approx(snap["torque"], 6.0), "output torque")
-	check(is_equal_approx(snap["power"], 6.0 * PI), "output watts")
-	for part in [[-4, "Main", 6.0], [-3, "Main", 6.0], [-2, "Sun", 6.0], [-2, "Ring", -3.0], [-1, "Main", -3.0], [0, "A", -3.0], [0, "B", 3.0]]:
-		var model: Node3D = w.build.nodes[Vector2i(part[0], 0)]
-		var pivot := model.find_child("Pivot_" + str(part[1]), true, false) as Node3D
-		check(pivot != null and pivot.get_child_count() > 0 and absf(pivot.rotation_degrees.x - float(part[2])) < 0.001, "rendered pivot after one tick %s" % [part])
-		if pivot != null:
-			print("MOTION ", part, " observed degrees ", pivot.rotation_degrees.x)
-	for _i in 3 * 480 - 1:
+	for _i in 240:
 		w.sim.advance(MechSim.TICK)
+	near(w.sim.rpm_of(cc), -0.5 * w.sim.rpm_of(Vector2i(-4, 0)), 0.05, "gears halve and reverse")
+	for part in [[-4, "Main", -4, 1.0], [-3, "Main", -3, 1.0], [-2, "Ring", -2, 1.0], [-1, "Main", -1, 1.0], [0, "A", 0, 1.0], [0, "B", 0, -1.0]]:
+		var pivot := w.build.nodes[Vector2i(part[0], 0)].find_child("Pivot_" + str(part[1]), true, false) as Node3D
+		near(angle_difference(pivot.rotation.x, w.sim.angle_of(Vector2i(part[2], 0)) * part[3]), 0.0, 0.001, "the model shows the simulated angle %s" % [part])
+	var guard: int = 0
+	while int(s.crushers[cc]["output"]) < 3 and guard < 6000:
+		w.sim.advance(MechSim.TICK)
+		guard += 1
 	w.interaction.release_primary()
 	check(not w.sim.is_crank_driven(Vector2i(-4, 0)), "releasing the crank stops it")
 	eq(int(s.crushers[cc]["output"]), 3, "three pieces crushed")
@@ -119,7 +117,8 @@ func test_full_survival_loop_with_save_and_reload() -> void:
 	# Leave a piece of work in the crusher so the native state is saved too.
 	_press_building(cc)
 	_press_building(Vector2i(-4, 0))
-	w.sim.advance(MechSim.TICK)
+	for _i in 60:
+		w.sim.advance(MechSim.TICK)
 	check(s.crushers[cc]["state"][1] > 0, "native partial progress")
 	w.interaction.release_primary()
 	w.rig.focus = Vector3(3.0, 2.0, 4.0)

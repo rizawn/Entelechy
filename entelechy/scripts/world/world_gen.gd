@@ -19,12 +19,23 @@ const MIN_SPACING: float = 2.2
 
 ## Terrain recipe. Saves store the version they were made with, because buildings, harvested
 ## resource ids and the player's position only make sense on the terrain they were made on.
-## 1 = rolling hills. 2 = adds mountain ranges, valleys and lakes. Never edit a released
-## recipe: add a new version instead.
-const VERSION: int = 2
+## 1 = rolling hills. 2 = adds mountain ranges, valleys and lakes. 3 = adds flowing rivers
+## with level terraces. Never edit a released recipe: add a new version instead.
+const VERSION: int = 3
 const TREE_LINE: float = 85.0
 ## Lake surface (version 2 only).
 const WATER_Y: float = -7.0
+
+## Rivers (version 3): channels at lake level that wind roughly north-south, one in every
+## RIVER_SPACING metres. water.gdshader repeats _river_offset() with the same numbers.
+const RIVER_X: float = 150.0
+const RIVER_SPACING: float = 6000.0
+const RIVER_SHIFT: float = 5171.0
+const RIVER_HALF: float = 3.75
+const RIVER_BED: float = -7.95
+const TERRACE_Y: float = -6.5
+const TERRACE_W: float = 20.0
+const RIVER_BLEND: float = 90.0
 
 var world_seed: int = 1
 var version: int = VERSION
@@ -36,6 +47,7 @@ var _rocky: FastNoiseLite = FastNoiseLite.new()
 var _soil: FastNoiseLite = FastNoiseLite.new()
 var _range: FastNoiseLite = FastNoiseLite.new()
 var _ridge: FastNoiseLite = FastNoiseLite.new()
+var _phase: Vector2 = Vector2.ZERO # river meander
 
 
 func _init(seed_value: int = 1, gen_version: int = VERSION) -> void:
@@ -52,6 +64,7 @@ func _init(seed_value: int = 1, gen_version: int = VERSION) -> void:
 	_setup(_ridge, 97, 0.0017)
 	_ridge.fractal_octaves = 3
 	_ridge.fractal_gain = 0.38
+	_phase = Vector2(fmod(world_seed * 0.7391, TAU), fmod(world_seed * 1.9173, TAU))
 
 
 func _setup(n: FastNoiseLite, salt: int, freq: float) -> void:
@@ -68,14 +81,58 @@ static func chunk_origin(c: Vector2i) -> Vector2:
 	return Vector2(c.x * CHUNK_SIZE, c.y * CHUNK_SIZE)
 
 
-func height(x: float, z: float) -> float:
+## `grain` is the sampling distance of a coarse far-terrain mesh: narrow channels widen and
+## deepen with it so that a river does not break up or turn to sand between its vertices.
+func height(x: float, z: float, grain: float = 0.0) -> float:
 	var h: float = PLATEAU_H + _base.get_noise_2d(x, z) * 16.0 \
 		+ _hills.get_noise_2d(x, z) * 4.5 + _detail.get_noise_2d(x, z) * 0.35
 	if version >= 2:
 		h += _relief(x, z)
 	var d: float = sqrt(x * x + z * z)
 	var t: float = smoothstep(FLAT_R, BLEND_R, d)
-	return lerpf(PLATEAU_H, h, t)
+	h = lerpf(PLATEAU_H, h, t)
+	if version >= 3:
+		var off: float = absf(_river_offset(x, z))
+		if off < RIVER_HALF + TERRACE_W + RIVER_BLEND:
+			var half: float = maxf(RIVER_HALF, minf(grain, 32.0) * 0.6)
+			h = lerpf(TERRACE_Y, h, smoothstep(half + TERRACE_W, half + TERRACE_W + RIVER_BLEND, off))
+			h = lerpf(RIVER_BED - minf(grain, 32.0) * 0.4, h, smoothstep(half, half + 1.0, off))
+	return h
+
+
+func _meander(z: float) -> float:
+	return 700.0 * (sin(z / 2900.0 + _phase.x) - sin(_phase.x)) + smoothstep(60.0, 300.0, absf(z)) * (60.0 * sin(z / 310.0 + _phase.x) + 22.0 * sin(z / 97.0 + _phase.y))
+
+
+## Signed distance (metres, + = east) from the centre line of the nearest river.
+func _river_offset(x: float, z: float) -> float:
+	var k: float = roundf((x - RIVER_X) / RIVER_SPACING)
+	z += k * RIVER_SHIFT # every river winds differently
+	var slope: float = _meander(z + 0.5) - _meander(z - 0.5)
+	return (x - RIVER_X - k * RIVER_SPACING - _meander(z)) / sqrt(1.0 + slope * slope)
+
+
+## Water velocity (x, z in m/s): along the channel, fastest in the middle, zero anywhere else
+## (lakes stand still, and worlds before version 3 have no rivers).
+func flow(x: float, z: float) -> Vector2:
+	if version < 3:
+		return Vector2.ZERO
+	var off: float = absf(_river_offset(x, z)) / RIVER_HALF
+	if off >= 1.0:
+		return Vector2.ZERO
+	z += roundf((x - RIVER_X) / RIVER_SPACING) * RIVER_SHIFT
+	var along: Vector2 = Vector2(_meander(z + 0.5) - _meander(z - 0.5), 1.0).normalized()
+	return along * (1.9 + 0.25 * sin(z / 211.0 + _phase.x)) * (1.0 - 0.35 * off * off)
+
+
+## Metres from the edge of the nearest river, INF in worlds without rivers.
+func river_distance(x: float, z: float) -> float:
+	return maxf(absf(_river_offset(x, z)) - RIVER_HALF, 0.0) if version >= 3 else INF
+
+
+## (phase x, phase y, 1 when this world has rivers) for the water shader.
+func river_uniform() -> Vector3:
+	return Vector3(_phase.x, _phase.y, 1.0 if version >= 3 else 0.0)
 
 
 ## Version 2: ridged mountains where the range noise is high, broad basins where it is low.
