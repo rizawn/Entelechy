@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_albedo.jpg" id="1_hjf8f"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_orm.jpg" id="2_jylyl"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_normal.jpg" id="3_gv4cy"]
+
+[resource]
+resource_name = "ent_stone"
+albedo_texture = ExtResource("1_hjf8f")
+roughness_texture = ExtResource("2_jylyl")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_gv4cy")
+ao_enabled = true
+ao_texture = ExtResource("2_jylyl")
+uv1_scale = Vector3(1.2, 1.2, 1.2)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

@@ -1,0 +1,72 @@
+extends SceneTree
+## Headless test runner. Usage (from anywhere):
+##   Godot --headless --path <game dir> -s res://tests/run_tests.gd [-- --filter=name]
+## Exit code 0 = every test passed, 1 = at least one failure.
+
+const SUITES: PackedStringArray = [
+	"res://tests/test_foundation.gd",
+	"res://tests/test_world.gd",
+	"res://tests/test_streaming.gd",
+	"res://tests/test_build.gd",
+	"res://tests/test_sim.gd",
+	"res://tests/test_save.gd",
+	"res://tests/test_native.gd",
+	"res://tests/test_flow.gd",
+	"res://tests/test_view.gd",
+]
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func _run() -> void:
+	AppLog.echo_to_console = false
+	AppLog.set_path("user://logs/test_run.log")
+	InputSetup.register()
+	var filter: String = ""
+	for a: String in OS.get_cmdline_user_args():
+		if a.begins_with("--filter="):
+			filter = a.trim_prefix("--filter=")
+	var passed: int = 0
+	var failed: int = 0
+	var failed_names: Array[String] = []
+	var started: int = Time.get_ticks_msec()
+	for path: String in SUITES:
+		var script: Variant = load(path)
+		if not (script is GDScript):
+			print("FAIL  %s could not be loaded (parse error?)" % path)
+			failed += 1
+			failed_names.append(path)
+			continue
+		var probe: Object = (script as GDScript).new()
+		var methods: Array[String] = []
+		for m: Dictionary in probe.get_method_list():
+			var n: String = m["name"]
+			if n.begins_with("test_") and (filter == "" or n.contains(filter) or path.contains(filter)):
+				methods.append(n)
+		methods.sort()
+		for n: String in methods:
+			var t: TestCase = (script as GDScript).new()
+			t.tree = self
+			t._current = n
+			SimBridge.provider = null
+			MachineLoader.reset()
+			t.before_each()
+			await t.call(n)
+			t.after_each()
+			SimBridge.provider = null
+			if t.failures.is_empty():
+				passed += 1
+				print("PASS  %s :: %s" % [path.get_file(), n])
+			else:
+				failed += 1
+				failed_names.append("%s :: %s" % [path.get_file(), n])
+				print("FAIL  %s :: %s" % [path.get_file(), n])
+				for f: String in t.failures:
+					print("        - " + f)
+	print("")
+	print("RESULT: %d passed, %d failed, %d total, %d ms" % [passed, failed, passed + failed, Time.get_ticks_msec() - started])
+	for n: String in failed_names:
+		print("  failed: " + n)
+	quit(1 if failed > 0 else 0)

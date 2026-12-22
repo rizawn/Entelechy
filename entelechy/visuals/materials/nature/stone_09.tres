@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/stone_09_albedo.jpg" id="1_ymfac"]
+[ext_resource type="Texture2D" path="res://visuals/textures/stone_09_normal.jpg" id="2_5bqfo"]
+
+[resource]
+albedo_texture = ExtResource("1_ymfac")
+metallic_specular = 0.3
+roughness = 0.85
+normal_enabled = true
+normal_texture = ExtResource("2_5bqfo")
+texture_filter = 5

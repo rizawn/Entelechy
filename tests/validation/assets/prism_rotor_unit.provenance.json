@@ -1,0 +1,57 @@
+{
+  "asset": "prism_rotor_unit.glb",
+  "path": "tests/validation/assets/prism_rotor_unit.glb",
+  "sha256": "A1A6638378564A95D8FAA8A518ABF93051C5010BC222D4F25C155C6CE9C5E835",
+  "bytes": 44156,
+  "status": "validation-only, not production",
+  "origin": "original",
+  "author": "Prism (OpenBot agent, model claude-opus-5-5) for the Entelechy project",
+  "created": "2026-12-22",
+  "third_party_content": "none (procedural primitives only; no downloaded meshes, textures or materials)",
+  "license": {
+    "proposed": "project-owned; CC0-1.0 acceptable if Axiom/Oracle prefer",
+    "confirmed": false,
+    "note": "Forma is GPL-3.0-or-later; that license covers the tool, not models it outputs from user-authored code."
+  },
+  "tool": {
+    "name": "Forma 3D (MCP)",
+    "package": "forma-3d",
+    "version": "0.4.6",
+    "license": "GPL-3.0-or-later",
+    "homepage": "https://github.com/wrong-nebula/forma",
+    "generator_in_glb": "forma-core 0.4",
+    "invocation": "npx -y -p forma-3d forma-3d-mcp",
+    "export": "mcp__forma__export scene=true (glTF 2.0 binary, Y-up, asset.extras.forma_yup=true)"
+  },
+  "source_code_forma": [
+    "units(\"m\")",
+    "base = box(0.40,0.30,0.04,z0=0) | bevel(vertical,0.01) | mat(\"prism_steel_dark\",color=(0.22,0.24,0.27),metallic=0.85,roughness=0.45) | group(\"PrismRotorUnit/Static\")",
+    "post = cyl(0.035,0.18,z0=0.04) | mat(\"prism_steel_bright\",color=(0.70,0.72,0.75),metallic=0.9,roughness=0.3) | group(\"PrismRotorUnit/Static\")",
+    "rotor_gear = gear(16,m=0.012,h=0.03,bore=0.02) | align_z0(0.22) | mat(\"prism_accent_orange\",color=(0.95,0.45,0.08),metallic=0.2,roughness=0.55) | group(\"PrismRotorUnit/Rotor\")",
+    "rotor_crank = box(0.16,0.03,0.02,z0=0.25) | move(0.08,0,0) | mat(\"prism_accent_orange\") | group(\"PrismRotorUnit/Rotor\")",
+    "rotor_handle = cyl(0.012,0.06,z0=0.27) | move(0.15,0,0) | mat(\"prism_grip_black\",color=(0.05,0.05,0.05),metallic=0.0,roughness=0.8) | group(\"PrismRotorUnit/Rotor\")",
+    "rotor_hub = cyl(0.014,0.03,z0=0.22) | mat(\"prism_steel_bright\") | group(\"PrismRotorUnit/Rotor\")"
+  ],
+  "structure": {
+    "units": "metres",
+    "up_axis_in_glb": "+Y",
+    "bounds_m": [0.40, 0.33, 0.30],
+    "pivot": "root at origin, footprint centred on X/Z, bottom of base at y=0; Rotor spins about +Y through the origin",
+    "hierarchy": "PrismRotorUnit > Static{base, post}, Rotor{rotor_crank, rotor_gear, rotor_handle, rotor_hub}",
+    "materials": ["prism_steel_dark", "prism_steel_bright", "prism_accent_orange", "prism_grip_black"],
+    "vertex_attributes": ["POSITION", "NORMAL"],
+    "uvs": false,
+    "collision_hints": "none; collision generated at import/runtime",
+    "notes": "rotor_hub reuses the post mesh with node scale [0.4, 0.1667, 0.4]"
+  },
+  "validation": {
+    "forma_lint": "0 findings, all parts watertight",
+    "godot": "4.7.2-stable, Forward+, Jolt Physics, d3d12",
+    "project": "tests/validation/assets/godot_asset_test",
+    "result_headless": "32 pass, 0 fail",
+    "result_windowed": "33 pass, 0 fail (includes render capture)"
+  },
+  "copies": [
+    {"path": "tests/validation/assets/godot_asset_test/models/prism_rotor_unit.glb", "sha256": "A1A6638378564A95D8FAA8A518ABF93051C5010BC222D4F25C155C6CE9C5E835"}
+  ]
+}

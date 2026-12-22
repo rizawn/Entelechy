@@ -1,0 +1,357 @@
+extends SceneTree
+## Plays the real game in a window through injected keys and mouse buttons: gathers from an
+## empty inventory, builds and runs a line, saves, reloads and explores.
+##   godot --path <game> -s res://tests/play_check.gd -- <shots dir>     exit 0 = every check passed
+## Aiming turns the player's head directly (there is no pointer to move); everything else is input.
+
+const SAVE: String = "user://play_check/world.json"
+const LINE: PackedStringArray = ["crank", "shaft", "gears", "shaft", "crusher"]
+
+var app: Main = null
+var out: String = ""
+var passed: int = 0
+var failed: int = 0
+var expect_pause: bool = false
+var heard: Dictionary = {}
+
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+
+func check(name_: String, ok: bool, detail: Variant = "") -> void:
+	passed += int(ok)
+	failed += int(not ok)
+	print("PLAY %s %s  %s" % ["PASS" if ok else "FAIL", name_, str(detail)])
+
+
+func frames(n: int) -> void:
+	for _i in n:
+		await process_frame
+		if app.state == Main.State.PAUSED and not expect_pause:
+			app.resume() # the window lost focus
+
+
+func seconds(s: float) -> void:
+	var end: int = Time.get_ticks_msec() + int(s * 1000.0)
+	while Time.get_ticks_msec() < end:
+		await frames(1)
+
+
+func key(code: Key, down: bool) -> void:
+	var ev: InputEventKey = InputEventKey.new()
+	ev.keycode = code
+	ev.physical_keycode = code
+	ev.pressed = down
+	Input.parse_input_event(ev)
+
+
+func tap(code: Key) -> void:
+	key(code, true)
+	await frames(2)
+	key(code, false)
+	await frames(2)
+
+
+func wheel(button: MouseButton, times: int) -> void:
+	for _i in times:
+		for down: bool in [true, false]:
+			var ev: InputEventMouseButton = InputEventMouseButton.new()
+			ev.button_index = button
+			ev.pressed = down
+			ev.position = root.size / 2.0
+			Input.parse_input_event(ev)
+		await frames(1)
+	await seconds(0.7)
+
+
+func shot(name_: String) -> void:
+	await RenderingServer.frame_post_draw
+	root.get_texture().get_image().save_png(out.path_join(name_ + ".png"))
+
+
+func look_at(p: Vector3) -> void:
+	var d: Vector3 = (p - app.world.rig.camera.global_position).normalized()
+	app.world.rig.yaw = atan2(-d.x, -d.z)
+	app.world.rig.fp_pitch = asin(d.y)
+
+
+## Walk with W towards p, sidestepping when something solid is in the way.
+func walk_to(p: Vector3, near: float, sprint: bool = false) -> bool:
+	var rig: CameraRig = app.world.rig
+	var end: int = Time.get_ticks_msec() + 14000
+	key(KEY_W, true)
+	if sprint:
+		key(KEY_SHIFT, true)
+	var last: Vector3 = rig.fp_pos
+	var side: Key = KEY_D
+	while Vector2(rig.fp_pos.x - p.x, rig.fp_pos.z - p.z).length() > near and Time.get_ticks_msec() < end:
+		look_at(p)
+		await frames(6)
+		if rig.fp_pos.distance_to(last) < 0.02:
+			key(side, true)
+			await seconds(0.45)
+			key(side, false)
+			side = KEY_A if side == KEY_D else KEY_D
+		last = rig.fp_pos
+	key(KEY_W, false)
+	key(KEY_SHIFT, false)
+	await frames(3)
+	return Time.get_ticks_msec() < end
+
+
+func nearest(item: String) -> String:
+	var best: String = ""
+	var dist: float = INF
+	for c: Vector2i in app.world.chunks.chunks:
+		var res: Dictionary = app.world.chunks.get_chunk(c).resources
+		for id: String in res:
+			var d: float = (res[id]["pos"] as Vector3).distance_to(app.world.rig.fp_pos)
+			if ItemDB.RESOURCES[res[id]["kind"]]["item"] == item and d < dist:
+				best = id
+				dist = d
+	return best
+
+
+func gather(item: String, want: int) -> void:
+	var w: WorldView = app.world
+	var inv: Inventory = app.session.inventory
+	for _i in 12:
+		if inv.count(item) >= want:
+			break
+		var id: String = nearest(item)
+		var r: Dictionary = w.chunks.get_resource(id)
+		await walk_to(r["pos"], 2.3)
+		for h: float in [1.0, 0.5, 1.5, 0.2]:
+			look_at((r["pos"] as Vector3) + Vector3.UP * h)
+			await frames(3)
+			if String(w.interaction.hover.get("id", "")) != "":
+				break
+		await shot("gather_%s" % item)
+		var tries: int = 0
+		while w.interaction.hover.get("type", "") == "resource" and tries < 8:
+			tries += 1
+			key(KEY_F, true)
+			await seconds(0.18)
+			if tries == 1:
+				await shot("hit_%s" % item)
+			key(KEY_F, false)
+			await seconds(0.35)
+	check("gather.%s" % item, inv.count(item) >= want, inv.count(item))
+
+
+func aim_cell(cell: Vector2i, up: float = 0.6) -> void:
+	look_at(app.world.build.model_position(cell) + Vector3.UP * up)
+	await frames(4)
+
+
+func _run() -> void:
+	out = OS.get_cmdline_user_args()[0] if OS.get_cmdline_user_args().size() > 0 else "user://play_check"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out))
+	app = Main.new()
+	root.add_child(app)
+	app.save_path = SAVE
+	SaveManager.delete_all(SAVE)
+	app.show_menu()
+	await seconds(0.5)
+	await shot("menu")
+	app.new_game(42, GameSession.MODE_SURVIVAL)
+	while app.state == Main.State.LOADING:
+		await frames(1)
+	await seconds(0.8)
+	var w: WorldView = app.world
+	var rig: CameraRig = w.rig
+	var inv: Inventory = app.session.inventory
+	w.hands.impact.connect(func(a: String, _p: Vector3) -> void: heard[a] = int(heard.get(a, 0)) + 1)
+	check("start.native_and_empty", app.native_ok() and inv.count("wood") == 0)
+	await _movement(rig)
+	await gather("wood", 18)
+	await gather("stone", 12)
+	await gather("ore", 4)
+	check("contacts.heard", heard.has("tree") and heard.has("rock"), heard)
+	await tap(KEY_I)
+	await shot("inventory")
+	for kind: String in ["crank", "shaft", "shaft", "gears", "crusher"]:
+		app.hud.craft(kind)
+	await tap(KEY_I)
+	check("craft.line", inv.count("crusher") == 1 and inv.count("shaft") == 2 and inv.count("gears") == 1)
+	var cells: Array[Vector2i] = await _build_line()
+	await _run_line(cells)
+	await _pause_save_reload(cells)
+	await _explore()
+	check("log.no_errors", AppLog.error_count() == 0, AppLog.error_count())
+	print("PLAY RESULT %d passed, %d failed" % [passed, failed])
+	app.quit_to_menu()
+	SaveManager.delete_all(SAVE)
+	quit(1 if failed > 0 else 0)
+
+
+func _movement(rig: CameraRig) -> void:
+	if not rig.first_person:
+		await tap(KEY_TAB)
+		await seconds(0.9)
+	check("camera.first_person", rig.first_person and app.world.hands.visible)
+	await shot("fp_idle")
+	var from: Vector3 = rig.fp_pos
+	key(KEY_W, true)
+	await seconds(0.7)
+	var walk: float = rig.speed
+	await shot("fp_walk")
+	key(KEY_SHIFT, true)
+	await seconds(0.6)
+	check("move.walk_and_sprint", rig.fp_pos.distance_to(from) > 2.0 and rig.speed > walk + 1.0, "%.1f then %.1f m/s" % [walk, rig.speed])
+	await shot("fp_sprint")
+	key(KEY_SHIFT, false)
+	key(KEY_W, false)
+	await seconds(0.3)
+	var eye: float = rig.camera.global_position.y - rig.fp_pos.y
+	key(KEY_CTRL, true)
+	await seconds(0.5)
+	var low: float = rig.camera.global_position.y - rig.fp_pos.y
+	key(KEY_CTRL, false)
+	await seconds(0.5)
+	key(KEY_SPACE, true)
+	await seconds(0.25)
+	var high: float = rig.camera.global_position.y - rig.fp_pos.y
+	key(KEY_SPACE, false)
+	await seconds(0.7)
+	check("move.crouch_and_jump", low < eye - 0.3 and high > eye + 0.2, "eye %.2f crouch %.2f jump %.2f" % [eye, low, high])
+
+
+func _build_line() -> Array[Vector2i]:
+	var w: WorldView = app.world
+	var cells: Array[Vector2i] = []
+	var here: Vector2i = BuildManager.cell_of(w.rig.fp_pos)
+	for r in 40:
+		for dz in range(-r, r + 1):
+			for dx in range(-r, r + 1):
+				var c: Vector2i = here + Vector2i(dx, dz)
+				if maxi(absi(dx), absi(dz)) != r or not cells.is_empty():
+					continue
+				var free: bool = true
+				for i in LINE.size():
+					var at: Vector2i = c + Vector2i(i, 0)
+					free = free and w.gen.cell_height(at) == w.gen.cell_height(c) and bool(w.build.check_place("shaft", at, 0)["ok"])
+					for s: int in [1, 2, 3]:
+						free = free and not w.chunks.blocks_cell(at + Vector2i(0, s))
+				if free:
+					for i in LINE.size():
+						cells.append(c + Vector2i(i, 0))
+	check("build.site", cells.size() == LINE.size(), cells)
+	for i in LINE.size():
+		await walk_to(w.build.model_position(cells[i]) + Vector3(0, 0, 2.6), 0.5)
+		await tap(KEY_1 + BuildingDB.HOTBAR.find(LINE[i]) as Key)
+		await aim_cell(cells[i], 0.0)
+		while w.interaction.build_rot != 0:
+			await tap(KEY_R)
+		if i == 2:
+			await shot("construction_preview")
+		key(KEY_F, true)
+		await seconds(0.16)
+		if i == 2:
+			await shot("construction_hammer")
+		key(KEY_F, false)
+		await seconds(0.5)
+		w.interaction.cancel_build()
+		check("build.%s" % LINE[i], String(app.session.buildings.get(cells[i], {}).get("kind", "")) == LINE[i], w.interaction.prompt)
+	return cells
+
+
+func _run_line(cells: Array[Vector2i]) -> void:
+	var w: WorldView = app.world
+	var ore: int = app.session.inventory.count("ore")
+	await aim_cell(cells[4], 0.8)
+	await tap(KEY_F)
+	await seconds(0.3)
+	await shot("feed")
+	check("crusher.fed", app.session.inventory.count("ore") == ore - 1, app.hud.toast_log[-1])
+	await walk_to(w.build.model_position(cells[0]) + Vector3(-0.4, 0, 1.4), 0.4)
+	await aim_cell(cells[0], 0.6)
+	key(KEY_F, true)
+	await seconds(1.5)
+	w.rig.fp_pitch = -0.75
+	await seconds(0.3)
+	var pivot: Node3D = w.build.nodes[cells[0]].find_child("Pivot_Main", true, false)
+	var worst: float = 0.0
+	for i in 40:
+		await frames(2)
+		var fist: Vector3 = (w.hands._hands[0]["root"] as Node3D).global_transform * Viewmodel.GRIP
+		worst = maxf(worst, fist.distance_to(pivot.global_transform * BuildingDB.CRANK_GRIP))
+		if i in [5, 25]:
+			await shot("crank_%d" % i)
+	check("crank.hand_follows", w.hands.reach > 0.99 and worst < 0.06, "worst %.3f m" % worst)
+	check("crank.line_runs", float(w.sim.snapshot_for(cells[4]).get("element_rpm", 0.0)) != 0.0, w.sim.snapshot_for(cells[4]).get("element_rpm"))
+	check("sound.machines", w.sound._voices.size() == LINE.size(), w.sound._voices.size())
+	var end: int = Time.get_ticks_msec() + 12000
+	while int(app.session.crusher_entry(cells[4])["output"]) < 1 and Time.get_ticks_msec() < end:
+		await frames(1)
+	key(KEY_F, false)
+	await seconds(0.4)
+	check("crank.stops", float(w.sim.snapshot_for(cells[4]).get("element_rpm", 0.0)) == 0.0 and w.sound._voices.is_empty() and w.rig.work_spot == null)
+	await walk_to(w.build.model_position(cells[4]) + Vector3(0, 0, 2.2), 0.5)
+	await aim_cell(cells[4], 0.8)
+	await shot("workshop")
+	await tap(KEY_F)
+	await seconds(0.4)
+	check("crusher.collected", app.session.inventory.count("crushed_ore") >= 1, app.hud.toast_log[-1])
+
+
+func _pause_save_reload(cells: Array[Vector2i]) -> void:
+	expect_pause = true
+	await tap(KEY_ESCAPE)
+	var hand: Vector3 = (app.world.hands._hands[0]["root"] as Node3D).position
+	var doing: String = app.world.hands.action
+	key(KEY_F, true)
+	await seconds(0.3)
+	key(KEY_F, false)
+	check("pause.hands_still", app.state == Main.State.PAUSED and hand == (app.world.hands._hands[0]["root"] as Node3D).position and app.world.hands.action == doing)
+	await tap(KEY_ESCAPE)
+	expect_pause = false
+	await tap(KEY_F5)
+	var at: Vector3 = app.world.rig.fp_pos
+	var items: Dictionary = {}
+	for id: String in ["wood", "stone", "ore", "crushed_ore"]:
+		items[id] = app.session.inventory.count(id)
+	app.quit_to_menu()
+	await seconds(0.3)
+	check("save.continue", app.continue_game())
+	while app.state == Main.State.LOADING:
+		await frames(1)
+	await seconds(0.6)
+	var same: bool = app.world.rig.fp_pos.distance_to(at) < 0.1 and app.session.buildings.size() == cells.size()
+	for id: String in items:
+		same = same and app.session.inventory.count(id) == items[id]
+	check("save.restored", same, "%s, %d machines" % [items, app.session.buildings.size()])
+	await shot("reloaded")
+
+
+func _explore() -> void:
+	var w: WorldView = app.world
+	var home: Vector3 = w.rig.fp_pos
+	if w.rig.first_person:
+		await tap(KEY_TAB)
+		await seconds(0.9)
+	var loaded: int = w.chunks.chunks.size()
+	await wheel(MOUSE_BUTTON_WHEEL_UP, 30)
+	await shot("zoom_close")
+	check("zoom.closest", w.rig.distance < 0.2, "%.2f m" % w.rig.distance)
+	await wheel(MOUSE_BUTTON_WHEEL_DOWN, 42)
+	await seconds(2.0)
+	await shot("zoom_region")
+	await wheel(MOUSE_BUTTON_WHEEL_DOWN, 24)
+	check("zoom.farthest", w.rig.distance > 50000.0, "%.0f m" % w.rig.distance)
+	await tap(KEY_HOME)
+	await seconds(1.5)
+	check("zoom.back_to_player", w.rig.distance < 40.0 and Vector2(w.rig.focus.x - home.x, w.rig.focus.z - home.z).length() < 1.0, "%.1f m" % w.rig.distance)
+	# A 12 km flight: chunks must keep up and memory must stay bounded.
+	var most: int = 0
+	var slowest: float = 0.0
+	for i in 400:
+		w.rig.focus += Vector3(30.0, 0, 6.0)
+		var t: int = Time.get_ticks_usec()
+		await frames(1)
+		slowest = maxf(slowest, (Time.get_ticks_usec() - t) / 1000.0)
+		most = maxi(most, w.chunks.chunks.size())
+	await seconds(2.0)
+	check("explore.bounded", most <= loaded * 2 and w.chunks.get_chunk(WorldGen.chunk_of(w.rig.focus)) != null, "%d chunks at most, slowest frame %.0f ms" % [most, slowest])
+	await shot("explore_12km")

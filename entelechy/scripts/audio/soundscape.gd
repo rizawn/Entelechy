@@ -1,0 +1,139 @@
+class_name Soundscape
+extends Node
+## Everything heard in the world, driven by events the game already raises: steps, landings,
+## tool contacts, felled trees and machines that are really turning.
+
+const DIR: String = "res://audio/%s.ogg"
+const MACHINE_RANGE: float = 28.0
+const MACHINE_VOICES: int = 10
+const LOOPS: Dictionary = {"crank": "shaft_loop", "shaft": "shaft_loop", "load": "shaft_loop",
+	"gears": "gears_loop", "crusher": "crusher_loop"}
+## contact -> [sound, variants, volume dB]
+const CONTACTS: Dictionary = {
+	"tree": ["chop", 3, 0.0], "rock": ["mine", 3, -4.0], "ore": ["mine", 3, -4.0],
+	"bush": ["rustle", 3, -6.0], "place": ["tap", 3, -4.0], "remove": ["tap", 3, -7.0],
+	"feed": ["stones", 3, -4.0], "collect": ["stones", 3, -8.0],
+}
+
+var world: WorldView = null
+
+var _wind: AudioStreamPlayer = null
+var _birds: AudioStreamPlayer = null
+var _voices: Dictionary = {} # cell -> AudioStreamPlayer3D
+var _clock: float = 0.0
+
+
+func setup(w: WorldView) -> void:
+	world = w
+	_wind = _loop("wind_loop")
+	_birds = _loop("birds_loop")
+	w.rig.stepped.connect(_step)
+	w.rig.landed.connect(func() -> void: _flat("land", -8.0))
+	w.hands.impact.connect(_contact)
+	w.interaction.felled.connect(func(pos: Vector3) -> void: _at("tree_fall", pos, 2.0, Viewmodel.HIT_TIME))
+
+
+func _loop(file: String) -> AudioStreamPlayer:
+	var p: AudioStreamPlayer = AudioStreamPlayer.new()
+	p.stream = _looped(file)
+	p.volume_db = -60.0
+	p.autoplay = true
+	add_child(p)
+	return p
+
+
+static func _looped(file: String) -> AudioStream:
+	var s: AudioStreamOggVorbis = load(DIR % file)
+	s.loop = true
+	return s
+
+
+func _flat(file: String, db: float) -> void:
+	var p: AudioStreamPlayer = AudioStreamPlayer.new()
+	p.stream = load(DIR % file)
+	p.volume_db = db
+	p.pitch_scale = randf_range(0.93, 1.07)
+	p.finished.connect(p.queue_free)
+	add_child(p)
+	p.play()
+
+
+func _at(file: String, pos: Vector3, db: float, delay: float = 0.0) -> void:
+	if delay > 0.0:
+		await get_tree().create_timer(delay).timeout
+		if not is_inside_tree():
+			return
+	var p: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
+	p.stream = load(DIR % file)
+	p.volume_db = db
+	p.unit_size = 6.0
+	p.max_distance = 120.0
+	p.pitch_scale = randf_range(0.94, 1.06)
+	p.finished.connect(p.queue_free)
+	add_child(p)
+	p.global_position = pos
+	p.play()
+
+
+func _contact(what: String, pos: Vector3) -> void:
+	if CONTACTS.has(what):
+		var c: Array = CONTACTS[what]
+		_at("%s_%d" % [c[0], randi() % int(c[1])], pos + Vector3.UP * 0.8, c[2])
+
+
+func _step() -> void:
+	var p: Vector3 = world.rig.fp_pos
+	var ground: String = "grass"
+	var w: Color = world.gen.ground_weights(p.x, p.z, p.y) # litter, dry grass, soil, rock
+	if w.a > 0.5:
+		ground = "stone"
+	elif w.r > 0.5 or w.b > 0.4:
+		ground = "dirt"
+	_flat("step_%s_%d" % [ground, randi() % 4], -13.0 if world.rig.crouching else -7.0)
+
+
+func _process(delta: float) -> void:
+	if world == null:
+		return
+	# Birds belong to the woods near the ground; wind takes over with height.
+	var up: float = clampf(world.rig.camera.global_position.y / 220.0, 0.0, 1.0)
+	var amb: float = Settings.volume_ambience
+	var k: float = 1.0 - exp(-1.5 * delta)
+	_wind.volume_db = lerpf(_wind.volume_db, linear_to_db(maxf(amb * lerpf(0.16, 0.5, up), 0.0001)), k)
+	_birds.volume_db = lerpf(_birds.volume_db, linear_to_db(maxf(amb * lerpf(0.5, 0.0, up), 0.0001)), k)
+	_clock -= delta
+	if _clock <= 0.0:
+		_clock = 0.1
+		_machines()
+
+
+## One loop per nearby turning machine, pitched by its simulated speed.
+func _machines() -> void:
+	var ear: Vector3 = world.rig.camera.global_position
+	var want: Dictionary = {}
+	for i in world.sim.chains.size():
+		if float(world.sim.snapshots[i]["rpm"]) == 0.0:
+			continue
+		for cell: Vector2i in world.sim.chains[i]["cells"]:
+			if want.size() < MACHINE_VOICES and world.build.nodes.has(cell) \
+					and world.build.model_position(cell).distance_to(ear) < MACHINE_RANGE:
+				var rpm: float = absf(float(world.sim.snapshot_for(cell).get("element_rpm", 0.0)))
+				if rpm > 0.0:
+					want[cell] = rpm
+	for cell: Vector2i in _voices.keys():
+		if not want.has(cell):
+			_voices[cell].queue_free()
+			_voices.erase(cell)
+	for cell: Vector2i in want:
+		if not _voices.has(cell):
+			var kind: String = world.session.buildings[cell]["kind"]
+			var p: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
+			p.stream = _looped(LOOPS[kind])
+			p.volume_db = -5.0 if kind == "crusher" else -11.0
+			p.unit_size = 3.0
+			p.max_distance = MACHINE_RANGE + 4.0
+			add_child(p)
+			p.global_position = world.build.model_position(cell) + Vector3.UP * 0.5
+			p.play()
+			_voices[cell] = p
+		_voices[cell].pitch_scale = clampf(want[cell] / 60.0, 0.3, 2.0)

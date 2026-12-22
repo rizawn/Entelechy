@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/m_handle_albedo.jpg" id="1_y1x5b"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_handle_orm.jpg" id="2_d403s"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_handle_normal.jpg" id="3_syxqq"]
+
+[resource]
+resource_name = "ent_handle"
+albedo_texture = ExtResource("1_y1x5b")
+roughness = 0.75
+roughness_texture = ExtResource("2_d403s")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("3_syxqq")
+ao_enabled = true
+ao_texture = ExtResource("2_d403s")
+uv1_scale = Vector3(1.8, 1.8, 1.8)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

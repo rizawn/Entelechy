@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/log_albedo.jpg" id="1_khm6i"]
+[ext_resource type="Texture2D" path="res://visuals/textures/log_normal.jpg" id="2_6iprf"]
+
+[resource]
+albedo_texture = ExtResource("1_khm6i")
+metallic_specular = 0.3
+roughness = 0.9
+normal_enabled = true
+normal_texture = ExtResource("2_6iprf")
+texture_filter = 5

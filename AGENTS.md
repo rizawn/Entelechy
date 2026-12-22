@@ -1,0 +1,1 @@
+﻿# Axiom reviews and integrates. Forge owns core and native, Atlas gameplay, Prism models and UI, Oracle research. Read before editing. Keep changes isolated until review. Report commands, failures, paths and risks. Limit revisions to three. No publishing or global changes.

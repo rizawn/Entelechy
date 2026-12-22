@@ -1,0 +1,4 @@
+units("m")
+_b = box(0.494,0.494,0.50,z0=-0.50) | bevel(top_rim,0.014)
+_c = box(0.494,0.324,0.50,z0=-0.50) | bevel(top_rim,0.014)
+blocks = _b | move(-0.25,0.25,0) | add(_b | move(0.25,0.25,-0.006)) | add(_c | move(-0.25,-0.165,-0.004)) | add(_c | move(0.25,-0.165,0)) | add(box(0.494,0.164,0.50,z0=-0.50) | bevel(top_rim,0.014) | move(-0.25,-0.415,0)) | add(box(0.494,0.164,0.50,z0=-0.50) | bevel(top_rim,0.014) | move(0.25,-0.415,-0.005)) | mat("ent_stone", color=(0.45,0.44,0.41), metallic=0, roughness=0.92)

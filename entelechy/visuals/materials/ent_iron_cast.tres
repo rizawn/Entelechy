@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/m_iron_albedo.jpg" id="1_5ttec"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_iron_orm.jpg" id="2_gat2x"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_iron_normal.jpg" id="3_b23li"]
+
+[resource]
+resource_name = "ent_iron_cast"
+albedo_texture = ExtResource("1_5ttec")
+metallic = 0.65
+roughness = 0.95
+roughness_texture = ExtResource("2_gat2x")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("3_b23li")
+ao_enabled = true
+ao_texture = ExtResource("2_gat2x")
+uv1_scale = Vector3(2.2, 2.2, 2.2)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

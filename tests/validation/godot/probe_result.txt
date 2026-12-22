@@ -1,0 +1,10 @@
+PROBE INFO engine=4.7.2-stable (official) adapter=NVIDIA GeForce RTX 5060 Laptop GPU
+PROBE PASS renderer_setting | forward_plus
+PROBE PASS renderer_actual_forward_plus | forward_plus driver=d3d12
+PROBE PASS physics_setting | Jolt Physics
+PROBE PASS jolt_settings_registered | physics/jolt_physics_3d/simulation/velocity_steps
+PROBE PASS input_action_defined | val_act
+PROBE PASS input_action_pressed | KEY_SPACE -> val_act
+PROBE PASS input_action_released | release
+PROBE PASS jolt_body_falls | fell=1.166 m in 30 physics frames
+PROBE RESULT failures=0

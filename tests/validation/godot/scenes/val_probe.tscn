@@ -1,0 +1,10 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/val_probe.gd" id="1_probe"]
+
+[node name="root" type="Node3D" unique_id=692019465]
+script = ExtResource("1_probe")
+
+[node name="ValCamera" type="Camera3D" parent="." unique_id=73880277]
+
+[node name="ValSun" type="DirectionalLight3D" parent="." unique_id=1356663888]

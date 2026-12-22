@@ -1,0 +1,16 @@
+.godot/
+build/
+builds/
+out/
+*.dll
+*.exe
+*.obj
+*.pdb
+.env*
+*.key
+*.pem
+export_credentials.cfg
+orchestration_test/
+!entelechy/scripts/build/
+# Downloads waiting for a decision; not part of the project
+kenney_impact-sounds.zip

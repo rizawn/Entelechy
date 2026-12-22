@@ -1,0 +1,13 @@
+[gd_resource type="ShaderMaterial" format=3]
+
+[ext_resource type="Shader" path="res://visuals/shaders/foliage.gdshader" id="1_lpdjn"]
+[ext_resource type="Texture2D" path="res://visuals/textures/foliage.png" id="2_c5aml"]
+
+[resource]
+render_priority = 0
+shader = ExtResource("1_lpdjn")
+shader_parameter/albedo_tex = ExtResource("2_c5aml")
+shader_parameter/wind = 0.0
+shader_parameter/backlight = 0.55
+shader_parameter/far_trees = true
+shader_parameter/mask_info = Vector4(32, 32, 0, 0)

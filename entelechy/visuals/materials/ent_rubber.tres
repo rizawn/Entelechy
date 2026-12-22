@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/m_iron_albedo.jpg" id="1_lh2fi"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_iron_orm.jpg" id="2_tvdda"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_iron_normal.jpg" id="3_nmh7h"]
+
+[resource]
+resource_name = "ent_rubber"
+albedo_color = Color(0.3, 0.3, 0.3, 1)
+albedo_texture = ExtResource("1_lh2fi")
+roughness_texture = ExtResource("2_tvdda")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.4
+normal_texture = ExtResource("3_nmh7h")
+ao_enabled = true
+ao_texture = ExtResource("2_tvdda")
+uv1_scale = Vector3(5, 5, 5)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

@@ -1,0 +1,13 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/rock_01_albedo.jpg" id="1_0vwu0"]
+[ext_resource type="Texture2D" path="res://visuals/textures/rock_01_normal.jpg" id="2_837bh"]
+
+[resource]
+albedo_color = Color(0.74, 0.86, 1, 1)
+albedo_texture = ExtResource("1_0vwu0")
+metallic_specular = 0.3
+roughness = 0.88
+normal_enabled = true
+normal_texture = ExtResource("2_837bh")
+texture_filter = 5

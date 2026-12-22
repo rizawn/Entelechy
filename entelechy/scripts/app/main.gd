@@ -1,0 +1,300 @@
+class_name Main
+extends Node
+## Application root and state machine: MENU -> LOADING -> PLAYING <-> PAUSED.
+## Public methods (new_game, continue_game, save_game, quit_to_menu, ...) are the same code
+## paths the buttons use, so the headless tests exercise the real flow.
+
+enum State { MENU, LOADING, PLAYING, PAUSED }
+
+const MIN_LOADING_SECONDS: float = 0.6
+
+var state: State = State.MENU
+var session: GameSession = null
+var world: WorldView = null
+var hud: Hud = null
+
+var ui: CanvasLayer = CanvasLayer.new()
+var menu: MainMenu = null
+var pause_menu: PauseMenu = null
+var loading: LoadingScreen = null
+var native_error: NativeErrorPanel = null
+var settings_menu: SettingsMenu = null
+var save_path: String = SaveManager.DEFAULT_PATH
+
+var _loading_time: float = 0.0
+var _fps_acc: float = 0.0
+var smoke: bool = false
+
+
+func _ready() -> void:
+	InputSetup.register()
+	Settings.load_from()
+	Settings.apply(get_window())
+	AppLog.info("app", "Entelechy starting, Godot %s, display %s" % [
+		Engine.get_version_info()["string"], DisplayServer.get_name()])
+	ui.layer = 10
+	ui.name = "UI"
+	add_child(ui)
+	menu = MainMenu.new()
+	menu.continue_pressed.connect(continue_game)
+	menu.new_game_pressed.connect(new_game)
+	menu.settings_pressed.connect(open_settings)
+	menu.exit_pressed.connect(exit_game)
+	ui.add_child(menu)
+	pause_menu = PauseMenu.new()
+	pause_menu.visible = false
+	pause_menu.resume_pressed.connect(resume)
+	pause_menu.save_pressed.connect(func() -> void: save_game(true))
+	pause_menu.settings_pressed.connect(open_settings)
+	pause_menu.quit_to_menu_pressed.connect(quit_to_menu)
+	pause_menu.exit_pressed.connect(exit_game)
+	ui.add_child(pause_menu)
+	loading = LoadingScreen.new()
+	ui.add_child(loading)
+	native_error = NativeErrorPanel.new()
+	ui.add_child(native_error)
+	show_menu()
+	native_ok()
+	if "--smoke" in OS.get_cmdline_user_args():
+		smoke = true
+		var script: Variant = load("res://tests/smoke_run.gd") if ResourceLoader.exists("res://tests/smoke_run.gd") else null
+		if script is GDScript:
+			var runner: Node = (script as GDScript).new()
+			add_child(runner)
+			runner.call("run", self)
+		else:
+			AppLog.error("app", "--smoke requested but res://tests/smoke_run.gd is missing")
+
+
+# ------------------------------------------------------------------ menu / flow
+
+func show_menu() -> void:
+	state = State.MENU
+	menu.visible = true
+	menu.set_save_info(_save_info())
+	menu.show_main()
+	pause_menu.visible = false
+
+
+## True when the native mechanics core is usable. Otherwise logs diagnostics and shows a blocking
+## error: there is no substitute simulation in the game.
+func native_ok() -> bool:
+	var problem: String = SimBridge.problem()
+	if problem == "":
+		if native_error != null:
+			native_error.visible = false
+		AppLog.info("sim", "native mechanics ready: %s, %d Hz, %d units per ore" % [
+			SimBridge.source_name(), SimBridge.tick_hz(), SimBridge.crush_full()])
+		return true
+	AppLog.error("sim", "native mechanics unavailable: %s" % problem)
+	AppLog.error("sim", "diagnostics: class_registered=%s missing_methods=%s engine=%s os=%s" % [
+		ClassDB.class_exists(SimBridge.BRIDGE_CLASS), ", ".join(SimBridge.missing_methods()),
+		Engine.get_version_info()["string"], OS.get_name()])
+	if native_error != null:
+		native_error.show_problem(problem)
+	return false
+
+
+func _save_info() -> Dictionary:
+	if not SaveManager.has_any_file(save_path):
+		return {"state": "none"}
+	var r: Dictionary = SaveManager.load_game(save_path)
+	if not r["ok"]:
+		return {"state": "damaged", "error": r["error"]}
+	var s: GameSession = r["session"]
+	return {"state": "ok", "seed": s.world_seed, "mode": s.mode,
+		"minutes": int(s.play_seconds / 60.0), "backup": r["used_backup"]}
+
+
+func new_game(world_seed: int, mode: String) -> void:
+	if not native_ok():
+		return
+	var s: GameSession = GameSession.create_new(world_seed, mode)
+	AppLog.info("app", "new game seed=%d mode=%s" % [s.world_seed, s.mode])
+	_begin_world(s)
+
+
+func continue_game() -> bool:
+	if not native_ok():
+		return false
+	var r: Dictionary = SaveManager.load_game(save_path)
+	if not r["ok"]:
+		AppLog.error("app", "continue failed: %s" % r["error"])
+		menu.set_save_info({"state": "damaged", "error": r["error"]})
+		return false
+	AppLog.info("app", "continue seed=%d" % (r["session"] as GameSession).world_seed)
+	_begin_world(r["session"])
+	return true
+
+
+func _begin_world(s: GameSession) -> void:
+	_teardown_world()
+	session = s
+	state = State.LOADING
+	_loading_time = 0.0
+	loading.set_progress(0.0, "Generating terrain")
+	loading.fade_to(1.0, 0.25)
+	menu.visible = false
+	pause_menu.visible = false
+	world = WorldView.new()
+	add_child(world)
+	hud = Hud.new()
+	hud.visible = false
+	ui.add_child(hud)
+	ui.move_child(hud, menu.get_index() + 1)
+	world.start(session, hud.pointer_over_ui)
+	hud.bind(session, world.interaction, world.rig, _debug_text)
+	world.toast.connect(hud.show_toast)
+
+
+func _teardown_world() -> void:
+	if world != null:
+		world.shutdown()
+		world.queue_free()
+		world = null
+	if hud != null:
+		hud.queue_free()
+		hud = null
+
+
+func finish_loading() -> void:
+	state = State.PLAYING
+	hud.visible = true
+	world.set_playing(true)
+	loading.fade_to(0.0, 0.3)
+	AppLog.info("app", "world ready: %d chunks, seed %d" % [world.chunks.loaded_count(), session.world_seed])
+
+
+## Blocking variant for tests and smoke runs: stream everything needed, then start playing.
+func finish_loading_blocking() -> void:
+	var guard: int = 0
+	while not world.is_loaded() and guard < 400:
+		world.load_step()
+		guard += 1
+	finish_loading()
+
+
+func pause() -> void:
+	if state != State.PLAYING:
+		return
+	state = State.PAUSED
+	world.set_playing(false)
+	pause_menu.open(session.dirty)
+
+
+func resume() -> void:
+	if state != State.PAUSED:
+		return
+	state = State.PLAYING
+	pause_menu.visible = false
+	world.set_playing(true)
+
+
+func save_game(from_pause: bool = false) -> bool:
+	if session == null or world == null:
+		return false
+	world.rig.write_session(session)
+	var r: Dictionary = SaveManager.save_game(session, save_path)
+	if r["ok"]:
+		if from_pause:
+			pause_menu.set_status("Game saved", true)
+		hud.show_toast("Game saved", 1)
+	else:
+		if from_pause:
+			pause_menu.set_status("Save failed: %s" % r["error"], false)
+		hud.show_toast("Save failed: %s" % r["error"], 2)
+	return bool(r["ok"])
+
+
+func quit_to_menu() -> void:
+	_teardown_world()
+	session = null
+	pause_menu.visible = false
+	show_menu()
+
+
+func exit_game() -> void:
+	Settings.save_to()
+	_teardown_world()
+	AppLog.info("app", "exit")
+	get_tree().quit()
+
+
+func open_settings() -> void:
+	if settings_menu != null and is_instance_valid(settings_menu):
+		return
+	settings_menu = SettingsMenu.new()
+	ui.add_child(settings_menu)
+	settings_menu.closed.connect(func() -> void:
+		settings_menu = null
+		if world != null:
+			world.apply_settings())
+
+
+func _settings_open() -> bool:
+	return settings_menu != null and is_instance_valid(settings_menu)
+
+
+# ------------------------------------------------------------------ per frame / input
+
+func _process(delta: float) -> void:
+	if state == State.LOADING and world != null:
+		_loading_time += delta
+		var p: float = world.load_step()
+		loading.set_progress(p, "Streaming terrain: %d chunks ready" % world.chunks.loaded_count())
+		if world.is_loaded() and _loading_time >= MIN_LOADING_SECONDS and not smoke:
+			finish_loading()
+	if state == State.PLAYING or state == State.PAUSED:
+		_fps_acc += delta
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if _settings_open():
+		return
+	if state == State.PLAYING:
+		if event.is_action_pressed("pause"):
+			if not world.interaction.cancel_build() and not hud.close_panels():
+				pause()
+			get_viewport().set_input_as_handled()
+		elif event.is_action_pressed("inventory"):
+			hud.toggle_crafting()
+		elif event.is_action_pressed("debug_overlay"):
+			hud.toggle_debug()
+		elif event.is_action_pressed("quick_save"):
+			save_game()
+	elif state == State.PAUSED:
+		if event.is_action_pressed("pause"):
+			resume()
+			get_viewport().set_input_as_handled()
+
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and state == State.PLAYING:
+		pause()
+	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
+		Settings.save_to()
+
+
+func _debug_text() -> String:
+	var lines: PackedStringArray = []
+	lines.append("FPS %d   frame %.1f ms" % [Engine.get_frames_per_second(), 1000.0 / maxf(Engine.get_frames_per_second(), 1.0)])
+	lines.append("Memory %.0f MB static   objects %d   nodes %d" % [
+		OS.get_static_memory_usage() / 1048576.0,
+		int(Performance.get_monitor(Performance.OBJECT_COUNT)),
+		int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))])
+	if world != null:
+		var c: ChunkManager = world.chunks
+		lines.append("Chunks loaded %d  pending %d  built %d  evicted %d  (render distance %d)" % [
+			c.loaded_count(), c.pending_count(), c.total_built, c.total_evicted, c.render_distance])
+		var p: Vector3 = world.rig.stream_point()
+		lines.append("Seed %d  %s  %s  at %.1f, %.1f, %.1f" % [
+			session.world_seed, session.mode, "first person" if world.rig.first_person else "engineering",
+			p.x, p.y, p.z])
+		lines.append("Machines %d  lines %d  sim ticks %d" % [
+			session.buildings.size(), world.sim.chains.size(), world.sim.ticks_run])
+	lines.append("Simulation: %s" % SimBridge.source_name())
+	lines.append("Visuals: %s   UI theme: %s" % [MachineLoader.source_name(), UiKit.theme_source])
+	lines.append("Log: %d errors, %d warnings" % [AppLog.error_count(), AppLog.warn_count()])
+	for l: String in AppLog.recent(5):
+		lines.append("  " + l.left(110))
+	return "\n".join(lines)

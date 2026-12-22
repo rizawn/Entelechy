@@ -1,0 +1,40 @@
+class_name HudText
+extends RefCounted
+## Text builders used by the HUD (static, so tests can call them without a scene).
+
+const HINT_ACTIONS: Array = [
+	[&"pause", "menu"], [&"inventory", "inventory"], [&"build_toggle", "build"],
+	[&"toggle_camera", "camera"], [&"quick_save", "save"], [&"debug_overlay", "debug"]]
+
+
+## One-line key reminder built from the real bindings (see InputSetup.BINDINGS).
+static func controls_hint() -> String:
+	var parts: PackedStringArray = []
+	for pair: Array in HINT_ACTIONS:
+		for entry: Array in InputSetup.BINDINGS:
+			if entry[0] == pair[0]:
+				parts.append("%s %s" % [String(entry[2]), String(pair[1])])
+	return "   ".join(parts)
+
+
+## Memory readout. OS.get_static_memory_usage() is 0 in release export templates, so the
+## line then says the counter is unavailable instead of claiming "0 MB".
+static func memory_line(static_bytes: int = -1) -> String:
+	if static_bytes < 0:
+		static_bytes = OS.get_static_memory_usage()
+	var stat: String = "static n/a (not tracked in release builds)"
+	if static_bytes > 0:
+		stat = "static %.0f MB" % (static_bytes / 1048576.0)
+	return "Memory %s   video %.0f MB   objects %d   nodes %d" % [stat,
+		Performance.get_monitor(Performance.RENDER_VIDEO_MEM_USED) / 1048576.0,
+		int(Performance.get_monitor(Performance.OBJECT_COUNT)),
+		int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))]
+
+
+## Replaces the "Memory ..." line of the debug text supplied by Main with memory_line().
+static func patch_debug_text(text: String, static_bytes: int = -1) -> String:
+	var lines: PackedStringArray = text.split("\n")
+	for i in lines.size():
+		if lines[i].begins_with("Memory "):
+			lines[i] = memory_line(static_bytes)
+	return "\n".join(lines)

@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/m_steel_albedo.jpg" id="1_khtpd"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_steel_orm.jpg" id="2_ohkvi"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_steel_normal.jpg" id="3_b3nn3"]
+
+[resource]
+resource_name = "ent_steel"
+albedo_texture = ExtResource("1_khtpd")
+metallic = 1.0
+roughness = 0.62
+roughness_texture = ExtResource("2_ohkvi")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.5
+normal_texture = ExtResource("3_b3nn3")
+ao_enabled = true
+ao_texture = ExtResource("2_ohkvi")
+uv1_scale = Vector3(2.4, 2.4, 2.4)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

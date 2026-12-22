@@ -1,0 +1,18 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/m_timber_albedo.jpg" id="1_58kfl"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_timber_orm.jpg" id="2_7dvja"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_timber_normal.jpg" id="3_o1nad"]
+
+[resource]
+resource_name = "ent_timber"
+albedo_texture = ExtResource("1_58kfl")
+roughness_texture = ExtResource("2_7dvja")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_o1nad")
+ao_enabled = true
+ao_texture = ExtResource("2_7dvja")
+uv1_scale = Vector3(1.6, 1.6, 1.6)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

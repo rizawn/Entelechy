@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/bark_fir_albedo.jpg" id="1_i6jdg"]
+[ext_resource type="Texture2D" path="res://visuals/textures/bark_fir_normal.jpg" id="2_gvpdx"]
+
+[resource]
+albedo_texture = ExtResource("1_i6jdg")
+metallic_specular = 0.3
+roughness = 0.92
+normal_enabled = true
+normal_texture = ExtResource("2_gvpdx")
+texture_filter = 5

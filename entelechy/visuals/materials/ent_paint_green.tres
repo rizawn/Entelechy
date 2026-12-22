@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/m_paint_albedo.jpg" id="1_cy4js"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_paint_orm.jpg" id="2_5prnc"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_paint_normal.jpg" id="3_3t6e6"]
+
+[resource]
+resource_name = "ent_paint_green"
+albedo_color = Color(0.92, 0.95, 0.9, 1)
+albedo_texture = ExtResource("1_cy4js")
+metallic = 0.1
+roughness_texture = ExtResource("2_5prnc")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("3_3t6e6")
+ao_enabled = true
+ao_texture = ExtResource("2_5prnc")
+uv1_scale = Vector3(1.7, 1.7, 1.7)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
