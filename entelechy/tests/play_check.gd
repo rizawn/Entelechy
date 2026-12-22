@@ -369,6 +369,11 @@ func _explore() -> void:
 	await tap(KEY_HOME)
 	await seconds(1.5)
 	check("zoom.back_to_player", w.rig.distance < 40.0 and Vector2(w.rig.focus.x - home.x, w.rig.focus.z - home.z).length() < 1.0, "%.1f m" % w.rig.distance)
+	await tap(KEY_TAB)
+	await seconds(1.5)
+	check("zoom.first_person_again", w.rig.first_person and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED)
+	await tap(KEY_TAB)
+	await seconds(1.5)
 	# A 12 km flight: chunks must keep up and memory must stay bounded.
 	var most: int = 0
 	var slowest: float = 0.0

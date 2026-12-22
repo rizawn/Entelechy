@@ -10,7 +10,7 @@ v0.2.0 as released: commit `a82361e` on main, tag `v0.2.0-baseline`. Its unit te
 | `tests/run_tests.gd` | every suite 0 failed |
 | `tests/visual_check.gd` | 185 of 185 |
 | `tests/smoke_run.gd`, project and exported build with tests | 76 of 76 each |
-| `tests/play_check.gd` (injected keys and mouse, real window) | 36 of 36 |
+| `tests/play_check.gd` (injected keys and mouse, real window) | 37 of 37 |
 | `tests/career_check.gd` (survival from nothing to the automatic line, all six stages) | 36 of 36 |
 | same, `reload` in a new process | 5 of 5 |
 | Real saves of 0.1.0 (recipe 1) and 0.2.0 (recipe 2) | load, machines and terrain intact |
