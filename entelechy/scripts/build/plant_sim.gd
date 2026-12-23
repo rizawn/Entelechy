@@ -3,7 +3,6 @@ extends RefCounted
 ## Water, steam, fires and the pilot current, ten times a second. This class only decides what is
 ## connected to what and keeps the amounts in the buildings; every flow, boiling, burning and
 ## current comes from SimBridge.plant_step (genesis/plant.h).
-##
 ## Connected pipes of one line form one vessel. Water pipes act as a standpipe: how full the line
 ## is tells its pressure as a height. Steam pressure is a fill fraction, a game value.
 
@@ -357,7 +356,7 @@ func _flow(medium: String) -> void:
 			shape = _water_shape(g[0], b["kind"])
 			for c: Vector2i in g:
 				if session.buildings[c]["kind"] == "drain_valve" and session.buildings[c].get("on", false):
-					leak += DRAIN_L
+					leak += DRAIN_L * cap / maxf(amount, 0.01) # the core leaks by how full a line is
 		elif LINES[medium].has(b["kind"]):
 			leak = SEGMENT_LOSS_W * g.size()
 			for c: Vector2i in g:
@@ -408,6 +407,8 @@ func _flow(medium: String) -> void:
 			if p[1] >= 0 and p[2] >= 0 and p[1] != p[2]:
 				moved = r[at]
 				lift = r[at + 2]
+				for i in 2:
+					through[p[i + 1]] += moved / STEP * 0.5
 				if v[p[1] * 5] <= 0.0:
 					count("drawn_water", moved)
 				at += 3
@@ -417,11 +418,10 @@ func _flow(medium: String) -> void:
 				use_steam(pump, 9.81 * moved * lift / STEAM_PUMP_EFF)
 			elif BuildingDB.turns(pump["kind"]):
 				loads[p[0]] = 9.81 * _stroke(pump) * lift / (TAU * PUMP_EFF) if moved > 0.0 else 0.0
-	else:
-		for i in groups.size():
-			for c: Vector2i in groups[i]:
-				if BuildingDB.like(session.buildings[c]["kind"]) != "boiler":
-					seen[c] = {"flow": through[i]}
+	for i in groups.size():
+		for c: Vector2i in groups[i]:
+			if BuildingDB.like(session.buildings[c]["kind"]) != "boiler" if medium == "steam" else session.buildings[c]["kind"] == "water_meter":
+				seen[c] = {"flow": through[i]}
 
 
 func _pump_litres(c: Vector2i) -> float:
