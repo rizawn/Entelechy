@@ -14,7 +14,7 @@ const ZOOMS: Array[float] = [0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 12
 const COLORS: Array[Color] = [Color("d9a441"), Color("f07a6a"), Color("7cc47f"), Color("6fb0e6"), Color("c792e0"), Color("ebe6dc")]
 const PANEL_W: float = 300.0
 ## Deposits the player has come near.
-const DEPOSITS: Dictionary = {"coal": Color("2b2b2e"), "iron_ore": Color("a8583a"), "copper_ore": Color("4fae8c"), "clay": Color("b9785a"), "sand": Color("e0cd92"), "latex_tree": Color("f4f4ee")}
+const DEPOSITS: Dictionary = {"coal": Color("6c6c74"), "iron_ore": Color("a8583a"), "copper_ore": Color("4fae8c"), "clay": Color("b9785a"), "sand": Color("e0cd92"), "latex_tree": Color("f4f4ee")}
 
 var world: WorldView = null
 var session: GameSession = null

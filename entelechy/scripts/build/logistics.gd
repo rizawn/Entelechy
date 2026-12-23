@@ -208,7 +208,9 @@ func accepts(cell: Vector2i, id: String, from: Vector2i, now: bool, seen: Dictio
 			return not now or int(e["in"].get(id, 0)) < BuildingDB.FEED_MAX
 	if BuildingDB.INFO[b["kind"]].has("fire") and BuildingDB.FUELS.has(id):
 		return not now or fuel_count(b) < BuildingDB.FUEL_MAX
-	if not BuildingDB.MOVERS.has(b["kind"]) or BuildingDB.ahead_of(cell, b) == from:
+	if not BuildingDB.MOVERS.has(b["kind"]): # a pipe or shaft in the way is an open end as well
+		return not seen.is_empty() and not BuildingDB.is_station(b["kind"]) and not BuildingDB.INFO[b["kind"]].has("fire")
+	if BuildingDB.ahead_of(cell, b) == from:
 		return false
 	seen[cell] = true
 	for to: Vector2i in outs(cell, b, id):

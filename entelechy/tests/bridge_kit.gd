@@ -1,6 +1,7 @@
 extends "res://tests/career_kit.gd"
 ## Helpers of bridge_check.gd: hands, bench work, fire, water, cables, a level site.
 
+const PHASES: String = "ABCDEFGH"
 var site: Vector2i # corner of the level ground where things are built now
 var home: Vector2i # that of the steam works, with the storage crates
 
@@ -318,3 +319,18 @@ func locate() -> void:
 		var kind: String = s.buildings[c]["kind"]
 		if BuildingDB.is_station(kind) and w.sim.net.node_of.has(c) and w.sim.network_of(c) == w.sim.network_of(yard["crank"]) or BuildingDB.INFO[kind].has("fire") and kind != "boiler":
 			yard[kind] = c
+
+
+func record(cell: Vector2i, phase: int) -> void:
+	await make("charcoal_mark", 1)
+	await make("blueprint_sheet", 1)
+	await go(w.build.model_position(cell))
+	await machines(1.0)
+	hand("")
+	use(cell)
+	await machines(1.0)
+	check("phase.%s_done" % PHASES[phase - 8], Quests.tier(s) == phase + 1, HudText.quest_text(s, w.sim) + " | " + said())
+
+
+func desk() -> Vector2i:
+	return s.buildings.keys().filter(func(c: Vector2i) -> bool: return s.buildings[c]["kind"] == "research_workbench")[0]
