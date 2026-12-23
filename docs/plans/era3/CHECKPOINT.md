@@ -52,3 +52,5 @@ audit, survival run, book, export.
 - Then: board (workstation, cabinet) with its view and strict reading in BuildingIo; models and icons for all new ids; views of cables, lamps and meters; fan and forced cooler; railway; audits.
 - Not run since the switch to Circuits: world, foundation, build, streaming, industry, view, factory, flow, bench, plans, era2_heat/civil/works/recipes, scene checks.
 - Era II (main tree): phase 7 of the survival play passes; phase 8 needed the plan's concrete cast on the spot, era2_check.gd and era2_kit.gd changed for it, rerun of 8 and 9 logs to build/era2/8.log and 9.log.
+- Era II phase 8 rerun: 11 passed, 1 failed (plan.built_again). The script let go of the made parts before casting, so tidy() put them in the crates. Order changed in era2_check.gd, not run again yet; phase 9 has to follow a passing phase 8.
+- test_items.gd does not end within 100 s in the v0.5.0 tree (no result yet): find out whether it is slow or hangs.
