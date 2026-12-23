@@ -24,8 +24,8 @@ static func _sample_session() -> GameSession:
 	s.buildings[Vector2i(-2000, 5000)] = {"kind": "gears", "rot": 3}
 	var e: Dictionary = s.crusher_entry(Vector2i(-2, 0))
 	e["state"] = PackedInt64Array([1200, 1234, 5, 17])
-	e["hopper"] = 4
-	e["output"] = 9
+	e["in"] = {"ore": 4}
+	e["out"] = {"crushed_ore": 9}
 	s.depleted["0:0:3"] = 0
 	s.depleted["-2:5:1"] = 2
 	s.focus = Vector3(12.25, 2.0, -7.5)
@@ -80,8 +80,8 @@ func test_round_trip_preserves_everything() -> void:
 	eq(t.inventory.to_dict(), s.inventory.to_dict(), "inventory")
 	var ce: Dictionary = t.crushers[Vector2i(-2, 0)]
 	eq(ce["state"], PackedInt64Array([1200, 1234, 5, 17]), "native crusher state is exact")
-	eq(ce["hopper"], 4, "hopper")
-	eq(ce["output"], 9, "output")
+	eq(ce["in"], {"ore": 4}, "hopper")
+	eq(ce["out"], {"crushed_ore": 9}, "output")
 	near(t.focus.x, 12.25, 0.0001, "focus x")
 	near(t.focus.z, -7.5, 0.0001, "focus z")
 	near(t.yaw, 1.5, 0.0001, "yaw")
@@ -169,8 +169,8 @@ func test_schema_violations_with_a_valid_checksum() -> void:
 		"fractional seed": func(p: Dictionary) -> void: p["seed"] = 1.5,
 		"string seed": func(p: Dictionary) -> void: p["seed"] = "abc",
 		"unknown mode": func(p: Dictionary) -> void: p["mode"] = "godmode",
-		"negative item count": func(p: Dictionary) -> void: p["inventory"] = {"wood": -5},
-		"unknown item": func(p: Dictionary) -> void: p["inventory"] = {"plutonium": 1},
+		"negative item count": func(p: Dictionary) -> void: p["slots"][0] = ["wood", -5],
+		"unknown item": func(p: Dictionary) -> void: p["slots"][0] = ["plutonium", 1],
 		"unknown kind": func(p: Dictionary) -> void: p["buildings"][0]["kind"] = "reactor",
 		"bad rotation": func(p: Dictionary) -> void: p["buildings"][0]["rot"] = 7,
 		"fractional cell": func(p: Dictionary) -> void: p["buildings"][0]["x"] = 0.5,
@@ -184,7 +184,7 @@ func test_schema_violations_with_a_valid_checksum() -> void:
 		"crusher without building": func(p: Dictionary) -> void: p["crushers"][0]["x"] = 50,
 		"crusher state size": func(p: Dictionary) -> void: p["crushers"][0]["state"] = [1, 2],
 		"crusher state negative": func(p: Dictionary) -> void: p["crushers"][0]["state"] = [0, -1, 0, 0],
-		"crusher hopper too big": func(p: Dictionary) -> void: p["crushers"][0]["hopper"] = 1000,
+		"crusher hopper too big": func(p: Dictionary) -> void: p["crushers"][0]["in"] = {"ore": 1000},
 		"crusher duplicate": func(p: Dictionary) -> void: p["crushers"].append(p["crushers"][0].duplicate(true)),
 		"focus wrong length": func(p: Dictionary) -> void: p["focus"] = [1, 2],
 		"focus far away": func(p: Dictionary) -> void: p["focus"] = [1.0e12, 0, 0],

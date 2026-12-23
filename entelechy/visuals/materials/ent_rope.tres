@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/m_cloth_albedo.jpg" id="1_awib2"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_cloth_orm.jpg" id="2_rgkes"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_cloth_normal.jpg" id="3_q8gor"]
+
+[resource]
+resource_name = "ent_rope"
+albedo_color = Color(1.75, 1.12, 0.66, 1)
+albedo_texture = ExtResource("1_awib2")
+roughness_texture = ExtResource("2_rgkes")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_q8gor")
+ao_enabled = true
+ao_texture = ExtResource("2_rgkes")
+uv1_scale = Vector3(9, 9, 9)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

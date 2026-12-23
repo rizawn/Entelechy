@@ -108,8 +108,8 @@ func gather(item: String, want: int) -> void:
 func craft(kinds: Array) -> void:
 	var need: Dictionary = {}
 	for k: String in kinds:
-		for id: String in ItemDB.RECIPES[k]["cost"]:
-			need[id] = int(need.get(id, 0)) + int(ItemDB.RECIPES[k]["cost"][id])
+		for id: String in RecipeDB.RECIPES[k]["in"]:
+			need[id] = int(need.get(id, 0)) + int(RecipeDB.RECIPES[k]["in"][id])
 	for id: String in ["wood", "stone", "ore"]:
 		await gather(id, int(need.get(id, 0)))
 	var before: int = 0
@@ -132,7 +132,7 @@ func place(kind: String, cell: Vector2i, rot: int) -> void:
 	var note: String = w.interaction.prompt
 	w.interaction.primary_press()
 	w.interaction.cancel_build()
-	var ok: bool = s.structures.has(Vector3i(cell.x, cell.y, BuildManager.slot_of(kind, posmod(rot, 4)))) if BuildingDB.is_structure(kind) \
+	var ok: bool = s.structures.has(Vector3i(cell.x, cell.y, BuildParts.slot_of(kind, posmod(rot, 4)))) if BuildingDB.is_structure(kind) \
 		else String(s.buildings.get(cell, {}).get("kind", "")) == kind
 	if not ok:
 		check("place.%s" % kind, false, note)

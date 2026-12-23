@@ -1,31 +1,100 @@
 class_name Crafting
 extends RefCounted
-## Crafting rules. Recipes live in ItemDB; this only applies them to a session.
+## Making things by hand. Recipes live in RecipeDB; this applies them to a session.
 
 
-static func check(session: GameSession, kind: String) -> Dictionary:
-	if not ItemDB.RECIPES.has(kind):
-		return {"ok": false, "reason": "Unknown recipe"}
+## bench: the player stands at a workbench.
+static func check(session: GameSession, id: String, bench: bool = true) -> Dictionary:
+	if not RecipeDB.has(id):
+		return _no("Unknown recipe")
+	var r: Dictionary = RecipeDB.RECIPES[id]
+	if not RecipeDB.by_hand(id):
+		return _no("Made by a %s" % RecipeDB.station_name(id).to_lower())
 	if session.is_creative():
-		return {"ok": false, "reason": "Creative mode: machines cost nothing, no crafting needed"}
-	var cost: Dictionary = ItemDB.RECIPES[kind]["cost"]
-	if not Quests.unlocked(session, kind):
-		return {"ok": false, "reason": "Locked: reach stage %d, %s" % [Quests.tier_of(kind), Quests.TIERS[Quests.tier_of(kind) - 1]["name"]]}
-	if not session.inventory.can_afford(cost):
-		return {"ok": false, "reason": "Need %s" % ItemDB.cost_text(cost)}
-	if session.inventory.count(kind) >= ItemDB.MAX_STACK:
-		return {"ok": false, "reason": "Stack is full"}
+		return _no("Creative mode: everything is free, no crafting needed")
+	if not Quests.unlocked_recipe(session, id):
+		var stage: int = RecipeDB.stage(id)
+		return _no("Locked: reach stage %d, %s" % [stage, Quests.TIERS[stage - 1]["name"]])
+	if r["at"] == RecipeDB.BENCH and not bench:
+		return _no("Needs a workbench within reach")
+	if r.has("needs") and session.inventory.count(r["needs"]) < 1:
+		return _no("Needs a %s in your inventory" % ItemDB.item_name(r["needs"]).to_lower())
+	var missing: Dictionary = {}
+	for item: String in r["in"]:
+		if session.inventory.count(item) < int(r["in"][item]):
+			missing[item] = int(r["in"][item]) - session.inventory.count(item)
+	if not missing.is_empty():
+		return _no("Missing %s" % ItemDB.cost_text(missing))
 	return {"ok": true, "reason": ""}
 
 
-static func craft(session: GameSession, kind: String) -> Dictionary:
-	var c: Dictionary = check(session, kind)
+## All or nothing: the ingredients are spent only when the result fits.
+static func craft(session: GameSession, id: String, bench: bool = true) -> Dictionary:
+	var c: Dictionary = check(session, id, bench)
 	if not c["ok"]:
 		return c
-	var recipe: Dictionary = ItemDB.RECIPES[kind]
-	if not session.inventory.spend(recipe["cost"]):
-		return {"ok": false, "reason": "Not enough materials"}
-	session.inventory.add(kind, int(recipe["yield"]))
-	session.count_stat("crafted:" + kind, int(recipe["yield"]))
+	var r: Dictionary = RecipeDB.RECIPES[id]
+	var inv: Inventory = session.inventory
+	var before: Array = inv.slots.duplicate(true)
+	inv.spend(r["in"])
+	if not inv.fits(r["out"]):
+		inv.slots = before
+		inv.changed.emit()
+		return _no("No room in your inventory")
+	for item: String in r["out"]:
+		inv.add(item, int(r["out"][item]))
+		session.count_stat("crafted:" + item, int(r["out"][item]))
 	session.dirty = true
-	return {"ok": true, "reason": ""}
+	return c
+
+
+## Recipes that a grid of item ids makes ("" = empty cell), row by row. A recipe with a pattern
+## needs that pattern anywhere in the grid; the others need just their ingredients, one cell each.
+static func match_grid(grid: PackedStringArray, width: int, bench: bool) -> Array:
+	var used: Dictionary = {}
+	var lo: Vector2i = Vector2i(width, width)
+	var hi: Vector2i = -Vector2i.ONE
+	for i in grid.size():
+		if grid[i] != "":
+			used[grid[i]] = int(used.get(grid[i], 0)) + 1
+			lo = lo.min(Vector2i(i % width, i / width))
+			hi = hi.max(Vector2i(i % width, i / width))
+	if used.is_empty():
+		return []
+	var rows: Array = []
+	for y in range(lo.y, hi.y + 1):
+		rows.append(Array(grid.slice(y * width + lo.x, y * width + hi.x + 1)))
+	return RecipeDB.RECIPES.keys().filter(func(id: String) -> bool:
+		var r: Dictionary = RecipeDB.RECIPES[id]
+		if not RecipeDB.by_hand(id) or (r["at"] == RecipeDB.BENCH and not bench):
+			return false
+		if r.has("grid"):
+			return pattern(id) == rows
+		return used.size() == (r["in"] as Dictionary).size() and used.values().max() == 1 and used.has_all((r["in"] as Dictionary).keys()))
+
+
+## The pattern of a shaped recipe as rows of item ids, "" for a gap.
+static func pattern(id: String) -> Array:
+	var r: Dictionary = RecipeDB.RECIPES[id]
+	return (r["grid"] as Array).map(func(row: String) -> Array:
+		return Array(row.split("")).map(func(c: String) -> String: return r["key"].get(c, "")))
+
+
+## Item ids that show a recipe in a grid of the given width.
+static func layout(id: String, width: int) -> PackedStringArray:
+	var out: PackedStringArray = []
+	out.resize(width * width)
+	var r: Dictionary = RecipeDB.RECIPES[id]
+	if r.has("grid"):
+		var rows: Array = pattern(id)
+		for y in rows.size():
+			for x in rows[y].size():
+				out[y * width + x] = rows[y][x]
+	else:
+		for i in (r["in"] as Dictionary).size():
+			out[i] = r["in"].keys()[i]
+	return out
+
+
+static func _no(reason: String) -> Dictionary:
+	return {"ok": false, "reason": reason}

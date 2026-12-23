@@ -6,7 +6,8 @@ extends Node3D
 const CARGO_RANGE: float = 60.0
 const BELT_R: float = 0.30
 const BELT_W: float = 0.14
-const ITEM_Y: Dictionary = {"conveyor": 0.665, "chute": 0.60, "hopper": 0.55}
+## Height of what a piece lies on, above the model's origin.
+const ITEM_Y: Dictionary = {"conveyor": 0.626, "conveyor_corner": 0.616, "chute": 0.58, "hopper": 0.476, "splitter": 0.491, "merger": 0.491, "sorter": 0.491}
 const OVERLAY_COLORS: Dictionary = {"running": Color(0.25, 0.95, 0.40), "idle": Color(1.0, 0.75, 0.25),
 	"stalled": Color(1.0, 0.25, 0.18), "invalid": Color(1.0, 0.25, 0.75)}
 
@@ -63,6 +64,8 @@ func _refresh_belts() -> void:
 	_belts.clear()
 	var all: Dictionary = world.session.buildings
 	for cell: Vector2i in all:
+		if all[cell]["kind"] == "conveyor_corner":
+			(world.build.nodes[cell] as Node3D).scale.z = _corner_side(cell)
 		if all[cell].has("link") and MechNetwork.belt_problem(all, cell, all[cell]["link"]) == "":
 			_belts[cell] = _make_belt(world.build.model_position(cell), world.build.model_position(all[cell]["link"]))
 
@@ -141,8 +144,13 @@ func _show_cargo(delta: float) -> void:
 		var turn: Basis = Basis(Vector3.UP, -int(b["rot"]) * PI * 0.5)
 		for i in items.size():
 			var x: float = float(items[i][1]) / Logistics.FULL - 0.5
+			var side: float = 0.0
+			if b["kind"] == "conveyor_corner": # along a quarter circle from the side to the front
+				var a: float = (x + 0.5) * PI * 0.5
+				side = (0.5 - 0.5 * sin(a)) * _corner_side(cell)
+				x = 0.5 - 0.5 * cos(a)
 			var y: float = float(ITEM_Y[b["kind"]]) - (0.18 * (x + 0.5) if b["kind"] == "chute" else 0.0)
-			var goal: Vector3 = at + turn * Vector3(x, y, 0.0)
+			var goal: Vector3 = at + turn * Vector3(x, y, side)
 			if i >= shown.size():
 				var fresh: MeshInstance3D = MeshInstance3D.new()
 				add_child(fresh)
@@ -156,21 +164,15 @@ func _show_cargo(delta: float) -> void:
 			mi.position = mi.position.lerp(goal, 1.0 - exp(-14.0 * delta))
 
 
+## +1 when a corner is fed from its right side (local +Z), -1 from the left.
+func _corner_side(cell: Vector2i) -> float:
+	var all: Dictionary = world.session.buildings
+	return -1.0 if MechNetwork.corner_feed(cell, all) == cell + BuildingDB.dir_of(int(all[cell]["rot"]) + 3) else 1.0
+
+
 func _dress(mi: MeshInstance3D, id: String) -> void:
-	var shape: Basis = Basis.IDENTITY
-	match id:
-		"ore", "stone", "crushed_ore":
-			mi.mesh = WorldAssets.mesh("ore_0" if id == "ore" else "rock_0")
-			shape = Basis.from_scale(Vector3.ONE * (0.11 if id != "crushed_ore" else 0.07))
-		_:
-			if not _meshes.has("wood"):
-				var box: BoxMesh = BoxMesh.new()
-				box.size = Vector3(0.34, 0.09, 0.12)
-				box.material = load("res://visuals/materials/ent_timber.tres")
-				_meshes["wood"] = box
-			mi.mesh = _meshes["wood"]
-			shape = Basis.from_scale(Vector3(1.0, 0.35, 1.2) if id == "planks" else Vector3.ONE)
-	mi.set_meta("shape", shape)
+	mi.mesh = BuildManager.models.item_mesh(id)
+	mi.set_meta("shape", Basis.from_scale(Vector3.ONE * (1.0 if ItemDB.ITEMS.has(id) else 0.16 if BuildingDB.is_structure(id) else 0.34)))
 
 
 # ---------------------------------------------------------------- overlay

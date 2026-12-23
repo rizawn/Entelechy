@@ -54,6 +54,8 @@ func _add_machine(c: Vector2i, b: Dictionary, spin: Dictionary) -> void:
 		match String(b["kind"]):
 			"gears":
 				_edge(first, first + 1, false, -0.5, 0.95, 0.0)
+			"gears_large":
+				_edge(first, first + 1, false, -0.25, 0.95, 0.0)
 			"gearbox":
 				_edge(first, first + 1, false, BuildingDB.GEARBOX[int(b.get("gear", 0))], 0.95, 0.0)
 			"clutch":
@@ -106,6 +108,27 @@ func _join_ports(c: Vector2i, buildings: Dictionary) -> void:
 			(joined[c] as Array).append(ahead)
 			(joined[ahead] as Array).append(c)
 			_edge((node_of[c] as Vector2i).x, (node_of[ahead] as Vector2i).x, false, 1.0, 0.98, 0.0)
+	if b["kind"] == "conveyor_corner": # driven by the belt that feeds it, drives the one it feeds
+		var feed: Vector2i = corner_feed(c, buildings)
+		var ahead: Vector2i = c + BuildingDB.dir_of(b["rot"])
+		var to: Array[Vector2i] = []
+		if feed != c and String(buildings[feed]["kind"]).begins_with("conveyor"):
+			to.append(feed)
+		if buildings.has(ahead) and buildings[ahead]["kind"] == "conveyor" and buildings[ahead]["rot"] == b["rot"]:
+			to.append(ahead)
+		for n: Vector2i in to:
+			(joined[c] as Array).append(n)
+			(joined[n] as Array).append(c)
+			_edge((node_of[c] as Vector2i).x, (node_of[n] as Vector2i).x, false, 1.0, 0.95, 0.0)
+
+
+## The cell beside a corner whose mover points into it, or the corner itself when there is none.
+static func corner_feed(c: Vector2i, buildings: Dictionary) -> Vector2i:
+	for turn: int in [1, 3]:
+		var n: Vector2i = c + BuildingDB.dir_of(int(buildings[c]["rot"]) + turn)
+		if buildings.has(n) and BuildingDB.MOVERS.has(buildings[n]["kind"]) and n + BuildingDB.dir_of(buildings[n]["rot"]) == c:
+			return n
+	return c
 
 
 func _join_belt(c: Vector2i, buildings: Dictionary) -> void:

@@ -1,0 +1,132 @@
+class_name Processing
+extends RefCounted
+## Runs recipes in machines. One entry of session.crushers per machine:
+##   {state: native progress, recipe: id, done: standard pieces finished of this run,
+##    in: {item: n}, out: {item: n}}
+## A run takes all its inputs and gives all its outputs in the same instant, and only starts
+## when both are possible, so a machine never holds half a product.
+
+const BUFFER_MAX: int = 99
+
+
+static func recipe_of(e: Dictionary) -> Dictionary:
+	return RecipeDB.RECIPES[e["recipe"]]
+
+
+static func has_inputs(e: Dictionary) -> bool:
+	var need: Dictionary = recipe_of(e)["in"]
+	for id: String in need:
+		if int(e["in"].get(id, 0)) < int(need[id]):
+			return false
+	return true
+
+
+static func has_room(e: Dictionary) -> bool:
+	var out: Dictionary = recipe_of(e)["out"]
+	for id: String in out:
+		if int(e["out"].get(id, 0)) + int(out[id]) > BUFFER_MAX:
+			return false
+	return true
+
+
+static func can_work(e: Dictionary) -> bool:
+	return has_inputs(e) and has_room(e)
+
+
+## Advances one machine by native ticks. Returns how many runs it finished.
+static func step(session: GameSession, e: Dictionary, rpm: float, ticks: int) -> int:
+	if rpm == 0.0 or not can_work(e):
+		return 0
+	var state: PackedInt64Array = e["state"]
+	var next: PackedInt64Array = SimBridge.crusher_step(state, rpm, ticks)
+	if next.size() != GameSession.CRUSHER_STATE_SIZE:
+		return 0
+	e["state"] = next
+	e["done"] = int(e["done"]) + int(next[2]) - int(state[2])
+	session.dirty = true
+	var runs: int = 0
+	var r: Dictionary = recipe_of(e)
+	while int(e["done"]) >= RecipeDB.work(e["recipe"]) and can_work(e):
+		e["done"] = int(e["done"]) - RecipeDB.work(e["recipe"])
+		runs += 1
+		for id: String in r["in"]:
+			_change(e["in"], id, -int(r["in"][id]))
+		for id: String in r["out"]:
+			_change(e["out"], id, int(r["out"][id]))
+	return runs
+
+
+static func _change(box: Dictionary, id: String, by: int) -> void:
+	box[id] = int(box.get(id, 0)) + by
+	if int(box[id]) == 0:
+		box.erase(id)
+
+
+static func takes(e: Dictionary, id: String) -> bool:
+	return (recipe_of(e)["in"] as Dictionary).has(id)
+
+
+static func put(e: Dictionary, id: String, amount: int, limit: int = BUFFER_MAX) -> int:
+	var n: int = mini(amount, limit - int(e["in"].get(id, 0))) if takes(e, id) else 0
+	if n > 0:
+		_change(e["in"], id, n)
+	return maxi(n, 0)
+
+
+static func take_out(e: Dictionary, id: String, amount: int) -> int:
+	var n: int = mini(amount, int(e["out"].get(id, 0)))
+	if n > 0:
+		_change(e["out"], id, -n)
+	return n
+
+
+## Progress of the current run, 0..1.
+static func progress(e: Dictionary) -> float:
+	var full: int = SimBridge.crush_full()
+	if full <= 0:
+		return 0.0
+	return clampf((int(e["done"]) + float(int(e["state"][1])) / full) / RecipeDB.work(e["recipe"]), 0.0, 1.0)
+
+
+## Everything inside, inputs and outputs together.
+static func contents(e: Dictionary) -> Dictionary:
+	var all: Dictionary = (e["in"] as Dictionary).duplicate()
+	for id: String in e["out"]:
+		all[id] = int(all.get(id, 0)) + int(e["out"][id])
+	return all
+
+
+## Chooses another recipe. What is inside goes back to the player first, all or nothing.
+static func set_recipe(session: GameSession, cell: Vector2i, id: String) -> Dictionary:
+	var kind: String = session.buildings[cell]["kind"]
+	if not RecipeDB.at(kind).has(id) or RecipeDB.RECIPES[id].has("vein"):
+		return {"ok": false, "reason": "This machine cannot make that"}
+	if not Quests.unlocked_recipe(session, id):
+		return {"ok": false, "reason": "Locked: reach stage %d first" % RecipeDB.stage(id)}
+	var e: Dictionary = session.crusher_entry(cell)
+	if e["recipe"] == id:
+		return {"ok": true, "reason": ""}
+	if not session.is_creative():
+		if not session.inventory.fits(contents(e)):
+			return {"ok": false, "reason": "No room in your inventory for what is in the machine"}
+		var back: Dictionary = contents(e)
+		for item: String in back:
+			session.inventory.add(item, int(back[item]))
+	session.crushers.erase(cell)
+	session.crusher_entry(cell)["recipe"] = id
+	session.dirty = true
+	return {"ok": true, "reason": ""}
+
+
+## Why a machine with enough power does not work, "" when it could.
+static func problem(e: Dictionary) -> String:
+	if not has_room(e):
+		for id: String in recipe_of(e)["out"]:
+			if int(e["out"].get(id, 0)) + int(recipe_of(e)["out"][id]) > BUFFER_MAX:
+				return "STOPPED: output full, %d of %d %s. Collect it or lead it away." % [e["out"][id], BUFFER_MAX, ItemDB.item_name(id).to_lower()]
+	var missing: Dictionary = {}
+	var need: Dictionary = recipe_of(e)["in"]
+	for id: String in need:
+		if int(e["in"].get(id, 0)) < int(need[id]):
+			missing[id] = int(need[id]) - int(e["in"].get(id, 0))
+	return "" if missing.is_empty() else "WAITING: needs %s" % ItemDB.cost_text(missing)

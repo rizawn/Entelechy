@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/m_leather_albedo.jpg" id="1_tj7j3"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_leather_orm.jpg" id="2_hqcfg"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_leather_normal.jpg" id="3_c0fps"]
+
+[resource]
+resource_name = "ent_leather"
+albedo_texture = ExtResource("1_tj7j3")
+roughness_texture = ExtResource("2_hqcfg")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.8
+normal_texture = ExtResource("3_c0fps")
+ao_enabled = true
+ao_texture = ExtResource("2_hqcfg")
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

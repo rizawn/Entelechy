@@ -1,32 +1,34 @@
 class_name Quests
 extends RefCounted
-## The roadmap: Era I has six stages, each with goals that are checked against what the player
+## The roadmap: Era I has seven stages, each with goals that are checked against what the player
 ## really did (GameSession.stats) and what the machines really do (MechSim). Finishing a stage
 ## unlocks the machines of the next. Creative worlds have everything unlocked and no goals.
 ## Eras II to V are announced, not playable, in this version.
 
 ## goal: [id, text, stat or "live", needed amount]
 const TIERS: Array[Dictionary] = [
-	{"name": "Primitive workshop", "unlocks": ["crank", "shaft", "crusher", "load", "foundation", "post"],
+	{"name": "Primitive workshop", "unlocks": ["workbench", "crank", "shaft", "crusher", "load", "foundation", "post", "wall_log", "fence", "gate", "floor_stone", "ramp_stone"],
 		"why": "Hands and raw materials. A crank turns muscle into rotation.",
 		"goals": [
 			["wood", "Chop trees: gather 12 wood", "gathered:wood", 12],
 			["stone", "Quarry rocks: gather 8 stone", "gathered:stone", 8],
 			["ore", "Mine a deposit: gather 5 ore", "gathered:ore", 5],
-			["crank", "Craft a hand crank (I opens the inventory)", "crafted:crank", 1],
+			["bench", "Build a workbench (I or Tab opens the inventory)", "crafted:workbench", 1],
+			["crank", "Craft a hand crank", "crafted:crank", 1],
 			["crusher", "Craft a crusher", "crafted:crusher", 1]]},
-	{"name": "Manual mechanics", "unlocks": ["gears", "sawmill", "beam", "roof"],
+	{"name": "Manual mechanics", "unlocks": ["gears", "sawmill", "crate_small", "beam", "brace", "roof", "floor", "wall", "half_wall", "doorway", "railing", "stairs", "ramp"],
 		"why": "Torque times speed is power. Your arm gives a fixed amount of it.",
 		"goals": [
 			["turn", "Place crank, shaft and crusher in one line and turn the crank", "live", 1],
 			["crush", "Crush 6 ore by hand", "made:crushed_ore", 6]]},
-	{"name": "Mechanical transmission", "unlocks": ["gearbox", "junction", "pulley", "crate", "floor", "wall", "doorway", "railing"],
+	{"name": "Mechanical transmission", "unlocks": ["gearbox", "junction", "pulley", "crate", "sifter", "grinder", "window", "door", "roof_slope", "roof_corner", "roof_ridge",
+		"wall_stone", "half_wall_stone", "window_stone", "doorway_stone", "post_stone", "stairs_stone"],
 		"why": "Gears trade speed for torque. Nothing is won for free: each mesh loses 5 %.",
 		"goals": [
 			["geared", "Run a machine through a gear pair", "live", 1],
 			["saw", "Saw 10 planks", "made:planks", 10],
 			["branch", "Drive two machines from one source with a junction or belt", "live", 1]]},
-	{"name": "Mechanical control", "unlocks": ["clutch", "brake", "flywheel"],
+	{"name": "Mechanical control", "unlocks": ["clutch", "brake", "flywheel", "trip_hammer", "lathe", "shaft_bearing", "gears_large", "bin"],
 		"why": "A line you can separate, stop and even out is a line you can run safely.",
 		"goals": [
 			["clutch", "Open and close a clutch on a turning shaft", "live", 1],
@@ -38,12 +40,18 @@ const TIERS: Array[Dictionary] = [
 			["wheel", "Place a waterwheel on the bank of a river (follow the ground down, east of the start)", "live", 1],
 			["watt", "Gear a waterwheel up and take 80 W from it", "live", 80],
 			["water", "Make 20 pieces with water power", "made_by_water", 20]]},
-	{"name": "Industrial automation", "unlocks": ["hopper", "chute", "conveyor"],
+	{"name": "Industrial automation", "unlocks": ["hopper", "chute", "conveyor", "conveyor_corner", "merger"],
 		"why": "Power, transport and storage joined: the line works while you look elsewhere.",
 		"goals": [
 			["auto", "Let the line put 40 products into crates by itself", "stored_auto", 40],
 			["both", "Run a crusher and a sawmill from one waterwheel at the same time", "live", 1],
 			["roof", "Give the workshop 6 roof pieces", "live", 6]]},
+	{"name": "Mechanical factory", "unlocks": ["drill", "assembler", "splitter", "sorter", "crate_large"],
+		"why": "Machines that make the parts of machines. Now find the slowest one and widen it.",
+		"goals": [
+			["copper", "Hammer 10 copper plates by machine", "worked:trip_hammer", 10],
+			["assemble", "Let an assembler make 20 parts", "worked:assembler", 20],
+			["used", "Build 6 pieces of what the assembler made", "placed_assembled", 6]]},
 ]
 
 const ERAS: Array[Dictionary] = [
@@ -85,6 +93,16 @@ static func tier_of(kind: String) -> int:
 
 static func unlocked(s: GameSession, kind: String) -> bool:
 	return s.is_creative() or tier_of(kind) <= tier(s)
+
+
+static func unlocked_recipe(s: GameSession, id: String) -> bool:
+	return s.is_creative() or RecipeDB.stage(id) <= tier(s)
+
+
+## Goals that v0.3.5 added to stages which older worlds may have finished already.
+static func grant_new_goals(s: GameSession) -> void:
+	if s.goals.has(goal_key(1, "crank")):
+		s.goals[goal_key(1, "bench")] = true
 
 
 ## Worlds from v0.1 and v0.2 could build gears from the start: they begin at stage 3.
@@ -138,7 +156,7 @@ static func _live(id: String, s: GameSession, sim: MechSim) -> int:
 		var rpm: float = absf(sim.rpm_of(cell))
 		match id:
 			"turn", "geared", "branch", "both":
-				if BuildingDB.PROCESS.has(kind) and rpm >= 5.0:
+				if BuildingDB.is_station(kind) and rpm >= 5.0:
 					working.get_or_add(sim.network_of(cell), {})[cell] = kind
 			"clutch":
 				best = maxi(best, 1 if int(s.stats.get("clutch_open", 0)) > 0 and int(s.stats.get("clutch_closed", 0)) > 0 else 0)
@@ -159,7 +177,7 @@ static func _live(id: String, s: GameSession, sim: MechSim) -> int:
 				best = 1
 			"geared":
 				for c: Vector2i in sim.net.node_of:
-					if sim.network_of(c) == net_id and s.buildings[c]["kind"] == "gears":
+					if sim.network_of(c) == net_id and String(s.buildings[c]["kind"]).begins_with("gears"):
 						best = 1
 			"branch":
 				best = maxi(best, 1 if cells.size() >= 2 else 0)

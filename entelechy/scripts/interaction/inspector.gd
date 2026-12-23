@@ -16,20 +16,23 @@ static func describe(s: GameSession, sim: MechSim, cell: Vector2i) -> Dictionary
 	var r: Dictionary = sim.readings(cell)
 	if not r.is_empty() and sim.fault_of(cell) == "":
 		_turning(lines, kind, b, r)
-	if BuildingDB.PROCESS.has(kind):
-		var p: Dictionary = BuildingDB.PROCESS[kind]
+	if BuildingDB.is_station(kind):
 		var e: Dictionary = s.crusher_entry(cell)
-		lines.append("In: %d %s   Out: %d %s" % [int(e["hopper"]), ItemDB.item_name(p["in"]).to_lower(),
-			int(e["output"]), ItemDB.item_name(p["out"]).to_lower()])
-		lines.append("Current piece: %d%%" % int(maxf(sim.crusher_progress(cell), 0.0) * 100.0))
-	elif kind == "crate":
-		lines.append("Holds %d of %d" % [Logistics.crate_total(b), BuildingDB.CRATE_MAX])
+		var rec: Dictionary = Processing.recipe_of(e)
+		lines.append("Makes %s" % ItemDB.cost_text(rec["out"]))
+		if not (rec["in"] as Dictionary).is_empty():
+			lines.append("In: " + _buffer(rec["in"], e["in"]))
+		lines.append("Out: " + _buffer(rec["out"], e["out"]))
+		lines.append("This run: %d%%   %.1f runs a minute" % [int(Processing.progress(e) * 100.0), RecipeDB.rate(e["recipe"], sim.rpm_of(cell))])
+	elif BuildingDB.is_crate(kind):
 		for id: String in Logistics.crate_items(b):
 			lines.append("  %s %d" % [ItemDB.item_name(id), int(b["items"][id])])
 	elif BuildingDB.MOVERS.has(kind):
 		var names: PackedStringArray = []
 		for it: Array in Logistics.items_of(b):
 			names.append(ItemDB.item_name(it[0]).to_lower())
+		if b.has("filter"):
+			lines.append("Ahead: %s, the rest to the right" % ItemDB.item_name(b["filter"]).to_lower())
 		lines.append("Carries: %s" % (", ".join(names) if not names.is_empty() else "nothing"))
 	return {"title": BuildingDB.display_name(kind), "lines": lines, "state": state,
 		"graph": BuildingDB.turns(kind) and sim.fault_of(cell) == ""}
@@ -62,6 +65,13 @@ static func _turning(lines: Array[String], kind: String, b: Dictionary, r: Dicti
 		lines.append("Stored energy %.0f J" % r["energy"])
 	if not src.is_empty() and int(BuildingDB.INFO[kind].get("source", 0)) == 0 and float(src["stall"]) > 0.0:
 		lines.append("Source: %s, %.0f of %.0f W used" % [BuildingDB.display_name(src["kind"]).to_lower(), src["power"], src["peak"]])
+
+
+static func _buffer(wanted: Dictionary, held: Dictionary) -> String:
+	var parts: PackedStringArray = []
+	for id: String in wanted:
+		parts.append("%d %s" % [int(held.get(id, 0)), ItemDB.item_name(id).to_lower()])
+	return ", ".join(parts)
 
 
 ## Rounded for display, never "-0.0".

@@ -93,7 +93,7 @@ func test_full_survival_loop_with_save_and_reload() -> void:
 	var ore_before: int = s.inventory.count("ore")
 	for _i in 3:
 		_press_building(cc)
-	eq(int(s.crushers[cc]["hopper"]), 3, "three ore in the hopper")
+	eq(int(s.crushers[cc]["in"].get("ore", 0)), 3, "three ore in the hopper")
 	eq(s.inventory.count("ore"), ore_before - 3, "ore leaves the inventory")
 	_press_building(Vector2i(-4, 0))
 	check(w.sim.is_crank_driven(Vector2i(-4, 0)), "holding the crank drives it")
@@ -104,13 +104,13 @@ func test_full_survival_loop_with_save_and_reload() -> void:
 		var pivot := w.build.nodes[Vector2i(part[0], 0)].find_child("Pivot_" + str(part[1]), true, false) as Node3D
 		near(angle_difference(pivot.rotation.x, w.sim.angle_of(Vector2i(part[2], 0)) * part[3]), 0.0, 0.001, "the model shows the simulated angle %s" % [part])
 	var guard: int = 0
-	while int(s.crushers[cc]["output"]) < 3 and guard < 6000:
+	while int(s.crushers[cc]["out"].get("crushed_ore", 0)) < 3 and guard < 6000:
 		w.sim.advance(MechSim.TICK)
 		guard += 1
 	w.interaction.release_primary()
 	check(not w.sim.is_crank_driven(Vector2i(-4, 0)), "releasing the crank stops it")
-	eq(int(s.crushers[cc]["output"]), 3, "three pieces crushed")
-	eq(int(s.crushers[cc]["hopper"]), 0, "hopper empty")
+	eq(int(s.crushers[cc]["out"].get("crushed_ore", 0)), 3, "three pieces crushed")
+	eq(int(s.crushers[cc]["in"].get("ore", 0)), 0, "hopper empty")
 	_press_building(cc)
 	eq(s.inventory.count("crushed_ore"), 3, "output collected into the inventory")
 
@@ -142,7 +142,7 @@ func test_full_survival_loop_with_save_and_reload() -> void:
 	eq(t.buildings, expected_buildings, "buildings restored")
 	eq(t.depleted, expected_depleted, "depleted restored")
 	eq(t.crushers[cc]["state"], expected_state, "native crusher state restored bit for bit")
-	eq(int(t.crushers[cc]["hopper"]), 1, "hopper restored")
+	eq(int(t.crushers[cc]["in"].get("ore", 0)), 1, "hopper restored")
 	check(app.world.build.nodes.has(Vector2i(-4, 0)), "machines are rebuilt in the scene")
 	var chunk_of_it: Vector2i = Vector2i(int(a_depleted_id.split(":")[0]), int(a_depleted_id.split(":")[1]))
 	if app.world.chunks.has_chunk(chunk_of_it) and int(t.depleted[a_depleted_id]) == 0:
@@ -159,7 +159,7 @@ func test_creative_builds_for_free_and_cannot_craft() -> void:
 	check(not Crafting.craft(app.session, "gears")["ok"], "crafting is refused in creative")
 	eq(app.session.inventory.count("wood"), 0, "inventory untouched")
 	_press_building(Vector2i(-2, 0))
-	eq(int(app.session.crushers[Vector2i(-2, 0)]["hopper"]), 1, "creative feeds the crusher for free")
+	eq(int(app.session.crushers[Vector2i(-2, 0)]["in"].get("ore", 0)), 1, "creative feeds the crusher for free")
 
 
 func test_corrupt_save_is_refused_and_reported() -> void:

@@ -1,0 +1,25 @@
+class_name Icons
+extends RefCounted
+## Item pictures, rendered from the game's own models by visuals/source/bake_icons.gd.
+
+const DIR: String = "res://visuals/icons/"
+
+static var _cache: Dictionary = {}
+
+
+static func of(id: String) -> Texture2D:
+	if not _cache.has(id):
+		_cache[id] = load(DIR + id + ".png") if ResourceLoader.exists(DIR + id + ".png") else null
+	return _cache[id]
+
+
+static func rect(id: String, side: float) -> TextureRect:
+	var t: TextureRect = TextureRect.new()
+	t.texture = of(id)
+	t.custom_minimum_size = Vector2(side, side)
+	t.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	t.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	t.mouse_filter = Control.MOUSE_FILTER_PASS
+	t.tooltip_text = ItemDB.item_name(id)
+	return t

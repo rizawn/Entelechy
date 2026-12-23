@@ -1,0 +1,131 @@
+class_name FactoryStats
+extends RefCounted
+## Measured production of the last minute of play and what holds it back. Reads the running
+## simulation only; nothing here changes a machine.
+
+const WINDOW: int = 3600 # ticks, one minute
+
+var sim: MechSim = null
+var _runs: Dictionary = {} # cell -> PackedInt64Array of the ticks at which runs finished
+var _since: Dictionary = {} # cell -> tick of the first look at its present recipe
+var _recipe: Dictionary = {}
+
+
+func _init(s: MechSim) -> void:
+	sim = s
+
+
+func finished(cell: Vector2i, runs: int) -> void:
+	_look(cell)
+	for _i in runs:
+		(_runs[cell] as Array).append(sim.ticks_run)
+
+
+func _look(cell: Vector2i) -> void:
+	var recipe: String = sim.session.crusher_entry(cell)["recipe"]
+	if _recipe.get(cell) != recipe:
+		_recipe[cell] = recipe
+		_runs[cell] = []
+		_since[cell] = sim.ticks_run
+
+
+## Runs per minute over the last minute (or since the machine started, but at least 5 s).
+func measured(cell: Vector2i) -> float:
+	_look(cell)
+	var list: Array = _runs[cell]
+	while not list.is_empty() and int(list[0]) <= sim.ticks_run - WINDOW:
+		list.pop_front()
+	return list.size() * float(WINDOW) / clampi(sim.ticks_run - int(_since[cell]), 300, WINDOW)
+
+
+func possible(cell: Vector2i) -> float:
+	return RecipeDB.rate(sim.session.crusher_entry(cell)["recipe"], sim.rpm_of(cell))
+
+
+func line(cell: Vector2i) -> String:
+	var can: float = possible(cell)
+	var does: float = measured(cell)
+	if can <= 0.0:
+		return "Made %.1f runs in the last minute. Not turning now." % does
+	return "Measured %.1f runs a minute of %.1f possible at %.0f rpm: busy %d%% of the time." % [does, can, absf(sim.rpm_of(cell)), int(clampf(does / can, 0.0, 1.0) * 100.0)]
+
+
+## Item id -> [made per minute, used per minute].
+func flows() -> Dictionary:
+	var out: Dictionary = {}
+	for cell: Vector2i in sim.session.crushers:
+		var r: Dictionary = Processing.recipe_of(sim.session.crushers[cell])
+		var rate: float = measured(cell)
+		for side: int in 2:
+			var items: Dictionary = r[["out", "in"][side]]
+			for id: String in items:
+				var row: Array = out.get_or_add(id, [0.0, 0.0])
+				row[side] += rate * int(items[id])
+	return out
+
+
+## Plain sentences about what stops the factory, the most common cause first.
+func bottlenecks() -> PackedStringArray:
+	var out: PackedStringArray = []
+	var s: GameSession = sim.session
+	var makers: Dictionary = {} # item -> cells of machines set to make it
+	for cell: Vector2i in s.crushers:
+		for id: String in Processing.recipe_of(s.crushers[cell])["out"]:
+			(makers.get_or_add(id, []) as Array).append(cell)
+	var short: Dictionary = {} # item -> machines that wait for it
+	for cell: Vector2i in s.crushers:
+		var e: Dictionary = s.crushers[cell]
+		var name_: String = BuildingDB.display_name(s.buildings[cell]["kind"])
+		if not Processing.has_room(e):
+			out.append("%s stands still: its output is full. Lead it away or make less." % name_)
+		elif not Processing.has_inputs(e):
+			for id: String in Processing.recipe_of(e)["in"]:
+				if int(e["in"].get(id, 0)) < int(Processing.recipe_of(e)["in"][id]):
+					(short.get_or_add(id, []) as Array).append(name_)
+		elif absf(sim.rpm_of(cell)) < RecipeDB.MIN_RPM:
+			out.append("%s has material but no speed. %s" % [name_, sim.diagnose(cell)])
+	var ids: Array = short.keys()
+	ids.sort_custom(func(a: String, b: String) -> bool: return short[a].size() > short[b].size() or (short[a].size() == short[b].size() and a < b))
+	for id: String in ids:
+		var text: String = "%s waits for %s. " % [short[id][0] if short[id].size() == 1 else "%d machines" % short[id].size(), ItemDB.item_name(id).to_lower()]
+		if short[id].size() > 1:
+			text = text.replace("waits", "wait")
+		if not makers.has(id):
+			text += "No machine makes it: bring some, or set one up."
+		else:
+			var from: Vector2i = makers[id][0]
+			text += "It comes from the %s: %s" % [BuildingDB.display_name(s.buildings[from]["kind"]).to_lower(), sim.diagnose(from)]
+		out.append(text)
+	return out
+
+
+# ---------------------------------------------------------------- planning
+
+## What it takes to make `per_minute` of an item with every shaft at `rpm`:
+## {steps: [{recipe, runs, machines, exact, watts}], raw: {item: per minute}}.
+static func plan(item: String, per_minute: float, rpm: float) -> Dictionary:
+	var runs: Dictionary = {}
+	var raw: Dictionary = {}
+	_plan_into(item, per_minute, runs, raw, [])
+	var steps: Array[Dictionary] = []
+	for id: String in runs:
+		var rate: float = RecipeDB.rate(id, rpm)
+		var exact: float = runs[id] / rate if rate > 0.0 else INF
+		steps.append({"recipe": id, "runs": runs[id], "exact": exact, "machines": ceili(exact - 1.0e-6) if rate > 0.0 else -1,
+			"watts": float(RecipeDB.RECIPES[id]["load"]) * rpm * TAU / 60.0 * exact if rate > 0.0 else 0.0})
+	return {"steps": steps, "raw": raw}
+
+
+static func _plan_into(item: String, amount: float, runs: Dictionary, raw: Dictionary, above: Array) -> void:
+	var id: String = ""
+	for r: String in RecipeDB.making(item):
+		if not RecipeDB.by_hand(r) and not RecipeDB.RECIPES[r].has("vein") and not above.has(r):
+			id = r
+			break
+	if id == "":
+		raw[item] = float(raw.get(item, 0.0)) + amount
+		return
+	var n: float = amount / int(RecipeDB.RECIPES[id]["out"][item])
+	runs[id] = float(runs.get(id, 0.0)) + n
+	for i: String in RecipeDB.RECIPES[id]["in"]:
+		_plan_into(i, n * int(RecipeDB.RECIPES[id]["in"][i]), runs, raw, above + [id])

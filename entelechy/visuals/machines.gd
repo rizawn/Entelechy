@@ -18,16 +18,13 @@ extends RefCounted
 ##   crusher roller A +1, roller B -1.
 
 const Lib := preload("material_library.gd")
-const KINDS: PackedStringArray = ["crank", "shaft", "gears", "load", "crusher", "waterwheel", "gearbox",
-	"junction", "pulley", "clutch", "flywheel", "brake", "sawmill", "crate", "hopper", "chute", "conveyor",
-	"foundation", "floor", "wall", "doorway", "railing", "post", "beam", "roof"]
 ## Kinds whose model file has another name (foundation.glb is the small footing below machines).
 const FILES: Dictionary = {"foundation": "foundation_block"}
 const ALIASES: Dictionary = {"gear": "gears", "crusher_rollers": "crusher"}
 const AXIS := Vector3(0.0, 0.5, 0.0)
 const PLANET_R := 0.216
 
-## kind -> { spin group name: [ratio, pivot, follows the input half?, turns about Z instead of X?] }
+## kind -> { spin group name: [ratio, pivot, follows the input half?, axis if not "x"] }
 static var SPIN: Dictionary = {
 	"crank": {"Spin_Main": [1.0, AXIS]},
 	"shaft": {"Spin_Main": [1.0, AXIS]},
@@ -42,19 +39,39 @@ static var SPIN: Dictionary = {
 	"crusher": {"Spin_A": [1.0, AXIS], "Spin_B": [-1.0, Vector3(0.0, 0.5, 0.17)]},
 	"waterwheel": {"Spin_Main": [1.0, AXIS]},
 	"gearbox": {"Spin_In": [1.0, AXIS, true], "Spin_Out": [1.0, AXIS]},
-	"junction": {"Spin_Main": [1.0, AXIS], "Spin_Side": [1.0, AXIS, false, true]},
+	"junction": {"Spin_Main": [1.0, AXIS], "Spin_Side": [1.0, AXIS, false, "z"]},
 	"pulley": {"Spin_Main": [1.0, AXIS]},
 	"clutch": {"Spin_In": [1.0, AXIS, true], "Spin_Out": [1.0, AXIS]},
 	"flywheel": {"Spin_Main": [1.0, AXIS]},
 	"brake": {"Spin_Main": [1.0, AXIS]},
 	"sawmill": {"Spin_Main": [1.0, AXIS]},
-	"conveyor": {"Spin_Side": [1.0, AXIS, false, true]},
+	"conveyor": {"Spin_Side": [1.0, AXIS, false, "z"]},
+	"shaft_bearing": {"Spin_Main": [1.0, AXIS]},
+	"gears_large": {
+		"Spin_Sun": [-4.0, AXIS],
+		"Spin_Ring": [1.0, AXIS],
+		"Spin_Planet1": [8.0 / 3.0, _planet(0.0, 0.2)],
+		"Spin_Planet2": [8.0 / 3.0, _planet(TAU / 3.0, 0.2)],
+		"Spin_Planet3": [8.0 / 3.0, _planet(2.0 * TAU / 3.0, 0.2)],
+	},
+	"sifter": {"Spin_Main": [1.0, AXIS]},
+	"trip_hammer": {"Spin_Main": [1.0, AXIS]},
+	"grinder": {"Spin_Main": [1.0, AXIS]},
+	"lathe": {"Spin_Main": [1.0, AXIS]},
+	"drill": {"Spin_Main": [1.0, AXIS], "Spin_Rod": [2.0 / 3.0, Vector3.ZERO, false, "y"]},
+	"assembler": {"Spin_Main": [1.0, AXIS], "Spin_Side": [-2.0, Vector3(0.0, 0.8, 0.0)]},
+}
+## Parts that the shaft shakes or lifts: kind -> [pivot, turn (rad) or move (m) at the top, times per
+## turn, falls back at once?]
+const ROCKS: Dictionary = {
+	"sifter": [Vector3.ZERO, Vector3(0.022, 0.0, 0.0), 1.0, false],
+	"trip_hammer": [Vector3(0.07, 0.69, 0.40), Vector3(0.2, 0.0, 0.0), 4.0, true],
+	"assembler": [Vector3.ZERO, Vector3(0.0, 0.09, 0.0), 1.0, true],
 }
 ## kind -> [lever pivot, axis]
 const LEVERS: Dictionary = {"gearbox": [Vector3(0.0, 0.66, 0.0), Vector3(0, 0, 1)],
 	"clutch": [Vector3(0.145, 0.35, 0.22), Vector3(0, 0, 1)], "brake": [Vector3(0.06, 0.53, 0.31), Vector3(1, 0, 0)]}
 
-const TERMINAL: PackedStringArray = ["crusher", "sawmill"]
 const STATES: Dictionary = {
 	"running": [Color(0.24, 0.85, 0.32), 0.7],
 	"idle": [Color(0.95, 0.62, 0.18), 0.5],
@@ -65,6 +82,7 @@ const STATES: Dictionary = {
 
 var _base: String
 var _materials: Dictionary = {}
+var _merged: Dictionary = {} # id -> Mesh
 var _ghost_ok: StandardMaterial3D
 var _ghost_bad: StandardMaterial3D
 var _ring_on: StandardMaterial3D
@@ -80,7 +98,7 @@ func _init() -> void:
 
 
 static func kinds() -> PackedStringArray:
-	return KINDS
+	return ItemDB.placeables()
 
 
 ## Atlas rotation index (0 +X, 1 +Z, 2 -X, 3 -Z) -> Node3D.rotation.y.
@@ -100,8 +118,8 @@ static func spin_ratios(kind: String) -> Dictionary:
 ## Builds one machine. Returns null (and push_error) for an unknown kind.
 func make(kind: String) -> Node3D:
 	var k: String = ALIASES.get(kind, kind)
-	if not KINDS.has(k):
-		push_error("machines.make: unknown kind '%s' (expected %s)" % [kind, ", ".join(KINDS)])
+	if not BuildingDB.is_placeable(k):
+		push_error("machines.make: unknown kind '%s'" % kind)
 		return null
 	var ps := load("%s/models/%s.glb" % [_base, FILES.get(k, k)]) as PackedScene
 	if ps == null:
@@ -122,7 +140,7 @@ func make(kind: String) -> Node3D:
 		pivot.position = groups[g][1]
 		pivot.set_meta("spin_ratio", float(groups[g][0]))
 		pivot.set_meta("spin_in", (groups[g] as Array).size() > 2 and bool(groups[g][2]))
-		pivot.set_meta("spin_z", (groups[g] as Array).size() > 3)
+		pivot.set_meta("spin_axis", groups[g][3] if (groups[g] as Array).size() > 3 else "x")
 		body.add_child(pivot)
 		pivot.owner = root  # keeps ownership consistent (scene can be packed/saved)
 		body.remove_child(spin)
@@ -147,12 +165,16 @@ func make(kind: String) -> Node3D:
 		lever.owner = root
 		lever.position -= hinge.position
 		root.set_meta("hinge", hinge)
-	if groups.has("Spin_Side") and k == "conveyor":
+	if ROCKS.has(k):
+		root.set_meta("rock", _pivot_on(body, "Rock", ROCKS[k][0]))
+	if BuildingDB.STRUCTURES.get(k, {}).has("opens"):
+		root.set_meta("door", _pivot_on(body, "Leaf", Vector3(0.43, 0.0, -0.42)))
+	if k == "conveyor":
 		pass # driven from the sides; the flanges on the model mark the ends
 	elif not groups.is_empty():
 		if k != "waterwheel":
 			_add_port(root, "PortIn", -0.5)
-		if not TERMINAL.has(k):
+		if not BuildingDB.is_station(k):
 			_add_port(root, "PortOut", 0.5)
 	set_state(root, "idle")
 	return root
@@ -184,7 +206,93 @@ func animate(model: Node3D, angle: float, angle_in: float = NAN) -> void:
 	for p: Node3D in model.get_meta("spin_pivots"):
 		var r: float = p.get_meta("spin_ratio", 1.0)
 		var a: float = wrapf(r * (angle_in if p.get_meta("spin_in") and not is_nan(angle_in) else angle), -PI, PI)
-		p.rotation = Vector3(0.0, 0.0, a) if p.get_meta("spin_z") else Vector3(a, 0.0, 0.0)
+		match p.get_meta("spin_axis"):
+			"x": p.rotation = Vector3(a, 0.0, 0.0)
+			"y": p.rotation = Vector3(0.0, a, 0.0)
+			"z": p.rotation = Vector3(0.0, 0.0, a)
+	if model.has_meta("rock"):
+		var r: Array = ROCKS[model.get_meta("machine_kind")]
+		var t: float = fposmod(angle * float(r[2]) / TAU, 1.0)
+		var up: float = (t / 0.85 if t < 0.85 else (1.0 - t) / 0.15) if r[3] else sin(t * TAU)
+		var rock: Node3D = model.get_meta("rock")
+		if r[0] == Vector3.ZERO:
+			rock.position = (r[1] as Vector3) * up
+		else:
+			rock.rotation = (r[1] as Vector3) * up
+
+
+## Hangs a group of the model on a pivot of its own.
+func _pivot_on(body: Node3D, group: String, at: Vector3) -> Node3D:
+	var part := body.get_node(group) as Node3D
+	var pivot := Node3D.new()
+	pivot.name = "Pivot_" + group
+	pivot.position = at
+	body.add_child(pivot)
+	part.owner = null
+	body.remove_child(part)
+	pivot.add_child(part)
+	part.position -= at
+	return pivot
+
+
+## Swings a door or gate; at once when the model is not in the world yet.
+func set_open(model: Node3D, open: bool) -> void:
+	var door: Node3D = model.get_meta("door")
+	var to: float = -1.75 if open else 0.0
+	if model.is_inside_tree():
+		door.create_tween().tween_property(door, "rotation:y", to, 0.35).set_trans(Tween.TRANS_SINE)
+	else:
+		door.rotation.y = to
+
+
+## Four timber legs below a stair or ramp that starts above the ground.
+func add_legs(model: Node3D, height: float) -> void:
+	for x: float in [-0.44, 0.44]:
+		for z: float in [-0.40, 0.40]:
+			var box := BoxMesh.new()
+			box.size = Vector3(0.09, height + (0.5 if x > 0.0 else 0.05), 0.09)
+			var leg := MeshInstance3D.new()
+			leg.mesh = box
+			leg.material_override = material("ent_timber")
+			leg.position = Vector3(x, box.size.y * 0.5 - height, z)
+			model.add_child(leg)
+
+
+## One mesh of an item, or of a whole machine at rest, with its materials: for belts, hands and pictures.
+func item_mesh(id: String) -> Mesh:
+	if not _merged.has(id):
+		var root: Node3D
+		if ItemDB.ITEMS.has(id):
+			root = (load("%s/models/items/%s.glb" % [_base, id]) as PackedScene).instantiate()
+			_apply_materials(root)
+		else:
+			root = make(id)
+		_merged[id] = _merge(root)
+		root.free()
+	return _merged[id]
+
+
+func _merge(root: Node3D) -> ArrayMesh:
+	var by_material: Dictionary = {}
+	for mi in _meshes(root):
+		if mi.name == "Ring":
+			continue
+		var at := Transform3D.IDENTITY
+		var n: Node = mi
+		while n != null and n != root:
+			at = (n as Node3D).transform * at
+			n = n.get_parent()
+		for i in mi.mesh.get_surface_count():
+			var m: Material = mi.material_override if mi.material_override != null else mi.get_surface_override_material(i)
+			if not by_material.has(m):
+				by_material[m] = SurfaceTool.new()
+				(by_material[m] as SurfaceTool).begin(Mesh.PRIMITIVE_TRIANGLES)
+			(by_material[m] as SurfaceTool).append_from(mi.mesh, i, at)
+	var out := ArrayMesh.new()
+	for m: Material in by_material:
+		(by_material[m] as SurfaceTool).commit(out)
+		out.surface_set_material(out.get_surface_count() - 1, m)
+	return out
 
 
 ## Status lamp: running | idle | stalled | invalid | off.
@@ -289,8 +397,8 @@ func _meshes(n: Node) -> Array[MeshInstance3D]:
 	return out
 
 
-static func _planet(phi: float) -> Vector3:
-	return Vector3(0.0, 0.5 + PLANET_R * cos(phi), PLANET_R * sin(phi))
+static func _planet(phi: float, r: float = PLANET_R) -> Vector3:
+	return Vector3(0.0, 0.5 + r * cos(phi), r * sin(phi))
 
 
 static func _enamel(c: Color) -> StandardMaterial3D:

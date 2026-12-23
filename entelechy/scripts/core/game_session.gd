@@ -9,8 +9,8 @@ const SEED_MAX: int = 999_999_999_999
 const COORD_LIMIT: int = 1_000_000
 const POS_LIMIT: float = 10_000_000.0
 const CRUSHER_STATE_SIZE: int = 4
-const HOPPER_MAX: int = 99
-const DEFAULT_HOTBAR: PackedStringArray = ["crank", "shaft", "gears", "load", "crusher", "", "", "", "", ""]
+const NAME_MAX: int = 40
+const MAX_MARKERS: int = 100
 
 var world_seed: int = 1
 ## Terrain recipe this world was made with (WorldGen.VERSION for new worlds).
@@ -18,11 +18,12 @@ var world_version: int = WorldGen.VERSION
 var mode: String = MODE_SURVIVAL
 var inventory: Inventory = Inventory.new()
 ## Vector2i cell -> {kind: String, rot: int} plus, where they apply: on: bool (clutch, brake),
-## gear: int (gearbox), link: Vector2i (belt), items (crate, movers; see Logistics)
+## gear: int (gearbox), link: Vector2i (belt), items (crates, movers; see Logistics), limit: int
+## (crates), turn: int (splitter, merger), filter: String (sorter)
 var buildings: Dictionary = {}
 ## "cx:cz:index" -> remaining gather hits (0 = exhausted). Absent = untouched.
 var depleted: Dictionary = {}
-## Crushers and sawmills: Vector2i cell -> {state: PackedInt64Array (native), hopper: int, output: int}
+## Every processing machine: Vector2i cell -> what it works on, see Processing.
 var crushers: Dictionary = {}
 var focus: Vector3 = Vector3.ZERO
 var yaw: float = 0.7853982
@@ -35,14 +36,18 @@ var first_person: bool = false
 var play_seconds: float = 0.0
 ## MechNetwork.key(cell, half) -> Vector2(speed rad/s, angle rad): turning machines keep turning.
 var spin: Dictionary = {}
-## Workshop parts: Vector3i(cell x, cell z, slot) -> {kind, rot, y}. See BuildManager.
+## Workshop parts: Vector3i(cell x, cell z, slot) -> {kind, rot, y} and open: true. See BuildParts.
 var structures: Dictionary = {}
 ## Lifetime counters that quests read, name -> int.
 var stats: Dictionary = {}
 ## Finished quest goals, goal id -> true.
 var goals: Dictionary = {}
-## What the ten hotbar slots hold (item ids, "" = empty).
-var hotbar: PackedStringArray = DEFAULT_HOTBAR.duplicate()
+## Creative worlds: what the nine hotbar slots build (item ids, "" = empty).
+var hotbar: PackedStringArray = ["crank", "shaft", "gears", "load", "crusher", "", "", "", ""]
+## Marked places on the map: [{name, x, z, color}], and the one that is followed (-1 for none).
+var markers: Array = []
+var waypoint: int = -1
+var world_name: String = "World"
 var dirty: bool = false
 
 
@@ -58,6 +63,11 @@ static func create_new(seed_value: int, mode_value: String) -> GameSession:
 	return s
 
 
+## What a hotbar slot holds, "" for nothing.
+func quick_id(slot: int) -> String:
+	return hotbar[slot] if is_creative() else inventory.id_at(slot)
+
+
 func count_stat(stat: String, amount: int) -> void:
 	stats[stat] = int(stats.get(stat, 0)) + amount
 
@@ -70,7 +80,7 @@ func crusher_entry(cell: Vector2i) -> Dictionary:
 	if not crushers.has(cell):
 		var st: PackedInt64Array = PackedInt64Array()
 		st.resize(CRUSHER_STATE_SIZE)
-		crushers[cell] = {"state": st, "hopper": 0, "output": 0}
+		crushers[cell] = {"state": st, "recipe": RecipeDB.at(buildings[cell]["kind"])[0], "done": 0, "in": {}, "out": {}}
 	return crushers[cell]
 
 
@@ -86,7 +96,7 @@ func to_payload() -> Dictionary:
 	for c: Vector2i in cells:
 		var b: Dictionary = buildings[c]
 		var row: Dictionary = {"x": c.x, "z": c.y, "kind": b["kind"], "rot": b["rot"]}
-		for prop: String in ["on", "gear", "items"]:
+		for prop: String in ["on", "gear", "items", "limit", "turn", "filter"]:
 			if b.has(prop):
 				row[prop] = b[prop]
 		if b.has("link"):
@@ -96,7 +106,7 @@ func to_payload() -> Dictionary:
 	var part_keys: Array = structures.keys()
 	part_keys.sort()
 	for k: Vector3i in part_keys:
-		parts.append({"x": k.x, "z": k.y, "slot": k.z, "kind": structures[k]["kind"], "rot": structures[k]["rot"], "y": structures[k]["y"]})
+		parts.append({"x": k.x, "z": k.y, "slot": k.z, "kind": structures[k]["kind"], "rot": structures[k]["rot"], "y": structures[k]["y"], "open": structures[k].get("open", false)})
 	var spins: Dictionary = {}
 	for k: String in spin:
 		spins[k] = [(spin[k] as Vector2).x, (spin[k] as Vector2).y]
@@ -107,12 +117,13 @@ func to_payload() -> Dictionary:
 			var st: Array = []
 			for v: int in e["state"]:
 				st.append(v)
-			crs.append({"x": c.x, "z": c.y, "state": st, "hopper": e["hopper"], "output": e["output"]})
+			crs.append({"x": c.x, "z": c.y, "state": st, "recipe": e["recipe"], "done": e["done"], "in": e["in"].duplicate(), "out": e["out"].duplicate()})
 	return {
 		"seed": world_seed,
 		"world_version": world_version,
 		"mode": mode,
-		"inventory": inventory.to_dict(),
+		"name": world_name,
+		"slots": inventory.slots.duplicate(true),
 		"buildings": blds,
 		"depleted": depleted.duplicate(),
 		"crushers": crs,
@@ -128,6 +139,8 @@ func to_payload() -> Dictionary:
 		"stats": stats.duplicate(),
 		"goals": goals.keys(),
 		"hotbar": Array(hotbar),
+		"markers": markers.duplicate(true),
+		"waypoint": waypoint,
 	}
 
 
@@ -154,11 +167,6 @@ static func from_payload(data: Variant) -> Dictionary:
 	if typeof(mode_v) != TYPE_STRING or (mode_v != MODE_SURVIVAL and mode_v != MODE_CREATIVE):
 		return _bad("unknown game mode")
 	s.mode = mode_v
-
-	var inv_err: String = Inventory.validate(d.get("inventory"))
-	if inv_err != "":
-		return _bad(inv_err)
-	s.inventory = Inventory.from_dict(d["inventory"])
 
 	var bl: Variant = d.get("buildings")
 	if typeof(bl) != TYPE_ARRAY:
@@ -213,7 +221,7 @@ static func from_payload(data: Variant) -> Dictionary:
 		if cx == null or cz == null:
 			return _bad("crusher has invalid cell")
 		var ccell: Vector2i = Vector2i(cx, cz)
-		if not s.buildings.has(ccell) or not BuildingDB.PROCESS.has(s.buildings[ccell]["kind"]):
+		if not s.buildings.has(ccell) or not BuildingDB.is_station(s.buildings[ccell]["kind"]):
 			return _bad("crusher state without a crusher")
 		if s.crushers.has(ccell):
 			return _bad("duplicate crusher state")
@@ -229,11 +237,10 @@ static func from_payload(data: Variant) -> Dictionary:
 		# The native core is the authority on what a legal crusher state is.
 		if SimBridge.has_crusher_step() and not SimBridge.crusher_state_valid(arr):
 			return _bad("crusher state rejected by the mechanics core")
-		var hopper: Variant = _int_in(ce.get("hopper"), 0, HOPPER_MAX)
-		var output: Variant = _int_in(ce.get("output"), 0, HOPPER_MAX)
-		if hopper == null or output == null:
-			return _bad("crusher buffer out of range")
-		s.crushers[ccell] = {"state": arr, "hopper": hopper, "output": output}
+		var err: String = _read_work(ce, s.crusher_entry(ccell), s.buildings[ccell]["kind"])
+		if err != "":
+			return _bad(err)
+		s.crushers[ccell]["state"] = arr
 
 	var f: Variant = d.get("focus")
 	if typeof(f) != TYPE_ARRAY or (f as Array).size() != 3:
@@ -295,11 +302,13 @@ static func _read_props(e: Dictionary, b: Dictionary) -> String:
 		b["link"] = Vector2i(int(l[0]), int(l[1]))
 	if e.has("items"):
 		var items: Variant = e["items"]
-		if b["kind"] == "crate":
+		if BuildingDB.is_crate(b["kind"]):
 			if Inventory.validate(items) != "":
 				return "crate: " + Inventory.validate(items)
-			b["items"] = Inventory.from_dict(items).counts
-			if Logistics.crate_total(b) > BuildingDB.CRATE_MAX:
+			b["items"] = {}
+			for id: String in items:
+				b["items"][id] = int(items[id])
+			if Logistics.crate_total(b) > int(BuildingDB.CRATES[b["kind"]]):
 				return "crate holds too much"
 		elif BuildingDB.MOVERS.has(b["kind"]):
 			if typeof(items) != TYPE_ARRAY or (items as Array).size() > int(Logistics.CAPACITY[b["kind"]]):
@@ -312,13 +321,47 @@ static func _read_props(e: Dictionary, b: Dictionary) -> String:
 				(b["items"] as Array).append([String(it[0]), int(it[1])])
 		else:
 			return "items in a machine that holds none"
+	for prop: Array in [["limit", 1, 9999], ["turn", 0, 3]]:
+		if e.has(prop[0]):
+			b[prop[0]] = _int_in(e[prop[0]], prop[1], prop[2])
+			if b[prop[0]] == null:
+				return "%s out of range" % prop[0]
+	if e.has("filter"):
+		if typeof(e["filter"]) != TYPE_STRING or not ItemDB.is_item(e["filter"]):
+			return "sorter set to an unknown item"
+		b["filter"] = e["filter"]
+	return ""
+
+
+## What a processing machine holds. Up to version 2 it was one number in, one number out.
+static func _read_work(e: Dictionary, into: Dictionary, kind: String) -> String:
+	var recipe: Variant = e.get("recipe", into["recipe"])
+	if typeof(recipe) != TYPE_STRING or not RecipeDB.at(kind).has(recipe):
+		return "machine works on an unknown recipe"
+	into["recipe"] = recipe
+	var r: Dictionary = RecipeDB.RECIPES[recipe]
+	var done: Variant = _int_in(e.get("done", 0), 0, 1000)
+	if done == null:
+		return "machine progress out of range"
+	into["done"] = done
+	if e.has("hopper") or e.has("output"):
+		e["in"] = {r["in"].keys()[0]: e.get("hopper")} if e.get("hopper") != 0 else {}
+		e["out"] = {r["out"].keys()[0]: e.get("output")} if e.get("output") != 0 else {}
+	for side: String in ["in", "out"]:
+		if typeof(e.get(side)) != TYPE_DICTIONARY:
+			return "machine buffer is not an object"
+		for id: Variant in e[side]:
+			var n: Variant = _int_in(e[side][id], 1, Processing.BUFFER_MAX)
+			if n == null or not (r[side] as Dictionary).has(id):
+				return "machine buffer out of range"
+			into[side][String(id)] = n
 	return ""
 
 
 ## Fields added with save version 2; all absent in older saves.
 static func _read_v3(d: Dictionary, s: GameSession) -> String:
 	var parts: Variant = d.get("structures", [])
-	if typeof(parts) != TYPE_ARRAY or (parts as Array).size() > BuildManager.MAX_STRUCTURES:
+	if typeof(parts) != TYPE_ARRAY or (parts as Array).size() > BuildParts.MAX_STRUCTURES:
 		return "structures is not a valid list"
 	for entry: Variant in parts:
 		if typeof(entry) != TYPE_DICTIONARY:
@@ -331,10 +374,15 @@ static func _read_v3(d: Dictionary, s: GameSession) -> String:
 		if typeof(kind) != TYPE_STRING or not BuildingDB.is_structure(kind) or x == null or z == null or rot == null \
 				or not _number(y, 10000.0):
 			return "invalid structure"
-		var key: Vector3i = Vector3i(x, z, BuildManager.slot_of(kind, rot))
+		var level: Variant = _int_in(entry.get("slot", 0), 0, BuildParts.LEVELS * BuildParts.SLOT_COUNT - 1)
+		if level == null:
+			return "invalid storey"
+		var key: Vector3i = Vector3i(x, z, BuildParts.slot_of(kind, rot) + level / BuildParts.SLOT_COUNT * BuildParts.SLOT_COUNT)
 		if s.structures.has(key):
 			return "two structures share one place"
 		s.structures[key] = {"kind": kind, "rot": rot, "y": float(y)}
+		if entry.get("open") == true:
+			s.structures[key]["open"] = true
 	var spins: Variant = d.get("spin", {})
 	if typeof(spins) != TYPE_DICTIONARY or (spins as Dictionary).size() > 2 * BuildingDB.MAX_BUILDINGS:
 		return "spin is not an object"
@@ -360,13 +408,45 @@ static func _read_v3(d: Dictionary, s: GameSession) -> String:
 		for g: Variant in gl:
 			if typeof(g) == TYPE_STRING and Quests.is_goal(g):
 				s.goals[g] = true
-	var hb: Variant = d.get("hotbar", Array(DEFAULT_HOTBAR))
-	if typeof(hb) != TYPE_ARRAY or (hb as Array).size() != DEFAULT_HOTBAR.size():
+	var hb: Variant = d.get("hotbar", Array(s.hotbar))
+	if typeof(hb) != TYPE_ARRAY or not (hb as Array).size() in [9, 10]: # the tenth slot went in version 3
 		return "hotbar has the wrong size"
-	for i in DEFAULT_HOTBAR.size():
+	for i in s.hotbar.size():
 		if typeof(hb[i]) != TYPE_STRING or (hb[i] != "" and not BuildingDB.is_placeable(hb[i])):
 			return "unknown item in the hotbar"
 		s.hotbar[i] = hb[i]
+	return _read_v4(d, s)
+
+
+## Fields added with save version 3 (v0.3.5).
+static func _read_v4(d: Dictionary, s: GameSession) -> String:
+	if d.has("slots"):
+		var why: String = Inventory.validate_slots(d["slots"])
+		if why != "":
+			return why
+		s.inventory = Inventory.from_slots(d["slots"])
+	else:
+		var why: String = Inventory.validate(d.get("inventory"))
+		if why != "":
+			return why
+		s.inventory = Inventory.from_dict(d["inventory"], s.hotbar)
+		Quests.grant_new_goals(s)
+	var called: Variant = d.get("name", "World")
+	if typeof(called) != TYPE_STRING:
+		return "world name is not text"
+	s.world_name = String(called).left(NAME_MAX)
+	var ms: Variant = d.get("markers", [])
+	if typeof(ms) != TYPE_ARRAY or (ms as Array).size() > MAX_MARKERS:
+		return "markers is not a valid list"
+	for m: Variant in ms:
+		if typeof(m) != TYPE_DICTIONARY or typeof(m.get("name")) != TYPE_STRING or not _number(m.get("x"), POS_LIMIT) \
+				or not _number(m.get("z"), POS_LIMIT) or _int_in(m.get("color"), 0, 5) == null:
+			return "invalid marker"
+		s.markers.append({"name": String(m["name"]).left(NAME_MAX), "x": float(m["x"]), "z": float(m["z"]), "color": int(m["color"])})
+	var way: Variant = _int_in(d.get("waypoint", -1), -1, s.markers.size() - 1)
+	if way == null:
+		return "invalid waypoint"
+	s.waypoint = way
 	return ""
 
 

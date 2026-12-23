@@ -92,16 +92,16 @@ func test_output_full_pauses_without_losing_ore() -> void:
 	_line(["crank", "shaft", "crusher"])
 	var cell: Vector2i = Vector2i(-2, 0)
 	var e: Dictionary = session.crusher_entry(cell)
-	e["hopper"] = 5
-	e["output"] = GameSession.HOPPER_MAX
+	e["in"] = {"ore": 5}
+	e["out"] = {"crushed_ore": Processing.BUFFER_MAX}
 	sim.set_crank_driven(Vector2i(-4, 0), true)
 	_run(600)
-	eq(int(session.crushers[cell]["output"]), GameSession.HOPPER_MAX, "output stays capped")
-	eq(int(session.crushers[cell]["hopper"]), 5, "no ore destroyed while paused")
-	session.crushers[cell]["output"] = GameSession.HOPPER_MAX - 1
+	eq(int(session.crushers[cell]["out"].get("crushed_ore", 0)), Processing.BUFFER_MAX, "output stays capped")
+	eq(int(session.crushers[cell]["in"].get("ore", 0)), 5, "no ore destroyed while paused")
+	session.crushers[cell]["out"] = {"crushed_ore": Processing.BUFFER_MAX - 1}
 	_run(400)
-	eq(int(session.crushers[cell]["output"]), GameSession.HOPPER_MAX, "resumes when room appears")
-	eq(int(session.crushers[cell]["hopper"]), 4, "exactly one ore consumed")
+	eq(int(session.crushers[cell]["out"].get("crushed_ore", 0)), Processing.BUFFER_MAX, "resumes when room appears")
+	eq(int(session.crushers[cell]["in"].get("ore", 0)), 4, "exactly one ore consumed")
 
 
 # ------------------------------------------------------------------ save around processing
@@ -110,7 +110,7 @@ func _process_session(save_at: int, total: int) -> Dictionary:
 	_world(GameSession.MODE_CREATIVE, 7)
 	_line(["crank", "shaft", "crusher"])
 	var cell: Vector2i = Vector2i(-2, 0)
-	session.crusher_entry(cell)["hopper"] = 6
+	session.crusher_entry(cell)["in"] = {"ore": 6}
 	sim.set_crank_driven(Vector2i(-4, 0), true)
 	var ran: int = 0
 	if save_at >= 0:
@@ -136,7 +136,7 @@ func _process_session(save_at: int, total: int) -> Dictionary:
 		sim.set_crank_driven(Vector2i(-4, 0), true)
 	_run(total - ran)
 	var e: Dictionary = session.crushers[cell]
-	return {"hopper": int(e["hopper"]), "output": int(e["output"]), "state": e["state"]}
+	return {"hopper": int(e["in"].get("ore", 0)), "output": int(e["out"].get("crushed_ore", 0)), "state": e["state"]}
 
 
 func test_save_before_during_after_processing_has_no_duplicates() -> void:
@@ -154,7 +154,7 @@ func test_save_before_during_after_processing_has_no_duplicates() -> void:
 func test_paused_sim_does_not_advance() -> void:
 	_world()
 	_line(["crank", "shaft", "crusher"])
-	session.crusher_entry(Vector2i(-2, 0))["hopper"] = 3
+	session.crusher_entry(Vector2i(-2, 0))["in"] = {"ore": 3}
 	sim.set_crank_driven(Vector2i(-4, 0), true)
 	_run(100)
 	var before: PackedInt64Array = session.crushers[Vector2i(-2, 0)]["state"].duplicate()
@@ -342,16 +342,19 @@ func test_survival_removal_refuses_when_refund_would_overflow() -> void:
 	_world(GameSession.MODE_SURVIVAL, 31)
 	session.buildings[Vector2i(-2, 0)] = {"kind": "crusher", "rot": 0}
 	var e: Dictionary = session.crusher_entry(Vector2i(-2, 0))
-	e["hopper"] = 10
-	e["output"] = 10
-	session.inventory.add("crushed_ore", ItemDB.MAX_STACK - 5)
+	e["in"] = {"ore": 10}
+	e["out"] = {"crushed_ore": 10}
+	for i in Inventory.SIZE: # one gap of five left
+		session.inventory.slots[i] = ["crushed_ore", ItemDB.stack_of("crushed_ore")]
+	session.inventory.slots[7] = ["crushed_ore", ItemDB.stack_of("crushed_ore") - 5]
+	var full: int = session.inventory.count("crushed_ore")
 	var r: Dictionary = bm.remove(Vector2i(-2, 0))
 	check(not r["ok"], "removal refused")
 	check(session.buildings.has(Vector2i(-2, 0)), "crusher still there")
-	eq(session.inventory.count("crushed_ore"), ItemDB.MAX_STACK - 5, "inventory untouched")
-	eq(int(session.crushers[Vector2i(-2, 0)]["output"]), 10, "buffer untouched")
-	session.inventory.remove("crushed_ore", 100)
+	eq(session.inventory.count("crushed_ore"), full, "inventory untouched")
+	eq(int(session.crushers[Vector2i(-2, 0)]["out"].get("crushed_ore", 0)), 10, "buffer untouched")
+	session.inventory.remove("crushed_ore", 3 * ItemDB.stack_of("crushed_ore"))
 	var ok: Dictionary = bm.remove(Vector2i(-2, 0))
 	check(ok["ok"], "removal works once there is room")
-	eq(session.inventory.count("crushed_ore"), ItemDB.MAX_STACK - 105 + 10, "crushed ore refunded exactly")
+	eq(session.inventory.count("crushed_ore"), full - 3 * ItemDB.stack_of("crushed_ore") + 10, "crushed ore refunded exactly")
 	eq(session.inventory.count("ore"), 10, "hopper ore refunded")

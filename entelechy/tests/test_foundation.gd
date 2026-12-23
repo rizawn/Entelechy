@@ -15,7 +15,7 @@ func test_input_actions_registered() -> void:
 	for entry: Array in InputSetup.BINDINGS:
 		check(InputMap.has_action(entry[0]), "action %s exists" % entry[0])
 		check(not InputMap.action_get_events(entry[0]).is_empty(), "action %s has an event" % entry[0])
-	check(InputMap.has_action("hotbar_5"), "five hotbar slots")
+	check(InputMap.has_action("hotbar_9") and not InputMap.has_action("hotbar_10"), "nine hotbar slots")
 	check(InputSetup.controls_list().size() > 10, "controls reference is populated")
 
 
@@ -75,11 +75,12 @@ func test_inventory_rules() -> void:
 	check(not inv.remove("wood", 6), "cannot remove more than owned")
 	eq(inv.count("wood"), 5, "failed remove changes nothing")
 	check(inv.remove("wood", 5), "remove exact amount")
-	check(not inv.counts.has("wood"), "zero entries are erased")
+	check(not inv.to_dict().has("wood"), "empty slots are cleared")
 	inv.add("wood", 2)
 	check(not inv.spend({"wood": 2, "stone": 1}), "spend is all-or-nothing")
 	eq(inv.count("wood"), 2, "nothing was taken")
-	eq(inv.add("stone", ItemDB.MAX_STACK + 50), ItemDB.MAX_STACK, "stack cap")
+	eq(inv.add("stone", 100000), 35 * ItemDB.stack_of("stone"), "every free slot takes one stack, no more")
+	eq(inv.room("stone"), 0, "then it is full")
 	eq(Inventory.validate({"wood": 3}), "", "valid inventory")
 	check(Inventory.validate({"wood": -1}) != "", "negative count invalid")
 	check(Inventory.validate({"bogus": 1}) != "", "unknown id invalid")
@@ -90,14 +91,14 @@ func test_inventory_rules() -> void:
 func test_item_and_recipe_consistency() -> void:
 	for kind: String in ItemDB.placeables():
 		check(ItemDB.is_item(kind), "%s is an item" % kind)
-		check(ItemDB.RECIPES.has(kind), "%s has a recipe" % kind)
-	for kind: String in ItemDB.RECIPES:
-		for id: String in ItemDB.RECIPES[kind]["cost"]:
-			check(ItemDB.is_item(id), "recipe %s uses real item %s" % [kind, id])
+		check(RecipeDB.has(kind), "%s has a recipe" % kind)
+	for r: String in RecipeDB.RECIPES:
+		for id: String in RecipeDB.RECIPES[r]["in"].keys() + RecipeDB.RECIPES[r]["out"].keys():
+			check(ItemDB.is_item(id), "recipe %s uses real item %s" % [r, id])
 	for res: String in ItemDB.RESOURCES:
 		var item: String = ItemDB.RESOURCES[res]["item"]
 		check(item == "" or ItemDB.is_item(item), "resource %s yields a real item" % res)
-	eq(GameSession.DEFAULT_HOTBAR.size(), Hotbar.COUNT, "ten hotbar slots")
+	eq(GameSession.new().hotbar.size(), Inventory.QUICK, "nine hotbar slots")
 
 
 func test_crafting_survival_and_creative() -> void:

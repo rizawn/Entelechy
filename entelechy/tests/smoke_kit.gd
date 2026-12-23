@@ -119,7 +119,7 @@ func _state_digest() -> Dictionary:
 		b[str(cell)] = "%s/%d" % [s.buildings[cell]["kind"], int(s.buildings[cell]["rot"])]
 	var cr: Dictionary = {}
 	for cell: Vector2i in s.crushers:
-		cr[str(cell)] = "hopper %d output %d" % [int(s.crushers[cell]["hopper"]), int(s.crushers[cell]["output"])]
+		cr[str(cell)] = "hopper %d output %d" % [int(s.crushers[cell]["in"].get("ore", 0)), int(s.crushers[cell]["out"].get("crushed_ore", 0))]
 	return {"seed": s.world_seed, "mode": s.mode, "inventory": inv, "buildings": b, "crushers": cr}
 
 

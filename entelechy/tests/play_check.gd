@@ -187,7 +187,7 @@ func _run() -> void:
 func _inventory() -> void:
 	var inv: Inventory = app.session.inventory
 	check("cursor.captured_in_first_person", Input.mouse_mode == Input.MOUSE_MODE_CAPTURED, Input.mouse_mode)
-	check("stage.gears_locked", not Quests.unlocked(app.session, "gears") and Quests.tier(app.session) == 1, app.hud.quest_text())
+	check("stage.gears_locked", not Quests.unlocked(app.session, "gears") and Quests.tier(app.session) == 1, HudText.quest_text(app.session, app.world.sim))
 	await tap(KEY_I)
 	check("cursor.free_in_inventory", Input.mouse_mode == Input.MOUSE_MODE_VISIBLE, Input.mouse_mode)
 	var yaw: float = app.world.rig.yaw
@@ -306,7 +306,7 @@ func _run_line(cells: Array[Vector2i]) -> void:
 	check("crank.line_runs", w.sim.rpm_of(cells[4]) != 0.0, w.sim.rpm_of(cells[4]))
 	check("sound.machines", w.sound._voices.size() == LINE.size(), w.sound._voices.size())
 	var end: int = Time.get_ticks_msec() + 12000
-	while int(app.session.crusher_entry(cells[4])["output"]) < 1 and Time.get_ticks_msec() < end:
+	while int(app.session.crusher_entry(cells[4])["out"].get("crushed_ore", 0)) < 1 and Time.get_ticks_msec() < end:
 		await frames(1)
 	key(KEY_F, false)
 	var free: int = Time.get_ticks_msec() + 25000 # inertia: an unloaded line runs down slowly

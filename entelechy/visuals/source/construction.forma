@@ -1,0 +1,149 @@
+# v0.3.5 workshop parts. Metres, Z up. Edge parts stand on the +X side of the cell.
+%% stone_courses
+_bk = box(0.17,0.486,0.302) | bevel(all,0.012)
+_hk = box(0.17,0.236,0.302) | bevel(all,0.012)
+_ca = _bk | move(0.41,-0.25,0.156) | add(_bk | move(0.414,0.25,0.156))
+_cb = _bk | move(0.412,0,0.156) | add(_hk | move(0.408,-0.375,0.156)) | add(_hk | move(0.411,0.375,0.156))
+%% shingles
+_sg = box(0.30,0.245,0.022) | bevel(top_rim,0.004)
+_rw = _sg | move(0,-0.375,0) | add(_sg | move(0.008,-0.125,0.003)) | add(_sg | move(-0.004,0.125,0)) | add(_sg | move(0.006,0.375,0.002))
+_rows = [_rw | rot(0,3,0) | move(-0.46+0.2236*i,0,0.050) for i in range(5)]
+_raf = box(1.118,0.07,0.09) | move(0,0.42,-0.02) | add(box(1.118,0.07,0.09) | move(0,-0.42,-0.02))
+_sl = _rows | rot(0,-26.565,0) | move(0,0,2.75)
+
+== floor_stone
+bed = box(0.998,0.998,0.10,z0=-0.08) !gravel Static
+_a = extrude2d([(-0.48,-0.48),(-0.06,-0.48),(0.02,-0.12),(-0.16,0.02),(-0.48,-0.04)],0,0.05)
+_b = extrude2d([(-0.02,-0.48),(0.48,-0.48),(0.48,-0.10),(0.06,-0.14)],0,0.046)
+_c = extrude2d([(-0.48,0.0),(-0.14,0.06),(-0.08,0.48),(-0.48,0.48)],0,0.048)
+_d = extrude2d([(-0.10,0.04),(0.05,-0.09),(0.48,-0.06),(0.48,0.20),(-0.05,0.24)],0,0.05)
+_e = extrude2d([(-0.04,0.28),(0.48,0.24),(0.48,0.48),(-0.03,0.48)],0,0.045)
+slabs = _a | add(_b) | add(_c) | add(_d) | add(_e) | bevel(top_rim,0.008) !stone Static
+
+== post_stone
+_b = box(0.21,0.21,0.40) | bevel(all,0.014)
+blocks = _b | move(0,0,0.205) | add(_b | rot(0,0,1) | move(0,0,0.615)) | add(_b | move(0.002,0,1.025)) | add(_b | rot(0,0,-1) | move(0,0,1.435)) | add(_b | move(0,0,1.845)) | add(box(0.21,0.21,0.36) | bevel(all,0.014) | move(0,0,2.235)) | add(box(0.25,0.25,0.085,z0=2.415) | bevel(all,0.01)) | add(box(0.27,0.27,0.09,z0=-0.06) | bevel(all,0.01)) | move(0.375,-0.375,0) !stone Static
+
+== brace
+_b = box(0.10,0.10,0.92) | bevel(vertical,0.008)
+braces = _b | rot(45,0,0) | move(0.43,-0.10,2.03) | add(_b | rot(0,-45,0) | move(0.10,-0.43,2.03)) !timber Static
+_pg = cyl(0.014,0.15,axis=x)
+pegs = _pg | move(0.43,-0.36,1.77) | add(_pg | move(0.43,0.17,2.30)) | add(_pg | rot(0,0,90) | move(0.36,-0.43,1.77)) | add(_pg | rot(0,0,90) | move(-0.17,-0.43,2.30)) !handle Static
+
+== wall_log
+_l = cyl(0.108,1.0,segs=20,axis=y)
+logs = [_l | move(0.40+0.006*sin(i*3.1),0,0.104+0.2084*i) for i in range(12)] !bark Static
+_e = cyl(0.100,1.003,segs=20,axis=y)
+ends = [_e | move(0.40+0.006*sin(i*3.1),0,0.104+0.2084*i) for i in range(12)] !handle Static
+
+== wall_stone
+%stone_courses
+_two = _ca | add(_cb | move(0,0,0.3125))
+blocks = _two | add(_two | move(0,0,0.625)) | add(_two | move(0,0,1.25)) | add(_two | move(0,0,1.875)) !stone Static
+core = box(0.12,0.998,2.49,z0=0.0) | move(0.41,0,0) !gravel Static
+
+== half_wall
+_p = box(0.035,0.196,1.00,z0=0.03) | bevel(vertical,0.004)
+planks = _p | move(0.455,-0.4,0) | add(_p | move(0.45,-0.2,0)) | add(_p | move(0.455,0,0)) | add(_p | move(0.45,0.2,0)) | add(_p | move(0.455,0.4,0)) !timber Static
+rails = box(0.05,1.0,0.10,z0=0) | move(0.41,0,0) | add(box(0.05,1.0,0.08,z0=0.55) | move(0.41,0,0)) | add(box(0.14,1.0,0.05,z0=1.03) | bevel(all,0.008) | move(0.43,0,0)) !timber Static
+
+== half_wall_stone
+%stone_courses
+blocks = _ca | add(_cb | move(0,0,0.3125)) | add(_ca | move(0,0,0.625)) | add(box(0.23,0.495,0.11,z0=0.945) | bevel(all,0.012) | move(0.40,-0.25,0)) | add(box(0.23,0.495,0.11,z0=0.945) | bevel(all,0.012) | move(0.402,0.25,0.003)) !stone Static
+core = box(0.12,0.998,0.95,z0=0.0) | move(0.41,0,0) !gravel Static
+
+== window
+_p = box(0.035,0.196,2.40,z0=0.05) | bevel(vertical,0.004)
+_all = _p | move(0.455,-0.4,0) | add(_p | move(0.45,-0.2,0)) | add(_p | move(0.455,0,0)) | add(_p | move(0.45,0.2,0)) | add(_p | move(0.455,0.4,0))
+planks = _all | cut(box(0.3,0.68,0.98,z0=0.98) | move(0.45,0,0)) !timber Static
+rails = box(0.05,1.0,0.11,z0=0) | move(0.41,0,0) | add(box(0.05,1.0,0.11,z0=2.39) | move(0.41,0,0)) !timber Static
+_fr = box(0.13,0.06,1.06,z0=0.94)
+frame = _fr | move(0.44,0.35,0) | add(_fr | move(0.44,-0.35,0)) | add(box(0.13,0.76,0.06,z0=1.94) | move(0.44,0,0)) | add(box(0.17,0.80,0.05,z0=0.93) | move(0.44,0,0)) | add(box(0.03,0.03,0.96,z0=0.98) | move(0.44,0,0)) | add(box(0.03,0.68,0.03,z0=1.45) | move(0.44,0,0)) !handle Static
+
+== window_stone
+%stone_courses
+_two = _ca | add(_cb | move(0,0,0.3125))
+_hole = box(0.4,0.60,0.93,z0=0.94) | move(0.41,0,0)
+blocks = _two | add(_two | move(0,0,0.625)) | add(_two | move(0,0,1.25)) | add(_two | move(0,0,1.875)) | cut(_hole) !stone Static
+core = box(0.12,0.998,2.49,z0=0.0) | move(0.41,0,0) | cut(_hole) !gravel Static
+sill = box(0.25,0.68,0.06,z0=0.92) | bevel(all,0.01) | move(0.41,0,0) !stone Static
+lintel = box(0.19,0.80,0.14,z0=1.86) | bevel(all,0.008) | move(0.41,0,0) | add(box(0.03,0.03,0.90,z0=0.96) | move(0.41,0,0)) | add(box(0.03,0.60,0.03,z0=1.42) | move(0.41,0,0)) !timber Static
+
+== doorway_stone
+_j = box(0.19,0.13,0.418) | bevel(all,0.012)
+_side = _j | move(0,0,0.21) | add(_j | move(0.002,0,0.632)) | add(_j | move(0,0,1.054)) | add(_j | move(-0.002,0,1.476)) | add(_j | move(0,0,1.898))
+blocks = _side | move(0.41,0.434,0) | add(_side | move(0.41,-0.434,0)) | add(box(0.19,0.324,0.22,z0=2.28) | bevel(all,0.012) | move(0.41,-0.334,0)) | add(box(0.19,0.324,0.22,z0=2.28) | bevel(all,0.012) | move(0.412,0,0)) | add(box(0.19,0.324,0.22,z0=2.28) | bevel(all,0.012) | move(0.41,0.334,0)) !stone Static
+lintel = box(0.17,0.99,0.17,z0=2.11) | bevel(all,0.008) | move(0.41,0,0) !timber Static
+
+== door
+frame = box(0.12,0.08,2.50,z0=0) | move(0.43,0.46,0) | add(box(0.12,0.08,2.50,z0=0) | move(0.43,-0.46,0)) | add(box(0.12,0.86,0.34,z0=2.16) | move(0.43,0,0)) !timber Static
+_p = box(0.035,0.163,2.10,z0=0.04) | bevel(vertical,0.004)
+leaf = _p | move(0.43,-0.332,0) | add(_p | move(0.432,-0.166,0)) | add(_p | move(0.43,0,0)) | add(_p | move(0.432,0.166,0)) | add(_p | move(0.43,0.332,0)) !timber Leaf
+ledges = box(0.03,0.76,0.12,z0=0.30) | move(0.398,0,0) | add(box(0.03,0.76,0.12,z0=1.72) | move(0.398,0,0)) | add(box(0.028,1.46,0.10) | rot(62,0,0) | move(0.398,0,1.07)) !handle Leaf
+_h = box(0.008,0.34,0.035)
+straps = _h | move(0.380,0.24,0.36) | add(_h | move(0.380,0.24,1.78)) | add(cyl(0.016,0.10,z0=0.31,at=(0.40,0.415,0))) | add(cyl(0.016,0.10,z0=1.73,at=(0.40,0.415,0))) !iron_cast Leaf
+latch = box(0.03,0.12,0.03) | move(0.372,-0.33,1.05) | add(cyl(0.012,0.05,axis=x,at=(0.36,-0.30,1.05))) | add(cyl(0.02,0.05,axis=x,at=(0.465,-0.30,1.05))) !bronze Leaf
+
+== fence
+_ps = cyl(0.04,1.12,segs=14,z0=-0.05)
+posts = _ps | move(0.44,-0.46,0) | add(_ps | move(0.44,0.0,0)) | add(_ps | move(0.44,0.46,0)) !bark Static
+_w = tube([(0.47,-0.5,0),(0.476,-0.46,0),(0.44,-0.23,0.01),(0.404,0.0,0),(0.44,0.23,-0.008),(0.476,0.46,0),(0.47,0.5,0)],r=0.017)
+_v = _w | move(-0.44,0,0) | mirror(x) | move(0.44,0,0)
+weave = [_w | move(0,0,0.12+0.15*i) for i in range(6)] | add([_v | move(0,0,0.195+0.15*i) for i in range(6)]) !bark Static
+
+== gate
+_ps = cyl(0.045,1.18,segs=14,z0=-0.05)
+posts = _ps | move(0.44,-0.46,0) | add(_ps | move(0.44,0.46,0)) !bark Static
+_st = cyl(0.026,0.94,segs=12,z0=0.10)
+_br = cyl(0.022,0.82,segs=12,axis=y)
+leaf = _st | move(0.44,-0.36,0) | add(_st | move(0.44,0.385,0)) | add(_br | move(0.44,0.01,0.18)) | add(_br | move(0.44,0.01,0.44)) | add(_br | move(0.44,0.01,0.70)) | add(_br | move(0.44,0.01,0.96)) | add(cyl(0.02,1.05,segs=12) | rot(44,0,0) | move(0.44,0.01,0.57)) !handle Leaf
+_t = torus(0.05,0.012)
+ties = _t | move(0.44,0.42,0.30) | add(_t | move(0.44,0.42,0.86)) | add(torus(0.045,0.010) | move(0.44,-0.41,0.80)) !rope Leaf
+
+== stairs
+_tr = box(0.29,0.94,0.045) | bevel(all,0.006)
+treads = [_tr | move(-0.375+0.25*i,0,0.1858+0.20833*i) for i in range(4)] !timber Static
+_st = extrude2d([(-0.5,-0.06),(-0.38,-0.06),(0.5,0.665),(0.5,0.832),(0.42,0.832),(-0.5,0.09)],-0.025,0.025) | rot(90,0,0)
+strings = _st | move(0,0.44,0) | add(_st | move(0,-0.44,0)) !handle Static
+_rs = box(0.02,0.86,0.165)
+risers = [_rs | move(-0.485+0.25*i,0,0.082+0.20833*i) for i in range(4)] !timber Static
+
+== stairs_stone
+_s = box(0.262,0.99,0.21) | bevel(all,0.012)
+steps = [_s | move(-0.369+0.25*i,0,0.104+0.20833*i) for i in range(4)] !stone Static
+fill = extrude2d([(-0.49,-0.30),(0.49,-0.30),(0.49,0.62),(0.25,0.62),(0.25,0.41),(0.0,0.41),(0.0,0.20),(-0.25,0.20),(-0.25,0.0),(-0.49,0.0)],-0.47,0.47) | rot(90,0,0) !stone Static
+
+== ramp
+_p = box(0.176,0.94,0.04) | bevel(all,0.005)
+boards = [_p | move(-0.465+0.1862*i,0,0) for i in range(6)] | rot(0,-26.565,0) | move(0,0,0.232) !timber Static
+_c = box(0.03,0.80,0.018)
+cleats = [_c | move(-0.42+0.28*i,0,0.028) for i in range(4)] | rot(0,-26.565,0) | move(0,0,0.232) !handle Static
+_s = box(1.118,0.07,0.12) | move(0,0,-0.075) | rot(0,-26.565,0) | move(0,0,0.232)
+strings = _s | move(0,0.41,0) | add(_s | move(0,-0.41,0)) !handle Static
+
+== ramp_stone
+fill = extrude2d([(-0.5,-0.30),(0.5,-0.30),(0.5,0.49),(-0.5,-0.01)],-0.40,0.40) | rot(90,0,0) !gravel Static
+_k = box(0.268,0.11,0.24) | bevel(all,0.014)
+kerb = [_k | rot(0,-26.565,0) | move(-0.375+0.25*i,0.445,-0.02+0.125*i) for i in range(4)] | add([_k | rot(0,-26.565,0) | move(-0.375+0.25*i,-0.445,-0.02+0.125*i) for i in range(4)]) !stone Static
+under = extrude2d([(-0.5,-0.30),(0.5,-0.30),(0.5,0.38),(-0.5,-0.12)],0.41,0.485) | add(extrude2d([(-0.5,-0.30),(0.5,-0.30),(0.5,0.38),(-0.5,-0.12)],-0.485,-0.41)) | rot(90,0,0) !stone Static
+
+== roof_slope
+%shingles
+shingles = _sl !shingle Static
+rafters = _raf | rot(0,-26.565,0) | move(0,0,2.75) !timber Static
+
+== roof_corner
+%shingles
+_ta = extrude2d([(-0.51,0.51),(-0.51,-0.51),(0.51,-0.51)],2.0,3.5)
+_tb = extrude2d([(-0.51,0.51),(0.51,-0.51),(0.51,0.51)],2.0,3.5)
+shingles = _sl | intersect(_ta) | add(_sl | rot(0,0,-90) | intersect(_tb)) !shingle Static
+hip = box(1.50,0.09,0.05) | rot(0,-19.47,0) | rot(0,0,-45) | move(0,0,2.825) !handle Static
+rafter = box(1.46,0.07,0.09) | rot(0,-19.47,0) | rot(0,0,-45) | move(0,0,2.72) !timber Static
+
+== roof_ridge
+%shingles
+_half = extrude2d([(-0.52,-0.51),(0.0,-0.51),(0.0,0.51),(-0.52,0.51)],2.0,3.5)
+_low = _sl | intersect(_half)
+shingles = _low | add(_low | mirror(x)) !shingle Static
+cap = box(0.17,1.0,0.025) | rot(0,-26.565,0) | move(-0.07,0,2.80) | add(box(0.17,1.0,0.025) | rot(0,26.565,0) | move(0.07,0,2.80)) !handle Static
+beam = box(0.08,1.0,0.12,z0=2.60) !timber Static

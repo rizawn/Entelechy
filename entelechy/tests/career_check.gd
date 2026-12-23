@@ -74,7 +74,7 @@ func _level_site(c: Vector2i, rot: int, bushes: Dictionary) -> bool:
 		for a in range(area[0], area[1]):
 			for b in range(area[2], area[3]):
 				var q: Vector2i = c + ahead * a + side * b
-				if w.gen.cell_relief(q) > BuildManager.MAX_RELIEF or w.gen.cell_height(q) < WorldGen.WATER_Y or absf(w.gen.cell_height(q) - w.gen.cell_height(c)) > 0.001:
+				if w.gen.cell_relief(q) > BuildParts.MAX_RELIEF or w.gen.cell_height(q) < WorldGen.WATER_Y or absf(w.gen.cell_height(q) - w.gen.cell_height(c)) > 0.001:
 					return false
 				for dz in range(-1, 2):
 					for dx in range(-1, 2):
@@ -103,7 +103,7 @@ func _stage_1_2() -> void:
 	await gather("ore", 5)
 	await craft(["crank", "crusher", "shaft"])
 	await machines(1.0)
-	check("stage.1_done", Quests.tier(s) == 2, app.hud.quest_text())
+	check("stage.1_done", Quests.tier(s) == 2, HudText.quest_text(app.session, app.world.sim))
 	await _find_site()
 	_clear(o - d * 15, o + f * 11 + d * 6)
 	var h: Vector2i = o + f * 6 - d * 8 # the hand line
@@ -119,7 +119,7 @@ func _stage_1_2() -> void:
 	check("crank.runs_crusher", absf(w.sim.rpm_of(h + f * 2)) > 5.0 and say(h + f * 2) == "RUNNING", say(h + f * 2))
 	await view(h + f, 7.0, 25, 35, "hand_line")
 	await machines(70.0)
-	check("stage.2_done", Quests.tier(s) == 3, app.hud.quest_text())
+	check("stage.2_done", Quests.tier(s) == 3, HudText.quest_text(app.session, app.world.sim))
 	use(h + f * 2)
 	check("crusher.real_output", have("crushed_ore") >= 6, have("crushed_ore"))
 
@@ -153,7 +153,7 @@ func _stage_3() -> void:
 	await machines(5.0)
 	check("overload.restored", say(h + f * 3) == "RUNNING", say(h + f * 3))
 	await machines(130.0)
-	check("stage.3_done", Quests.tier(s) == 4, app.hud.quest_text())
+	check("stage.3_done", Quests.tier(s) == 4, HudText.quest_text(app.session, app.world.sim))
 	# A stock for the control parts and the wheel: the same hand line, turned for longer.
 	for _i in 5:
 		use(h + f * 2 + d)
@@ -193,7 +193,7 @@ func _stage_4() -> void:
 	use(k + f * 4)
 	await machines(3.0)
 	check("brake.decelerates", coasting > 25.0 and absf(w.sim.rpm_of(k + f * 4)) < 1.0, "%.1f rpm coasting 2 s after release, %.1f after 3 s of braking" % [coasting, absf(w.sim.rpm_of(k + f * 4))])
-	check("stage.4_done", Quests.tier(s) == 5, app.hud.quest_text())
+	check("stage.4_done", Quests.tier(s) == 5, HudText.quest_text(app.session, app.world.sim))
 	for i in 5: # the parts go to the river line
 		remove(k + f * i)
 
@@ -256,7 +256,7 @@ func _stage_5() -> void:
 	await machines(130.0)
 	use(j + f * 2)
 	use(j + d * 2)
-	check("stage.5_done", Quests.tier(s) == 6, app.hud.quest_text())
+	check("stage.5_done", Quests.tier(s) == 6, HudText.quest_text(app.session, app.world.sim))
 	remove(j - d)
 
 
@@ -301,7 +301,7 @@ func _stage_6() -> void:
 	var planks: int = int(Logistics.crate_items(s.buildings[saw + f * 2]).get("planks", 0))
 	check("auto.crates_filled", ore == 40 and planks == 80, "%d crushed ore, %d planks" % [ore, planks])
 	check("auto.waits_when_empty", say(mill).begins_with("WAITING") and say(saw).begins_with("WAITING"), say(mill))
-	check("stage.6_done", Quests.tier(s) == 7, app.hud.quest_text())
+	check("stage.6_done", Quests.tier(s) == 7, HudText.quest_text(app.session, app.world.sim))
 	app.hud.open_tab("Journal")
 	await shot("journal_done")
 	app.hud.close_panels()

@@ -58,12 +58,12 @@ func _run() -> void:
 func _api_checks() -> void:
 	_ok("api.extends_refcounted", mv is RefCounted)
 	_ok("api.methods", mv.has_method("make") and mv.has_method("animate"))
-	_ok("api.kinds_match_atlas", Machines.kinds().slice(0, 5) == ATLAS_KINDS, str(Machines.kinds()))
+	_ok("api.kinds_match_atlas", Array(ATLAS_KINDS).all(func(k: String) -> bool: return Machines.kinds().has(k)), str(Machines.kinds()))
 	for kind: String in ItemDB.placeables():
 		var m: Node3D = mv.make(kind)
 		_ok("api.%s_has_model" % kind, m != null and m.get_child_count() > 0)
 		if m != null:
-			if BuildingDB.turns(kind):
+			if BuildingDB.turns(kind) and kind != "conveyor_corner": # the belt drags a corner along, it has no shaft
 				var pivots: Array = m.get_meta("spin_pivots", [])
 				var rest: Array = pivots.map(func(p: Node3D) -> Basis: return p.basis)
 				mv.animate(m, 0.7, 0.3)
@@ -294,7 +294,7 @@ func _ui_checks() -> void:
 	var patched := HudText.patch_debug_text("FPS 60\nMemory 0 MB static   objects 1   nodes 1\nSeed 1", 0)
 	_ok("ui.debug_memory_line_patched", patched.split("\n").size() == 3 and patched.contains("n/a") and not patched.contains("0 MB static"), patched.replace("\n", " | "))
 	var hint := HudText.controls_hint()
-	_ok("ui.controls_hint", hint.contains("Esc menu") and hint.contains("I inventory") and hint.contains("F3 debug"), hint)
+	_ok("ui.controls_hint", hint.contains("Esc menu") and hint.contains("Tab inventory") and hint.contains("F3 debug"), hint)
 	var src := (load("res://scripts/ui/hud.gd") as GDScript).source_code
 	_ok("ui.hud_no_direct_toast_subscription", src != "" and not src.contains("interaction.toast.connect"), "single toast path via WorldView")
 	# Pause menu: a successful save must clear an armed "Unsaved! Click again" label.

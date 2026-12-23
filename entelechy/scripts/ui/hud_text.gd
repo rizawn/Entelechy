@@ -4,7 +4,7 @@ extends RefCounted
 
 const HINT_ACTIONS: Array = [
 	[&"pause", "menu"], [&"inventory", "inventory"], [&"journal", "journal"], [&"build_toggle", "build"],
-	[&"toggle_camera", "camera"], [&"quick_save", "save"], [&"debug_overlay", "debug"]]
+	[&"map", "map"], [&"toggle_camera", "camera"], [&"quick_save", "save"], [&"debug_overlay", "debug"]]
 
 
 ## One-line key reminder built from the real bindings (see InputSetup.BINDINGS).
@@ -37,4 +37,15 @@ static func patch_debug_text(text: String, static_bytes: int = -1) -> String:
 	for i in lines.size():
 		if lines[i].begins_with("Memory "):
 			lines[i] = memory_line(static_bytes)
+	return "\n".join(lines)
+
+
+## Stage, its open goals and their progress: the short form of the journal.
+static func quest_text(session: GameSession, sim: MechSim) -> String:
+	var t: int = Quests.tier(session)
+	if t > Quests.TIERS.size():
+		return "Era I complete. The journal (J) shows the roadmap."
+	var lines: PackedStringArray = ["Stage %d of %d: %s" % [t, Quests.TIERS.size(), Quests.TIERS[t - 1]["name"]]]
+	for g: Dictionary in Quests.goals_of(session, t, sim):
+		lines.append(JournalTab.goal_line(g))
 	return "\n".join(lines)

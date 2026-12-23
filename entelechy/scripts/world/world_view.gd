@@ -56,8 +56,8 @@ func start(s: GameSession, ui_hover: Callable = Callable()) -> void:
 	rig.name = "CameraRig"
 	add_child(rig)
 	rig.setup(gen, func(cell: Vector2i) -> bool: return session.buildings.has(cell))
-	rig.wall_at = build.wall_at
-	rig.floor_y = build.walk_y
+	rig.wall_at = build.rules.wall_at
+	rig.floor_y = build.rules.walk_y
 	views.name = "MachineViews"
 	add_child(views)
 	views.setup(self)

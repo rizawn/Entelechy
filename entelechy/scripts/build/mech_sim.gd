@@ -13,13 +13,13 @@ const TICK: float = 1.0 / 60.0
 const MAX_TICKS_PER_FRAME: int = 5
 const OUT: int = 7 # doubles per node from net_step
 const RPM: float = 60.0 / TAU
-const LOADS: PackedStringArray = ["load", "brake", "conveyor", "crusher", "sawmill"] # see load_of()
 const SEEN: float = 160.0 # m from the camera within which machines are animated
 const HISTORY: int = 120 # samples kept for the inspected machine, 10 per second
 
 var session: GameSession = null
 var build: BuildManager = null
 var logistics: Logistics = null
+var stats: FactoryStats = FactoryStats.new(self)
 var net: MechNetwork = null
 var ticks_run: int = 0
 var rebuilds: int = 0
@@ -124,7 +124,8 @@ func _rebuild() -> void:
 	_loaded.clear()
 	_lamps.clear()
 	for cell: Vector2i in net.node_of:
-		if LOADS.has(session.buildings[cell]["kind"]):
+		var kind: String = session.buildings[cell]["kind"]
+		if kind in ["load", "brake", "conveyor", "conveyor_corner"] or BuildingDB.is_station(kind):
 			_loaded.append(cell)
 	for i in net.cell_of_node.size():
 		_out[i * OUT] = net.nodes[i * 6 + 4]
@@ -182,43 +183,31 @@ func load_of(cell: Vector2i) -> float:
 			return BuildingDB.LOAD_BLOCK_NM
 		"brake":
 			return BuildingDB.BRAKE_NM if b.get("on", false) else 0.0
-		"conveyor":
+		"conveyor", "conveyor_corner":
 			return 0.4 * (b.get("items", []) as Array).size()
-		"crusher", "sawmill":
-			return float(BuildingDB.PROCESS[b["kind"]]["load"]) if _can_work(cell, b["kind"]) else 0.0
-	return 0.0
-
-
-func _can_work(cell: Vector2i, kind: String) -> bool:
-	var e: Dictionary = session.crusher_entry(cell)
-	return int(e["hopper"]) > 0 and int(e["output"]) + int(BuildingDB.PROCESS[kind]["yield"]) <= GameSession.HOPPER_MAX
+	var e: Dictionary = session.crushers.get(cell, {})
+	return float(Processing.recipe_of(e)["load"]) if not e.is_empty() and Processing.can_work(e) else 0.0
 
 
 func _process_machines() -> void:
 	for cell: Vector2i in session.crushers:
-		if not net.node_of.has(cell):
+		var e: Dictionary = session.crushers[cell]
+		var runs: int = Processing.step(session, e, rpm_of(cell), 1)
+		if runs <= 0:
 			continue
 		var kind: String = session.buildings[cell]["kind"]
-		var rpm: float = rpm_of(cell)
-		if rpm == 0.0 or not _can_work(cell, kind):
-			continue
-		var e: Dictionary = session.crushers[cell]
-		var state: PackedInt64Array = e["state"]
-		var next: PackedInt64Array = SimBridge.crusher_step(state, rpm, 1)
-		if next.size() != GameSession.CRUSHER_STATE_SIZE:
-			continue
-		var done: int = mini(int(next[2]) - int(state[2]), int(e["hopper"]))
-		e["state"] = next
-		session.dirty = true
-		if done > 0:
-			var made: int = done * int(BuildingDB.PROCESS[kind]["yield"])
-			e["hopper"] = int(e["hopper"]) - done
-			e["output"] = int(e["output"]) + made
-			var item: String = BuildingDB.PROCESS[kind]["out"]
-			session.count_stat("made:" + item, made)
-			if source_kind(cell) == "waterwheel":
+		var out: Dictionary = Processing.recipe_of(e)["out"]
+		var water: bool = source_kind(cell) == "waterwheel"
+		session.count_stat("worked:" + kind, runs)
+		stats.finished(cell, runs)
+		for id: String in out:
+			var made: int = runs * int(out[id])
+			session.count_stat("made:" + id, made)
+			if kind == "assembler":
+				session.count_stat("assembled:" + id, made)
+			if water:
 				session.count_stat("made_by_water", made)
-			produced.emit(cell, item, made)
+			produced.emit(cell, id, made)
 
 
 # ---------------------------------------------------------------- views
@@ -352,14 +341,6 @@ func readings(cell: Vector2i) -> Dictionary:
 	return r
 
 
-## Progress 0..1 of the current piece, or -1 when the native side does not say.
-func crusher_progress(cell: Vector2i) -> float:
-	var full: int = SimBridge.crush_full()
-	if full <= 0 or not session.crushers.has(cell):
-		return -1.0
-	return clampf(float(int(session.crushers[cell]["state"][1])) / float(full), 0.0, 1.0)
-
-
 ## Follows the shafts from a standing machine: an open clutch or a closed brake on the way, or "".
 func _held_by(cell: Vector2i) -> String:
 	var seen: Dictionary = {cell: true}
@@ -395,12 +376,10 @@ func diagnose(cell: Vector2i) -> String:
 		return "BLOCKED: " + fault_of(cell)
 	var r: Dictionary = readings(cell)
 	var src: Dictionary = r["source"]
-	if BuildingDB.PROCESS.has(kind):
-		var e: Dictionary = session.crusher_entry(cell)
-		if int(e["output"]) + int(BuildingDB.PROCESS[kind]["yield"]) > GameSession.HOPPER_MAX:
-			return "STOPPED: output is full. Collect it or lead it away."
-		if int(e["hopper"]) <= 0:
-			return "WAITING: no %s to work on" % ItemDB.item_name(BuildingDB.PROCESS[kind]["in"]).to_lower()
+	if BuildingDB.is_station(kind):
+		var why: String = Processing.problem(session.crusher_entry(cell))
+		if why != "":
+			return why
 	if kind == "brake" and b.get("on", false):
 		return "BRAKE ON: holding the shaft"
 	if bool(r["stalled"]):
@@ -425,6 +404,6 @@ func diagnose(cell: Vector2i) -> String:
 		if src["kind"] == "waterwheel" and absf(float(src["input"])) < BuildingDB.WHEEL_MIN_FLOW:
 			return "IDLE: the water here does not flow"
 		return "IDLE"
-	if BuildingDB.PROCESS.has(kind) and absf(float(r["rpm"])) < 5.0:
+	if BuildingDB.is_station(kind) and absf(float(r["rpm"])) < RecipeDB.MIN_RPM:
 		return "TOO SLOW: needs at least 5 rpm"
 	return "RUNNING"

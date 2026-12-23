@@ -1,0 +1,67 @@
+class_name JournalTab
+extends VBoxContainer
+## The technology tree of Era I: every stage, what it takes and what it opens, top to bottom.
+
+var panel: InventoryPanel = null
+
+
+func _init(p: InventoryPanel) -> void:
+	panel = p
+	add_theme_constant_override("separation", 6)
+
+
+func refresh() -> String:
+	InventoryPanel.clear(self)
+	var s: GameSession = panel.session
+	var now: int = Quests.tier(s)
+	_text(Quests.ERAS[0]["name"], UiKit.ACCENT, 17)
+	for t in range(1, Quests.TIERS.size() + 1):
+		if t > 1:
+			_text("        needs all of the above", UiKit.TEXT_OFF, 11)
+		add_child(_stage(t, now))
+	if now > Quests.TIERS.size():
+		_text("Era I is complete. Your factory runs on its own.", UiKit.GOOD)
+	for i in range(1, Quests.ERAS.size()):
+		_text("%s. %s" % [Quests.ERAS[i]["name"], Quests.ERAS[i]["text"]], UiKit.TEXT_OFF)
+	_text("Good to know", UiKit.ACCENT, 15)
+	for line: String in ["Machines keep running wherever you are. They stop only while the game is paused or closed.",
+		"One power source drives one line. Two sources on one line, or shafts in a closed loop, lock it.",
+		"Aim at a machine to see what it does and why it stands still. N shows all power lines in colour."]:
+		_text(line, UiKit.DIM)
+	return "Creative: everything is open. The goals count in survival worlds." if s.is_creative() else "Finish the goals of a stage to open what stands under it. Click a picture for its recipe."
+
+
+func _stage(t: int, now: int) -> Control:
+	var def: Dictionary = Quests.TIERS[t - 1]
+	var box: PanelContainer = PanelContainer.new()
+	box.add_theme_stylebox_override("panel", UiKit.box(UiKit.PANEL_LO, UiKit.ACCENT if t == now else UiKit.EDGE, 3, 10))
+	var vb: VBoxContainer = VBoxContainer.new()
+	box.add_child(vb)
+	vb.add_child(UiKit.label("%d   %s   %s" % [t, def["name"], "done" if t < now else ("now" if t == now else "locked")], 15,
+		UiKit.GOOD if t < now else (UiKit.TEXT if t == now else UiKit.TEXT_OFF)))
+	if t == now:
+		vb.add_child(UiKit.label(def["why"], 12, UiKit.DIM))
+	if t >= now:
+		for g: Dictionary in Quests.goals_of(panel.session, t, panel.sim if t == now else null):
+			vb.add_child(UiKit.label(goal_line(g), 13, UiKit.GOOD if g["done"] else (UiKit.TEXT if t == now else UiKit.TEXT_OFF)))
+	var flow: HFlowContainer = HFlowContainer.new()
+	vb.add_child(flow)
+	for k: String in def["unlocks"]:
+		var slot: ItemSlot = ItemSlot.new(["", k], 40.0)
+		slot.show_item(k, 1, false, t > now)
+		slot.hit.connect(func(_s: ItemSlot, _e: InputEventMouseButton) -> void: panel.show_recipes_of(k))
+		flow.add_child(slot)
+	return box
+
+
+func _text(text: String, color: Color, size_: int = 13) -> void:
+	var l: Label = UiKit.label(text, size_, color)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD
+	l.custom_minimum_size = Vector2(panel.text_width(), 0)
+	add_child(l)
+
+
+static func goal_line(g: Dictionary) -> String:
+	if g["done"]:
+		return "[x] %s" % g["text"]
+	return "[ ] %s%s" % [g["text"], "  %d/%d" % [g["have"], g["need"]] if int(g["need"]) > 1 else ""]

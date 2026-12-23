@@ -119,7 +119,7 @@ func _network() -> void:
 		w.interaction.primary_press()
 		await _frames(2)
 	var e: Dictionary = app.session.crusher_entry(cc)
-	check("crusher.fed_from_inventory", int(e["hopper"]) == 3 and app.session.inventory.count("ore") == 3, "hopper %d ore left %d" % [int(e["hopper"]), app.session.inventory.count("ore")])
+	check("crusher.fed_from_inventory", int(e["in"].get("ore", 0)) == 3 and app.session.inventory.count("ore") == 3, "hopper %d ore left %d" % [int(e["in"].get("ore", 0)), app.session.inventory.count("ore")])
 	await _drive(true)
 	await _seconds(0.3)
 	var rpm0: float = w.sim.rpm_of(row_cells[0])
@@ -151,10 +151,10 @@ func _network() -> void:
 	await _shot("09_mechanical_inspector")
 	# Native rate: 72,000,000 units per piece, 5 units per tick per milli-rpm, so 8 s at 30 rpm.
 	var t0: int = Time.get_ticks_msec()
-	while int(e["output"]) < 1 and Time.get_ticks_msec() - t0 < 15000:
+	while int(e["out"].get("crushed_ore", 0)) < 1 and Time.get_ticks_msec() - t0 < 15000:
 		await _frames(1)
 	facts["crusher_piece_wait_ms"] = Time.get_ticks_msec() - t0
-	check("crusher.produced_output", int(e["output"]) >= 1 and int(e["hopper"]) == 2, "hopper %d output %d" % [int(e["hopper"]), int(e["output"])])
+	check("crusher.produced_output", int(e["out"].get("crushed_ore", 0)) >= 1 and int(e["in"].get("ore", 0)) == 2, "hopper %d output %d" % [int(e["in"].get("ore", 0)), int(e["out"].get("crushed_ore", 0))])
 
 
 func _first_person() -> void:

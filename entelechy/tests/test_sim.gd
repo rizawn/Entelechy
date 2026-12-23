@@ -87,7 +87,7 @@ func test_works_in_all_four_directions() -> void:
 
 func test_gear_pair_halves_speed_and_loses_five_percent() -> void:
 	_line(["crank", "shaft", "gears", "shaft", "load", "crusher"])
-	session.crusher_entry(Vector2i(-1, 0))["hopper"] = 40
+	session.crusher_entry(Vector2i(-1, 0))["in"] = {"ore": 40}
 	_crank()
 	_run(6.0)
 	near(sim.rpm_of(Vector2i(-3, 0)), -0.5 * sim.rpm_of(Vector2i(-5, 0)), 0.05, "half speed, reversed")
@@ -207,7 +207,7 @@ func test_same_inputs_give_the_same_result() -> void:
 		before_each()
 		_line(["crank", "gearbox", "junction", "crusher"])
 		check(bm.place("load", Vector2i(-4, 1), 1)["ok"], "branch")
-		session.crusher_entry(Vector2i(-3, 0))["hopper"] = 9
+		session.crusher_entry(Vector2i(-3, 0))["in"] = {"ore": 9}
 		_crank()
 		_run(7.3)
 		seen.append([sim.rpm_of(Vector2i(-3, 0)), sim.angle_of(Vector2i(-4, 1)), session.crushers[Vector2i(-3, 0)]["state"]])

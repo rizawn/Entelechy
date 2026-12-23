@@ -8,13 +8,15 @@ const MACHINE_RANGE: float = 28.0
 const MACHINE_VOICES: int = 10
 ## Machines with a voice of their own; every other turning part sounds like a shaft.
 const LOOPS: Dictionary = {"gears": "gears_loop", "gearbox": "gears_loop", "junction": "gears_loop",
-	"crusher": "crusher_loop", "sawmill": "saw_loop", "waterwheel": "water_loop", "conveyor": "belt_loop"}
+	"crusher": "crusher_loop", "sawmill": "saw_loop", "waterwheel": "water_loop", "conveyor": "belt_loop",
+	"gears_large": "gears_loop", "drill": "crusher_loop", "grinder": "crusher_loop", "sifter": "belt_loop",
+	"lathe": "saw_loop", "trip_hammer": "gears_loop", "assembler": "gears_loop"}
 const RIVER_RANGE: float = 30.0
 ## contact -> [sound, variants, volume dB]
 const CONTACTS: Dictionary = {
 	"tree": ["chop", 3, 0.0], "rock": ["mine", 3, -4.0], "ore": ["mine", 3, -4.0],
 	"bush": ["rustle", 3, -6.0], "place": ["tap", 3, -4.0], "remove": ["tap", 3, -7.0],
-	"operate": ["tap", 3, -5.0], "feed": ["stones", 3, -4.0], "collect": ["stones", 3, -8.0],
+	"craft": ["tap", 3, -6.0], "operate": ["tap", 3, -5.0], "feed": ["stones", 3, -4.0], "collect": ["stones", 3, -8.0],
 }
 
 var world: WorldView = null
@@ -137,7 +139,7 @@ func _machines() -> void:
 			var kind: String = world.session.buildings[cell]["kind"]
 			var p: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
 			p.stream = _looped(LOOPS.get(kind, "shaft_loop"))
-			p.volume_db = -5.0 if BuildingDB.PROCESS.has(kind) else -11.0
+			p.volume_db = -5.0 if BuildingDB.is_station(kind) else -11.0
 			p.unit_size = 3.0
 			p.max_distance = MACHINE_RANGE + 4.0
 			add_child(p)

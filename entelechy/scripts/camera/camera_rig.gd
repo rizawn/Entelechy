@@ -31,7 +31,7 @@ var camera: Camera3D = Camera3D.new()
 var gen: WorldGen = null
 ## Callable(cell: Vector2i) -> bool, true when the cell is solid for walking.
 var blocked: Callable = Callable()
-## Callable(x, z) -> bool for thin walls, and Callable(x, z) -> float for floors above the ground.
+## Callable(x, z, feet height) -> bool for thin walls, and -> float for the floor under the feet.
 var wall_at: Callable = Callable()
 var floor_y: Callable = Callable()
 var input_enabled: bool = false
@@ -126,14 +126,14 @@ func restore_mouse() -> void:
 		_set_mouse_capture(true)
 
 
-func _ground(x: float, z: float) -> float:
+func _ground(x: float, z: float, feet: float) -> float:
 	if floor_y.is_valid():
-		return floor_y.call(x, z)
+		return floor_y.call(x, z, feet)
 	return gen.height(x, z) if gen != null else 0.0
 
 
 func _snap_focus() -> void:
-	focus.y = _ground(focus.x, focus.z)
+	focus.y = _ground(focus.x, focus.z, focus.y)
 
 
 # ------------------------------------------------------------------ input
@@ -215,7 +215,7 @@ func toggle_mode() -> void:
 		_eye = EYE_HEIGHT
 		speed = 0.0
 		fp_pos = focus
-		fp_pos.y = _ground(fp_pos.x, fp_pos.z)
+		fp_pos.y = _ground(fp_pos.x, fp_pos.z, fp_pos.y)
 		fp_pitch = 0.0
 		_set_mouse_capture(true)
 	else:
@@ -292,10 +292,11 @@ func _update_walk(delta: float, move: Vector2, sprint: bool) -> void:
 	var nz: Vector3 = fp_pos + Vector3(0.0, 0.0, step.z)
 	if not is_blocked_at(nz):
 		fp_pos = nz
-	var ground: float = _ground(fp_pos.x, fp_pos.z)
-	if _air > 0.0:
+	var feet: float = fp_pos.y + _air
+	var ground: float = _ground(fp_pos.x, fp_pos.z, feet)
+	if _air > 0.0 or feet - ground > BuildParts.STEP_UP: # jumping, or stepped off an edge
 		_fall -= GRAVITY * delta
-		_air += _fall * delta
+		_air = feet - ground + _fall * delta
 		if _air <= 0.0:
 			_air = 0.0
 			_dip = clampf(-_fall * 0.02, 0.0, 0.14)
@@ -312,9 +313,9 @@ func _update_walk(delta: float, move: Vector2, sprint: bool) -> void:
 
 
 func is_blocked_at(p: Vector3) -> bool:
-	if gen != null and _ground(p.x, p.z) < gen.water_level() - WADE_DEPTH and _ground(p.x, p.z) < fp_pos.y:
+	if gen != null and _ground(p.x, p.z, fp_pos.y) < gen.water_level() - WADE_DEPTH and _ground(p.x, p.z, fp_pos.y) < fp_pos.y:
 		return true # too deep; walking back towards the shore always works
-	if wall_at.is_valid() and bool(wall_at.call(p.x, p.z)) and not bool(wall_at.call(fp_pos.x, fp_pos.z)):
+	if wall_at.is_valid() and bool(wall_at.call(p.x, p.z, fp_pos.y + _air)) and not bool(wall_at.call(fp_pos.x, fp_pos.z, fp_pos.y + _air)):
 		return true
 	if not blocked.is_valid() or _in_machine(fp_pos):
 		return false # whoever stands in a machine may walk out of it
@@ -353,7 +354,7 @@ func _target_transform() -> Transform3D:
 	var pos: Vector3 = focus + Vector3.UP * 0.5 + dir * distance
 	# Orbiting never dives under a hillside.
 	if gen != null:
-		pos.y = maxf(pos.y, _ground(pos.x, pos.z) + 0.05 + minf(distance * 0.03, 2.0))
+		pos.y = maxf(pos.y, gen.height(pos.x, pos.z) + 0.05 + minf(distance * 0.03, 2.0))
 	return Transform3D(Basis.looking_at(focus + Vector3.UP * 0.5 - pos, Vector3.UP), pos)
 
 

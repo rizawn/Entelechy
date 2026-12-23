@@ -12,10 +12,11 @@ extends Control
 
 ## A panel that needs the mouse pointer opened or closed.
 signal panel_toggled(open: bool)
+signal world_event(sound: String)
 
 const MARGIN: float = 14.0
 const GAP: float = 8.0
-const CRAFT_MAX_W: float = 620.0
+const CRAFT_MAX_W: float = 780.0
 const QUEST_W: float = 330.0
 const INSPECTOR_MAX_W: float = 330.0
 const DEBUG_FONT: int = 13
@@ -36,7 +37,10 @@ var toast_log: PackedStringArray = []
 
 var _blockers: Array[Control] = []
 var _top: PanelContainer = null
-var _res_label: Label = null
+var _picked: Label = null # name of the item just selected
+var _picked_time: float = 0.0
+var _last_pick: String = "\u0001"
+var _carry_icon: TextureRect = null
 var _mode_label: Label = null
 var _hint_label: Label = null
 var _bottom: VBoxContainer = null
@@ -97,8 +101,6 @@ func _build_top_left() -> void:
 	var vb: VBoxContainer = VBoxContainer.new()
 	vb.add_theme_constant_override("separation", 2)
 	_top.add_child(vb)
-	_res_label = UiKit.label("", 16)
-	vb.add_child(_res_label)
 	_mode_label = UiKit.label("", 13, UiKit.DIM)
 	vb.add_child(_mode_label)
 	_hint_label = UiKit.label(HudText.controls_hint(), 12, UiKit.DIM)
@@ -117,13 +119,17 @@ func _build_bottom() -> void:
 	_prompt.add_theme_constant_override("shadow_offset_x", 1)
 	_prompt.add_theme_constant_override("shadow_offset_y", 1)
 	_bottom.add_child(_prompt)
+	_picked = UiKit.label("", 15, UiKit.ACCENT)
+	_picked.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_picked.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
+	_bottom.add_child(_picked)
 	var p: PanelContainer = _panel(&"HudPanel")
 	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_bottom.add_child(p)
 	_hotbar = Hotbar.new()
 	p.add_child(_hotbar)
-	_hotbar.slot_pressed.connect(_on_slot)
-	_hotbar.dropped.connect(assign_slot)
+	for slot: ItemSlot in _hotbar.slots:
+		slot.hit.connect(_on_slot)
 	_quest = _panel(&"HudPanel")
 	add_child(_quest)
 	_quest_text = UiKit.label("", 13)
@@ -156,8 +162,13 @@ func _build_crafting() -> void:
 	_blockers.append(_craft_panel)
 	_craft_panel.craft_requested.connect(craft)
 	_craft_panel.close_requested.connect(close_panels)
-	_craft_panel.hotbar_assigned.connect(assign_slot)
+	_craft_panel.said.connect(func(text: String) -> void: show_toast(text, 2))
 	add_child(_craft_panel)
+	_carry_icon = Icons.rect("wood", 46)
+	_carry_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_carry_icon.z_index = 10
+	_carry_icon.visible = false
+	add_child(_carry_icon)
 
 
 # ------------------------------------------------------------------ binding
@@ -189,7 +200,8 @@ func pointer_over_ui() -> bool:
 func toggle_crafting() -> void:
 	crafting_open = not crafting_open
 	if not crafting_open:
-		_craft_panel.crate = null # reach is checked when a crate is opened, not while it stays open
+		_craft_panel.closed()
+	_craft_panel.at_bench = interaction != null and interaction.at_bench()
 	_craft_panel.visible = crafting_open
 	refresh_inventory()
 	_layout()
@@ -208,32 +220,38 @@ func open_tab(tab: String) -> void:
 
 func open_crate(cell: Vector2i) -> void:
 	_craft_panel.crate = cell
-	open_tab("Crate")
+	open_tab("Storage")
 
 
-func assign_slot(slot: int, kind: String) -> void:
-	session.hotbar[slot] = kind
-	session.dirty = true
-	refresh_inventory()
-
-
-func _on_slot(slot: int) -> void:
-	if crafting_open and _craft_panel.assign_selected(slot):
+func open_machine(cell: Vector2i) -> void:
+	if session.buildings[cell]["kind"] == "workbench":
+		open_tab("Inventory")
 		return
-	if session.hotbar[slot] != "":
-		if crafting_open:
-			toggle_crafting()
-		interaction.select_slot(slot)
-	refresh_inventory()
+	_craft_panel.machine = cell
+	open_tab("Machine")
 
 
-## While the panel is open the number keys fill the hotbar instead of building.
+func _on_slot(slot: ItemSlot, event: InputEventMouseButton) -> void:
+	if crafting_open:
+		_craft_panel.slot_hit(slot, event)
+	else:
+		interaction.select_slot(slot.address[1])
+
+
+## Tab and Esc close the panel even while a search field has the focus.
+func _input(event: InputEvent) -> void:
+	if crafting_open and event is InputEventKey and event.pressed and not event.echo and event.physical_keycode in [KEY_TAB, KEY_ESCAPE]:
+		close_panels()
+		get_viewport().set_input_as_handled()
+
+
+## While the panel is open a number key swaps the slot under the pointer into the hotbar.
 func _unhandled_input(event: InputEvent) -> void:
 	if not crafting_open or session == null:
 		return
 	for i in Hotbar.COUNT:
 		if event.is_action_pressed("hotbar_%d" % (i + 1)):
-			_craft_panel.assign_selected(i)
+			_craft_panel.assign_hovered(i)
 			get_viewport().set_input_as_handled()
 
 
@@ -255,11 +273,8 @@ func close_panels() -> bool:
 func refresh_inventory() -> void:
 	if session == null:
 		return
-	var inv: Inventory = session.inventory
-	_res_label.text = "Wood %d    Stone %d    Ore %d    Crushed ore %d    Planks %d" % [
-		inv.count("wood"), inv.count("stone"), inv.count("ore"), inv.count("crushed_ore"), inv.count("planks")]
 	var cam: String = "First person" if rig.first_person else "Engineering camera"
-	_mode_label.text = "%s  [Tab]    %s mode%s" % [cam, "Creative" if session.is_creative() else "Survival",
+	_mode_label.text = "%s  [V]    %s mode%s" % [cam, "Creative" if session.is_creative() else "Survival",
 		"    (debug hidden: window too small)" if debug_suppressed else ""]
 	_refresh_slots()
 	if crafting_open:
@@ -267,26 +282,29 @@ func refresh_inventory() -> void:
 
 
 func _refresh_slots() -> void:
-	_hotbar.refresh(session, interaction.build_kind if interaction != null else "")
+	var from: Array = _craft_panel.carry.get("from", [""])
+	_hotbar.refresh(session, interaction.selected, from[1] if from[0] == "inv" else null)
+	var id: String = session.quick_id(interaction.selected)
+	var pick: String = "%d:%s" % [interaction.selected, id]
+	if pick != _last_pick:
+		_last_pick = pick
+		_picked.text = ItemDB.item_name(id) if id != "" else " "
+		_picked_time = 2.0
 
 
-## Stage, its open goals and their progress: the short form of the journal.
-func quest_text() -> String:
-	var t: int = Quests.tier(session)
-	if t > Quests.TIERS.size():
-		return "Era I complete. The journal (J) shows the roadmap."
-	var lines: PackedStringArray = ["Stage %d of %d: %s" % [t, Quests.TIERS.size(), Quests.TIERS[t - 1]["name"]]]
-	for g: Dictionary in Quests.goals_of(session, t, interaction.sim):
-		lines.append(InventoryPanel.goal_line(g))
-	return "\n".join(lines)
-
-
-func craft(kind: String) -> void:
-	var r: Dictionary = Crafting.craft(session, kind)
-	if r["ok"]:
-		show_toast("Crafted %s" % ItemDB.item_name(kind), 1)
-		if not session.hotbar.has(kind) and session.hotbar.has(""):
-			assign_slot(session.hotbar.find(""), kind) # ready to place without a trip through the list
+## Crafts up to `times` runs of a recipe and says once what came of it.
+func craft(recipe: String, times: int = 1) -> void:
+	var made: int = 0
+	var r: Dictionary = {}
+	while made < times:
+		r = Crafting.craft(session, recipe, interaction.at_bench())
+		if not r["ok"]:
+			break
+		made += 1
+	if made > 0:
+		var id: String = RecipeDB.product(recipe)
+		show_toast("Crafted %d %s" % [made * int(RecipeDB.RECIPES[recipe]["out"][id]), ItemDB.item_name(id).to_lower()], 1)
+		world_event.emit("craft")
 	else:
 		show_toast(String(r["reason"]), 2)
 
@@ -308,10 +326,17 @@ func _process(delta: float) -> void:
 		_last_prompt = interaction.prompt
 		_prompt.text = _last_prompt
 	_update_inspector()
+	_picked_time -= delta
+	_picked.modulate.a = clampf(_picked_time * 2.0, 0.0, 1.0)
+	_carry_icon.visible = crafting_open and not _craft_panel.carry.is_empty()
+	if _carry_icon.visible:
+		_carry_icon.texture = Icons.of(_craft_panel.carry["id"])
+		_carry_icon.size = Vector2(46, 46)
+		_carry_icon.position = get_local_mouse_position() - Vector2(23, 23)
 	_quest_clock -= delta
 	if _quest_clock <= 0.0:
 		_quest_clock = 0.25
-		_quest_text.text = quest_text()
+		_quest_text.text = HudText.quest_text(session, interaction.sim)
 	_fps.visible = Settings.show_fps
 	if Settings.show_fps:
 		_fps.text = "%d FPS" % Engine.get_frames_per_second()
@@ -360,8 +385,7 @@ func _fit(c: Control, pos: Vector2, w: float = -1.0) -> void:
 
 func _layout() -> void:
 	var vs: Vector2 = view_size()
-	if _hotbar.fit_width(vs.x - 2.0 * MARGIN - 28.0) and session != null:
-		_refresh_slots()
+	_hotbar.fit_width(vs.x - 2.0 * MARGIN - 28.0)
 	# Bottom band: prompt + hotbar, full width.
 	var bw: float = vs.x - 2.0 * MARGIN
 	_prompt.custom_minimum_size = Vector2(bw, 0)

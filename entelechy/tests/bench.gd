@@ -115,7 +115,7 @@ func _industry():
 			var cell = Vector2i(count % 10 + 12 * (row % 5) - 10, (row / 5) * 2 - 10)
 			s.buildings[cell] = {"kind": kinds[count % 10], "rot": 0}
 			if count % 10 == 9:
-				s.crusher_entry(cell)["hopper"] = 50
+				s.crusher_entry(cell)["in"] = {"ore": 50}
 			w.build._spawn(cell)
 			count += 1
 		var t = Time.get_ticks_usec()

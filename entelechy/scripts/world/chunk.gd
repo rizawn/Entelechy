@@ -38,7 +38,7 @@ func build(c: Vector2i, gen: WorldGen, depleted: Dictionary, data: Dictionary = 
 		var remaining: int = int(def["hits"])
 		if depleted.has(id):
 			remaining = int(depleted[id])
-			if kind != "bush" and remaining <= 0:
+			if remaining <= 0:
 				if kind == "tree":
 					stumps.append(r["pos"])
 				continue
@@ -167,8 +167,6 @@ func hit(id: String) -> int:
 	if not resources.has(id):
 		return -1
 	var r: Dictionary = resources[id]
-	if r["kind"] == "bush":
-		return -1
 	r["remaining"] = maxi(int(r["remaining"]) - 1, 0)
 	if int(r["remaining"]) <= 0:
 		_retire(r)

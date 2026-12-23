@@ -227,7 +227,7 @@ func test_conveyor_moves_only_while_driven_and_blocks_when_full() -> void:
 	_run(12.0)
 	var got: int = Logistics.crate_total(session.buildings[Vector2i(3, 0)])
 	check(got > 3, "a turning belt delivers (%d)" % got)
-	Logistics.crate_items(session.buildings[Vector2i(3, 0)])["wood"] = BuildingDB.CRATE_MAX - got
+	Logistics.crate_items(session.buildings[Vector2i(3, 0)])["wood"] = int(BuildingDB.CRATES["crate"]) - got
 	_run(10.0)
 	check(sim.diagnose(Vector2i(2, 0)) != "" and Logistics.items_of(session.buildings[Vector2i(2, 0)]).size() > 0, "it backs up")
 	eq(int(_pieces()["stone"]), 20, "no stone lost")
@@ -272,9 +272,9 @@ func test_workshop_kit_rules_refunds_and_save() -> void:
 	_put("beam", Vector2i(2, 1))
 	eq(session.structures.size(), 6, "six parts")
 	eq(session.inventory.count("wall"), 2, "walls consumed")
-	check(bm.wall_at(1.95, 1.5), "you cannot walk through the wall")
-	check(not bm.wall_at(1.05, 1.5), "the open side is open")
-	check(bm.walk_y(1.5, 1.5) > cm.gen.height(1.5, 1.5) - 0.001, "you stand on the foundation")
+	check(bm.rules.wall_at(1.95, 1.5, bm.rules.walk_y(1.5, 1.5)), "you cannot walk through the wall")
+	check(not bm.rules.wall_at(1.05, 1.5, bm.rules.walk_y(1.5, 1.5)), "the open side is open")
+	check(bm.rules.walk_y(1.5, 1.5) > cm.gen.height(1.5, 1.5) - 0.001, "you stand on the foundation")
 	session.inventory.add("crank", 1)
 	_put("crank", Vector2i(1, 1))
 	check(SaveManager.save_game(session, SAVE)["ok"], "saved")
@@ -336,7 +336,7 @@ func test_stages_unlock_in_order_and_persist() -> void:
 	check(not refused["ok"] and String(refused["reason"]).to_lower().contains("stage"), "locked recipe names the stage: %s" % refused["reason"])
 	for goal: Array in [["wood", 12], ["stone", 8], ["ore", 5]]:
 		s.count_stat("gathered:" + goal[0], goal[1])
-	check(Crafting.craft(s, "crank")["ok"] and Crafting.craft(s, "crusher")["ok"], "first machines")
+	check(Crafting.craft(s, "crank")["ok"] and Crafting.craft(s, "crusher")["ok"] and Crafting.craft(s, "workbench")["ok"], "first machines")
 	var news: PackedStringArray = Quests.update(s, sim)
 	check(news[-1].begins_with("Stage 1 complete"), str(news))
 	eq(Quests.tier(s), 2, "stage 2")
@@ -369,18 +369,17 @@ func test_inventory_frees_the_cursor_and_gives_it_back() -> void:
 	var ticks: int = w.sim.ticks_run
 	w.sim.advance(0.05)
 	check(w.sim.ticks_run > ticks, "machines keep running")
-	app.hud.inventory_panel().selected = "clutch"
-	check(app.hud.inventory_panel().assign_selected(9), "number key fills a slot")
-	eq(app.session.hotbar[9], "clutch", "slot 0 holds the clutch")
-	for t: String in ["Items", "Journal", "Build"]:
+	app.hud.inventory_panel().transfer(["new", "clutch"], ["inv", 8], 1)
+	eq(app.session.hotbar[8], "clutch", "slot 9 holds the clutch")
+	for t: String in InventoryPanel.TABS:
 		app.hud.inventory_panel().show_tab(t)
-	check(app.hud.quest_text().contains("Stage 1"), "goals are shown")
+	check(HudText.quest_text(app.session, app.world.sim).contains("Stage 1"), "goals are shown")
 	app.hud.close_panels()
 	check(w.rig.input_enabled and w.interaction.enabled, "closing takes the mouse back")
 	check(w.build.place("crate", Vector2i(0, 0), 0)["ok"], "a crate")
 	app.session.inventory.add("ore", 5)
 	w.interaction.use.operate(Vector2i(0, 0), "crate")
-	eq(app.hud.inventory_panel().tab, "Crate", "clicking a crate opens it")
+	eq(app.hud.inventory_panel().tab, "Storage", "clicking a crate opens it")
 	app.hud.inventory_panel().move_items("ore", 10)
 	eq(Logistics.crate_total(app.session.buildings[Vector2i(0, 0)]), 5, "moved in")
 	app.hud.inventory_panel().move_items("ore", -10)

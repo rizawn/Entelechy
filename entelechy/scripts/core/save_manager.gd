@@ -14,7 +14,7 @@ extends RefCounted
 const FORMAT: String = "entelechy-save"
 ## Version 2 added workshop parts, item logistics, spin, quests and the hotbar. Version 1 files
 ## still load; the first save over one keeps the original next to it (keep_original).
-const VERSION: int = 2
+const VERSION: int = 3
 const OLDEST_VERSION: int = 1
 const DEFAULT_PATH: String = "user://saves/world.json"
 const MAX_BYTES: int = 32 * 1024 * 1024

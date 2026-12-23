@@ -1,105 +1,112 @@
 class_name ItemDB
 extends RefCounted
-## Item definitions, crafting recipes and gatherable resource definitions.
-## Item ids are plain Strings everywhere (JSON-friendly save data).
+## Every item of the game and the natural resources they come from. Item ids are plain Strings
+## and never change once released: saves refer to them. How items are made is in RecipeDB.
 
+const STACK: int = 200
+## Largest pile a save may hold in one slot; worlds from before v0.3.5 had piles above STACK.
 const MAX_STACK: int = 9999
+const GROUPS: PackedStringArray = ["raw", "material", "part", "tool", "machine", "structure"]
+const GROUP_NAMES: PackedStringArray = ["Raw", "Materials", "Parts", "Tools", "Machines", "Construction"]
 
-## id -> {name, desc, color, group}. group: "raw", "processed", "component" or "structure".
+## id -> {name, desc, group}. Machines and workshop parts are described in BuildingDB.
 const ITEMS: Dictionary = {
-	"wood": {"name": "Wood", "desc": "Rough timber from trees.", "color": Color(0.55, 0.38, 0.22), "group": "raw"},
-	"stone": {"name": "Stone", "desc": "Quarried rock.", "color": Color(0.55, 0.56, 0.58), "group": "raw"},
-	"ore": {"name": "Ore", "desc": "Copper-bearing ore. Crush it to use it.", "color": Color(0.80, 0.45, 0.25), "group": "raw"},
-	"crushed_ore": {"name": "Crushed ore", "desc": "Ore ground to gravel by the crusher.", "color": Color(0.70, 0.62, 0.52), "group": "processed"},
-	"crank": {"name": "Hand crank", "desc": "Turn it by hand to drive a machine.", "color": Color(0.85, 0.72, 0.30), "group": "component"},
-	"shaft": {"name": "Shaft", "desc": "Carries rotation along a straight line.", "color": Color(0.62, 0.64, 0.68), "group": "component"},
-	"gears": {"name": "Gear pair", "desc": "Two meshed gears: half speed, double torque, reversed direction.", "color": Color(0.70, 0.66, 0.40), "group": "component"},
-	"load": {"name": "Mechanical load", "desc": "Steady resistance for testing a line.", "color": Color(0.45, 0.50, 0.58), "group": "component"},
-	"crusher": {"name": "Crusher", "desc": "Grinds ore into crushed ore.", "color": Color(0.50, 0.42, 0.40), "group": "component"},
-	"planks": {"name": "Planks", "desc": "Sawn timber from the sawmill.", "color": Color(0.76, 0.60, 0.38), "group": "processed"},
-	"waterwheel": {"name": "Waterwheel", "desc": "Turns river current into slow, strong rotation.", "color": Color(0.45, 0.33, 0.22), "group": "component"},
-	"gearbox": {"name": "Gearbox", "desc": "Six selectable ratios. Shift it at a standstill.", "color": Color(0.36, 0.42, 0.40), "group": "component"},
-	"junction": {"name": "Shaft junction", "desc": "Joins up to four shafts at right angles.", "color": Color(0.52, 0.50, 0.44), "group": "component"},
-	"pulley": {"name": "Belt pulley", "desc": "Two of them and a belt carry rotation sideways.", "color": Color(0.58, 0.40, 0.28), "group": "component"},
-	"clutch": {"name": "Clutch", "desc": "Connects and separates shafts while they turn.", "color": Color(0.62, 0.42, 0.30), "group": "component"},
-	"flywheel": {"name": "Flywheel", "desc": "Heavy iron wheel that stores energy.", "color": Color(0.38, 0.40, 0.44), "group": "component"},
-	"brake": {"name": "Brake", "desc": "Stops a line and holds it.", "color": Color(0.66, 0.30, 0.26), "group": "component"},
-	"sawmill": {"name": "Sawmill", "desc": "Saws wood into planks.", "color": Color(0.60, 0.56, 0.50), "group": "component"},
-	"crate": {"name": "Storage crate", "desc": "Holds 200 items.", "color": Color(0.60, 0.44, 0.26), "group": "component"},
-	"hopper": {"name": "Feeder hopper", "desc": "Moves items out of a crate or machine.", "color": Color(0.50, 0.50, 0.46), "group": "component"},
-	"chute": {"name": "Gravity chute", "desc": "Items slide along it without power.", "color": Color(0.56, 0.46, 0.34), "group": "component"},
-	"conveyor": {"name": "Conveyor", "desc": "Driven belt that carries items.", "color": Color(0.30, 0.32, 0.34), "group": "component"},
-	"foundation": {"name": "Foundation", "desc": "Level stone base for machines.", "color": Color(0.52, 0.52, 0.50), "group": "structure"},
-	"floor": {"name": "Plank floor", "desc": "Wooden floor.", "color": Color(0.58, 0.44, 0.28), "group": "structure"},
-	"wall": {"name": "Wall", "desc": "Timber wall for one side of a cell.", "color": Color(0.54, 0.40, 0.26), "group": "structure"},
-	"doorway": {"name": "Doorway", "desc": "Framed opening.", "color": Color(0.50, 0.38, 0.26), "group": "structure"},
-	"railing": {"name": "Railing", "desc": "Waist-high guard.", "color": Color(0.48, 0.37, 0.26), "group": "structure"},
-	"post": {"name": "Post", "desc": "Timber post on a cell corner.", "color": Color(0.46, 0.34, 0.22), "group": "structure"},
-	"beam": {"name": "Beam", "desc": "Timber beam at roof height.", "color": Color(0.46, 0.34, 0.22), "group": "structure"},
-	"roof": {"name": "Roof", "desc": "Covers a cell.", "color": Color(0.42, 0.34, 0.30), "group": "structure"},
+	"wood": {"name": "Wood", "group": "raw", "desc": "A rough log. The start of nearly everything."},
+	"branch": {"name": "Branch", "group": "raw", "desc": "Springy green wood for handles and pegs."},
+	"bark": {"name": "Bark", "group": "raw", "desc": "Tough strips. Twisted into rope or stitched into belts."},
+	"plant_fiber": {"name": "Plant fibre", "group": "raw", "desc": "Cut from bushes. Twists into rope."},
+	"stone": {"name": "Stone", "group": "raw", "desc": "Quarried rock."},
+	"ore": {"name": "Ore", "group": "raw", "desc": "Rock with grains of native copper in it. Crush it first."},
+	"planks": {"name": "Planks", "group": "material", "desc": "Sawn boards."},
+	"timber": {"name": "Timber", "group": "material", "desc": "A squared beam that carries load."},
+	"rod": {"name": "Wooden rod", "group": "material", "desc": "Turned round and straight."},
+	"peg": {"name": "Pegs", "group": "material", "desc": "Hold wooden joints together without metal."},
+	"shingle": {"name": "Shingles", "group": "material", "desc": "Thin split boards that shed rain."},
+	"rope": {"name": "Rope", "group": "material", "desc": "Twisted fibre."},
+	"stone_block": {"name": "Stone block", "group": "material", "desc": "Stone ground to flat faces."},
+	"gravel": {"name": "Gravel", "group": "material", "desc": "Crushed stone for bedding and paving."},
+	"crushed_ore": {"name": "Crushed ore", "group": "material", "desc": "Ore ground to grit. Sift it for copper, or use it as ballast."},
+	"copper_grit": {"name": "Copper grit", "group": "material", "desc": "Grains of native copper, soft enough to hammer cold."},
+	"copper_plate": {"name": "Copper plate", "group": "material", "desc": "Hammered flat without any fire."},
+	"copper_rod": {"name": "Copper rod", "group": "material", "desc": "Turned from plate."},
+	"gear_blank": {"name": "Gear blank", "group": "part", "desc": "A wooden disc waiting for its teeth."},
+	"gear_wood": {"name": "Wooden gear", "group": "part", "desc": "A blank with pegs for teeth."},
+	"gear_large": {"name": "Large gear", "group": "part", "desc": "Built up from segments for the heavy side of a mesh."},
+	"bearing": {"name": "Bearing", "group": "part", "desc": "Copper bushing in a wooden block. Runs almost without friction."},
+	"coupling": {"name": "Coupling", "group": "part", "desc": "Joins two shaft ends."},
+	"nails": {"name": "Copper nails", "group": "part", "desc": "Hold where pegs would split the board."},
+	"bracket": {"name": "Bracket", "group": "part", "desc": "Bent copper that stiffens a corner."},
+	"blade": {"name": "Blade", "group": "part", "desc": "Copper edge, ground sharp."},
+	"frame": {"name": "Machine frame", "group": "part", "desc": "Timber skid that machines are built on."},
+	"belt": {"name": "Belt", "group": "part", "desc": "Bark stitched on rope: for pulleys and conveyors."},
+	"paddle": {"name": "Paddle", "group": "part", "desc": "Board that a river pushes."},
+	"stone_axe": {"name": "Stone axe", "group": "tool", "desc": "Fells trees twice as fast as bare hands."},
+	"stone_pickaxe": {"name": "Stone pickaxe", "group": "tool", "desc": "Breaks rock and ore twice as fast as bare hands."},
+	"copper_axe": {"name": "Copper axe", "group": "tool", "desc": "Fells trees three times as fast as bare hands."},
+	"copper_pickaxe": {"name": "Copper pickaxe", "group": "tool", "desc": "Breaks rock and ore three times as fast as bare hands."},
+	"sickle": {"name": "Sickle", "group": "tool", "desc": "Cuts bushes in one stroke and takes all the fibre."},
+	"hand_saw": {"name": "Hand saw", "group": "tool", "desc": "Saws planks and timber at a workbench. A sawmill gives twice as much."},
+	"chisel": {"name": "Chisel", "group": "tool", "desc": "Dresses stone blocks at a workbench. A grinder wastes less."},
+	"hammer": {"name": "Stone hammer", "group": "tool", "desc": "Beats copper at a workbench. A trip hammer wastes less."},
 }
 
-## Crafting recipes, keyed by the item they produce. Every component builds one item.
-const RECIPES: Dictionary = {
-	"crank": {"cost": {"wood": 3, "stone": 1}, "yield": 1},
-	"shaft": {"cost": {"wood": 2}, "yield": 1},
-	"gears": {"cost": {"wood": 4, "stone": 2}, "yield": 1},
-	"load": {"cost": {"wood": 2, "stone": 3}, "yield": 1},
-	"crusher": {"cost": {"wood": 4, "stone": 6, "ore": 2}, "yield": 1},
-	"waterwheel": {"cost": {"planks": 16, "wood": 6, "crushed_ore": 8}, "yield": 1},
-	"gearbox": {"cost": {"planks": 4, "crushed_ore": 6, "stone": 2}, "yield": 1},
-	"junction": {"cost": {"wood": 4, "crushed_ore": 2}, "yield": 1},
-	"pulley": {"cost": {"planks": 2, "wood": 2}, "yield": 1},
-	"clutch": {"cost": {"planks": 2, "crushed_ore": 4}, "yield": 1},
-	"flywheel": {"cost": {"stone": 8, "crushed_ore": 6}, "yield": 1},
-	"brake": {"cost": {"planks": 2, "crushed_ore": 2, "stone": 2}, "yield": 1},
-	"sawmill": {"cost": {"wood": 6, "stone": 4, "crushed_ore": 2}, "yield": 1},
-	"crate": {"cost": {"planks": 6}, "yield": 1},
-	"hopper": {"cost": {"planks": 3, "crushed_ore": 1}, "yield": 1},
-	"chute": {"cost": {"planks": 2}, "yield": 1},
-	"conveyor": {"cost": {"planks": 3, "crushed_ore": 2}, "yield": 1},
-	"foundation": {"cost": {"stone": 2}, "yield": 1},
-	"floor": {"cost": {"planks": 1}, "yield": 1},
-	"wall": {"cost": {"planks": 2}, "yield": 1},
-	"doorway": {"cost": {"planks": 2}, "yield": 1},
-	"railing": {"cost": {"planks": 1}, "yield": 1},
-	"post": {"cost": {"wood": 1}, "yield": 1},
-	"beam": {"cost": {"wood": 1}, "yield": 1},
-	"roof": {"cost": {"planks": 2}, "yield": 1},
+## Tools that speed up gathering: id -> {for: resource kinds, wait: seconds between strokes, all: takes everything}.
+const TOOLS: Dictionary = {
+	"stone_axe": {"for": ["tree"], "wait": 0.45},
+	"copper_axe": {"for": ["tree"], "wait": 0.3},
+	"stone_pickaxe": {"for": ["rock", "ore"], "wait": 0.45},
+	"copper_pickaxe": {"for": ["rock", "ore"], "wait": 0.3},
+	"sickle": {"for": ["bush"], "wait": 0.45},
 }
+const BARE_HANDS_WAIT: float = 0.9
 
-## Gatherable world resources. "hits" gather actions empty one; each yields "per_hit" items.
-## pick_center / pick_radius: analytic picking sphere (local to the resource, scaled).
+## Gatherable world resources. "hits" gather actions empty one; each yields "per_hit" items and
+## what "extra" lists. pick_center / pick_radius: analytic picking sphere (local, scaled).
 const RESOURCES: Dictionary = {
-	"tree": {"name": "Tree", "item": "wood", "per_hit": 3, "hits": 3, "block_radius": 0.7,
+	"tree": {"name": "Tree", "item": "wood", "per_hit": 3, "hits": 3, "block_radius": 0.7, "extra": {"branch": 2, "bark": 1},
 		"pick_center": Vector3(0, 2.0, 0), "pick_radius": 1.5, "verb": "Chop"},
-	"rock": {"name": "Rock", "item": "stone", "per_hit": 2, "hits": 4, "block_radius": 1.0,
+	"rock": {"name": "Rock", "item": "stone", "per_hit": 2, "hits": 4, "block_radius": 1.0, "extra": {},
 		"pick_center": Vector3(0, 0.5, 0), "pick_radius": 1.0, "verb": "Quarry"},
-	"ore": {"name": "Ore deposit", "item": "ore", "per_hit": 1, "hits": 5, "block_radius": 1.0,
+	"ore": {"name": "Ore deposit", "item": "ore", "per_hit": 1, "hits": 5, "block_radius": 1.0, "extra": {},
 		"pick_center": Vector3(0, 0.6, 0), "pick_radius": 1.1, "verb": "Mine"},
-	"bush": {"name": "Bush", "item": "", "per_hit": 0, "hits": 0, "block_radius": 0.5,
-		"pick_center": Vector3(0, 0.4, 0), "pick_radius": 0.7, "verb": ""},
+	"bush": {"name": "Bush", "item": "plant_fiber", "per_hit": 2, "hits": 2, "block_radius": 0.5, "extra": {"branch": 1},
+		"pick_center": Vector3(0, 0.4, 0), "pick_radius": 0.7, "verb": "Cut"},
 }
 
 
-## Things that can be crafted and placed, in the order the inventory lists them.
+static func ids() -> PackedStringArray:
+	return PackedStringArray(ITEMS.keys() + BuildingDB.INFO.keys() + BuildingDB.STRUCTURES.keys())
+
+
+## Things that can be placed in the world, in the order the catalogue lists them.
 static func placeables() -> PackedStringArray:
 	var out: PackedStringArray = []
 	for g: String in BuildingDB.GROUPS:
-		for id: String in RECIPES:
-			if BuildingDB.group(id) == g:
-				out.append(id)
+		out.append_array((BuildingDB.INFO.keys() + BuildingDB.STRUCTURES.keys()).filter(
+			func(id: String) -> bool: return BuildingDB.group(id) == g))
 	return out
 
 
 static func is_item(id: String) -> bool:
-	return ITEMS.has(id)
+	return ITEMS.has(id) or BuildingDB.is_placeable(id)
 
 
 static func item_name(id: String) -> String:
+	return String(ITEMS[id]["name"]) if ITEMS.has(id) else BuildingDB.display_name(id)
+
+
+static func desc(id: String) -> String:
+	return String(ITEMS[id]["desc"]) if ITEMS.has(id) else BuildingDB.role(id)
+
+
+static func group(id: String) -> String:
 	if ITEMS.has(id):
-		return ITEMS[id]["name"]
-	return id
+		return ITEMS[id]["group"]
+	return "structure" if BuildingDB.is_structure(id) else "machine"
+
+
+static func stack_of(id: String) -> int:
+	return 1 if group(id) == "tool" else STACK
 
 
 static func is_resource_kind(kind: String) -> bool:
@@ -109,5 +116,5 @@ static func is_resource_kind(kind: String) -> bool:
 static func cost_text(cost: Dictionary) -> String:
 	var parts: PackedStringArray = []
 	for id: String in cost:
-		parts.append("%d %s" % [cost[id], item_name(id)])
+		parts.append("%d %s" % [cost[id], item_name(id).to_lower()])
 	return ", ".join(parts)

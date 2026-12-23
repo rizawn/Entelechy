@@ -148,6 +148,8 @@ func _begin_world(s: GameSession) -> void:
 	hud.panel_toggled.connect(world.set_panel_open)
 	world.quests_changed.connect(hud.refresh_inventory)
 	world.interaction.crate_opened.connect(hud.open_crate)
+	world.interaction.machine_opened.connect(hud.open_machine)
+	hud.world_event.connect(func(what: String) -> void: world.sound._contact(what, world.rig.stream_point()))
 
 
 func _teardown_world() -> void:

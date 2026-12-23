@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/m_timber_albedo.jpg" id="1_0yxq3"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_timber_orm.jpg" id="2_gpx4n"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_timber_normal.jpg" id="3_277ts"]
+
+[resource]
+resource_name = "ent_shingle"
+albedo_color = Color(0.78, 0.74, 0.7, 1)
+albedo_texture = ExtResource("1_0yxq3")
+roughness_texture = ExtResource("2_gpx4n")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 1.2
+normal_texture = ExtResource("3_277ts")
+ao_enabled = true
+ao_texture = ExtResource("2_gpx4n")
+uv1_scale = Vector3(2.2, 2.2, 2.2)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

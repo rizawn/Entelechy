@@ -9,7 +9,8 @@ extends RefCounted
 const NAMES: PackedStringArray = [
 	"ent_timber", "ent_iron_cast", "ent_steel", "ent_paint_ochre",
 	"ent_paint_green", "ent_bronze", "ent_rubber", "ent_stone", "ent_lamp",
-	"ent_handle", "ent_cloth",
+	"ent_handle", "ent_cloth", "ent_copper", "ent_bark", "ent_rope", "ent_gravel", "ent_shingle",
+	"ent_leaf", "ent_leather",
 ]
 
 ## name: [texture set, albedo tint, metallic, roughness factor, uv scale, normal strength]
@@ -23,6 +24,13 @@ const SPECS: Dictionary = {
 	"ent_paint_green": ["paint", Color(0.92, 0.95, 0.9), 0.1, 1.0, 1.7, 0.8],
 	"ent_bronze": ["steel", Color(0.98, 0.76, 0.46), 1.0, 0.62, 2.4, 0.5],
 	"ent_rubber": ["iron", Color(0.3, 0.3, 0.3), 0.0, 1.0, 5.0, 0.4],
+	"ent_copper": ["steel", Color(1.0, 0.64, 0.47), 0.9, 0.7, 2.4, 0.5],
+	"ent_bark": ["timber", Color(0.52, 0.46, 0.42), 0.0, 1.0, 2.6, 1.6],
+	"ent_rope": ["cloth", Color(1.75, 1.12, 0.66), 0.0, 1.0, 9.0, 1.0],
+	"ent_gravel": ["stone", Color(0.82, 0.8, 0.76), 0.0, 1.0, 3.0, 1.6],
+	"ent_shingle": ["timber", Color(0.78, 0.74, 0.70), 0.0, 1.0, 2.2, 1.2],
+	"ent_leaf": ["cloth", Color(0.62, 0.85, 0.38), 0.0, 1.0, 9.0, 0.8],
+	"ent_leather": ["leather", Color(1, 1, 1), 0.0, 1.0, 3.0, 0.8],
 	"ent_stone": ["stone", Color(1, 1, 1), 0.0, 1.0, 1.2, 1.0],
 	"ent_lamp": ["", Color(0.15, 0.15, 0.13), 0.0, 0.3, 1.0, 0.0],
 }

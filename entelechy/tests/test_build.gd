@@ -87,7 +87,7 @@ func test_placement_blocked_by_resources_and_slopes() -> void:
 		for z in range(-60, 61, 3):
 			cell_c = Vector2i(x, z)
 			if steep == null and cm.has_chunk(WorldGen.chunk_of(Vector3(x + 0.5, 0, z + 0.5))) \
-					and cm.gen.cell_relief(cell_c) > BuildManager.MAX_RELIEF:
+					and cm.gen.cell_relief(cell_c) > BuildParts.MAX_RELIEF:
 				steep = cell_c
 	check(blocked != null, "found a resource-blocked cell")
 	if blocked != null:
@@ -109,8 +109,8 @@ func test_removal_refunds_in_survival() -> void:
 	session.inventory.add("crusher", 1)
 	check(bm.place("crusher", Vector2i(2, 2), 0)["ok"], "placed")
 	var e: Dictionary = session.crusher_entry(Vector2i(2, 2))
-	e["hopper"] = 5
-	e["output"] = 3
+	e["in"] = {"ore": 5}
+	e["out"] = {"crushed_ore": 3}
 	check(bm.remove(Vector2i(2, 2))["ok"], "removed")
 	eq(session.inventory.count("crusher"), 1, "machine returned")
 	eq(session.inventory.count("ore"), 5, "hopper ore returned")
