@@ -13,11 +13,13 @@ var filter: int = 0
 
 var _list: GridContainer = null
 var _page: VBoxContainer = null
+var _page_scroll: ScrollContainer = null
 var _shown: String = ""
 
 
 func _init(p: InventoryPanel) -> void:
 	panel = p
+	size_flags_vertical = Control.SIZE_EXPAND_FILL
 	add_theme_constant_override("separation", 16)
 	var left: VBoxContainer = VBoxContainer.new()
 	add_child(left)
@@ -35,11 +37,22 @@ func _init(p: InventoryPanel) -> void:
 	_list.columns = 6
 	_list.add_theme_constant_override("h_separation", 3)
 	_list.add_theme_constant_override("v_separation", 3)
-	left.add_child(_list)
+	left.add_child(_scrolling(_list))
 	_page = VBoxContainer.new()
 	_page.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_page.add_theme_constant_override("separation", 6)
-	add_child(_page)
+	_page_scroll = _scrolling(_page)
+	_page_scroll.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	add_child(_page_scroll)
+
+
+## The pictures and the page beside them scroll on their own.
+static func _scrolling(inside: Control) -> ScrollContainer:
+	var scroll: ScrollContainer = ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	scroll.add_child(inside)
+	return scroll
 
 
 func _choice(bar: Control, names: PackedStringArray, picked: Callable) -> void:
@@ -56,6 +69,7 @@ func _choice(bar: Control, names: PackedStringArray, picked: Callable) -> void:
 
 func select(id: String) -> void:
 	item = id
+	_page_scroll.scroll_vertical = 0
 
 
 func listed() -> Array:
@@ -134,7 +148,9 @@ func _recipe(id: String) -> Control:
 	var where: String = RecipeDB.station_name(id)
 	if r.has("needs"):
 		where += ", with a %s" % ItemDB.item_name(r["needs"]).to_lower()
-	if not RecipeDB.by_hand(id):
+	if r.has("heat"):
+		where += "   %.0f kJ of heat, %.1f a minute in a hot fire" % [float(r["heat"]) / 1000.0, RecipeDB.rate(id, 0.0)]
+	elif not RecipeDB.by_hand(id):
 		where += "   %.0f N·m, %.1f a minute at 60 rpm" % [r["load"], RecipeDB.rate(id, 60.0)]
 	vb.add_child(UiKit.label(where if open else "%s   opens at stage %d" % [where, RecipeDB.stage(id)], 13, UiKit.TEXT if open else UiKit.WARN))
 	var row: HBoxContainer = HBoxContainer.new()

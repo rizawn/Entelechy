@@ -1,3 +1,7 @@
+# 0.3.6.1 | 2026-12-24
+- Recipe book: the pictures and the description beside them scroll on their own, each with its own scroll bar.
+- Fixed: the pages of charcoal, bricks, crucible, insulator and the refined metals did not show how they are fired. The planner failed on goods made from them.
+
 # 0.3.6 | 2026-12-23
 - Era 1.5 Steambridge: six phases with their own experiments, written down at a research desk. 200 items (98 before), 218 recipes, 71 machines.
 - World: open patches of coal, iron, copper, clay and sand, and latex trees. Trees and rocks stop the walker. Swimming and diving. Finding a patch puts it on the map.

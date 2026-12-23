@@ -198,3 +198,32 @@ func test_grid_lays_out_and_crafts() -> void:
 	eq(s.inventory.count("stone"), 3, "laying out takes nothing")
 	p.craft_requested.emit("sickle", 1)
 	eq([s.inventory.count("sickle"), s.inventory.count("stone"), s.inventory.count("branch")], [1, 2, 1], "crafted once")
+
+
+func test_recipe_pictures_scroll_without_the_description() -> void:
+	var p: InventoryPanel = _app(GameSession.MODE_SURVIVAL)
+	p.show_recipes_of("copper_plate")
+	await frames(4)
+	var book: RecipesTab = p.pages["Recipes"]
+	var pictures: ScrollContainer = book._list.get_parent()
+	var name_at: float = book._page.global_position.y
+	pictures.scroll_vertical = 200
+	await frames(2)
+	eq(pictures.scroll_vertical, 200, "the pictures scroll")
+	eq(book._page.global_position.y, name_at, "the description stays")
+	eq(p._scroll.scroll_vertical, 0, "and so does the panel")
+	check(not p._scroll.get_v_scroll_bar().visible, "no third scroll bar")
+	pictures.scroll_vertical = 99999
+	await frames(2)
+	var last: Control = book._list.get_child(-1)
+	check(pictures.get_global_rect().encloses(last.get_global_rect()), "the last picture can be reached")
+
+
+func test_every_item_shows_all_its_recipes() -> void:
+	var p: InventoryPanel = _app(GameSession.MODE_SURVIVAL)
+	var book: RecipesTab = p.pages["Recipes"]
+	for id: String in ItemDB.ids():
+		p.show_recipes_of(id)
+		eq(book._page.find_children("*", "PanelContainer", false, false).size(), RecipeDB.making(id).size(), "recipes on the page of %s" % id)
+	for id: String in (p.pages["Planner"] as PlannerTab)._ids:
+		check(not FactoryStats.plan(id, 6.0, 60.0).is_empty(), "%s can be planned" % id)

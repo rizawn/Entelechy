@@ -114,7 +114,7 @@ static func plan(item: String, per_minute: float, rpm: float) -> Dictionary:
 		var rate: float = RecipeDB.rate(id, rpm)
 		var exact: float = runs[id] / rate if rate > 0.0 else INF
 		steps.append({"recipe": id, "runs": runs[id], "exact": exact, "machines": ceili(exact - 1.0e-6) if rate > 0.0 else -1,
-			"watts": float(RecipeDB.RECIPES[id]["load"]) * rpm * TAU / 60.0 * exact if rate > 0.0 else 0.0})
+			"watts": float(RecipeDB.RECIPES[id].get("load", 0.0)) * rpm * TAU / 60.0 * exact if rate > 0.0 else 0.0})
 	return {"steps": steps, "raw": raw}
 
 

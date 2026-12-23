@@ -59,6 +59,7 @@ func _init() -> void:
 	vb.add_child(_scroll)
 	var box: VBoxContainer = VBoxContainer.new()
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.add_child(box)
 	pages = {"Inventory": InventoryTab.new(self), "Recipes": RecipesTab.new(self), "Storage": StorageTab.new(self),
 		"Machine": MachineTab.new(self), "Factory": FactoryTab.new(self), "Planner": PlannerTab.new(self), "Plans": PlansTab.new(self), "Journal": JournalTab.new(self)}
@@ -317,7 +318,9 @@ func fit(pos: Vector2, w: float, max_h: float) -> void:
 	_scroll.custom_minimum_size = Vector2(w - 28.0, 0)
 	size = Vector2.ZERO
 	var chrome: float = get_combined_minimum_size().y
-	_scroll.custom_minimum_size.y = clampf(page.get_combined_minimum_size().y, 60.0, maxf(60.0, max_h - chrome))
+	var room: float = maxf(60.0, max_h - chrome)
+	# the recipe book scrolls inside itself and takes all the room
+	_scroll.custom_minimum_size.y = room if tab == "Recipes" else clampf(page.get_combined_minimum_size().y, 60.0, room)
 	size = Vector2.ZERO
 	var m: Vector2 = get_combined_minimum_size()
 	position = pos
