@@ -11,6 +11,7 @@ const POS_LIMIT: float = 10_000_000.0
 const CRUSHER_STATE_SIZE: int = 4
 const NAME_MAX: int = 40
 const MAX_MARKERS: int = 100
+const MAX_FOUND: int = 4096
 
 var world_seed: int = 1
 ## Terrain recipe this world was made with (WorldGen.VERSION for new worlds).
@@ -52,6 +53,7 @@ var goals: Dictionary = {}
 var hotbar: PackedStringArray = ["crank", "shaft", "gears", "load", "crusher", "", "", "", ""]
 ## Marked places on the map: [{name, x, z, color}], and the one that is followed (-1 for none).
 var markers: Array = []
+var found: Dictionary = {} # chunk -> true, chunks whose deposit is on the map
 var waypoint: int = -1
 var world_name: String = "World"
 var dirty: bool = false
@@ -163,6 +165,7 @@ func to_payload() -> Dictionary:
 		"goals": goals.keys(),
 		"hotbar": Array(hotbar),
 		"markers": markers.duplicate(true),
+		"found": found.keys().map(func(c: Vector2i) -> Array: return [c.x, c.y]),
 		"waypoint": waypoint,
 	}
 
@@ -385,6 +388,13 @@ static func _read_v4(d: Dictionary, s: GameSession) -> String:
 	if typeof(called) != TYPE_STRING:
 		return "world name is not text"
 	s.world_name = String(called).left(NAME_MAX)
+	var fl: Variant = d.get("found", [])
+	if typeof(fl) != TYPE_ARRAY or (fl as Array).size() > MAX_FOUND:
+		return "found deposits are not a valid list"
+	for c: Variant in fl:
+		if BuildingIo.cell(c) == null:
+			return "invalid found deposit"
+		s.found[BuildingIo.cell(c)] = true
 	var ms: Variant = d.get("markers", [])
 	if typeof(ms) != TYPE_ARRAY or (ms as Array).size() > MAX_MARKERS:
 		return "markers is not a valid list"

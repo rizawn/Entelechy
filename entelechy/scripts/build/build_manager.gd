@@ -40,6 +40,9 @@ func setup(game_session: GameSession, chunk_manager: ChunkManager) -> void:
 		_spawn(cell)
 	for key: Vector3i in session.structures:
 		_spawn_part(key)
+	for key: Vector3i in session.structures:
+		if session.structures[key]["kind"] == "gable_wall":
+			_shape_gables(Vector2i(key.x, key.y))
 	_refresh_visibility()
 
 
@@ -86,6 +89,7 @@ func _place_part(kind: String, cell: Vector2i, rot: int) -> void:
 	session.structures[key] = {"kind": kind, "rot": rot, "y": float(rules.stand(kind, cell, rot, level))}
 	rules.index(key)
 	_spawn_part(key)
+	_shape_gables(cell)
 
 
 ## Opens or closes a door or gate.
@@ -114,8 +118,30 @@ func remove_part(key: Vector3i) -> Dictionary:
 			_highlighted = null
 		(parts[key] as Node).queue_free()
 		parts.erase(key)
+	_shape_gables(Vector2i(key.x, key.y))
 	cell_changed.emit(Vector2i(key.x, key.y))
 	return {"ok": true, "reason": "", "kind": kind}
+
+
+## A gable wall is cut to the roof over its own cell.
+func _shape_gables(cell: Vector2i) -> void:
+	for key: Vector3i in rules.by_cell.get(cell, []):
+		var st: Dictionary = session.structures[key]
+		if st["kind"] != "gable_wall" or not parts.has(key):
+			continue
+		var low: float = 0.5
+		var side: int = 0 # -1 mirrors the slope
+		for storey: int in [key.z / BuildParts.SLOT_COUNT - 1, key.z / BuildParts.SLOT_COUNT]:
+			var roof: Dictionary = rules._at(cell, BuildParts.SLOTS["roof"], storey)
+			if not roof.is_empty():
+				low = clampf(float(roof["y"]) + BuildParts.STOREY - float(st["y"]), 0.02, BuildParts.STOREY)
+				side = [0, -1, 0, 1][posmod(int(roof["rot"]) - int(st["rot"]), 4)] if roof["kind"] == "roof_slope" else 0
+				break
+		var shape: Dictionary = parts[key].get_meta("parts")
+		(shape["Fill"] as Node3D).scale.y = low
+		(shape["Slope"] as Node3D).position.y = low
+		(shape["Slope"] as Node3D).scale.z = -1.0 if side < 0 else 1.0
+		(shape["Slope"] as Node3D).visible = side != 0
 
 
 func _spawn_part(key: Vector3i) -> void:

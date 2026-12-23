@@ -180,6 +180,7 @@ func bind(s: GameSession, inter: Interaction, camera_rig: CameraRig, debug_fn: C
 	debug_text_fn = debug_fn
 	_graph.sim = interaction.sim
 	_craft_panel.sim = interaction.sim
+	_craft_panel.plan_use = interaction.plans
 	session.inventory.changed.connect(refresh_inventory)
 	# No interaction.toast connection here: Main routes toasts via WorldView (single path).
 	interaction.state_changed.connect(refresh_inventory)

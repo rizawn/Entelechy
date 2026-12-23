@@ -77,7 +77,11 @@ func _display_tab() -> void:
 	_choice(t, "Window size", "resolution", sizes)
 	_toggle(t, "Fullscreen", "fullscreen")
 	_toggle(t, "Vertical sync", "vsync")
-	_number(t, "Frame rate limit (0 = none)", "fps_limit", 10.0, "%d")
+	_choice(t, "Frame rate limit", "fps_limit", Array(Settings.FPS_STEPS).map(func(n: int) -> String: return "%d" % n if n > 0 else "None"), Settings.FPS_STEPS)
+	var quiet: Button = InventoryPanel.small_button("Quiet: low graphics at 45 frames a second", func() -> void:
+		Settings.fps_limit = 45
+		_changed("preset", 0))
+	t.add_child(quiet)
 	_number(t, "Brightness", "brightness", 0.05, "%.2f")
 	_number(t, "Interface scale", "ui_scale", 0.05, "%.2f")
 	_toggle(t, "Show FPS counter", "show_fps")
@@ -128,7 +132,7 @@ func _number(parent: Control, text: String, key: String, step: float, fmt: Strin
 		(slider.get_meta("label") as Label).text = fmt % Settings.value(key)
 
 
-func _choice(parent: Control, text: String, key: String, options: PackedStringArray) -> void:
+func _choice(parent: Control, text: String, key: String, options: PackedStringArray, values: PackedInt32Array = []) -> void:
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 12)
 	parent.add_child(row)
@@ -139,10 +143,11 @@ func _choice(parent: Control, text: String, key: String, options: PackedStringAr
 	pick.custom_minimum_size = Vector2(200, 26)
 	for o: String in options:
 		pick.add_item(o)
-	pick.selected = Settings.value(key)
-	pick.item_selected.connect(func(i: int) -> void: _changed(key, i))
+	var show: Callable = func() -> void: pick.selected = Settings.value(key) if values.is_empty() else values.find(Settings.value(key))
+	show.call()
+	pick.item_selected.connect(func(i: int) -> void: _changed(key, i if values.is_empty() else values[i]))
 	row.add_child(pick)
-	_refresh[key] = func() -> void: pick.selected = Settings.value(key)
+	_refresh[key] = show
 
 
 func _toggle(parent: Control, text: String, key: String) -> void:

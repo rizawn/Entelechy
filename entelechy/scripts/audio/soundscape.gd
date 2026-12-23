@@ -10,13 +10,18 @@ const MACHINE_VOICES: int = 10
 const LOOPS: Dictionary = {"gears": "gears_loop", "gearbox": "gears_loop", "junction": "gears_loop",
 	"crusher": "crusher_loop", "sawmill": "saw_loop", "waterwheel": "water_loop", "conveyor": "belt_loop",
 	"gears_large": "gears_loop", "drill": "crusher_loop", "grinder": "crusher_loop", "sifter": "belt_loop",
-	"lathe": "saw_loop", "trip_hammer": "gears_loop", "assembler": "gears_loop"}
+	"lathe": "saw_loop", "trip_hammer": "gears_loop", "assembler": "gears_loop",
+	"custom_drive": "gears_loop", "inclined_conveyor": "belt_loop", "steam_crank": "chuff_loop", "steam_engine": "chuff_loop",
+	"small_dynamo": "hum_loop", "small_motor": "hum_loop", "steam_converter": "chuff_loop", "steam_assembler": "chuff_loop",
+	"steam_exhaust": "hiss_loop", "steam_relief": "hiss_loop"}
 const RIVER_RANGE: float = 30.0
 ## contact -> [sound, variants, volume dB]
 const CONTACTS: Dictionary = {
 	"tree": ["chop", 3, 0.0], "rock": ["mine", 3, -4.0], "ore": ["mine", 3, -4.0],
 	"bush": ["rustle", 3, -6.0], "place": ["tap", 3, -4.0], "remove": ["tap", 3, -7.0],
 	"craft": ["tap", 3, -6.0], "operate": ["tap", 3, -5.0], "feed": ["stones", 3, -4.0], "collect": ["stones", 3, -8.0],
+	"coal": ["mine", 3, -5.0], "iron_ore": ["mine", 3, -4.0], "copper_ore": ["mine", 3, -4.0], "clay": ["stones", 3, -5.0], "sand": ["stones", 3, -7.0],
+	"latex_tree": ["chop", 3, 0.0], "pour": ["pour", 2, -3.0], "fill": ["pour", 2, -5.0],
 }
 
 var world: WorldView = null
@@ -34,6 +39,8 @@ func setup(w: WorldView) -> void:
 	_birds = _loop("birds_loop")
 	w.rig.stepped.connect(_step)
 	w.rig.landed.connect(func() -> void: _flat("land", -8.0))
+	w.rig.splashed.connect(func(into: bool) -> void: _flat("splash_%d" % (randi() % 3), -5.0 if into else -12.0))
+	w.rig.stroked.connect(func() -> void: _flat("swim_%d" % (randi() % 3), -10.0))
 	w.hands.impact.connect(_contact)
 	w.interaction.felled.connect(func(pos: Vector3) -> void: _at("tree_fall", pos, 2.0, Viewmodel.HIT_TIME))
 
@@ -108,7 +115,7 @@ func _process(delta: float) -> void:
 		return
 	# Birds belong to the woods near the ground; wind takes over with height.
 	var up: float = clampf(world.rig.camera.global_position.y / 220.0, 0.0, 1.0)
-	var amb: float = Settings.volume_ambience
+	var amb: float = Settings.volume_ambience * (0.12 if world.rig.is_under_water() else 1.0)
 	var k: float = 1.0 - exp(-1.5 * delta)
 	_wind.volume_db = lerpf(_wind.volume_db, linear_to_db(maxf(amb * lerpf(0.16, 0.5, up), 0.0001)), k)
 	_birds.volume_db = lerpf(_birds.volume_db, linear_to_db(maxf(amb * lerpf(0.5, 0.0, up), 0.0001)), k)
@@ -125,13 +132,17 @@ func _machines() -> void:
 	var near: Array = []
 	if world.sim.net != null:
 		for cell: Vector2i in world.sim.net.node_of:
-			if maxf(absf(cell.x - ear.x), absf(cell.y - ear.z)) > MACHINE_RANGE:
+			if maxf(absf(cell.x - ear.x), absf(BuildingDB.ground(cell).y - ear.z)) > MACHINE_RANGE:
 				continue
 			var rpm: float = absf(world.sim.rpm_of(cell))
 			if rpm > 0.5 and world.build.nodes.has(cell):
 				var away: float = (world.build.nodes[cell] as Node3D).global_position.distance_to(ear)
 				if away < MACHINE_RANGE:
 					near.append([away, cell, rpm])
+	for cell: Vector2i in world.plant_views.busy():
+		var away: float = world.build.model_position(cell).distance_to(ear)
+		if away < MACHINE_RANGE:
+			near.append([away, cell, 60.0])
 	near.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	for n: Array in near.slice(0, MACHINE_VOICES):
 		want[n[1]] = n[2]
@@ -144,7 +155,7 @@ func _machines() -> void:
 		if not _voices.has(cell):
 			var kind: String = world.session.buildings[cell]["kind"]
 			var p: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
-			p.stream = _looped(LOOPS.get(kind, "shaft_loop"))
+			p.stream = _looped(LOOPS.get(kind, "fire_loop" if BuildingDB.INFO[kind].has("fire") else "shaft_loop"))
 			p.volume_db = -5.0 if BuildingDB.is_station(kind) else -11.0
 			p.bus = &"Machines"
 			p.unit_size = 3.0

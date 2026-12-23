@@ -144,6 +144,7 @@ func _process(delta: float) -> void:
 		_quest_clock -= delta
 		if _quest_clock <= 0.0:
 			_quest_clock = 0.5
+			_look_around()
 			var news: PackedStringArray = Quests.update(session, sim)
 			for line: String in news:
 				toast.emit(line, 1)
@@ -156,11 +157,22 @@ func _process(delta: float) -> void:
 		rig.write_session(session)
 
 
+## Deposits in the chunks around the player go onto the map.
+func _look_around() -> void:
+	var here: Vector2i = WorldGen.chunk_of(rig.stream_point())
+	for z in range(-1, 2):
+		for x in range(-1, 2):
+			var c: Vector2i = here + Vector2i(x, z)
+			if not session.found.has(c) and session.found.size() < GameSession.MAX_FOUND and Deposits.kind_of(gen, c) != "":
+				session.found[c] = true
+				session.dirty = true
+
+
 func _update_scenery() -> void:
 	var eye: Vector3 = rig.camera.global_position
 	far.update(rig.stream_point(), rig.altitude())
 	cover.update(eye)
-	sky.follow(rig.camera, rig.altitude())
+	sky.follow(rig.camera, rig.altitude(), rig.is_under_water())
 
 
 func shutdown() -> void:

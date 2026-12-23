@@ -22,8 +22,6 @@ const VENTS: Dictionary = {"steam_crank": Vector3(-0.22, 1.45, 0.0), "steam_engi
 	"steam_assembler": Vector3(-0.5, 2.05, 0.5), "steam_exhaust": Vector3(0.0, 1.4, 0.0), "steam_relief": Vector3(0.0, 0.75, 0.18),
 	"boiler": Vector3(-0.16, 2.2, 0.0), "stone_furnace": Vector3(0.0, 1.65, 0.0), "brick_kiln": Vector3(0.0, 1.45, 0.0), "charcoal_kiln": Vector3(0.0, 1.0, 0.0)}
 
-static var vapour: bool = true # the quiet preset turns it off
-
 var world: WorldView = null
 var _things: Array[Node] = [] # hoses and fittings of the last refresh
 var _live: Array[Vector2i] = [] # machines with something to show
@@ -238,27 +236,36 @@ func _swing(c: Vector2i, b: Dictionary, node: Node3D, parts: Dictionary) -> void
 		mi.global_transform = node.global_transform * Transform3D(Basis.IDENTITY if ItemDB.ITEMS.has(b["held"]) else Basis.from_scale(Vector3.ONE * 0.34), (parts["Grip"] as Node3D).position + Vector3.UP * 0.34)
 
 
+## A machine with a vent burns, blows off or uses steam right now.
+func _works(c: Vector2i, b: Dictionary) -> bool:
+	match String(b["kind"]):
+		"steam_crank", "steam_engine":
+			return absf(world.sim.rpm_of(c)) > 5.0 and float(b.get("steam", 0.0)) > 50.0
+		"steam_converter":
+			return float(world.sim.plant.seen.get(c, {}).get("given", 0.0)) > 1.0
+		"steam_assembler":
+			return world.sim.speed_of_steam(c) > 0.0
+		"steam_exhaust":
+			return b.get("on", false) and PlantSim.pressure(b) > 0.01
+		"steam_relief":
+			return PlantSim.pressure(b) > PlantSim.LIMIT
+	return _lit(c, b)
+
+
+## Machines without a shaft that can be heard now.
+func busy() -> Array[Vector2i]:
+	return _live.filter(func(c: Vector2i) -> bool:
+		var b: Dictionary = world.session.buildings.get(c, {})
+		return VENTS.has(b.get("kind")) and not BuildingDB.turns(b["kind"]) and _works(c, b))
+
+
 ## Vapour or smoke for the machines close by that really let some out.
 func _breathe(c: Vector2i, node: Node3D, near: bool) -> void:
 	var b: Dictionary = world.session.buildings[c]
 	var kind: String = b["kind"]
 	if not VENTS.has(kind):
 		return
-	var on: bool = near and vapour
-	if on:
-		match kind:
-			"steam_crank", "steam_engine":
-				on = absf(world.sim.rpm_of(c)) > 5.0 and float(b.get("steam", 0.0)) > 50.0
-			"steam_converter":
-				on = float(world.sim.plant.seen.get(c, {}).get("given", 0.0)) > 1.0
-			"steam_assembler":
-				on = world.sim.speed_of_steam(c) > 0.0
-			"steam_exhaust":
-				on = b.get("on", false) and PlantSim.pressure(b) > 0.01
-			"steam_relief":
-				on = PlantSim.pressure(b) > PlantSim.LIMIT
-			_:
-				on = _lit(c, b)
+	var on: bool = near and Settings.atmosphere > 0 and _works(c, b) # the low preset has no vapour
 	if not _puffs.has(c):
 		if not on or _puffs.size() >= PUFFS:
 			return

@@ -18,6 +18,7 @@ const SUITES: PackedStringArray = [
 	"res://tests/test_factory.gd",
 	"res://tests/test_steam.gd",
 	"res://tests/test_bench.gd",
+	"res://tests/test_plans.gd",
 ]
 
 

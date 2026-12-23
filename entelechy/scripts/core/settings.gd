@@ -10,6 +10,7 @@ const SENSITIVITY_MIN: float = 0.25
 const SENSITIVITY_MAX: float = 3.0
 const FOV_MIN: float = 60.0
 const FOV_MAX: float = 100.0
+const FPS_STEPS: PackedInt32Array = [0, 30, 45, 60, 90, 120]
 const UI_SCALE_MIN: float = 0.8
 const UI_SCALE_MAX: float = 1.5
 
@@ -141,6 +142,15 @@ static func clamp_all() -> void:
 			assign(key, clampi(value(key), lo, SCHEMA[key][2]))
 		elif lo is float:
 			assign(key, clampf(value(key), lo, SCHEMA[key][2]))
+	if not FPS_STEPS.has(fps_limit): # older files had any multiple of ten
+		fps_limit = Array(FPS_STEPS).reduce(func(a: int, n: int) -> int: return n if absi(n - fps_limit) < absi(a - fps_limit) else a)
+
+
+## Frames a second for menus and the pause screen; `limit` 0 gives the player's own setting.
+static func pace(limit: int) -> void:
+	var most: int = fps_limit if limit == 0 else limit if fps_limit == 0 else mini(limit, fps_limit)
+	if Engine.max_fps != most:
+		Engine.max_fps = most
 
 
 static func look_speed() -> float:

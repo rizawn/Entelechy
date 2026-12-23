@@ -13,6 +13,8 @@ const MAX_JOBS: int = 4
 const ZOOMS: Array[float] = [0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 128.0] # metres per pixel
 const COLORS: Array[Color] = [Color("d9a441"), Color("f07a6a"), Color("7cc47f"), Color("6fb0e6"), Color("c792e0"), Color("ebe6dc")]
 const PANEL_W: float = 300.0
+## Deposits the player has come near.
+const DEPOSITS: Dictionary = {"coal": Color("2b2b2e"), "iron_ore": Color("a8583a"), "copper_ore": Color("4fae8c"), "clay": Color("b9785a"), "sand": Color("e0cd92"), "latex_tree": Color("f4f4ee")}
 
 var world: WorldView = null
 var session: GameSession = null
@@ -26,6 +28,7 @@ var _where: Label = UiKit.label("", 13, UiKit.DIM)
 var _drag: Vector2 = Vector2.INF
 var _moved: bool = false
 var _clock: float = 0.0
+var _spots: Dictionary = {} # chunk -> [kind, x and z of the middle]
 
 
 func _init(w: WorldView, s: GameSession) -> void:
@@ -53,6 +56,12 @@ func _init(w: WorldView, s: GameSession) -> void:
 	var tip: Label = UiKit.label("Drag to move, wheel to zoom. Right-click sets a marker, a click on a marker makes it your waypoint.", 12, UiKit.DIM)
 	tip.autowrap_mode = TextServer.AUTOWRAP_WORD
 	vb.add_child(tip)
+	var legend: HFlowContainer = HFlowContainer.new()
+	vb.add_child(legend)
+	for kind: String in DEPOSITS:
+		var l: Label = UiKit.label(" %s " % ItemDB.RESOURCES[kind]["name"], 12)
+		l.add_theme_stylebox_override("normal", UiKit.box(Color(0, 0, 0, 0), DEPOSITS[kind], 3, 4))
+		legend.add_child(l)
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -189,6 +198,14 @@ func _draw() -> void:
 		var up: Vector3i = Vector3i(floori(key.x / 2.0), floori(key.y / 2.0), key.z + 1)
 		if _tiles.has(up): # a quarter of the coarser tile until the fine one is there
 			draw_texture_rect_region(_tiles[up][0], rect.grow(0.5), Rect2(Vector2(posmod(key.x, 2), posmod(key.y, 2)) * SIDE * 0.5, Vector2.ONE * SIDE * 0.5))
+	for c: Vector2i in session.found:
+		var at: Vector2 = to_screen(Vector2(c) * WorldGen.CHUNK_SIZE)
+		if at.x < PANEL_W - 20.0 or at.x > size.x or at.y < -20.0 or at.y > size.y:
+			continue
+		var spot: Array = _spot(c)
+		if not spot.is_empty():
+			draw_circle(to_screen(spot[1]), 6.5, UiKit.BG)
+			draw_circle(to_screen(spot[1]), 5.0, DEPOSITS[spot[0]])
 	var dot: float = maxf(1.0 / ZOOMS[zoom], 3.0)
 	for c: Vector2i in session.buildings:
 		var p: Vector2 = to_screen(Vector2(c))
@@ -208,6 +225,14 @@ func _draw() -> void:
 	var ahead: Vector2 = Vector2(-sin(world.rig.yaw), -cos(world.rig.yaw))
 	draw_colored_polygon([here + ahead * 13.0, here + ahead.rotated(2.5) * 10.0, here + ahead.rotated(-2.5) * 10.0], Color.WHITE)
 	draw_polyline([here + ahead * 13.0, here + ahead.rotated(2.5) * 10.0, here + ahead.rotated(-2.5) * 10.0, here + ahead * 13.0], UiKit.BG, 1.5, true)
+
+
+## Kind and middle of the deposit in a chunk as far as it is not used up, [] for none.
+func _spot(c: Vector2i) -> Array:
+	if not _spots.has(c):
+		_spots[c] = world.gen.chunk_resources(c).filter(func(r: Dictionary) -> bool: return DEPOSITS.has(r["kind"]))
+	var left: Array = (_spots[c] as Array).filter(func(r: Dictionary) -> bool: return int(session.depleted.get(r["id"], 1)) > 0)
+	return [left[0]["kind"], Vector2(left[0]["pos"].x, left[0]["pos"].z)] if not left.is_empty() else []
 
 
 func _text(font: Font, at: Vector2, text: String, color: Color) -> void:

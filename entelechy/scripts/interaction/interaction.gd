@@ -46,6 +46,7 @@ var _ui_hover_fn: Callable = Callable()
 var use: MachineUse = MachineUse.new(self)
 var hand: BuildUse = BuildUse.new(self)
 var plant: PlantUse = PlantUse.new(self)
+var plans: PlanUse = PlanUse.new(self)
 
 
 func setup(s: GameSession, r: CameraRig, c: ChunkManager, b: BuildManager, m: MechSim, ui_hover: Callable) -> void:
@@ -67,6 +68,7 @@ func set_enabled(on: bool) -> void:
 		release_primary()
 		_down = false
 		build.hide_preview()
+		plans.hide()
 		_clear_highlights()
 		hover = {}
 		prompt = ""
@@ -85,6 +87,7 @@ func select_slot(i: int) -> void:
 	var again: bool = i == selected and build_kind != ""
 	use.belt_from = null
 	plant.link_from = null
+	plans.cancel()
 	selected = i
 	build_kind = held() if not again and BuildingDB.is_placeable(held()) else ""
 	if build_kind == "":
@@ -123,6 +126,8 @@ func _sync_hand() -> void:
 
 
 func cancel_build() -> bool:
+	if plans.cancel():
+		return true
 	if use.belt_from != null or plant.link_from != null:
 		use.belt_from = null
 		plant.link_from = null
@@ -148,6 +153,9 @@ func toggle_build() -> void:
 
 
 func rotate_build() -> void:
+	if not plans.plan.is_empty():
+		plans.turn()
+		return
 	build_rot = (build_rot + 1) % 4
 	state_changed.emit()
 
@@ -245,6 +253,9 @@ func _drop_stale_hover() -> void:
 
 func primary_press() -> void:
 	_drop_stale_hover()
+	if plans.active():
+		plans.click()
+		return
 	if build_kind != "":
 		if not _has_target:
 			return
@@ -393,10 +404,14 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 	inspector = {}
 	_has_target = false
 	var fp: bool = rig.first_person
+	if plans.active():
+		plans.pick(origin, dir)
+		return
 	if build_kind != "":
 		hand.pick(origin, dir)
 		return
 	build.hide_preview()
+	plans.hide()
 	var res: Dictionary = chunks.raycast_resources(origin, dir, rig.reach())
 	var bld: Dictionary = build.raycast_buildings(origin, dir, rig.reach())
 	if PlantUse.BUCKETS.has(held()) and held() != "filled_bucket":

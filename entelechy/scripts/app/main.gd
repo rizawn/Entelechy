@@ -279,6 +279,8 @@ func _settings_open() -> bool:
 # ------------------------------------------------------------------ per frame / input
 
 func _process(delta: float) -> void:
+	# Menus and the pause screen need few frames, a window in the background even fewer.
+	Settings.pace(0 if state in [State.PLAYING, State.LOADING] else 60 if get_window().has_focus() else 15)
 	if state == State.LOADING and world != null:
 		_loading_time += delta
 		var p: float = world.load_step()

@@ -86,7 +86,8 @@ func _start(c: Vector2i) -> void:
 	var solid: Dictionary = {}
 	for cell: Vector2i in buildings:
 		if absi(cell.x - c.x * 32 - 16) < 20 and absi(cell.y - c.y * 32 - 16) < 20:
-			solid[cell] = true
+			for part: Vector2i in BuildingDB.cells_of(cell, buildings[cell]):
+				solid[part] = true
 	for key: Vector3i in structures:
 		if key.z == 0 and absi(key.x - c.x * 32 - 16) < 20 and absi(key.y - c.y * 32 - 16) < 20:
 			solid[Vector2i(key.x, key.y)] = true

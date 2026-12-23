@@ -103,8 +103,11 @@ func apply_settings() -> void:
 
 
 ## Follow the camera: haze thins as the view rises, and the lake plane always reaches the horizon.
-func follow(cam: Camera3D, altitude: float) -> void:
-	env.fog_density = 0.00016 / maxf(1.0, altitude / 350.0)
+func follow(cam: Camera3D, altitude: float, under_water: bool = false) -> void:
+	env.fog_density = 0.16 if under_water else 0.00016 / maxf(1.0, altitude / 350.0)
+	env.fog_light_color = Color(0.05, 0.20, 0.24) if under_water else Color(0.62, 0.72, 0.84)
+	env.fog_sky_affect = 1.0 if under_water else 0.0
+	env.fog_aerial_perspective = 0.0 if under_water or Settings.atmosphere == 0 else 0.55
 	if _water != null:
 		var s: float = maxf(FarTerrain.tile_size(FarTerrain.level_count(altitude) - 1) * 4.0, 4000.0)
 		_water.scale = Vector3(s, 1.0, s)

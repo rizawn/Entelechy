@@ -11,13 +11,14 @@ signal close_requested
 signal craft_requested(recipe: String, times: int)
 signal said(text: String)
 
-const TABS: PackedStringArray = ["Inventory", "Recipes", "Storage", "Machine", "Factory", "Planner", "Journal"]
+const TABS: PackedStringArray = ["Inventory", "Recipes", "Storage", "Machine", "Factory", "Planner", "Plans", "Journal"]
 
 var tab: String = "Inventory"
 var crate: Variant = null # cell of the opened crate
 var machine: Variant = null # cell of the opened machine
 var at_bench: bool = false
 var sim: MechSim = null
+var plan_use: PlanUse = null
 var session: GameSession = null
 ## {} or {from: address, id, n}
 var carry: Dictionary = {}
@@ -60,7 +61,7 @@ func _init() -> void:
 	box.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	_scroll.add_child(box)
 	pages = {"Inventory": InventoryTab.new(self), "Recipes": RecipesTab.new(self), "Storage": StorageTab.new(self),
-		"Machine": MachineTab.new(self), "Factory": FactoryTab.new(self), "Planner": PlannerTab.new(self), "Journal": JournalTab.new(self)}
+		"Machine": MachineTab.new(self), "Factory": FactoryTab.new(self), "Planner": PlannerTab.new(self), "Plans": PlansTab.new(self), "Journal": JournalTab.new(self)}
 	for t: String in TABS:
 		box.add_child(pages[t])
 
