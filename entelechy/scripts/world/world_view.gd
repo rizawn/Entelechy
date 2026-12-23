@@ -20,6 +20,7 @@ var sky: WorldSky = WorldSky.new()
 var far: FarTerrain = FarTerrain.new()
 var cover: GroundCover = GroundCover.new()
 var views: MachineViews = MachineViews.new()
+var plant_views: PlantViews = PlantViews.new()
 
 ## A goal or stage was finished.
 signal quests_changed
@@ -31,7 +32,7 @@ var _quest_clock: float = 0.0
 ## Build the whole world for a session. `ui_hover` returns true while the pointer is over UI.
 func start(s: GameSession, ui_hover: Callable = Callable()) -> void:
 	session = s
-	gen = WorldGen.new(s.world_seed, s.world_version)
+	gen = s.make_gen()
 	name = "WorldView"
 	sky.name = "Sky"
 	add_child(sky)
@@ -55,12 +56,16 @@ func start(s: GameSession, ui_hover: Callable = Callable()) -> void:
 	sim.setup(session, build)
 	rig.name = "CameraRig"
 	add_child(rig)
-	rig.setup(gen, func(cell: Vector2i) -> bool: return session.buildings.has(cell))
+	rig.setup(gen, build.stands_at)
+	rig.solid_at = chunks.solid_at
 	rig.wall_at = build.rules.wall_at
 	rig.floor_y = build.rules.walk_y
 	views.name = "MachineViews"
 	add_child(views)
 	views.setup(self)
+	plant_views.name = "PlantViews"
+	add_child(plant_views)
+	plant_views.setup(self)
 	rig.apply_session(session)
 	interaction.name = "Interaction"
 	add_child(interaction)

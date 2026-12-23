@@ -1,0 +1,21 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_albedo.jpg" id="1_hfrbh"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_orm.jpg" id="2_nr0ac"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_normal.jpg" id="3_u4uw8"]
+
+[resource]
+resource_name = "ent_coal"
+albedo_color = Color(0.13, 0.13, 0.14, 1)
+albedo_texture = ExtResource("1_hfrbh")
+roughness = 0.7
+roughness_texture = ExtResource("2_nr0ac")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 1.4
+normal_texture = ExtResource("3_u4uw8")
+ao_enabled = true
+ao_texture = ExtResource("2_nr0ac")
+uv1_scale = Vector3(2.2, 2.2, 2.2)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

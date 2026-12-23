@@ -11,6 +11,8 @@ extends RefCounted
 ##   net_step(slot, inputs, ticks) -> PackedFloat64Array, 7 per node: speed rad/s, angle, torque,
 ##       demand, source torque, stalled, slipping. inputs: (source input, load N*m) per node.
 ##   source_curve(kind, input) -> PackedFloat64Array [stall torque, free speed rad/s, peak power]
+##   plant_step(kind, a, b) -> PackedFloat64Array: 0.1 s of water or steam flow (0), of a boiler (1),
+##       of a fire (2) or of a pilot current (3); layouts in native/src/mechanical_bridge.cpp
 ##   crusher_initial_state() -> PackedInt64Array [tick, progress, completed, stalled_ticks]
 ##   crusher_step(state, rpm: float, ticks: int) -> PackedInt64Array; empty on invalid state/rpm/ticks
 ##   tick_hz() -> int        fixed simulation rate (60)
@@ -20,7 +22,7 @@ extends RefCounted
 
 const BRIDGE_CLASS: StringName = &"MechanicalBridge"
 ## Every method gameplay relies on. A bridge missing any of them counts as unavailable.
-const REQUIRED: PackedStringArray = ["net_build", "net_step", "source_curve",
+const REQUIRED: PackedStringArray = ["net_build", "net_step", "source_curve", "plant_step",
 	"crusher_initial_state", "crusher_step", "tick_hz", "crush_full"]
 const EXPECTED_TICK_HZ: int = 60
 
@@ -92,6 +94,11 @@ static func net_build(nodes: PackedFloat64Array, edges: PackedFloat64Array) -> P
 
 static func net_step(inputs: PackedFloat64Array, ticks: int) -> PackedFloat64Array:
 	var result: Variant = _call("net_step", [0, inputs, ticks])
+	return result if typeof(result) == TYPE_PACKED_FLOAT64_ARRAY else PackedFloat64Array()
+
+
+static func plant_step(kind: int, a: PackedFloat64Array, b: PackedFloat64Array) -> PackedFloat64Array:
+	var result: Variant = _call("plant_step", [kind, a, b])
 	return result if typeof(result) == TYPE_PACKED_FLOAT64_ARRAY else PackedFloat64Array()
 
 

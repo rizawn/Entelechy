@@ -1,0 +1,10 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "ent_ember"
+albedo_color = Color(1, 0.36, 0.08, 1)
+emission_enabled = true
+emission = Color(1, 0.36, 0.08, 1)
+emission_energy_multiplier = 3.0
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

@@ -234,7 +234,7 @@ func _material_checks() -> void:
 	for n: String in Lib.NAMES:
 		var path := "res://visuals/materials/%s.tres" % n
 		var m := load(path) as StandardMaterial3D
-		var ok := m != null and m.uv1_triplanar and (m.albedo_texture != null or n == "ent_lamp") and m.resource_name == n
+		var ok: bool = m != null and m.uv1_triplanar and (m.albedo_texture != null or Lib.SPECS[n][0] == "") and m.resource_name == n
 		var detail := ""
 		if m:
 			detail = "albedo %s metal %.2f rough %.2f normal %s" % [m.albedo_color.to_html(false), m.metallic, m.roughness, m.normal_enabled]

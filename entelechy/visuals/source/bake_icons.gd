@@ -50,7 +50,7 @@ func _go() -> void:
 	var ids: PackedStringArray = OS.get_cmdline_user_args() if not OS.get_cmdline_user_args().is_empty() else ItemDB.ids()
 	for id: String in ids:
 		mi.mesh = BuildManager.models.item_mesh(id)
-		var tool: bool = ItemDB.group(id) == "tool"
+		var tool: bool = Viewmodel.TOOLS.has(id) or id in ["charcoal_mark", "manual_shears", "bench_cutter", "bench_stripper"]
 		mi.rotation_degrees = Vector3(0, 0, -45) if tool else Vector3.ZERO
 		# Tools are seen flat from the side, everything else from above the corner.
 		var turn: Basis = Basis(Vector3.UP, deg_to_rad(90.0)) if tool else Basis(Vector3.UP, deg_to_rad(_yaw(id))) * Basis(Vector3.RIGHT, deg_to_rad(-28.0))

@@ -11,6 +11,7 @@ const NAMES: PackedStringArray = [
 	"ent_paint_green", "ent_bronze", "ent_rubber", "ent_stone", "ent_lamp",
 	"ent_handle", "ent_cloth", "ent_copper", "ent_bark", "ent_rope", "ent_gravel", "ent_shingle",
 	"ent_leaf", "ent_leather",
+	"ent_coal", "ent_brick", "ent_clay", "ent_sand", "ent_iron_ore", "ent_copper_ore", "ent_ceramic", "ent_ember", "ent_glow_lamp", "ent_water",
 ]
 
 ## name: [texture set, albedo tint, metallic, roughness factor, uv scale, normal strength]
@@ -32,6 +33,16 @@ const SPECS: Dictionary = {
 	"ent_leaf": ["cloth", Color(0.62, 0.85, 0.38), 0.0, 1.0, 9.0, 0.8],
 	"ent_leather": ["leather", Color(1, 1, 1), 0.0, 1.0, 3.0, 0.8],
 	"ent_stone": ["stone", Color(1, 1, 1), 0.0, 1.0, 1.2, 1.0],
+	"ent_coal": ["stone", Color(0.13, 0.13, 0.14), 0.0, 0.7, 2.2, 1.4],
+	"ent_brick": ["stone", Color(0.86, 0.42, 0.28), 0.0, 1.0, 2.4, 1.0],
+	"ent_clay": ["stone", Color(0.8, 0.66, 0.54), 0.0, 0.95, 1.4, 0.5],
+	"ent_sand": ["stone", Color(1.35, 1.16, 0.8), 0.0, 1.0, 4.0, 0.4],
+	"ent_iron_ore": ["stone", Color(0.92, 0.4, 0.22), 0.1, 0.9, 1.8, 1.4],
+	"ent_copper_ore": ["stone", Color(0.44, 0.74, 0.6), 0.15, 0.85, 1.8, 1.4],
+	"ent_ceramic": ["", Color(0.50, 0.485, 0.44), 0.0, 0.25, 1.0, 0.0],
+	"ent_ember": ["", Color(1.0, 0.36, 0.08), 0.0, 1.0, 1.0, 0.0],
+	"ent_glow_lamp": ["", Color(1.0, 0.86, 0.6), 0.0, 1.0, 1.0, 0.0],
+	"ent_water": ["", Color(0.20, 0.42, 0.50, 0.78), 0.1, 0.08, 1.0, 0.0],
 	"ent_lamp": ["", Color(0.15, 0.15, 0.13), 0.0, 0.3, 1.0, 0.0],
 }
 
@@ -70,4 +81,10 @@ static func build(mat_name: String) -> StandardMaterial3D:
 		m.emission_enabled = true
 		m.emission = Color(0, 0, 0)
 		m.emission_energy_multiplier = 0.0
+	elif mat_name in ["ent_ember", "ent_glow_lamp"]:
+		m.emission_enabled = true
+		m.emission = s[1]
+		m.emission_energy_multiplier = 3.0
+	elif mat_name == "ent_water":
+		m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
 	return m

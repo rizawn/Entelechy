@@ -26,7 +26,7 @@ extern "C" {
 #define PLANT_BOILER_BURN_W 3200.0
 #define PLANT_BOILER_EFF 0.75
 #define PLANT_BOILER_LOSS_W 40.0   /* at the boil */
-#define PLANT_HEAT_J_L 32000.0     /* cold water to the boil */
+#define PLANT_HEAT_J_L 12000.0     /* cold water to the boil */
 #define PLANT_STEAM_J_L 272000.0   /* carried by the steam of one litre */
 
 #define PLANT_FIRE_HEAT_J 200000.0

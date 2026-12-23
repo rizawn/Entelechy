@@ -8,6 +8,8 @@ signal buildings_changed
 signal cell_changed(cell: Vector2i)
 
 const BOX_HEIGHT: float = 1.2
+## Machines that are lower or higher than that, for picking.
+const PICK_TOP: Dictionary = {"conveyor": 0.6, "conveyor_corner": 0.6, "splitter": 0.6, "merger": 0.6, "sorter": 0.6, "water_pipe": 0.6, "steam_pipe": 0.6, "steam_elbow": 0.6, "inclined_conveyor": 2.8, "power_pole": 2.6, "boiler": 1.7, "steam_engine": 1.5}
 ## Machines stand on a stone footing that takes up the unevenness of the ground.
 const FOOTING: String = "res://visuals/models/foundation.glb"
 const FOOTING_HEIGHT: float = 0.12
@@ -17,6 +19,7 @@ var chunks: ChunkManager = null
 var nodes: Dictionary = {} # Vector2i -> Node3D
 var parts: Dictionary = {} # Vector3i -> Node3D, workshop parts
 var rules: BuildParts = null
+var where: Placement = null
 ## Storey that parts are placed on, 0 for the ground.
 var level: int = 0
 var wheel_cells: Dictionary = {} # cells a waterwheel hangs over -> the wheel's own cell
@@ -30,6 +33,7 @@ func setup(game_session: GameSession, chunk_manager: ChunkManager) -> void:
 	session = game_session
 	chunks = chunk_manager
 	rules = BuildParts.new(session, chunks.gen)
+	where = Placement.new(self)
 	chunks.chunk_loaded.connect(func(_c: Vector2i) -> void: _refresh_visibility())
 	chunks.chunk_unloaded.connect(func(_c: Vector2i) -> void: _refresh_visibility())
 	for cell: Vector2i in session.buildings:
@@ -43,94 +47,38 @@ static func cell_of(pos: Vector3) -> Vector2i:
 	return Vector2i(floori(pos.x), floori(pos.z))
 
 
+## Where the model of a machine stands: the middle of its own cell, on its storey. A tap hangs on
+## its tree.
 func model_position(cell: Vector2i) -> Vector3:
-	return Vector3(cell.x + 0.5, base_y(cell) + FOOTING_HEIGHT, cell.y + 0.5)
+	var g: Vector2i = BuildingDB.ground(cell)
+	var tree: Dictionary = Deposits.find(chunks.gen, session.buildings[cell].get("vein", "")) if session.buildings.get(cell, {}).get("kind") == "tree_tap" else {}
+	if not tree.is_empty():
+		return tree["pos"]
+	return Vector3(g.x + 0.5, base_y(cell) + (FOOTING_HEIGHT if g == cell else 0.0), g.y + 0.5)
+
+
+## A machine stands where a walker with feet at this height would be.
+func stands_at(cell: Vector2i, feet: float) -> bool:
+	for level_ in BuildParts.LEVELS:
+		var c: Vector2i = BuildingDB.on_storey(cell, level_)
+		c = session.covers.get(c, c)
+		if session.buildings.has(c) and session.buildings[c]["kind"] != "tree_tap":
+			var y: float = base_y(c)
+			if feet < y + BOX_HEIGHT and feet + BuildParts.BODY > y:
+				return true
+	return false
 
 
 func base_y(cell: Vector2i) -> float:
 	return rules.base_y(cell)
 
 
-## Placement rules. Returns {ok: bool, reason: String}.
+## Placement rules. Returns {ok: bool, reason: String}. Machines name their storey in the cell,
+## workshop parts stand on `level`.
 func check_place(kind: String, cell: Vector2i, rot: int) -> Dictionary:
-	if maxi(absi(cell.x), absi(cell.y)) >= GameSession.COORD_LIMIT:
-		return {"ok": false, "reason": "Too far from the start of the world to build"}
 	if BuildingDB.is_structure(kind):
-		return _check_part(kind, cell, rot)
-	if not BuildingDB.is_kind(kind):
-		return {"ok": false, "reason": "Unknown machine"}
-	if rot < 0 or rot > 3:
-		return {"ok": false, "reason": "Bad rotation"}
-	if session.buildings.size() >= BuildingDB.MAX_BUILDINGS:
-		return {"ok": false, "reason": "Building limit reached"}
-	if session.buildings.has(cell):
-		return {"ok": false, "reason": "Cell is occupied"}
-	if wheel_cells.has(cell):
-		return {"ok": false, "reason": "A waterwheel turns here"}
-	if session.structures.has(Vector3i(cell.x, cell.y, BuildParts.SLOTS["step"])):
-		return {"ok": false, "reason": "Stairs are in the way"}
-	if not chunks.has_chunk(WorldGen.chunk_of(Vector3(cell.x + 0.5, 0.0, cell.y + 0.5))):
-		return {"ok": false, "reason": "Terrain not loaded here"}
-	if chunks.gen.cell_relief(cell) > BuildParts.MAX_RELIEF and not session.structures.has(Vector3i(cell.x, cell.y, 0)):
-		return {"ok": false, "reason": "Ground is too uneven (a foundation levels it)"}
-	if base_y(cell) < chunks.gen.water_level():
-		return {"ok": false, "reason": "Under water"}
-	if kind == "waterwheel":
-		var why: String = _wheel_problem(cell, rot)
-		if why != "":
-			return {"ok": false, "reason": why}
-	if kind == "drill" and vein_at(cell) == "":
-		return {"ok": false, "reason": "Nothing to drill here. Clear a rock or an ore deposit and stand the drill on its place."}
-	if chunks.blocks_cell(cell):
-		return {"ok": false, "reason": "Blocked by a tree, rock or bush"}
-	var y: float = base_y(cell)
-	for step: Vector2i in BuildingDB.DIRS:
-		var nb: Vector2i = cell + step
-		if session.buildings.has(nb) and absf(base_y(nb) - y) > 0.001:
-			return {"ok": false, "reason": "Not level with the neighbouring machine"}
-	if not session.is_creative() and session.inventory.count(kind) < 1:
-		return {"ok": false, "reason": "You have no %s (craft one)" % BuildingDB.display_name(kind)}
-	return {"ok": true, "reason": ""}
-
-
-func _wheel_problem(cell: Vector2i, rot: int) -> String:
-	if chunks.gen.version < 3:
-		return "This world was made before v0.3.0 and has no flowing rivers. Start a new world for water power."
-	if absf(MechSim.wheel_flow(chunks.gen, cell, rot)) < BuildingDB.WHEEL_MIN_FLOW:
-		return "The wheel (behind the shaft) must hang over flowing river water. Stand on the bank and turn it with R."
-	var dir: Vector2i = BuildingDB.dir_of(rot)
-	for i in [1, 2, 3]:
-		if session.buildings.has(cell - dir * i) or wheel_cells.has(cell - dir * i):
-			return "Something is in the way of the wheel"
-	for c: Vector2i in session.buildings:
-		if session.buildings[c]["kind"] == "waterwheel" and maxi(absi(c.x - cell.x), absi(c.y - cell.y)) < BuildingDB.WHEEL_SPACING:
-			return "Too close to another waterwheel (%d m apart at least)" % BuildingDB.WHEEL_SPACING
-	return ""
-
-
-# ---------------------------------------------------------------- workshop parts
-
-func _check_part(kind: String, cell: Vector2i, rot: int) -> Dictionary:
-	if rot < 0 or rot > 3:
-		return {"ok": false, "reason": "Bad rotation"}
-	if session.structures.size() >= BuildParts.MAX_STRUCTURES:
-		return {"ok": false, "reason": "Building limit reached"}
-	if session.structures.has(BuildParts.key_of(kind, cell, rot, level)):
-		return {"ok": false, "reason": "There is already a part here"}
-	if not chunks.has_chunk(WorldGen.chunk_of(Vector3(cell.x + 0.5, 0.0, cell.y + 0.5))):
-		return {"ok": false, "reason": "Terrain not loaded here"}
-	if chunks.blocks_cell(cell):
-		return {"ok": false, "reason": "Blocked by a tree, rock or bush"}
-	var y: Variant = rules.stand(kind, cell, rot, level)
-	if y is String:
-		return {"ok": false, "reason": y}
-	if BuildingDB.STRUCTURES[kind]["slot"] in ["floor", "step"] and level == 0 and session.buildings.has(cell):
-		return {"ok": false, "reason": "A machine stands here"}
-	if float(y) < chunks.gen.water_level():
-		return {"ok": false, "reason": "Under water"}
-	if not session.is_creative() and session.inventory.count(kind) < 1:
-		return {"ok": false, "reason": "You have no %s (craft one)" % BuildingDB.display_name(kind)}
-	return {"ok": true, "reason": ""}
+		return where.part(kind, cell, rot, level)
+	return where.machine(kind, cell, rot)
 
 
 func _place_part(kind: String, cell: Vector2i, rot: int) -> void:
@@ -153,8 +101,9 @@ func remove_part(key: Vector3i) -> Dictionary:
 	if not session.structures.has(key):
 		return {"ok": false, "reason": "Nothing to remove here"}
 	var kind: String = session.structures[key]["kind"]
-	if key.z == 0 and session.buildings.has(Vector2i(key.x, key.y)):
-		return {"ok": false, "reason": "A machine stands on it. Remove the machine first."}
+	var held: String = where.held_part(key)
+	if held != "":
+		return {"ok": false, "reason": held}
 	if not session.is_creative() and session.inventory.add(kind, 1) != 1:
 		return {"ok": false, "reason": "Not enough room in your inventory for the refund (%s)" % ItemDB.item_name(kind)}
 	session.structures.erase(key)
@@ -185,17 +134,6 @@ func _spawn_part(key: Vector3i) -> void:
 	parts[key] = model
 
 
-## Resource that lies under a cleared deposit, or "".
-func vein_at(cell: Vector2i) -> String:
-	var at: Vector3 = Vector3(cell.x + 0.5, 0.0, cell.y + 0.5)
-	for c: Vector2i in [WorldGen.chunk_of(at - Vector3(1, 0, 1)), WorldGen.chunk_of(at + Vector3(1, 0, 1)),
-			WorldGen.chunk_of(at + Vector3(1, 0, -1)), WorldGen.chunk_of(at + Vector3(-1, 0, 1))]:
-		for r: Dictionary in chunks.gen.chunk_resources(c):
-			if r["kind"] in ["rock", "ore"] and Vector2(r["pos"].x - at.x, r["pos"].z - at.z).length() < 1.2:
-				return r["kind"]
-	return ""
-
-
 # ---------------------------------------------------------------- machines
 
 func place(kind: String, cell: Vector2i, rot: int) -> Dictionary:
@@ -215,10 +153,16 @@ func place(kind: String, cell: Vector2i, rot: int) -> Dictionary:
 		cell_changed.emit(cell)
 		return check
 	session.buildings[cell] = {"kind": kind, "rot": rot}
+	session.index_covers()
 	if BuildingDB.is_station(kind):
 		session.crusher_entry(cell)
 		if kind == "drill":
-			session.crusher_entry(cell)["recipe"] = "drill_ore" if vein_at(cell) == "ore" else "drill_stone"
+			var vein: String = where.vein_at(cell)
+			session.crusher_entry(cell)["recipe"] = RecipeDB.at("drill").filter(func(id: String) -> bool: return RecipeDB.RECIPES[id]["vein"] == vein)[0]
+			if Deposits.is_patch(vein):
+				session.buildings[cell]["vein"] = where.vein_id(cell, [vein])
+	elif kind == "tree_tap":
+		session.buildings[cell]["vein"] = where.vein_id(cell, ["latex_tree"])
 	session.dirty = true
 	_spawn(cell)
 	_refresh_visibility()
@@ -237,15 +181,29 @@ func remove(cell: Vector2i) -> Dictionary:
 		# Refund everything or nothing: a full stack must not silently swallow the refund.
 		var refund: Dictionary = Logistics.contents(session, cell)
 		refund[kind] = int(refund.get(kind, 0)) + 1
+		for c: Vector2i in session.buildings: # cables and hoses that end here come back too
+			for l: Dictionary in session.buildings[c].get("links", []):
+				if l["to"] == cell:
+					refund[l["item"]] = int(refund.get(l["item"], 0)) + int(l["n"])
 		if not session.inventory.fits(refund):
 			return {"ok": false, "reason": "Not enough room in your inventory for the refund (%s)" % ItemDB.cost_text(refund)}
 		for id: String in refund:
 			session.inventory.add(id, int(refund[id]))
+	var lost: float = float(session.buildings[cell].get("water", 0.0))
+	session.ledger["steam_lost"] = float(session.ledger.get("steam_lost", 0.0)) + float(session.buildings[cell].get("steam", 0.0))
+	for l: Dictionary in session.buildings[cell].get("links", []):
+		lost += float(l["fill"])
 	session.buildings.erase(cell)
 	session.crushers.erase(cell)
+	session.index_covers()
 	for c: Vector2i in session.buildings:
 		if session.buildings[c].get("link") == cell:
 			session.buildings[c].erase("link")
+		for l: Dictionary in (session.buildings[c].get("links", []) as Array).duplicate():
+			if l["to"] == cell:
+				lost += float(l["fill"])
+				(session.buildings[c]["links"] as Array).erase(l)
+	session.ledger["spilled"] = float(session.ledger.get("spilled", 0.0)) + lost
 	for c: Vector2i in wheel_cells.keys():
 		if wheel_cells[c] == cell:
 			wheel_cells.erase(c)
@@ -260,6 +218,43 @@ func remove(cell: Vector2i) -> Dictionary:
 	buildings_changed.emit()
 	cell_changed.emit(cell)
 	return {"ok": true, "reason": "", "kind": kind}
+
+
+## Rebuilds a mechanical assembler into a steam assembler on its own place. What was inside comes back.
+func upgrade_assembler(cell: Vector2i) -> Dictionary:
+	var rot: int = session.buildings[cell]["rot"]
+	for id: String in ["assembler_upgrade_kit", "steam_crank"]:
+		if not session.is_creative() and session.inventory.count(id) < 1:
+			return {"ok": false, "reason": "Needs %s in the bag" % ItemDB.item_name(id).to_lower()}
+	var back: Dictionary = Logistics.contents(session, cell)
+	if not session.is_creative() and not session.inventory.fits(back):
+		return {"ok": false, "reason": "No room for what is inside (%s)" % ItemDB.cost_text(back)}
+	var old: Dictionary = session.buildings[cell]
+	var work: Dictionary = session.crushers[cell]
+	session.buildings.erase(cell)
+	session.index_covers()
+	var check: Dictionary = where.machine("steam_assembler", cell, rot, true)
+	session.buildings[cell] = old
+	session.index_covers()
+	if not check["ok"]:
+		return {"ok": false, "reason": "It needs 2 by 2 cells, behind and to its right: %s" % String(check["reason"]).to_lower()}
+	session.crushers[cell] = work
+	if not session.is_creative():
+		session.inventory.spend({"assembler_upgrade_kit": 1, "steam_crank": 1})
+		for id: String in back:
+			session.inventory.add(id, int(back[id]))
+	(nodes[cell] as Node).queue_free()
+	nodes.erase(cell)
+	_highlighted = null
+	session.crushers.erase(cell)
+	session.buildings[cell] = {"kind": "steam_assembler", "rot": rot}
+	session.index_covers()
+	session.crusher_entry(cell)
+	session.dirty = true
+	_spawn(cell)
+	buildings_changed.emit()
+	cell_changed.emit(cell)
+	return check
 
 
 ## Changes a control of a placed machine ("on", "gear", "link") and rebuilds the line.
@@ -283,23 +278,26 @@ func _spawn(cell: Vector2i) -> void:
 	model.position = model_position(cell)
 	model.rotation.y = -int(b["rot"]) * PI * 0.5
 	add_child(model)
-	_add_footing(model)
+	if BuildingDB.ground(cell) == cell and b["kind"] != "tree_tap":
+		for c: Vector2i in BuildingDB.cells_of(Vector2i.ZERO, {"kind": b["kind"], "rot": 0}):
+			_add_footing(model, c)
 	models.pack(model)
 	models.configure(model, b)
 	nodes[cell] = model
 
 
-func _add_footing(model: Node3D) -> void:
+func _add_footing(model: Node3D, at: Vector2i) -> void:
 	var footing: Node3D = (load(FOOTING) as PackedScene).instantiate()
 	for mi: MeshInstance3D in footing.find_children("*", "MeshInstance3D", true, false):
 		mi.material_override = load("res://visuals/materials/ent_stone.tres")
 	model.add_child(footing)
+	footing.position += Vector3(at.x, 0.0, at.y)
 
 
 func _refresh_visibility() -> void:
 	for cell: Vector2i in nodes:
 		var n: Node3D = nodes[cell]
-		n.visible = chunks.has_chunk(WorldGen.chunk_of(Vector3(cell.x + 0.5, 0.0, cell.y + 0.5)))
+		n.visible = chunks.has_chunk(WorldGen.chunk_of(Vector3(cell.x + 0.5, 0.0, BuildingDB.ground(cell).y + 0.5)))
 	for key: Vector3i in parts:
 		(parts[key] as Node3D).visible = chunks.has_chunk(WorldGen.chunk_of(Vector3(key.x + 0.5, 0.0, key.y + 0.5)))
 
@@ -372,11 +370,15 @@ func raycast_buildings(origin: Vector3, dir: Vector3, max_dist: float = 120.0) -
 		INF if is_inf(per.y) else ((cell.y + (1 if d.z > 0.0 else 0)) - origin.z) / d.z)
 	var enter: float = 0.0
 	while enter <= best_t:
-		var own: Vector2i = wheel_cells.get(cell, cell)
-		if nodes.has(own) and (nodes[own] as Node3D).visible:
+		for storey in BuildParts.LEVELS:
+			var here: Vector2i = BuildingDB.on_storey(cell, storey)
+			var wheel: bool = wheel_cells.has(here)
+			var own: Vector2i = wheel_cells.get(here, session.covers.get(here, here))
+			if not nodes.has(own) or not (nodes[own] as Node3D).visible:
+				continue
 			var y: float = (nodes[own] as Node3D).position.y
-			var top: float = 2.2 if own != cell else BOX_HEIGHT
-			var t: float = BuildParts.ray_box(origin, d, Vector3(cell.x, y - (1.2 if own != cell else 0.0), cell.y), Vector3(cell.x + 1.0, y + top, cell.y + 1.0))
+			var top: float = 2.2 if wheel else float(PICK_TOP.get(session.buildings[own]["kind"], BOX_HEIGHT))
+			var t: float = BuildParts.ray_box(origin, d, Vector3(cell.x, y - (1.2 if wheel else 0.0), cell.y), Vector3(cell.x + 1.0, y + top, cell.y + 1.0))
 			if t >= 0.0 and t < best_t:
 				best_t = t
 				best = {"cell": own, "kind": session.buildings[own]["kind"], "t": t}

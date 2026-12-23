@@ -1,0 +1,499 @@
+# v0.3.6 machines: fire, water, steam and the pilot current. Metres, Z up, front along +X.
+# Water and steam ports sit at z = 0.30; shafts at 0.5 as everywhere.
+%% flange
+_fb = cyl(0.0105,0.014,segs=6,axis=x,at=(0.469,0.054,0))
+_flange = cyl(0.075,0.025,segs=48,axis=x,at=(0.4875,0,AX)) | bevel(outer_rim,0.003) | add(cyl(0.041,0.03,axis=x,at=(0.462,0,AX))) | add([_fb | rot(i*60,0,0) for i in range(6)] | move(0,0,AX))
+%% stub
+stub = cyl(0.03,0.44,axis=x,at=(0.28,0,AX)) | add(_flange) !steel Spin_Main
+mark = box(0.08,0.016,0.008) | move(0.40,0,AX+0.034) !paint_ochre Spin_Main
+%% lamp
+lamp_post = cyl(0.012,0.22,z0=0.08,at=(0.46,-0.40,0)) | add(cyl(0.03,0.04,z0=0.30,at=(0.46,-0.40,0))) !iron_cast Static
+status_lamp = cyl(0.026,0.035,z0=0.34,at=(0.46,-0.40,0)) | bevel(top_rim,0.01) !lamp Static
+%% skid
+_sk = box(0.96,0.11,0.09,z0=0) | bevel(all,0.008)
+skid = _sk | move(0,0.32,0) | add(_sk | move(0,-0.32,0)) | add(box(0.10,0.70,0.06,z0=0.012) | move(-0.36,0,0)) | add(box(0.10,0.70,0.06,z0=0.012) | move(0.36,0,0)) !timber Static
+%% wpipe
+_wf = pipe(0.078,0.044,0.022,segs=40) | rot(0,90,0) | move(0.489,0,0.30)
+_wa = cyl(0.048,0.494,segs=32,axis=x,at=(0.245,0,0.30)) | add(_wf) | add(pipe(0.056,0.04,0.03,segs=32) | rot(0,90,0) | move(0.40,0,0.30))
+_st = box(0.05,0.16,0.25,z0=0) | bevel(vertical,0.006) | add(box(0.09,0.24,0.03,z0=0))
+%% spipe
+_sf = pipe(0.092,0.05,0.026,segs=40) | rot(0,90,0) | move(0.487,0,0.30)
+_sa = cyl(0.068,0.46,segs=32,axis=x,at=(0.23,0,0.30))
+_sb = pipe(0.074,0.05,0.022,segs=32) | rot(0,90,0) | move(0.34,0,0.30)
+_st = box(0.05,0.14,0.23,z0=0) | bevel(vertical,0.006) | add(box(0.09,0.22,0.03,z0=0))
+%% terminal
+_ins = revolve([(0.0,0.0),(0.030,0.0),(0.030,0.012),(0.020,0.020),(0.030,0.030),(0.020,0.040),(0.024,0.052),(0.0,0.052)],segs=24)
+%% brickbox
+_br = box(0.232,0.112,0.072) | bevel(all,0.006)
+%% nut
+_nt = cyl(0.013,0.014,segs=6)
+
+# ---------------------------------------------------------------- fittings that appear where things join
+== fit_lip
+plate = box(0.30,0.50,0.014) | rot(0,-6,0) | move(0.38,0,0.352) | add(box(0.28,0.018,0.06) | move(0.38,0.25,0.37)) | add(box(0.28,0.018,0.06) | move(0.38,-0.25,0.37)) !iron_cast Static
+bracket = box(0.03,0.44,0.05) | move(0.28,0,0.32) !paint_ochre Static
+
+== fit_drive
+case = box(0.12,0.13,0.40) | bevel(all,0.02) | move(0.40,0,0.38) !paint_green Static
+%flange
+hub = _flange !steel Static
+bolts = cyl(0.010,0.128,segs=6,axis=x,at=(0.40,0.045,0.22)) | add(cyl(0.010,0.128,segs=6,axis=x,at=(0.40,-0.045,0.22))) !steel Static
+
+== fit_water
+%wpipe
+pipe = cyl(0.048,0.26,segs=32,axis=x,at=(0.37,0,0.30)) | add(_wf) !copper Static
+
+== fit_steam
+%spipe
+pipe = cyl(0.066,0.26,segs=32,axis=x,at=(0.36,0,0.30)) !cloth Static
+ring = _sf | add(_sb) !bronze Static
+
+# ---------------------------------------------------------------- low conveyors
+== conveyor
+_sd = box(1.0,0.03,0.09) | bevel(all,0.004)
+sides = _sd | move(0,0.27,0.315) | add(_sd | move(0,-0.27,0.315)) !paint_green Static
+_lg = box(0.05,0.05,0.28,z0=0)
+legs = _lg | move(-0.38,0.27,0) | add(_lg | move(0.38,0.27,0)) | add(_lg | move(-0.38,-0.27,0)) | add(_lg | move(0.38,-0.27,0)) | add(box(0.04,0.50,0.035,z0=0.08) | move(-0.38,0,0)) | add(box(0.04,0.50,0.035,z0=0.08) | move(0.38,0,0)) !iron_cast Static
+belt = box(1.0,0.48,0.014) | move(0,0,0.353) | add(box(1.0,0.48,0.010) | move(0,0,0.235)) !rubber Static
+cleats = [box(0.012,0.48,0.006) | move(-0.45+0.1*i,0,0.362) for i in range(10)] !leather Static
+_ro = cyl(0.040,0.50,segs=24,axis=y)
+rollers = _ro | move(-0.45,0,0.300) | add(_ro | move(-0.225,0,0.300)) | add(_ro | move(0.225,0,0.300)) | add(_ro | move(0.45,0,0.300)) !steel Static
+drive = cyl(0.045,0.60,segs=32,axis=y,at=(0,0,0.295)) | add(cyl(0.022,0.74,axis=y,at=(0,0,0.295))) !steel Spin_Side
+key = box(0.02,0.012,0.05) | move(0,0.305,0.318) | add(box(0.02,0.012,0.05) | move(0,-0.305,0.318)) !paint_ochre Spin_Side
+arrow = box(0.2,0.05,0.004) | add(extrude2d([(0.10,-0.07),(0.2,0),(0.10,0.07)],-0.002,0.002)) | move(-0.05,0,0.367) !paint_ochre Static
+lamp_post = cyl(0.010,0.16,z0=0.36,at=(0.44,-0.30,0)) !iron_cast Static
+status_lamp = cyl(0.024,0.03,z0=0.51,at=(0.44,-0.30,0)) | bevel(top_rim,0.008) !lamp Static
+
+== inclined_conveyor
+_sd = box(3.90,0.035,0.12) | bevel(all,0.004)
+_a = -39.8
+sides = _sd | move(0,0.27,0) | add(_sd | move(0,-0.27,0)) | rot(0,_a,0) | move(1.0,0,1.57) !paint_green Static
+belt = box(3.88,0.48,0.016) | move(0,0,0.045) | add(box(3.88,0.48,0.010) | move(0,0,-0.045)) | rot(0,_a,0) | move(1.0,0,1.57) !rubber Static
+cleats = [box(0.03,0.46,0.03) | move(-1.83+0.193*i,0,0.066) for i in range(20)] | rot(0,_a,0) | move(1.0,0,1.57) !leather Static
+_ro = cyl(0.045,0.50,segs=24,axis=y)
+rollers = [_ro | move(-1.88+0.47*i,0,0) for i in range(9)] | rot(0,_a,0) | move(1.0,0,1.57) !steel Static
+_p = box(0.08,0.08,1.0,z0=0)
+legs = _p | scale(1,1,0.72) | move(0.40,0.30,0) | add(_p | scale(1,1,0.72) | move(0.40,-0.30,0)) | add(_p | scale(1,1,1.62) | move(1.35,0.30,0)) | add(_p | scale(1,1,1.62) | move(1.35,-0.30,0)) | add(_p | scale(1,1,2.45) | move(2.35,0.30,0)) | add(_p | scale(1,1,2.45) | move(2.35,-0.30,0)) | add(box(0.06,0.60,0.06) | move(1.35,0,0.55)) | add(box(0.06,0.60,0.06) | move(2.35,0,1.10)) | add(box(2.05,0.05,0.07) | move(1.38,0.30,0.30)) | add(box(2.05,0.05,0.07) | move(1.38,-0.30,0.30)) !timber Static
+drive = cyl(0.05,0.60,segs=32,axis=y,at=(0,0,0.40)) | add(cyl(0.024,0.76,axis=y,at=(0,0,0.40))) !steel Spin_Side
+key = box(0.02,0.012,0.06) | move(0,0.305,0.42) | add(box(0.02,0.012,0.06) | move(0,-0.305,0.42)) !paint_ochre Spin_Side
+arrow = box(0.3,0.05,0.004) | add(extrude2d([(0.15,-0.08),(0.28,0),(0.15,0.08)],-0.002,0.002)) | move(0,0,0.057) | rot(0,_a,0) | move(0.9,0,1.49) !paint_ochre Static
+
+# ---------------------------------------------------------------- fire
+== charcoal_kiln
+%brickbox
+dome = revolve([(0.0,0.0),(0.46,0.0),(0.47,0.12),(0.44,0.42),(0.33,0.70),(0.17,0.86),(0.09,0.90),(0.0,0.90)],segs=40) | cut(box(0.5,0.30,0.34,z0=0.06) | move(0.42,0,0)) | cut(cyl(0.06,0.4,z0=0.7)) !clay Static
+stones = [box(0.13,0.10,0.10) | bevel(all,0.02) | rot(i*7,i*5,0) | move(0.45,0,0.05) | rot(0,0,38+i*18) for i in range(17)] !stone Static
+arch = box(0.10,0.07,0.34,z0=0) | move(0.45,0.18,0) | add(box(0.10,0.07,0.34,z0=0) | move(0.45,-0.18,0)) | add(box(0.12,0.46,0.08,z0=0.34) | move(0.45,0,0)) !stone Static
+collar = pipe(0.10,0.06,0.12,segs=32) | move(0,0,0.93) !brick Static
+wood = [cyl(0.035,0.30,segs=12,axis=x) | move(0.22,-0.09+0.06*(i%4),0.06+0.06*int(i/4)) for i in range(8)] !bark Static
+glow = box(0.30,0.26,0.05) | move(0.18,0,0.05) !ember Glow
+
+== brick_kiln
+_w = box(0.90,0.90,0.86,z0=0) | cut(box(0.62,0.36,0.30,z0=0.06) | move(0.25,0,0)) | cut(box(0.60,0.60,0.34,z0=0.44)) | bevel(vertical,0.01)
+walls = _w !brick Static
+courses = [box(0.914,0.914,0.010) | cut(box(0.86,0.86,0.1)) | cut(box(0.62,0.36,0.30) | move(0.40,0,0.12-0.095*i)) | move(0,0,0.095+0.095*i) for i in range(8)] !clay Static
+cap = box(0.96,0.96,0.06,z0=0.86) | cut(box(0.40,0.40,0.2,z0=0.8)) | bevel(all,0.008) !stone Static
+hood = loft([(0.92,[(-0.24,-0.24),(0.24,-0.24),(0.24,0.24),(-0.24,0.24)]),(1.16,[(-0.12,-0.12),(0.12,-0.12),(0.12,0.12),(-0.12,0.12)]),(1.42,[(-0.11,-0.11),(0.11,-0.11),(0.11,0.11),(-0.11,0.11)])]) | cut(box(0.16,0.16,1.0,z0=0.9)) !brick Static
+door = box(0.03,0.40,0.32,z0=0.05) | move(0.50,0.30,0) | rot(0,0,0) | add(cyl(0.012,0.34,z0=0.04,at=(0.485,0.47,0))) !iron_cast Static
+stack = [box(0.12,0.10,0.06) | bevel(all,0.005) | move(-0.18+0.18*(i%3),-0.16+0.16*int(i/3),0.80) for i in range(9)] !clay Static
+glow = box(0.40,0.30,0.05) | move(0.18,0,0.09) !ember Glow
+
+== stone_furnace
+base = box(0.94,0.94,0.10,z0=0) | bevel(all,0.012) !stone Static
+body = loft([(0.10,[(-0.45,-0.45),(0.45,-0.45),(0.45,0.45),(-0.45,0.45)]),(0.72,[(-0.38,-0.38),(0.38,-0.38),(0.38,0.38),(-0.38,0.38)]),(1.02,[(-0.24,-0.24),(0.24,-0.24),(0.24,0.24),(-0.24,0.24)])]) | cut(box(0.60,0.34,0.26,z0=0.14) | move(0.28,0,0)) | cut(box(0.40,0.40,0.40,z0=0.66)) !stone Static
+arch = pipe(0.24,0.17,0.10,segs=40) | rot(0,90,0) | intersect(box(1,1,0.4) | move(0,0,0.2)) | move(0.42,0,0.32) | add(box(0.10,0.07,0.22,z0=0.10) | move(0.42,0.205,0)) | add(box(0.10,0.07,0.22,z0=0.10) | move(0.42,-0.205,0)) !brick Static
+stack = pipe(0.20,0.13,0.62,segs=32) | move(0,0,1.30) | add(pipe(0.225,0.13,0.05,segs=32) | move(0,0,1.60)) !brick Static
+bands = pipe(0.212,0.19,0.03,segs=32) | move(0,0,1.12) | add(pipe(0.212,0.19,0.03,segs=32) | move(0,0,1.45)) !iron_cast Static
+lip = box(0.24,0.12,0.03) | rot(0,14,0) | move(0.46,0,0.13) !iron_cast Static
+pot = revolve([(0.0,0.0),(0.07,0.0),(0.095,0.15),(0.080,0.15),(0.058,0.02),(0.0,0.02)],segs=32) | move(0.12,0,0.17) !clay Fit
+melt = cyl(0.080,0.012,segs=32) | move(0.12,0,0.30) !ember Glow
+glow = box(0.40,0.28,0.04) | move(0.12,0,0.16) !ember Glow
+
+== boiler
+base = box(0.92,0.92,0.44,z0=0) | cut(box(0.60,0.34,0.24,z0=0.14) | move(0,-0.24,0)) | cut(box(0.40,0.30,0.08,z0=0.03) | move(0,-0.40,0)) | bevel(vertical,0.012) !brick Static
+sill = box(0.96,0.96,0.04,z0=0.43) | bevel(all,0.006) !iron_cast Static
+shell = cyl(0.38,0.80,segs=64,z0=0.47) | add(revolve([(0.0,0.0),(0.38,0.0),(0.33,0.09),(0.18,0.16),(0.0,0.18)],segs=64) | move(0,0,1.27)) !iron_cast Static
+_bd = pipe(0.392,0.372,0.045,segs=64)
+bands = _bd | move(0,0,0.52) | add(_bd | move(0,0,0.86)) | add(_bd | move(0,0,1.22)) !bronze Static
+rivets = [sphere(0.011) | move(0.394,0,0.52+0.34*int(i/20)) | rot(0,0,(i%20)*18) for i in range(40)] !steel Static
+flue = pipe(0.095,0.075,0.78,segs=32) | move(-0.16,0,1.76) | add(pipe(0.115,0.07,0.05,segs=32) | move(-0.16,0,2.13)) !iron_cast Static
+funnel = cone(0.035,0.13,0.14) | cut(cone(0.02,0.118,0.145)) | move(0.14,0.10,1.46) | add(cyl(0.03,0.12,z0=1.36,at=(0.14,0.10,0))) !copper Static
+outlet = cyl(0.062,0.10,segs=32,axis=x,at=(0.40,0,0.30)) | add(tube([(0.40,0,0.30),(0.44,0,0.42),(0.44,0,1.06),(0.36,0,1.14)],r=0.045)) !copper Static
+glass = cyl(0.018,0.42,segs=20,z0=0.74,at=(0.17,-0.37,0)) !water Static
+glass_ends = cyl(0.026,0.04,z0=0.71,at=(0.17,-0.37,0)) | add(cyl(0.026,0.04,z0=1.15,at=(0.17,-0.37,0))) !bronze Static
+dial = cyl(0.085,0.035,segs=40,axis=y,at=(-0.10,-0.392,1.02)) | bevel(outer_rim,0.008) !bronze Static
+face = cyl(0.070,0.004,segs=40,axis=y,at=(-0.10,-0.412,1.02)) !ceramic Static
+needle = box(0.008,0.004,0.060) | move(-0.10,-0.416,1.045) !paint_ochre Needle
+door = box(0.36,0.025,0.27,z0=0.13) | move(-0.34,-0.52,0) | bevel(all,0.004) | add(cyl(0.012,0.30,z0=0.12,at=(-0.17,-0.475,0))) !iron_cast Static
+tray = box(0.36,0.30,0.06) | cut(box(0.33,0.27,0.06) | move(0,0,0.015)) | move(0,-0.40,0.07) | add(box(0.12,0.03,0.02) | move(0,-0.56,0.08)) !iron_cast Static
+grate = [box(0.012,0.36,0.014) | move(-0.24+0.06*i,-0.24,0.155) for i in range(9)] !steel Static
+glow = box(0.50,0.30,0.05) | move(0,-0.26,0.185) !ember Glow
+
+# ---------------------------------------------------------------- water
+== water_intake
+%wpipe
+%skid
+_g = cyl(0.17,0.30,segs=32,axis=x,at=(0,0,0.30))
+drum = _g | cut(cyl(0.155,0.29,segs=32,axis=x,at=(0,0,0.30))) | cut([box(0.03,0.5,0.03) | rot(i*30,0,0) | move(-0.09,0,0.30) for i in range(6)]) | cut([box(0.03,0.5,0.03) | rot(i*30+15,0,0) | move(-0.02,0,0.30) for i in range(6)]) | cut([box(0.03,0.5,0.03) | rot(i*30,0,0) | move(0.05,0,0.30) for i in range(6)]) !copper Static
+mouth = cyl(0.05,0.14,segs=32,z0=0.42) | add(cyl(0.07,0.02,segs=6,z0=0.56)) !iron_cast Static
+rope = tube([(0,0,0.58),(0.05,0.10,0.66),(-0.08,0.22,0.50),(-0.16,0.33,0.10)],r=0.012) !rope Static
+float_ = cyl(0.07,0.12,segs=24,z0=0.09,at=(-0.17,0.34,0)) | bevel(all,0.015) !timber Static
+
+== fill_funnel
+%wpipe
+stand = [box(0.05,0.05,0.62,z0=0) | rot(0,-9,0) | move(0.30,0,0) | rot(0,0,45+i*90) for i in range(4)] | add(pipe(0.27,0.23,0.04,segs=40) | move(0,0,0.44)) !timber Static
+cup = cone(0.05,0.36,0.34) | cut(cone(0.035,0.345,0.35) | move(0,0,0.012)) | move(0,0,0.56) | add(pipe(0.375,0.345,0.025,segs=48) | move(0,0,0.90)) !copper Static
+neck = cyl(0.05,0.34,segs=32,z0=0.24) | add(cyl(0.085,0.12,segs=32,z0=0.24)) !iron_cast Static
+sieve = cyl(0.14,0.008,segs=32,z0=0.66) !bronze Static
+
+== water_tank
+_s = box(0.135,0.03,0.86,z0=0.10) | bevel(vertical,0.004) | move(0,0.435,0)
+staves = [_s | rot(0,0,i*18) for i in range(20)] | add(cyl(0.43,0.04,segs=20,z0=0.12)) !timber Static
+hoops = pipe(0.462,0.440,0.035,segs=60) | move(0,0,0.24) | add(pipe(0.462,0.440,0.035,segs=60) | move(0,0,0.55)) | add(pipe(0.462,0.440,0.035,segs=60) | move(0,0,0.86)) !iron_cast Static
+feet = box(0.90,0.12,0.10,z0=0) | move(0,0.26,0) | add(box(0.90,0.12,0.10,z0=0) | move(0,-0.26,0)) !timber Static
+cock = cyl(0.03,0.10,axis=x,at=(0.46,0,0.30)) | add(cyl(0.015,0.09,z0=0.31,at=(0.48,0,0))) | add(box(0.02,0.10,0.015) | move(0.48,0,0.40)) !bronze Static
+surface = cyl(0.415,0.01,segs=20) !water Level
+
+== water_pipe
+%wpipe
+pipe = _wa | add(_wa | mirror(x)) !copper Static
+stand = _st !timber Static
+
+== fluid_junction
+%wpipe
+pipe = _wa | add(_wa | rot(0,0,90)) | add(_wa | rot(0,0,180)) | add(_wa | rot(0,0,270)) !copper Static
+body = sphere(0.11) | move(0,0,0.30) | add(cyl(0.05,0.14,segs=6,z0=0.33)) !bronze Static
+stand = _st !timber Static
+
+== water_valve
+%wpipe
+pipe = _wa | add(_wa | mirror(x)) !copper Static
+body = cyl(0.085,0.16,segs=32,axis=x,at=(0,0,0.30)) | add(cyl(0.05,0.16,segs=32,z0=0.32)) | add(cyl(0.065,0.02,segs=6,z0=0.48)) !paint_green Static
+stand = _st !timber Static
+lever = box(0.24,0.03,0.018) | move(0.10,0,0.525) | add(cyl(0.016,0.06,z0=0.48)) !paint_ochre Lever
+
+== siphon_valve
+%wpipe
+pipe = _wa | add(_wa | mirror(x)) !copper Static
+body = cyl(0.085,0.16,segs=32,axis=x,at=(0,0,0.30)) | add(cyl(0.05,0.16,segs=32,z0=0.32)) !bronze Static
+bend = tube([(0,0.0,0.30),(0,0.10,0.32),(0,0.16,0.42),(0,0.16,0.56)],r=0.040) | add(pipe(0.058,0.03,0.05,segs=24) | move(0,0.16,0.58)) !rubber Static
+stand = _st !timber Static
+lever = box(0.24,0.03,0.018) | move(0.10,0,0.525) | add(cyl(0.016,0.06,z0=0.48)) !paint_ochre Lever
+
+== hand_water_pump
+_ntt = cyl(0.010,0.016,segs=6)
+%wpipe
+%skid
+pipe = _wa | add(_wa | mirror(x)) !copper Static
+column = cyl(0.115,0.62,segs=40,z0=0.09) | add(cyl(0.14,0.03,segs=40,z0=0.09)) | add(cyl(0.14,0.03,segs=40,z0=0.70)) !paint_green Static
+bolts = [_ntt | move(0.125,0,0.745) | rot(0,0,i*60) for i in range(6)] !steel Static
+fork = box(0.03,0.02,0.30,z0=0.70) | move(-0.10,0.035,0) | add(box(0.03,0.02,0.30,z0=0.70) | move(-0.10,-0.035,0)) | add(cyl(0.014,0.12,axis=y,at=(-0.10,0,0.96))) !iron_cast Static
+rod = cyl(0.014,0.34,z0=0.62) !steel Static
+lever = box(0.74,0.035,0.035) | move(-0.30,0,0.96) | add(cyl(0.024,0.16,axis=y,at=(-0.66,0,0.96))) !handle Rock
+
+== beam_water_pump
+%wpipe
+%lamp
+%skid
+pipe = _wa | add(_wa | mirror(x)) !copper Static
+_fl = cyl(0.075,0.025,segs=48,axis=y,at=(0,0.4875,AX))
+shaft = cyl(0.03,0.96,axis=y,at=(0,0,AX)) | add(_fl) | add(_fl | mirror(y)) | add(cyl(0.13,0.05,segs=48,axis=y,at=(0,0.20,AX))) !steel Spin_Side
+key = box(0.016,0.10,0.008) | move(0,0.38,AX+0.034) | add(cyl(0.022,0.07,axis=y,at=(0.09,0.25,AX))) !paint_ochre Spin_Side
+_p = box(0.08,0.08,1.12,z0=0.08)
+posts = _p | rot(0,7,0) | move(-0.16,0.34,0) | add(_p | rot(0,-7,0) | move(0.16,0.34,0)) | add(_p | rot(0,7,0) | move(-0.16,-0.34,0)) | add(_p | rot(0,-7,0) | move(0.16,-0.34,0)) | add(box(0.14,0.80,0.08) | move(0,0,1.20)) !timber Static
+_b = box(0.09,0.06,0.16,z0=0.42) | cut(cyl(0.0315,0.3,axis=y,at=(0,0,AX)))
+bearings = box(0.36,0.06,0.05,z0=0.40) | move(0,0.34,0) | add(box(0.36,0.06,0.05,z0=0.40) | move(0,-0.34,0)) | add(_b | move(0,0.34,0)) | add(_b | move(0,-0.34,0)) !paint_green Static
+beam = box(0.92,0.09,0.10) | bevel(all,0.012) | move(0,0,1.29) !handle Rock
+rods = cyl(0.014,0.44,z0=0.84,at=(-0.38,0,0)) | add(cyl(0.014,0.44,z0=0.84,at=(0.38,0,0))) !steel Rock
+_cy = cyl(0.10,0.50,segs=40,z0=0.24) | add(cyl(0.12,0.03,segs=40,z0=0.73))
+cylinders = _cy | move(-0.36,0,0) | add(_cy | move(0.36,0,0)) !bronze Static
+
+== tree_tap
+stake = box(0.045,0.045,0.80,z0=-0.10) | move(0.25,0,0) !timber Static
+spout = cyl(0.014,0.20,axis=x,at=(0.24,0,0.92)) | add(box(0.09,0.05,0.008) | rot(0,10,0) | move(0.33,0,0.90)) | add(cyl(0.028,0.02,axis=x,at=(0.235,0,0.92))) !copper Static
+hook = arc_tube(center=(0.34,0,0.84),rx=0.085,rz=0.05,start=0,end=180,r=0.005) !steel Static
+cup = revolve([(0.0,0.0),(0.055,0.0),(0.085,0.13),(0.077,0.13),(0.050,0.010),(0.0,0.010)],segs=32) | move(0.34,0,0.71) !copper Fit
+cords = pipe(0.245,0.225,0.03,segs=40) | move(0,0,0.80) | add(pipe(0.245,0.225,0.03,segs=40) | move(0,0,0.60)) !rope Static
+
+# ---------------------------------------------------------------- steam lines
+== steam_pipe
+%spipe
+lag = _sa | add(_sa | mirror(x)) !cloth Static
+rings = _sf | add(_sf | mirror(x)) | add(_sb) | add(_sb | mirror(x)) | add(_sb | move(-0.34,0,0)) !bronze Static
+stand = _st !iron_cast Static
+
+== steam_elbow
+%spipe
+_e = _sa | cut(box(0.2,0.3,0.3) | move(0.03,0,0.30))
+lag = _e | rot(0,0,180) | add(_e | rot(0,0,-90)) | add(cyl(0.068,0.14,segs=32,axis=x,at=(-0.05,0,0.30)) | add(cyl(0.068,0.14,segs=32,axis=y,at=(0,-0.05,0.30))) | add(sphere(0.072) | move(0,0,0.30))) !cloth Static
+rings = _sf | add(_sb) | rot(0,0,180) | add(_sf | add(_sb) | rot(0,0,-90)) !bronze Static
+stand = _st !iron_cast Static
+
+== steam_junction
+%spipe
+lag = _sa | add(_sa | rot(0,0,90)) | add(_sa | rot(0,0,180)) | add(_sa | rot(0,0,270)) !cloth Static
+_r = _sf | add(_sb)
+rings = _r | add(_r | rot(0,0,90)) | add(_r | rot(0,0,180)) | add(_r | rot(0,0,270)) !bronze Static
+body = sphere(0.12) | move(0,0,0.30) | add(cyl(0.05,0.15,segs=6,z0=0.33)) !iron_cast Static
+stand = _st !iron_cast Static
+
+== steam_valve
+%spipe
+lag = _sa | add(_sa | mirror(x)) !cloth Static
+rings = _sf | add(_sf | mirror(x)) | add(_sb) | add(_sb | mirror(x)) !bronze Static
+body = cyl(0.10,0.20,segs=40,axis=x,at=(0,0,0.30)) | add(cyl(0.055,0.20,segs=32,z0=0.32)) | add(cyl(0.075,0.02,segs=8,z0=0.44)) !iron_cast Static
+stem = cyl(0.014,0.14,z0=0.50) !steel Static
+wheel = torus(0.11,0.013) | add(box(0.20,0.02,0.012)) | add(box(0.02,0.20,0.012)) | move(0,0,0.62) !paint_ochre Lever
+stand = _st !iron_cast Static
+
+== steam_relief
+%spipe
+lag = _sa | add(_sa | mirror(x)) !cloth Static
+rings = _sf | add(_sf | mirror(x)) | add(_sb) | add(_sb | mirror(x)) !bronze Static
+body = cyl(0.10,0.18,segs=40,axis=x,at=(0,0,0.30)) | add(cyl(0.05,0.18,segs=32,z0=0.34)) | add(cyl(0.075,0.04,segs=32,z0=0.52)) !iron_cast Static
+_c = [torus(0.045,0.007) | move(0,0,0.575+0.022*i) for i in range(6)]
+spring = _c | add(cyl(0.012,0.18,z0=0.55)) !steel Static
+cap = cyl(0.065,0.025,segs=32,z0=0.70) | bevel(top_rim,0.006) !paint_ochre Static
+spout = tube([(0,0,0.53),(0,-0.10,0.55),(0,-0.17,0.62),(0,-0.18,0.72)],r=0.028) !copper Static
+stand = _st !iron_cast Static
+
+== steam_gauge
+%spipe
+lag = _sa | add(_sa | mirror(x)) !cloth Static
+rings = _sf | add(_sf | mirror(x)) | add(_sb) | add(_sb | mirror(x)) !bronze Static
+body = cyl(0.09,0.12,segs=40,axis=x,at=(0,0,0.30)) | add(cyl(0.022,0.36,z0=0.34)) !iron_cast Static
+dial = cyl(0.13,0.05,segs=56,axis=y,at=(0,0,0.78)) | bevel(outer_rim,0.01) !bronze Static
+face = cyl(0.112,0.056,segs=56,axis=y,at=(0,0,0.78)) !ceramic Static
+_tk = box(0.006,0.060,0.018) | move(0,0,0.095)
+ticks = [_tk | rot(0,-120+i*30,0) | move(0,0,0.78) for i in range(9)] !rubber Static
+needle = box(0.010,0.064,0.095) | move(0,0,0.82) !paint_ochre Needle
+stand = _st !iron_cast Static
+
+== steam_buffer
+%skid
+drum = cyl(0.29,0.76,segs=56,axis=x,at=(0,0,0.42)) | bevel(outer_rim,0.05,segs=3) !iron_cast Static
+bands = pipe(0.302,0.285,0.05,segs=56) | rot(0,90,0) | move(-0.24,0,0.42) | add(pipe(0.302,0.285,0.05,segs=56) | rot(0,90,0) | move(0.24,0,0.42)) !bronze Static
+saddle = box(0.07,0.50,0.14,z0=0.07) | move(-0.24,0,0) | add(box(0.07,0.50,0.14,z0=0.07) | move(0.24,0,0)) !timber Static
+top = cyl(0.05,0.10,z0=0.69) | add(cyl(0.075,0.02,segs=8,z0=0.78)) !copper Static
+rivets = [sphere(0.010) | move(0,0,0.302) | rot(i*24,0,0) | move(0.0,0,0.42) for i in range(15)] !steel Static
+
+== steam_exhaust
+%spipe
+lag = _sa | add(_sa | rot(0,0,90)) | add(_sa | rot(0,0,180)) | add(_sa | rot(0,0,270)) !cloth Static
+_r = _sf | add(_sb)
+rings = _r | add(_r | rot(0,0,90)) | add(_r | rot(0,0,180)) | add(_r | rot(0,0,270)) !bronze Static
+riser = cyl(0.07,0.80,segs=32,z0=0.30) | add(cone(0.07,0.13,0.14) | move(0,0,1.16)) | cut(cyl(0.05,0.6,z0=0.9)) !copper Static
+hood = cone(0.16,0.02,0.09) | move(0,0,1.34) | add(cyl(0.008,0.14,z0=1.20,at=(0.11,0,0))) | add(cyl(0.008,0.14,z0=1.20,at=(-0.11,0,0))) !iron_cast Static
+lever = box(0.22,0.028,0.018) | move(0.10,0,0.62) | add(cyl(0.05,0.05,segs=32,axis=y,at=(0,0,0.62))) !paint_ochre Lever
+stand = _st !iron_cast Static
+
+# ---------------------------------------------------------------- steam at work
+== steam_crank
+%flange
+%lamp
+%skid
+shaft = cyl(0.03,0.80,axis=x,at=(0.10,0,AX)) | add(_flange) | add(cyl(0.17,0.05,segs=56,axis=x,at=(-0.10,0,AX))) !steel Spin_Main
+pin = cyl(0.022,0.08,axis=x,at=(-0.16,0.075,AX)) !bronze Spin_Main
+wheel = pipe(0.30,0.235,0.07,segs=64) | rot(0,90,0) | add([box(0.03,0.035,0.24,z0=0.03) | rot(i*72,0,0) for i in range(5)]) | add(cyl(0.05,0.09,axis=x)) | move(0.16,0,AX) !iron_cast Spin_Main
+mark = box(0.074,0.04,0.012) | move(0.16,0,AX+0.296) !paint_ochre Spin_Main
+_b = box(0.07,0.16,0.42,z0=0.08) | add(cyl(0.062,0.07,segs=40,axis=x,at=(0,0,AX))) | cut(cyl(0.0315,0.3,axis=x,at=(0,0,AX)))
+bearings = _b | move(0.32,0,0) | add(_b | move(0.02,0,0)) !paint_green Static
+column = box(0.10,0.05,1.0,z0=0.08) | move(-0.22,0.20,0) | add(box(0.10,0.05,1.0,z0=0.08) | move(-0.22,-0.20,0)) | add(box(0.20,0.46,0.04,z0=1.02) | move(-0.22,0,0)) !paint_green Static
+cylinder = cyl(0.115,0.34,segs=48,z0=1.06,at=(-0.22,0,0)) | add(cyl(0.14,0.03,segs=48,z0=1.06,at=(-0.22,0,0))) | add(cyl(0.14,0.03,segs=48,z0=1.39,at=(-0.22,0,0))) !iron_cast Static
+lagging = pipe(0.128,0.114,0.24,segs=48) | move(-0.22,0,1.23) !cloth Static
+feed = tube([(-0.22,0.12,1.30),(-0.24,0.30,1.26),(-0.34,0.36,0.90),(-0.34,0.30,0.40),(-0.30,0.0,0.30)],r=0.026) !copper Static
+rod = cyl(0.018,0.42,z0=0.76,at=(-0.22,0,0)) | add(box(0.09,0.32,0.05) | move(-0.22,0,0.78)) | add(box(0.035,0.05,0.27) | move(-0.18,0.04,0.64)) !steel Rock
+
+== steam_engine
+%flange
+%lamp
+_sk = box(1.92,0.13,0.12,z0=0) | bevel(all,0.01)
+bed = _sk | move(-0.5,0.33,0) | add(_sk | move(-0.5,-0.33,0)) | add([box(0.12,0.76,0.08,z0=0.03) | move(-1.35+0.56*i,0,0) for i in range(4)]) !timber Static
+shaft = cyl(0.036,1.78,axis=x,at=(-0.39,0,AX)) | add(_flange) | add(cyl(0.14,0.05,segs=48,axis=x,at=(-0.62,0,AX))) | add(cyl(0.14,0.05,segs=48,axis=x,at=(-1.12,0,AX))) !steel Spin_Main
+wheel = pipe(0.45,0.36,0.12,segs=80) | rot(0,90,0) | bevel(outer_rim,0.008) | add([box(0.04,0.05,0.34,z0=0.05) | rot(i*60,0,0) for i in range(6)]) | add(cyl(0.09,0.15,segs=40,axis=x)) | move(0.04,0,AX+0.02) !iron_cast Spin_Main
+mark = box(0.124,0.05,0.012) | move(0.04,0,AX+0.466) !paint_ochre Spin_Main
+_b = box(0.09,0.20,0.40,z0=0.10) | add(cyl(0.072,0.09,segs=40,axis=x,at=(0,0,AX))) | cut(cyl(0.038,0.3,axis=x,at=(0,0,AX)))
+bearings = _b | move(0.28,0,0) | add(_b | move(-0.36,0,0)) | add(_b | move(-1.32,0,0)) | add(_b | move(-0.87,0,0)) !paint_green Static
+_f = box(0.09,0.05,0.98,z0=0.10)
+frame = _f | move(-0.72,0.22,0) | add(_f | move(-0.72,-0.22,0)) | add(_f | move(-1.02,0.22,0)) | add(_f | move(-1.02,-0.22,0)) | add(box(0.62,0.50,0.05,z0=1.04) | move(-0.87,0,0)) !paint_green Static
+_c = cyl(0.125,0.36,segs=48,z0=1.08) | add(cyl(0.15,0.03,segs=48,z0=1.08)) | add(cyl(0.15,0.03,segs=48,z0=1.42))
+cylinders = _c | move(-0.70,0,0) | add(_c | move(-1.04,0,0)) !iron_cast Static
+lagging = pipe(0.138,0.124,0.25,segs=48) | move(-0.70,0,1.26) | add(pipe(0.138,0.124,0.25,segs=48) | move(-1.04,0,1.26)) !cloth Static
+chest = box(0.44,0.12,0.18) | bevel(all,0.012) | move(-0.87,0.19,1.24) | add(tube([(-0.87,0.24,1.16),(-0.87,0.37,0.90),(-0.87,0.38,0.40),(-0.87,0.30,0.30)],r=0.04)) !copper Static
+_r = cyl(0.02,0.40,z0=0.76) | add(box(0.08,0.36,0.05) | move(0,0,0.78)) | add(box(0.04,0.05,0.26) | move(0,0.05,0.65))
+rods = _r | move(-0.70,0,0) | add(_r | move(-1.04,0,0)) !steel Rock
+governor = cyl(0.014,0.34,z0=1.09,at=(-0.45,0,0)) | add(sphere(0.045) | move(-0.45,0.10,1.34)) | add(sphere(0.045) | move(-0.45,-0.10,1.34)) | add(cyl(0.008,0.18,axis=y,at=(-0.45,0,1.34))) !bronze Static
+
+== steam_assembler
+%lamp
+bed = box(1.90,0.16,0.12,z0=0) | bevel(all,0.01) | move(-0.5,0.30,0) | add(box(1.90,0.16,0.12,z0=0) | bevel(all,0.01) | move(-0.5,-1.30,0)) | add(box(0.16,1.80,0.09,z0=0.02) | move(-1.30,-0.5,0)) | add(box(0.16,1.80,0.09,z0=0.02) | move(0.30,-0.5,0)) !timber Static
+table = box(1.60,1.50,0.05,z0=0.62) | bevel(all,0.008) | move(-0.5,-0.5,0) !iron_cast Static
+_l = box(0.10,0.10,0.54,z0=0.09)
+legs = _l | move(-1.20,0.16,0) | add(_l | move(0.20,0.16,0)) | add(_l | move(-1.20,-1.16,0)) | add(_l | move(0.20,-1.16,0)) | add(box(1.36,0.05,0.10,z0=0.50) | move(-0.5,0.16,0)) | add(box(1.36,0.05,0.10,z0=0.50) | move(-0.5,-1.16,0)) !paint_green Static
+_p = box(0.10,0.10,0.92,z0=0.66)
+gantry = _p | move(-1.16,-0.10,0) | add(_p | move(0.16,-0.10,0)) | add(_p | move(-1.16,-0.90,0)) | add(_p | move(0.16,-0.90,0)) | add(box(1.44,0.12,0.10,z0=1.56) | move(-0.5,-0.10,0)) | add(box(1.44,0.12,0.10,z0=1.56) | move(-0.5,-0.90,0)) | add(box(0.24,0.92,0.08,z0=1.58) | move(-0.5,-0.5,0)) !paint_green Static
+cylinder = cyl(0.14,0.36,segs=48,z0=1.64) | add(cyl(0.165,0.03,segs=48,z0=1.64)) | add(cyl(0.165,0.03,segs=48,z0=1.99)) | move(-0.5,-0.5,0) !iron_cast Static
+lagging = pipe(0.154,0.138,0.24,segs=48) | move(-0.5,-0.5,1.83) !cloth Static
+feed = tube([(-0.5,-0.38,1.92),(-0.5,-0.10,1.86),(-0.5,0.16,1.50),(-0.5,0.26,0.70),(-0.5,0.20,0.30)],r=0.034) !copper Static
+ram = cyl(0.035,0.42,z0=1.20) | add(box(0.52,0.30,0.08) | bevel(all,0.01) | move(0,0,1.20)) | add([cyl(0.018,0.12,z0=1.05) | move(-0.18+0.12*i,0,0) for i in range(4)]) | move(-0.5,-0.5,0) !steel Rock
+jig = box(0.62,0.05,0.07,z0=0.67) | move(-0.5,-0.32,0) | add(box(0.62,0.05,0.07,z0=0.67) | move(-0.5,-0.68,0)) | add(cyl(0.05,0.34,segs=32,axis=y,at=(-0.72,-0.5,0.74))) !handle Static
+_h = loft([(0.72,[(-0.09,-0.09),(0.09,-0.09),(0.09,0.09),(-0.09,0.09)]),(1.02,[(-0.20,-0.20),(0.20,-0.20),(0.20,0.20),(-0.20,0.20)])]) | cut(loft([(0.71,[(-0.075,-0.075),(0.075,-0.075),(0.075,0.075),(-0.075,0.075)]),(1.03,[(-0.185,-0.185),(0.185,-0.185),(0.185,0.185),(-0.185,0.185)])]))
+bins = _h | move(-1.02,-0.5,0) | add(_h | move(-0.10,-0.96,0)) !timber Static
+slide = box(0.46,0.44,0.02) | rot(0,24,0) | move(0.28,0,0.50) | add(box(0.46,0.02,0.07) | rot(0,24,0) | move(0.28,0.22,0.53)) | add(box(0.46,0.02,0.07) | rot(0,24,0) | move(0.28,-0.22,0.53)) !iron_cast Static
+plate = box(0.30,0.012,0.12) | move(-0.5,-1.215,0.56) !bronze Static
+
+== steam_inserter
+%skid
+base = cyl(0.23,0.14,segs=48,z0=0.08) | bevel(top_rim,0.01) | add(cyl(0.15,0.36,segs=40,z0=0.20)) !paint_green Static
+ring = pipe(0.20,0.14,0.05,segs=48) | move(0,0,0.585) | add(cyl(0.05,0.18,z0=0.52)) !bronze Static
+cyl_ = cyl(0.07,0.32,segs=32,z0=0.12,at=(-0.30,0.26,0)) | add(tube([(-0.30,0.26,0.44),(-0.26,0.20,0.54),(-0.14,0.09,0.54)],r=0.022)) !copper Static
+turret = box(0.22,0.20,0.12) | bevel(all,0.015) | move(0,0,0.70) | add(cyl(0.06,0.22,segs=32,axis=y,at=(0,0,0.74))) !iron_cast Boom
+arm = box(0.94,0.07,0.07) | bevel(all,0.008) | move(0.50,0,0.76) | add(box(0.94,0.03,0.05) | move(0.50,0,0.83)) !paint_ochre Arm
+wrist = cyl(0.045,0.12,segs=24,z0=0.70) | add(cyl(0.018,0.20,z0=0.52)) !steel Grip
+_fg = box(0.024,0.05,0.13) | rot(0,-12,0) | move(0.055,0,0.47)
+fingers = _fg | add(_fg | mirror(x)) | add(box(0.12,0.06,0.03) | move(0,0,0.535)) !iron_cast Grip
+
+# ---------------------------------------------------------------- pilot current
+%% coilbox
+_cb = pipe(0.10,0.055,0.06,segs=32)
+== small_dynamo
+%lamp
+%skid
+%flange
+shaft = cyl(0.03,0.76,axis=x,at=(-0.12,0,AX)) | add(_flange | mirror(x)) !steel Spin_Main
+rotor = cyl(0.10,0.24,segs=40,axis=x,at=(0.0,0,AX)) | cut([box(0.3,0.02,0.05) | move(0,0,0.10) | rot(i*45,0,0) | move(0,0,AX) for i in range(8)]) | add(cyl(0.055,0.10,segs=24,axis=x,at=(0.19,0,AX))) !copper Spin_Main
+mark = box(0.08,0.016,0.008) | move(-0.40,0,AX+0.034) !paint_ochre Spin_Main
+yoke = pipe(0.29,0.235,0.30,segs=56) | rot(0,90,0) | move(0,0,AX) | cut(box(0.40,0.30,0.16) | move(0,-0.05,AX+0.27)) !paint_green Static
+_k = pipe(0.105,0.05,0.09,segs=32) | move(0,0,0.165)
+coils = _k | add(_k | rot(90,0,0)) | add(_k | rot(-90,0,0)) | add(_k | rot(180,0,0)) | scale(1.15,1,1) | move(0,0,AX) !copper Static
+feet = box(0.26,0.52,0.12,z0=0.08) | bevel(all,0.01) !iron_cast Static
+_b = box(0.06,0.16,0.42,z0=0.08) | add(cyl(0.06,0.06,segs=40,axis=x,at=(0,0,AX))) | cut(cyl(0.0315,0.3,axis=x,at=(0,0,AX)))
+bearings = _b | move(-0.32,0,0) | add(_b | move(0.28,0,0)) !iron_cast Static
+brushes = box(0.05,0.03,0.09) | move(0.19,0.075,AX) | add(box(0.05,0.03,0.09) | move(0.19,-0.075,AX)) !rubber Static
+%terminal
+block = box(0.16,0.10,0.05) | move(0.06,0.0,AX+0.32) !timber Static
+posts = _ins | move(0.01,0,AX+0.345) | add(_ins | move(0.11,0,AX+0.345)) !ceramic Static
+
+== small_motor
+%lamp
+%skid
+%flange
+%stub
+body = cyl(0.22,0.38,segs=56,axis=x,at=(-0.10,0,AX)) | bevel(outer_rim,0.03,segs=2) !paint_green Static
+fins = [box(0.34,0.012,0.05) | move(-0.10,0,0.235) | rot(i*20,0,0) | move(0,0,AX) for i in range(18)] !paint_green Static
+nose = cyl(0.08,0.08,segs=40,axis=x,at=(0.13,0,AX)) | add(cyl(0.10,0.05,segs=40,axis=x,at=(-0.31,0,AX))) !iron_cast Static
+coil = pipe(0.18,0.10,0.04,segs=40) | rot(0,90,0) | move(0.105,0,AX) !copper Static
+feet = box(0.30,0.40,0.22,z0=0.08) | move(-0.10,0,0) | bevel(all,0.01) !iron_cast Static
+%terminal
+block = box(0.16,0.10,0.05) | move(-0.10,0,AX+0.26) !timber Static
+posts = _ins | move(-0.15,0,AX+0.285) | add(_ins | move(-0.05,0,AX+0.285)) !ceramic Static
+
+== steam_converter
+%lamp
+%terminal
+_sk = box(2.90,0.13,0.12,z0=0) | bevel(all,0.01)
+bed = _sk | move(-1.0,0.33,0) | add(_sk | move(-1.0,-0.33,0)) | add([box(0.12,0.76,0.08,z0=0.03) | move(-2.30+0.65*i,0,0) for i in range(5)]) !timber Static
+shaft = cyl(0.036,2.30,axis=x,at=(-1.05,0,AX)) | add(cyl(0.14,0.05,segs=48,axis=x,at=(-1.62,0,AX))) | add(cyl(0.14,0.05,segs=48,axis=x,at=(-2.08,0,AX))) !steel Spin_Main
+wheel = pipe(0.45,0.36,0.12,segs=80) | rot(0,90,0) | bevel(outer_rim,0.008) | add([box(0.04,0.05,0.34,z0=0.05) | rot(i*60,0,0) for i in range(6)]) | add(cyl(0.09,0.15,segs=40,axis=x)) | move(-1.02,0,AX+0.02) !iron_cast Spin_Main
+mark = box(0.124,0.05,0.012) | move(-1.02,0,AX+0.466) !paint_ochre Spin_Main
+_c = cyl(0.125,0.36,segs=48,z0=1.08) | add(cyl(0.15,0.03,segs=48,z0=1.08)) | add(cyl(0.15,0.03,segs=48,z0=1.42))
+cylinders = _c | move(-1.70,0,0) | add(_c | move(-2.04,0,0)) !iron_cast Static
+lagging = pipe(0.138,0.124,0.25,segs=48) | move(-1.70,0,1.26) | add(pipe(0.138,0.124,0.25,segs=48) | move(-2.04,0,1.26)) !cloth Static
+_f = box(0.09,0.05,0.98,z0=0.10)
+frame = _f | move(-1.72,0.22,0) | add(_f | move(-1.72,-0.22,0)) | add(_f | move(-2.02,0.22,0)) | add(_f | move(-2.02,-0.22,0)) | add(box(0.62,0.50,0.05,z0=1.04) | move(-1.87,0,0)) !paint_green Static
+feed = tube([(-1.87,0.12,1.24),(-1.87,0.34,1.0),(-1.87,0.38,0.40),(-1.87,0.30,0.30)],r=0.04) !copper Static
+_r = cyl(0.02,0.40,z0=0.76) | add(box(0.08,0.36,0.05) | move(0,0,0.78))
+rods = _r | move(-1.70,0,0) | add(_r | move(-2.04,0,0)) !steel Rock
+yoke = pipe(0.33,0.26,0.42,segs=56) | rot(0,90,0) | move(-0.10,0,AX) !paint_green Static
+_k = pipe(0.11,0.055,0.10,segs=32) | move(0,0,0.19)
+coils = _k | add(_k | rot(90,0,0)) | add(_k | rot(-90,0,0)) | add(_k | rot(180,0,0)) | scale(1.6,1,1) | move(-0.10,0,AX) !copper Static
+_b = box(0.09,0.20,0.40,z0=0.10) | add(cyl(0.072,0.09,segs=40,axis=x,at=(0,0,AX)))
+bearings = _b | move(0.24,0,0) | add(_b | move(-0.62,0,0)) | add(_b | move(-1.36,0,0)) | add(_b | move(-2.30,0,0)) !iron_cast Static
+block = box(0.20,0.12,0.06) | move(-0.10,0,AX+0.36) !timber Static
+posts = _ins | move(-0.16,0,AX+0.39) | add(_ins | move(-0.04,0,AX+0.39)) !ceramic Static
+
+== power_pole
+%terminal
+pole = cyl(0.065,2.45,segs=16,z0=0) | add(box(0.10,0.80,0.09) | bevel(all,0.008) | move(0.05,0,2.18)) | add(box(0.05,0.05,0.42) | rot(38,0,0) | move(0.05,0.17,2.03)) | add(box(0.05,0.05,0.42) | rot(-38,0,0) | move(0.05,-0.17,2.03)) !timber Static
+foot = [box(0.16,0.13,0.12) | bevel(all,0.02) | move(0.13,0,0.05) | rot(0,0,i*72) for i in range(5)] !stone Static
+cups = _ins | scale(1.5,1.5,1.7) | move(0.05,0.32,2.225) | add(_ins | scale(1.5,1.5,1.7) | move(0.05,-0.32,2.225)) !ceramic Static
+strap = pipe(0.075,0.062,0.05,segs=24) | move(0,0,2.18) !iron_cast Static
+
+== wall_terminal
+%terminal
+post = box(0.09,0.09,0.86,z0=0) | add(box(0.30,0.30,0.05,z0=0)) !timber Static
+board = box(0.05,0.30,0.26) | bevel(all,0.006) | move(0,0,0.90) !handle Static
+pins = _ins | rot(0,90,0) | move(0.025,0.08,0.90) | add(_ins | rot(0,90,0) | move(0.025,-0.08,0.90)) !ceramic Static
+bars = box(0.012,0.022,0.18) | move(0.075,0.08,0.90) | add(box(0.012,0.022,0.18) | move(0.075,-0.08,0.90)) !copper Static
+
+== dc_switch
+%terminal
+post = box(0.09,0.09,0.86,z0=0) | add(box(0.30,0.30,0.05,z0=0)) !timber Static
+board = box(0.05,0.34,0.40) | bevel(all,0.006) | move(0,0,0.92) !handle Static
+jaws = box(0.05,0.03,0.05) | move(0.05,0.08,1.02) | add(box(0.05,0.03,0.05) | move(0.05,-0.08,1.02)) | add(box(0.05,0.03,0.05) | move(0.05,0.08,0.80)) | add(box(0.05,0.03,0.05) | move(0.05,-0.08,0.80)) !copper Static
+lever = box(0.012,0.022,0.25) | move(0.06,0.08,0.92) | add(box(0.012,0.022,0.25) | move(0.06,-0.08,0.92)) | add(box(0.022,0.20,0.022) | move(0.06,0,1.05)) | add(cyl(0.018,0.12,axis=x,at=(0.12,0,1.05))) !paint_ochre Lever
+
+== fuse_module
+%terminal
+post = box(0.09,0.09,0.86,z0=0) | add(box(0.30,0.30,0.05,z0=0)) !timber Static
+board = box(0.05,0.30,0.34) | bevel(all,0.006) | move(0,0,0.92) !handle Static
+_f = cyl(0.030,0.16,segs=24) | move(0.065,0,0.92)
+fuses = _f | move(0,0.08,0) | add(_f | move(0,-0.08,0)) !ceramic Static
+_c = cyl(0.034,0.03,segs=24)
+caps = [_c | move(0.065,0.08*(1-2*(i%2)),0.83+0.18*int(i/2)) for i in range(4)] !copper Static
+flag = box(0.012,0.08,0.05) | move(0.09,0,1.06) !paint_ochre Lever
+
+== electric_meter
+%terminal
+post = box(0.09,0.09,0.80,z0=0) | add(box(0.30,0.30,0.05,z0=0)) !timber Static
+case = box(0.13,0.36,0.32) | bevel(all,0.02) | move(0,0,0.94) !paint_green Static
+dial = cyl(0.12,0.03,segs=48,axis=x,at=(0.07,0,0.96)) | bevel(outer_rim,0.006) !bronze Static
+face = cyl(0.105,0.034,segs=48,axis=x,at=(0.07,0,0.96)) !ceramic Static
+needle = box(0.040,0.008,0.085) | move(0.07,0,0.995) !paint_ochre Needle
+pins = _ins | move(0,0.10,1.10) | add(_ins | move(0,-0.10,1.10)) !ceramic Static
+
+== electric_lamp
+%terminal
+post = cyl(0.045,1.90,segs=16,z0=0) | add(cyl(0.16,0.05,segs=32,z0=0)) !timber Static
+arm = tube([(0,0,1.86),(0.06,0,2.02),(0.20,0,2.08),(0.32,0,2.00)],r=0.018) !iron_cast Static
+shade = cone(0.17,0.05,0.12) | cut(cone(0.16,0.04,0.115) | move(0,0,-0.008)) | move(0.32,0,1.88) !paint_green Static
+pins = _ins | move(0,0.05,1.88) | add(_ins | move(0,-0.05,1.88)) !ceramic Static
+bulb = sphere(0.055) | scale(1,1,1.25) | move(0.32,0,1.86) !ceramic Static
+glow = sphere(0.062) | scale(1,1,1.25) | move(0.32,0,1.86) !glow_lamp Glow
+
+# ---------------------------------------------------------------- others
+== custom_drive
+%skid
+%flange
+shaft_in = cyl(0.03,0.46,axis=x,at=(-0.27,0,AX)) | add(_flange | mirror(x)) !steel Spin_In
+shaft_out = cyl(0.03,0.46,axis=x,at=(0.27,0,AX)) | add(_flange) !steel Spin_Out
+key_in = box(0.05,0.016,0.008) | move(-0.42,0,AX+0.034) !paint_ochre Spin_In
+key_out = box(0.05,0.016,0.008) | move(0.42,0,AX+0.034) !paint_ochre Spin_Out
+_p = box(0.05,0.62,0.05)
+frame = [_p | move(-0.32+0.64*(i%2),0,0.09+0.78*int(i/2)) for i in range(4)] | add([box(0.05,0.05,0.80,z0=0.08) | move(-0.32+0.64*(i%2),0.29-0.58*int(i/2),0) for i in range(4)]) | add([box(0.66,0.04,0.04) | move(0,0.29-0.58*(i%2),0.12+0.76*int(i/2)) for i in range(4)]) !timber Static
+_b = box(0.06,0.60,0.07,z0=0.465) | add(cyl(0.06,0.08,segs=40,axis=x,at=(0,0,AX))) | cut(cyl(0.0315,0.3,axis=x,at=(0,0,AX)))
+bearings = _b | move(-0.32,0,0) | add(_b | move(0.32,0,0)) !paint_green Static
+
+== research_workbench
+_lg = box(0.09,0.09,0.80,z0=0) | bevel(vertical,0.008)
+legs = _lg | move(-0.42,0.34,0) | add(_lg | move(0.42,0.34,0)) | add(_lg | move(-0.42,-0.34,0)) | add(_lg | move(0.42,-0.34,0)) | add(box(0.82,0.05,0.10,z0=0.62) | move(0,0.34,0)) | add(box(0.82,0.05,0.10,z0=0.62) | move(0,-0.34,0)) !timber Static
+top = box(0.98,0.80,0.05,z0=0.80) | bevel(all,0.008) !handle Static
+easel = box(0.70,0.50,0.02) | rot(28,0,0) | move(-0.05,0.02,0.99) | add(box(0.04,0.04,0.22,z0=0.85) | move(-0.30,0.24,0)) | add(box(0.04,0.04,0.22,z0=0.85) | move(0.20,0.24,0)) !timber Static
+sheet = box(0.60,0.40,0.004) | rot(28,0,0) | move(-0.05,0.015,1.004) !cloth Static
+_ln = box(0.42,0.006,0.003)
+lines = _ln | move(0,0.10,0) | add(_ln | move(0,-0.08,0)) | add(box(0.006,0.26,0.003) | move(-0.15,0,0)) | add(torus(0.07,0.003) | move(0.08,0.01,0)) | rot(28,0,0) | move(-0.05,0.013,1.008) !rubber Static
+rack = box(0.94,0.06,0.03,z0=1.36) | move(0,0.36,0) | add(box(0.04,0.04,0.56,z0=0.84) | move(-0.44,0.36,0)) | add(box(0.04,0.04,0.56,z0=0.84) | move(0.44,0.36,0)) !timber Static
+rolls = [cyl(0.028,0.30,segs=20,axis=x) | move(-0.26+0.10*i,0.36,1.42) for i in range(6)] !cloth Static
+gear_ = gear(16,m=0.011,h=0.03,bore=0.02) | move(0.38,-0.20,0.87) !bronze Static
+pot = cyl(0.035,0.08,segs=24,z0=0.85,at=(0.40,0.12,0)) !clay Static
+sticks = [cyl(0.005,0.15,z0=0.86) | rot(8,i*5-10,0) | move(0.40+0.008*i,0.13,0) for i in range(4)] !rubber Static
+
+== gable_wall
+face = extrude2d([(-0.5,0),(0.5,0),(0.5,0.5)],-0.018,0.018) | rot(90,0,90) | move(0.455,0,0) !timber Slope
+sill = box(0.05,1.0,0.06,z0=0.0) | move(0.41,0,0) !timber Slope
+fill = box(0.036,1.0,1.0,z0=0) | move(0.455,0,0) !timber Fill
+
+== upper_floor_mount
+plates = box(0.96,0.16,0.06,z0=0) | bevel(all,0.006) | move(0,0.30,0) | add(box(0.96,0.16,0.06,z0=0) | bevel(all,0.006) | move(0,-0.30,0)) !timber Static
+irons = box(0.10,0.90,0.024,z0=0.055) | move(-0.34,0,0) | add(box(0.10,0.90,0.024,z0=0.055) | move(0.34,0,0)) !iron_cast Static
+bolts = [cyl(0.016,0.02,segs=6,z0=0.078) | move(-0.34+0.68*(i%2),0.36-0.72*int(i/2),0) for i in range(4)] !steel Static

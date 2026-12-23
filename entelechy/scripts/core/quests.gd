@@ -1,9 +1,10 @@
 class_name Quests
 extends RefCounted
-## The roadmap: Era I has seven stages, each with goals that are checked against what the player
+## The roadmap: Era I has seven stages, the bridge to steam (Era 1.5) six phases, each with goals that are checked against what the player
 ## really did (GameSession.stats) and what the machines really do (MechSim). Finishing a stage
 ## unlocks the machines of the next. Creative worlds have everything unlocked and no goals.
-## Eras II to V are announced, not playable, in this version.
+## What a phase's own experiment needs is unlocked by the phase before it or by itself, never later.
+## Each phase ends with a record at the research desk. Eras II to V are announced, not playable.
 
 ## goal: [id, text, stat or "live", needed amount]
 const TIERS: Array[Dictionary] = [
@@ -52,14 +53,88 @@ const TIERS: Array[Dictionary] = [
 			["copper", "Hammer 10 copper plates by machine", "worked:trip_hammer", 10],
 			["assemble", "Let an assembler make 20 parts", "worked:assembler", 20],
 			["used", "Build 6 pieces of what the assembler made", "placed_assembled", 6]]},
+	{"name": "Phase A: Mechanical maturity", "unlocks": ["research_workbench", "prepared_fibre_sheet", "charcoal_mark", "blueprint_sheet", "custom_drive", "gable_wall", "inclined_conveyor", "upper_floor_mount", "port_adapter"],
+		"why": "Know the limits of what you have before you leave it: one source, more and more load.",
+		"goals": [
+			["bench3", "Load test: let 3 machines work on one line at the same time", "live", 1],
+			["desk", "Build a research desk", "placed:research_workbench", 1],
+			["record", "Write the result down at the research desk (1 blueprint sheet and a marking stick)", "research:8", 1]]},
+	{"name": "Phase B: Controlled heat", "unlocks": ["charcoal_kiln", "charcoal", "brick_kiln", "fired_brick", "refractory_brick", "ceramic_insulator", "crucible", "stone_furnace", "refined_copper", "refined_iron",
+		"metal_mould", "iron_plate", "iron_rod", "iron_gear", "iron_fastener_pack", "heat_insulation", "metal_seal", "metal_tube", "metal_cylinder", "piston_assembly", "crankshaft_assembly"],
+		"why": "Fire does what no hammer can. Clay, sand, coal, iron and copper lie open in coloured patches.",
+		"goals": [
+			["clay", "Dig 12 clay from an open patch", "gathered:clay", 12],
+			["brick", "Fire 4 bricks in a brick kiln", "made:fired_brick", 4],
+			["char", "Make 4 charcoal in a charcoal kiln", "made:charcoal", 4],
+			["iron", "Refine 4 iron in a stone furnace", "made:refined_iron", 4],
+			["record", "Record it at the research desk", "research:9", 1]]},
+	{"name": "Phase C: Fluids and conductors", "unlocks": ["empty_bucket", "fill_funnel", "water_tank", "collection_cup", "tree_tap", "rubber_gel", "rubber_sheet", "water_hose", "water_intake", "priming_bulb", "siphon_valve",
+		"hand_water_pump", "beam_water_pump", "water_pipe", "fluid_junction", "water_valve", "manual_shears", "bench_vice", "bench_roller", "wire_draw_die", "wire_drawer", "bench_press", "bench_cutter", "bench_stripper",
+		"bench_winder", "bench_insulation_jig", "copper_strip", "copper_wire", "insulated_cable"],
+		"why": "Water has to be carried, led or pumped. Wire has to be drawn, one length at a time.",
+		"goals": [
+			["bucket", "Fill a bucket at a lake or river", "bucket_filled", 1],
+			["latex", "Tap 6 latex from a latex tree", "made:latex", 6],
+			["wire", "Draw 4 copper wire", "crafted:copper_wire", 4],
+			["cable", "Make 2 insulated cable", "crafted:insulated_cable", 2],
+			["record", "Record it at the research desk", "research:10", 1]]},
+	{"name": "Phase D: Steam conversion", "unlocks": ["boiler", "steam_pipe", "steam_elbow", "steam_junction", "steam_valve", "steam_relief", "steam_buffer", "steam_hose", "steam_gauge", "steam_exhaust", "steam_crank"],
+		"why": "Fuel and water become motion. One boiler gives 2400 W of steam, a steam crank turns a fifth of its share into work.",
+		"goals": [
+			["steam", "Bring a boiler to pressure", "live", 1],
+			["crank", "Take 60 W from a steam crank", "live", 60],
+			["work", "Make 20 pieces with steam power", "made_by_steam", 20],
+			["record", "Record it at the research desk", "research:11", 1]]},
+	{"name": "Phase E: Pilot current", "unlocks": ["steam_engine", "coil", "magnet_core", "permanent_magnet", "generator_rotor", "generator_stator", "commutator", "brush_assembly", "terminal_block", "small_dynamo", "steam_converter",
+		"power_pole", "wall_terminal", "dc_switch", "fuse_module", "electric_meter", "small_motor", "electric_lamp"],
+		"why": "A dynamo lends the shaft long arms. It is small and it can be overloaded.",
+		"goals": [
+			["volts", "Light a lamp from a turning dynamo", "live", 1],
+			["watts", "Deliver 100 W to motors and lamps at once", "live", 100],
+			["motor", "Make 10 pieces with a motor", "made_by_current", 10],
+			["record", "Record it at the research desk", "research:12", 1]]},
+	{"name": "Phase F: Sustained automation", "unlocks": ["steam_inserter", "steam_assembler", "assembler_upgrade_kit"],
+		"why": "The steam line now feeds itself with parts. Cable is the first product that nobody touches.",
+		"goals": [
+			["arm", "Let steam inserters move 30 items", "arm_moves", 30],
+			["cable", "Let a steam assembler make 20 insulated cable", "assembled:insulated_cable", 20],
+			["store", "Let the line put 200 products into crates by itself", "stored_auto", 200],
+			["record", "Record it at the research desk", "research:13", 1]]},
 ]
+## The last stage of Era I; what follows is the bridge.
+const ERA_ONE: int = 7
 
 const ERAS: Array[Dictionary] = [
 	{"name": "Era I: Mechanical industry", "text": "Rotation, gears, water power and the first automatic line."},
+	{"name": "Era 1.5: Steambridge", "text": "Fire, water, steam and the first current, built on the shafts you have."},
 	{"name": "Era II: Thermal age", "text": "Planned for v0.4.0. Not in this version."},
 	{"name": "Era III: Electrical age", "text": "Planned for v0.5.0. Not in this version."},
 	{"name": "Era IV: Electronic and digital age", "text": "Planned for v0.6.0. Not in this version."},
 ]
+
+
+## "Era I, stage 3 of 7" or "Era 1.5, phase A".
+static func place_name(t: int) -> String:
+	if t > TIERS.size():
+		return "Era 1.5 complete"
+	return "Era I, stage %d of %d" % [t, ERA_ONE] if t <= ERA_ONE else "Era 1.5, phase %s" % "ABCDEF"[t - ERA_ONE - 1]
+
+
+## Writes the running phase down at the research desk. {ok, reason}
+static func record(s: GameSession, sim: MechSim) -> Dictionary:
+	var t: int = tier(s)
+	if s.is_creative():
+		return {"ok": false, "reason": "Creative world: everything is known already"}
+	if t <= ERA_ONE or t > TIERS.size():
+		return {"ok": false, "reason": "Finish Era I first" if t <= ERA_ONE else "Every phase is recorded. Era II, the Thermal Age, is available for future expansion."}
+	for g: Dictionary in goals_of(s, t, sim):
+		if not g["done"] and not String(g["key"]).ends_with(".record") and int(g["have"]) < int(g["need"]):
+			return {"ok": false, "reason": "Not proved yet: %s" % g["text"]}
+	if s.inventory.count("charcoal_mark") < 1 or s.inventory.count("blueprint_sheet") < 1:
+		return {"ok": false, "reason": "Needs a blueprint sheet and a marking stick"}
+	s.inventory.spend({"blueprint_sheet": 1})
+	s.count_stat("research:%d" % t, 1)
+	return {"ok": true, "reason": "Recorded: %s" % TIERS[t - 1]["name"]}
 
 
 static func goal_key(tier: int, id: String) -> String:
@@ -74,7 +149,7 @@ static func is_goal(key: String) -> bool:
 	return false
 
 
-## Stage the player works on, 1..TIERS.size(); TIERS.size() + 1 when Era I is complete.
+## Stage the player works on, 1..TIERS.size(); TIERS.size() + 1 when all are complete.
 static func tier(s: GameSession) -> int:
 	for t in TIERS.size():
 		for g: Array in TIERS[t]["goals"]:
@@ -136,7 +211,7 @@ static func update(s: GameSession, sim: MechSim) -> PackedStringArray:
 			s.dirty = true
 			news.append("Goal reached: %s" % g["text"])
 	if tier(s) > t:
-		news.append("Stage %d complete: %s" % [t, TIERS[t - 1]["name"]])
+		news.append("Stage %d complete: %s" % [t, TIERS[t - 1]["name"]] if t <= ERA_ONE else "Stage complete: %s" % TIERS[t - 1]["name"])
 	return news
 
 
@@ -150,12 +225,19 @@ static func _live(id: String, s: GameSession, sim: MechSim) -> int:
 		for k: Vector3i in s.structures:
 			best += int(String(s.structures[k]["kind"]).begins_with("roof"))
 		return best
+	if id == "steam":
+		return int(s.buildings.keys().any(func(c: Vector2i) -> bool: return s.buildings[c]["kind"] == "boiler" and PlantSim.pressure(s.buildings[c]) > 0.5))
+	if id in ["volts", "watts"]:
+		for c: Vector2i in sim.plant.seen:
+			var used: float = float(sim.plant.seen[c].get("used", 0.0))
+			best = best + int(used) if id == "watts" else maxi(best, int(used > 5.0 and s.buildings[c]["kind"] == "electric_lamp"))
+		return best
 	var working: Dictionary = {} # network id -> {cell: kind} of processing machines at work
 	for cell: Vector2i in sim.net.node_of:
 		var kind: String = s.buildings[cell]["kind"]
 		var rpm: float = absf(sim.rpm_of(cell))
 		match id:
-			"turn", "geared", "branch", "both":
+			"turn", "geared", "branch", "both", "bench3":
 				if BuildingDB.is_station(kind) and rpm >= 5.0:
 					working.get_or_add(sim.network_of(cell), {})[cell] = kind
 			"clutch":
@@ -167,9 +249,12 @@ static func _live(id: String, s: GameSession, sim: MechSim) -> int:
 					best = maxi(best, int(sim.readings(cell)["energy"]))
 			"wheel":
 				best = maxi(best, 1 if kind == "waterwheel" else 0)
+			"crank":
+				if kind == "steam_crank":
+					best = maxi(best, int(float(sim.readings(cell)["source"].get("own", 0.0))))
 			"watt":
 				if kind == "waterwheel":
-					best = maxi(best, int(sim.readings(cell)["source"].get("power", 0.0)))
+					best = maxi(best, int(sim.readings(cell)["source"].get("own", 0.0)))
 	for net_id: int in working:
 		var cells: Dictionary = working[net_id]
 		match id:
@@ -181,7 +266,9 @@ static func _live(id: String, s: GameSession, sim: MechSim) -> int:
 						best = 1
 			"branch":
 				best = maxi(best, 1 if cells.size() >= 2 else 0)
+			"bench3":
+				best = maxi(best, 1 if cells.keys().filter(func(c: Vector2i) -> bool: return Processing.can_work(s.crusher_entry(c))).size() >= 3 else 0)
 			"both":
-				if cells.values().has("crusher") and cells.values().has("sawmill") and sim.source_kind(cells.keys()[0]) == "waterwheel":
+				if cells.values().has("crusher") and cells.values().has("sawmill") and sim.source_kinds(cells.keys()[0]).has("waterwheel"):
 					best = 1
 	return best

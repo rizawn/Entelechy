@@ -19,6 +19,7 @@ var tree_radius: int = TREE_RADIUS_DEFAULT
 
 var _levels: Array[Dictionary] = [] # {size, tiles, mat, mask, tex, dirty}
 var _jobs: Dictionary = {} # Vector3i(x, z, level) -> {task, out}
+var _patches: Dictionary = {} # chunk -> its open patch as seen from far away
 var _centre: Vector3i = Vector3i(1 << 30, 0, 0)
 
 
@@ -43,8 +44,11 @@ func setup(cm: ChunkManager) -> void:
 		m.set_shader_parameter("own_cell", float(_levels[i]["mat"].get_shader_parameter("mask_info").x))
 	for c: Vector2i in cm.chunks:
 		_mark(0, c, true)
-	cm.chunk_loaded.connect(func(c: Vector2i) -> void: _mark(0, c, true))
-	cm.chunk_unloaded.connect(func(c: Vector2i) -> void: _mark(0, c, false))
+	for on: bool in [true, false]:
+		(cm.chunk_loaded if on else cm.chunk_unloaded).connect(func(c: Vector2i) -> void:
+			_mark(0, c, on)
+			if is_instance_valid(_patches.get(c)):
+				(_patches[c] as Node3D).visible = not on)
 	cm.resource_exhausted.connect(func(c: Vector2i) -> void:
 		_free_tile(0, Vector2i(floori(c.x / 4.0), floori(c.y / 4.0)))
 		_centre.x = 1 << 30)
@@ -162,8 +166,11 @@ static func compute(key: Vector3i, gen: WorldGen, trees: bool, out: Dictionary) 
 	for cz in per:
 		for cx in per:
 			for r: Dictionary in gen.chunk_resources(Vector2i(key.x * per + cx, key.y * per + cz)):
-				if r["kind"] == "tree":
-					var sp: String = WorldAssets.tree_name(r["pos"])
+				if Deposits.is_patch(r["kind"]):
+					if key.z == 0:
+						(out.get_or_add("patches", {}) as Dictionary).get_or_add(Vector2i(key.x * per + cx, key.y * per + cz), []).append(r)
+				elif r["kind"] in Chunk.TREES:
+					var sp: String = WorldAssets.tree_name(r["pos"]) if r["kind"] == "tree" else "linden_b"
 					if sp != "dead":
 						# Stand on this coarse tile's own surface, not on the exact height.
 						var p: Vector3 = r["pos"]
@@ -191,6 +198,8 @@ func _spawn(key: Vector3i, out: Dictionary) -> void:
 	add_child(mi)
 	(l["tiles"] as Dictionary)[t] = mi
 	_mark(key.z + 1, t, true)
+	for c: Vector2i in out.get("patches", {}):
+		_show_patch(mi, c, out["patches"][c])
 	var by_species: Dictionary = {}
 	for tr: Array in out.get("trees", []):
 		if int(chunks.depleted.get(tr[0], 1)) > 0:
@@ -209,6 +218,25 @@ func _spawn(key: Vector3i, out: Dictionary) -> void:
 		trees.material_override = l["trees"]
 		trees.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		mi.add_child(trees)
+
+
+## An open patch keeps its full look to the end of the finest level; the loaded chunk replaces it.
+func _show_patch(tile: MeshInstance3D, c: Vector2i, pieces: Array) -> void:
+	pieces = pieces.filter(func(r: Dictionary) -> bool: return int(chunks.depleted.get(r["id"], 1)) > 0)
+	if pieces.is_empty():
+		return
+	var mm: MultiMesh = MultiMesh.new()
+	mm.transform_format = MultiMesh.TRANSFORM_3D
+	mm.mesh = WorldAssets.resource_mesh(pieces[0]["kind"])
+	mm.instance_count = pieces.size()
+	for i in pieces.size():
+		mm.set_instance_transform(i, Transform3D(Basis(Vector3.UP, pieces[i]["yaw"]).scaled(Vector3.ONE * float(pieces[i]["scale"])), (pieces[i]["pos"] as Vector3) - tile.position + Vector3.UP * 0.1))
+	var node: MultiMeshInstance3D = MultiMeshInstance3D.new()
+	node.multimesh = mm
+	node.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	node.visible = not chunks.chunks.has(c)
+	tile.add_child(node)
+	_patches[c] = node
 
 
 func _free_tile(level: int, t: Vector2i) -> void:

@@ -94,6 +94,10 @@ static func variant(kind: String, pos: Vector3) -> String:
 			return "rock_%d" % (int(r * 6.0) % 6)
 		"ore":
 			return "ore_%d" % (int(r * 3.0) % 3)
+		"coal", "iron_ore", "copper_ore", "clay", "sand":
+			return "patch_" + kind
+		"latex_tree":
+			return kind
 	return BUSHES[int(r * BUSHES.size()) % BUSHES.size()]
 
 

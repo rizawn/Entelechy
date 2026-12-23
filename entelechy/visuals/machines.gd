@@ -21,56 +21,6 @@ const Lib := preload("material_library.gd")
 ## Kinds whose model file has another name (foundation.glb is the small footing below machines).
 const FILES: Dictionary = {"foundation": "foundation_block"}
 const ALIASES: Dictionary = {"gear": "gears", "crusher_rollers": "crusher"}
-const AXIS := Vector3(0.0, 0.5, 0.0)
-const PLANET_R := 0.216
-
-## kind -> { spin group name: [ratio, pivot, follows the input half?, axis if not "x"] }
-static var SPIN: Dictionary = {
-	"crank": {"Spin_Main": [1.0, AXIS]},
-	"shaft": {"Spin_Main": [1.0, AXIS]},
-	"gears": {
-		"Spin_Sun": [-2.0, AXIS],
-		"Spin_Ring": [1.0, AXIS],
-		"Spin_Planet1": [4.0, _planet(0.0)],
-		"Spin_Planet2": [4.0, _planet(TAU / 3.0)],
-		"Spin_Planet3": [4.0, _planet(2.0 * TAU / 3.0)],
-	},
-	"load": {"Spin_Main": [1.0, AXIS]},
-	"crusher": {"Spin_A": [1.0, AXIS], "Spin_B": [-1.0, Vector3(0.0, 0.5, 0.17)]},
-	"waterwheel": {"Spin_Main": [1.0, AXIS]},
-	"gearbox": {"Spin_In": [1.0, AXIS, true], "Spin_Out": [1.0, AXIS]},
-	"junction": {"Spin_Main": [1.0, AXIS], "Spin_Side": [1.0, AXIS, false, "z"]},
-	"pulley": {"Spin_Main": [1.0, AXIS]},
-	"clutch": {"Spin_In": [1.0, AXIS, true], "Spin_Out": [1.0, AXIS]},
-	"flywheel": {"Spin_Main": [1.0, AXIS]},
-	"brake": {"Spin_Main": [1.0, AXIS]},
-	"sawmill": {"Spin_Main": [1.0, AXIS]},
-	"conveyor": {"Spin_Side": [1.0, AXIS, false, "z"]},
-	"shaft_bearing": {"Spin_Main": [1.0, AXIS]},
-	"gears_large": {
-		"Spin_Sun": [-4.0, AXIS],
-		"Spin_Ring": [1.0, AXIS],
-		"Spin_Planet1": [8.0 / 3.0, _planet(0.0, 0.2)],
-		"Spin_Planet2": [8.0 / 3.0, _planet(TAU / 3.0, 0.2)],
-		"Spin_Planet3": [8.0 / 3.0, _planet(2.0 * TAU / 3.0, 0.2)],
-	},
-	"sifter": {"Spin_Main": [1.0, AXIS]},
-	"trip_hammer": {"Spin_Main": [1.0, AXIS]},
-	"grinder": {"Spin_Main": [1.0, AXIS]},
-	"lathe": {"Spin_Main": [1.0, AXIS]},
-	"drill": {"Spin_Main": [1.0, AXIS], "Spin_Rod": [2.0 / 3.0, Vector3.ZERO, false, "y"]},
-	"assembler": {"Spin_Main": [1.0, AXIS], "Spin_Side": [-2.0, Vector3(0.0, 0.8, 0.0)]},
-}
-## Parts that the shaft shakes or lifts: kind -> [pivot, turn (rad) or move (m) at the top, times per
-## turn, falls back at once?]
-const ROCKS: Dictionary = {
-	"sifter": [Vector3.ZERO, Vector3(0.022, 0.0, 0.0), 1.0, false],
-	"trip_hammer": [Vector3(0.07, 0.69, 0.40), Vector3(0.2, 0.0, 0.0), 4.0, true],
-	"assembler": [Vector3.ZERO, Vector3(0.0, 0.09, 0.0), 1.0, true],
-}
-## kind -> [lever pivot, axis]
-const LEVERS: Dictionary = {"gearbox": [Vector3(0.0, 0.66, 0.0), Vector3(0, 0, 1)],
-	"clutch": [Vector3(0.145, 0.35, 0.22), Vector3(0, 0, 1)], "brake": [Vector3(0.06, 0.53, 0.31), Vector3(1, 0, 0)]}
 
 const STATES: Dictionary = {
 	"running": [Color(0.24, 0.85, 0.32), 0.7],
@@ -116,9 +66,9 @@ static func yaw_for_rot(rot: int) -> float:
 static func spin_ratios(kind: String) -> Dictionary:
 	var k: String = ALIASES.get(kind, kind)
 	var out := {}
-	if SPIN.has(k):
-		for g: String in SPIN[k]:
-			out["Pivot_" + g.trim_prefix("Spin_")] = SPIN[k][g][0]
+	if MachineMotion.SPIN.has(k):
+		for g: String in MachineMotion.SPIN[k]:
+			out["Pivot_" + g.trim_prefix("Spin_")] = MachineMotion.SPIN[k][g][0]
 	return out
 
 
@@ -137,7 +87,7 @@ func make(kind: String) -> Node3D:
 	var body := root.get_child(0) as Node3D
 	var pivots: Array[Node3D] = []
 	var moves: Array = [] # the same as plain numbers, for animate()
-	var groups: Dictionary = SPIN.get(k, {})
+	var groups: Dictionary = MachineMotion.SPIN.get(k, {})
 	for g: String in groups:
 		var spin := body.get_node_or_null(g) as Node3D
 		if spin == null:
@@ -163,11 +113,11 @@ func make(kind: String) -> Node3D:
 	root.set_meta("spin_pivots", pivots)
 	root.set_meta("moves", moves)
 	_apply_materials(root)
-	if LEVERS.has(k):
+	if MachineMotion.LEVERS.has(k):
 		var lever := body.get_node("Lever") as Node3D
 		var hinge := Node3D.new()
 		hinge.name = "Hinge"
-		hinge.position = LEVERS[k][0]
+		hinge.position = MachineMotion.LEVERS[k][0]
 		body.add_child(hinge)
 		hinge.owner = root
 		body.remove_child(lever)
@@ -176,17 +126,20 @@ func make(kind: String) -> Node3D:
 		lever.owner = root
 		lever.position -= hinge.position
 		root.set_meta("hinge", hinge)
-	if ROCKS.has(k):
-		root.set_meta("rock", _pivot_on(body, "Rock", ROCKS[k][0]))
+	if MachineMotion.ROCKS.has(k):
+		root.set_meta("rock", _pivot_on(body, "Rock", MachineMotion.ROCKS[k][0]))
 	if BuildingDB.STRUCTURES.get(k, {}).has("opens"):
 		root.set_meta("door", _pivot_on(body, "Leaf", Vector3(0.43, 0.0, -0.42)))
-	if k == "conveyor":
-		pass # driven from the sides; the flanges on the model mark the ends
-	elif not groups.is_empty():
-		if k != "waterwheel":
-			_add_port(root, "PortIn", -0.5)
-		if not BuildingDB.is_station(k):
-			_add_port(root, "PortOut", 0.5)
+	var parts: Dictionary = {}
+	for g: String in MachineMotion.PARTS.get(k, {}):
+		parts[g] = _pivot_on(body, g, MachineMotion.PARTS[k][g])
+		(parts[g] as Node3D).visible = not g in ["Glow", "Fit"]
+	root.set_meta("parts", parts)
+	var ports: Array = BuildingDB.INFO.get(k, {}).get("ports", [])
+	if ports.has(2) or k == "crank":
+		_add_port(root, "PortIn", -0.5)
+	if ports.has(0):
+		_add_port(root, "PortOut", 0.5)
 	set_state(root, "idle")
 	return root
 
@@ -200,14 +153,15 @@ func configure(model: Node3D, b: Dictionary) -> void:
 	match kind:
 		"clutch":
 			var on: bool = b.get("on", true)
-			hinge.basis = Basis(LEVERS[kind][1], 0.0 if on else -0.32)
+			hinge.basis = Basis(MachineMotion.LEVERS[kind][1], 0.0 if on else -0.32)
 			for p: Node3D in model.get_meta("spin_pivots"):
 				if p.name == "Pivot_Out":
 					p.position.x = 0.0 if on else 0.03 # a visible gap between the plates
-		"brake":
-			hinge.basis = Basis(LEVERS[kind][1], 0.42 if b.get("on", false) else 0.0)
 		"gearbox":
-			hinge.basis = Basis(LEVERS[kind][1], -0.4 + 0.16 * int(b.get("gear", 0)))
+			hinge.basis = Basis(MachineMotion.LEVERS[kind][1], -0.4 + 0.16 * int(b.get("gear", 0)))
+		_:
+			var l: Array = MachineMotion.LEVERS[kind]
+			hinge.basis = Basis(l[1], 0.0 if b.get(l[2], l[3]) == l[3] else l[4])
 
 
 ## Absolute pose: angle = output shaft angle, angle_in = input half (radians, signed).
@@ -217,7 +171,7 @@ func animate(model: Node3D, angle: float, angle_in: float = NAN) -> void:
 	for m: Array in model.get_meta("moves"):
 		(m[0] as Node3D).rotation = (m[3] as Vector3) * wrapf(m[1] * (angle_in if m[2] and not is_nan(angle_in) else angle), -PI, PI)
 	if model.has_meta("rock"):
-		var r: Array = ROCKS[model.get_meta("machine_kind")]
+		var r: Array = MachineMotion.ROCKS[model.get_meta("machine_kind")]
 		var t: float = fposmod(angle * float(r[2]) / TAU, 1.0)
 		var up: float = (t / 0.85 if t < 0.85 else (1.0 - t) / 0.15) if r[3] else sin(t * TAU)
 		var rock: Node3D = model.get_meta("rock")
@@ -262,6 +216,16 @@ func add_legs(model: Node3D, height: float) -> void:
 			leg.material_override = material("ent_timber")
 			leg.position = Vector3(x, box.size.y * 0.5 - height, z)
 			model.add_child(leg)
+
+
+## A small model that appears where two machines join ("fit_lip", "fit_drive", "fit_water", "fit_steam").
+func fitting(name_: String) -> Mesh:
+	if not _merged.has(name_):
+		var root: Node3D = (load("%s/models/%s.glb" % [_base, name_]) as PackedScene).instantiate()
+		_apply_materials(root)
+		_merged[name_] = _merge(root)
+		root.free()
+	return _merged[name_]
 
 
 ## One mesh of an item, or of a whole machine at rest, with its materials: for belts, hands and pictures.
@@ -311,6 +275,7 @@ func pack(model: Node3D) -> void:
 	for extra: String in ["hinge", "rock", "door"]:
 		if model.has_meta(extra):
 			anchors.append(model.get_meta(extra))
+	anchors.append_array((model.get_meta("parts") as Dictionary).values())
 	var lamp: Variant = model.get_meta("lamp") if model.has_meta("lamp") else null
 	var of: Dictionary = {}
 	for mi in _meshes(model):
@@ -429,10 +394,6 @@ func _meshes(n: Node) -> Array[MeshInstance3D]:
 	for c in n.get_children():
 		out.append_array(_meshes(c))
 	return out
-
-
-static func _planet(phi: float, r: float = PLANET_R) -> Vector3:
-	return Vector3(0.0, 0.5 + r * cos(phi), r * sin(phi))
 
 
 static func _enamel(c: Color) -> StandardMaterial3D:

@@ -146,36 +146,21 @@ _bd2 = box(0.94,0.94,0.035) | cut(box(0.892,0.892,0.1))
 bands = _bd2 | move(0,0,0.215) | add(_bd2 | move(0,0,0.595)) !iron_cast Static
 
 == hopper
-_lg = box(0.05,0.05,0.80,z0=0)
+_lg = box(0.05,0.05,0.72,z0=0)
 legs = _lg | move(-0.34,0.34,0) | add(_lg | move(0.34,0.34,0)) | add(_lg | move(-0.34,-0.34,0)) | add(_lg | move(0.34,-0.34,0)) | add(box(0.68,0.04,0.04,z0=0.20) | move(0,0.34,0)) | add(box(0.68,0.04,0.04,z0=0.20) | move(0,-0.34,0)) !paint_green Static
 _o = loft([(0.52,[(-0.11,-0.11),(0.11,-0.11),(0.11,0.11),(-0.11,0.11)]),(0.96,[(-0.40,-0.40),(0.40,-0.40),(0.40,0.40),(-0.40,0.40)])])
 _i = loft([(0.51,[(-0.095,-0.095),(0.095,-0.095),(0.095,0.095),(-0.095,0.095)]),(0.97,[(-0.385,-0.385),(0.385,-0.385),(0.385,0.385),(-0.385,0.385)])])
-funnel = _o | cut(_i) !timber Static
+funnel = _o | cut(_i) | move(0,0,-0.08) !timber Static
 _t = box(0.98,0.24,0.03) | add(box(0.98,0.02,0.10) | move(0,0.11,0.05)) | add(box(0.98,0.02,0.10) | move(0,-0.11,0.05))
-trough = _t | move(0,0,0.46) !iron_cast Static
-arrow = box(0.16,0.05,0.006) | add(extrude2d([(0.08,-0.06),(0.17,0),(0.08,0.06)],-0.003,0.003)) | move(0.33,0,0.478) !paint_ochre Static
+trough = _t | move(0,0,0.46) | move(0,0,-0.08) !iron_cast Static
+arrow = box(0.16,0.05,0.006) | add(extrude2d([(0.08,-0.06),(0.17,0),(0.08,0.06)],-0.003,0.003)) | move(0.33,0,0.478) | move(0,0,-0.08) !paint_ochre Static
 
 == chute
 _t = box(1.02,0.34,0.025) | add(box(1.02,0.025,0.13) | move(0,0.165,0.05)) | add(box(1.02,0.025,0.13) | move(0,-0.165,0.05))
-trough = _t | rot(0,10.2,0) | move(0,0,0.47) !timber Static
-strips = box(1.0,0.03,0.006) | add(box(1.0,0.03,0.006) | move(0,0.09,0)) | add(box(1.0,0.03,0.006) | move(0,-0.09,0)) | rot(0,10.2,0) | move(0,0,0.486) !iron_cast Static
+trough = _t | rot(0,10.2,0) | move(0,0,0.47) | move(0,0,-0.1) !timber Static
+strips = box(1.0,0.03,0.006) | add(box(1.0,0.03,0.006) | move(0,0.09,0)) | add(box(1.0,0.03,0.006) | move(0,-0.09,0)) | rot(0,10.2,0) | move(0,0,0.486) | move(0,0,-0.1) !iron_cast Static
 _lg = box(0.06,0.06,1.0,z0=0)
-legs = box(0.06,0.06,0.52,z0=0) | move(-0.36,0.21,0) | add(box(0.06,0.06,0.52,z0=0) | move(-0.36,-0.21,0)) | add(box(0.06,0.06,0.39,z0=0) | move(0.36,0.21,0)) | add(box(0.06,0.06,0.39,z0=0) | move(0.36,-0.21,0)) | add(box(0.05,0.44,0.05,z0=0.44) | move(-0.36,0,0)) | add(box(0.05,0.44,0.05,z0=0.33) | move(0.36,0,0)) !timber Static
-
-== conveyor
-_sd = box(1.0,0.035,0.13) | cut(cyl(0.032,0.2,axis=y))
-sides = _sd | move(0,0.27,0.54) | add(_sd | move(0,-0.27,0.54)) !paint_green Static
-_lg = box(0.05,0.05,0.50,z0=0)
-legs = _lg | move(-0.38,0.27,0) | add(_lg | move(0.38,0.27,0)) | add(_lg | move(-0.38,-0.27,0)) | add(_lg | move(0.38,-0.27,0)) | add(box(0.04,0.50,0.04,z0=0.14) | move(-0.38,0,0)) | add(box(0.04,0.50,0.04,z0=0.14) | move(0.38,0,0)) !iron_cast Static
-belt = box(1.0,0.44,0.02) | move(0,0,0.615) | add(box(1.0,0.44,0.012) | move(0,0,0.445)) !rubber Static
-_ro = cyl(0.045,0.46,segs=28,axis=y)
-rollers = _ro | move(-0.44,0,0.555) | add(_ro | move(-0.22,0,0.555)) | add(_ro | move(0.22,0,0.555)) | add(_ro | move(0.44,0,0.555)) !steel Static
-_fb = cyl(0.075,0.025,segs=48,axis=y,at=(0,0.4875,AX))
-drive = cyl(0.03,1.0,axis=y,at=(0,0,AX)) | add(_fb) | add(_fb | mirror(y)) | add(cyl(0.075,0.44,segs=40,axis=y,at=(0,0,AX))) !steel Spin_Side
-key = box(0.02,0.14,0.012) | move(0,0.38,AX+0.034) | add(box(0.02,0.14,0.012) | move(0,-0.38,AX+0.034)) !paint_ochre Spin_Side
-arrow = box(0.2,0.05,0.004) | add(extrude2d([(0.10,-0.07),(0.2,0),(0.10,0.07)],-0.002,0.002)) | move(-0.05,0,0.626) !paint_ochre Static
-lamp_post = cyl(0.012,0.22,z0=0.55,at=(0.46,-0.31,0)) !iron_cast Static
-status_lamp = cyl(0.026,0.035,z0=0.76,at=(0.46,-0.31,0)) | bevel(top_rim,0.01) !lamp Static
+legs = box(0.06,0.06,0.42,z0=0) | move(-0.36,0.21,0) | add(box(0.06,0.06,0.42,z0=0) | move(-0.36,-0.21,0)) | add(box(0.06,0.06,0.29,z0=0) | move(0.36,0.21,0)) | add(box(0.06,0.06,0.29,z0=0) | move(0.36,-0.21,0)) | add(box(0.05,0.44,0.05,z0=0.34) | move(-0.36,0,0)) | add(box(0.05,0.44,0.05,z0=0.23) | move(0.36,0,0)) !timber Static
 
 == foundation_block
 _b = box(0.494,0.324,1.50,z0=-1.50) | bevel(top_rim,0.012)
@@ -216,9 +201,9 @@ stub = cyl(0.03,0.62,axis=x,at=(-0.19,0,AX)) | add(_flange | mirror(x)) !steel S
 _tb = box(0.98,0.30,0.03) | add(box(0.30,0.98,0.03)) | add(box(0.50,0.50,0.03))
 _tw = box(0.34,0.025,0.10) | add(box(0.025,0.34,0.10) | move(-0.158,0.17,0))
 _tc = _tw | move(0.328,0.162,0.05)
-tray = _tb | add(_tc) | add(_tc | rot(0,0,90)) | add(_tc | rot(0,0,180)) | add(_tc | rot(0,0,270)) | move(0,0,0.475) !timber Static
-_tl = box(0.06,0.06,0.47,z0=0) | bevel(vertical,0.005)
-tray_legs = _tl | move(0.2,0.2,0) | add(_tl | move(-0.2,0.2,0)) | add(_tl | move(0.2,-0.2,0)) | add(_tl | move(-0.2,-0.2,0)) | add(box(0.46,0.04,0.05,z0=0.14) | move(0,0.2,0)) | add(box(0.46,0.04,0.05,z0=0.14) | move(0,-0.2,0)) | add(box(0.04,0.46,0.05,z0=0.20) | move(0.2,0,0)) | add(box(0.04,0.46,0.05,z0=0.20) | move(-0.2,0,0)) !timber Static
+tray = _tb | add(_tc) | add(_tc | rot(0,0,90)) | add(_tc | rot(0,0,180)) | add(_tc | rot(0,0,270)) | move(0,0,0.345) !timber Static
+_tl = box(0.06,0.06,0.34,z0=0) | bevel(vertical,0.005)
+tray_legs = _tl | move(0.2,0.2,0) | add(_tl | move(-0.2,0.2,0)) | add(_tl | move(0.2,-0.2,0)) | add(_tl | move(-0.2,-0.2,0)) | add(box(0.46,0.04,0.05,z0=0.10) | move(0,0.2,0)) | add(box(0.46,0.04,0.05,z0=0.10) | move(0,-0.2,0)) | add(box(0.04,0.46,0.05,z0=0.20) | move(0.2,0,0)) | add(box(0.04,0.46,0.05,z0=0.20) | move(-0.2,0,0)) !timber Static
 _ar = box(0.12,0.04,0.005) | add(extrude2d([(0.06,-0.055),(0.15,0),(0.06,0.055)],-0.0025,0.0025))
 
 == workbench
@@ -275,36 +260,36 @@ nails = [_nl | move(0.26*(1-2*(i%2)),0.09*(int(i/2)-4),0.94) for i in range(18)]
 
 == conveyor_corner
 _cell = box(1.0,1.0,2.0)
-belt = pipe(0.72,0.28,0.02,segs=96) | move(0.5,-0.5,0.605) | intersect(_cell) | add(pipe(0.72,0.28,0.012,segs=96) | move(0.5,-0.5,0.439) | intersect(_cell)) !rubber Static
-rails = pipe(0.788,0.752,0.13,segs=96) | move(0.5,-0.5,0.475) | intersect(_cell) | add(pipe(0.248,0.212,0.13,segs=64) | move(0.5,-0.5,0.475) | intersect(_cell)) !paint_green Static
+belt = pipe(0.72,0.28,0.02,segs=96) | move(0.5,-0.5,0.605) | intersect(_cell) | add(pipe(0.72,0.28,0.012,segs=96) | move(0.5,-0.5,0.439) | intersect(_cell)) | move(0,0,-0.252) !rubber Static
+rails = pipe(0.788,0.752,0.13,segs=96) | move(0.5,-0.5,0.475) | intersect(_cell) | add(pipe(0.248,0.212,0.13,segs=64) | move(0.5,-0.5,0.475) | intersect(_cell)) | move(0,0,-0.252) !paint_green Static
 _ro = cyl(0.045,0.50,segs=24,axis=x,at=(-0.5,0,0))
-rollers = _ro | rot(0,0,-4) | add(_ro | rot(0,0,-25)) | add(_ro | rot(0,0,-45)) | add(_ro | rot(0,0,-65)) | add(_ro | rot(0,0,-86)) | move(0.5,-0.5,0.555) !steel Static
-_lg = box(0.05,0.05,0.50,z0=0)
-legs = _lg | move(-0.25,-0.40,0) | add(_lg | move(0.40,0.25,0)) | add(_lg | move(-0.05,0.05,0)) | add(_lg | move(0.33,-0.33,0)) | add(box(0.04,0.60,0.04,z0=0.14) | rot(0,0,-18) | move(-0.15,-0.17,0)) | add(box(0.60,0.04,0.04,z0=0.14) | rot(0,0,18) | move(0.17,0.15,0)) !iron_cast Static
+rollers = _ro | rot(0,0,-4) | add(_ro | rot(0,0,-25)) | add(_ro | rot(0,0,-45)) | add(_ro | rot(0,0,-65)) | add(_ro | rot(0,0,-86)) | move(0.5,-0.5,0.555) | move(0,0,-0.252) !steel Static
+_lg = box(0.05,0.05,0.27,z0=0)
+legs = _lg | move(-0.25,-0.40,0) | add(_lg | move(0.40,0.25,0)) | add(_lg | move(-0.05,0.05,0)) | add(_lg | move(0.33,-0.33,0)) | add(box(0.04,0.60,0.04,z0=0.08) | rot(0,0,-18) | move(-0.15,-0.17,0)) | add(box(0.60,0.04,0.04,z0=0.08) | rot(0,0,18) | move(0.17,0.15,0)) !iron_cast Static
 _a = box(0.16,0.05,0.004) | add(extrude2d([(0.08,-0.06),(0.17,0),(0.08,0.06)],-0.002,0.002))
-arrow = _a | rot(0,0,45) | move(0.13,-0.13,0.617) !paint_ochre Static
+arrow = _a | rot(0,0,45) | move(0.13,-0.13,0.617) | move(0,0,-0.252) !paint_ochre Static
 
 == splitter
 %tray
-wedge = extrude2d([(-0.10,-0.012),(0.10,-0.05),(0.10,0.05),(-0.10,0.012)],0,0.07) | move(0.02,0,0.49) !iron_cast Static
-pin = cyl(0.016,0.12,z0=0.49,at=(-0.08,0,0)) !steel Static
-arrows = _ar | move(0.33,0,0.493) | add(_ar | rot(0,0,90) | move(0,0.33,0.493)) | add(_ar | rot(0,0,-90) | move(0,-0.33,0.493)) !paint_ochre Static
+wedge = extrude2d([(-0.10,-0.012),(0.10,-0.05),(0.10,0.05),(-0.10,0.012)],0,0.07) | move(0.02,0,0.49) | move(0,0,-0.13) !iron_cast Static
+pin = cyl(0.016,0.12,z0=0.49,at=(-0.08,0,0)) | move(0,0,-0.13) !steel Static
+arrows = _ar | move(0.33,0,0.493) | add(_ar | rot(0,0,90) | move(0,0.33,0.493)) | add(_ar | rot(0,0,-90) | move(0,-0.33,0.493)) | move(0,0,-0.13) !paint_ochre Static
 
 == merger
 %tray
 _g = box(0.26,0.018,0.07) | rot(0,0,35)
-guides = _g | move(0.10,-0.12,0.525) | add(_g | mirror(y) | move(0.10,0.12,0.525)) !iron_cast Static
-arrows = _ar | move(0.33,0,0.493) | add(_ar | move(-0.42,0,0.493)) | add(_ar | rot(0,0,-90) | move(0,0.42,0.493)) | add(_ar | rot(0,0,90) | move(0,-0.42,0.493)) !paint_ochre Static
+guides = _g | move(0.10,-0.12,0.525) | add(_g | mirror(y) | move(0.10,0.12,0.525)) | move(0,0,-0.13) !iron_cast Static
+arrows = _ar | move(0.33,0,0.493) | add(_ar | move(-0.42,0,0.493)) | add(_ar | rot(0,0,-90) | move(0,0.42,0.493)) | add(_ar | rot(0,0,90) | move(0,-0.42,0.493)) | move(0,0,-0.13) !paint_ochre Static
 
 == sorter
 %tray
 _u = box(0.07,0.40,0.05,z0=0.86) | add(box(0.05,0.05,0.42,z0=0.46) | move(0,0.18,0)) | add(box(0.05,0.05,0.42,z0=0.46) | move(0,-0.18,0))
-gate = _u | move(0.10,0,0) !paint_green Static
-flap = box(0.014,0.26,0.20) | move(0.10,0,0.74) !iron_cast Static
-frame = box(0.03,0.22,0.22) | cut(box(0.05,0.17,0.17)) | move(0.10,0,1.0) !bronze Static
-back = box(0.012,0.18,0.18) | move(0.10,0,1.0) !cloth Static
-arrows = _ar | move(0.33,0,0.493) | add(_ar | rot(0,0,-90) | move(0,-0.33,0.493)) !paint_ochre Static
-stop = box(0.30,0.025,0.10) | move(0,0.16,0.525) !timber Static
+gate = _u | move(0.10,0,0) | move(0,0,-0.13) !paint_green Static
+flap = box(0.014,0.26,0.20) | move(0.10,0,0.74) | move(0,0,-0.13) !iron_cast Static
+frame = box(0.03,0.22,0.22) | cut(box(0.05,0.17,0.17)) | move(0.10,0,1.0) | move(0,0,-0.13) !bronze Static
+back = box(0.012,0.18,0.18) | move(0.10,0,1.0) | move(0,0,-0.13) !cloth Static
+arrows = _ar | move(0.33,0,0.493) | add(_ar | rot(0,0,-90) | move(0,-0.33,0.493)) | move(0,0,-0.13) !paint_ochre Static
+stop = box(0.30,0.025,0.10) | move(0,0.16,0.525) | move(0,0,-0.13) !timber Static
 
 == shaft_bearing
 %base

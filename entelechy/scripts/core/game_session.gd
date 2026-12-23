@@ -19,10 +19,14 @@ var mode: String = MODE_SURVIVAL
 var inventory: Inventory = Inventory.new()
 ## Vector2i cell -> {kind: String, rot: int} plus, where they apply: on: bool (clutch, brake),
 ## gear: int (gearbox), link: Vector2i (belt), items (crates, movers; see Logistics), limit: int
-## (crates), turn: int (splitter, merger), filter: String (sorter)
+## (crates), turn: int (splitter, merger), filter: String (sorter); what v0.3.6 added is in BuildingIo
 var buildings: Dictionary = {}
+## Further cells of machines larger than one cell -> the machine's own cell. Derived, not saved.
+var covers: Dictionary = {}
 ## "cx:cz:index" -> remaining gather hits (0 = exhausted). Absent = untouched.
 var depleted: Dictionary = {}
+## Open patches (Deposits): {version, skip: [[chunk x, chunk z], ...]}.
+var deposits: Dictionary = {"version": Deposits.VERSION, "skip": []}
 ## Every processing machine: Vector2i cell -> what it works on, see Processing.
 var crushers: Dictionary = {}
 var focus: Vector3 = Vector3.ZERO
@@ -40,6 +44,8 @@ var spin: Dictionary = {}
 var structures: Dictionary = {}
 ## Lifetime counters that quests read, name -> int.
 var stats: Dictionary = {}
+## Where water and energy went, name -> litres or joules (PlantSim).
+var ledger: Dictionary = {}
 ## Finished quest goals, goal id -> true.
 var goals: Dictionary = {}
 ## Creative worlds: what the nine hotbar slots build (item ids, "" = empty).
@@ -49,6 +55,13 @@ var markers: Array = []
 var waypoint: int = -1
 var world_name: String = "World"
 var dirty: bool = false
+
+
+func make_gen() -> WorldGen:
+	var gen: WorldGen = WorldGen.new(world_seed, world_version)
+	for c: Array in deposits["skip"]:
+		gen.no_deposits[Vector2i(c[0], c[1])] = true
+	return gen
 
 
 func is_creative() -> bool:
@@ -84,6 +97,18 @@ func crusher_entry(cell: Vector2i) -> Dictionary:
 	return crushers[cell]
 
 
+## Rebuilds `covers`. False when two machines share a cell.
+func index_covers() -> bool:
+	covers.clear()
+	for c: Vector2i in buildings:
+		if BuildingDB.INFO[buildings[c]["kind"]].has("covers"):
+			for n: Vector2i in BuildingDB.cells_of(c, buildings[c]).slice(1):
+				if buildings.has(n) or covers.has(n):
+					return false
+				covers[n] = c
+	return true
+
+
 ## ---------------------------------------------------------------- serialisation
 
 func to_payload() -> Dictionary:
@@ -96,11 +121,7 @@ func to_payload() -> Dictionary:
 	for c: Vector2i in cells:
 		var b: Dictionary = buildings[c]
 		var row: Dictionary = {"x": c.x, "z": c.y, "kind": b["kind"], "rot": b["rot"]}
-		for prop: String in ["on", "gear", "items", "limit", "turn", "filter"]:
-			if b.has(prop):
-				row[prop] = b[prop]
-		if b.has("link"):
-			row["link"] = [(b["link"] as Vector2i).x, (b["link"] as Vector2i).y]
+		BuildingIo.write(b, row)
 		blds.append(row)
 	var parts: Array = []
 	var part_keys: Array = structures.keys()
@@ -117,7 +138,7 @@ func to_payload() -> Dictionary:
 			var st: Array = []
 			for v: int in e["state"]:
 				st.append(v)
-			crs.append({"x": c.x, "z": c.y, "state": st, "recipe": e["recipe"], "done": e["done"], "in": e["in"].duplicate(), "out": e["out"].duplicate()})
+			crs.append({"x": c.x, "z": c.y, "state": st, "recipe": e["recipe"], "done": e["done"], "in": e["in"].duplicate(), "out": e["out"].duplicate(), "joule": e.get("joule", 0.0)})
 	return {
 		"seed": world_seed,
 		"world_version": world_version,
@@ -137,6 +158,8 @@ func to_payload() -> Dictionary:
 		"structures": parts,
 		"spin": spins,
 		"stats": stats.duplicate(),
+		"ledger": ledger.duplicate(),
+		"deposits": deposits.duplicate(true),
 		"goals": goals.keys(),
 		"hotbar": Array(hotbar),
 		"markers": markers.duplicate(true),
@@ -177,24 +200,28 @@ static func from_payload(data: Variant) -> Dictionary:
 		if typeof(entry) != TYPE_DICTIONARY:
 			return _bad("building entry is not an object")
 		var e: Dictionary = entry
-		var x: Variant = _int_in(e.get("x"), -COORD_LIMIT, COORD_LIMIT)
-		var z: Variant = _int_in(e.get("z"), -COORD_LIMIT, COORD_LIMIT)
+		var at: Variant = BuildingIo.cell([e.get("x"), e.get("z")])
 		var rot: Variant = _int_in(e.get("rot"), 0, 3)
 		var kind: Variant = e.get("kind")
-		if x == null or z == null or rot == null:
+		if at == null or rot == null:
 			return _bad("building has invalid cell or rotation")
 		if typeof(kind) != TYPE_STRING or not BuildingDB.is_kind(kind):
 			return _bad("unknown building kind")
-		var cell: Vector2i = Vector2i(x, z)
+		var cell: Vector2i = at
 		if s.buildings.has(cell):
 			return _bad("two buildings share one cell")
 		s.buildings[cell] = {"kind": kind, "rot": rot}
-		var prop_err: String = _read_props(e, s.buildings[cell])
+		var prop_err: String = BuildingIo.read(e, s.buildings[cell])
 		if prop_err != "":
 			return _bad(prop_err)
 	for cell: Vector2i in s.buildings:
 		if s.buildings[cell].has("link") and not s.buildings.has(s.buildings[cell]["link"]):
 			return _bad("belt leads to a missing pulley")
+		for l: Dictionary in s.buildings[cell].get("links", []):
+			if not s.buildings.has(l["to"]):
+				return _bad("cable or hose leads to a missing machine")
+	if not s.index_covers():
+		return _bad("two machines stand on one cell")
 
 	var dep: Variant = d.get("depleted")
 	if typeof(dep) != TYPE_DICTIONARY:
@@ -216,11 +243,9 @@ static func from_payload(data: Variant) -> Dictionary:
 		if typeof(entry) != TYPE_DICTIONARY:
 			return _bad("crusher entry is not an object")
 		var ce: Dictionary = entry
-		var cx: Variant = _int_in(ce.get("x"), -COORD_LIMIT, COORD_LIMIT)
-		var cz: Variant = _int_in(ce.get("z"), -COORD_LIMIT, COORD_LIMIT)
-		if cx == null or cz == null:
+		var ccell: Variant = BuildingIo.cell([ce.get("x"), ce.get("z")])
+		if ccell == null:
 			return _bad("crusher has invalid cell")
-		var ccell: Vector2i = Vector2i(cx, cz)
 		if not s.buildings.has(ccell) or not BuildingDB.is_station(s.buildings[ccell]["kind"]):
 			return _bad("crusher state without a crusher")
 		if s.crushers.has(ccell):
@@ -237,7 +262,7 @@ static func from_payload(data: Variant) -> Dictionary:
 		# The native core is the authority on what a legal crusher state is.
 		if SimBridge.has_crusher_step() and not SimBridge.crusher_state_valid(arr):
 			return _bad("crusher state rejected by the mechanics core")
-		var err: String = _read_work(ce, s.crusher_entry(ccell), s.buildings[ccell]["kind"])
+		var err: String = BuildingIo.read_work(ce, s.crusher_entry(ccell), s.buildings[ccell]["kind"])
 		if err != "":
 			return _bad(err)
 		s.crushers[ccell]["state"] = arr
@@ -281,81 +306,6 @@ static func from_payload(data: Variant) -> Dictionary:
 	if extra_err != "":
 		return _bad(extra_err)
 	return {"ok": true, "session": s, "error": ""}
-
-
-## Optional controls and contents of one building. Returns "" or what is wrong.
-static func _read_props(e: Dictionary, b: Dictionary) -> String:
-	if e.has("on"):
-		if typeof(e["on"]) != TYPE_BOOL:
-			return "machine switch is not a boolean"
-		b["on"] = e["on"]
-	if e.has("gear"):
-		var gear: Variant = _int_in(e["gear"], 0, BuildingDB.GEARBOX.size() - 1)
-		if gear == null:
-			return "gear out of range"
-		b["gear"] = gear
-	if e.has("link"):
-		var l: Variant = e["link"]
-		if b["kind"] != "pulley" or typeof(l) != TYPE_ARRAY or (l as Array).size() != 2 \
-				or _int_in(l[0], -COORD_LIMIT, COORD_LIMIT) == null or _int_in(l[1], -COORD_LIMIT, COORD_LIMIT) == null:
-			return "invalid belt"
-		b["link"] = Vector2i(int(l[0]), int(l[1]))
-	if e.has("items"):
-		var items: Variant = e["items"]
-		if BuildingDB.is_crate(b["kind"]):
-			if Inventory.validate(items) != "":
-				return "crate: " + Inventory.validate(items)
-			b["items"] = {}
-			for id: String in items:
-				b["items"][id] = int(items[id])
-			if Logistics.crate_total(b) > int(BuildingDB.CRATES[b["kind"]]):
-				return "crate holds too much"
-		elif BuildingDB.MOVERS.has(b["kind"]):
-			if typeof(items) != TYPE_ARRAY or (items as Array).size() > int(Logistics.CAPACITY[b["kind"]]):
-				return "invalid items on a conveyor"
-			b["items"] = []
-			for it: Variant in items:
-				if typeof(it) != TYPE_ARRAY or (it as Array).size() != 2 or typeof(it[0]) != TYPE_STRING \
-						or not ItemDB.is_item(it[0]) or _int_in(it[1], 0, Logistics.FULL) == null:
-					return "invalid item on a conveyor"
-				(b["items"] as Array).append([String(it[0]), int(it[1])])
-		else:
-			return "items in a machine that holds none"
-	for prop: Array in [["limit", 1, 9999], ["turn", 0, 3]]:
-		if e.has(prop[0]):
-			b[prop[0]] = _int_in(e[prop[0]], prop[1], prop[2])
-			if b[prop[0]] == null:
-				return "%s out of range" % prop[0]
-	if e.has("filter"):
-		if typeof(e["filter"]) != TYPE_STRING or not ItemDB.is_item(e["filter"]):
-			return "sorter set to an unknown item"
-		b["filter"] = e["filter"]
-	return ""
-
-
-## What a processing machine holds. Up to version 2 it was one number in, one number out.
-static func _read_work(e: Dictionary, into: Dictionary, kind: String) -> String:
-	var recipe: Variant = e.get("recipe", into["recipe"])
-	if typeof(recipe) != TYPE_STRING or not RecipeDB.at(kind).has(recipe):
-		return "machine works on an unknown recipe"
-	into["recipe"] = recipe
-	var r: Dictionary = RecipeDB.RECIPES[recipe]
-	var done: Variant = _int_in(e.get("done", 0), 0, 1000)
-	if done == null:
-		return "machine progress out of range"
-	into["done"] = done
-	if e.has("hopper") or e.has("output"):
-		e["in"] = {r["in"].keys()[0]: e.get("hopper")} if e.get("hopper") != 0 else {}
-		e["out"] = {r["out"].keys()[0]: e.get("output")} if e.get("output") != 0 else {}
-	for side: String in ["in", "out"]:
-		if typeof(e.get(side)) != TYPE_DICTIONARY:
-			return "machine buffer is not an object"
-		for id: Variant in e[side]:
-			var n: Variant = _int_in(e[side][id], 1, Processing.BUFFER_MAX)
-			if n == null or not (r[side] as Dictionary).has(id):
-				return "machine buffer out of range"
-			into[side][String(id)] = n
-	return ""
 
 
 ## Fields added with save version 2; all absent in older saves.
@@ -443,6 +393,28 @@ static func _read_v4(d: Dictionary, s: GameSession) -> String:
 				or not _number(m.get("z"), POS_LIMIT) or _int_in(m.get("color"), 0, 5) == null:
 			return "invalid marker"
 		s.markers.append({"name": String(m["name"]).left(NAME_MAX), "x": float(m["x"]), "z": float(m["z"]), "color": int(m["color"])})
+	return _read_v5(d, s)
+
+
+## Fields added with save version 4 (v0.3.6).
+static func _read_v5(d: Dictionary, s: GameSession) -> String:
+	var led: Variant = d.get("ledger", {})
+	if typeof(led) != TYPE_DICTIONARY or (led as Dictionary).size() > 100:
+		return "ledger is not an object"
+	for k: Variant in led:
+		if typeof(k) != TYPE_STRING or not _number(led[k], 1.0e15):
+			return "invalid ledger entry"
+		s.ledger[k] = float(led[k])
+	if not d.has("deposits"): # a world from before v0.3.6
+		s.deposits["skip"] = Deposits.touched(s)
+	else:
+		var dep: Variant = d["deposits"]
+		if typeof(dep) != TYPE_DICTIONARY or _int_in(dep.get("version"), 1, Deposits.VERSION) == null or typeof(dep.get("skip")) != TYPE_ARRAY:
+			return "invalid deposits"
+		for c: Variant in dep["skip"]:
+			if BuildingIo.cell(c) == null:
+				return "invalid deposit chunk"
+			(s.deposits["skip"] as Array).append([int(c[0]), int(c[1])])
 	var way: Variant = _int_in(d.get("waypoint", -1), -1, s.markers.size() - 1)
 	if way == null:
 		return "invalid waypoint"

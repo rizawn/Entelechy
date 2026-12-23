@@ -15,6 +15,8 @@ func operate(cell: Vector2i, kind: String) -> void:
 	var b: Dictionary = i.session.buildings[cell]
 	var at: Vector3 = i.build.model_position(cell)
 	var name_: String = BuildingDB.display_name(kind)
+	if i.plant.operate(cell, kind):
+		return
 	if BuildingDB.is_station(kind):
 		_use_processor(cell, kind)
 		return
@@ -125,6 +127,9 @@ func _use_processor(cell: Vector2i, kind: String) -> void:
 ## What a click does, for the line under the crosshair.
 func prompt(cell: Vector2i, kind: String) -> String:
 	var b: Dictionary = i.session.buildings[cell]
+	var other: String = i.plant.prompt(cell, kind)
+	if other != "":
+		return other
 	if BuildingDB.is_station(kind):
 		var e: Dictionary = i.session.crusher_entry(cell)
 		if not (e["out"] as Dictionary).is_empty():
@@ -137,6 +142,8 @@ func prompt(cell: Vector2i, kind: String) -> String:
 	match kind:
 		"crank":
 			return "Hold [LMB / F] to turn the crank"
+		"hand_water_pump":
+			return "Hold [LMB / F] to pump"
 		"workbench":
 			return "[LMB] Work at the bench"
 		"clutch":

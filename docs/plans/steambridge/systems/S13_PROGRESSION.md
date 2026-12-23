@@ -1,0 +1,14 @@
+# S13 — Research workbench, discoveries and Era II entry
+
+Preserve actual seven Mechanical Age stages and current completed progression. New discoveries are explicit transitions attached to real simulation events; never unlock based only on item placement. Existing creative mode exposes implemented content while marking future planned. Research desk separate from permanent universal crafting bench; can be crafted in Era I from common materials, placed physically, interact E to open journal/experiments. Research UI lists prerequisite, required experiment, actual measurement, newly unlocked items. No arbitrary research timer, no fictional progress if not achieved.
+
+| Phase | Research condition | Unlock targets |
+|---|---|---|
+| A — Mechanical maturity | Record real hand-crank load benchmark and existing mechanical factory milestone | research desk, design tools, safe construction/logistics refinements |
+| B — Controlled heat | Gather exposed deposits, fire a kiln, produce brick and refine one metal | coal, charcoal, furnace, metal stock and forming tools; raw gathering and bootstrap kiln available before research completion |
+| C — Fluid & conductors | Fill/empty bucket, demonstrate downhill siphon or powered pump; tap latex, form wire and sleeve | tanks, pipes, pump, prepared rubber, wire drawing and insulated cable; basic tools available to perform experiments |
+| D — Steam conversion | Deliver water/fuel, generate steam, run compact steam crank under real load | boiler, steam pipes, buffer, compact engine; starter recipes unlocked by C so experiment is reachable |
+| E — Pilot current | Run larger engine/dynamo, measure electrical generation and power actual consumer | small DC network, poles, meter, lamps/motor, packaged converter; generator components unlocked after D |
+| F — Sustained automation | Produce a useful item on steam assembler from two material streams using arm, store output and persist | steam inserter/assembler V1, upgrade kit, final transition recognition |
+
+Phases describe acquisition/learning order; individual recipes required to perform an experiment must unlock from the preceding phase, not from its own completion. Show locked future recipes without claiming they are available. Bootstrap chart in catalogue must verify every prerequisite path using actual registry and legacy recipes. Allow pilot current as optional path after steam discovery if final Era II entry doesn't require electricity for steam automation; still mandatory for this release acceptance. End achievement: **Era II — Thermal Age available for future expansion**; no automatic v0.4.0 development, no fake complete Thermal/Electrical Age. If user already has completed prior stages, migrate without losing progress, do not force replay all prior tasks unnecessarily. Research results persist; no duplicate rewards on reload.

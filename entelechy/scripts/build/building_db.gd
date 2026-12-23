@@ -11,6 +11,13 @@ const MAX_BUILDINGS: int = 2048
 const SOURCE_NONE: int = 0
 const SOURCE_CRANK: int = 1
 const SOURCE_WHEEL: int = 2
+const SOURCE_STEAM_CRANK: int = 3
+const SOURCE_STEAM_ENGINE: int = 4
+const SOURCE_MOTOR: int = 5
+
+## Machines on upper floors keep one Vector2i per cell: the storey is added to z in steps far
+## beyond the world's edge, so neighbours, shafts and movers work the same on every floor.
+const STRIDE: int = 1 << 24
 
 ## Selectable gearbox ratios, output speed / input speed.
 const GEARBOX: Array[float] = [1.0, 2.0, 3.0, 4.0, 0.5, 0.25]
@@ -39,11 +46,23 @@ const FEED_MAX: int = 20
 ##   ports   directions of the machine's own frame with a shaft end: 0 +X, 1 +Z, 2 -X, 3 -Z
 ##   inertia kg*m^2, friction N*m (dry), of every turning half
 ##   halves  the input (-X) and output (+X) side turn separately
+##   covers  further cells of the machine's own frame it stands on, next to its origin
+##   water, steam  sides with a pipe port (0..3 as above), or ALL for every free side
+##   litres, joules  water and steam it holds;  wire: it has electric terminals
+##   fire    it burns fuel;  fit: a tool that has to be built in before it works
 const INFO: Dictionary = {
 	"crank": {"name": "Hand crank", "group": "Power", "ports": [0], "inertia": 1.0, "friction": 0.2, "source": SOURCE_CRANK,
 		"role": "Power source: your arm. Hold the interact button on it. It slows down under load."},
 	"waterwheel": {"name": "Waterwheel", "group": "Power", "ports": [0], "inertia": 300.0, "friction": 4.0, "source": SOURCE_WHEEL,
 		"role": "Power source: the river. Stands on the bank with the wheel over flowing water. Slow but strong."},
+	"steam_crank": {"name": "Steam crank", "group": "Power", "ports": [0], "inertia": 3.0, "friction": 0.4, "source": SOURCE_STEAM_CRANK,
+		"steam": [1, 2, 3], "joules": 8000.0,
+		"role": "Power source: steam pushes a piston, the piston turns the shaft. 200 W at best, from 1000 W of steam."},
+	"steam_engine": {"name": "Small steam engine", "group": "Power", "ports": [0], "inertia": 12.0, "friction": 0.8, "source": SOURCE_STEAM_ENGINE,
+		"covers": [Vector2i(-1, 0)], "steam": ALL, "joules": 16000.0,
+		"role": "Power source: two cylinders and a flywheel. 480 W at best, from a whole boiler's 2400 W."},
+	"small_motor": {"name": "Small motor", "group": "Power", "ports": [0], "inertia": 0.5, "friction": 0.1, "source": SOURCE_MOTOR, "wire": true,
+		"role": "Turns a shaft from 48 V. 45 W at best, from 60 W of current."},
 	"shaft": {"name": "Shaft", "group": "Transmission", "ports": [0, 2], "inertia": 0.3, "friction": 0.05,
 		"role": "Carries rotation to the next machine in line."},
 	"gears": {"name": "Gear pair", "group": "Transmission", "ports": [0, 2], "inertia": 0.4, "friction": 0.1, "halves": true,
@@ -66,8 +85,21 @@ const INFO: Dictionary = {
 		"role": "A shaft in copper bushings. It drags six times less, which counts on long lines."},
 	"gears_large": {"name": "Reduction gears", "group": "Transmission", "ports": [0, 2], "inertia": 0.9, "friction": 0.12, "halves": true,
 		"role": "Quarter speed, four times the torque, reversed direction. Turned around it speeds a waterwheel up."},
+	"custom_drive": {"name": "Custom transmission", "group": "Transmission", "ports": [0, 2], "inertia": 0.6, "friction": 0.3, "halves": true,
+		"role": "An open frame. Fit the gears you choose: their teeth set the ratio."},
 	"workbench": {"name": "Workbench", "group": "Processing", "ports": [],
-		"role": "Needed for tools, parts and machines. Click it, or craft while you stand next to it."},
+		"role": "Needed for tools, parts and machines. Click it to craft, press E to work on it with your tools."},
+	"research_workbench": {"name": "Research desk", "group": "Processing", "ports": [],
+		"role": "Write down what your machines have proved. That opens the next phase."},
+	"charcoal_kiln": {"name": "Charcoal kiln", "group": "Processing", "ports": [], "fire": true,
+		"role": "Chars wood without letting it burn. Needs fuel of its own."},
+	"brick_kiln": {"name": "Brick kiln", "group": "Processing", "ports": [], "fire": true,
+		"role": "Fires clay and sand into bricks, insulators and crucibles. Needs fuel."},
+	"stone_furnace": {"name": "Stone furnace", "group": "Processing", "ports": [], "fire": true, "fit": "crucible",
+		"role": "Refines copper and iron ore. Needs fuel and one crucible built in. Slag is left over."},
+	"steam_assembler": {"name": "Steam assembler", "group": "Processing", "ports": [], "covers": [Vector2i(-1, 0), Vector2i(0, 1), Vector2i(-1, 1)],
+		"steam": ALL, "joules": 6000.0, "watts": 400.0,
+		"role": "Puts two materials together with steam: cable, coils, fasteners and more. Slow but steady."},
 	"crusher": {"name": "Crusher", "group": "Processing", "ports": [2], "inertia": 2.0, "friction": 1.0,
 		"role": "Grinds ore, or stone into gravel. Output leaves on the side away from the shaft."},
 	"sawmill": {"name": "Sawmill", "group": "Processing", "ports": [2], "inertia": 1.5, "friction": 1.0,
@@ -100,19 +132,81 @@ const INFO: Dictionary = {
 		"role": "Carries items ahead while a shaft from the side turns it. Conveyors in a row share the drive."},
 	"conveyor_corner": {"name": "Conveyor corner", "group": "Logistics", "ports": [], "inertia": 0.6, "friction": 1.8,
 		"role": "Leads a conveyor around a corner. The belt that feeds it also drives it and the next one."},
+	"inclined_conveyor": {"name": "Inclined conveyor", "group": "Logistics", "ports": [1, 3], "inertia": 1.8, "friction": 3.0,
+		"covers": [Vector2i(1, 0), Vector2i(2, 0)], "role": "Carries items up one storey over three cells. The shaft turns it at the low end."},
+	"steam_inserter": {"name": "Steam inserter", "group": "Logistics", "ports": [], "steam": ALL, "joules": 2000.0, "watts": 250.0,
+		"role": "An arm that takes one item two cells ahead and puts it beside or behind itself. Click it to turn the drop side."},
 	"splitter": {"name": "Splitter", "group": "Logistics", "ports": [],
 		"role": "Deals items out in turn: ahead, right, left. Skips a side that is full."},
 	"merger": {"name": "Merger", "group": "Logistics", "ports": [],
 		"role": "Joins up to three lines into one and takes from each in turn."},
 	"sorter": {"name": "Sorter", "group": "Logistics", "ports": [],
 		"role": "The chosen item goes ahead, everything else to the right. Click it with that item in hand."},
+	"tree_tap": {"name": "Tree tap", "group": "Water", "ports": [], "fit": "collection_cup",
+		"role": "Set it on a latex tree and hang a collection cup under it. The sap runs slowly while the tree lives."},
+	"water_intake": {"name": "Water intake", "group": "Water", "ports": [], "water": ALL,
+		"role": "Draws from a lake or river next to it. The water does not climb by itself: lead it down, or pump it."},
+	"fill_funnel": {"name": "Fill funnel", "group": "Water", "ports": [], "water": ALL, "litres": 10.0,
+		"role": "Pour a bucket in here. It drains into the pipes, tank or boiler beside it."},
+	"water_tank": {"name": "Water tank", "group": "Water", "ports": [], "water": ALL, "litres": 200.0,
+		"role": "Holds 200 litres. Water leaves it only towards something lower."},
+	"water_pipe": {"name": "Water pipe", "group": "Water", "ports": [], "water": [0, 2], "litres": 10.0,
+		"role": "Leads cold water. Steam parts do not fit it."},
+	"fluid_junction": {"name": "Water junction", "group": "Water", "ports": [], "water": [0, 1, 2, 3], "litres": 10.0,
+		"role": "Joins water pipes from four sides."},
+	"water_valve": {"name": "Water valve", "group": "Water", "ports": [], "water": [0, 2], "litres": 10.0,
+		"role": "Opens and closes a water line."},
+	"siphon_valve": {"name": "Siphon shutoff", "group": "Water", "ports": [], "water": [0, 2], "litres": 10.0,
+		"role": "Ends a hose and closes it, so that a filled siphon stays filled."},
+	"hand_water_pump": {"name": "Hand water pump", "group": "Water", "ports": [], "water": [0, 2], "lift": 8.0,
+		"role": "Hold the interact button to pump water from the back to the front, up to 8 m high."},
+	"beam_water_pump": {"name": "Beam water pump", "group": "Water", "ports": [1, 3], "inertia": 4.0, "friction": 0.8, "water": [0, 2], "lift": 15.0,
+		"role": "A rocking beam lifts water while a shaft turns it. The higher the lift, the more torque it takes."},
+	"boiler": {"name": "Small boiler", "group": "Steam", "ports": [], "fire": true, "water": [1, 2, 3], "litres": 20.0, "steam": [0], "joules": 80000.0,
+		"role": "Fire below, water above. Gives up to 2400 W of steam at the front. Pour water in with a bucket or lead it in."},
+	"steam_pipe": {"name": "Steam pipe", "group": "Steam", "ports": [], "steam": [0, 2], "joules": 2000.0,
+		"role": "Insulated pipe for steam. Every metre loses a little heat."},
+	"steam_elbow": {"name": "Steam elbow", "group": "Steam", "ports": [], "steam": [1, 2], "joules": 2000.0,
+		"role": "Turns a steam line by a quarter."},
+	"steam_junction": {"name": "Steam junction", "group": "Steam", "ports": [], "steam": [0, 1, 2, 3], "joules": 2000.0,
+		"role": "Splits a steam line. All branches share the same steam."},
+	"steam_valve": {"name": "Steam valve", "group": "Steam", "ports": [], "steam": [0, 2], "joules": 2000.0,
+		"role": "Opens and closes a steam line."},
+	"steam_relief": {"name": "Steam relief", "group": "Steam", "ports": [], "steam": [0, 2], "joules": 2000.0,
+		"role": "Lets steam out by itself when the line reaches its limit."},
+	"steam_gauge": {"name": "Steam gauge", "group": "Steam", "ports": [], "steam": [0, 2], "joules": 2000.0,
+		"role": "Shows how full the line is and how much steam passes."},
+	"steam_buffer": {"name": "Steam buffer", "group": "Steam", "ports": [], "steam": [0, 1, 2, 3], "joules": 40000.0,
+		"role": "A small vessel that evens out a line. It stores steam and makes none."},
+	"steam_exhaust": {"name": "Exhaust outlet", "group": "Steam", "ports": [], "steam": [0, 1, 2, 3], "joules": 2000.0,
+		"role": "Empties a steam line into the open air while it is open."},
+	"small_dynamo": {"name": "Small dynamo", "group": "Electric", "ports": [2], "inertia": 2.0, "friction": 0.4, "wire": true,
+		"role": "Turns shaft power into 48 V, at most 320 W. It wants 120 rpm and gives back three quarters."},
+	"steam_converter": {"name": "Steam-electric converter", "group": "Electric", "ports": [], "covers": [Vector2i(-1, 0), Vector2i(-2, 0)], "steam": ALL, "joules": 16000.0, "wire": true,
+		"role": "Engine and dynamo on one bed. 320 W at best, from the same steam the two would take."},
+	"power_pole": {"name": "Small power pole", "group": "Electric", "ports": [], "wire": true, "role": "Holds cable up. A cable reaches 8 m from pole to pole."},
+	"wall_terminal": {"name": "Wall terminal", "group": "Electric", "ports": [], "wire": true, "role": "A branch point for cable inside a workshop."},
+	"dc_switch": {"name": "Manual switch", "group": "Electric", "ports": [], "wire": true, "role": "Connects or separates the cables that end on it."},
+	"fuse_module": {"name": "Pilot fuse", "group": "Electric", "ports": [], "wire": true, "role": "Separates its cables when more than 7 A pass. Click it to set it again."},
+	"electric_meter": {"name": "Pilot power meter", "group": "Electric", "ports": [], "wire": true, "role": "Shows what the source can give, what is asked for, what arrives and what the cables lose."},
+	"electric_lamp": {"name": "Workshop lamp", "group": "Electric", "ports": [], "wire": true, "role": "20 W of warm light."},
 }
-const GROUPS: PackedStringArray = ["Power", "Transmission", "Control", "Processing", "Logistics", "Structure", "Walls", "Roof", "Access"]
-const MOVERS: PackedStringArray = ["hopper", "chute", "conveyor", "conveyor_corner", "splitter", "merger", "sorter"]
+const ALL: Array = [0, 1, 2, 3, "sides"]
+## Cables and hoses that are hung between two machines: item -> what both ends need, reach in cells.
+const LINKS: Dictionary = {"water_hose": "water", "steam_hose": "steam", "insulated_cable": "wire"}
+const LINK_MAX: int = 8
+## Joules in one piece of fuel, and how many pieces a firebox holds.
+const FUELS: Dictionary = {"coal": 900000.0, "charcoal": 360000.0, "wood": 200000.0, "branch": 40000.0}
+const FUEL_MAX: int = 20
+const ASH_J: float = 1500000.0
+## Gears a custom transmission takes -> teeth.
+const DRIVE_GEARS: Dictionary = {"gear_wood": 12, "iron_gear": 16, "gear_large": 24}
+const GROUPS: PackedStringArray = ["Power", "Transmission", "Control", "Processing", "Logistics", "Water", "Steam", "Electric", "Structure", "Walls", "Roof", "Access"]
+const MOVERS: PackedStringArray = ["hopper", "chute", "conveyor", "conveyor_corner", "inclined_conveyor", "splitter", "merger", "sorter"]
 const MAX_CHUTES: int = 3
 
 ## Workshop parts live in their own layer (session.structures) and share a cell with a machine.
-## slot: "floor", "edge" (one per side, by rotation), "post" (cell corner), "beam", "roof", "step".
+## slot: "floor", "mount", "edge" (one per side, by rotation), "post" (cell corner), "beam", "roof", "step".
 ## top: how high an edge part blocks (metres). opens: a click opens it. rise: metres climbed per cell.
 const STRUCTURES: Dictionary = {
 	"foundation": {"name": "Foundation", "group": "Structure", "slot": "floor", "role": "Level stone base. Evens out ground that is too rough for machines."},
@@ -143,6 +237,8 @@ const STRUCTURES: Dictionary = {
 	"roof_slope": {"name": "Sloped roof", "group": "Roof", "slot": "roof", "rise": 0.5, "role": "Shingles that rise ahead. The next one behind it continues the slope."},
 	"roof_corner": {"name": "Roof corner", "group": "Roof", "slot": "roof", "role": "Joins two slopes at a corner."},
 	"roof_ridge": {"name": "Roof ridge", "group": "Roof", "slot": "roof", "role": "Closes the top where two slopes meet."},
+	"gable_wall": {"name": "Gable wall", "group": "Walls", "slot": "edge", "top": 2.5, "role": "A wall with a slanted top that closes the end of a sloped roof."},
+	"upper_floor_mount": {"name": "Machine floor mount", "group": "Structure", "slot": "mount", "role": "Spreads the weight of a machine on an upper floor. Shaft machines and boilers need one there."},
 }
 
 ## Middle of the crank's handle, relative to its turning shaft (metres, output along +X).
@@ -183,7 +279,7 @@ static func group(kind: String) -> String:
 
 ## A machine that turns inputs into outputs by a recipe of RecipeDB.
 static func is_station(kind: String) -> bool:
-	return INFO.has(kind) and INFO[kind]["group"] == "Processing" and kind != "workbench"
+	return INFO.has(kind) and INFO[kind]["group"] == "Processing" and not kind in ["workbench", "research_workbench"]
 
 
 static func is_crate(kind: String) -> bool:
@@ -196,3 +292,56 @@ static func dir_of(rot: int) -> Vector2i:
 
 static func turns(kind: String) -> bool:
 	return INFO.has(kind) and INFO[kind].has("inertia")
+
+
+static func storey_of(cell: Vector2i) -> int:
+	return floori((cell.y + STRIDE / 2) / float(STRIDE))
+
+
+## The cell on the ground below (or the cell itself).
+static func ground(cell: Vector2i) -> Vector2i:
+	return Vector2i(cell.x, cell.y - storey_of(cell) * STRIDE)
+
+
+static func on_storey(cell: Vector2i, storey: int) -> Vector2i:
+	return Vector2i(cell.x, cell.y + storey * STRIDE)
+
+
+## A direction or offset of a machine's own frame, turned into the world's.
+static func turned(v: Vector2i, rot: int) -> Vector2i:
+	return v.x * dir_of(rot) + v.y * dir_of(rot + 1)
+
+
+## Every cell a machine stands on, its origin first.
+static func cells_of(cell: Vector2i, b: Dictionary) -> Array[Vector2i]:
+	var out: Array[Vector2i] = [cell]
+	for v: Vector2i in INFO[b["kind"]].get("covers", []):
+		out.append(cell + turned(v, b["rot"]))
+	return out
+
+
+## Where a machine's products and a mover's load go.
+static func ahead_of(cell: Vector2i, b: Dictionary) -> Vector2i:
+	if b["kind"] == "inclined_conveyor":
+		return on_storey(cell + dir_of(b["rot"]) * 3, 1)
+	return cell + dir_of(b["rot"])
+
+
+## World sides [cell, direction] of a machine that carry a "water" or "steam" port.
+static func pipe_sides(cell: Vector2i, b: Dictionary, medium: String) -> Array:
+	var sides: Variant = INFO[b["kind"]].get(medium)
+	if sides == null:
+		return []
+	var own: Array[Vector2i] = cells_of(cell, b)
+	var out: Array = []
+	for c: Vector2i in (own if sides.has("sides") else [cell]):
+		for d in 4:
+			if sides.has(posmod(d - int(b["rot"]), 4)) and not own.has(c + DIRS[d]):
+				out.append([c, d])
+	return out
+
+
+## Teeth ratio (output speed / input speed) of a custom transmission, 0 while gears are missing.
+static func drive_ratio(b: Dictionary) -> float:
+	var g: Array = b.get("gears", [])
+	return 0.0 if g.size() < 2 else -float(DRIVE_GEARS[g[0]]) / float(DRIVE_GEARS[g[1]])

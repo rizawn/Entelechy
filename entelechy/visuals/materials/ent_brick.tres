@@ -1,0 +1,19 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_albedo.jpg" id="1_dbt2g"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_orm.jpg" id="2_5fxqv"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_normal.jpg" id="3_jw8ru"]
+
+[resource]
+resource_name = "ent_brick"
+albedo_color = Color(0.86, 0.42, 0.28, 1)
+albedo_texture = ExtResource("1_dbt2g")
+roughness_texture = ExtResource("2_5fxqv")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_texture = ExtResource("3_jw8ru")
+ao_enabled = true
+ao_texture = ExtResource("2_5fxqv")
+uv1_scale = Vector3(2.4, 2.4, 2.4)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

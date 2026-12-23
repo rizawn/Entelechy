@@ -47,7 +47,7 @@ static func describe(w: Dictionary) -> String:
 	if w["state"] != "ok":
 		return "Damaged: %s\n%s" % [w["error"], when]
 	var stage: String = "Creative" if w["mode"] == GameSession.MODE_CREATIVE else \
-		("Survival, Era I complete" if int(w["stage"]) > Quests.TIERS.size() else "Survival, Era I stage %d of %d" % [w["stage"], Quests.TIERS.size()])
+		"Survival, " + Quests.place_name(w["stage"])
 	var text: String = "%s\nSeed %d   %d min played   last %s" % [stage, w["seed"], w["minutes"], when]
 	if w["backup"]:
 		text += "\nThe main file is damaged; its backup will be used."

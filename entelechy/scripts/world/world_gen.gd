@@ -39,6 +39,8 @@ const RIVER_BLEND: float = 90.0
 
 var world_seed: int = 1
 var version: int = VERSION
+## Chunks without open patches (Deposits): where an older world was already lived in.
+var no_deposits: Dictionary = {}
 var _base: FastNoiseLite = FastNoiseLite.new()
 var _hills: FastNoiseLite = FastNoiseLite.new()
 var _detail: FastNoiseLite = FastNoiseLite.new()
@@ -259,6 +261,7 @@ func chunk_resources(c: Vector2i) -> Array[Dictionary]:
 					"pos": Vector3(x, height(x, z), z), "scale": sc, "yaw": yaw,
 				})
 				break
+	out.append_array(Deposits.of_chunk(self, c, placed))
 	return out
 
 

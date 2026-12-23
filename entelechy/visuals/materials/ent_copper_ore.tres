@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_albedo.jpg" id="1_ldame"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_orm.jpg" id="2_ri6ot"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_normal.jpg" id="3_7v1rn"]
+
+[resource]
+resource_name = "ent_copper_ore"
+albedo_color = Color(0.44, 0.74, 0.6, 1)
+albedo_texture = ExtResource("1_ldame")
+metallic = 0.15
+roughness = 0.85
+roughness_texture = ExtResource("2_ri6ot")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 1.4
+normal_texture = ExtResource("3_7v1rn")
+ao_enabled = true
+ao_texture = ExtResource("2_ri6ot")
+uv1_scale = Vector3(1.8, 1.8, 1.8)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

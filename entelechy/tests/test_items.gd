@@ -83,7 +83,7 @@ func test_every_recipe_can_be_laid_out_and_found_again() -> void:
 		var r: Dictionary = RecipeDB.RECIPES[id]
 		check(r["at"] == RecipeDB.HAND or BuildingDB.is_kind(r["at"]), "%s has a station" % id)
 		if not RecipeDB.by_hand(id):
-			check(float(r["load"]) > 0.0, "%s takes torque" % id)
+			check(float(r.get("load", r.get("heat", 0.0))) > 0.0, "%s takes torque or heat" % id)
 			continue
 		var width: int = 2 if r["at"] == RecipeDB.HAND else 3
 		check(Crafting.match_grid(Crafting.layout(id, width), width, width == 3).has(id), "%s matches its own layout" % id)
@@ -124,6 +124,12 @@ func test_everything_can_be_made_from_the_wild() -> void:
 					for item: String in r["out"]:
 						grew = grew or not known.has(item)
 						known[item] = true
+			if known.has_all(["tree_tap", "collection_cup"]) and not known.has("latex"):
+				known["latex"] = true # drips from a tapped tree
+				grew = true
+			for from: Array in [["stone_furnace", "ash"], ["empty_bucket", "half_bucket"], ["empty_bucket", "filled_bucket"], ["copper_strip", "wire_offcut"]]:
+				if known.has(from[0]): # left over, filled at the water, cut off at the bench
+					known[from[1]] = true
 		for kind: String in Quests.TIERS[stage - 1]["unlocks"]:
 			check(known.has(kind), "%s can be built in stage %d" % [kind, stage])
 	for id: String in ItemDB.ids():

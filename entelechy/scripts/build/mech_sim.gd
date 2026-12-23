@@ -8,6 +8,7 @@ extends Node
 ## Nothing runs while the game is paused or closed.
 
 signal produced(cell: Vector2i, item: String, amount: int)
+signal told(text: String, level: int)
 
 const TICK: float = 1.0 / 60.0
 const MAX_TICKS_PER_FRAME: int = 5
@@ -20,6 +21,7 @@ const HISTORY: int = 120 # samples kept for the inspected machine, 10 per second
 var session: GameSession = null
 var build: BuildManager = null
 var logistics: Logistics = null
+var plant: PlantSim = null
 var stats: FactoryStats = FactoryStats.new(self)
 var net: MechNetwork = null
 var ticks_run: int = 0
@@ -34,7 +36,8 @@ var _meta: PackedInt32Array = PackedInt32Array() # per node: network id, status
 var _inputs: PackedFloat64Array = PackedFloat64Array()
 var _flow: Dictionary = {} # waterwheel cell -> water speed driving it forward, m/s
 var _driven: Dictionary = {} # crank cell -> true while held
-var _driver: Dictionary = {} # network id -> node index of its source
+var _drivers: Dictionary = {} # network id -> node indices of its sources
+var _plant_driven: Array[Vector2i] = [] # steam and electric sources
 var _loaded: Array[Vector2i] = [] # machines that can resist
 var _lamps: Dictionary = {} # cell -> what its lamp shows
 var _views: Array[Array] = [] # [cell, model, output index of the input half, of the output half, posed once?]
@@ -48,6 +51,8 @@ func setup(game_session: GameSession, builder: BuildManager) -> void:
 	session = game_session
 	build = builder
 	logistics = Logistics.new(session)
+	plant = PlantSim.new(self)
+	logistics.arms = Arms.new(logistics, plant)
 	build.buildings_changed.connect(mark_dirty)
 	mark_dirty()
 
@@ -115,6 +120,14 @@ func _tick() -> void:
 		return
 	_out = out
 	_process_machines()
+	for cell: Vector2i in _plant_driven:
+		var s: int = (net.node_of[cell] as Vector2i).x * OUT
+		plant.drawn[cell] = float(plant.drawn.get(cell, 0.0)) + absf(_out[s + 4] * _out[s]) * TICK
+	for cell: Vector2i in plant.loads: # what a dynamo's shaft really received
+		if session.buildings[cell]["kind"] == "small_dynamo":
+			plant.drawn[cell] = float(plant.drawn.get(cell, 0.0)) + absf(float(plant.loads[cell]) * _out[(net.node_of[cell] as Vector2i).x * OUT]) * TICK
+	if ticks_run % PlantSim.TICKS == 3:
+		plant.step()
 	if ticks_run % Logistics.TICKS == 0:
 		logistics.step(func(cell: Vector2i) -> float: return absf(rpm_of(cell)))
 		_sample_history()
@@ -134,25 +147,31 @@ func _rebuild() -> void:
 	_out.resize(net.cell_of_node.size() * OUT)
 	_inputs.resize(net.cell_of_node.size() * 2)
 	_flow.clear()
-	_driver.clear()
+	_drivers.clear()
+	_plant_driven.clear()
 	_loaded.clear()
 	_lamps.clear()
 	for cell: Vector2i in net.node_of:
 		var kind: String = session.buildings[cell]["kind"]
-		if kind in ["load", "brake", "conveyor", "conveyor_corner"] or BuildingDB.is_station(kind):
+		if kind in ["load", "brake", "conveyor", "conveyor_corner", "inclined_conveyor", "small_dynamo", "beam_water_pump"] or BuildingDB.is_station(kind):
 			_loaded.append(cell)
+			if session.buildings[cell].has("vein"):
+				_note_patch(cell)
 	for i in net.cell_of_node.size():
 		_out[i * OUT] = net.nodes[i * 6 + 4]
 		_out[i * OUT + 1] = net.nodes[i * 6 + 5]
 		var cell: Vector2i = net.cell_of_node[i]
 		if int(net.nodes[i * 6 + 3]) != BuildingDB.SOURCE_NONE and _core_ok:
-			_driver[_meta[2 + 2 * i]] = i
+			(_drivers.get_or_add(_meta[2 + 2 * i], []) as Array).append(i)
+			if int(net.nodes[i * 6 + 3]) >= BuildingDB.SOURCE_STEAM_CRANK:
+				_plant_driven.append(cell)
 		if session.buildings[cell]["kind"] == "waterwheel":
 			_flow[cell] = wheel_flow(build.chunks.gen, cell, int(session.buildings[cell]["rot"]))
 	for cell: Vector2i in _driven.keys():
 		if not session.buildings.has(cell):
 			_driven.erase(cell)
 	logistics.refresh()
+	plant.refresh()
 	_indicate_all()
 
 
@@ -183,6 +202,8 @@ func _gather_inputs() -> void:
 	for cell: Vector2i in _driven:
 		if net.node_of.has(cell):
 			_inputs[(net.node_of[cell] as Vector2i).x * 2] = 1.0
+	for cell: Vector2i in _plant_driven:
+		_inputs[(net.node_of[cell] as Vector2i).x * 2] = plant.input_of(cell)
 	for cell: Vector2i in _flow:
 		_inputs[(net.node_of[cell] as Vector2i).x * 2] = _flow[cell]
 	for cell: Vector2i in _loaded:
@@ -197,7 +218,9 @@ func load_of(cell: Vector2i) -> float:
 			return BuildingDB.LOAD_BLOCK_NM
 		"brake":
 			return BuildingDB.BRAKE_NM if b.get("on", false) else 0.0
-		"conveyor", "conveyor_corner":
+		"small_dynamo", "beam_water_pump":
+			return plant.loads.get(cell, 0.0)
+		"conveyor", "conveyor_corner", "inclined_conveyor":
 			return 0.4 * (b.get("items", []) as Array).size()
 	var e: Dictionary = session.crushers.get(cell, {})
 	return float(Processing.recipe_of(e)["load"]) if not e.is_empty() and Processing.can_work(e) else 0.0
@@ -206,22 +229,57 @@ func load_of(cell: Vector2i) -> float:
 func _process_machines() -> void:
 	for cell: Vector2i in session.crushers:
 		var e: Dictionary = session.crushers[cell]
-		var runs: int = Processing.step(session, e, rpm_of(cell), 1)
-		if runs <= 0:
-			continue
-		var kind: String = session.buildings[cell]["kind"]
-		var out: Dictionary = Processing.recipe_of(e)["out"]
-		var water: bool = source_kind(cell) == "waterwheel"
-		session.count_stat("worked:" + kind, runs)
-		stats.finished(cell, runs)
-		for id: String in out:
-			var made: int = runs * int(out[id])
-			session.count_stat("made:" + id, made)
-			if kind == "assembler":
-				session.count_stat("assembled:" + id, made)
-			if water:
-				session.count_stat("made_by_water", made)
-			produced.emit(cell, id, made)
+		if BuildingDB.INFO[session.buildings[cell]["kind"]].has("fire"):
+			continue # PlantSim heats those
+		var runs: int = Processing.step(session, e, speed_of(cell), 1, _dig.bind(cell) if session.buildings[cell].has("vein") else Callable())
+		if runs > 0:
+			finished(cell, runs)
+
+
+## A drill takes what it brings up out of the open patch below it, and stops when that is used up.
+func _dig(cell: Vector2i) -> bool:
+	var ok: bool = build.chunks.draw(session.buildings[cell]["vein"])
+	_note_patch(cell)
+	return ok
+
+
+func _note_patch(cell: Vector2i) -> void:
+	var id: String = session.buildings[cell]["vein"]
+	session.crusher_entry(cell)["spent"] = build.chunks.left(id, RecipeDB.RECIPES[session.crusher_entry(cell)["recipe"]]["vein"]) <= 0
+
+
+## Turns a machine works with, rpm. Steam moves an assembler without a shaft.
+func speed_of(cell: Vector2i) -> float:
+	var info: Dictionary = BuildingDB.INFO[session.buildings[cell]["kind"]]
+	if not info.has("watts"):
+		return rpm_of(cell)
+	var b: Dictionary = session.buildings[cell]
+	if speed_of_steam(cell) > 0.0:
+		plant.use_steam(b, float(info["watts"]) * TICK)
+	return speed_of_steam(cell)
+
+
+## The same for a machine that steam works directly, without using any.
+func speed_of_steam(cell: Vector2i) -> float:
+	var b: Dictionary = session.buildings[cell]
+	return 60.0 if float(b.get("steam", 0.0)) >= float(BuildingDB.INFO[b["kind"]]["watts"]) and Processing.can_work(session.crusher_entry(cell)) else 0.0
+
+
+func finished(cell: Vector2i, runs: int) -> void:
+	var kind: String = session.buildings[cell]["kind"]
+	var out: Dictionary = Processing.recipe_of(session.crushers[cell])["out"]
+	var by: Array = source_kinds(cell)
+	session.count_stat("worked:" + kind, runs)
+	stats.finished(cell, runs)
+	for id: String in out:
+		var made: int = runs * int(out[id])
+		session.count_stat("made:" + id, made)
+		if kind in ["assembler", "steam_assembler"]:
+			session.count_stat("assembled:" + id, made)
+		for how: Array in [["waterwheel", "made_by_water"], ["steam_crank", "made_by_steam"], ["steam_engine", "made_by_steam"], ["small_motor", "made_by_current"]]:
+			if by.has(how[0]):
+				session.count_stat(how[1], made)
+		produced.emit(cell, id, made)
 
 
 # ---------------------------------------------------------------- views
@@ -327,17 +385,17 @@ func network_of(cell: Vector2i) -> int:
 	return _meta[2 + 2 * (net.node_of[cell] as Vector2i).x] if _core_ok and net.node_of.has(cell) else -1
 
 
-## Kind of the power source on this machine's line, "" when there is none.
-func source_kind(cell: Vector2i) -> String:
+## Kinds of the power sources on this machine's line.
+func source_kinds(cell: Vector2i) -> Array:
 	refresh()
-	var id: int = network_of(cell)
-	return String(session.buildings[net.cell_of_node[_driver[id]]]["kind"]) if _driver.has(id) else ""
+	return (_drivers.get(network_of(cell), []) as Array).map(func(s: int) -> String: return session.buildings[net.cell_of_node[s]]["kind"])
 
 
 ## Everything the inspector shows about a turning machine. Torques are N*m, power W.
 ##   demand      what the loads behind this point ask for
 ##   torque      what is really delivered here
-##   source      {} or {kind, torque, power, stall, peak, input}
+##   source      {} or {kind, torque, demand, power, stall, peak, input, count}: this machine when it is a
+##               source, else the strongest one; power and peak are those of all sources together
 func readings(cell: Vector2i) -> Dictionary:
 	refresh()
 	if net == null or not net.node_of.has(cell):
@@ -354,79 +412,24 @@ func readings(cell: Vector2i) -> Dictionary:
 		"energy": 0.5 * float(BuildingDB.INFO[session.buildings[cell]["kind"]]["inertia"]) * _out[b] * _out[b],
 		"network": network_of(cell), "source": {},
 	}
-	if _core_ok and _driver.has(r["network"]):
-		var s: int = _driver[r["network"]]
-		var kind: int = int(net.nodes[s * 6 + 3])
-		var curve: PackedFloat64Array = SimBridge.source_curve(kind, _inputs[s * 2])
-		r["source"] = {"kind": session.buildings[net.cell_of_node[s]]["kind"], "torque": absf(_out[s * OUT + 4]),
-			"demand": _out[s * OUT + 3], "power": absf(_out[s * OUT + 4] * _out[s * OUT]),
-			"stall": curve[0], "peak": curve[2], "input": _inputs[s * 2]}
+	var best: float = -1.0
+	for s: int in (_drivers.get(r["network"], []) if _core_ok else []):
+		var curve: PackedFloat64Array = SimBridge.source_curve(int(net.nodes[s * 6 + 3]), _inputs[s * 2])
+		var power: float = absf(_out[s * OUT + 4] * _out[s * OUT])
+		var all: Dictionary = r["source"]
+		var rank: float = INF if net.cell_of_node[s] == cell else curve[2]
+		if rank > best:
+			best = rank
+			r["source"] = {"kind": session.buildings[net.cell_of_node[s]]["kind"], "torque": absf(_out[s * OUT + 4]),
+				"demand": _out[s * OUT + 3], "own": power, "stall": curve[0], "peak": all.get("peak", 0.0), "power": all.get("power", 0.0),
+				"input": _inputs[s * 2], "count": all.get("count", 0)}
+		r["source"]["peak"] += curve[2]
+		r["source"]["power"] += power
+		r["source"]["count"] += 1
 	return r
-
-
-## Follows the shafts from a standing machine: an open clutch or a closed brake on the way, or "".
-func _held_by(cell: Vector2i) -> String:
-	var seen: Dictionary = {cell: true}
-	var todo: Array[Vector2i] = [cell]
-	var clutch: bool = false
-	var brake: bool = false
-	var source: bool = false
-	while not todo.is_empty():
-		var c: Vector2i = todo.pop_back()
-		var b: Dictionary = session.buildings[c]
-		source = source or int(BuildingDB.INFO[b["kind"]].get("source", 0)) != 0
-		brake = brake or (b["kind"] == "brake" and b.get("on", false))
-		if b["kind"] == "clutch" and not b.get("on", true):
-			clutch = true
-			continue
-		for n: Vector2i in net.joined[c]:
-			if not seen.has(n):
-				seen[n] = true
-				todo.append(n)
-	if not source and clutch:
-		return "NO POWER: a clutch on this line is open"
-	return "HELD: a brake on this line is applied" if brake else ""
 
 
 ## One line saying what a machine is doing and, when it is not working, exactly why.
 func diagnose(cell: Vector2i) -> String:
 	refresh()
-	var b: Dictionary = session.buildings[cell]
-	var kind: String = b["kind"]
-	if not net.node_of.has(cell):
-		return logistics.diagnose(cell) if BuildingDB.group(kind) == "Logistics" else ""
-	if fault_of(cell) != "":
-		return "BLOCKED: " + fault_of(cell)
-	var r: Dictionary = readings(cell)
-	var src: Dictionary = r["source"]
-	if BuildingDB.is_station(kind):
-		var why: String = Processing.problem(session.crusher_entry(cell))
-		if why != "":
-			return why
-	if kind == "brake" and b.get("on", false):
-		return "BRAKE ON: holding the shaft"
-	if bool(r["stalled"]):
-		if not src.is_empty() and float(src["demand"]) > float(src["stall"]):
-			return "STALLED: the load needs %.0f N·m at the %s, which gives at most %.0f N·m" % [
-				src["demand"], BuildingDB.display_name(src["kind"]).to_lower(), src["stall"]]
-		return "STALLED: too much load behind this point"
-	if bool(r["slipping"]):
-		return "SLIPPING: more torque asked than this coupling can hold"
-	if kind == "clutch" and not b.get("on", true):
-		return "CLUTCH OPEN: the far side gets no power"
-	if absf(float(r["rpm"])) < 0.5 and absf(float(r["rpm_in"])) < 0.5:
-		if net.hints.has(cell):
-			return "NOT CONNECTED: " + String(net.hints[cell])
-		if src.is_empty():
-			return "NO POWER: no source reaches this machine" if not (net.joined[cell] as Array).is_empty() else "NOT CONNECTED"
-		var held: String = _held_by(cell)
-		if held != "":
-			return held
-		if src["kind"] == "crank" and float(src["input"]) == 0.0:
-			return "IDLE: nobody is turning the crank"
-		if src["kind"] == "waterwheel" and absf(float(src["input"])) < BuildingDB.WHEEL_MIN_FLOW:
-			return "IDLE: the water here does not flow"
-		return "IDLE"
-	if BuildingDB.is_station(kind) and absf(float(r["rpm"])) < RecipeDB.MIN_RPM:
-		return "TOO SLOW: needs at least 5 rpm"
-	return "RUNNING"
+	return ShaftText.diagnose(self, cell) if net.node_of.has(cell) else PlantText.diagnose(self, cell)

@@ -1,0 +1,111 @@
+class_name Arms
+extends RefCounted
+## Steam inserters: take one piece two cells ahead, swing, put it down beside or behind, swing back.
+## The piece is in the gripper from the moment it left its place until the next place has it.
+##
+## Building fields: phase (WAIT over the pickup, CARRY, PLACE, BACK), cycle (seconds into the
+## swing), held, drop (index of DROPS), reach (1 or 2), filter.
+
+enum {WAIT, CARRY, PLACE, BACK}
+const DROPS: Array[Vector2i] = [Vector2i(0, 1), Vector2i(0, -1), Vector2i(-1, 0), Vector2i(-1, 1)]
+const DROP_NAMES: PackedStringArray = ["right", "left", "back", "back right"]
+const SWING: float = 1.4 # seconds each way
+const DT: float = 0.1
+
+var logistics: Logistics = null
+var plant: PlantSim = null
+var cells: Array[Vector2i] = []
+
+
+func _init(l: Logistics, p: PlantSim) -> void:
+	logistics = l
+	plant = p
+
+
+func refresh() -> void:
+	cells.clear()
+	for c: Vector2i in logistics.session.buildings:
+		if logistics.session.buildings[c]["kind"] == "steam_inserter":
+			cells.append(c)
+	cells.sort()
+
+
+static func pickup(c: Vector2i, b: Dictionary) -> Vector2i:
+	return c + BuildingDB.dir_of(b["rot"]) * int(b.get("reach", 2))
+
+
+static func target(c: Vector2i, b: Dictionary) -> Vector2i:
+	return c + BuildingDB.turned(DROPS[int(b.get("drop", 2))], b["rot"])
+
+
+func step() -> void:
+	for c: Vector2i in cells:
+		var b: Dictionary = logistics.session.buildings[c]
+		match int(b.get("phase", WAIT)):
+			WAIT:
+				var id: String = _grip(c, b)
+				if id != "":
+					b["held"] = id
+					b["phase"] = CARRY
+					b["cycle"] = 0.0
+					logistics.session.dirty = true
+			PLACE:
+				if logistics.give(target(c, b), b["held"], c):
+					b.erase("held")
+					b["phase"] = BACK
+					b["cycle"] = 0.0
+					logistics.session.count_stat("arm_moves", 1)
+			_:
+				var need: float = float(BuildingDB.INFO["steam_inserter"]["watts"]) * DT
+				if float(b.get("steam", 0.0)) < need:
+					continue # without steam it stays exactly where it is
+				plant.use_steam(b, need)
+				b["cycle"] = float(b.get("cycle", 0.0)) + DT
+				if float(b["cycle"]) >= SWING:
+					b["cycle"] = 0.0
+					b["phase"] = PLACE if int(b["phase"]) == CARRY else WAIT
+
+
+## Takes one piece that the target has a use and room for. "" when there is none.
+func _grip(c: Vector2i, b: Dictionary) -> String:
+	if float(b.get("steam", 0.0)) < 100.0:
+		return ""
+	var from: Vector2i = pickup(c, b)
+	from = logistics.session.covers.get(from, from)
+	var to: Vector2i = target(c, b)
+	var store: Variant = logistics.store_of(from)
+	if store != null:
+		var ids: Array = store.keys()
+		ids.sort()
+		for id: String in ids:
+			if b.get("filter", id) == id and logistics.accepts(to, id, c, true):
+				Processing._change(store, id, -1)
+				return id
+	elif logistics.session.buildings.has(from) and BuildingDB.MOVERS.has(logistics.session.buildings[from]["kind"]):
+		var items: Array = Logistics.items_of(logistics.session.buildings[from])
+		for i in items.size():
+			if int(items[i][1]) >= 200 and b.get("filter", items[i][0]) == items[i][0] and logistics.accepts(to, items[i][0], c, true):
+				return items.pop_at(i)[0]
+	return ""
+
+
+## 0 over the pickup, 1 over the target, for the model.
+static func swing(b: Dictionary) -> float:
+	var t: float = smoothstep(0.0, SWING, float(b.get("cycle", 0.0)))
+	return [0.0, t, 1.0, 1.0 - t][int(b.get("phase", WAIT))]
+
+
+func diagnose(c: Vector2i) -> String:
+	var b: Dictionary = logistics.session.buildings[c]
+	if float(b.get("steam", 0.0)) < 100.0:
+		return "NO STEAM: the arm holds still until steam comes back"
+	match int(b.get("phase", WAIT)):
+		WAIT:
+			if not logistics.session.buildings.has(logistics.session.covers.get(pickup(c, b), pickup(c, b))):
+				return "NO SOURCE: nothing stands %d cells ahead" % int(b.get("reach", 2))
+			if not logistics.session.buildings.has(logistics.session.covers.get(target(c, b), target(c, b))):
+				return "NO TARGET: nothing stands to the %s" % DROP_NAMES[int(b.get("drop", 2))]
+			return "WAITING: nothing ahead that the target can use now"
+		PLACE:
+			return "BLOCKED: the target cannot take the %s" % ItemDB.item_name(b["held"]).to_lower()
+	return "MOVING"

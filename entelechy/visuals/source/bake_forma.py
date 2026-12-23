@@ -18,6 +18,11 @@ MATS = {
     "rope": "(0.60,0.48,0.30), metallic=0, roughness=0.95", "gravel": "(0.42,0.41,0.38), metallic=0, roughness=0.95",
     "shingle": "(0.30,0.24,0.18), metallic=0, roughness=0.9",
     "leaf": "(0.32,0.42,0.18), metallic=0, roughness=0.9", "leather": "(0.30,0.18,0.10), metallic=0, roughness=0.8",
+    "coal": "(0.05,0.05,0.05), metallic=0, roughness=0.7", "brick": "(0.55,0.27,0.18), metallic=0, roughness=0.95",
+    "clay": "(0.50,0.42,0.34), metallic=0, roughness=0.95", "sand": "(0.76,0.66,0.46), metallic=0, roughness=1",
+    "iron_ore": "(0.45,0.20,0.12), metallic=0, roughness=0.9", "copper_ore": "(0.22,0.42,0.34), metallic=0, roughness=0.85",
+    "ceramic": "(0.90,0.88,0.82), metallic=0, roughness=0.25", "ember": "(1.0,0.36,0.08), metallic=0, roughness=1",
+    "glow_lamp": "(1.0,0.86,0.6), metallic=0, roughness=1", "water": "(0.20,0.42,0.50), metallic=0.1, roughness=0.1",
     "rubber": "(0.05,0.05,0.05), metallic=0, roughness=0.9",
 }
 src, out, only = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]).resolve(), sys.argv[3:]

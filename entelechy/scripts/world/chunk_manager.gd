@@ -257,8 +257,31 @@ static func _chunk_of_id(id: String) -> Vector2i:
 	return Vector2i(int(parts[0]), int(parts[1]))
 
 
-## True when a gatherable/decor object sits too close to a 1 m building cell centre.
-func blocks_cell(cell: Vector2i) -> bool:
+## True when a trunk or rock stands where a walker with feet at this height would be. Whoever is
+## already inside may walk outwards.
+func solid_at(p: Vector3, from: Vector3) -> bool:
+	for off: Vector2 in [Vector2(-1.5, -1.5), Vector2(1.5, 1.5), Vector2(1.5, -1.5), Vector2(-1.5, 1.5)]:
+		var c: Vector2i = WorldGen.chunk_of(Vector3(p.x + off.x, 0.0, p.z + off.y))
+		if (off.x < 0.0 or off.y < 0.0) and c == WorldGen.chunk_of(Vector3(p.x + 1.5, 0.0, p.z + 1.5)):
+			continue # the same chunk again
+		var chunk: Chunk = chunks.get(c) as Chunk
+		if chunk == null:
+			continue
+		for id: String in chunk.resources:
+			var r: Dictionary = chunk.resources[id]
+			var solid: Vector2 = r["solid"]
+			var at: Vector3 = r["pos"]
+			if solid.x <= 0.0 or p.y > at.y + solid.y - BuildParts.STEP_UP:
+				continue
+			var gap: float = Vector2(p.x - at.x, p.z - at.z).length()
+			if gap < solid.x + CameraRig.PLAYER_RADIUS and gap < Vector2(from.x - at.x, from.z - at.z).length():
+				return true
+	return false
+
+
+## True when a gatherable/decor object sits too close to a 1 m building cell centre. A drill may
+## stand on an open patch.
+func blocks_cell(cell: Vector2i, on_patch: bool = false) -> bool:
 	var center: Vector3 = Vector3(cell.x + 0.5, 0.0, cell.y + 0.5)
 	var chunk: Chunk = chunks.get(WorldGen.chunk_of(center)) as Chunk
 	if chunk == null:
@@ -266,6 +289,8 @@ func blocks_cell(cell: Vector2i) -> bool:
 	for id: String in chunk.resources:
 		var r: Dictionary = chunk.resources[id]
 		var def: Dictionary = ItemDB.RESOURCES[r["kind"]]
+		if on_patch and Deposits.is_patch(r["kind"]):
+			continue
 		var p: Vector3 = r["pos"]
 		var reach: float = float(def["block_radius"]) * float(r["scale"]) + 0.5
 		var dx: float = p.x - center.x
@@ -291,3 +316,18 @@ func gather(id: String) -> Dictionary:
 		resource_exhausted.emit(c)
 	return {"ok": true, "item": def["item"], "amount": int(def["per_hit"]),
 		"remaining": remaining, "kind": kind}
+
+
+## A drill takes one hit from a resource, loaded or not. False when nothing is left.
+func draw(id: String) -> bool:
+	if get_chunk(_chunk_of_id(id)) != null:
+		return gather(id)["ok"]
+	var r: Dictionary = Deposits.find(gen, id)
+	if r.is_empty() or left(id, r["kind"]) <= 0:
+		return false
+	depleted[id] = left(id, r["kind"]) - 1
+	return true
+
+
+func left(id: String, kind: String) -> int:
+	return int(depleted.get(id, ItemDB.RESOURCES[kind]["hits"]))

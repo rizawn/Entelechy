@@ -60,6 +60,9 @@ func _add_machine(c: Vector2i, b: Dictionary, spin: Dictionary) -> void:
 				_edge(first, first + 1, false, BuildingDB.GEARBOX[int(b.get("gear", 0))], 0.95, 0.0)
 			"clutch":
 				_edge(first, first + 1, true, 1.0, 1.0, BuildingDB.CLUTCH_NM if b.get("on", true) else 0.0)
+			"custom_drive":
+				if BuildingDB.drive_ratio(b) != 0.0:
+					_edge(first, first + 1, false, BuildingDB.drive_ratio(b), 0.95, 0.0)
 
 
 func _edge(a: int, b: int, coupling: bool, ratio: float, eff: float, capacity: float) -> void:
@@ -102,9 +105,9 @@ func _join_ports(c: Vector2i, buildings: Dictionary) -> void:
 		if d < 2: # each joint is seen from both sides; add it once
 			_edge(_node_at(c, b, d), _node_at(n, o, (d + 2) % 4), false,
 				_axis_sign(b, d) * _axis_sign(o, (d + 2) % 4), 1.0, 0.0)
-	if b["kind"] == "conveyor":
-		var ahead: Vector2i = c + BuildingDB.dir_of(b["rot"])
-		if buildings.has(ahead) and buildings[ahead]["kind"] == "conveyor" and buildings[ahead]["rot"] == b["rot"]:
+	if b["kind"] in ["conveyor", "inclined_conveyor"]:
+		var ahead: Vector2i = BuildingDB.ahead_of(c, b)
+		if buildings.has(ahead) and buildings[ahead]["kind"] in ["conveyor", "inclined_conveyor"] and buildings[ahead]["rot"] == b["rot"]:
 			(joined[c] as Array).append(ahead)
 			(joined[ahead] as Array).append(c)
 			_edge((node_of[c] as Vector2i).x, (node_of[ahead] as Vector2i).x, false, 1.0, 0.98, 0.0)
@@ -175,6 +178,5 @@ static func status_text(status: int) -> String:
 	match status:
 		0: return ""
 		-20: return "The shafts form a closed loop, so they lock each other. Remove one connection."
-		-21: return "Two power sources drive the same line. Separate them: this version runs one source per line."
 		-22: return "Too many gear steps in a row: the speed ratio is beyond what the parts can take."
 	return "The mechanics core rejected this line (%d)" % status

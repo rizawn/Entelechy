@@ -44,8 +44,8 @@ static func patch_debug_text(text: String, static_bytes: int = -1) -> String:
 static func quest_text(session: GameSession, sim: MechSim) -> String:
 	var t: int = Quests.tier(session)
 	if t > Quests.TIERS.size():
-		return "Era I complete. The journal (J) shows the roadmap."
-	var lines: PackedStringArray = ["Stage %d of %d: %s" % [t, Quests.TIERS.size(), Quests.TIERS[t - 1]["name"]]]
+		return "Era 1.5 complete. The journal (J) shows the roadmap."
+	var lines: PackedStringArray = ["%s: %s" % [Quests.place_name(t), Quests.TIERS[t - 1]["name"].get_slice(": ", 1) if t > Quests.ERA_ONE else Quests.TIERS[t - 1]["name"]]]
 	for g: Dictionary in Quests.goals_of(session, t, sim):
 		lines.append(JournalTab.goal_line(g))
 	return "\n".join(lines)

@@ -24,15 +24,21 @@ const WORK_HEIGHT: float = 1.48 # leaning over a machine
 const CROUCH_SPEED: float = 2.0
 const JUMP_SPEED: float = 4.6
 const GRAVITY: float = 12.5
-## Deepest water the player will walk into.
-const WADE_DEPTH: float = 1.0
+## A swimmer lies in the water: feet this far below the surface, eyes just above it. Swimming
+## starts in deeper water than it ends, so that the shore does not flicker between the two.
+const SWIM_DEPTH: float = 0.7
+const SWIM_START: float = 0.9
+const SWIM_EYE: float = 0.85
+const SWIM_SPEED: float = 2.6
 
 var camera: Camera3D = Camera3D.new()
 var gen: WorldGen = null
-## Callable(cell: Vector2i) -> bool, true when the cell is solid for walking.
+## Callable(cell: Vector2i, feet height) -> bool, true when a machine stands in the way.
 var blocked: Callable = Callable()
 ## Callable(x, z, feet height) -> bool for thin walls, and -> float for the floor under the feet.
 var wall_at: Callable = Callable()
+## Callable(to, from) -> bool for trunks and rocks.
+var solid_at: Callable = Callable()
 var floor_y: Callable = Callable()
 var input_enabled: bool = false
 
@@ -44,12 +50,15 @@ var distance: float = 22.0
 var fp_pos: Vector3 = Vector3.ZERO # feet position
 var fp_pitch: float = 0.0
 var crouching: bool = false
+var swimming: bool = false
 var speed: float = 0.0 # smoothed walking speed, m/s
 var bob_phase: float = 0.0 # radians, one step every PI
 ## Feet position (Vector3) the player walks to and leans in at while working a machine, or null.
 var work_spot: Variant = null
 signal stepped
 signal landed
+signal splashed(into: bool)
+signal stroked
 
 var _target_distance: float = 22.0
 var _switching: bool = false
@@ -88,6 +97,10 @@ func apply_session(s: GameSession) -> void:
 	distance = clampf(s.zoom, DIST_MIN, DIST_MAX)
 	_snap_focus()
 	fp_pos = focus
+	if gen != null and gen.water_level() - fp_pos.y > SWIM_START: # saved while swimming
+		swimming = true
+		_air = float_y() - fp_pos.y
+		_eye = SWIM_EYE
 	_target_distance = distance
 	_switching = false
 	_apply_transform()
@@ -154,7 +167,7 @@ func _unhandled_input(event: InputEvent) -> void:
 				_dragging_pan = mb.pressed
 	if event.is_action_pressed("camera_reset"):
 		reset_view()
-	elif event.is_action_pressed("jump") and first_person and _air <= 0.0 and not crouching:
+	elif event.is_action_pressed("jump") and first_person and _air <= 0.0 and not crouching and not swimming:
 		_fall = JUMP_SPEED
 		_air = 0.001
 	if event.is_action_pressed("zoom_in") and not first_person:
@@ -272,7 +285,8 @@ func update_rig(delta: float, move: Vector2, sprint: bool = false, rotate_input:
 
 func _update_walk(delta: float, move: Vector2, sprint: bool) -> void:
 	crouching = input_enabled and Input.is_action_pressed("crouch")
-	var top: float = CROUCH_SPEED if crouching else (SPRINT_SPEED if sprint else WALK_SPEED)
+	crouching = crouching and not swimming
+	var top: float = SWIM_SPEED * (1.3 if sprint else 1.0) if swimming else CROUCH_SPEED if crouching else (SPRINT_SPEED if sprint else WALK_SPEED)
 	var step: Vector3 = (_forward() * move.y + _right() * move.x)
 	if step.length_squared() > 1.0:
 		step = step.normalized()
@@ -294,7 +308,13 @@ func _update_walk(delta: float, move: Vector2, sprint: bool) -> void:
 		fp_pos = nz
 	var feet: float = fp_pos.y + _air
 	var ground: float = _ground(fp_pos.x, fp_pos.z, feet)
-	if _air > 0.0 or feet - ground > BuildParts.STEP_UP: # jumping, or stepped off an edge
+	var was: bool = swimming
+	swimming = gen != null and gen.water_level() - ground > (SWIM_DEPTH + 0.02 if was else SWIM_START) and feet < float_y() + 0.1
+	if swimming != was:
+		splashed.emit(swimming)
+	if swimming:
+		_swim(delta, move, ground)
+	elif _air > 0.0 or feet - ground > BuildParts.STEP_UP: # jumping, or stepped off an edge
 		_fall -= GRAVITY * delta
 		_air = feet - ground + _fall * delta
 		if _air <= 0.0:
@@ -308,13 +328,40 @@ func _update_walk(delta: float, move: Vector2, sprint: bool) -> void:
 		if floorf(before / PI) != floorf(bob_phase / PI):
 			stepped.emit()
 	fp_pos.y = ground
-	_eye = lerpf(_eye, CROUCH_HEIGHT if crouching else (WORK_HEIGHT if work_spot != null else EYE_HEIGHT), 1.0 - exp(-12.0 * delta))
+	_eye = lerpf(_eye, SWIM_EYE if swimming else CROUCH_HEIGHT if crouching else (WORK_HEIGHT if work_spot != null else EYE_HEIGHT), 1.0 - exp(-12.0 * delta))
 	_dip = lerpf(_dip, 0.0, 1.0 - exp(-9.0 * delta))
 
 
+## Height of the feet of someone who floats: the eyes stay just above the water.
+func float_y() -> float:
+	return gen.water_level() - SWIM_DEPTH
+
+
+func is_under_water() -> bool:
+	return gen != null and camera.global_position.y < gen.water_level() \
+		and gen.height(camera.global_position.x, camera.global_position.z) < gen.water_level()
+
+
+## Space rises, Ctrl dives, looking down while swimming ahead dives too; still water lifts slowly.
+func _swim(delta: float, move: Vector2, ground: float) -> void:
+	var up: float = 0.35
+	if input_enabled:
+		up += Input.get_action_strength("jump") * 1.6 - Input.get_action_strength("crouch") * 2.0
+	if move.y > 0.1 and absf(fp_pitch) > 0.3:
+		up += sin(fp_pitch) * move.y * SWIM_SPEED
+	_fall = lerpf(_fall, up, 1.0 - exp(-5.0 * delta))
+	_air = clampf(fp_pos.y + _air + _fall * delta, ground, maxf(float_y(), ground)) - ground
+	if speed > 0.4:
+		var before: float = bob_phase
+		bob_phase += delta * PI * speed / 1.6
+		if floorf(before / PI) != floorf(bob_phase / PI):
+			stroked.emit()
+
+
 func is_blocked_at(p: Vector3) -> bool:
-	if gen != null and _ground(p.x, p.z, fp_pos.y) < gen.water_level() - WADE_DEPTH and _ground(p.x, p.z, fp_pos.y) < fp_pos.y:
-		return true # too deep; walking back towards the shore always works
+	var feet: Vector3 = Vector3(p.x, fp_pos.y + _air, p.z)
+	if solid_at.is_valid() and solid_at.call(feet, fp_pos):
+		return true
 	if wall_at.is_valid() and bool(wall_at.call(p.x, p.z, fp_pos.y + _air)) and not bool(wall_at.call(fp_pos.x, fp_pos.z, fp_pos.y + _air)):
 		return true
 	if not blocked.is_valid() or _in_machine(fp_pos):
@@ -325,7 +372,7 @@ func is_blocked_at(p: Vector3) -> bool:
 func _in_machine(p: Vector3) -> bool:
 	for off: Vector2 in [Vector2(PLAYER_RADIUS, 0), Vector2(-PLAYER_RADIUS, 0), Vector2(0, PLAYER_RADIUS), Vector2(0, -PLAYER_RADIUS)]:
 		var cell: Vector2i = Vector2i(floori(p.x + off.x), floori(p.z + off.y))
-		if bool(blocked.call(cell)):
+		if bool(blocked.call(cell, fp_pos.y + _air)):
 			return true
 	return false
 

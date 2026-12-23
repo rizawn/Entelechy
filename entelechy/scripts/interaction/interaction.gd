@@ -45,6 +45,7 @@ var _hl_node: MeshInstance3D = null
 var _ui_hover_fn: Callable = Callable()
 var use: MachineUse = MachineUse.new(self)
 var hand: BuildUse = BuildUse.new(self)
+var plant: PlantUse = PlantUse.new(self)
 
 
 func setup(s: GameSession, r: CameraRig, c: ChunkManager, b: BuildManager, m: MechSim, ui_hover: Callable) -> void:
@@ -83,6 +84,7 @@ func held() -> String:
 func select_slot(i: int) -> void:
 	var again: bool = i == selected and build_kind != ""
 	use.belt_from = null
+	plant.link_from = null
 	selected = i
 	build_kind = held() if not again and BuildingDB.is_placeable(held()) else ""
 	if build_kind == "":
@@ -121,8 +123,9 @@ func _sync_hand() -> void:
 
 
 func cancel_build() -> bool:
-	if use.belt_from != null:
+	if use.belt_from != null or plant.link_from != null:
 		use.belt_from = null
+		plant.link_from = null
 		return true
 	if build_kind == "":
 		return false
@@ -179,8 +182,11 @@ func _unhandled_input(event: InputEvent) -> void:
 		hand.copy_hovered()
 	elif event.is_action_pressed("configure"):
 		var cell: Variant = hover.get("cell")
-		if session.buildings.has(cell) and (BuildingDB.is_station(session.buildings[cell]["kind"]) or session.buildings[cell]["kind"] == "workbench"):
-			machine_opened.emit(cell)
+		if session.buildings.has(cell):
+			if BuildingDB.is_station(session.buildings[cell]["kind"]) or session.buildings[cell]["kind"] == "workbench":
+				machine_opened.emit(cell)
+			else:
+				plant.configure(cell)
 	elif rig.first_person and event.is_action_pressed("zoom_in"):
 		select_slot(posmod(selected - 1, Inventory.QUICK))
 	elif rig.first_person and event.is_action_pressed("zoom_out"):
@@ -242,8 +248,8 @@ func primary_press() -> void:
 			return
 		if _place_ok:
 			hand.place()
-		elif session.buildings.has(_target_cell) and not BuildingDB.is_structure(build_kind) and _place_reason != "Too far away":
-			_use_building(_target_cell, session.buildings[_target_cell]["kind"])
+		elif hover.has("machine") and not BuildingDB.is_structure(build_kind) and _place_reason != "Too far away":
+			_use_building(hover["machine"], session.buildings[hover["machine"]]["kind"])
 		else:
 			_toast(_place_reason, 2)
 		return
@@ -252,6 +258,8 @@ func primary_press() -> void:
 		_gather(String(hover["id"]))
 	elif t == "building":
 		_use_building(hover["cell"], String(hover["kind"]))
+	elif t == "water":
+		plant.fill_bucket()
 	elif t == "part" and BuildingDB.STRUCTURES[hover["kind"]].has("opens"):
 		var key: Vector3i = hover["part"]
 		build.toggle_part(key)
@@ -259,7 +267,7 @@ func primary_press() -> void:
 
 
 func _use_building(cell: Vector2i, kind: String) -> void:
-	if kind == "crank":
+	if kind == "crank" or (kind == "hand_water_pump" and not BuildingDB.LINKS.has(held())):
 		_holding = cell
 		_holding_on = true
 		sim.set_crank_driven(cell, true)
@@ -287,8 +295,8 @@ func crank_cell() -> Vector2i:
 
 func remove_hovered() -> void:
 	var cell: Variant = null
-	if build_kind != "" and _has_target and session.buildings.has(_target_cell):
-		cell = _target_cell
+	if build_kind != "" and hover.has("machine"):
+		cell = hover["machine"]
 	elif String(hover.get("type", "")) == "building":
 		cell = hover["cell"]
 	var part: Variant = hover.get("part")
@@ -334,7 +342,7 @@ func _gather(id: String) -> void:
 		return
 	_gather_cd = tool["wait"] if fitting else (0.45 if session.is_creative() else ItemDB.BARE_HANDS_WAIT)
 	acted.emit(String(src["kind"]), src["pos"])
-	if src["kind"] == "tree" and int(r["remaining"]) <= 0:
+	if src["kind"] in ["tree", "latex_tree"] and int(r["remaining"]) <= 0:
 		felled.emit(src["pos"])
 	for item: String in got:
 		session.count_stat("gathered:" + item, session.inventory.add(item, int(got[item])))
@@ -384,11 +392,18 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 	_has_target = false
 	var fp: bool = rig.first_person
 	if build_kind != "":
-		_pick_build(origin, dir, fp)
+		hand.pick(origin, dir)
 		return
 	build.hide_preview()
 	var res: Dictionary = chunks.raycast_resources(origin, dir, rig.reach())
 	var bld: Dictionary = build.raycast_buildings(origin, dir, rig.reach())
+	if PlantUse.BUCKETS.has(held()) and held() != "filled_bucket":
+		var wet: float = plant.water_hit(origin, dir)
+		if wet < minf(float(bld.get("t", INF)), float(res.get("t", INF))) and _in_reach(origin + dir.normalized() * wet, REACH_FP if fp else REACH_ENG):
+			hover = {"type": "water"}
+			prompt = "[LMB] Fill the bucket"
+			_clear_highlights()
+			return
 	var use_building: bool = not bld.is_empty() and (res.is_empty() or float(bld["t"]) <= float(res["t"]))
 	if use_building:
 		var bp: Vector3 = origin + dir.normalized() * float(bld["t"])
@@ -425,40 +440,6 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 			prompt = "%s (too far away)" % title
 		return
 	_highlight_resource(null)
-
-
-func _pick_build(origin: Vector3, dir: Vector3, fp: bool) -> void:
-	_highlight_resource(null)
-	var hit: Variant = hand.floor_hit(origin, dir)
-	if hit == null:
-		build.hide_preview()
-		_highlight_building(null)
-		prompt = "Aim at the ground to place %s" % BuildingDB.display_name(build_kind)
-		return
-	var p: Vector3 = hit
-	_target_cell = BuildManager.cell_of(p)
-	_has_target = true
-	var limit: float = BUILD_REACH_FP if fp else BUILD_REACH_ENG
-	var check: Dictionary = build.check_place(build_kind, _target_cell, build_rot)
-	_place_ok = bool(check["ok"])
-	_place_reason = String(check["reason"])
-	if not _in_reach(p, limit):
-		_place_ok = false
-		_place_reason = "Too far away"
-	hover = {"type": "cell", "cell": _target_cell}
-	build.show_preview(build_kind, _target_cell, build_rot, _place_ok)
-	if session.buildings.has(_target_cell) and not BuildingDB.is_structure(build_kind):
-		build.hide_preview() # a red ghost would cover the machine just placed
-		_highlight_building(_target_cell)
-		var kind: String = String(session.buildings[_target_cell]["kind"])
-		_describe_building(_target_cell, kind)
-	else:
-		_highlight_building(null)
-		var head: String = "[LMB] Place %s" % BuildingDB.display_name(build_kind) if _place_ok else "Cannot place: %s" % _place_reason
-		if build_kind == "waterwheel" and _place_ok:
-			head += "   (river %.1f m/s here)" % absf(MechSim.wheel_flow(chunks.gen, _target_cell, build_rot))
-		prompt = "%s   [R] rotate (facing %s)   [B/Esc] stop%s" % [head, BuildingDB.DIR_NAMES[build_rot],
-			"   storey %d" % (build.level + 1) if BuildingDB.is_structure(build_kind) and build.level > 0 else ""]
 
 
 func _describe_building(cell: Vector2i, kind: String) -> void:

@@ -266,10 +266,11 @@ func test_player_can_leave_a_machine_placed_on_them() -> void:
 	_start(5, GameSession.MODE_CREATIVE)
 	var rig: CameraRig = app.world.rig
 	rig.first_person = true
-	rig.fp_pos = Vector3(0.5, 0, 0.5)
+	var y: float = app.world.gen.height(0.5, 0.5)
+	rig.fp_pos = Vector3(0.5, y, 0.5)
 	check(app.world.build.place("shaft", Vector2i(0, 0), 0)["ok"], "machine at the feet")
 	check(not rig.is_blocked_at(Vector3(0.6, 0, 0.5)), "can move inside it")
-	rig.fp_pos = Vector3(2.5, 0, 0.5)
+	rig.fp_pos = Vector3(2.5, y, 0.5)
 	check(rig.is_blocked_at(Vector3(1.1, 0, 0.5)), "but not walk into it")
 
 

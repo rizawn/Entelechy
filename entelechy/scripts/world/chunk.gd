@@ -3,6 +3,8 @@ extends Node3D
 ## One streamed 32 m terrain tile with its vegetation and gatherable resources.
 ## Fully reconstructible from (seed, coord, depleted); owns no persistent state.
 
+const TREES: PackedStringArray = ["tree", "latex_tree"]
+
 var coord: Vector2i = Vector2i.ZERO
 ## resource id -> {kind, pos: Vector3, scale: float, yaw: float, node: MeshInstance3D, remaining: int}
 var resources: Dictionary = {}
@@ -39,7 +41,7 @@ func build(c: Vector2i, gen: WorldGen, depleted: Dictionary, data: Dictionary = 
 		if depleted.has(id):
 			remaining = int(depleted[id])
 			if remaining <= 0:
-				if kind == "tree":
+				if kind in TREES:
 					stumps.append(r["pos"])
 				continue
 		var node: MeshInstance3D = MeshInstance3D.new()
@@ -48,7 +50,7 @@ func build(c: Vector2i, gen: WorldGen, depleted: Dictionary, data: Dictionary = 
 		var sc: float = r["scale"]
 		node.position = (r["pos"] as Vector3) - position
 		node.rotation.y = r["yaw"]
-		if kind == "rock" or kind == "ore":
+		if kind == "rock" or kind == "ore" or Deposits.is_patch(kind):
 			# Lean with the slope so scanned rocks stay embedded.
 			var n: Vector3 = _slope(node.position.x, node.position.z)
 			node.basis = Basis(Quaternion(Vector3.UP, n)) * node.basis
@@ -58,8 +60,18 @@ func build(c: Vector2i, gen: WorldGen, depleted: Dictionary, data: Dictionary = 
 		add_child(node)
 		resources[id] = {
 			"kind": kind, "pos": r["pos"], "scale": sc, "yaw": r["yaw"],
-			"node": node, "remaining": remaining,
+			"node": node, "remaining": remaining, "solid": _solid(kind, node.mesh, sc),
 		}
+
+
+## (radius, height) a walker cannot pass through; zero for bushes, patches and small stones.
+static func _solid(kind: String, mesh: Mesh, sc: float) -> Vector2:
+	if kind in TREES:
+		return Vector2(0.3 * sc, 4.0)
+	if kind != "rock" and kind != "ore":
+		return Vector2.ZERO
+	var box: AABB = mesh.get_aabb()
+	return Vector2(minf(box.size.x, box.size.z) * 0.42, box.end.y) * sc
 
 
 ## Normal of the terrain vertex nearest to a chunk-local point.
@@ -176,7 +188,7 @@ func hit(id: String) -> int:
 	var node2: MeshInstance3D = r["node"]
 	var def: Dictionary = ItemDB.RESOURCES[r["kind"]]
 	var frac: float = float(r["remaining"]) / float(def["hits"])
-	if r["kind"] == "tree":
+	if r["kind"] in TREES:
 		_shake(node2)
 		return int(r["remaining"])
 	var s: float = float(r["scale"]) * lerpf(0.7, 1.0, frac)
@@ -209,7 +221,7 @@ func _retire(r: Dictionary) -> void:
 	if not is_inside_tree():
 		node.queue_free()
 		return
-	if r["kind"] != "tree":
+	if not r["kind"] in TREES:
 		node.create_tween().tween_callback(node.queue_free).set_delay(Viewmodel.HIT_TIME)
 		return
 	stumps.append(r["pos"])

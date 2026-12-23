@@ -16,6 +16,7 @@ static func describe(s: GameSession, sim: MechSim, cell: Vector2i) -> Dictionary
 	var r: Dictionary = sim.readings(cell)
 	if not r.is_empty() and sim.fault_of(cell) == "":
 		_turning(lines, kind, b, r)
+	PlantText.lines(sim, cell, lines)
 	if BuildingDB.is_station(kind):
 		var e: Dictionary = s.crusher_entry(cell)
 		var rec: Dictionary = Processing.recipe_of(e)
@@ -23,7 +24,7 @@ static func describe(s: GameSession, sim: MechSim, cell: Vector2i) -> Dictionary
 		if not (rec["in"] as Dictionary).is_empty():
 			lines.append("In: " + _buffer(rec["in"], e["in"]))
 		lines.append("Out: " + _buffer(rec["out"], e["out"]))
-		lines.append("This run: %d%%   %.1f runs a minute" % [int(Processing.progress(e) * 100.0), RecipeDB.rate(e["recipe"], sim.rpm_of(cell))])
+		lines.append("This run: %d%%   %.1f runs a minute" % [int(Processing.progress(e) * 100.0), RecipeDB.rate(e["recipe"], 60.0 if BuildingDB.INFO[kind].has("watts") else sim.rpm_of(cell))])
 	elif BuildingDB.is_crate(kind):
 		for id: String in Logistics.crate_items(b):
 			lines.append("  %s %d" % [ItemDB.item_name(id), int(b["items"][id])])
@@ -54,9 +55,9 @@ static func _turning(lines: Array[String], kind: String, b: Dictionary, r: Dicti
 		if kind == "waterwheel":
 			lines.append("River speed at the wheel %.2f m/s" % absf(float(src.get("input", 0.0))))
 		if not src.is_empty():
-			lines.append("Gives now: %.1f N·m, %.0f W" % [src["torque"], src["power"]])
+			lines.append("Gives now: %.1f N·m, %.0f W" % [src["torque"], src["own"]])
 			lines.append("The line asks for: %.1f N·m" % src["demand"])
-			lines.append("Limits: %.0f N·m at standstill, %.0f W at best speed" % [src["stall"], src["peak"]])
+			lines.append("Limits: %.0f N·m at standstill, %.0f W at best speed" % [src["stall"], src["peak"]] if int(src["count"]) < 2 else "Limits: %.0f N·m at standstill, %.0f W from all %d sources" % [src["stall"], src["peak"], src["count"]])
 	else:
 		lines.append("Speed %.1f rpm" % _rpm(r["rpm"]))
 		lines.append("Load asks for %.1f N·m, delivered %.1f N·m" % [r["demand"], r["torque"]])
@@ -64,7 +65,7 @@ static func _turning(lines: Array[String], kind: String, b: Dictionary, r: Dicti
 	if kind == "flywheel":
 		lines.append("Stored energy %.0f J" % r["energy"])
 	if not src.is_empty() and int(BuildingDB.INFO[kind].get("source", 0)) == 0 and float(src["stall"]) > 0.0:
-		lines.append("Source: %s, %.0f of %.0f W used" % [BuildingDB.display_name(src["kind"]).to_lower(), src["power"], src["peak"]])
+		lines.append("Source: %s, %.0f of %.0f W used" % ["%d sources" % src["count"] if int(src["count"]) > 1 else BuildingDB.display_name(src["kind"]).to_lower(), src["power"], src["peak"]])
 
 
 static func _buffer(wanted: Dictionary, held: Dictionary) -> String:

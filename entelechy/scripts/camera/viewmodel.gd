@@ -56,6 +56,9 @@ const ACTIONS: Dictionary = {
 		[0.4, Vector3(-0.04, 0.10, -0.02), Vector3(30, 14, -60)], [0.6, Vector3.ZERO, Vector3.ZERO]]],
 }
 
+## Other actions move like one of the above.
+const LIKE: Dictionary = {"ore": "rock", "coal": "rock", "iron_ore": "rock", "copper_ore": "rock", "clay": "rock", "sand": "rock", "latex_tree": "tree", "pour": "feed", "fill": "collect"}
+
 var rig: CameraRig = null
 var interaction: Interaction = null
 var build: BuildManager = null
@@ -71,10 +74,12 @@ var _item_box: AABB = AABB()
 var _lump: MeshInstance3D = null
 var _materials: Dictionary = {} # material -> its copy for close-up drawing
 var _t: float = 0.0
+var _sound: String = "" # the action as the game named it
 var _hit_done: bool = false
 var _hit_pos: Vector3 = Vector3.ZERO
 var _swap: float = 0.0
 var _sprint: float = 0.0
+var _swim: float = 0.0 # hands are down while swimming
 var _sway: Vector2 = Vector2.ZERO
 var _last_look: Vector2 = Vector2.ZERO
 var _time: float = 0.0
@@ -185,8 +190,9 @@ func play(what: String, pos: Vector3) -> void:
 		impact.emit(what, pos)
 		return
 	if action != "" and not _hit_done:
-		impact.emit(action, _hit_pos)
-	action = "rock" if what == "ore" else what
+		impact.emit(_sound, _hit_pos)
+	action = LIKE.get(what, what)
+	_sound = what
 	_t = 0.0
 	_hit_done = false
 	if _wanted_tool() != tool:
@@ -214,7 +220,7 @@ func _process(delta: float) -> void:
 		_t += delta
 		if not _hit_done and _t >= HIT_TIME:
 			_hit_done = true
-			impact.emit(action, _hit_pos)
+			impact.emit(_sound, _hit_pos)
 		if _t >= float(ACTIONS[action][0]):
 			action = ""
 	else:
@@ -289,7 +295,8 @@ func _motion(delta: float, k: float) -> Transform3D:
 	var turn: Vector2 = Vector2(wrapf(look.x - _last_look.x, -PI, PI), look.y - _last_look.y)
 	_last_look = look
 	_sprint = lerpf(_sprint, 1.0 if rig.speed > CameraRig.WALK_SPEED + 1.0 and action == "" else 0.0, k * 0.5)
-	var pos: Vector3 = Vector3(0.0, -0.30 * smoothstep(0.0, 1.0, _swap) - 0.07 * _sprint, 0.05 * _sprint)
+	_swim = lerpf(_swim, 1.0 if rig.swimming and action == "" else 0.0, k * 0.4)
+	var pos: Vector3 = Vector3(0.0, -0.30 * smoothstep(0.0, 1.0, _swap) - 0.26 * _swim - 0.07 * _sprint, 0.05 * _sprint)
 	var rot: Vector3 = Vector3(0.30 * _sprint - 0.5 * _swap, 0.18 * _sprint, 0.0)
 	if Settings.camera_motion:
 		_sway = _sway.lerp((turn / maxf(delta, 0.001)).limit_length(4.0), k * 0.4)

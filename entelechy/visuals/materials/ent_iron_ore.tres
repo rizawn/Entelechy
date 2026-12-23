@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_albedo.jpg" id="1_cmrxc"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_orm.jpg" id="2_uljs3"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_normal.jpg" id="3_fjtum"]
+
+[resource]
+resource_name = "ent_iron_ore"
+albedo_color = Color(0.92, 0.4, 0.22, 1)
+albedo_texture = ExtResource("1_cmrxc")
+metallic = 0.1
+roughness = 0.9
+roughness_texture = ExtResource("2_uljs3")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 1.4
+normal_texture = ExtResource("3_fjtum")
+ao_enabled = true
+ao_texture = ExtResource("2_uljs3")
+uv1_scale = Vector3(1.8, 1.8, 1.8)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

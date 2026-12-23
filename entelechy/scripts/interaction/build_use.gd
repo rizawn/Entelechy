@@ -59,14 +59,17 @@ func place() -> void:
 	if built.size() > UNDO_MAX:
 		built.pop_front()
 	i._toast("Placed %s" % BuildingDB.display_name(kind), 1)
-	i.acted.emit("place", i.build.model_position(i._target_cell))
+	i.acted.emit("place", i.build.model_position(i._target_cell) if not BuildingDB.is_structure(kind) else Vector3(i._target_cell.x + 0.5, i.build.base_y(i._target_cell) + i.build.level * BuildParts.STOREY, i._target_cell.y + 0.5))
 	i.state_changed.emit()
 
 
 ## Where the player aims: the terrain, a raised floor in front of it, or the chosen storey.
 func floor_hit(origin: Vector3, dir: Vector3) -> Variant:
 	var d: Vector3 = dir.normalized()
-	if i.build.level > 0 and BuildingDB.is_structure(i.build_kind):
+	if i.build_kind == "tree_tap":
+		var tree: Dictionary = i.chunks.raycast_resources(origin, dir, i.rig.reach())
+		return tree["pos"] if tree.get("kind") == "latex_tree" else i.chunks.raycast_terrain(origin, dir, 200.0)
+	if i.build.level > 0:
 		var p: Vector3 = i.rig.stream_point()
 		for _i in 2: # the storey's height depends on the ground below the cell that is hit
 			var t: float = (i.build.base_y(BuildManager.cell_of(p)) + i.build.level * BuildParts.STOREY - origin.y) / (d.y if absf(d.y) > 0.001 else 0.001)
@@ -79,3 +82,40 @@ func floor_hit(origin: Vector3, dir: Vector3) -> Variant:
 		if hit == null or p.distance_squared_to(origin) < (hit as Vector3).distance_squared_to(origin):
 			return p + d * 0.01
 	return hit
+
+
+## Shows the thing in the hand where it would stand and says what is in the way.
+func pick(origin: Vector3, dir: Vector3) -> void:
+	i._highlight_resource(null)
+	var kind: String = i.build_kind
+	var part: bool = BuildingDB.is_structure(kind)
+	var hit: Variant = floor_hit(origin, dir)
+	if hit == null:
+		i.build.hide_preview()
+		i._highlight_building(null)
+		i.prompt = "Aim at the ground to place %s" % BuildingDB.display_name(kind)
+		return
+	var ground: Vector2i = BuildManager.cell_of(hit)
+	i._target_cell = ground if part else BuildingDB.on_storey(ground, i.build.level)
+	i._has_target = true
+	var check: Dictionary = i.build.check_place(kind, i._target_cell, i.build_rot)
+	i._place_ok = bool(check["ok"])
+	i._place_reason = String(check["reason"])
+	if not i._in_reach(hit, Interaction.BUILD_REACH_FP if i.rig.first_person else Interaction.BUILD_REACH_ENG):
+		i._place_ok = false
+		i._place_reason = "Too far away"
+	i.hover = {"type": "cell", "cell": i._target_cell}
+	i.build.show_preview(kind, i._target_cell, i.build_rot, i._place_ok)
+	var there: Variant = i.build.where.machine_on(ground, i.build.level)
+	if there != null:
+		i.hover["machine"] = there
+	if there != null and not part:
+		i.build.hide_preview() # a red ghost would cover the machine just placed
+		i._highlight_building(there)
+		i._describe_building(there, String(i.session.buildings[there]["kind"]))
+		return
+	i._highlight_building(null)
+	var head: String = "[LMB] Place %s" % BuildingDB.display_name(kind) if i._place_ok else "Cannot place: %s" % i._place_reason
+	if kind == "waterwheel" and i._place_ok:
+		head += "   (river %.1f m/s here)" % absf(MechSim.wheel_flow(i.chunks.gen, i._target_cell, i.build_rot))
+	i.prompt = "%s   [R] rotate (facing %s)   [B/Esc] stop%s" % [head, BuildingDB.DIR_NAMES[i.build_rot], "   storey %d" % (i.build.level + 1) if i.build.level > 0 else ""]

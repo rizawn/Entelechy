@@ -117,7 +117,7 @@ static void test_boiler(void)
     }
     NEAR(burnt, b.heat + b.steam + lost, 1e-3);
     NEAR(b.water + boiled, 10.0, 1e-9);
-    CHECK(first > 60.0 && first < 200.0);
+    CHECK(first > 30.0 && first < 90.0); /* a bucket of water boils within a minute or so */
     CHECK(b.steam <= PLANT_BOILER_STEAM_J && b.steam > 0.9 * PLANT_BOILER_STEAM_J);
     CHECK(b.burnt < 40.0 * PLANT_DT / PLANT_BOILER_EFF * 1.5); /* shut in: only its losses are made up */
     /* Under full draw it gives 2.4 kW less its losses, until the water is low; then it goes out. */

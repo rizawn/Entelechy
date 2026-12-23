@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_albedo.jpg" id="1_7cu8i"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_orm.jpg" id="2_3lhp0"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_normal.jpg" id="3_hwyyn"]
+
+[resource]
+resource_name = "ent_sand"
+albedo_color = Color(1.35, 1.16, 0.8, 1)
+albedo_texture = ExtResource("1_7cu8i")
+roughness_texture = ExtResource("2_3lhp0")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.4
+normal_texture = ExtResource("3_hwyyn")
+ao_enabled = true
+ao_texture = ExtResource("2_3lhp0")
+uv1_scale = Vector3(4, 4, 4)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

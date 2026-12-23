@@ -1,0 +1,25 @@
+# Founder design decisions and reconciled scope
+
+## 1. Product identity and version
+The Founder wants an intermediary era between current Mechanical Age and the full Thermal Age, with early steam-driven automation and a limited electricity experiment. Label it **Era 1.5 — Steambridge**, proposed v0.3.6. Treat it as one cohesive update with staged checkpoints rather than the previous suggestion of three separate releases. v0.4.0 remains full Thermal Age; v0.5.0 remains full Electrical Age. No automatic implementation of those subsequent milestones.
+
+## 2. Required player experience
+- Manual crank can run one or two modest machines, depending on actual load, shaft/gear ratio and losses; it cannot run an unlimited factory. Benchmark against real simulation, not an artificial two-machine limit.
+- Player explores visible surface deposits (iron, copper, coal, clay, sand), mines by hand or with a placed drill, taps appropriate trees for latex or harvests wood. Keep realistic terrain; Factorio-style deposit readability, not voxel graphics or underground-only ore.
+- Player can swim in existing lakes/rivers; enter, float/swim, surface and leave the water. Fill a bucket from reachable water and pour through boiler funnel. Or build primed siphon/downhill gravity line; or powered beam pump for upward transport.
+- Furnace handles material processing. Boiler has bottom firebox and upper water chamber, separate fuel, water and steam ports. Steam goes through a pipe/heat-rated conduit to a compact steam crank that automatically drives the old shaft/gear line, or a larger steam engine/dynamo producing limited pilot DC power.
+- Permanent universal workbench: standing POV facing bench, hands and manipulable tools; cut copper plate, form strip/rod, crank wire drawing tool, prepare rubber, sleeve wire, wind coil, assemble machinery manually. Workbench is usable through future eras with unlocked tools/recipes, never a mandatory upgraded bench. Separate research bench unlocks technology through real experiments.
+- Conveyor lies low, approximately half a cell or less, with small supports. Machine initially has only capped port. On compatible belt placement a short docking belt/lip appears automatically. Actual material transfer goes directly from output buffer to belt and belt to input, with capacity checks and no imaginary adapter inventory.
+- Steam inserter base 1x1, default pickup two cells straight in front, assign output side/back/valid rear diagonal within reach. Animated gripper takes actual item, feeds machine, recovers safely on removal. Steam assembler V1 slow, finite power and recipe whitelist; accepts inputs from multiple belts. Later variants made at same manual bench or legitimate upgrades, not automatic free conversion.
+- Carry forward blueprint, collision, upper-floor machinery, inclined belts, custom assembly, multi-source mechanical networks, research, first-person precision, world LOD, sound and performance work.
+
+## 3. Explicit design corrections
+A boiler makes steam, a piston engine converts steam energy to rotation, a dynamo converts rotation to electrical power. Steam crank is a game name for compact piston/crank/gear assembly, not steam blown at gears. Steam buffer stores bounded mass/energy, cannot increase energy through compression for free. Use fictional normalized pressure bands rather than real engineering specs. Ordinary natural rubber is not the steam line: use metal pipe and optional fictional reinforced heat-rated conduit. Siphon is not a pump or a perpetual-motion source; a water pump shaped like a pumpjack must have a real energy input.
+
+## 4. Chosen defaults (review/tune, not Founder-fixed values)
+Version v0.3.6; 1x1 steam crank, 2x2 boiler and steam engine/converter/assembler where readability needs it; 1x1 inserter. Low conveyor deck 0.30–0.40 cell, absolute target <=0.5 cell. Virtual bucket 10 L. 2.4 kW useful steam budget, 200 W compact crank cap, 480 W larger shaft source cap, 320 W electrical cap. These are fictional balancing targets, not actual engineering ratings. Keep legacy crank curve and current native physics unless actual audit justifies changes. No battery, AC, computer, digital controls, modern robotics, full chemistry, hazardous manufacturing or actual pressure equipment design.
+
+## 5. Priority if scope exceeds one development session
+P0: safe Git/save baseline, power benchmark, surface resources, manual bench, water/bucket, furnace/boiler, steam crank, direct conveyor docking, actual automated production.
+P1: beam pump, swimming, complete hose/siphon, steam engine, limited DC pilot, inserter/assembler, research progression, multi-source support restricted to safe tree configurations, blueprint and construction fixes.
+P2: custom machine assembly expansion, flexible heat-rated conduit if rigid works, graphical/audio polish and optional additional variants. All user-requested systems remain tracked; if deferred, release classification is partial or RC, not fully verified. No silent scope cuts.

@@ -10,7 +10,7 @@ const MAX_RELIEF: float = 0.35
 const STOREY: float = 2.5
 const LEVELS: int = 4
 ## First slot number of each layer. Saves store the sum with the storey, so never renumber.
-const SLOTS: Dictionary = {"floor": 0, "edge": 1, "post": 5, "beam": 9, "roof": 11, "step": 12, "brace": 13}
+const SLOTS: Dictionary = {"floor": 0, "edge": 1, "post": 5, "beam": 9, "roof": 11, "step": 12, "brace": 13, "mount": 17}
 const SLOT_COUNT: int = 20
 ## A walker climbs this much without jumping, and needs this much head room.
 const STEP_UP: float = 0.55
@@ -56,8 +56,9 @@ func _at(cell: Vector2i, slot: int, level: int) -> Dictionary:
 
 ## Height machines and parts stand on: the floor of the cell, else the ground.
 func base_y(cell: Vector2i) -> float:
-	var f: Dictionary = _at(cell, 0, 0)
-	return float(f["y"]) if not f.is_empty() else gen.cell_height(cell)
+	var g: Vector2i = BuildingDB.ground(cell)
+	var f: Dictionary = _at(g, 0, BuildingDB.storey_of(cell))
+	return float(f["y"]) if not f.is_empty() else gen.cell_height(g) + BuildingDB.storey_of(cell) * STOREY
 
 
 ## Height a part would stand at (float), or why nothing holds it (String).
@@ -71,6 +72,8 @@ func stand(kind: String, cell: Vector2i, rot: int, level: int) -> Variant:
 			return _stand_roof(kind, cell, rot, level)
 		"step":
 			return _stand_step(kind, cell, rot, level)
+		"mount":
+			return _stand_on(cell, level) if level > 0 else "On the ground a foundation carries machines"
 	return _stand_on(cell, level, slot_of(kind, rot))
 
 
@@ -242,6 +245,8 @@ func ray(origin: Vector3, d: Vector3, key: Vector3i) -> float:
 			hi.y = STOREY + (0.55 if info.has("rise") else 0.4)
 		"step":
 			hi.y = info["rise"]
+		"mount":
+			hi.y = 0.08
 		"floor":
 			lo.y = -1.5 if st["kind"] == "foundation" else -0.08
 	var base: Vector3 = Vector3(key.x, st["y"], key.y)

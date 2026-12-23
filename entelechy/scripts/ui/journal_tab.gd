@@ -1,6 +1,6 @@
 class_name JournalTab
 extends VBoxContainer
-## The technology tree of Era I: every stage, what it takes and what it opens, top to bottom.
+## The technology tree: every stage, what it takes and what it opens, top to bottom.
 
 var panel: InventoryPanel = null
 
@@ -14,18 +14,19 @@ func refresh() -> String:
 	InventoryPanel.clear(self)
 	var s: GameSession = panel.session
 	var now: int = Quests.tier(s)
-	_text(Quests.ERAS[0]["name"], UiKit.ACCENT, 17)
 	for t in range(1, Quests.TIERS.size() + 1):
-		if t > 1:
+		if t == 1 or t == Quests.ERA_ONE + 1:
+			_text(Quests.ERAS[mini(t - 1, 1)]["name"], UiKit.ACCENT, 17)
+		else:
 			_text("        needs all of the above", UiKit.TEXT_OFF, 11)
 		add_child(_stage(t, now))
 	if now > Quests.TIERS.size():
-		_text("Era I is complete. Your factory runs on its own.", UiKit.GOOD)
-	for i in range(1, Quests.ERAS.size()):
+		_text("The bridge is built. Era II, the Thermal Age, is available for future expansion.", UiKit.GOOD)
+	for i in range(2, Quests.ERAS.size()):
 		_text("%s. %s" % [Quests.ERAS[i]["name"], Quests.ERAS[i]["text"]], UiKit.TEXT_OFF)
 	_text("Good to know", UiKit.ACCENT, 15)
 	for line: String in ["Machines keep running wherever you are. They stop only while the game is paused or closed.",
-		"One power source drives one line. Two sources on one line, or shafts in a closed loop, lock it.",
+		"Several power sources may push one line if they turn it the same way. Shafts in a closed loop lock it.",
 		"Aim at a machine to see what it does and why it stands still. N shows all power lines in colour."]:
 		_text(line, UiKit.DIM)
 	return "Creative: everything is open. The goals count in survival worlds." if s.is_creative() else "Finish the goals of a stage to open what stands under it. Click a picture for its recipe."

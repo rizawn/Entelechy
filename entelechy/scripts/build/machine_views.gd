@@ -7,7 +7,7 @@ const CARGO_RANGE: float = 60.0
 const BELT_R: float = 0.30
 const BELT_W: float = 0.14
 ## Height of what a piece lies on, above the model's origin.
-const ITEM_Y: Dictionary = {"conveyor": 0.626, "conveyor_corner": 0.616, "chute": 0.58, "hopper": 0.476, "splitter": 0.491, "merger": 0.491, "sorter": 0.491}
+const ITEM_Y: Dictionary = {"conveyor": 0.363, "conveyor_corner": 0.364, "inclined_conveyor": 0.37, "chute": 0.48, "hopper": 0.396, "splitter": 0.361, "merger": 0.361, "sorter": 0.361}
 const OVERLAY_COLORS: Dictionary = {"running": Color(0.25, 0.95, 0.40), "idle": Color(1.0, 0.75, 0.25),
 	"stalled": Color(1.0, 0.25, 0.18), "invalid": Color(1.0, 0.25, 0.75)}
 
@@ -149,7 +149,12 @@ func _show_cargo(delta: float) -> void:
 				var a: float = (x + 0.5) * PI * 0.5
 				side = (0.5 - 0.5 * sin(a)) * _corner_side(cell)
 				x = 0.5 - 0.5 * cos(a)
-			var y: float = float(ITEM_Y[b["kind"]]) - (0.18 * (x + 0.5) if b["kind"] == "chute" else 0.0)
+			var y: float = float(ITEM_Y[b["kind"]])
+			if b["kind"] == "chute":
+				y -= 0.18 * (x + 0.5)
+			elif b["kind"] == "inclined_conveyor":
+				y += BuildParts.STOREY * (x + 0.5)
+				x = (x + 0.5) * 3.0 - 0.5
 			var goal: Vector3 = at + turn * Vector3(x, y, side)
 			if i >= shown.size():
 				var fresh: MeshInstance3D = MeshInstance3D.new()

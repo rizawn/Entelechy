@@ -135,7 +135,7 @@ func test_waterwheel_needs_running_water() -> void:
 	_run(20.0)
 	var rpm: float = absf(sim.rpm_of(spot[0]))
 	check(rpm > 4.0 and rpm < 20.0, "the river turns it (%.1f rpm)" % rpm)
-	eq(sim.source_kind(spot[0]), "waterwheel", "it is the source")
+	eq(sim.source_kinds(spot[0]), ["waterwheel"], "it is the source")
 	var again: Dictionary = bm.check_place("waterwheel", spot[0] + BuildingDB.dir_of(spot[1] + 1), spot[1])
 	check(not again["ok"], "a second wheel does not fit into the first")
 
@@ -345,7 +345,7 @@ func test_stages_unlock_in_order_and_persist() -> void:
 	check(Quests.unlocked(GameSession.create_new(1, GameSession.MODE_CREATIVE), "waterwheel"), "creative has everything")
 	for t in range(1, Quests.TIERS.size() + 1):
 		for k: String in Quests.TIERS[t - 1]["unlocks"]:
-			check(BuildingDB.is_placeable(k), "%s exists" % k)
+			check(BuildingDB.is_placeable(k) or ItemDB.is_item(k), "%s exists" % k)
 	for k: String in ItemDB.placeables():
 		var listed: int = 0
 		for tier: Dictionary in Quests.TIERS:
@@ -373,7 +373,7 @@ func test_inventory_frees_the_cursor_and_gives_it_back() -> void:
 	eq(app.session.hotbar[8], "clutch", "slot 9 holds the clutch")
 	for t: String in InventoryPanel.TABS:
 		app.hud.inventory_panel().show_tab(t)
-	check(HudText.quest_text(app.session, app.world.sim).contains("Stage 1"), "goals are shown")
+	check(HudText.quest_text(app.session, app.world.sim).contains("stage 1"), "goals are shown")
 	app.hud.close_panels()
 	check(w.rig.input_enabled and w.interaction.enabled, "closing takes the mouse back")
 	check(w.build.place("crate", Vector2i(0, 0), 0)["ok"], "a crate")

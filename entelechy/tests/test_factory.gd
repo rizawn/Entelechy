@@ -319,4 +319,4 @@ func test_support_is_needed_and_kept() -> void:
 	_put("floor", 0, 0)
 	bm.level = 0
 	for k: String in BuildingDB.STRUCTURES:
-		check(["floor", "edge", "post", "beam", "roof", "step", "brace"].has(BuildingDB.STRUCTURES[k]["slot"]), "%s has a slot" % k)
+		check(BuildParts.SLOTS.has(BuildingDB.STRUCTURES[k]["slot"]), "%s has a slot" % k)

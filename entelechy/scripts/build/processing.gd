@@ -30,11 +30,11 @@ static func has_room(e: Dictionary) -> bool:
 
 
 static func can_work(e: Dictionary) -> bool:
-	return has_inputs(e) and has_room(e)
+	return not e.get("spent", false) and has_inputs(e) and has_room(e)
 
 
-## Advances one machine by native ticks. Returns how many runs it finished.
-static func step(session: GameSession, e: Dictionary, rpm: float, ticks: int) -> int:
+## Advances one machine by native ticks. `dig` takes one hit out of the patch below a drill. Returns how many runs it finished.
+static func step(session: GameSession, e: Dictionary, rpm: float, ticks: int, dig: Callable = Callable()) -> int:
 	if rpm == 0.0 or not can_work(e):
 		return 0
 	var state: PackedInt64Array = e["state"]
@@ -45,15 +45,20 @@ static func step(session: GameSession, e: Dictionary, rpm: float, ticks: int) ->
 	e["done"] = int(e["done"]) + int(next[2]) - int(state[2])
 	session.dirty = true
 	var runs: int = 0
-	var r: Dictionary = recipe_of(e)
-	while int(e["done"]) >= RecipeDB.work(e["recipe"]) and can_work(e):
+	while int(e["done"]) >= RecipeDB.work(e["recipe"]) and can_work(e) and (not dig.is_valid() or dig.call()):
 		e["done"] = int(e["done"]) - RecipeDB.work(e["recipe"])
 		runs += 1
-		for id: String in r["in"]:
-			_change(e["in"], id, -int(r["in"][id]))
-		for id: String in r["out"]:
-			_change(e["out"], id, int(r["out"][id]))
+		finish(e)
 	return runs
+
+
+## One run: all inputs become all outputs.
+static func finish(e: Dictionary) -> void:
+	var r: Dictionary = recipe_of(e)
+	for id: String in r["in"]:
+		_change(e["in"], id, -int(r["in"][id]))
+	for id: String in r["out"]:
+		_change(e["out"], id, int(r["out"][id]))
 
 
 static func _change(box: Dictionary, id: String, by: int) -> void:
@@ -82,6 +87,8 @@ static func take_out(e: Dictionary, id: String, amount: int) -> int:
 
 ## Progress of the current run, 0..1.
 static func progress(e: Dictionary) -> float:
+	if recipe_of(e).has("heat"):
+		return clampf(float(e.get("joule", 0.0)) / float(recipe_of(e)["heat"]), 0.0, 1.0)
 	var full: int = SimBridge.crush_full()
 	if full <= 0:
 		return 0.0
@@ -120,6 +127,8 @@ static func set_recipe(session: GameSession, cell: Vector2i, id: String) -> Dict
 
 ## Why a machine with enough power does not work, "" when it could.
 static func problem(e: Dictionary) -> String:
+	if e.get("spent", false):
+		return "USED UP: this patch has nothing left. Move the drill to another one."
 	if not has_room(e):
 		for id: String in recipe_of(e)["out"]:
 			if int(e["out"].get(id, 0)) + int(recipe_of(e)["out"][id]) > BUFFER_MAX:

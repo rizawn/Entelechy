@@ -95,14 +95,15 @@ func test_gear_pair_halves_speed_and_loses_five_percent() -> void:
 	near(r["power"] / r["power_in"], 0.95, 0.03, "mesh efficiency")
 
 
-func test_two_sources_and_loops_are_refused_with_a_reason() -> void:
+func test_opposed_sources_hold_each_other_and_loops_are_refused() -> void:
 	_line(["crank", "shaft"])
 	check(bm.place("crank", Vector2i(-4, 0), 2)["ok"], "second crank facing the first")
 	_crank()
+	_crank(Vector2i(-4, 0))
 	_run(0.5)
-	eq(sim.rpm_of(Vector2i(-5, 0)), 0.0, "does not move")
-	check(sim.diagnose(Vector2i(-5, 0)).contains("Two power sources"), sim.diagnose(Vector2i(-5, 0)))
-	eq(sim.lamp_state(Vector2i(-5, 0)), "invalid", "lamp shows the fault")
+	near(sim.rpm_of(Vector2i(-5, 0)), 0.0, 0.01, "does not move")
+	check(sim.diagnose(Vector2i(-5, 0)).contains("opposite"), sim.diagnose(Vector2i(-5, 0)))
+	eq(sim.lamp_state(Vector2i(-5, 0)), "stalled", "lamp shows the fault")
 	for c: Vector2i in [Vector2i(3, 3), Vector2i(4, 3), Vector2i(3, 4), Vector2i(4, 4)]:
 		check(bm.place("junction", c, 0)["ok"], "junction %s" % c)
 	_run(0.1)
