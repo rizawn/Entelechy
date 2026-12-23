@@ -93,7 +93,8 @@ func in_hand(id: String) -> void:
 
 func build(kind: String, cell: Vector2i, rot: int = 0) -> bool:
 	await in_hand(kind)
-	await aim_cell(cell, 0.0)
+	look_at(Vector3(cell.x + 0.5, app.world.chunks.terrain_height(cell.x + 0.5, cell.y + 0.5), cell.y + 0.5))
+	await frames(4)
 	while app.world.interaction.build_rot != rot:
 		await tap(KEY_R)
 	await click()
@@ -124,6 +125,7 @@ func walk_to(p: Vector3, near: float, sprint: bool = false) -> bool:
 	var side: Key = KEY_D
 	while Vector2(rig.fp_pos.x - p.x, rig.fp_pos.z - p.z).length() > near and Time.get_ticks_msec() < end:
 		look_at(p)
+		key(KEY_W, true) # a window that loses focus lets go of every key
 		await frames(6)
 		if rig.fp_pos.distance_to(last) < 0.02:
 			key(side, true)
@@ -153,7 +155,7 @@ func nearest(item: String) -> String:
 func gather(item: String, want: int) -> void:
 	var w: WorldView = app.world
 	var inv: Inventory = app.session.inventory
-	for _i in 12:
+	for _i in 24:
 		if inv.count(item) >= want:
 			break
 		var id: String = nearest(item)
@@ -162,7 +164,7 @@ func gather(item: String, want: int) -> void:
 		for h: float in [1.0, 0.5, 1.5, 0.2]:
 			look_at((r["pos"] as Vector3) + Vector3.UP * h)
 			await frames(3)
-			if String(w.interaction.hover.get("id", "")) != "":
+			if String(w.interaction.hover.get("id", "")) == id:
 				break
 		await shot("gather_%s" % item)
 		var tries: int = 0

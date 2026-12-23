@@ -1,3 +1,17 @@
+# 0.3.5 | 2026-12-23
+- Hotbar and inventory: nine slots, 27 more behind I or Tab, pictures for all 98 items, drag, split, swap, shift-click, search and sort.
+- Crafting: 2x2 by hand, 3x3 at a workbench, a recipe book that lays recipes out, 109 recipes.
+- Content: 37 materials, parts and tools, 33 machines, 28 construction pieces.
+- Machines: sifter, trip hammer, grindstone, lathe, rock drill and mechanical assembler; machines with a choice of recipe; bearings and reduction gears.
+- Transport: conveyor corner, splitter, merger, sorter, four sizes of storage.
+- Building: stairs and ramps, four storeys, stone and log walls, doors, windows, gates, sloped roofs; placing in lines, copying, taking back.
+- Factory page with measured rates and causes, production planner, technology tree with seven stages.
+- Worlds: as many as you like, with names. World map with markers and a waypoint.
+- First person: the chosen item is in the hand. Bushes can be cut.
+- Speed: 1000 machine components in view run at over 70 FPS instead of about 30 on the test PC.
+- Keys: Tab now opens the inventory, V changes the camera.
+- Saves: format 3. Worlds of 0.1.0, 0.2.0 and 0.3.0 are converted and the original file is kept. 0.3.0 cannot open worlds saved by 0.3.5.
+
 # 0.3.0 | 2026-12-23
 - Inventory: the mouse pointer is free while it is open. Tabs for building, items, crates and the journal; drag machines onto ten hotbar slots.
 - Roadmap: six stages with goals open new machines. The tracker is on screen, J opens the journal with the eras to come.

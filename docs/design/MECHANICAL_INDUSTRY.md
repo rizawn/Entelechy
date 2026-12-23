@@ -1,4 +1,5 @@
 # Mechanical industry (v0.3.0)
+Updated by `PROJECT_RENAISSANCE.md` (v0.3.5) where stages, inventory and building kit are concerned.
 
 ## Roadmap the player follows
 The tracker under the status panel shows the goals of the current stage; J opens the journal with all stages and the later eras. Finishing a stage opens the machines of the next. Goals look at what was done and at the running simulation, not at buttons pressed. Creative worlds have everything open and no goals. Settings > Interface can hide the tracker. Definitions: `entelechy/scripts/core/quests.gd`.

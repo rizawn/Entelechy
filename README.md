@@ -1,6 +1,6 @@
 # Entelechy | Genesis Foundation
 
-Windows development build in progress. Existing Godot root is entelechy/. Run tests\validation\native\build.cmd from the repository on this machine for the isolated MSVC probe. Check GODOT and tool paths in the script on other machines. See docs/ROADMAP.md for acceptance and docs/reports for evidence.
+Windows build. The Godot project is entelechy/. Evidence is in docs/reports, plans in docs/design/ERA_CONTENT_ROADMAP.md.
 
 ## Build
 1. `native\build.cmd [path to the Godot 4.7.2 console exe]` compiles the core and the bridge, runs the native tests in Debug and Release and copies `mechanical_bridge.dll` to `entelechy/bin/`. It builds in `%TEMP%\entelechy-build`.
@@ -8,7 +8,11 @@ Windows development build in progress. Existing Godot root is entelechy/. Run te
 3. From the repository root, with the Godot console:
    - `--headless --path entelechy --import`
    - `--headless --path entelechy -s res://tests/run_tests.gd`, then the same with `visual_check.gd`
-   - `--headless --path entelechy --export-release "Windows Desktop" ../builds/windows/v0.3.0/Entelechy.exe` (create the folder first)
+   - `--headless --path entelechy --export-release "Windows Desktop" ../builds/windows/v0.3.5/Entelechy.exe` (create the folder first)
+
+## 0.3.5 | 2026-12-23
+Project Renaissance: slot inventory, workbench and recipe book, 98 items, storeys with stairs and ramps, assembler, routing, diagnostics, planner, several worlds, world map. See docs/releases/v0.3.5.md, docs/design/PROJECT_RENAISSANCE.md, docs/architecture/ITEMS_AND_PRODUCTION.md.
+Extra checks: `founder_check.gd -- <folder>` (real window, real clicks) and `catalog.gd` (headless, rewrites the content catalogue).
 
 ## 0.3.0 | 2026-12-23
 Mechanical industry: rivers, waterwheel, transmission, sawmill, automatic transport, workshop kit, stages. See docs/releases/v0.3.0.md, docs/design/MECHANICAL_INDUSTRY.md, docs/architecture/MECHANICAL_NETWORKS.md.
@@ -21,7 +25,7 @@ Export with the normal APPDATA; an isolated one hides the export templates.
 Assets are rebuilt with the scripts in entelechy/visuals/source. Sources and licences are in entelechy/visuals/PROVENANCE.json.
 
 
-## RC1 | 2026-12-22 (supersedes earlier status)
+## RC1 | 2026-12-22 (historical: 0.1.0 only, keys and steps have changed)
 Entelechy 0.1.0 | Genesis Foundation | Windows x64 | Internal release candidate
 Extract everything together. Start Entelechy.exe with mechanical_bridge.dll beside it. Game data is embedded. One save slot. Back up existing progress before saving another world.
 New Game > Survival > 4242. Click trees, rocks and ore. I opens crafting. Make one crank, two shafts, one gear pair and one crusher. B enters construction. Place 1,2,3,2,5 in adjacent cells along +X facing +X. R rotates, X removes. Leave build mode. Click crusher to feed ore. Hold left mouse on crank for about eight seconds per ore. Release and click crusher to collect.

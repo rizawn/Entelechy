@@ -10,6 +10,7 @@ const DIR: String = "user://founder_check"
 func _run() -> void:
 	out = OS.get_cmdline_user_args()[0] if OS.get_cmdline_user_args().size() > 0 else DIR
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(out))
+	root.mouse_passthrough = true # someone may be using the computer: only injected events count
 	app = Main.new()
 	root.add_child(app)
 	app.save_path = DIR + "/world.json"
@@ -18,6 +19,9 @@ func _run() -> void:
 	app.show_menu()
 	await seconds(0.5)
 	await _new_world()
+	if app.world == null:
+		quit(1)
+		return
 	await _movement(app.world.rig)
 	await gather("wood", 33)
 	await gather("stone", 17)
@@ -74,6 +78,9 @@ func _new_world() -> void:
 	while app.state == Main.State.LOADING:
 		await frames(1)
 	await seconds(0.8)
+	check("world.starts", app.world != null)
+	if app.world == null:
+		return
 	app.world.hands.impact.connect(func(a: String, _p: Vector3) -> void: heard[a] = int(heard.get(a, 0)) + 1)
 	check("world.named_and_empty", app.session.world_name == "Founder world" and app.session.world_seed == 42 and app.session.inventory.total_items() == 0 and app.save_path.contains("founder_world"), app.save_path)
 
@@ -251,6 +258,7 @@ func _upstairs() -> void:
 	key(KEY_W, true)
 	var end: int = Time.get_ticks_msec() + 6000
 	while w.rig.fp_pos.x < c.x + 3.5 and Time.get_ticks_msec() < end:
+		key(KEY_W, true)
 		await frames(1)
 	key(KEY_W, false)
 	await seconds(0.4)

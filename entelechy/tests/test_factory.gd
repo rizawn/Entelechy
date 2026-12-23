@@ -194,6 +194,68 @@ func test_bottlenecks_are_named_and_go_away() -> void:
 	eq(said.call(), "", "and all is well again")
 
 
+## Crate -> hopper -> sawmill -> hopper -> assembler -> crate on one crank, measured. Each cause is
+## made on purpose, named by the factory page and mended; more capacity shows the next limit.
+func test_a_measured_chain_starves_blocks_stops_and_grows() -> void:
+	var crank: Vector2i = _put("crank", -2, 0)
+	for x in 5:
+		_put("shaft" if x % 2 == 1 else "junction", x - 1, 0)
+	var saw: Vector2i = _put("sawmill", 1, 1, 1)
+	_put("hopper", 1, 2, 3)
+	var logs: Vector2i = _put("crate", 1, 3)
+	_put("hopper", 2, 1, 0)
+	var one: Vector2i = _put("assembler", 3, 1, 1)
+	var store: Vector2i = _put("crate_small", 3, 2)
+	Processing.set_recipe(s, saw, "timber")
+	Processing.set_recipe(s, one, "build_wall")
+	Processing.put(s.crusher_entry(one), "peg", 80)
+	Logistics.crate_items(s.buildings[logs])["wood"] = 6
+	var said: Callable = func() -> String: return "\n".join(sim.stats.bottlenecks())
+	sim.set_crank_driven(crank, true)
+	_run(75.0)
+	eq(Logistics.crate_total(s.buildings[logs]) + _total("wood"), 0, "the logs are used up")
+	eq(_total("timber") + _total("wall"), 6, "every log is a timber or a wall")
+	_run(240.0)
+	check(said.call().contains("assembler waits for timber. It comes from the sawmill: WAITING: needs 1 wood"), "starved from upstream: " + said.call())
+	Logistics.crate_items(s.buildings[logs])["wood"] = 80
+	_run(90.0)
+	var rpm: float = absf(sim.rpm_of(one))
+	var walls: float = sim.stats.measured(one)
+	var timber: float = sim.stats.measured(saw)
+	check(walls > 1.0 and absf(walls - sim.stats.possible(one)) <= 1.0, "assembler works all the time: %.1f of %.1f" % [walls, sim.stats.possible(one)])
+	check(timber > 2.0 * walls, "the saw could feed more: %.1f timber, %.1f walls a minute" % [timber, walls])
+	var full: Dictionary = Logistics.crate_items(s.buildings[store])
+	full["stone"] = 60 - Logistics.crate_total(s.buildings[store])
+	s.crusher_entry(one)["out"] = {"wall": 99}
+	_run(5.0)
+	check(said.call().contains("assembler stands still: its output is full"), "blocked: " + said.call())
+	full.clear()
+	s.crusher_entry(one)["out"] = {}
+	bm.remove(Vector2i(2, 0))
+	_run(20.0)
+	check(sim.rpm_of(one) == 0.0 and said.call().contains("assembler has material but no speed"), "power cut: " + said.call())
+	_put("shaft", 2, 0)
+	# A second assembler on the other side of the saw.
+	_put("hopper", 0, 1, 2)
+	var two: Vector2i = _put("assembler", -1, 1, 1)
+	_put("crate_small", -1, 2)
+	Processing.set_recipe(s, two, "build_wall")
+	Processing.put(s.crusher_entry(two), "peg", 80)
+	_run(100.0)
+	var slow: float = absf(sim.rpm_of(one))
+	var both: float = sim.stats.measured(one) + sim.stats.measured(two)
+	check(slow < 0.7 * rpm and both < 1.2 * walls, "the arm is the next limit: %.1f walls at %.1f rpm" % [both, slow])
+	# The crank is near its stall torque. A gear pair lets it turn faster with less torque.
+	bm.remove(crank)
+	_put("gears", -2, 0)
+	sim.set_crank_driven(_put("crank", -3, 0), true)
+	_run(100.0)
+	var geared: float = sim.stats.measured(one) + sim.stats.measured(two)
+	check(geared > 1.2 * walls, "geared down it makes more: %.1f after %.1f walls a minute" % [geared, walls])
+	print("  measured chain: %.1f timber, %.1f walls a minute at %.1f rpm | two assemblers %.1f at %.1f rpm | with a gear pair %.1f at %.1f rpm" % [
+		timber, walls, rpm, both, slow, geared, absf(sim.rpm_of(one))])
+
+
 func test_plan_adds_up() -> void:
 	var p: Dictionary = FactoryStats.plan("frame", 5.0, 60.0)
 	near(p["raw"]["wood"], 10.0, 0.01, "10 wood a minute") # 2 timber each

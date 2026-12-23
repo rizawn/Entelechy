@@ -65,7 +65,7 @@ if(GODOT_EXE)
     COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_SOURCE_DIR}/native/godot/mechanical_bridge.gdextension" "${stage}/mechanical_bridge.gdextension"
     COMMAND ${CMAKE_COMMAND} -E copy_if_different "${CMAKE_SOURCE_DIR}/native/godot/scripts/probe.gd" "${stage}/scripts/probe.gd"
     # Pre-seed the extension list: a clean first --import that late-loads a
-    # class-registering DLL crashes Godot 4.7.2 (see docs/KNOWN_ISSUES.md).
+    # class-registering DLL crashes Godot 4.7.2 (see docs/reports/KNOWN_ISSUES.md).
     COMMAND ${CMAKE_COMMAND} -E echo "res://mechanical_bridge.gdextension" > "${stage}/.godot/extension_list.cfg"
     VERBATIM)
   foreach(cfg Debug Release)
