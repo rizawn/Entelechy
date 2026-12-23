@@ -302,7 +302,13 @@ func everything() -> Dictionary:
 		for k: String in b: # numbers as the save writes them
 			if b[k] is float:
 				b[k] = snappedf(b[k], 0.01)
-		all[str(c)] = str(b)
+		for k: String in b.keys():
+			if (b[k] is Dictionary or b[k] is Array) and b[k].is_empty():
+				b.erase(k) # an empty crate is saved without a list
+		for l: Dictionary in b.get("links", []):
+			for reading: String in ["flow", "amps"]: # for the inspector only, not kept
+				l.erase(reading)
+		all[str(c)] = JSON.stringify(b, "", true)
 	return all
 
 

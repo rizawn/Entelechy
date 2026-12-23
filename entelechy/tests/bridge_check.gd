@@ -28,10 +28,8 @@ func _run() -> void:
 	if not check("load.%s" % first, app.continue_game()):
 		quit(1)
 		return
-	while app.state == Main.State.LOADING:
-		await process_frame
-	app.world.sim.set_physics_process(false) # at once: phase H compares with the moment of saving
 	await _ready_world()
+	w.sim.set_physics_process(false)
 	raw.append_array(Deposits.PATCHES + PackedStringArray(["latex"]))
 	locate()
 	site = _find_mark()

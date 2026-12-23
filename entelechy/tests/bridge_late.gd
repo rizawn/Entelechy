@@ -268,7 +268,11 @@ func _phase_g() -> void:
 
 func _phase_h() -> void:
 	var want: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("user://bridge_phases/state.json"))
+	var live: GameSession = s
+	s = SaveManager.load_game("user://bridge_phases/G.json")["session"] # as read from the disk: the live world has run on for a moment
 	var now: Dictionary = JSON.parse_string(JSON.stringify({"all": everything(), "digest": digest()}))
+	s = live
+	check("reload.world_is_that_one", s.buildings.size() == want["all"].size(), s.buildings.size())
 	var other: Array = want["all"].keys().filter(func(k: String) -> bool: return now["all"].get(k) != want["all"][k])
 	check("reload.every_machine_as_it_was", other.is_empty() and now["all"].size() == want["all"].size(), "%d machines, different: %s" % [now["all"].size(), other.slice(0, 3).map(func(k: String) -> String: return "%s / %s" % [now["all"].get(k), want["all"][k]])])
 	check("reload.same_items_and_goals", now["digest"]["inventory"] == want["digest"]["inventory"] and now["digest"]["stage"] == want["digest"]["stage"], "stage %s" % now["digest"]["stage"])

@@ -2,6 +2,8 @@
 - Not yet played or listened to by a person. All checks are scripts.
 - The bag has 36 places and Era 1.5 has many small parts: build crates early. The workbench does not take things out of crates.
 - With one hand-turned line the parts for the converter cost hours of machine time. Let the river or the first steam crank turn the machines, and build a second furnace.
+- The first load after installing takes about 20 s while the graphics driver prepares; later loads take about 2 s.
+- Many motors that start at the same moment draw more than they need later and can open the fuse. Take some off, set it again.
 - One dynamo or converter per cable network. A small motor gives at most 11 N·m: it does not turn a crusher or saw logs. The inspector says so.
 - Water, steam and current are simplified on purpose: one litre count, one steam store and one voltage per machine, no pipe friction, no explosion. A boiler that is too full blows off.
 - Loops in shaft lines are refused. Belts between pulleys join parallel pulleys on one level only.
