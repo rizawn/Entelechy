@@ -232,3 +232,57 @@ func test_walking_streams_chunks_and_session_remembers_position() -> void:
 	check(w.chunks.loaded_count() <= 150, "memory stays bounded (%d chunks)" % w.chunks.loaded_count())
 	w.rig.write_session(app.session)
 	check(app.session.focus.distance_to(Vector3(300.0, 0.0, 120.0)) < 5.0, "the session stores the camera focus")
+
+
+func test_closing_the_window_asks_before_losing_play() -> void:
+	_start(5, GameSession.MODE_SURVIVAL)
+	check(app.session.dirty, "a new world is unsaved")
+	check(not app.request_close(), "the first close stops")
+	eq(app.state, Main.State.PAUSED, "at the pause menu")
+	eq(app.pause_menu.exit_text(), PauseMenu.ARMED_TEXT, "which says why")
+	check(app.save_game(true), "saving from there")
+	check(not app.pause_menu.exit_armed(), "disarms it")
+
+
+func test_reach_limits_building_and_crates() -> void:
+	_start(5, GameSession.MODE_CREATIVE)
+	var inter: Interaction = app.world.interaction
+	inter.set_process(false)
+	app.world.rig.focus = Vector3(-60, 0, -60)
+	inter.select_build("shaft")
+	inter.pick(Vector3(0.5, 20, 0.5), Vector3.DOWN)
+	check(inter.prompt.contains("Too far"), inter.prompt)
+	inter.primary_press()
+	eq(app.session.buildings.size(), 0, "nothing is built out of reach")
+	inter.cancel_build()
+	check(app.world.build.place("crate", Vector2i(0, 0), 0)["ok"], "a crate")
+	app.hud.open_crate(Vector2i(0, 0))
+	app.hud.close_panels()
+	app.hud.toggle_crafting()
+	eq(app.hud.inventory_panel().crate, null, "a closed crate does not come back from afar")
+
+
+func test_player_can_leave_a_machine_placed_on_them() -> void:
+	_start(5, GameSession.MODE_CREATIVE)
+	var rig: CameraRig = app.world.rig
+	rig.first_person = true
+	rig.fp_pos = Vector3(0.5, 0, 0.5)
+	check(app.world.build.place("shaft", Vector2i(0, 0), 0)["ok"], "machine at the feet")
+	check(not rig.is_blocked_at(Vector3(0.6, 0, 0.5)), "can move inside it")
+	rig.fp_pos = Vector3(2.5, 0, 0.5)
+	check(rig.is_blocked_at(Vector3(1.1, 0, 0.5)), "but not walk into it")
+
+
+func test_gearbox_never_shifts_under_a_turning_input() -> void:
+	_start(5, GameSession.MODE_CREATIVE)
+	var w: WorldView = app.world
+	for i in 3:
+		check(w.build.place(["crank", "gearbox", "load"][i], Vector2i(-4 + i, 0), 0)["ok"], "line")
+	w.build.configure(Vector2i(-3, 0), "gear", 5)
+	w.sim.set_crank_driven(Vector2i(-4, 0), true)
+	while absf(float(w.sim.readings(Vector2i(-3, 0))["rpm_in"])) < 10.0:
+		w.sim.advance(MechSim.TICK)
+	var r: Dictionary = w.sim.readings(Vector2i(-3, 0))
+	check(absf(r["rpm"]) < 5.7 and absf(r["rpm_in"]) >= 10.0, "slow out, fast in: %s" % r)
+	w.interaction.use.operate(Vector2i(-3, 0), "gearbox")
+	eq(int(app.session.buildings[Vector2i(-3, 0)]["gear"]), 5, "refused")

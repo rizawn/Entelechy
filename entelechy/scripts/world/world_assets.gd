@@ -8,7 +8,6 @@ const MODELS: String = "res://visuals/models/nature/%s.res"
 const BROADLEAF: PackedStringArray = ["linden_a", "alder", "linden_b", "linden_a", "alder", "alder_young"]
 const CONIFER: PackedStringArray = ["fir_tall", "fir", "fir_tall", "fir", "fir_young"]
 const BUSHES: PackedStringArray = ["tree_thicket", "tree_thicket_b", "tree_thicket", "tree_thicket_b", "bush_0", "bush_1"]
-const FOLIAGE: Shader = preload("res://visuals/shaders/foliage.gdshader")
 
 static var _ground: ShaderMaterial = null
 static var _highlight: ShaderMaterial = null

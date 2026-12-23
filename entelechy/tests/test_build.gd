@@ -65,6 +65,8 @@ func test_placement_rules() -> void:
 	check(not bm.check_place("shaft", Vector2i(0, 0), 4)["ok"], "rotation too high")
 	check(not bm.check_place("shaft", Vector2i(0, 0), -1)["ok"], "rotation negative")
 	check(not bm.check_place("shaft", Vector2i(900000, 900000), 0)["ok"], "unloaded chunk")
+	for kind: String in ["shaft", "wall"]:
+		check(String(bm.check_place(kind, Vector2i(GameSession.COORD_LIMIT, 0), 0)["reason"]).contains("Too far"), "%s beyond what a save can hold" % kind)
 	check(bm.place("shaft", Vector2i(0, 0), 0)["ok"], "first one fits")
 	check(not bm.check_place("shaft", Vector2i(0, 0), 0)["ok"], "occupied cell")
 	check(bm.check_place("shaft", Vector2i(1, 0), 0)["ok"], "level neighbour is fine")

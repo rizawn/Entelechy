@@ -41,9 +41,9 @@ const TIERS: Array[Dictionary] = [
 	{"name": "Industrial automation", "unlocks": ["hopper", "chute", "conveyor"],
 		"why": "Power, transport and storage joined: the line works while you look elsewhere.",
 		"goals": [
-			["auto", "Let the line put 40 items into crates by itself", "stored_auto", 40],
+			["auto", "Let the line put 40 products into crates by itself", "stored_auto", 40],
 			["both", "Run a crusher and a sawmill from one waterwheel at the same time", "live", 1],
-			["roof", "Give the workshop 6 roof pieces", "placed:roof", 6]]},
+			["roof", "Give the workshop 6 roof pieces", "live", 6]]},
 ]
 
 const ERAS: Array[Dictionary] = [
@@ -128,6 +128,10 @@ static func _live(id: String, s: GameSession, sim: MechSim) -> int:
 		return 0
 	sim.refresh()
 	var best: int = 0
+	if id == "roof":
+		for k: Vector3i in s.structures:
+			best += int(String(s.structures[k]["kind"]).begins_with("roof"))
+		return best
 	var working: Dictionary = {} # network id -> {cell: kind} of processing machines at work
 	for cell: Vector2i in sim.net.node_of:
 		var kind: String = s.buildings[cell]["kind"]

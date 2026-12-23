@@ -108,6 +108,14 @@ func _disarm() -> void:
 	_exit.text = EXIT_TEXT
 
 
+func exit_armed() -> bool:
+	return visible and _armed == "exit"
+
+
+func arm_exit() -> void:
+	_confirm("exit", exit_pressed)
+
+
 func _confirm(which: String, sig: Signal) -> void:
 	if _dirty and _armed != which:
 		_disarm()

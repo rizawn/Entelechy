@@ -316,8 +316,12 @@ func is_blocked_at(p: Vector3) -> bool:
 		return true # too deep; walking back towards the shore always works
 	if wall_at.is_valid() and bool(wall_at.call(p.x, p.z)) and not bool(wall_at.call(fp_pos.x, fp_pos.z)):
 		return true
-	if not blocked.is_valid():
-		return false
+	if not blocked.is_valid() or _in_machine(fp_pos):
+		return false # whoever stands in a machine may walk out of it
+	return _in_machine(p)
+
+
+func _in_machine(p: Vector3) -> bool:
 	for off: Vector2 in [Vector2(PLAYER_RADIUS, 0), Vector2(-PLAYER_RADIUS, 0), Vector2(0, PLAYER_RADIUS), Vector2(0, -PLAYER_RADIUS)]:
 		var cell: Vector2i = Vector2i(floori(p.x + off.x), floori(p.z + off.y))
 		if bool(blocked.call(cell)):

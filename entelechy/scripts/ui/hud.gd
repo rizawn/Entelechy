@@ -188,6 +188,8 @@ func pointer_over_ui() -> bool:
 
 func toggle_crafting() -> void:
 	crafting_open = not crafting_open
+	if not crafting_open:
+		_craft_panel.crate = null # reach is checked when a crate is opened, not while it stays open
 	_craft_panel.visible = crafting_open
 	refresh_inventory()
 	_layout()

@@ -52,7 +52,6 @@ func _preconditions() -> bool:
 	check("isolation.user_data", isolated, OS.get_user_data_dir())
 	facts["user_data_dir"] = OS.get_user_data_dir()
 	facts["simulation"] = SimBridge.source_name()
-	facts["visuals"] = MachineLoader.source_name()
 	facts["fps_note"] = "frame-count waits replaced by wall-clock waits; physics ticks at 60 Hz"
 	facts["renderer"] = "%s / %s" % [RenderingServer.get_current_rendering_driver_name(), RenderingServer.get_video_adapter_name()]
 	return native and isolated

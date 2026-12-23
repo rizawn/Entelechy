@@ -118,32 +118,12 @@ func test_crafting_survival_and_creative() -> void:
 	eq(c.inventory.total_items(), 0, "creative inventory untouched")
 
 
-func test_machine_loader_falls_back_to_placeholder() -> void:
-	MachineLoader.reset()
-	for kind: String in BuildingDB.kinds():
-		var m: Node3D = MachineLoader.make(kind)
-		check(m != null and m is Node3D, "%s model created" % kind)
-		check(m.get_child_count() > 0, "%s model has geometry" % kind)
-		MachineLoader.animate(m, 1.0)
-		m.free()
-	var unknown: Node3D = MachineLoader.make("not_a_machine")
-	check(unknown != null, "unknown kind still yields a node")
-	unknown.free()
-	MachineLoader.animate(null, 1.0)
-	check(MachineLoader.source_name() != "", "provider is named")
-
-
-func test_machine_animation_follows_angle() -> void:
-	MachineLoader.reset(true)
-	var m: Node3D = MachineLoader.make("gears")
-	MachineLoader.animate(m, 0.5)
-	var rotor: Node3D = m.find_child("Rotor", true, false)
-	var input: Node3D = m.find_child("Input", true, false)
-	check(rotor != null and input != null, "gears expose rotor and input")
-	near(rotor.rotation.x, 0.5, 0.0001, "output follows angle")
-	near(input.rotation.x, -1.0, 0.0001, "input turns -2x")
-	m.free()
-	MachineLoader.reset()
+func test_every_kind_has_a_model() -> void:
+	for kind: String in ItemDB.placeables():
+		var m: Node3D = BuildManager.models.make(kind)
+		if check(m != null and m.get_child_count() > 0, "%s has a model" % kind):
+			BuildManager.models.animate(m, 1.0)
+			m.free()
 
 
 func test_sim_bridge_absent_means_no_simulation() -> void:

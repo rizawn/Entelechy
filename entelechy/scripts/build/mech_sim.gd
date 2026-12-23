@@ -16,7 +16,6 @@ const RPM: float = 60.0 / TAU
 const LOADS: PackedStringArray = ["load", "brake", "conveyor", "crusher", "sawmill"] # see load_of()
 const SEEN: float = 160.0 # m from the camera within which machines are animated
 const HISTORY: int = 120 # samples kept for the inspected machine, 10 per second
-const FAULT_OK: int = 0
 
 var session: GameSession = null
 var build: BuildManager = null
@@ -238,7 +237,7 @@ func _animate() -> void:
 			var node: Node3D = build.nodes[cell]
 			if turning or not node.has_meta("posed"):
 				node.set_meta("posed", true)
-				MachineLoader.animate(node, _out[n.y * OUT + 1], _out[n.x * OUT + 1])
+				BuildManager.models.animate(node, _out[n.y * OUT + 1], _out[n.x * OUT + 1])
 	if ticks_run % 12 == 0:
 		_indicate_all()
 
@@ -249,7 +248,9 @@ func _indicate_all() -> void:
 			var shows: String = lamp_state(cell)
 			if _lamps.get(cell) != shows:
 				_lamps[cell] = shows
-				MachineLoader.indicate(build.nodes[cell], shows, not (net.joined[cell] as Array).is_empty())
+				var linked: bool = not (net.joined[cell] as Array).is_empty()
+				BuildManager.models.set_state(build.nodes[cell], shows)
+				BuildManager.models.set_connections(build.nodes[cell], linked, linked)
 
 
 func lamp_state(cell: Vector2i) -> String:

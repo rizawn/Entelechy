@@ -1,7 +1,8 @@
+class_name MachineModels
 extends RefCounted
-## Entelechy machine visuals API (GEN-P, Prism). Place at res://visuals/machines.gd.
+## Models of machines and workshop parts, and how they move. BuildManager.models is the shared one.
 ##
-## var mv := preload("res://visuals/machines.gd").new()
+## var mv := MachineModels.new()
 ## var node := mv.make("gears")          # Node3D, one 1 m cell
 ## mv.animate(node, output_shaft_angle)  # absolute, signed radians
 ##

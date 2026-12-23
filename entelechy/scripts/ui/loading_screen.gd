@@ -51,7 +51,3 @@ func fade_to(alpha: float, seconds: float) -> void:
 	_tween.tween_property(self, "modulate:a", alpha, seconds)
 	if alpha <= 0.0:
 		_tween.tween_callback(func() -> void: visible = false)
-
-
-func is_opaque() -> bool:
-	return visible and modulate.a >= 0.99

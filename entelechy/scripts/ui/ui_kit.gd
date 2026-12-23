@@ -20,7 +20,6 @@ const ON_ACCENT: Color = Color("1b1e21")
 const GOOD: Color = Color("7cc47f")
 const WARN: Color = Color("e6b04a")
 const BAD: Color = Color("f07a6a")
-const HUD_BG: Color = Color(0.106, 0.118, 0.129, 0.88)
 const SHADE: Color = Color(0.06, 0.07, 0.08, 0.78)
 
 static var _theme: Theme = null

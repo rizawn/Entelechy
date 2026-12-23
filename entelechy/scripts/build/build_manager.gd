@@ -23,6 +23,7 @@ var chunks: ChunkManager = null
 var nodes: Dictionary = {} # Vector2i -> Node3D
 var parts: Dictionary = {} # Vector3i -> Node3D, workshop parts
 var wheel_cells: Dictionary = {} # cells a waterwheel hangs over -> the wheel's own cell
+static var models: MachineModels = MachineModels.new()
 var _ghost: Node3D = null
 var _ghost_kind: String = ""
 var _highlighted: Node3D = null
@@ -77,6 +78,8 @@ func wall_at(x: float, z: float) -> bool:
 
 ## Placement rules. Returns {ok: bool, reason: String}.
 func check_place(kind: String, cell: Vector2i, rot: int) -> Dictionary:
+	if maxi(absi(cell.x), absi(cell.y)) >= GameSession.COORD_LIMIT:
+		return {"ok": false, "reason": "Too far from the start of the world to build"}
 	if BuildingDB.is_structure(kind):
 		return _check_part(kind, cell, rot)
 	if not BuildingDB.is_kind(kind):
@@ -219,7 +222,7 @@ func remove_part(key: Vector3i) -> Dictionary:
 
 func _spawn_part(key: Vector3i) -> void:
 	var st: Dictionary = session.structures[key]
-	var model: Node3D = MachineLoader.make(st["kind"])
+	var model: Node3D = models.make(st["kind"])
 	model.position = Vector3(key.x + 0.5, float(st["y"]), key.y + 0.5)
 	model.rotation.y = -int(st["rot"]) * PI * 0.5
 	add_child(model)
@@ -295,7 +298,7 @@ func configure(cell: Vector2i, prop: String, value: Variant) -> void:
 	else:
 		session.buildings[cell][prop] = value
 	session.dirty = true
-	MachineLoader.configure(nodes[cell], session.buildings[cell])
+	models.configure(nodes[cell], session.buildings[cell])
 	buildings_changed.emit()
 
 
@@ -304,13 +307,13 @@ func _spawn(cell: Vector2i) -> void:
 	if b["kind"] == "waterwheel":
 		for i in [1, 2, 3]:
 			wheel_cells[cell - BuildingDB.dir_of(b["rot"]) * i] = cell
-	var model: Node3D = MachineLoader.make(b["kind"])
+	var model: Node3D = models.make(b["kind"])
 	model.name = "%s_%d_%d" % [b["kind"], cell.x, cell.y]
 	model.position = model_position(cell)
 	model.rotation.y = -int(b["rot"]) * PI * 0.5
 	add_child(model)
 	_add_footing(model)
-	MachineLoader.configure(model, b)
+	models.configure(model, b)
 	nodes[cell] = model
 
 
@@ -334,7 +337,7 @@ func _refresh_visibility() -> void:
 func show_preview(kind: String, cell: Vector2i, rot: int, valid: bool) -> void:
 	if _ghost == null or _ghost_kind != kind:
 		hide_preview()
-		_ghost = MachineLoader.make(kind)
+		_ghost = models.make(kind)
 		_ghost.name = "PlacementPreview"
 		_ghost_kind = kind
 		add_child(_ghost)

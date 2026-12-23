@@ -158,7 +158,8 @@ func give(cell: Vector2i, id: String, from: Vector2i) -> bool:
 		if crate_total(b) >= BuildingDB.CRATE_MAX:
 			return false
 		crate_items(b)[id] = int(crate_items(b).get(id, 0)) + 1
-		session.count_stat("stored_auto", 1)
+		if ItemDB.ITEMS[id]["group"] != "raw":
+			session.count_stat("stored_auto", 1)
 		return true
 	if BuildingDB.PROCESS.has(b["kind"]):
 		var e: Dictionary = session.crusher_entry(cell)

@@ -170,6 +170,9 @@ func primary_press() -> void:
 	if build_kind != "":
 		if not _has_target:
 			return
+		if not _place_ok:
+			_toast(_place_reason, 2)
+			return
 		var r: Dictionary = build.place(build_kind, _target_cell, build_rot)
 		if r["ok"]:
 			_toast("Placed %s" % BuildingDB.display_name(build_kind), 1)

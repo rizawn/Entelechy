@@ -22,11 +22,11 @@ var settings_menu: SettingsMenu = null
 var save_path: String = SaveManager.DEFAULT_PATH
 
 var _loading_time: float = 0.0
-var _fps_acc: float = 0.0
 var smoke: bool = false
 
 
 func _ready() -> void:
+	get_tree().auto_accept_quit = false # closing the window must not lose unsaved play
 	InputSetup.register()
 	Settings.load_from()
 	Settings.apply(get_window())
@@ -249,8 +249,6 @@ func _process(delta: float) -> void:
 		loading.set_progress(p, "Streaming terrain: %d chunks ready" % world.chunks.loaded_count())
 		if world.is_loaded() and _loading_time >= MIN_LOADING_SECONDS and not smoke:
 			finish_loading()
-	if state == State.PLAYING or state == State.PAUSED:
-		_fps_acc += delta
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -281,7 +279,18 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_FOCUS_OUT and state == State.PLAYING:
 		pause()
 	elif what == NOTIFICATION_WM_CLOSE_REQUEST:
-		Settings.save_to()
+		request_close()
+
+
+## Closing the window: unsaved play stops at the pause menu once, a second close leaves.
+func request_close() -> bool:
+	if state in [State.PLAYING, State.PAUSED] and session.dirty and not pause_menu.exit_armed():
+		if state == State.PLAYING:
+			pause()
+		pause_menu.arm_exit()
+		return false
+	exit_game()
+	return true
 
 
 func _debug_text() -> String:
@@ -302,7 +311,7 @@ func _debug_text() -> String:
 		lines.append("Machines %d  parts %d  lines %d  rebuilds %d  sim ticks %d" % [session.buildings.size(),
 			session.structures.size(), world.sim.net_count, world.sim.rebuilds, world.sim.ticks_run])
 	lines.append("Simulation: %s" % SimBridge.source_name())
-	lines.append("Visuals: %s   UI theme: %s" % [MachineLoader.source_name(), UiKit.theme_source])
+	lines.append("UI theme: %s" % UiKit.theme_source)
 	lines.append("Log: %d errors, %d warnings" % [AppLog.error_count(), AppLog.warn_count()])
 	for l: String in AppLog.recent(5):
 		lines.append("  " + l.left(110))

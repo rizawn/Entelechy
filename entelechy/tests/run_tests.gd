@@ -52,7 +52,6 @@ func _run() -> void:
 			t.tree = self
 			t._current = n
 			SimBridge.provider = null
-			MachineLoader.reset()
 			t.before_each()
 			await t.call(n)
 			t.after_each()
