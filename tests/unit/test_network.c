@@ -566,6 +566,12 @@ static void test_sources_conserve(void)
     NEAR(peak, 200.0, 1e-9);
     mech_source_curve(MECH_SOURCE_STEAM_ENGINE, 0.5, &stall, &free, &peak);
     NEAR(peak, 240.0, 1e-9);
+    mech_source_curve(MECH_SOURCE_INDUSTRIAL_ENGINE, 1.0, &stall, &free, &peak);
+    CHECK(fabs(peak - 2400.0) < 1e-6);
+    mech_source_curve(MECH_SOURCE_TURBINE, 1.0, &stall, &free, &peak);
+    CHECK(fabs(peak - 4500.0) < 1e-6 && fabs(free * 60.0 / 6.283185307179586 - 600.0) < 1e-6);
+    mech_source_curve(MECH_SOURCE_INDUSTRIAL_MOTOR, 1.0, &stall, &free, &peak);
+    CHECK(fabs(peak - 750.0) < 1e-6);
     mech_source_curve(MECH_SOURCE_MOTOR, 0.0, &stall, &free, &peak);
     NEAR(peak, 0.0, 0.0);
 }

@@ -107,7 +107,7 @@ static void test_boiler(void)
     plant_boiler b = {10.0, 0.0, 0.0, 2e6, 0, 0, 0};
     double burnt = 0, lost = 0, boiled = 0, first = -1;
     for (int i = 0; i < 6000; ++i) {
-        CHECK(plant_boiler_step(&b, 1) == PLANT_OK);
+        CHECK(plant_boiler_step(&b, 1, 1.0) == PLANT_OK);
         burnt += b.burnt;
         lost += b.lost;
         boiled += b.boiled;
@@ -128,17 +128,34 @@ static void test_boiler(void)
         const double q = fmin(b.steam, 400.0);
         b.steam -= q;
         given += q;
-        plant_boiler_step(&b, 1);
+        plant_boiler_step(&b, 1, 1.0);
     }
     CHECK(given / 100.0 > 2300.0 && given < stock + 2.4e5 * PLANT_STEAM_J_L / (PLANT_STEAM_J_L - PLANT_HEAT_J_L));
     CHECK(b.water < w);
     for (int i = 0; i < 20000; ++i) {
         b.steam = 0.0;
-        plant_boiler_step(&b, 1);
+        plant_boiler_step(&b, 1, 1.0);
     }
     CHECK(b.water <= PLANT_BOILER_DRY_L && b.burnt == 0.0);
     b.water = 21.0;
-    CHECK(plant_boiler_step(&b, 1) == PLANT_ERR_VALUE);
+    CHECK(plant_boiler_step(&b, 1, 1.0) == PLANT_ERR_VALUE);
+}
+
+/* Six small ones in one: the same history, six times the amounts. */
+static void test_scale(void)
+{
+    plant_boiler a = {15.0, 0.0, 0.0, 1e6, 0, 0, 0}, b = {90.0, 0.0, 0.0, 6e6, 0, 0, 0};
+    plant_fire f = {500000.0, 0.0, 0, 0, 0}, g = {3000000.0, 0.0, 0, 0, 0};
+    for (int i = 0; i < 3000; ++i) {
+        CHECK(plant_boiler_step(&a, 1, 1.0) == PLANT_OK && plant_boiler_step(&b, 1, 6.0) == PLANT_OK);
+        CHECK(plant_fire_step(&f, 1, 1.0) == PLANT_OK && plant_fire_step(&g, 1, 6.0) == PLANT_OK);
+        a.steam *= 0.9;
+        b.steam *= 0.9;
+    }
+    NEAR(b.steam, 6.0 * a.steam, 1e-3);
+    NEAR(b.water, 6.0 * a.water, 1e-6);
+    NEAR(g.heat, 6.0 * f.heat, 1e-3);
+    CHECK(plant_boiler_step(&b, 1, 0.0) == PLANT_ERR_VALUE && plant_fire_step(&g, 1, NAN) == PLANT_ERR_VALUE);
 }
 
 static void test_fire(void)
@@ -146,7 +163,7 @@ static void test_fire(void)
     plant_fire f = {500000.0, 0.0, 0, 0, 0};
     double burnt = 0, work = 0, lost = 0;
     for (int i = 0; i < 5000; ++i) {
-        plant_fire_step(&f, i < 4000);
+        plant_fire_step(&f, i < 4000, 1.0);
         burnt += f.burnt;
         work += f.work;
         lost += f.lost;
@@ -154,7 +171,7 @@ static void test_fire(void)
     NEAR(burnt, f.heat + work + lost, 1e-4);
     CHECK(work > 300000.0 && work < 500000.0);
     plant_fire idle = {1000.0, 0.0, 0, 0, 0};
-    plant_fire_step(&idle, 0);
+    plant_fire_step(&idle, 0, 1.0);
     CHECK(idle.fuel == 1000.0 && idle.work == 0.0);
 }
 
@@ -208,6 +225,7 @@ int main(void)
     test_level_and_pump();
     test_shared_steam();
     test_boiler();
+    test_scale();
     test_fire();
     test_current();
     printf("SUMMARY: %u checks, %u failed\n", g_checks, g_failed);
