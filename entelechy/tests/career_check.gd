@@ -35,7 +35,11 @@ func _run() -> void:
 		if failed == 0:
 			await _stage_6()
 		if failed == 0:
-			await _far_and_save()
+			await _far()
+		if failed == 0:
+			await _stage_7()
+		if failed == 0:
+			_save()
 	check("log.no_errors", AppLog.error_count() == 0, AppLog.error_count())
 	print("CAREER RESULT %d passed, %d failed; %d gathering hits, %.0f s of machine time" % [passed, failed, hits, machine_seconds])
 	app.quit_to_menu()
@@ -70,7 +74,7 @@ func _find_site() -> void:
 func _level_site(c: Vector2i, rot: int, bushes: Dictionary) -> bool:
 	var ahead: Vector2i = BuildingDB.dir_of(rot)
 	var side: Vector2i = BuildingDB.dir_of(rot + 1)
-	for area: Array in [[0, 9, -1, 1], [2, 9, -3, 5], [6, 11, -14, -7]]:
+	for area: Array in [[0, 9, -1, 1], [2, 12, -3, 5], [6, 11, -14, -7]]:
 		for a in range(area[0], area[1]):
 			for b in range(area[2], area[3]):
 				var q: Vector2i = c + ahead * a + side * b
@@ -101,13 +105,15 @@ func _stage_1_2() -> void:
 	await gather("wood", 12)
 	await gather("stone", 8)
 	await gather("ore", 5)
-	await craft(["crank", "crusher", "shaft"])
+	await craft(["workbench", "crank", "crusher", "shaft"])
 	await machines(1.0)
 	check("stage.1_done", Quests.tier(s) == 2, HudText.quest_text(app.session, app.world.sim))
 	await _find_site()
 	_clear(o - d * 15, o + f * 11 + d * 6)
 	var h: Vector2i = o + f * 6 - d * 8 # the hand line
 	await go(w.build.model_position(h))
+	bench = o + f * 10 - d * 14
+	place("workbench", bench, 0)
 	place("crank", h, r)
 	place("shaft", h + f, r)
 	place("crusher", h + f * 2, r)
@@ -128,6 +134,7 @@ func _stage_3() -> void:
 	var h: Vector2i = o + f * 6 - d * 8
 	w.interaction.release_primary()
 	await craft(["gears", "junction", "sawmill"])
+	check("hand_tools.made", have("hand_saw") == 1 and have("junction") == 1, "timber and pegs from the hand saw")
 	await go(w.build.model_position(h))
 	remove(h + f)
 	remove(h + f * 2)
@@ -154,18 +161,18 @@ func _stage_3() -> void:
 	check("overload.restored", say(h + f * 3) == "RUNNING", say(h + f * 3))
 	await machines(130.0)
 	check("stage.3_done", Quests.tier(s) == 4, HudText.quest_text(app.session, app.world.sim))
-	# A stock for the control parts and the wheel: the same hand line, turned for longer.
-	for _i in 5:
-		use(h + f * 2 + d)
-		use(h + f * 3)
-		await feed(h + f * 2 + d, "wood", 10)
-		await feed(h + f * 3, "ore", 10)
-		await go(w.build.model_position(h))
-		await hold(h, 150.0)
 	use(h + f * 2 + d)
 	use(h + f * 3)
 	w.interaction.release_primary()
-	check("stock.by_hand", have("planks") >= 60 and have("crushed_ore") >= 40, "%d planks, %d crushed ore" % [have("planks"), have("crushed_ore")])
+	yard = {"crank": h, "sawmill": h + f * 2 + d, "crusher": h + f * 3}
+	await craft(["junction", "sifter", "grinder"])
+	await go(w.build.model_position(h))
+	remove(h + f * 3)
+	place("junction", h + f * 3, r)
+	place("crusher", h + f * 3 + d, r + 1)
+	place("sifter", h + f * 2 - d, r + 3)
+	place("grinder", h + f * 3 - d, r + 3)
+	yard.merge({"crusher": h + f * 3 + d, "sifter": h + f * 2 - d, "grinder": h + f * 3 - d}, true)
 
 
 func _stage_4() -> void:
@@ -196,10 +203,23 @@ func _stage_4() -> void:
 	check("stage.4_done", Quests.tier(s) == 5, HudText.quest_text(app.session, app.world.sim))
 	for i in 5: # the parts go to the river line
 		remove(k + f * i)
+	var h: Vector2i = o + f * 6 - d * 8
+	await craft(["junction", "trip_hammer"])
+	await go(w.build.model_position(h))
+	place("junction", h + f * 4, r)
+	place("trip_hammer", h + f * 4 + d, r + 1)
+	yard["trip_hammer"] = h + f * 4 + d
+	await craft(["lathe"])
+	await go(w.build.model_position(h))
+	place("lathe", h + f * 4 - d, r + 3)
+	yard["lathe"] = h + f * 4 - d
+	await make("nails", 6)
+	check("copper.by_machine", have("nails") >= 6, "ore, crushed ore, copper, plate, rod, nails")
+	await view(h + f * 3, 8.0, 30, 38, "hand_yard")
 
 
 func _stage_5() -> void:
-	await craft(["waterwheel", "gearbox", "junction", "junction", "shaft", "shaft", "shaft", "shaft", "shaft", "load", "load", "load"])
+	await craft(["waterwheel", "gearbox", "sawmill", "crusher", "clutch", "junction", "junction", "shaft", "shaft", "shaft", "shaft", "shaft", "load", "load", "load"])
 	await go(w.build.model_position(o))
 	place("waterwheel", o, r)
 	place("shaft", o + f, r)
@@ -228,9 +248,6 @@ func _stage_5() -> void:
 	var fast: float = absf(w.sim.rpm_of(j) / w.sim.rpm_of(o))
 	check("gearbox.ratio_changed", fast > slow * 1.9 and absf(fast - 4.0) < 0.1, "%.2f then %.2f; %s" % [slow, fast, inspect(o + f * 3)])
 	place("junction", j + f, r)
-	var h: Vector2i = o + f * 6 - d * 8
-	remove(h + f * 2 + d)
-	remove(h + f * 3) # both machines come from the hand line
 	place("sawmill", j + f * 2, r)
 	place("shaft", j + d, r + 1)
 	place("crusher", j + d * 2, r + 1)
@@ -280,17 +297,8 @@ func _stage_6() -> void:
 	await gather("ore", 40)
 	await go(w.build.model_position(o))
 	for pair: Array in [[mill - f * 2, "ore", 40], [saw - d * 2, "wood", 40]]:
-		use(pair[0])
-		app.hud.inventory_panel().move_items(pair[1], pair[2])
-		# Count now: the hopper behind the crate takes a piece within 0.1 s.
-		var put: int = int(Logistics.crate_items(s.buildings[pair[0]]).get(pair[1], 0))
-		await frames(2)
-		if pair[1] == "wood":
-			await shot("crate_panel")
-		app.hud.close_panels()
-		w.interaction.set_process(false)
-		check("crate.filled_%s" % pair[1], put == pair[2], "%d put in; now crate %s, hopper %s" % [put, Logistics.contents(s, pair[0]),
-			Logistics.contents(s, pair[0] + (f if pair[1] == "ore" else d))])
+		var put: int = stock(pair[0], pair[1], pair[2])
+		check("crate.filled_%s" % pair[1], put == pair[2], "%d put in" % put)
 	await machines(60.0)
 	check("auto.both_run", say(mill) == "RUNNING" and say(saw) == "RUNNING" and say(mill + d) == "RUNNING", "%s / %s / %s" % [say(mill), say(saw), say(mill + d)])
 	await view(j + d, 13.0, 200, 32, "industry_running")
@@ -333,15 +341,11 @@ func _shed() -> void:
 	await shot("shed")
 
 
-func _far_and_save() -> void:
+func _far() -> void:
 	# Fill the input again so that work goes on while nobody is near.
-	var wood_in: Vector2i = j + f * 2 - d * 2
 	await gather("wood", 40)
 	await go(w.build.model_position(o))
-	use(wood_in)
-	app.hud.inventory_panel().move_items("wood", 40)
-	app.hud.close_panels()
-	w.interaction.set_process(false)
+	stock(j + f * 2 - d * 2, "wood", 40)
 	var before: Dictionary = digest()
 	await go(Vector3(o.x, 0, o.y + 2500))
 	check("far.workshop_unloaded", not w.chunks.has_chunk(WorldGen.chunk_of(Vector3(o.x, 0, o.y))) and not w.build.nodes[o].visible)
@@ -349,6 +353,101 @@ func _far_and_save() -> void:
 	await go(w.build.model_position(o))
 	var made: int = int(Logistics.crate_items(s.buildings[j + f * 4]).get("planks", 0))
 	check("far.kept_working", made > 80 and digest()["buildings"].size() == before["buildings"].size() and w.build.nodes[o].visible, "%d planks in the crate" % made)
+
+
+## The whole chain: logs from a crate, a river sawmill, a sorter that keeps the bark apart, transport,
+## an assembler that pegs walls together, a crate, and a house wall built from them.
+func _stage_7() -> void:
+	var saw: Vector2i = j + f * 2
+	var a: Vector2i = j + f * 5 + d * 2
+	await craft(["assembler", "sorter", "junction", "shaft", "shaft", "shaft", "chute", "chute", "chute", "hopper", "crate", "crate", "crate_small"])
+	await make("peg", 60)
+	await make("wood", 80)
+	await go(w.build.model_position(o))
+	use(o + f * 2) # clutch open while the line is changed
+	use(saw + f * 2)
+	app.hud.inventory_panel().move_items("planks", -200)
+	app.hud.close_panels()
+	w.interaction.set_process(false)
+	remove(saw + f)
+	remove(saw + f * 2)
+	recipe(saw, "timber")
+	place("sorter", saw + f, r)
+	place("crate_small", saw + f + d, r)
+	place("chute", saw + f * 2, r)
+	place("chute", saw + f * 3, r + 1)
+	place("chute", saw + f * 3 + d, r + 1)
+	remove(j + f + d * 2)
+	place("junction", j + f + d * 2, r)
+	for i in 3:
+		place("shaft", j + f * (2 + i) + d * 2, r)
+	place("assembler", a, r)
+	place("crate", a + f, r)
+	place("hopper", a + d, r + 3)
+	place("crate", a + d * 2, r + 3)
+	recipe(a, "build_wall")
+	# The sorter takes the item in the hand.
+	var slot: int = range(Inventory.SIZE).filter(func(i: int) -> bool: return s.inventory.id_at(i) == "timber")[0] if have("timber") > 0 else -1
+	if slot < 0:
+		await make("timber", 1)
+		await go(w.build.model_position(o))
+		slot = range(Inventory.SIZE).filter(func(i: int) -> bool: return s.inventory.id_at(i) == "timber")[0]
+	s.inventory.move(slot, 0, s.inventory.count_at(slot))
+	w.interaction.select_slot(0)
+	use(saw + f)
+	check("sorter.set_by_hand", s.buildings[saw + f].get("filter") == "timber", said())
+	stock(saw - d * 2, "wood", 60)
+	stock(a + d * 2, "peg", 56)
+	use(o + f * 2)
+	await machines(90.0)
+	check("chain.runs", say(saw) == "RUNNING" and say(a) == "RUNNING", "%s / %s" % [say(saw), say(a)])
+	await view(a - f * 2, 11.0, 200, 34, "wall_factory")
+	# Bottlenecks on purpose: cut the power, then mend it.
+	remove(j + f * 3 + d * 2)
+	await machines(20.0)
+	check("chain.power_cut_named", say(a).begins_with("NO POWER"), say(a))
+	place("shaft", j + f * 3 + d * 2, r)
+	await machines(60.0)
+	check("chain.recovers", say(a) == "RUNNING", say(a))
+	for _i in 30:
+		if int(s.stats.get("made:wall", 0)) >= 22:
+			break
+		await machines(40.0)
+	var walls: int = int(Logistics.crate_items(s.buildings[a + f]).get("wall", 0))
+	var bark: int = int(Logistics.crate_items(s.buildings[saw + f + d]).get("bark", 0))
+	check("chain.walls_in_crate", walls >= 20 and bark >= 20, "%d walls and %d bark apart, %s" % [walls, bark, app.world.sim.stats.line(a)])
+	app.hud.open_tab("Factory")
+	await shot("factory_overview")
+	app.hud.close_panels()
+	use(a + f)
+	app.hud.inventory_panel().move_items("wall", -12)
+	await shot("crate_of_walls")
+	app.hud.close_panels()
+	w.interaction.set_process(false)
+	await make("copper_plate", 10)
+	var c: Vector2i = o + f * 6 - d * 17
+	await make("foundation", 9)
+	await go(Vector3(c.x, 0, c.y))
+	for x in 3:
+		for z in 3:
+			place("foundation", c + f * x + d * z, 0)
+	for x in 3:
+		place("wall", c + f * x, r + 3)
+		place("wall", c + d * x, r + 2)
+	check("chain.house_from_factory", int(s.stats.get("placed_assembled", 0)) >= 6, s.stats.get("placed_assembled"))
+	w.rig.focus = Vector3(c.x + 1, w.gen.cell_height(c) + 1, c.y + 1)
+	await shot("factory_house")
+	await machines(1.0)
+	check("stage.7_done", Quests.tier(s) == 8, HudText.quest_text(app.session, app.world.sim))
+	await make("peg", 40)
+	await make("wood", 60)
+	await go(w.build.model_position(o))
+	stock(saw - d * 2, "wood", 60)
+	stock(a + d * 2, "peg", 40)
+	await machines(30.0)
+
+
+func _save() -> void:
 	w.sim.set_physics_process(false)
 	app.save_game()
 	var file: FileAccess = FileAccess.open(out.path_join("state.json"), FileAccess.WRITE)
@@ -386,7 +485,7 @@ func _reload() -> void:
 	d = BuildingDB.dir_of(r + 1)
 	j = o + f * 4
 	check("reload.wheel_turning", absf(w.sim.rpm_of(o)) > 4.0, "%.2f rpm, saved at %.2f" % [w.sim.rpm_of(o), want["rpm"]])
-	var made: int = int(Logistics.crate_items(s.buildings[j + f * 4]).get("planks", 0))
-	await machines(30.0)
-	check("reload.goes_on", int(Logistics.crate_items(s.buildings[j + f * 4]).get("planks", 0)) > made)
+	var made: int = int(s.stats["made:wall"])
+	await machines(120.0)
+	check("reload.goes_on", int(s.stats["made:wall"]) > made, "%d, then %d walls" % [made, s.stats["made:wall"]])
 	await view(j + d, 14.0, 200, 32, "reloaded")

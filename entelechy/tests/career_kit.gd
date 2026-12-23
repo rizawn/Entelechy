@@ -16,6 +16,9 @@ var d: Vector2i # beside it
 var r: int = 0
 var o: Vector2i # the wheel
 var j: Vector2i # first junction
+var bench: Variant = null # cell of the workbench
+var yard: Dictionary = {} # station kind -> its cell on the hand line
+var kept: Dictionary = {} # items set aside for something being made
 
 
 func check(name_: String, ok: bool, detail: Variant = "") -> bool:
@@ -87,7 +90,8 @@ func gather(item: String, want: int) -> void:
 			var res: Dictionary = w.chunks.get_chunk(c).resources
 			for id: String in res:
 				var far: float = (res[id]["pos"] as Vector3).distance_to(w.rig.fp_pos)
-				if ItemDB.RESOURCES[res[id]["kind"]]["item"] == item and far < dist:
+				var def: Dictionary = ItemDB.RESOURCES[res[id]["kind"]]
+				if (def["item"] == item or (def["extra"] as Dictionary).has(item)) and far < dist:
 					best = id
 					dist = far
 		if best == "":
@@ -104,24 +108,93 @@ func gather(item: String, want: int) -> void:
 			hits += 1
 
 
-## Gathers what a list of crafts needs beyond the planks and crushed ore, then crafts it.
+## Makes `n` more of an item than are set aside, from the ground up: gathers, crafts by hand or at the
+## bench, and works the machines of the hand line. Uses only recipes the stage has opened.
+func make(id: String, n: int) -> bool:
+	for _i in 60:
+		var short: int = n - have(id) + int(kept.get(id, 0))
+		if short <= 0:
+			return true
+		if ["wood", "branch", "bark", "plant_fiber", "stone", "ore"].has(id):
+			await gather(id, have(id) + short)
+			continue
+		var way: String = _way(id)
+		if way == "":
+			break
+		var rec: Dictionary = RecipeDB.RECIPES[way]
+		var runs: int = mini(ceili(float(short) / int(rec["out"][id])), 15)
+		if rec.has("needs") and have(rec["needs"]) == 0 and not await make(rec["needs"], 1):
+			return false
+		var ok: bool = true
+		for part: String in rec["in"]:
+			ok = ok and await make(part, int(rec["in"][part]) * runs)
+			kept[part] = int(kept.get(part, 0)) + int(rec["in"][part]) * runs
+		for part: String in rec["in"]:
+			kept[part] = int(kept[part]) - int(rec["in"][part]) * runs
+		if not ok:
+			return false
+		var before: int = have(id)
+		if RecipeDB.by_hand(way):
+			if rec["at"] == RecipeDB.BENCH:
+				await go(w.build.model_position(bench))
+			app.hud.craft(way, runs)
+		else:
+			await process(way, runs)
+		if have(id) == before:
+			break
+	return check("make.%s" % id, false, said())
+
+
+func _way(id: String) -> String:
+	var ways: Array = RecipeDB.making(id).filter(func(x: String) -> bool:
+		return Quests.unlocked_recipe(s, x) and (yard.has(RecipeDB.RECIPES[x]["at"]) or (RecipeDB.by_hand(x) and (bench != null or RecipeDB.RECIPES[x]["at"] == RecipeDB.HAND))))
+	for x: String in ways:
+		if not RecipeDB.by_hand(x):
+			return x
+	return ways[0] if not ways.is_empty() else ""
+
+
+## Loads a machine of the hand line, turns the crank until it is done and takes the result.
+func process(way: String, runs: int) -> void:
+	var cell: Vector2i = yard[RecipeDB.RECIPES[way]["at"]]
+	await go(w.build.model_position(cell))
+	recipe(cell, way)
+	use(cell, runs)
+	var e: Dictionary = s.crusher_entry(cell)
+	use(yard["crank"])
+	for _i in 200:
+		await machines(5.0)
+		if not Processing.can_work(e):
+			break
+	w.interaction.release_primary()
+	use(cell)
+
+
+func recipe(cell: Vector2i, way: String) -> void:
+	if not (s.crusher_entry(cell)["out"] as Dictionary).is_empty():
+		use(cell)
+	app.hud.open_machine(cell)
+	(app.hud.inventory_panel().pages["Machine"] as MachineTab).choose(way)
+	app.hud.close_panels()
+	w.interaction.set_process(false)
+
+
 func craft(kinds: Array) -> void:
-	var need: Dictionary = {}
 	for k: String in kinds:
-		for id: String in RecipeDB.RECIPES[k]["in"]:
-			need[id] = int(need.get(id, 0)) + int(RecipeDB.RECIPES[k]["in"][id])
-	for id: String in ["wood", "stone", "ore"]:
-		await gather(id, int(need.get(id, 0)))
-	var before: int = 0
-	var after: int = 0
+		await make(k, 1)
+		kept[k] = int(kept.get(k, 0)) + 1
 	for k: String in kinds:
-		before += have(k)
-	for k: String in kinds:
-		app.hud.craft(k)
-	for k: String in kinds:
-		after += have(k)
-	if after <= before:
-		check("craft.%s" % ",".join(kinds), false, said())
+		kept[k] = int(kept[k]) - 1
+
+
+## Puts items into a crate through its panel. Returns how many went in.
+func stock(cell: Vector2i, id: String, n: int) -> int:
+	use(cell)
+	app.hud.inventory_panel().move_items(id, n)
+	var put: int = int(Logistics.crate_items(s.buildings[cell]).get(id, 0)) # now: a hopper takes a piece within 0.1 s
+	app.hud.close_panels()
+	w.interaction.set_process(false)
+	return put
 
 
 func place(kind: String, cell: Vector2i, rot: int) -> void:
@@ -177,7 +250,9 @@ func digest() -> Dictionary:
 	var b: Dictionary = {}
 	for c: Vector2i in s.buildings:
 		var e: Dictionary = s.buildings[c]
-		b[str(c)] = "%s %d on:%s gear:%s in:%s" % [e["kind"], e["rot"], e.get("on"), e.get("gear"), Logistics.contents(s, c)]
+		var inside: Dictionary = Logistics.contents(s, c)
+		inside.sort()
+		b[str(c)] = "%s %d on:%s gear:%s in:%s" % [e["kind"], e["rot"], e.get("on"), e.get("gear"), inside]
 	var inv: Dictionary = {}
 	for id: String in ItemDB.ITEMS:
 		inv[id] = have(id)

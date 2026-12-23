@@ -65,6 +65,43 @@ func wheel(button: MouseButton, times: int) -> void:
 	await seconds(0.7)
 
 
+func mouse(button: MouseButton, down: bool, at: Vector2 = Vector2.INF, shift: bool = false) -> void:
+	var ev: InputEventMouseButton = InputEventMouseButton.new()
+	ev.button_index = button
+	ev.pressed = down
+	ev.shift_pressed = shift
+	ev.position = root.size / 2.0 if at == Vector2.INF else root.get_final_transform() * at
+	ev.global_position = ev.position
+	Input.parse_input_event(ev)
+
+
+func click(at: Vector2 = Vector2.INF, button: MouseButton = MOUSE_BUTTON_LEFT, shift: bool = false) -> void:
+	mouse(button, true, at, shift)
+	await frames(2)
+	mouse(button, false, at, shift)
+	await frames(3)
+
+
+## Selects an item in the hotbar with its number key; brings it there first when it lies elsewhere.
+func in_hand(id: String) -> void:
+	if range(Inventory.QUICK).map(app.session.quick_id).find(id) < 0:
+		app.world.interaction.select_build(id)
+	await tap(KEY_1 + range(Inventory.QUICK).map(app.session.quick_id).find(id) as Key)
+	if BuildingDB.is_placeable(id) and app.world.interaction.build_kind != id: # the key on a selected slot puts it away
+		await tap(KEY_1 + app.world.interaction.selected as Key)
+
+
+func build(kind: String, cell: Vector2i, rot: int = 0) -> bool:
+	await in_hand(kind)
+	await aim_cell(cell, 0.0)
+	while app.world.interaction.build_rot != rot:
+		await tap(KEY_R)
+	await click()
+	await seconds(0.3)
+	app.world.interaction.cancel_build()
+	return String(app.session.buildings.get(cell, {}).get("kind", "")) == kind
+
+
 func shot(name_: String) -> void:
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_png(out.path_join(name_ + ".png"))
@@ -107,7 +144,7 @@ func nearest(item: String) -> String:
 		var res: Dictionary = app.world.chunks.get_chunk(c).resources
 		for id: String in res:
 			var d: float = (res[id]["pos"] as Vector3).distance_to(app.world.rig.fp_pos)
-			if ItemDB.RESOURCES[res[id]["kind"]]["item"] == item and d < dist:
+			if (ItemDB.RESOURCES[res[id]["kind"]]["item"] == item or (ItemDB.RESOURCES[res[id]["kind"]]["extra"] as Dictionary).has(item)) and d < dist:
 				best = id
 				dist = d
 	return best
@@ -165,8 +202,8 @@ func _run() -> void:
 	w.hands.impact.connect(func(a: String, _p: Vector3) -> void: heard[a] = int(heard.get(a, 0)) + 1)
 	check("start.native_and_empty", app.native_ok() and inv.count("wood") == 0)
 	await _movement(rig)
-	await gather("wood", 18)
-	await gather("stone", 12)
+	await gather("wood", 24)
+	await gather("stone", 14)
 	await gather("ore", 7)
 	check("contacts.heard", heard.has("tree") and heard.has("rock"), heard)
 	await _inventory()
@@ -197,7 +234,7 @@ func _inventory() -> void:
 	await frames(3)
 	check("cursor.does_not_turn_head", app.world.rig.yaw == yaw)
 	await shot("inventory")
-	for kind: String in ["crank", "shaft", "shaft", "crusher"]:
+	for kind: String in ["workbench", "crank", "shaft", "shaft", "crusher"]:
 		app.hud.craft(kind)
 	await seconds(0.8)
 	check("stage.opens_gears", Quests.tier(app.session) == 2 and Quests.unlocked(app.session, "gears"), app.hud.toast_log[-1])
@@ -211,7 +248,7 @@ func _inventory() -> void:
 
 func _movement(rig: CameraRig) -> void:
 	if not rig.first_person:
-		await tap(KEY_TAB)
+		await tap(KEY_V)
 		await seconds(0.9)
 	check("camera.first_person", rig.first_person and app.world.hands.visible)
 	await shot("fp_idle")
@@ -263,17 +300,17 @@ func _build_line() -> Array[Vector2i]:
 	check("build.site", cells.size() == LINE.size(), cells)
 	for i in LINE.size():
 		await walk_to(w.build.model_position(cells[i]) + Vector3(0, 0, 2.6), 0.5)
-		await tap(KEY_1 + app.session.hotbar.find(LINE[i]) as Key)
+		await in_hand(LINE[i])
 		await aim_cell(cells[i], 0.0)
 		while w.interaction.build_rot != 0:
 			await tap(KEY_R)
 		if i == 2:
 			await shot("construction_preview")
-		key(KEY_F, true)
+		mouse(MOUSE_BUTTON_LEFT, true)
 		await seconds(0.16)
 		if i == 2:
 			await shot("construction_hammer")
-		key(KEY_F, false)
+		mouse(MOUSE_BUTTON_LEFT, false)
 		await seconds(0.5)
 		w.interaction.cancel_build()
 		check("build.%s" % LINE[i], String(app.session.buildings.get(cells[i], {}).get("kind", "")) == LINE[i], w.interaction.prompt)
@@ -355,7 +392,7 @@ func _explore() -> void:
 	var w: WorldView = app.world
 	var home: Vector3 = w.rig.fp_pos
 	if w.rig.first_person:
-		await tap(KEY_TAB)
+		await tap(KEY_V)
 		await seconds(0.9)
 	var loaded: int = w.chunks.chunks.size()
 	await wheel(MOUSE_BUTTON_WHEEL_UP, 30)
@@ -369,10 +406,10 @@ func _explore() -> void:
 	await tap(KEY_HOME)
 	await seconds(1.5)
 	check("zoom.back_to_player", w.rig.distance < 40.0 and Vector2(w.rig.focus.x - home.x, w.rig.focus.z - home.z).length() < 1.0, "%.1f m" % w.rig.distance)
-	await tap(KEY_TAB)
+	await tap(KEY_V)
 	await seconds(1.5)
 	check("zoom.first_person_again", w.rig.first_person and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED)
-	await tap(KEY_TAB)
+	await tap(KEY_V)
 	await seconds(1.5)
 	# A 12 km flight: chunks must keep up and memory must stay bounded.
 	var most: int = 0

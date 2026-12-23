@@ -64,13 +64,14 @@ func _row_ok(s: Vector2i, strict: bool) -> bool:
 	return true
 
 
+## The "Craft" button on an item's page of the recipe book.
 func _craft_button(kind: String) -> Button:
-	var idx: int = Array(ItemDB.placeables()).filter(func(k: String) -> bool: return Quests.unlocked(app.session, k)).find(kind)
-	var btns: Array[Button] = []
-	for n: Node in app.hud.inventory_panel().find_children("*", "Button", true, false):
+	var panel: InventoryPanel = app.hud.inventory_panel()
+	panel.show_recipes_of(kind)
+	for n: Node in panel.pages["Recipes"].find_children("*", "Button", true, false):
 		if (n as Button).text == "Craft" and not n.is_queued_for_deletion():
-			btns.append(n as Button)
-	return btns[idx] if idx >= 0 and idx < btns.size() else null
+			return n as Button
+	return null
 
 
 func _aim(point: Vector3) -> void:
@@ -124,7 +125,7 @@ func _state_digest() -> Dictionary:
 
 
 func _crushing_pct(txt: String) -> int:
-	var re: RegEx = RegEx.create_from_string("Current piece: (\\d+)%")
+	var re: RegEx = RegEx.create_from_string("This run: (\\d+)%")
 	var m: RegExMatch = re.search(txt)
 	return int(m.get_string(1)) if m != null else -1
 

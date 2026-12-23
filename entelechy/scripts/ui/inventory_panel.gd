@@ -211,9 +211,10 @@ func _input(event: InputEvent) -> void:
 func drop(to: Array, n: int) -> void:
 	if carry.is_empty():
 		return
-	var moved: int = transfer(carry["from"], to, n)
-	carry["n"] = int(carry["n"]) - moved
-	if int(carry["n"]) <= 0 or moved == 0 or _held(carry["from"]) != carry["id"]:
+	var pile: Dictionary = carry # moving items refreshes the panel, which may empty the hand
+	var moved: int = transfer(pile["from"], to, n)
+	pile["n"] = int(pile["n"]) - moved
+	if int(pile["n"]) <= 0 or moved == 0:
 		carry = {}
 	_changed()
 

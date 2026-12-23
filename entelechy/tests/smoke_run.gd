@@ -59,7 +59,7 @@ func _preconditions() -> bool:
 
 func _menu_and_world() -> void:
 	check("theme.source", UiKit.theme_source == "res://visuals/theme.tres", UiKit.theme_source)
-	check("menu.version", app.menu.version_label.text.contains("0.3.0") and app.menu.version_label.is_visible_in_tree(), app.menu.version_label.text)
+	check("menu.version", app.menu.version_label.text.contains(String(ProjectSettings.get_setting("application/config/version"))) and app.menu.version_label.is_visible_in_tree(), app.menu.version_label.text)
 	check("menu.no_save_yet", app.menu.continue_button().disabled, app.menu.info_text())
 	await _shot("01_main_menu")
 	app.new_game(SEED, GameSession.MODE_SURVIVAL)
@@ -86,6 +86,8 @@ func _menu_and_world() -> void:
 		await _frames(2)
 	var counts: String = "crank %d shaft %d gears %d crusher %d" % [inv.count("crank"), inv.count("shaft"), inv.count("gears"), inv.count("crusher")]
 	check("craft.via_buttons", crafted and counts == "crank 1 shaft 2 gears 1 crusher 1", counts)
+	app.hud.inventory_panel().show_tab("Inventory")
+	await _frames(2)
 	var texts: Dictionary = app.hud.inventory_panel().item_texts()
 	check("inventory.shows_counts", String(texts.get("crank", "")) == "%s  1" % ItemDB.item_name("crank") and String(texts.get("ore", "")) == "%s  6" % ItemDB.item_name("ore"), str(texts))
 	check("inventory.alone", app.hud.inspector_text() == "" and not app.hud.debug_open and app.world.interaction.build_kind == "", "no inspector, debug or build mode")
@@ -244,7 +246,7 @@ func _save_load() -> void:
 	app.pause_menu.quit_button().pressed.emit()
 	await _frames(10)
 	var info: String = app.menu.info_text()
-	check("load.menu_continue", app.state == Main.State.MENU and not app.menu.continue_button().disabled and info.begins_with("Seed %d, survival mode" % SEED), info)
+	check("load.menu_continue", app.state == Main.State.MENU and not app.menu.continue_button().disabled and info.begins_with("World: seed %d, survival mode" % SEED), info)
 	await _shot("10_save_load_2_menu_continue")
 	app.menu.continue_button().pressed.emit()
 	_expect_paused = false
