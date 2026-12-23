@@ -20,7 +20,7 @@ const SUITES: PackedStringArray = [
 	"res://tests/test_limits.gd",
 	"res://tests/test_bench.gd",
 	"res://tests/test_plans.gd",
-	"res://tests/test_era2_civil.gd", "res://tests/test_era2_recipes.gd", "res://tests/test_era2_heat.gd", "res://tests/test_era2_power.gd",
+	"res://tests/test_era2_civil.gd", "res://tests/test_era2_recipes.gd", "res://tests/test_era2_heat.gd", "res://tests/test_era2_power.gd", "res://tests/test_era2_works.gd",
 ]
 
 

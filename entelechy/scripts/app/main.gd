@@ -309,7 +309,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.is_action_pressed("journal"):
 			hud.open_tab("Journal")
 		elif event.is_action_pressed("net_overlay"):
-			world.views.toggle_overlay()
+			hud.show_toast(world.views.toggle_overlay(), 0)
 		elif event.is_action_pressed("debug_overlay"):
 			hud.toggle_debug()
 		elif event.is_action_pressed("quick_save"):

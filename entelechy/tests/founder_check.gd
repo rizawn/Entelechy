@@ -301,7 +301,7 @@ func _map() -> void:
 	await seconds(0.3)
 	await shot("waypoint")
 	await tap(KEY_N)
-	check("overlay.n", app.world.views.overlay_on)
+	check("overlay.n", app.world.views.overlay > 0)
 	await tap(KEY_N)
 
 

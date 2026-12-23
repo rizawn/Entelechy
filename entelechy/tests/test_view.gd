@@ -31,10 +31,12 @@ func _start_first_person() -> WorldView:
 
 
 func test_presets_fill_every_value_and_custom_keeps_them() -> void:
-	for i in Settings.CUSTOM:
+	for i: int in [0, 1, 2, 3, Settings.LAPTOP]:
 		Settings.apply_preset(i)
 		for key: String in Settings.PRESETS:
-			check(is_equal_approx(float(Settings.value(key)), float(Settings.PRESETS[key][i])), "%s in preset %d" % [key, i])
+			check(is_equal_approx(float(Settings.value(key)), float(Settings.PRESETS[key][mini(i, 4)])), "%s in preset %d" % [key, i])
+	eq(Settings.fps_limit, Settings.LAPTOP_FPS, "a laptop does not draw more frames than it needs")
+	Settings.fps_limit = 0
 	Settings.shadow_distance = 77.0
 	Settings.apply_preset(Settings.CUSTOM)
 	near(Settings.shadow_distance, 77.0, 0.001, "custom leaves values alone")

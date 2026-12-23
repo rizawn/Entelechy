@@ -40,7 +40,7 @@ const BINDINGS: Array = [
 	[&"inventory", "Inventory, crafting and recipes", "I / Tab", [KEY_I, KEY_TAB], []],
 	[&"map", "World map", "M", [KEY_M], []],
 	[&"journal", "Journal: goals, stages and eras", "J", [KEY_J], []],
-	[&"net_overlay", "Show power lines on / off", "N", [KEY_N], []],
+	[&"net_overlay", "Show shafts, steam, water, current", "N", [KEY_N], []],
 	[&"quick_save", "Quick save", "F5", [KEY_F5], []],
 	[&"debug_overlay", "Debug information", "F3", [KEY_F3], []],
 	[&"pause", "Pause menu / cancel", "Esc", [KEY_ESCAPE], []],

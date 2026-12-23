@@ -185,6 +185,9 @@ func place(kind: String, cell: Vector2i, rot: int) -> Dictionary:
 	if int(session.stats.get("assembled:" + kind, 0)) > 0: # one of those the assembler made
 		session.count_stat("assembled:" + kind, -1)
 		session.count_stat("placed_assembled", 1)
+	if where.replaces(kind, cell):
+		_replace(kind, cell)
+		return check
 	if BuildingDB.is_structure(kind):
 		add_part(kind, cell, rot, level, float(rules.stand(kind, cell, rot, level)))
 		_refresh_visibility()
@@ -255,6 +258,20 @@ func remove(cell: Vector2i) -> Dictionary:
 	buildings_changed.emit()
 	cell_changed.emit(cell)
 	return {"ok": true, "reason": "", "kind": kind}
+
+
+## Puts a newer version in the place of an older one. Belts, hoses, settings and contents stay.
+func _replace(kind: String, cell: Vector2i) -> void:
+	if not session.is_creative():
+		session.inventory.add(session.buildings[cell]["kind"], 1)
+	session.buildings[cell]["kind"] = kind
+	session.dirty = true
+	(nodes[cell] as Node).queue_free()
+	_highlighted = null
+	_spawn(cell)
+	_refresh_visibility()
+	buildings_changed.emit()
+	cell_changed.emit(cell)
 
 
 ## Rebuilds a mechanical assembler into a steam assembler on its own place. What was inside comes back.

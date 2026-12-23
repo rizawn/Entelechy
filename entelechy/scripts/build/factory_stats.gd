@@ -4,11 +4,16 @@ extends RefCounted
 ## simulation only; nothing here changes a machine.
 
 const WINDOW: int = 3600 # ticks, one minute
+const SAMPLES: int = 60 # of ten seconds
+const BOOKS: Dictionary = {"steam made": "boiled", "steam used": "steam_used", "current made": "current_made", "current used": "current_used"}
+const PLANT_FAULTS: PackedStringArray = ["LOW WATER", "NO FUEL", "OVERLOAD", "NO STEAM"]
 
 var sim: MechSim = null
 var _runs: Dictionary = {} # cell -> PackedInt64Array of the ticks at which runs finished
 var _since: Dictionary = {} # cell -> tick of the first look at its present recipe
 var _recipe: Dictionary = {}
+var history: Dictionary = {} # name in BOOKS -> PackedFloat32Array of mean W, the newest last
+var _book: Dictionary = {}
 
 
 func _init(s: MechSim) -> void:
@@ -30,6 +35,22 @@ func _look(cell: Vector2i) -> void:
 		_since[cell] = sim.ticks_run
 
 
+## Every ten seconds: what the books of the plant gained since the last time.
+func sample() -> void:
+	for k: String in BOOKS:
+		var now: float = float(sim.session.ledger.get(BOOKS[k], 0.0)) * (WasteHeat.LITRE_J if k == "steam made" else 1.0)
+		if _book.has(k):
+			var row: PackedFloat32Array = history.get(k, PackedFloat32Array())
+			row.append((now - float(_book[k])) / 10.0)
+			history[k] = row.slice(maxi(0, row.size() - SAMPLES))
+		_book[k] = now
+
+
+## Turns a minute that count for this machine: of its shaft, or of the steam in it.
+func _speed(cell: Vector2i) -> float:
+	return sim.speed_of_steam(cell) if BuildingDB.INFO[sim.session.buildings[cell]["kind"]].has("watts") else sim.rpm_of(cell)
+
+
 ## Runs per minute over the last minute (or since the machine started, but at least 5 s).
 func measured(cell: Vector2i) -> float:
 	_look(cell)
@@ -40,7 +61,7 @@ func measured(cell: Vector2i) -> float:
 
 
 func possible(cell: Vector2i) -> float:
-	return RecipeDB.rate(sim.session.crusher_entry(cell)["recipe"], sim.rpm_of(cell))
+	return RecipeDB.rate(sim.session.crusher_entry(cell)["recipe"], _speed(cell))
 
 
 func line(cell: Vector2i) -> String:
@@ -48,7 +69,7 @@ func line(cell: Vector2i) -> String:
 	var does: float = measured(cell)
 	if can <= 0.0:
 		return "Made %.1f runs in the last minute. Not turning now." % does
-	var at: String = "" if RecipeDB.RECIPES[sim.session.crusher_entry(cell)["recipe"]].has("heat") else " at %.0f rpm" % absf(sim.rpm_of(cell))
+	var at: String = "" if RecipeDB.RECIPES[sim.session.crusher_entry(cell)["recipe"]].has("heat") else " at %.0f rpm" % absf(_speed(cell))
 	return "Measured %.1f runs a minute of %.1f possible%s: busy %d%% of the time." % [does, can, at, int(clampf(does / can, 0.0, 1.0) * 100.0)]
 
 
@@ -84,8 +105,17 @@ func bottlenecks() -> PackedStringArray:
 			for id: String in Processing.recipe_of(e)["in"]:
 				if int(e["in"].get(id, 0)) < int(Processing.recipe_of(e)["in"][id]):
 					(short.get_or_add(id, []) as Array).append(name_)
-		elif absf(sim.rpm_of(cell)) < RecipeDB.MIN_RPM:
+		elif BuildingDB.INFO[s.buildings[cell]["kind"]].has("fire"):
+			if float(sim.plant.seen.get(cell, {}).get("burn", 0.0)) <= 0.0:
+				out.append("%s has material but no fire. %s" % [name_, sim.diagnose(cell)])
+		elif absf(_speed(cell)) < RecipeDB.MIN_RPM:
 			out.append("%s has material but no speed. %s" % [name_, sim.diagnose(cell)])
+	for cell: Vector2i in s.buildings:
+		var fault: String = "" if s.crushers.has(cell) else PlantText.diagnose(sim, cell)
+		if PLANT_FAULTS.has(fault.get_slice(":", 0)):
+			var text: String = "%s: %s" % [BuildingDB.display_name(s.buildings[cell]["kind"]), fault]
+			if not out.has(text):
+				out.append(text)
 	var ids: Array = short.keys()
 	ids.sort_custom(func(a: String, b: String) -> bool: return short[a].size() > short[b].size() or (short[a].size() == short[b].size() and a < b))
 	for id: String in ids:

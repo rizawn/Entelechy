@@ -140,6 +140,8 @@ func _tick() -> void:
 	if ticks_run % Logistics.TICKS == 0:
 		logistics.step(func(cell: Vector2i) -> float: return absf(rpm_of(cell)))
 		_sample_history()
+	if ticks_run % 600 == 0:
+		stats.sample()
 
 
 func _rebuild() -> void:

@@ -25,6 +25,11 @@ static func describe(s: GameSession, sim: MechSim, cell: Vector2i) -> Dictionary
 			lines.append("In: " + _buffer(rec["in"], e["in"]))
 		lines.append("Out: " + _buffer(rec["out"], e["out"]))
 		lines.append("This run: %d%%   %.1f runs a minute" % [int(Processing.progress(e) * 100.0), RecipeDB.rate(e["recipe"], 60.0 if BuildingDB.INFO[kind].has("watts") else sim.rpm_of(cell))])
+		if BuildingDB.digs(kind) and b.has("vein"):
+			var vein: String = rec["vein"]
+			var runs: int = sim.build.chunks.left(b["vein"], vein)
+			var pace: float = sim.stats.measured(cell)
+			lines.append("Patch: %s, %d runs left%s" % [ItemDB.item_name(ItemDB.RESOURCES[vein]["item"]).to_lower(), runs, ", about %.0f minutes at this pace" % (runs / pace) if pace > 0.0 else ""])
 	elif BuildingDB.is_crate(kind):
 		for id: String in Logistics.crate_items(b):
 			lines.append("  %s %d" % [ItemDB.item_name(id), int(b["items"][id])])

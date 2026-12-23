@@ -12,7 +12,8 @@ const OVERLAY_COLORS: Dictionary = {"running": Color(0.25, 0.95, 0.40), "idle": 
 	"stalled": Color(1.0, 0.25, 0.18), "invalid": Color(1.0, 0.25, 0.75)}
 
 var world: WorldView = null
-var overlay_on: bool = false
+const OVERLAYS: PackedStringArray = ["", "Shafts", "Steam", "Water", "Current"]
+var overlay: int = 0 # index in OVERLAYS
 
 var _belts: Dictionary = {} # pulley cell -> MeshInstance3D
 var _cargo: Dictionary = {} # mover cell -> Array[MeshInstance3D]
@@ -36,10 +37,12 @@ func setup(w: WorldView) -> void:
 	_refresh_belts()
 
 
-func toggle_overlay() -> void:
-	overlay_on = not overlay_on
-	_lines.visible = overlay_on
+## The next kind of line, or none. Returns what the player now sees.
+func toggle_overlay() -> String:
+	overlay = (overlay + 1) % OVERLAYS.size()
+	_lines.visible = overlay > 0
 	_clock = 0.0
+	return "Lines hidden" if overlay == 0 else "%s shown (N for the next)" % OVERLAYS[overlay]
 
 
 func _process(delta: float) -> void:
@@ -51,7 +54,7 @@ func _process(delta: float) -> void:
 		((_belts[cell] as MeshInstance3D).material_override as StandardMaterial3D).uv1_offset.x = \
 			fposmod(-world.sim.angle_of(cell) * BELT_R * 2.0, 1.0)
 	_clock -= delta
-	if overlay_on and _clock <= 0.0:
+	if overlay > 0 and _clock <= 0.0:
 		_clock = 0.2
 		_draw_overlay()
 
@@ -185,20 +188,22 @@ func _dress(mi: MeshInstance3D, id: String) -> void:
 func _draw_overlay() -> void:
 	var im: ImmediateMesh = _lines.mesh
 	im.clear_surfaces()
-	var net: MechNetwork = world.sim.net
-	if net.node_of.is_empty():
+	var marks: Dictionary = PlantLines.of(world.sim.plant, ["", "", "steam", "water", "wire"][overlay]) if overlay > 1 else {}
+	if overlay == 1:
+		for cell: Vector2i in world.sim.net.node_of:
+			marks[cell] = [OVERLAY_COLORS[world.sim.lamp_state(cell)], world.sim.net.joined[cell]]
+	if marks.is_empty():
 		return
 	im.surface_begin(Mesh.PRIMITIVE_LINES)
-	for cell: Vector2i in net.node_of:
-		var c: Color = OVERLAY_COLORS[world.sim.lamp_state(cell)]
+	for cell: Vector2i in marks:
+		var c: Color = marks[cell][0]
 		var p: Vector3 = world.build.model_position(cell) + Vector3.UP * 0.5
-		im.surface_set_color(c)
-		im.surface_add_vertex(p)
-		im.surface_set_color(c)
-		im.surface_add_vertex(p + Vector3.UP * 0.6)
-		for other: Vector2i in net.joined[cell]:
+		var ends: Array = [p + Vector3.UP * 0.6]
+		for other: Vector2i in marks[cell][1]:
+			ends.append((p + world.build.model_position(other) + Vector3.UP * 0.5) * 0.5)
+		for end: Vector3 in ends:
 			im.surface_set_color(c)
 			im.surface_add_vertex(p)
 			im.surface_set_color(c)
-			im.surface_add_vertex((p + world.build.model_position(other) + Vector3.UP * 0.5) * 0.5)
+			im.surface_add_vertex(end)
 	im.surface_end()

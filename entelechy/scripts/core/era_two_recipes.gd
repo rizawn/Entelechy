@@ -264,7 +264,6 @@ const RECIPES: Dictionary = {
 	"concrete_floor": {"in": {"wet_concrete": 1}, "out": {"concrete_floor": 1}, "at": "site"},
 	"concrete_platform": {"in": {"wet_concrete": 4}, "out": {"concrete_platform": 1}, "at": "site"},
 	"concrete_road": {"in": {"wet_concrete": 1}, "out": {"concrete_road": 1}, "at": "site"},
-	"rail_bed": {"in": {"wet_concrete": 2, "rebar_cage": 1}, "out": {"rail_bed": 1}, "at": "site"},
 	"concrete_drain": {"in": {"wet_concrete": 1}, "out": {"concrete_drain": 1}, "at": "site"},
 	"concrete_wall": {"in": {"wet_concrete": 3}, "out": {"concrete_wall": 1}, "at": "site"},
 	"concrete_half_wall": {"in": {"wet_concrete": 1}, "out": {"concrete_half_wall": 1}, "at": "site"},

@@ -27,7 +27,7 @@ func refresh() -> String:
 	_text("Good to know", UiKit.ACCENT, 15)
 	for line: String in ["Machines keep running wherever you are. They stop only while the game is paused or closed.",
 		"Several power sources may push one line if they turn it the same way. Shafts in a closed loop lock it.",
-		"Aim at a machine to see what it does and why it stands still. N shows all power lines in colour."]:
+		"Aim at a machine to see what it does and why it stands still. N shows shafts, steam, water and current in colour, one after the other."]:
 		_text(line, UiKit.DIM)
 	return "Creative: everything is open. The goals count in survival worlds." if s.is_creative() else "Finish the goals of a stage to open what stands under it. Click a picture for its recipe."
 

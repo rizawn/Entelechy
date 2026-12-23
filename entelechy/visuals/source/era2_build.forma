@@ -30,10 +30,6 @@ edge = TW(B(0,0.49,-0.09,1.0,0.03,0.092)) | add(TU(B(0.49,0,-0.09,0.03,1.0,0.092
 == concrete_road
 slab = B(0,0,-0.18,1.0,1.0,0.18) !concrete Static
 line = B(0,0,-0.01,0.50,0.05,0.013) !silica Static
-== rail_bed
-bed = B(0,0,-1.5,1.0,1.0,1.44) !concrete Static
-_st = box(0.10,0.09,0.07) | bevel(all,0.016)
-ballast = B(0,0,-0.07,0.998,0.998,0.05) | add([_st | rot(i*47,i*83,i*31) | move(-0.44+0.1257*(i%8),-0.44+0.1257*int(i/8),-0.032) for i in range(64)]) !gravel Static
 == concrete_drain
 channel = B(0,0,-0.35,1.0,1.0,0.35) | cut(CX(0,0,0.0,0.20,1.2)) !concrete Static
 water_ = B(0,0,-0.18,1.0,0.20,0.03) !water Static

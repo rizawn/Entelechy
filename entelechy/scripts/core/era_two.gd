@@ -149,7 +149,6 @@ const STRUCTURES: Dictionary = {
 	"concrete_floor": {"name": "Concrete floor", "group": "Concrete", "slot": "floor", "bears": 1, "hangs": true, "pace": 1.15, "cast": {"deep": 0.25, "over": "area"}, "role": "A slab for level ground or the storey above. On upper floors it carries machines without a mount."},
 	"concrete_platform": {"name": "Loading platform", "group": "Concrete", "slot": "floor", "bears": 2, "levels": true, "raised": 1.0, "pace": 1.15, "cast": {"deep": 1.0, "over": "area"}, "role": "Stands a metre above the ground, for loading and for dry stores."},
 	"concrete_road": {"name": "Concrete road", "group": "Concrete", "slot": "floor", "bears": 1, "pace": 1.6, "cast": {"deep": 0.25, "over": "area"}, "role": "You walk 60 % faster on it. Needs level ground."},
-	"rail_bed": {"name": "Railway foundation", "group": "Concrete", "slot": "floor", "bears": 2, "levels": true, "pace": 1.0, "cast": {"deep": 0.5, "over": "area"}, "role": "Even, reinforced bed for rails over rough ground."},
 	"concrete_drain": {"name": "Drainage channel", "group": "Concrete", "slot": "floor", "bears": 0, "pace": 0.9, "cast": {"deep": 0.25, "over": "area"}, "role": "An open channel. Pour a bucket into it, and drain valves beside it stay tidy."},
 	"concrete_wall": {"name": "Concrete wall", "group": "Concrete", "slot": "edge", "top": 2.5, "cast": {"deep": 0.75, "over": "line"}, "role": "A smooth solid wall, up to 20 cells in one pour."},
 	"concrete_half_wall": {"name": "Low concrete wall", "group": "Concrete", "slot": "edge", "top": 1.1, "cast": {"deep": 0.25, "over": "line"}, "role": "Waist-high wall."},
@@ -242,8 +241,8 @@ const STAGES: Array[Dictionary] = [
 			["steam_drill", "Let steam drills bring up 60 pieces", "worked:steam_drill", 30],
 			["big", "Let an industrial drill or a quarry machine work 20 runs", "worked:big_drill", 20],
 			["store", "Let the line put 1000 products into crates by itself", "stored_auto", 1000]]},
-	{"name": "Factory halls and railway", "unlocks": ["steel_floor", "steel_beam", "steel_column", "steel_brace", "steel_stairs", "steel_ramp", "steel_railing", "steel_wall", "steel_window", "steel_roof", "glass_roof", "steel_door", "steel_gate", "rail_bed"],
-		"why": "One roof over everything, and a line to the next patch.",
+	{"name": "Factory halls", "unlocks": ["steel_floor", "steel_beam", "steel_column", "steel_brace", "steel_stairs", "steel_ramp", "steel_railing", "steel_wall", "steel_window", "steel_roof", "glass_roof", "steel_door", "steel_gate"],
+		"why": "One roof over everything: light, dry, and room to grow.",
 		"goals": [
 			["hall", "Give a hall 12 pieces of steel or glass roof", "live", 12],
 			["columns", "Put up 4 steel columns", "placed:steel_column", 4]]},

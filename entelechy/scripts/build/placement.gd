@@ -25,12 +25,30 @@ func _stock(kind: String) -> Dictionary:
 	return {"ok": true, "reason": ""}
 
 
+## The machine in this cell is an older version of the same thing: the new one takes over its place,
+## its direction and all it holds.
+func replaces(kind: String, cell: Vector2i) -> bool:
+	if not BuildingDB.is_kind(kind) or not session.buildings.has(cell):
+		return false
+	var old: Dictionary = session.buildings[cell]
+	return BuildingDB.like(kind) == old["kind"] and kind != old["kind"] \
+		and BuildingDB.cells_of(cell, old) == BuildingDB.cells_of(cell, {"kind": kind, "rot": old["rot"]}) \
+		and BuildingDB.INFO[kind].get("ports", []) == BuildingDB.INFO[old["kind"]].get("ports", [])
+
+
 ## Placement rules of a machine; `free` skips the check of the player's stock (blueprints pay at once).
 func machine(kind: String, cell: Vector2i, rot: int, free: bool = false) -> Dictionary:
 	if not BuildingDB.is_kind(kind):
 		return _no("Unknown machine")
 	if rot < 0 or rot > 3:
 		return _no("Bad rotation")
+	if replaces(kind, cell) and not free:
+		var need: int = BuildingDB.INFO[kind].get("base", 0)
+		if rules.bears(BuildingDB.ground(cell), BuildingDB.storey_of(cell)) < need:
+			return _no("Needs %s under every cell" % BuildParts.CLASSES[need])
+		if not session.is_creative() and session.inventory.count(kind) > 1 and not session.inventory.fits({session.buildings[cell]["kind"]: 1}): # the last one frees its own slot
+			return _no("No room in your inventory for the old one")
+		return _stock(kind)
 	if session.buildings.size() >= BuildingDB.MAX_BUILDINGS:
 		return _no("Building limit reached")
 	var cells: Array[Vector2i] = BuildingDB.cells_of(cell, {"kind": kind, "rot": rot})

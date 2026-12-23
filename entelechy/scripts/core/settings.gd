@@ -14,23 +14,25 @@ const FPS_STEPS: PackedInt32Array = [0, 30, 45, 60, 90, 120]
 const UI_SCALE_MIN: float = 0.8
 const UI_SCALE_MAX: float = 1.5
 
-const PRESET_NAMES: PackedStringArray = ["Low", "Medium", "High", "Ultra", "Custom"]
+const PRESET_NAMES: PackedStringArray = ["Low", "Medium", "High", "Ultra", "Custom", "Laptop"]
 const CUSTOM: int = 4
-## Everything a graphics preset controls, in PRESET_NAMES order (Low, Medium, High, Ultra).
+const LAPTOP: int = 5 # after Custom, so that older settings files keep their meaning
+const LAPTOP_FPS: int = 45
+## Everything a graphics preset controls, in the order Low, Medium, High, Ultra, Laptop.
 const PRESETS: Dictionary = {
-	"render_distance": [2, 3, 4, 6],
-	"render_scale": [0.7, 0.85, 1.0, 1.0],
-	"antialiasing": [1, 1, 2, 3],
-	"shadow_quality": [0, 1, 2, 3],
-	"shadow_distance": [50.0, 90.0, 140.0, 220.0],
-	"terrain_detail": [0, 1, 2, 3],
-	"vegetation_density": [0.25, 0.5, 1.0, 1.4],
-	"vegetation_distance": [30.0, 45.0, 70.0, 100.0],
-	"texture_quality": [0, 1, 2, 2],
-	"ambient_occlusion": [0, 1, 1, 2],
-	"global_illumination": [0, 0, 1, 1],
-	"reflections": [0, 0, 1, 2],
-	"atmosphere": [0, 1, 1, 2],
+	"render_distance": [2, 3, 4, 6, 3],
+	"render_scale": [0.7, 0.85, 1.0, 1.0, 0.75],
+	"antialiasing": [1, 1, 2, 3, 1],
+	"shadow_quality": [0, 1, 2, 3, 1],
+	"shadow_distance": [50.0, 90.0, 140.0, 220.0, 50.0],
+	"terrain_detail": [0, 1, 2, 3, 1],
+	"vegetation_density": [0.25, 0.5, 1.0, 1.4, 0.4],
+	"vegetation_distance": [30.0, 45.0, 70.0, 100.0, 35.0],
+	"texture_quality": [0, 1, 2, 2, 2],
+	"ambient_occlusion": [0, 1, 1, 2, 0],
+	"global_illumination": [0, 0, 1, 1, 0],
+	"reflections": [0, 0, 1, 2, 0],
+	"atmosphere": [0, 1, 1, 2, 0],
 }
 ## key -> [config section, minimum, maximum]. Numbers are clamped to the range; booleans
 ## use null. Order and names here are the file format: do not rename.
@@ -44,7 +46,7 @@ const SCHEMA: Dictionary = {
 	"resolution": ["video", 0, 5],
 	"fps_limit": ["video", 0, 240],
 	"brightness": ["video", 0.6, 1.6],
-	"preset": ["graphics", 0, CUSTOM],
+	"preset": ["graphics", 0, LAPTOP],
 	"render_scale": ["graphics", 0.5, 1.5],
 	"antialiasing": ["graphics", 0, 3],
 	"shadow_quality": ["graphics", 0, 3],
@@ -127,12 +129,14 @@ static func reset_defaults() -> void:
 		assign(key, _defaults[key])
 
 
-## Low..Ultra copy their column; Custom leaves the current values alone.
+## Every preset copies its column; Custom leaves the current values alone. Laptop also limits the frames.
 static func apply_preset(index: int) -> void:
-	preset = clampi(index, 0, CUSTOM)
-	if preset < CUSTOM:
+	preset = clampi(index, 0, LAPTOP)
+	if preset != CUSTOM:
 		for key: String in PRESETS:
-			assign(key, PRESETS[key][preset])
+			assign(key, PRESETS[key][mini(preset, CUSTOM)])
+	if preset == LAPTOP and (fps_limit == 0 or fps_limit > 60):
+		fps_limit = LAPTOP_FPS
 
 
 static func clamp_all() -> void:

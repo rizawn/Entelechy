@@ -26,7 +26,7 @@ func _draw_all() -> void:
 	_clock = 1.0
 	InventoryPanel.clear(self)
 	var s: GameSession = panel.session
-	if s.crushers.is_empty():
+	if s.crushers.is_empty() and panel.sim.stats.history.is_empty():
 		_text("No processing machines yet. A crusher or a sawmill on a turning shaft is a start.", UiKit.DIM)
 		return
 	_text("What holds it back", UiKit.ACCENT, 15)
@@ -49,6 +49,7 @@ func _draw_all() -> void:
 		cell.add_child(Icons.rect(id, 30))
 		cell.add_child(UiKit.label("%s%s" % ["+%.1f " % made if made > 0.0 else "", "-%.1f" % used if used > 0.0 else ""], 13, UiKit.TEXT if made >= used else UiKit.WARN))
 		row.add_child(cell)
+	_energy()
 	_text("Machines", UiKit.ACCENT, 15)
 	var g: GridContainer = GridContainer.new()
 	g.columns = 4
@@ -68,6 +69,28 @@ func _draw_all() -> void:
 		g.add_child(l)
 	if cells.size() > 60:
 		_text("and %d more" % (cells.size() - 60), UiKit.DIM)
+
+
+## Mean power of the last ten minutes, one bar for every ten seconds.
+func _energy() -> void:
+	var h: Dictionary = panel.sim.stats.history
+	var shown: Array = h.keys().filter(func(k: String) -> bool: return Array(h[k]).any(func(v: float) -> bool: return v > 1.0))
+	if shown.is_empty():
+		return
+	_text("Energy, last ten minutes", UiKit.ACCENT, 15)
+	for k: String in shown:
+		var row: PackedFloat32Array = h[k]
+		var top: float = maxf(Array(row).max(), 1.0)
+		var line: HBoxContainer = HBoxContainer.new()
+		add_child(line)
+		var bars: Control = Control.new()
+		bars.custom_minimum_size = Vector2(FactoryStats.SAMPLES * 4.0, 26.0)
+		bars.draw.connect(func() -> void:
+			for i in row.size():
+				var tall: float = 26.0 * row[i] / top
+				bars.draw_rect(Rect2(i * 4.0, 26.0 - tall, 3.0, tall), UiKit.GOOD if k.ends_with("made") else UiKit.WARN))
+		line.add_child(bars)
+		line.add_child(UiKit.label("%s: %.0f W now, %.0f W at most" % [k.capitalize(), row[-1], top], 13))
 
 
 func _text(text: String, color: Color, size_: int = 13) -> void:
