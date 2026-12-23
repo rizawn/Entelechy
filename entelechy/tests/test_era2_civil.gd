@@ -78,6 +78,7 @@ func test_a_slab_goes_through_every_state_and_survives_saving_in_each() -> void:
 func test_every_cast_part_can_be_cast() -> void:
 	_cast(F, Vector2i(0, 0), Vector2i(9, 9))
 	for kind: String in Concrete.kinds():
+		var bad: int = failures.size()
 		match String(BuildingDB.STRUCTURES[kind]["cast"]["over"]):
 			"area":
 				if kind != F:
@@ -98,6 +99,8 @@ func test_every_cast_part_can_be_cast() -> void:
 				check(bm.remove_part(BuildParts.key_of(kind, Vector2i(6, 6), 0, 0))["ok"], "%s goes again" % kind)
 				if on_top:
 					bm.remove_part(BuildParts.key_of("post", Vector2i(6, 6), 0, 0))
+		for col: String in ["recipe", "placement", "functional"]:
+			note(col, kind, failures.size() == bad, "could not be cast")
 	eq(s.sites.size(), 0, "nothing left open")
 
 

@@ -128,12 +128,16 @@ func make(id: String, n: int) -> bool:
 		var runs: int = mini(ceili(float(short) / int(rec["out"][id])), 15)
 		if rec.has("needs") and have(rec["needs"]) == 0 and not await make(rec["needs"], 1):
 			return false
+		if rec.has("needs"):
+			kept[rec["needs"]] = int(kept.get(rec["needs"], 0)) + 1 # not into a crate meanwhile
 		var ok: bool = true
 		for part: String in rec["in"]:
 			ok = ok and await make(part, int(rec["in"][part]) * runs)
 			kept[part] = int(kept.get(part, 0)) + int(rec["in"][part]) * runs
 		for part: String in rec["in"]:
 			kept[part] = int(kept[part]) - int(rec["in"][part]) * runs
+		if rec.has("needs"):
+			kept[rec["needs"]] = int(kept[rec["needs"]]) - 1
 		if not ok:
 			return false
 		var before: int = have(id)

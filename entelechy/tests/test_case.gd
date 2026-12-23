@@ -28,6 +28,17 @@ func near(actual: float, expected: float, tol: float, msg: String) -> bool:
 	return ok
 
 
+static var ledger: Dictionary = {} # column -> {id: "PASS" or what went wrong}, for docs/qa
+
+
+## A check about one registered thing, also written into the audit ledger. A failure stays.
+func note(column: String, id: String, ok: bool, why: String = "") -> bool:
+	var col: Dictionary = ledger.get_or_add(column, {})
+	if not String(col.get(id, "")).begins_with("FAIL"):
+		col[id] = "PASS" if ok else "FAIL: " + why
+	return check(ok, "%s: %s" % [id, why])
+
+
 ## Per-test-file hooks.
 func before_each() -> void:
 	pass

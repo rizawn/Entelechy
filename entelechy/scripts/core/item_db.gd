@@ -84,7 +84,7 @@ const BRIDGE_ITEMS: Dictionary = {
 	"steam_hose": {"name": "Steam hose", "group": "part", "desc": "Lined hose for steam. Hang it between two steam ports."},
 	"insulated_cable": {"name": "Insulated cable", "group": "part", "desc": "Hang it between two terminals: one piece a metre, out and back."},
 	"assembler_upgrade_kit": {"name": "Assembler upgrade kit", "group": "part", "desc": "Click a mechanical assembler with it, and a steam crank in your bag, to convert it."},
-	"port_adapter": {"name": "Port adapter", "group": "part", "desc": "A spare docking lip. Machines grow their own when a conveyor stands at the port."},
+	"port_adapter": {"name": "Port adapter", "group": "part", "desc": "A loose docking lip. Machines grow their own beside a conveyor; a steel silo is bolted together with two of these."},
 	"blueprint_sheet": {"name": "Blueprint sheet", "group": "part", "desc": "Takes one plan of a factory, or the record of one experiment."},
 	"stone_axe": {"name": "Stone axe", "group": "tool", "desc": "Fells trees twice as fast as bare hands."},
 	"stone_pickaxe": {"name": "Stone pickaxe", "group": "tool", "desc": "Breaks rock and ore twice as fast as bare hands."},

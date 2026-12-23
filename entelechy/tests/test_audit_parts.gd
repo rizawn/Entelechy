@@ -1,0 +1,164 @@
+extends "res://tests/plant_case.gd"
+## The parts no other test looks at one by one: that each does what its page says.
+
+
+func _pad(x0: int, z0: int, x1: int, z1: int) -> void:
+	for x in range(x0, x1 + 1):
+		for z in range(z0, z1 + 1):
+			bm.add_part("heavy_foundation", Vector2i(x, z), 0, 0, 8.0)
+
+
+func test_gear_parts_have_their_ratio() -> void:
+	for t: Array in [["gears_large", 0.25], ["gears", 0.5]]:
+		_world(GameSession.create_new(42, GameSession.MODE_CREATIVE))
+		_pad(-6, -2, 6, 2)
+		_put("crank", -2, 0)
+		_put(t[0], -1, 0)
+		_put("shaft", 0, 0)
+		sim.set_crank_driven(Vector2i(-2, 0), true)
+		_run(10.0)
+		var ratio: float = absf(sim.rpm_of(Vector2i(0, 0)) / sim.rpm_of(Vector2i(-2, 0)))
+		note("functional", t[0], absf(ratio - t[1]) < 0.01, "ratio %.3f" % ratio)
+	_world(GameSession.create_new(42, GameSession.MODE_CREATIVE))
+	_pad(-6, -2, 6, 2)
+	_put("crank", -2, 0)
+	_put("industrial_gearbox", -1, 0)
+	_put("shaft", 0, 0)
+	var seen: Array = []
+	for gear in BuildingDB.GEARBOX.size():
+		sim.set_crank_driven(Vector2i(-2, 0), false)
+		_run(40.0)
+		bm.configure(Vector2i(-1, 0), "gear", gear)
+		sim.set_crank_driven(Vector2i(-2, 0), true)
+		_run(15.0)
+		seen.append(snappedf(absf(sim.rpm_of(Vector2i(0, 0)) / maxf(absf(sim.rpm_of(Vector2i(-2, 0))), 0.01)), 0.01))
+	note("functional", "industrial_gearbox", seen == Array(BuildingDB.GEARBOX), "ratios %s" % [seen])
+
+
+func test_every_store_holds_what_it_says() -> void:
+	for kind: String in BuildingDB.CRATES:
+		_world(GameSession.create_new(42, GameSession.MODE_CREATIVE))
+		_pad(-2, -2, 6, 6)
+		var c: Vector2i = _put(kind, 2, 2)
+		var b: Dictionary = s.buildings[c]
+		var room: int = Logistics.crate_room(b, "ore")
+		s.inventory.slots.fill(null)
+		b["items"] = {"ore": room - 1}
+		var last: bool = Logistics.crate_room(b, "ore") == 1
+		var one_kind: bool = Logistics.crate_room(b, "wood") == 0
+		_reload()
+		note("functional", kind, room == BuildingDB.CRATES[kind] and last and one_kind == (kind in ["bin", "silo"]) and Logistics.crate_total(s.buildings[c]) == room - 1,
+			"%d of %d, only one kind: %s" % [room, BuildingDB.CRATES[kind], one_kind])
+
+
+func test_steam_line_parts() -> void:
+	_pad(-8, -4, 8, 8)
+	var b: Vector2i = _boiler(-4, 0)
+	var g: Vector2i = _put("steam_gauge", -3, 0)
+	var dial: Vector2i = _put("steam_gauge", -2, 0)
+	var bend: Vector2i = -Vector2i.ONE
+	for rot in 4: # the elbow leads round the corner in one of its four positions
+		if bend != -Vector2i.ONE:
+			bm.remove(bend)
+		bend = _put("steam_elbow", -1, 0, rot)
+		var sides: Array = BuildingDB.pipe_sides(bend, s.buildings[bend], "steam").map(func(x: Array) -> Vector2i: return BuildingDB.DIRS[x[1]])
+		if sides.has(Vector2i(-1, 0)) and sides.has(Vector2i(0, 1)):
+			break
+	var store: Vector2i = _put("steam_buffer", -1, 1)
+	_run(60.0)
+	var stored: float = float(s.buildings[store].get("steam", 0.0))
+	note("functional", "steam_elbow", stored > 5000.0, "%.0f J behind it" % stored)
+	note("functional", "steam_buffer", stored > 5000.0 and stored <= 40000.0, "%.0f J" % stored)
+	var fill: float = PlantSim.pressure(s.buildings[g])
+	var text: String = " ".join(PackedStringArray(Inspector.describe(s, sim, g)["lines"]))
+	note("functional", "steam_gauge", text.contains("%.0f" % (fill * 100.0)) or text.contains("%"), "says '%s' at %.0f %%" % [text, fill * 100.0])
+	check(PlantSim.pressure(s.buildings[dial]) > 0.1, "the other dial is in the same line")
+	var out: Vector2i = _put("steam_exhaust", -1, 2)
+	s.buildings[b]["on"] = false # no more fire
+	bm.buildings_changed.emit()
+	_run(5.0)
+	var before: float = float(s.buildings[store]["steam"])
+	bm.configure(out, "on", true)
+	_run(20.0)
+	note("functional", "steam_exhaust", float(s.buildings[store]["steam"]) < before - 5000.0, "%.0f to %.0f J" % [before, s.buildings[store]["steam"]])
+	near(_energy_gap(), 0.0, 200.0, "what left is written down")
+
+
+func test_thermometer_and_poles() -> void:
+	_pad(-8, -4, 30, 4)
+	var b: Vector2i = _boiler(-4, 0)
+	var t: Vector2i = Vector2i.ZERO
+	t = _put("thermometer", -4, -1)
+	_run(30.0)
+	var text: String = " ".join(PackedStringArray(Inspector.describe(s, sim, t)["lines"]))
+	note("functional", "thermometer", text.contains("°C") and not text.contains(" 0 °C"), text)
+	var d: Vector2i = _put("small_dynamo", 1, 0)
+	var a: Vector2i = _put("utility_pole", 3, 0)
+	var c: Vector2i = _put("utility_pole", 19, 0)
+	var far: Vector2i = _put("utility_pole", 19, 3)
+	eq(Ports.link_problem(s.buildings, a, c, "reinforced_cable"), "", "sixteen metres from pole to pole")
+	check(Ports.link_problem(s.buildings, d, c, "reinforced_cable") != "", "not from a machine")
+	note("functional", "utility_pole", Ports.link_problem(s.buildings, a, c, "reinforced_cable") == "" and Ports.link_problem(s.buildings, d, c, "reinforced_cable") != "", "span")
+	check(far != c and b != t, "all stand")
+
+
+func test_belts_carry_around_every_corner() -> void:
+	for corner: String in ["conveyor_corner", "fast_corner"]:
+		var belt: String = "conveyor" if corner == "conveyor_corner" else "fast_conveyor"
+		var why: String = ""
+		for rot in 4:
+			for hand in [1, 3]:
+				_world(GameSession.create_new(42, GameSession.MODE_CREATIVE))
+				_pad(-6, -6, 6, 6)
+				var dir: Vector2i = BuildingDB.dir_of(rot)
+				var out: int = posmod(rot + hand, 4)
+				_put("crate", -dir.x * 3, -dir.y * 3)
+				s.buildings[-dir * 3]["items"] = {"ore": 5, "wood": 5}
+				_put("hopper", -dir.x * 2, -dir.y * 2, rot)
+				_put(belt, -dir.x, -dir.y, rot)
+				_put(corner, 0, 0, out)
+				var on: Vector2i = BuildingDB.dir_of(out)
+				_put(belt, on.x, on.y, out)
+				var end: Vector2i = _put("crate", on.x * 2, on.y * 2)
+				var side: Vector2i = -dir - on
+				_put("crank", side.x, side.y, out)
+				sim.set_crank_driven(side, true)
+				_run(40.0)
+				if Logistics.crate_items(s.buildings[end]) != {"ore": 5, "wood": 5}:
+					why = "from %d to %d: %s, %s" % [rot, out, Logistics.crate_items(s.buildings[end]), sim.diagnose(Vector2i.ZERO)]
+		note("functional", corner, why == "", why)
+
+
+## Every machine that takes and gives pieces: belt at the front, belt at the back, four directions.
+func test_belts_dock_and_let_go_at_every_machine() -> void:
+	for kind: String in BuildingDB.kinds():
+		if not BuildingDB.is_station(kind) or BuildingDB.digs(kind):
+			continue
+		var ways: Array = RecipeDB.at(kind)
+		if ways.is_empty():
+			continue
+		var why: String = ""
+		for rot in 4:
+			_world(GameSession.create_new(42, GameSession.MODE_CREATIVE))
+			_pad(-7, -7, 7, 7)
+			var c: Vector2i = _put(kind, 0, 0, rot)
+			var e: Dictionary = s.crusher_entry(c)
+			Processing.set_recipe(s, c, ways[0])
+			var ahead: Vector2i = BuildingDB.ahead_of(c, s.buildings[c])
+			var out: String = RecipeDB.product(ways[0])
+			e["out"] = {out: 2}
+			_run(1.0)
+			if int(e["out"].get(out, 0)) != 2:
+				why = "turned %d: loses goods without a belt" % rot
+			if Ports.of(c, s.buildings[c], e).filter(func(p: Dictionary) -> bool: return p["kind"] == "item" and p["flow"] == "out").is_empty():
+				why = "turned %d: no way out" % rot
+			_put("crate", ahead.x, ahead.y)
+			_run(3.0)
+			if int(Logistics.crate_items(s.buildings[ahead]).get(out, 0)) != 2:
+				why = "turned %d: %s arrive ahead" % [rot, Logistics.crate_items(s.buildings[ahead])]
+			bm.remove(ahead)
+			e["out"] = {out: 1}
+			_run(1.0)
+			if int(e["out"].get(out, 0)) != 1:
+				why = "turned %d: goods vanish after the store is gone" % rot
+		note("docking", kind, why == "", why)

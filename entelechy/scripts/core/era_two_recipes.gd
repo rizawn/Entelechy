@@ -149,7 +149,7 @@ const RECIPES: Dictionary = {
 	"fast_corner": {"in": {"steel_sheet": 2, "steel_rod": 2, "reinforced_rubber": 1}, "out": {"fast_corner": 1}, "at": "workbench"},
 	"bulk_inserter": {"in": {"steam_inserter": 1, "steel_gear": 2, "steel_plate": 1, "industrial_seal": 1}, "out": {"bulk_inserter": 1}, "at": "workbench", "needs": "wrench"},
 	"steel_crate": {"in": {"steel_sheet": 4, "steel_rod": 2, "rivet": 4}, "out": {"steel_crate": 1}, "at": "workbench"},
-	"silo": {"in": {"steel_plate": 6, "steel_sheet": 4, "rivet": 12}, "out": {"silo": 1}, "at": "workbench"},
+	"silo": {"in": {"steel_plate": 6, "steel_sheet": 4, "rivet": 12, "port_adapter": 2}, "out": {"silo": 1}, "at": "workbench"},
 	# ---- machines that turn
 	"crushed_limestone": {"in": {"limestone": 1}, "out": {"crushed_limestone": 2}, "at": "crusher", "load": 13.0},
 	"crushed_iron_ore": {"in": {"iron_ore": 1}, "out": {"crushed_iron_ore": 1}, "at": "crusher", "load": 16.0},

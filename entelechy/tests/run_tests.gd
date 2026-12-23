@@ -21,6 +21,7 @@ const SUITES: PackedStringArray = [
 	"res://tests/test_bench.gd",
 	"res://tests/test_plans.gd",
 	"res://tests/test_era2_civil.gd", "res://tests/test_era2_recipes.gd", "res://tests/test_era2_heat.gd", "res://tests/test_era2_power.gd", "res://tests/test_era2_works.gd",
+	"res://tests/test_audit.gd", "res://tests/test_audit_parts.gd", "res://tests/test_audit_water.gd", "res://tests/test_audit_stress.gd",
 ]
 
 
@@ -72,6 +73,11 @@ func _run() -> void:
 				print("FAIL  %s :: %s" % [path.get_file(), n])
 				for f: String in t.failures:
 					print("        - " + f)
+	if not TestCase.ledger.is_empty(): # read by audit_report.gd
+		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://audit"))
+		var f: FileAccess = FileAccess.open("user://audit/%s.json" % (filter if filter != "" else "all"), FileAccess.WRITE)
+		f.store_string(JSON.stringify(TestCase.ledger))
+		f.close()
 	print("")
 	print("RESULT: %d passed, %d failed, %d total, %d ms" % [passed, failed, passed + failed, Time.get_ticks_msec() - started])
 	for n: String in failed_names:

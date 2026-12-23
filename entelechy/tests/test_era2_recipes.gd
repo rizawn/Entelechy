@@ -50,6 +50,7 @@ func _make(c: Vector2i, id: String) -> float:
 					sim.finished(c, runs)
 		t += 0.5
 	sim.produced.disconnect(on)
+	note("recipe", id, made == r["out"] and (e["in"] as Dictionary).is_empty(), "%s instead of %s" % [made, r["out"]])
 	eq(made, r["out"], "%s gives what its page says" % id)
 	eq(e["in"], {}, "%s uses up what it takes" % id)
 	var got: Dictionary = (e["out"] as Dictionary).duplicate()

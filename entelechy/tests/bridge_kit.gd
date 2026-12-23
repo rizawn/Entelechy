@@ -202,11 +202,11 @@ func process(way: String, runs: int) -> void:
 	use(cell, 2) # the ash, then the goods
 
 
-## Ten litres from the nearest open water.
-func fill_bucket() -> void:
-	if have("filled_bucket") > 0:
+## Ten litres from the nearest open water, until there are `n` full buckets.
+func fill_bucket(n: int = 1) -> void:
+	if have("filled_bucket") >= n:
 		return
-	await make("empty_bucket", 1)
+	await make("empty_bucket", n - have("filled_bucket"))
 	hand("empty_bucket")
 	var at: Vector3 = w.rig.fp_pos
 	for ring in 120:
@@ -215,7 +215,11 @@ func fill_bucket() -> void:
 			if w.gen.height(p.x, p.z) < w.gen.water_level() - 0.4:
 				await go(p)
 				w.interaction.pick(Vector3(p.x, w.gen.water_level() + 1.5, p.z), Vector3.DOWN)
-				w.interaction.primary_press()
+				for _j in n:
+					if have("filled_bucket") < n:
+						w.interaction.primary_press()
+						hand("empty_bucket" if have("empty_bucket") > 0 else "")
+				hand("")
 				return
 
 

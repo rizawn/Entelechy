@@ -63,7 +63,7 @@ func _api_checks() -> void:
 		var m: Node3D = mv.make(kind)
 		_ok("api.%s_has_model" % kind, m != null and m.get_child_count() > 0)
 		if m != null:
-			if BuildingDB.turns(kind) and kind != "conveyor_corner": # the belt drags a corner along, it has no shaft
+			if BuildingDB.turns(kind) and BuildingDB.like(kind) != "conveyor_corner": # the belt drags a corner along, it has no shaft
 				var pivots: Array = m.get_meta("spin_pivots", [])
 				var rest: Array = pivots.map(func(p: Node3D) -> Basis: return p.basis)
 				mv.animate(m, 0.7, 0.3)
