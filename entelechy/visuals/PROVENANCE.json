@@ -1,8 +1,8 @@
 {
- "manifest": "Entelechy visuals, audio and UI theme (0.3.0)",
+ "manifest": "Entelechy visuals, audio and UI theme (0.3.5)",
  "author": "Prism (OpenBot agent) for the Entelechy project",
  "created": "2026-12-22",
- "origin": "Machines, tools marked Forma, trees, shaders, terrain and synthesised sounds are original work. Third-party sources, all CC0 1.0 unless stated, are listed under third_party.",
+ "origin": "Machines, items, icons, trees, shaders, terrain and synthesised sounds are original work. Third-party sources, all CC0 1.0 unless stated, are listed under third_party.",
  "proposed_licence": "Project-owned (assign to the Entelechy project owner). UNCONFIRMED: the owner must choose the final licence before release.",
  "tool": {
   "name": "Forma (forma-3d)",
@@ -15,21 +15,48 @@
  "release": "All entries are release assets. The VAL-P validation rotor is NOT part of this manifest and stays out of release.",
  "models": [
   {
+   "file": "models/assembler.glb",
+   "bytes": 241348,
+   "sha256": "594693f91b212d81e05734dbf8f5b4991ed961af131930fa3f52ed40d0ad5205",
+   "source": "source/parts.forma",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
+   "description": "Model \"assembler\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/beam.glb",
    "bytes": 3668,
    "sha256": "585ed27b9e4857e69e9eafe7a8434ca5349ff7d3252af5cb797c09bd526721e1",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"beam\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/bin.glb",
+   "bytes": 20512,
+   "sha256": "cc1d0b51ac627ef86ffce40d9e04246876484424be6be726636b74c69d8d8fdb",
+   "source": "source/parts.forma",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
+   "description": "Model \"bin\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/brace.glb",
+   "bytes": 19952,
+   "sha256": "017075c8fcfcd1b1a84af51eafee2a5564cdec5e72b88db9c2246f07cb3d8bb1",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"brace\", built by source/bake_forma.py"
   },
   {
    "file": "models/brake.glb",
    "bytes": 167244,
    "sha256": "2502a6e80a8c0e4aa346b1f17c3aa085f5bc4584a924999e031461a209f0f424",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"brake\", built by source/bake_forma.py"
   },
   {
@@ -37,8 +64,8 @@
    "bytes": 10984,
    "sha256": "93d32165f164a57ceafa0275e621b9d62683ab63e08070ab70b56cc10d7a6888",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"chute\", built by source/bake_forma.py"
   },
   {
@@ -46,8 +73,8 @@
    "bytes": 188800,
    "sha256": "0d5c5f9e5a0b146a0443b0134955b195164e37ac367b27124396daa8676f9c9d",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"clutch\", built by source/bake_forma.py"
   },
   {
@@ -55,9 +82,18 @@
    "bytes": 75204,
    "sha256": "70a0cda7d4e557bb36ef6e5bb60e93dfb4711c505899ef24c5d9aeeb65a3334e",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"conveyor\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/conveyor_corner.glb",
+   "bytes": 50016,
+   "sha256": "ecd3df3e06792ab90e71d3f73de71c8f3bb79e06245ba0bf1010cc0008677e51",
+   "source": "source/parts.forma",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
+   "description": "Model \"conveyor corner\", built by source/bake_forma.py"
   },
   {
    "file": "models/crank.glb",
@@ -76,9 +112,27 @@
    "bytes": 23792,
    "sha256": "808561a759008773c9c6fcfd5b24418ea9f2678427e5fe986073ed098119ebdb",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"crate\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/crate_large.glb",
+   "bytes": 357028,
+   "sha256": "b724d2b62af5cfedc5cab72c7557eda7fad7722e0e5240240d0bccd7c0e3df3d",
+   "source": "source/parts.forma",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
+   "description": "Model \"crate large\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/crate_small.glb",
+   "bytes": 33180,
+   "sha256": "e428d014353ccfb976a0474a1e626b54b3ac315ebe9932ca394518fc33df87f3",
+   "source": "source/parts.forma",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
+   "description": "Model \"crate small\", built by source/bake_forma.py"
   },
   {
    "file": "models/crusher.glb",
@@ -94,30 +148,75 @@
    "description": "Twin fluted roller crusher with spur drive pair, timber hopper and bin, stone piers (terminal)"
   },
   {
+   "file": "models/door.glb",
+   "bytes": 32252,
+   "sha256": "d2ac862233ec6c71ee748fc3e1dc24b68b0e03c94ef410c67e770dec09b715fa",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"door\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/doorway.glb",
    "bytes": 4984,
    "sha256": "a537495622615f8a96cae9afb5d54b55d08899e80749d069599c990c03912bb8",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"doorway\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/doorway_stone.glb",
+   "bytes": 37952,
+   "sha256": "4d33eb48072fbaec444d9a222660c7e624075b32b550de42953fc3a1adb00d5d",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"doorway stone\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/drill.glb",
+   "bytes": 307268,
+   "sha256": "444acb9b5697d4496f11feb797c539b3d5ae9b9e5cfece723c35035044716ca0",
+   "source": "source/parts.forma",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
+   "description": "Model \"drill\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/fence.glb",
+   "bytes": 86988,
+   "sha256": "b1978d795bdb3040a20b1e72941ad264cfad638dc7546f4f5e2d3cac6b0a7954",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"fence\", built by source/bake_forma.py"
   },
   {
    "file": "models/floor.glb",
    "bytes": 12508,
    "sha256": "dbabdccf62f5128f7a331247a51163352ec3b937d5cae0fcc182388602b8cfd7",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"floor\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/floor_stone.glb",
+   "bytes": 7184,
+   "sha256": "ddc4fd5c7f1c8050fe0b602854585b91650dd2d00415e365689b46de40e0c840",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"floor stone\", built by source/bake_forma.py"
   },
   {
    "file": "models/flywheel.glb",
    "bytes": 141900,
    "sha256": "cb097f8b32aed985e8e6bb8f61f61a2755b8ab836502617b1dc4cb946639d97d",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"flywheel\", built by source/bake_forma.py"
   },
   {
@@ -134,17 +233,26 @@
    "bytes": 8720,
    "sha256": "e8ad5be7fac2e3f162b66cd5733d4c8508fab1ce1fdd52c051ebb0b65ff7935c",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"foundation block\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/gate.glb",
+   "bytes": 92628,
+   "sha256": "49a1658542ba92b3d7a5a5c2fd796feb67d26a3144f0546fe58b1c3314574214",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"gate\", built by source/bake_forma.py"
   },
   {
    "file": "models/gearbox.glb",
    "bytes": 144856,
    "sha256": "f6b0dda69556526c24b6769ad44704f41d64fb99d5fda5fcc6e99f6633d10e6f",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"gearbox\", built by source/bake_forma.py"
   },
   {
@@ -164,12 +272,48 @@
    "description": "Planetary reducer: sun input, fixed carrier, ring output (-2:1)"
   },
   {
+   "file": "models/gears_large.glb",
+   "bytes": 303276,
+   "sha256": "c55ee9c88f22775a6342b54fb822cb714223c741571d8816e827d2b155380b72",
+   "source": "source/parts.forma",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
+   "description": "Model \"gears large\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/grinder.glb",
+   "bytes": 109948,
+   "sha256": "3f69e3fe5590b68dd4fa7633bae884b5a5605965b18c118a3f8211062f9794c4",
+   "source": "source/parts.forma",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
+   "description": "Model \"grinder\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/half_wall.glb",
+   "bytes": 12216,
+   "sha256": "06c0d60fdd32e9e9b996f1358c74166a90770473ae4c17d8c92863c9b9474685",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"half wall\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/half_wall_stone.glb",
+   "bytes": 25744,
+   "sha256": "fba867881bc5d40fc247fbdc124fb65e1e2ebe2e0bb2f8d2b2ca8b29f2a8c96c",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"half wall stone\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/hopper.glb",
    "bytes": 11912,
    "sha256": "440cd6d3759f3e56c66b6f5aa74a1e0f775cae3db87cc5883d37ce30235ca8e0",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"hopper\", built by source/bake_forma.py"
   },
   {
@@ -177,9 +321,18 @@
    "bytes": 153288,
    "sha256": "b27aa8907d4ed07d2df0cdf955c8941db909ea9c7a040aa44de9846569fabaab",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"junction\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/lathe.glb",
+   "bytes": 153488,
+   "sha256": "1430ce308c0ef42605ebea3c0589aeb16d893693b6f43a179026cd691fef4ceb",
+   "source": "source/parts.forma",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
+   "description": "Model \"lathe\", built by source/bake_forma.py"
   },
   {
    "file": "models/load.glb",
@@ -194,30 +347,39 @@
    "description": "Band (prony) brake load: drum, steel band, timber lever, hanging iron weight, stone base"
   },
   {
-   "file": "models/pickaxe.glb",
-   "bytes": 27932,
-   "sha256": "0c94e0386507c49d8eb369f8966cf9bc6ef14fc4b6e78d2a6c99105ab5db2292",
-   "source": "source/pickaxe.forma",
-   "source_bytes": 1814,
-   "source_sha256": "57379e1f57df9625ade726c70b120d5db9d0aebefc7d709bd2c15d1fbf6c1943",
-   "description": "Pickaxe held in first person"
+   "file": "models/merger.glb",
+   "bytes": 31668,
+   "sha256": "6f5ea664fdaa35247fd4f334496ee293013804b40b9477d3fcac8b53898ebcb0",
+   "source": "source/parts.forma",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
+   "description": "Model \"merger\", built by source/bake_forma.py"
   },
   {
    "file": "models/post.glb",
    "bytes": 3840,
    "sha256": "531ef1aa58feca6b39dc53af8b8797722f31a33e7550212b5d207abeb76d956e",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"post\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/post_stone.glb",
+   "bytes": 21112,
+   "sha256": "c9af28ace09997446685d0c02a16ce135f5d957787103742a996551a4a648c9e",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"post stone\", built by source/bake_forma.py"
   },
   {
    "file": "models/pulley.glb",
    "bytes": 159928,
    "sha256": "9c035acdea631eae1c67ba16a890852d12f75619ce4ebd2f0a9e0fd1e4dd4e76",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"pulley\", built by source/bake_forma.py"
   },
   {
@@ -225,26 +387,71 @@
    "bytes": 4488,
    "sha256": "4e498b2d6404ba475c340748ad063834404d082aa6fc9204397aa762a229e43e",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"railing\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/ramp.glb",
+   "bytes": 21952,
+   "sha256": "1e26de8f0f65ecc3410a345c8fa8b22f1b2564d48927a2f390d2d297d98f30db",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"ramp\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/ramp_stone.glb",
+   "bytes": 25036,
+   "sha256": "3a55cea3b1f3c05fea6a84bfb53d9233fcf90ebd673a15e4326289cbb68bbf5d",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"ramp stone\", built by source/bake_forma.py"
   },
   {
    "file": "models/roof.glb",
    "bytes": 5932,
    "sha256": "9c63905290c132494ccfc456a644aa234f25189834fce69de0e06b3679c78d5b",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"roof\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/roof_corner.glb",
+   "bytes": 37548,
+   "sha256": "0461ed3f034a95f4d8ddbd18d2e1eb022d1fda9472248ce0fbf82b8be4c85064",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"roof corner\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/roof_ridge.glb",
+   "bytes": 29316,
+   "sha256": "256f2ac97fe85a015aa030856aeb9fac55ca1b5dab0a3a79fa6afd46699751ec",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"roof ridge\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/roof_slope.glb",
+   "bytes": 25920,
+   "sha256": "2596433bd6e50e9a07bd0d08d5068543815297d7eb7afc95cb25995abbcff082",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"roof slope\", built by source/bake_forma.py"
   },
   {
    "file": "models/sawmill.glb",
    "bytes": 170940,
    "sha256": "410fbb05223a245299cdae51bea5ad92c364f1c4f2b73ae086c3e60877495e09",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"sawmill\", built by source/bake_forma.py"
   },
   {
@@ -260,6 +467,24 @@
    "description": "Line shaft with flange couplings, keyed collars and pillow blocks"
   },
   {
+   "file": "models/shaft_bearing.glb",
+   "bytes": 115468,
+   "sha256": "b18ac93c454a13f84bca61a561749b54921094683ebd7c8362cfd7a3e48aca9e",
+   "source": "source/parts.forma",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
+   "description": "Model \"shaft bearing\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/sifter.glb",
+   "bytes": 325204,
+   "sha256": "c1d466e7fc1e3dba7ad50eacf7890bd09443f86db8cb914aba0a23b39d6c6baa",
+   "source": "source/parts.forma",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
+   "description": "Model \"sifter\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/sleeve.glb",
    "bytes": 66864,
    "sha256": "5328f0b9cb10a370811b88331e7e82f601c9824c0aba3687f256d043cca0d793",
@@ -269,27 +494,122 @@
    "description": "Jacket sleeve of the first-person arms"
   },
   {
+   "file": "models/sorter.glb",
+   "bytes": 35712,
+   "sha256": "d09cce4880504bcfcaa86c9511c4e29758cf5c35edf69ca82d38ad0e46b63f79",
+   "source": "source/parts.forma",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
+   "description": "Model \"sorter\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/splitter.glb",
+   "bytes": 33040,
+   "sha256": "23d27735ea73d680785ccdc2965b2dcd8e991e1472ee22e8932c5d03525d1724",
+   "source": "source/parts.forma",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
+   "description": "Model \"splitter\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/stairs.glb",
+   "bytes": 17456,
+   "sha256": "54640c0ff4dec8ccee79a4122f3a76e701be7b8e6814c474da876d68c9b99e1d",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"stairs\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/stairs_stone.glb",
+   "bytes": 13720,
+   "sha256": "21e2901e41122f7f48c41af48e5e955a40133859d87426eb1a05f1b098140cbd",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"stairs stone\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/trip_hammer.glb",
+   "bytes": 124512,
+   "sha256": "52f3b35fa2885cd4f10f7de300bbde9c281fae1f1ebfb3c8b69600307d55bd79",
+   "source": "source/parts.forma",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
+   "description": "Model \"trip hammer\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/wall.glb",
    "bytes": 10280,
    "sha256": "f509cfade55e4ff895bd25877d4c650245ee361f49b5e2cff3a00c355b79aa7a",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"wall\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/wall_log.glb",
+   "bytes": 61904,
+   "sha256": "6c110f18983eaf296bc42a8e47b230e4d8bafe693b6e21755dc5d05fecd3112a",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"wall log\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/wall_stone.glb",
+   "bytes": 53992,
+   "sha256": "eff82fa9cabf7c76175ead9c44024f06e20f0e0f43673297efa5f351a52c66ef",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"wall stone\", built by source/bake_forma.py"
   },
   {
    "file": "models/waterwheel.glb",
    "bytes": 196504,
    "sha256": "8cdff2170eb8c4a45ad26b5cbe97744347b35dc3148bc23fa623bb87d44a1d27",
    "source": "source/parts.forma",
-   "source_bytes": 15925,
-   "source_sha256": "fa9bd9d0ca3998d7bf3421dd6c517059800fbc3560061c1faf2508fb11d1cbe7",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
    "description": "v0.3.0 industry part \"waterwheel\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/window.glb",
+   "bytes": 21148,
+   "sha256": "1d435cd8b977e4b4427468182d30e361188a4a240cbf0c7aee812044b07f125d",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"window\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/window_stone.glb",
+   "bytes": 54592,
+   "sha256": "674ddaef1275f3463b8b172269b4edad393de9b366d5469c405e7f0e311eac52",
+   "source": "source/construction.forma",
+   "source_bytes": 10402,
+   "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
+   "description": "Model \"window stone\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/workbench.glb",
+   "bytes": 133240,
+   "sha256": "ee0aec19fd1481496ac0983c8dd52165c1fee978f9ac504b2794ad9073582b8a",
+   "source": "source/parts.forma",
+   "source_bytes": 36847,
+   "source_sha256": "2e94c94180eb22aeb133fc446cb8c30c6736ff6cedebd60c114dd19a6ed753a9",
+   "description": "Model \"workbench\", built by source/bake_forma.py"
   }
  ],
  "materials": {
   "method": "Procedural only: StandardMaterial3D with object-space triplanar NoiseTexture2D (FastNoiseLite) albedo/roughness/normal, generated by visuals/material_library.gd. No image files.",
   "files": [
+   {
+    "file": "materials/ent_bark.tres",
+    "bytes": 747,
+    "sha256": "2edfe50cc2e884088f6965f306a786f8b45464119223a3b6a8ecd31f2df651c6"
+   },
    {
     "file": "materials/ent_bronze.tres",
     "bytes": 778,
@@ -299,6 +619,16 @@
     "file": "materials/ent_cloth.tres",
     "bytes": 697,
     "sha256": "55a3490a7dc5c94b1edd6d65b4fdbcf241b24a214d8fcec2f4154d9732e79b1d"
+   },
+   {
+    "file": "materials/ent_copper.tres",
+    "bytes": 774,
+    "sha256": "bbdb22b70ad27a1fb86385cd0d6bb83dfc6cef91ddcc1b25d3b946635daf6a18"
+   },
+   {
+    "file": "materials/ent_gravel.tres",
+    "bytes": 739,
+    "sha256": "d8538cfa6cc4331982e2db3f769a1048fb071257e2a20abbd4b0f5fff237e5fc"
    },
    {
     "file": "materials/ent_handle.tres",
@@ -316,6 +646,16 @@
     "sha256": "7fe97f8a44bddc327aeda71a3ae0bb4856a343003507c98edd25118ee52e9892"
    },
    {
+    "file": "materials/ent_leaf.tres",
+    "bytes": 738,
+    "sha256": "d2dc7a9743ecb79c11fae49cded3a0ff1676a0d48d8bffee20dacc7b2bdeb399"
+   },
+   {
+    "file": "materials/ent_leather.tres",
+    "bytes": 705,
+    "sha256": "daaacabf1442a938426d58cf06c572a91cf14f5804b1e5608b4f94f95c553559"
+   },
+   {
     "file": "materials/ent_paint_green.tres",
     "bytes": 765,
     "sha256": "8acf9fd6ded356083874909e95ed6dd0971df57b9be465dd85fae6bc529154ca"
@@ -326,9 +666,19 @@
     "sha256": "a9503a4b3f4a0e78b3c443988700b864d965ba34a13ef011aa76cb11b45c4e39"
    },
    {
+    "file": "materials/ent_rope.tres",
+    "bytes": 719,
+    "sha256": "bbbea1ec297113ec8dad0c105877da2dc6979c81f619c7387829ca1a789f93a6"
+   },
+   {
     "file": "materials/ent_rubber.tres",
     "bytes": 734,
     "sha256": "cebad0b78f64802cd11e2a76218835eb6e1fa621a0c8caf278f04e809137194f"
+   },
+   {
+    "file": "materials/ent_shingle.tres",
+    "bytes": 749,
+    "sha256": "ddf97cbe9bc9ee71eb1a94bd59b36c0bdeed5aafd884b7ec94f531196c04f18c"
    },
    {
     "file": "materials/ent_steel.tres",
@@ -359,13 +709,13 @@
  "code": [
   {
    "file": "machines.gd",
-   "bytes": 11418,
-   "sha256": "6a565d7b089729676f7d93e28d4d16ced9aa6e79effbbac774bcd0841e279452"
+   "bytes": 16959,
+   "sha256": "2d3fc27747e88309d4b1a569f912cec984dbcf5692f4050ff2095d2dbd49e653"
   },
   {
    "file": "material_library.gd",
-   "bytes": 2626,
-   "sha256": "8084208db730b3361d20a9bf0c7355b68fbea48dab8b5cf34608248277afe62f"
+   "bytes": 3280,
+   "sha256": "ed89765148d7088bb3625ef9527875d9bd08ff02fd01b50ec02c8691bf43ce47"
   }
  ],
  "updated": "2026-12-23",
@@ -414,15 +764,6 @@
    "licence": "CC0 1.0",
    "attribution_required": false,
    "used_in": "textures/m_steel_* (recoloured)"
-  },
-  {
-   "asset": "Cross Pein Hammer",
-   "id": "cross_pein_hammer",
-   "creator": "Tics (All)",
-   "source": "https://polyhaven.com/a/cross_pein_hammer",
-   "licence": "CC0 1.0",
-   "attribution_required": false,
-   "used_in": "models/tools/cross_pein_hammer.* (unmodified, 1k textures)"
   },
   {
    "asset": "Dead Tree Trunk 02",
@@ -630,15 +971,6 @@
    "licence": "CC0 1.0",
    "attribution_required": false,
    "used_in": "models/nature/stump.res, textures/stump_*"
-  },
-  {
-   "asset": "Wooden Axe 02",
-   "id": "wooden_axe_02",
-   "creator": "Ulan Cabanilla (All)",
-   "source": "https://polyhaven.com/a/wooden_axe_02",
-   "licence": "CC0 1.0",
-   "attribution_required": false,
-   "used_in": "models/tools/wooden_axe_02.* (unmodified, 1k textures)"
   },
   {
    "asset": "Glove hand models and pose clips",
@@ -851,6 +1183,496 @@
   ]
  },
  "generated_files": [
+  {
+   "file": "icons/assembler.png",
+   "bytes": 26150,
+   "sha256": "8e08cd794e4e949ac00194f745e98be6bdce089a5d86c1858a5929a0cad650f1"
+  },
+  {
+   "file": "icons/bark.png",
+   "bytes": 17364,
+   "sha256": "393710f0234d40c0f682f0373ec401174e4ecc0f03937e94eac0763451a4f4ed"
+  },
+  {
+   "file": "icons/beam.png",
+   "bytes": 14483,
+   "sha256": "68767dcec9eeae917d70c64b48ae2f61f11efe55112052537781ef2d27134344"
+  },
+  {
+   "file": "icons/bearing.png",
+   "bytes": 27701,
+   "sha256": "30d4d5eedb628a6bc569d1ec54fe7116f73300806be33592c774817ddd3f8658"
+  },
+  {
+   "file": "icons/belt.png",
+   "bytes": 19554,
+   "sha256": "029fb92529d73fecd2a94d02d730457b1b5f930be754d3379394ca756eb89c56"
+  },
+  {
+   "file": "icons/bin.png",
+   "bytes": 28284,
+   "sha256": "3ad7b179c354f080637fff2740d325c022c8d6f0d8bc499614b0d5c436264070"
+  },
+  {
+   "file": "icons/blade.png",
+   "bytes": 9623,
+   "sha256": "c1aa06458198973aa935eae08944a850bd49ca1429cf56876d5f18ef44f4ac39"
+  },
+  {
+   "file": "icons/brace.png",
+   "bytes": 16209,
+   "sha256": "1d505a72b49ee8a442c233e26d87b218dc0dc69955d3fbe24f487e4b6a4843c0"
+  },
+  {
+   "file": "icons/bracket.png",
+   "bytes": 20143,
+   "sha256": "306d5ccd91ccacb7bd23658893da58e581f0461b1f309bba64c5e9c83fbf1a0d"
+  },
+  {
+   "file": "icons/brake.png",
+   "bytes": 23786,
+   "sha256": "c3d10d944bd8d8545568e37446b2c7db1df81c487ac005cea7a4a8fea313642f"
+  },
+  {
+   "file": "icons/branch.png",
+   "bytes": 7991,
+   "sha256": "c9b3fbf5c3b8fa844e1ff0e3705a195920354608b86ce827ab2eda35fc877184"
+  },
+  {
+   "file": "icons/chisel.png",
+   "bytes": 13815,
+   "sha256": "7da96dc4c0ed39a5a7c0444317f71805e3f293af5a374006efa59bcdcb2a3689"
+  },
+  {
+   "file": "icons/chute.png",
+   "bytes": 21585,
+   "sha256": "0ed25dcded79c944e2c389dce8a9ec35e4f8b2cd371be7fecc6be34a4ca85444"
+  },
+  {
+   "file": "icons/clutch.png",
+   "bytes": 23115,
+   "sha256": "a2b0f1ca3b010d0936609b1aa2c0cc69b4c7d7095ff7dd7e2bc1d7b3901b3df6"
+  },
+  {
+   "file": "icons/conveyor.png",
+   "bytes": 18901,
+   "sha256": "20faaef0e9839edfd0d644bf14cbd7bc026303226dcf5d56cb769157b659cb44"
+  },
+  {
+   "file": "icons/conveyor_corner.png",
+   "bytes": 15717,
+   "sha256": "a8063f4fe11a8018e6da1f9d136419e85bf93d5d577199914f9dca41769ec5a5"
+  },
+  {
+   "file": "icons/copper_axe.png",
+   "bytes": 10591,
+   "sha256": "9b520f9806de75eb343af5fcfe65b0cf7d25449d3f941dfa7f3e3a87c933c8cc"
+  },
+  {
+   "file": "icons/copper_grit.png",
+   "bytes": 19900,
+   "sha256": "08b263a6ef0d6cc658e49bd882795cff2fa7bc6f9dad030e0c9d94ff13784f5d"
+  },
+  {
+   "file": "icons/copper_pickaxe.png",
+   "bytes": 11820,
+   "sha256": "aad411dcc69f4e5cebcb9e24e18205f5d06d22522882619519ab7261116d6370"
+  },
+  {
+   "file": "icons/copper_plate.png",
+   "bytes": 13793,
+   "sha256": "0aaf479d926cf5f19336627f7cf6477f723612c57803a324a65f6227be4b728d"
+  },
+  {
+   "file": "icons/copper_rod.png",
+   "bytes": 11504,
+   "sha256": "e5aad37793178ad6a8e391d911012afafe53dcd44a53436ef0484f18d2c265d3"
+  },
+  {
+   "file": "icons/coupling.png",
+   "bytes": 24529,
+   "sha256": "d4366e3afadc1c2457a4cc1c69cd38a51d849fbd1675c8602005da4a746aa6d0"
+  },
+  {
+   "file": "icons/crank.png",
+   "bytes": 24708,
+   "sha256": "94627e22d11afd969771309b5b78559b8fe4bfbf7dde38667a049e5a762d30a6"
+  },
+  {
+   "file": "icons/crate.png",
+   "bytes": 31212,
+   "sha256": "083e558fe54c2d249377931b10a5bead97b6d677399093b91c40f875fd84cdf7"
+  },
+  {
+   "file": "icons/crate_large.png",
+   "bytes": 31491,
+   "sha256": "36d83b2ed7a07655c8115abe30833988c6919f06032b65aa33a00072c1ca808f"
+  },
+  {
+   "file": "icons/crate_small.png",
+   "bytes": 31202,
+   "sha256": "4487d121a96cdf9bc83ff2c08ad3c0b0be7a1ea809eac12dc59d6310e4456e5b"
+  },
+  {
+   "file": "icons/crushed_ore.png",
+   "bytes": 29215,
+   "sha256": "5cc5e75a0e49dbec8155fa6f8336a3beb3d6584bde687222920430ada477d422"
+  },
+  {
+   "file": "icons/crusher.png",
+   "bytes": 26969,
+   "sha256": "c56c1dd1c8e214e37508ac90705c552e50b003430c426fbdf1fb4fd81535710b"
+  },
+  {
+   "file": "icons/door.png",
+   "bytes": 14379,
+   "sha256": "d432a155da30e2a92a2b0bc750c73ae8917da5dbd5d021065baa473a85071bd6"
+  },
+  {
+   "file": "icons/doorway.png",
+   "bytes": 8147,
+   "sha256": "f65cbb98907891ac1296a8e7b69104565577cff15722c6e47866af664b62d209"
+  },
+  {
+   "file": "icons/doorway_stone.png",
+   "bytes": 10163,
+   "sha256": "17de46a1e91cc2dc1a5b4ef2b5768c173d9992f6b371b41921f480ba02ac88e1"
+  },
+  {
+   "file": "icons/drill.png",
+   "bytes": 25296,
+   "sha256": "c17b4d45e7e75498c48c467d91e8d38b33728647cec08507819e9a1b50e183d5"
+  },
+  {
+   "file": "icons/fence.png",
+   "bytes": 24426,
+   "sha256": "ffb37bab888ab5d1775979515accb3df6054c9f23e90b9527e46245f77aa36aa"
+  },
+  {
+   "file": "icons/floor.png",
+   "bytes": 16427,
+   "sha256": "65aa207195b3985c5982787dabe6617fd96a3a6df9115f55a87b77297f0ebfc4"
+  },
+  {
+   "file": "icons/floor_stone.png",
+   "bytes": 16770,
+   "sha256": "74ee47521be481c5ae9ea61e9bcd394092f85b641ecd4c2ad91a0585a870f8a6"
+  },
+  {
+   "file": "icons/flywheel.png",
+   "bytes": 25979,
+   "sha256": "a0639463f5251bd3288e62e6bb36d7ca1b14fce5170f221241ae7ff562646008"
+  },
+  {
+   "file": "icons/foundation.png",
+   "bytes": 24096,
+   "sha256": "213368191224de00992c12d6fb6ec0703788a1157a5f5530d750b5ad6a695213"
+  },
+  {
+   "file": "icons/frame.png",
+   "bytes": 23314,
+   "sha256": "c24c7c3f9920b1d6143f9b63ec13b8d334f1a36f312e0deccf5a5c2b83f60171"
+  },
+  {
+   "file": "icons/gate.png",
+   "bytes": 17062,
+   "sha256": "52b4655f5f39ab1a1521b0ef059a98dc38c444d865f2ddb3b308a8b3a56c6717"
+  },
+  {
+   "file": "icons/gear_blank.png",
+   "bytes": 23899,
+   "sha256": "9bd1e3c36d8cbe884ae7d496bd4254f502bfe9b50380ba0020d920145eb9ca11"
+  },
+  {
+   "file": "icons/gear_large.png",
+   "bytes": 21799,
+   "sha256": "2ad37e3f953d20b1b433b9d110ed7fd8aaccb9c1eb7b42551273b50eb51abe6c"
+  },
+  {
+   "file": "icons/gear_wood.png",
+   "bytes": 21022,
+   "sha256": "0cd710dcd5e1a2ba629d6dce504a9eee13fac4948719423811de23e37ce31eba"
+  },
+  {
+   "file": "icons/gearbox.png",
+   "bytes": 22998,
+   "sha256": "7c2cf9c996100a80db9d3d1fcc555c6f9a47a60a3cd0deb16facb1773731b075"
+  },
+  {
+   "file": "icons/gears.png",
+   "bytes": 26821,
+   "sha256": "39302f1d04c46cc0b396a40a5a48ca3855d8826409de5bbb4d6d093707870d67"
+  },
+  {
+   "file": "icons/gears_large.png",
+   "bytes": 27034,
+   "sha256": "36d72dbe3378ad44d35e20e7aa3eaaef5155bd89108d5dd3cb77f4bba487cbc0"
+  },
+  {
+   "file": "icons/gravel.png",
+   "bytes": 26075,
+   "sha256": "cf1579963c6220ef72731492767df977a8f94e3b3e17aae4207a9ff6f0f76823"
+  },
+  {
+   "file": "icons/grinder.png",
+   "bytes": 24786,
+   "sha256": "c6a36cd12d4e07772b9a388b06e6e2c806600e318203d7566d6e4da19e1a1c65"
+  },
+  {
+   "file": "icons/half_wall.png",
+   "bytes": 23885,
+   "sha256": "a17b4c36d626fe545996f2a8415b009b958ad0793b9cd9fe40b81cf99e2dff45"
+  },
+  {
+   "file": "icons/half_wall_stone.png",
+   "bytes": 24265,
+   "sha256": "d18c5cd14b1af734aa72683e327f53cfdb0de5a2cc6d7396b01e19c621a56cf7"
+  },
+  {
+   "file": "icons/hammer.png",
+   "bytes": 11874,
+   "sha256": "78047bd7d9cea38100f7881edd3ee31ff01b6bdb655311eccdec6d3acd3049ce"
+  },
+  {
+   "file": "icons/hand_saw.png",
+   "bytes": 20496,
+   "sha256": "7fd53d403ff650f5a1cd2b37c497a32ded895cdcacf83573ff65a63cf5caf50d"
+  },
+  {
+   "file": "icons/hopper.png",
+   "bytes": 21210,
+   "sha256": "6952c5e69bdf4ab832e7ca8360fe73b500b53d1ae849f5c659be71e951957d70"
+  },
+  {
+   "file": "icons/junction.png",
+   "bytes": 24243,
+   "sha256": "84bfefc2bfbe736539f4cf6e304d2adcdbb2e17633d6c24cf35d257337497170"
+  },
+  {
+   "file": "icons/lathe.png",
+   "bytes": 28054,
+   "sha256": "ac700b49fa31f78c665fead8cbe59250c9f4d5075bb84d36905ad379de872a8e"
+  },
+  {
+   "file": "icons/load.png",
+   "bytes": 24842,
+   "sha256": "4c32a332d1b8e976ae98b02f0020866bce0f05e259dbde4809abf58e8f4c2520"
+  },
+  {
+   "file": "icons/merger.png",
+   "bytes": 24081,
+   "sha256": "d36fcae0ce1f26c7c8808abb92d5285f3e2a0fb2f88fce9f1353daaca5f5c8b6"
+  },
+  {
+   "file": "icons/nails.png",
+   "bytes": 20276,
+   "sha256": "f1cf561d8012d5043ba85fc0fbe525846606e7aa05756c788dc75f07319cb359"
+  },
+  {
+   "file": "icons/ore.png",
+   "bytes": 22279,
+   "sha256": "38fac793dd90bea820760f5d624703904140899272e0e9d006ecabb3a542b139"
+  },
+  {
+   "file": "icons/paddle.png",
+   "bytes": 14462,
+   "sha256": "dd5351505953d8a77d40fe34b2bd8b4fc1f875cc2ebc4c313c1429383fbd8eca"
+  },
+  {
+   "file": "icons/peg.png",
+   "bytes": 19572,
+   "sha256": "1dc2e595045135c84eb73bdbeed3b857ef3c350e75613347415d5e11bfbed3a0"
+  },
+  {
+   "file": "icons/planks.png",
+   "bytes": 15718,
+   "sha256": "282d464769278915fcc7a06e31718aa535ef9a64486e483383b5a91796bf8152"
+  },
+  {
+   "file": "icons/plant_fiber.png",
+   "bytes": 11482,
+   "sha256": "db95a9385c14de856a652151fdb195646adf0f18780757e1c0e386a7759ffe5d"
+  },
+  {
+   "file": "icons/post.png",
+   "bytes": 4314,
+   "sha256": "b4e7d31b14e34939be2514cf4209e12f0aa55d0caad5f93262589c59d27dae06"
+  },
+  {
+   "file": "icons/post_stone.png",
+   "bytes": 6445,
+   "sha256": "74205ecbae7d209e98b1cdcc98c928041e3b396b7fc37126ae1b7ee927165f4e"
+  },
+  {
+   "file": "icons/pulley.png",
+   "bytes": 24390,
+   "sha256": "4af8e13f3f0e06b4e9f9eb3d9dc849ee33f36c3896470b57965c7da8caace902"
+  },
+  {
+   "file": "icons/railing.png",
+   "bytes": 17860,
+   "sha256": "d84071dcb4b9797f26f75747760cb6f25759f93ace183a0440ca879a513edf08"
+  },
+  {
+   "file": "icons/ramp.png",
+   "bytes": 24823,
+   "sha256": "a29665d699802f7157824132514cbf8a1e86720cb8783a7c4f4c13b4ddc57504"
+  },
+  {
+   "file": "icons/ramp_stone.png",
+   "bytes": 28732,
+   "sha256": "24a6ae4c5f4297286bb9b0939ba9bbc3425c649568477ef75071cc8246f98262"
+  },
+  {
+   "file": "icons/rod.png",
+   "bytes": 12935,
+   "sha256": "841da9857a22a5f0bea25a23e79cc24d33f16fbad5da75c91b1ccd5f212e3cb4"
+  },
+  {
+   "file": "icons/roof.png",
+   "bytes": 14118,
+   "sha256": "773229e1144db9ba0eb2625e0daab6944acaeeab9754192fe6a55f820b0ff095"
+  },
+  {
+   "file": "icons/roof_corner.png",
+   "bytes": 15707,
+   "sha256": "8beb1f5f2431699752cb6c9c1ffbf6842788fce4b8488d6cb94ed7f57601f065"
+  },
+  {
+   "file": "icons/roof_ridge.png",
+   "bytes": 15152,
+   "sha256": "1b5c59b4d6ceb4ed5ef708c01ddd4a0592a61c5e3dcc2674b5c6926e5429cbba"
+  },
+  {
+   "file": "icons/roof_slope.png",
+   "bytes": 22850,
+   "sha256": "31139fd7e2a4edc07bd41a781ca7b5e9e043f5b8b2004c30cf9c3247eb8273d4"
+  },
+  {
+   "file": "icons/rope.png",
+   "bytes": 18278,
+   "sha256": "dce590dbaa8b93033c3b750c51bd3374a002b13a68e0c0553b177c2f0b553120"
+  },
+  {
+   "file": "icons/sawmill.png",
+   "bytes": 24889,
+   "sha256": "0b61db25fad4fc1bfe41aa1c819f66f6e56b3446c65d70b372acbbdddde6de77"
+  },
+  {
+   "file": "icons/shaft.png",
+   "bytes": 22560,
+   "sha256": "647321fdad1a6612fd983d2d4c8cb772f8ee75a712544271882510e99a69a5bd"
+  },
+  {
+   "file": "icons/shaft_bearing.png",
+   "bytes": 22339,
+   "sha256": "6e5233bf82f4c076d80b2da3ace962ce142543cae5d9722dec00060655af09ad"
+  },
+  {
+   "file": "icons/shingle.png",
+   "bytes": 22062,
+   "sha256": "243c16bbc4566abdf9f4f5ab7819f352f294cf4372cacbd3e3aa9fe7836667db"
+  },
+  {
+   "file": "icons/sickle.png",
+   "bytes": 11455,
+   "sha256": "13dfac813c21a4b6a0bb224128e094819e70989775bb39d98d45129109f7b223"
+  },
+  {
+   "file": "icons/sifter.png",
+   "bytes": 28323,
+   "sha256": "868e7688eaa74fb804a9c77d97e079b369b13c94abea59e09df1f2cb404e632a"
+  },
+  {
+   "file": "icons/sorter.png",
+   "bytes": 20981,
+   "sha256": "709a9d64a253545d2970bb58b15c29b3745e4c5b1cd2b6d94fca76f69015cbb9"
+  },
+  {
+   "file": "icons/splitter.png",
+   "bytes": 24019,
+   "sha256": "d9dea7c19514b59fb2f02c3fdd1ac995c0accd0df9900722fb5409c9a691072a"
+  },
+  {
+   "file": "icons/stairs.png",
+   "bytes": 27428,
+   "sha256": "466d8090eae17ea6c1686c63e0a399b651f30a9882d538f07db57ac778907e6a"
+  },
+  {
+   "file": "icons/stairs_stone.png",
+   "bytes": 26843,
+   "sha256": "296267c78a434c9c456c36cda7fba9bfafed885668bcacb772372dfc6de13ce3"
+  },
+  {
+   "file": "icons/stone.png",
+   "bytes": 22809,
+   "sha256": "4bdc3a598fb2010228bffc69d85628b153b3a67721e72a90271db9618989edef"
+  },
+  {
+   "file": "icons/stone_axe.png",
+   "bytes": 11654,
+   "sha256": "ce70ef67c4166efaffd5c89fb381651e0325dd63c479e7c37a97191ea134dd98"
+  },
+  {
+   "file": "icons/stone_block.png",
+   "bytes": 28378,
+   "sha256": "6f102fe8a89d15892085e1b5508ecdf34f5821fa6ab58c0a7af379ea7677a09a"
+  },
+  {
+   "file": "icons/stone_pickaxe.png",
+   "bytes": 13294,
+   "sha256": "9ed614ab72ec7a50922d67e7348a12882b38f1d6d6f91986d738605e8d7f020f"
+  },
+  {
+   "file": "icons/timber.png",
+   "bytes": 18214,
+   "sha256": "ea89b66fbf67f81ccac5c0f4433fcd7d8897121a50883ec8e2ea5f0dc050fa5b"
+  },
+  {
+   "file": "icons/trip_hammer.png",
+   "bytes": 25361,
+   "sha256": "a8a0f1f514d8a6c74bf3c69433d70609a588cd038e9d55de27ef7593facfa3ef"
+  },
+  {
+   "file": "icons/wall.png",
+   "bytes": 13805,
+   "sha256": "48c4d32ab94fb0312226e861b65b2ead2d059d1e7cab2534e845f3cc5a76ca8d"
+  },
+  {
+   "file": "icons/wall_log.png",
+   "bytes": 15618,
+   "sha256": "a6afa5157c755a46be40465cfda062f967a242bd792f794c1095550ea944544a"
+  },
+  {
+   "file": "icons/wall_stone.png",
+   "bytes": 14354,
+   "sha256": "0fd55e853d07de95f16170a65bd384ddfe2d11eb1db29cabe42b797d5424391f"
+  },
+  {
+   "file": "icons/waterwheel.png",
+   "bytes": 27610,
+   "sha256": "1656241430548ece65e6d9ae64f2e8bd13cc009cc15483594bea532e5b860b22"
+  },
+  {
+   "file": "icons/window.png",
+   "bytes": 13498,
+   "sha256": "e31fa201864aef746fa89dd74b74791cd3ebc27c1f99c680e44bab1c234bbe03"
+  },
+  {
+   "file": "icons/window_stone.png",
+   "bytes": 14744,
+   "sha256": "729dd35d70f7db2a8921a2a98fa297648b08cc0823b7a08e03bbe8096f932928"
+  },
+  {
+   "file": "icons/wood.png",
+   "bytes": 18980,
+   "sha256": "87619fe967d8a6bc220967b5b09b5a0c04e52a41032f45e0a051a294d1a40a7c"
+  },
+  {
+   "file": "icons/workbench.png",
+   "bytes": 28051,
+   "sha256": "3c74d729f34d1de60c81afca15c1622bead8af2ac09bfdbaaf686dfda71a0a8e"
+  },
   {
    "file": "models/hands/Hand_Glove_L.gltf",
    "bytes": 198578,
@@ -1125,56 +1947,6 @@
    "file": "models/nature/tree_thicket_b.res",
    "bytes": 85207,
    "sha256": "31dbb7200212b71c70bc9235258426cb44f64e45bbf9a48b693a829f61467ba1"
-  },
-  {
-   "file": "models/tools/cross_pein_hammer.bin",
-   "bytes": 58568,
-   "sha256": "dbf5c3691425c75ae60cbba13455125daddc51b05ebe7dad93e4a05875394c9c"
-  },
-  {
-   "file": "models/tools/cross_pein_hammer.gltf",
-   "bytes": 2819,
-   "sha256": "c198c0d9213a7ee9d6872f8c1edd7e2c0cad3814d173d31127ff2812c8895a6c"
-  },
-  {
-   "file": "models/tools/textures/cross_pein_hammer_arm_1k.jpg",
-   "bytes": 535251,
-   "sha256": "0c99266770bc95bb7df76db7fd65dde581ffcb3ad6434869dde4954f152257a7"
-  },
-  {
-   "file": "models/tools/textures/cross_pein_hammer_diff_1k.jpg",
-   "bytes": 444806,
-   "sha256": "911025292459eacbcaa0a0b07265e96c6562152339fc0c727369dfe9ef45d9b1"
-  },
-  {
-   "file": "models/tools/textures/cross_pein_hammer_nor_gl_1k.jpg",
-   "bytes": 467255,
-   "sha256": "cab11318330482b997c51be786b7ca9f627634478408aaa08ac745bed704b2cc"
-  },
-  {
-   "file": "models/tools/textures/wooden_axe_02_arm_1k.jpg",
-   "bytes": 821376,
-   "sha256": "135ba6e4d3fa8e0672f78ccea8f740a59e2eee4a6418296bd066dab3d11fce92"
-  },
-  {
-   "file": "models/tools/textures/wooden_axe_02_diff_1k.jpg",
-   "bytes": 748938,
-   "sha256": "3e31ee8bd5deb7c059ada8c2943c84af44a03dbf470ec0b02e317d04d6bced40"
-  },
-  {
-   "file": "models/tools/textures/wooden_axe_02_nor_gl_1k.jpg",
-   "bytes": 530311,
-   "sha256": "dcdffc034434dd640b620b5ef7a9e44992e62b46fd94beb476d32e1b27016ce2"
-  },
-  {
-   "file": "models/tools/wooden_axe_02.bin",
-   "bytes": 59196,
-   "sha256": "8af8b62e3e36b986cdb510b6e7b3fbcfffe3b030c408d89261351041ab69565f"
-  },
-  {
-   "file": "models/tools/wooden_axe_02.gltf",
-   "bytes": 2774,
-   "sha256": "c89b229b673b10e3e6af575f20478f0071a2a5e0b72d0f75ebac5a7d1f552ebd"
   },
   {
    "file": "textures/bark_fir_albedo.jpg",
