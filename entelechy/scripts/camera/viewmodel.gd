@@ -1,6 +1,6 @@
 class_name Viewmodel
 extends Node3D
-## The player's gloved hands and tools, seen in first person. It only shows what the game
+## The player's gloved hands and the selected hotbar item, seen in first person. It only shows what the game
 ## has already decided: Interaction reports accepted actions, MechSim turns the crank and the
 ## hand rides on the real grip. Nothing here changes game state.
 ##
@@ -17,20 +17,20 @@ const SLEEVE_LENGTH: float = 0.72
 const HAND_FOV: float = 58.0
 const CLIPS: PackedStringArray = ["Default_pose", "Grip", "Grip_Shaft", "Grip_5", "Hold", "Cup", "Straight"]
 
-## tool -> [scene, grip height on its handle, second hand offset along the handle, yaw]
+## tool -> [grip height on its handle, second hand offset along the handle (0: one hand)]
 const TOOLS: Dictionary = {
-	"axe": ["res://visuals/models/tools/wooden_axe_02.gltf", 0.24, -0.17, 180.0],
-	"pickaxe": ["res://visuals/models/pickaxe.glb", 0.25, -0.17, 0.0],
-	"hammer": ["res://visuals/models/tools/cross_pein_hammer.gltf", 0.07, 0.0, 0.0],
+	"stone_axe": [0.25, -0.17], "copper_axe": [0.25, -0.17],
+	"stone_pickaxe": [0.25, -0.17], "copper_pickaxe": [0.25, -0.17],
+	"hammer": [0.25, -0.17], "sickle": [0.12, 0.0], "chisel": [0.06, 0.0], "hand_saw": [0.12, 0.0],
 }
-const TOOL_FOR: Dictionary = {"tree": "axe", "rock": "pickaxe", "ore": "pickaxe", "bush": ""}
+const ITEM_SIZE: float = 0.14 # largest side of anything else in the hand
 
-## Rest pose of the right grip frame per tool: position, euler degrees.
+## Rest pose of the right grip frame: position, euler degrees.
 const REST: Dictionary = {
-	"": [Vector3(0.22, -0.25, -0.44), Vector3(-12, 12, 22)],
-	"axe": [Vector3(0.17, -0.21, -0.47), Vector3(-24, 6, 26)],
-	"pickaxe": [Vector3(0.17, -0.22, -0.47), Vector3(-24, 6, 26)],
-	"hammer": [Vector3(0.21, -0.20, -0.46), Vector3(-18, 8, 14)],
+	"free": [Vector3(0.22, -0.25, -0.44), Vector3(-12, 12, 22)],
+	"two": [Vector3(0.21, -0.23, -0.47), Vector3(-34, -4, 10)],
+	"one": [Vector3(0.21, -0.21, -0.46), Vector3(-28, -4, 8)],
+	"item": [Vector3(0.20, -0.21, -0.46), Vector3(14, 14, -74)],
 }
 const REST_LEFT: Array = [Vector3(-0.23, -0.27, -0.44), Vector3(-12, -12, -22)]
 
@@ -44,9 +44,8 @@ const ACTIONS: Dictionary = {
 		[0.54, Vector3.ZERO, Vector3.ZERO]]],
 	"bush": [0.55, [[0.0, Vector3.ZERO, Vector3.ZERO], [0.18, Vector3(-0.14, 0.18, -0.20), Vector3(-30, 10, 30)],
 		[0.34, Vector3(0.02, 0.02, 0.06), Vector3(10, 0, -10)], [0.55, Vector3.ZERO, Vector3.ZERO]]],
-	"place": [0.62, [[0.0, Vector3.ZERO, Vector3.ZERO], [0.09, Vector3(0.0, 0.12, 0.05), Vector3(34, 0, 0)],
-		[0.18, Vector3(-0.08, 0.0, -0.13), Vector3(-44, 6, 8)], [0.29, Vector3(-0.04, 0.09, -0.04), Vector3(16, 0, 4)],
-		[0.38, Vector3(-0.08, -0.01, -0.13), Vector3(-44, 6, 8)], [0.62, Vector3.ZERO, Vector3.ZERO]]],
+	"place": [0.5, [[0.0, Vector3.ZERO, Vector3.ZERO], [0.18, Vector3(-0.12, 0.03, -0.24), Vector3(-26, 0, 8)],
+		[0.28, Vector3(-0.12, 0.01, -0.22), Vector3(-30, 0, 8)], [0.5, Vector3.ZERO, Vector3.ZERO]]],
 	"remove": [0.5, [[0.0, Vector3.ZERO, Vector3.ZERO], [0.16, Vector3(-0.09, 0.08, -0.18), Vector3(-24, 0, 16)],
 		[0.32, Vector3(0.0, 0.10, 0.08), Vector3(22, 0, 0)], [0.5, Vector3.ZERO, Vector3.ZERO]]],
 	"feed": [0.62, [[0.0, Vector3.ZERO, Vector3.ZERO], [0.2, Vector3(-0.10, 0.17, -0.18), Vector3(40, 24, 50)],
@@ -61,15 +60,16 @@ var rig: CameraRig = null
 var interaction: Interaction = null
 var build: BuildManager = null
 
-var tool: String = "" # what the right hand holds now
+var tool: String = "" # id of the item in the right hand now
 var action: String = ""
 var reach: float = 0.0 # 0 = free hands, 1 = right hand on the crank grip
 
 var _hands: Array[Dictionary] = [] # [right, left]: {root, skel, sleeve, bones, clip}
 var _poses: Dictionary = {} # "right_Grip" -> {bone name: Quaternion}
-var _tools: Dictionary = {}
+var _item: MeshInstance3D = MeshInstance3D.new()
+var _item_box: AABB = AABB()
 var _lump: MeshInstance3D = null
-var _materials: Array[BaseMaterial3D] = []
+var _materials: Dictionary = {} # material -> its copy for close-up drawing
 var _t: float = 0.0
 var _hit_done: bool = false
 var _hit_pos: Vector3 = Vector3.ZERO
@@ -88,15 +88,7 @@ func setup(r: CameraRig, i: Interaction, b: BuildManager) -> void:
 		_hands.append(_make_hand(side))
 		for clip: String in CLIPS:
 			_poses["%s_%s" % [side, clip]] = _read_clip("res://visuals/models/hands/%s_%s.res" % [side, clip])
-	for t: String in TOOLS:
-		var holder: Node3D = Node3D.new()
-		var model: Node3D = (load(TOOLS[t][0]) as PackedScene).instantiate()
-		model.position.y = -float(TOOLS[t][1])
-		holder.rotation_degrees.y = TOOLS[t][3]
-		holder.add_child(model)
-		holder.visible = false
-		add_child(holder)
-		_tools[t] = holder
+	add_child(_item)
 	_lump = MeshInstance3D.new()
 	_lump.mesh = WorldAssets.mesh("ore_0")
 	_lump.scale = Vector3.ONE * 0.055
@@ -142,7 +134,7 @@ static func _read_clip(path: String) -> Dictionary:
 ## Hands are drawn with their own field of view and pressed towards the camera, so they
 ## neither distort with a wide FOV nor poke through walls.
 func _use_view_materials(n: Node) -> void:
-	if n is MeshInstance3D:
+	if n is MeshInstance3D and n != _item:
 		var mi: MeshInstance3D = n
 		mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		for s in mi.mesh.get_surface_count():
@@ -152,18 +144,36 @@ func _use_view_materials(n: Node) -> void:
 				src = load("res://visuals/materials/%s.tres" % named)
 			if src == null:
 				continue
-			var m: BaseMaterial3D = src.duplicate()
-			m.use_z_clip_scale = true
-			m.z_clip_scale = 0.12
-			m.use_fov_override = true
-			m.fov_override = HAND_FOV
-			_materials.append(m)
+			var m: BaseMaterial3D = _view_material(src)
 			if mi.material_override != null:
 				mi.material_override = m
 			else:
 				mi.set_surface_override_material(s, m)
 	for c: Node in n.get_children():
 		_use_view_materials(c)
+
+
+func _view_material(src: BaseMaterial3D) -> BaseMaterial3D:
+	if not _materials.has(src):
+		var m: BaseMaterial3D = src.duplicate()
+		m.use_z_clip_scale = true
+		m.z_clip_scale = 0.12
+		m.use_fov_override = true
+		m.fov_override = HAND_FOV
+		_materials[src] = m
+	return _materials[src]
+
+
+## Puts an item into the right hand ("" = nothing).
+func _take(id: String) -> void:
+	tool = id
+	_item.mesh = BuildManager.models.item_mesh(id) if id != "" else null
+	if id == "":
+		return
+	_item_box = _item.mesh.get_aabb()
+	_item.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	for s in _item.mesh.get_surface_count():
+		_item.set_surface_override_material(s, _view_material(_item.mesh.surface_get_material(s)))
 
 
 # ------------------------------------------------------------------ actions
@@ -179,25 +189,18 @@ func play(what: String, pos: Vector3) -> void:
 	action = "rock" if what == "ore" else what
 	_t = 0.0
 	_hit_done = false
-	tool = _wanted_tool(what)
+	if _wanted_tool() != tool:
+		_take(_wanted_tool())
 	_swap = 0.0
 
 
-func _wanted_tool(what: String = "") -> String:
-	if what in ["place", "remove"]:
-		return "hammer"
-	if TOOL_FOR.has(what):
-		return TOOL_FOR[what]
-	if what in ["feed", "collect", "operate"] or interaction.is_cranking():
+## The selected hotbar item. Free hands crank and work, and anything that is not a tool is put
+## away before the hand grabs a resource.
+func _wanted_tool() -> String:
+	var id: String = interaction.held()
+	if action in ["feed", "collect", "operate"] or interaction.is_cranking():
 		return ""
-	if interaction.build_kind != "":
-		return "hammer"
-	match String(interaction.hover.get("type", "")):
-		"resource":
-			return TOOL_FOR.get(String(interaction.hover["kind"]), "")
-		"building":
-			return ""
-	return tool
+	return "" if action in ["tree", "rock", "bush"] and not TOOLS.has(id) else id
 
 
 func _process(delta: float) -> void:
@@ -218,7 +221,7 @@ func _process(delta: float) -> void:
 		var want: String = _wanted_tool()
 		_swap = move_toward(_swap, 1.0 if want != tool else 0.0, delta / 0.13)
 		if _swap >= 1.0:
-			tool = want
+			_take(want)
 	_pose(delta)
 
 
@@ -230,7 +233,8 @@ func _pose(delta: float) -> void:
 	reach = move_toward(reach, 1.0 if crank != null else 0.0, delta / 0.22)
 	var offset: Transform3D = _motion(delta, k)
 	# Right hand.
-	var rest: Array = REST[tool]
+	var second: float = float(TOOLS[tool][1]) if TOOLS.has(tool) else 0.0
+	var rest: Array = REST["free" if tool == "" else "item" if not TOOLS.has(tool) else "two" if second != 0.0 else "one"]
 	var add: Array = _sample(ACTIONS[action][1], _t) if action != "" else [Vector3.ZERO, Vector3.ZERO]
 	var frame: Transform3D = offset * _frame(rest[0] + add[0], rest[1] + add[1])
 	if crank != null:
@@ -238,13 +242,17 @@ func _pose(delta: float) -> void:
 	if reach > 0.0:
 		frame = frame.interpolate_with(_last_crank, smoothstep(0.0, 1.0, reach))
 	_place_hand(0, frame, _right_clip(), k)
-	for t: String in _tools:
-		_tools[t].visible = t == tool and reach < 0.5
-		_tools[t].transform = frame * Transform3D(Basis(Vector3.UP, deg_to_rad(TOOLS[t][3])), Vector3.ZERO)
+	_item.visible = tool != "" and reach < 0.5
+	if TOOLS.has(tool):
+		_item.transform = frame * Transform3D(Basis.IDENTITY, Vector3(0.0, -float(TOOLS[tool][0]), 0.0))
+	elif tool != "": # on the open palm, upright
+		var s: float = minf(ITEM_SIZE / maxf(_item_box.size[_item_box.size.max_axis_index()], 0.001), 0.6)
+		var turn: Basis = Basis(Vector3.UP, offset.basis.get_euler().y + (1.0 if BuildingDB.is_structure(tool) else -0.6)).scaled(Vector3.ONE * s)
+		var foot: Vector3 = Vector3(_item_box.get_center().x, _item_box.position.y, _item_box.get_center().z)
+		_item.transform = Transform3D(turn, frame * Vector3(-0.046, 0.0, -0.03) - turn * foot)
 	_lump.visible = action == "feed" and _t < 0.34
 	_lump.position = frame.origin + frame.basis * Vector3(-0.02, 0.0, 0.0)
 	# Left hand: on the handle of two-handed tools, otherwise at rest.
-	var second: float = float(TOOLS[tool][2]) if TOOLS.has(tool) else 0.0
 	var left: Transform3D
 	if second != 0.0 and reach <= 0.0:
 		left = _grip_frame(frame.basis.y.normalized(), frame.origin + frame.basis.y * second, SHOULDER * Vector3(-1, 1, 1))
@@ -252,7 +260,7 @@ func _pose(delta: float) -> void:
 		left = offset * _frame(REST_LEFT[0], REST_LEFT[1])
 	_left = left if _left == Transform3D.IDENTITY else _left.interpolate_with(left, 1.0 if second != 0.0 and _swap <= 0.0 else k)
 	_place_hand(1, _left, "Grip" if second != 0.0 else "Default_pose", k)
-	for m: BaseMaterial3D in _materials:
+	for m: BaseMaterial3D in _materials.values():
 		m.fov_override = lerpf(HAND_FOV, rig.camera.fov, reach)
 
 
@@ -261,8 +269,10 @@ var _left: Transform3D = Transform3D.IDENTITY
 
 
 func _right_clip() -> String:
-	if reach > 0.4 or tool != "":
+	if reach > 0.4 or TOOLS.has(tool):
 		return "Grip"
+	if tool != "":
+		return "Cup"
 	match action:
 		"bush":
 			return "Straight" if _t < 0.14 else "Grip"

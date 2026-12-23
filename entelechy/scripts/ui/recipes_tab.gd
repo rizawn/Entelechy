@@ -186,4 +186,8 @@ static func craft_buttons(p: InventoryPanel, id: String) -> Control:
 	var row: HBoxContainer = HBoxContainer.new()
 	for n: int in [1, 5, 100]:
 		row.add_child(InventoryPanel.small_button("Craft" if n == 1 else ("5" if n == 5 else "All"), func() -> void: p.craft_requested.emit(id, n)))
+	if p.tab == "Recipes":
+		row.add_child(InventoryPanel.small_button("Show in grid", func() -> void:
+			(p.pages["Inventory"] as InventoryTab).lay_out(id)
+			p.show_tab("Inventory")))
 	return row

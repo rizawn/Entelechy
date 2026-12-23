@@ -1,8 +1,9 @@
 class_name SaveManager
 extends RefCounted
-## Single-slot save file with integrity checking.
+## One file per world with integrity checking. All worlds lie in one folder; the single save of
+## the versions before v0.3.5 ("world.json") is simply one of them.
 ##
-## File layout (JSON): {"format": "entelechy-save", "version": 2, "checksum": sha256(payload),
+## File layout (JSON): {"format": "entelechy-save", "version": 3, "checksum": sha256(payload),
 ##                      "payload": "<JSON text of GameSession.to_payload()>"}
 ## The payload is stored as a string so the checksum covers the exact bytes written
 ## (re-serialising parsed numbers would change "5" into "5.0").
@@ -61,7 +62,8 @@ static func save_game(session: GameSession, path: String = DEFAULT_PATH) -> Dict
 		if not keep_original(path):
 			return _fail("could not keep a copy of the save from the older version")
 		if _load_one(path)["ok"]:
-			DirAccess.copy_absolute(main_abs, bak_abs)
+			if DirAccess.copy_absolute(main_abs, bak_abs) != OK:
+				return _fail("could not back up the previous save")
 		else:
 			# Never destroy a damaged save silently: keep a copy next to it before replacing.
 			_quarantine(path)
@@ -108,6 +110,65 @@ static func load_game(path: String = DEFAULT_PATH) -> Dictionary:
 		main_error += "; %s also unusable (%s)" % [pair[1], alt["error"]]
 	AppLog.error("save", "no usable save: %s" % main_error)
 	return {"ok": false, "session": null, "error": main_error, "used_backup": false}
+
+
+## Every world in a folder, the last played first: {path, state: "ok"|"damaged", name, seed, mode,
+## minutes, stage, time, version, backup, error}.
+static func worlds(dir: String = DEFAULT_PATH.get_base_dir()) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	var seen: Dictionary = {}
+	for f: String in DirAccess.get_files_at(dir) if DirAccess.dir_exists_absolute(dir) else PackedStringArray():
+		var path: String = dir.path_join(f.trim_suffix(".tmp").trim_suffix(".bak"))
+		if seen.has(path) or not path.ends_with(".json"):
+			continue
+		seen[path] = true
+		var w: Dictionary = {"path": path, "state": "damaged", "name": path.get_file(), "time": FileAccess.get_modified_time(dir.path_join(f))}
+		# shortcut: loads every world completely, fine for dozens; store a summary apart when lists get long
+		var r: Dictionary = load_game(path)
+		if r["ok"]:
+			var s: GameSession = r["session"]
+			w.merge({"state": "ok", "name": s.world_name, "seed": s.world_seed, "mode": s.mode, "minutes": int(s.play_seconds / 60.0),
+				"stage": Quests.tier(s), "backup": r["used_backup"], "version": int(_read_file(path).get("version", VERSION))}, true)
+		else:
+			w["error"] = r["error"]
+		out.append(w)
+	out.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return [a["time"], a["path"]] > [b["time"], b["path"]])
+	return out
+
+
+## A file name for a new world that no other world uses.
+static func free_path(world_name: String, dir: String = DEFAULT_PATH.get_base_dir()) -> String:
+	var slug: String = ""
+	for c: String in world_name.to_lower().left(32):
+		slug += c if c in "abcdefghijklmnopqrstuvwxyz0123456789" else "_"
+	var n: int = 1
+	var path: String = ""
+	while path == "" or not _files_of(path).is_empty():
+		path = dir.path_join("world_%s%s.json" % [slug, "" if n == 1 else "_%d" % n])
+		n += 1
+	return path
+
+
+static func rename_world(path: String, world_name: String) -> Dictionary:
+	var r: Dictionary = load_game(path)
+	if not r["ok"]:
+		return r
+	(r["session"] as GameSession).world_name = world_name.strip_edges().left(GameSession.NAME_MAX)
+	return save_game(r["session"], path)
+
+
+## Moves a world and its backups to the recycle bin of the system.
+static func trash_world(path: String) -> bool:
+	return _files_of(path).all(func(p: String) -> bool: return OS.move_to_trash(ProjectSettings.globalize_path(p)) == OK)
+
+
+## The file of a world with its backups, originals and damaged copies.
+static func _files_of(path: String) -> Array:
+	var dir: String = path.get_base_dir()
+	if not DirAccess.dir_exists_absolute(dir):
+		return []
+	return Array(DirAccess.get_files_at(dir)).filter(func(f: String) -> bool:
+		return f == path.get_file() or f.begins_with(path.get_file() + ".")).map(func(f: String) -> String: return dir.path_join(f))
 
 
 static func has_valid_save(path: String = DEFAULT_PATH) -> bool:

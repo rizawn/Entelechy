@@ -44,13 +44,13 @@ const ITEMS: Dictionary = {
 	"stone_pickaxe": {"name": "Stone pickaxe", "group": "tool", "desc": "Breaks rock and ore twice as fast as bare hands."},
 	"copper_axe": {"name": "Copper axe", "group": "tool", "desc": "Fells trees three times as fast as bare hands."},
 	"copper_pickaxe": {"name": "Copper pickaxe", "group": "tool", "desc": "Breaks rock and ore three times as fast as bare hands."},
-	"sickle": {"name": "Sickle", "group": "tool", "desc": "Cuts bushes in one stroke and takes all the fibre."},
+	"sickle": {"name": "Sickle", "group": "tool", "desc": "Cuts bushes twice as fast as bare hands."},
 	"hand_saw": {"name": "Hand saw", "group": "tool", "desc": "Saws planks and timber at a workbench. A sawmill gives twice as much."},
 	"chisel": {"name": "Chisel", "group": "tool", "desc": "Dresses stone blocks at a workbench. A grinder wastes less."},
 	"hammer": {"name": "Stone hammer", "group": "tool", "desc": "Beats copper at a workbench. A trip hammer wastes less."},
 }
 
-## Tools that speed up gathering: id -> {for: resource kinds, wait: seconds between strokes, all: takes everything}.
+## Tools that speed up gathering: id -> {for: resource kinds, wait: seconds between strokes}.
 const TOOLS: Dictionary = {
 	"stone_axe": {"for": ["tree"], "wait": 0.45},
 	"copper_axe": {"for": ["tree"], "wait": 0.3},

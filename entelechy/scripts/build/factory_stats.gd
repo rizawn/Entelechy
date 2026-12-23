@@ -16,8 +16,9 @@ func _init(s: MechSim) -> void:
 
 
 func finished(cell: Vector2i, runs: int) -> void:
+	var seen: bool = _recipe.get(cell) == sim.session.crusher_entry(cell)["recipe"]
 	_look(cell)
-	for _i in runs:
+	for _i in runs if seen else runs - 1: # the first run only starts the clock
 		(_runs[cell] as Array).append(sim.ticks_run)
 
 

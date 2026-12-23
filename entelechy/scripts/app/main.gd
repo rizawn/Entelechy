@@ -19,7 +19,8 @@ var pause_menu: PauseMenu = null
 var loading: LoadingScreen = null
 var native_error: NativeErrorPanel = null
 var settings_menu: SettingsMenu = null
-var save_path: String = SaveManager.DEFAULT_PATH
+var save_path: String = SaveManager.DEFAULT_PATH # file of the world being played, or of the last one
+var map: WorldMap = null
 
 var _loading_time: float = 0.0
 var smoke: bool = false
@@ -37,6 +38,7 @@ func _ready() -> void:
 	add_child(ui)
 	menu = MainMenu.new()
 	menu.continue_pressed.connect(continue_game)
+	menu.worlds.play_pressed.connect(play_world)
 	menu.new_game_pressed.connect(new_game)
 	menu.settings_pressed.connect(open_settings)
 	menu.exit_pressed.connect(exit_game)
@@ -71,7 +73,10 @@ func _ready() -> void:
 func show_menu() -> void:
 	state = State.MENU
 	menu.visible = true
-	menu.set_save_info(_save_info())
+	menu.worlds.dir = save_path.get_base_dir()
+	var info: Dictionary = _save_info()
+	save_path = info.get("path", save_path)
+	menu.set_save_info(info)
 	menu.show_main()
 	pause_menu.visible = false
 
@@ -96,22 +101,25 @@ func native_ok() -> bool:
 
 
 func _save_info() -> Dictionary:
-	if not SaveManager.has_any_file(save_path):
-		return {"state": "none"}
-	var r: Dictionary = SaveManager.load_game(save_path)
-	if not r["ok"]:
-		return {"state": "damaged", "error": r["error"]}
-	var s: GameSession = r["session"]
-	return {"state": "ok", "seed": s.world_seed, "mode": s.mode,
-		"minutes": int(s.play_seconds / 60.0), "backup": r["used_backup"]}
+	var all: Array[Dictionary] = SaveManager.worlds(save_path.get_base_dir())
+	return all[0] if not all.is_empty() else {"state": "none"}
 
 
-func new_game(world_seed: int, mode: String) -> void:
+## With a name the world gets a file of its own; without one it uses save_path (tests).
+func new_game(world_seed: int, mode: String, world_name: String = "") -> void:
 	if not native_ok():
 		return
 	var s: GameSession = GameSession.create_new(world_seed, mode)
+	if world_name != "":
+		s.world_name = world_name
+		save_path = SaveManager.free_path(world_name, save_path.get_base_dir())
 	AppLog.info("app", "new game seed=%d mode=%s" % [s.world_seed, s.mode])
 	_begin_world(s)
+
+
+func play_world(path: String) -> void:
+	save_path = path
+	continue_game()
 
 
 func continue_game() -> bool:
@@ -144,6 +152,11 @@ func _begin_world(s: GameSession) -> void:
 	ui.move_child(hud, menu.get_index() + 1)
 	world.start(session, hud.pointer_over_ui)
 	hud.bind(session, world.interaction, world.rig, _debug_text)
+	map = WorldMap.new(world, session)
+	map.toggled.connect(func(open: bool) -> void: world.set_panel_open(open))
+	ui.add_child(map)
+	ui.move_child(map, hud.get_index() + 1)
+	hud.add_child(WorldMap.Waypoint.new(world, session))
 	world.toast.connect(hud.show_toast)
 	hud.panel_toggled.connect(world.set_panel_open)
 	world.quests_changed.connect(hud.refresh_inventory)
@@ -153,6 +166,9 @@ func _begin_world(s: GameSession) -> void:
 
 
 func _teardown_world() -> void:
+	if map != null:
+		map.queue_free()
+		map = null
 	if world != null:
 		world.shutdown()
 		world.queue_free()
@@ -193,7 +209,7 @@ func resume() -> void:
 	state = State.PLAYING
 	pause_menu.visible = false
 	world.set_playing(true)
-	world.set_panel_open(hud.crafting_open)
+	world.set_panel_open(hud.crafting_open or map.visible)
 
 
 func save_game(from_pause: bool = false) -> bool:
@@ -258,9 +274,16 @@ func _unhandled_input(event: InputEvent) -> void:
 		return
 	if state == State.PLAYING:
 		if event.is_action_pressed("pause"):
-			if not world.interaction.cancel_build() and not hud.close_panels():
+			if map.visible:
+				map.toggle()
+			elif not world.interaction.cancel_build() and not hud.close_panels():
 				pause()
 			get_viewport().set_input_as_handled()
+		elif event.is_action_pressed("map"):
+			hud.close_panels()
+			map.toggle()
+		elif map.visible:
+			return
 		elif event.is_action_pressed("inventory"):
 			hud.toggle_crafting()
 		elif event.is_action_pressed("journal"):

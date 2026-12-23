@@ -63,6 +63,8 @@ func test_hands_play_accepted_actions_only() -> void:
 	var w: WorldView = _start_first_person()
 	var heard: Array[String] = []
 	w.hands.impact.connect(func(a: String, _p: Vector3) -> void: heard.append(a))
+	app.session.hotbar[0] = "stone_axe"
+	w.interaction.select_slot(0)
 	w.interaction.hover = {"type": "resource", "id": "0:0:99999", "kind": "tree"}
 	w.interaction.primary_press()
 	eq(w.hands.action, "", "a rejected click does not swing")
@@ -74,7 +76,7 @@ func test_hands_play_accepted_actions_only() -> void:
 	w.interaction.hover = {"type": "resource", "id": id, "kind": "tree"}
 	w.interaction.primary_press()
 	eq(w.hands.action, "tree", "a gathered tree swings the axe")
-	eq(w.hands.tool, "axe", "with the axe in hand")
+	eq(w.hands.tool, "stone_axe", "with the selected axe in hand")
 	w.interaction.hover = {"type": "resource", "id": id, "kind": "tree"}
 	w.interaction.primary_press() # still cooling down
 	for _i in 30:

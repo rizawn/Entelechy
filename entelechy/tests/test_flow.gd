@@ -286,3 +286,60 @@ func test_gearbox_never_shifts_under_a_turning_input() -> void:
 	check(absf(r["rpm"]) < 5.7 and absf(r["rpm_in"]) >= 10.0, "slow out, fast in: %s" % r)
 	w.interaction.use.operate(Vector2i(-3, 0), "gearbox")
 	eq(int(app.session.buildings[Vector2i(-3, 0)]["gear"]), 5, "refused")
+
+
+func test_worlds_never_share_a_file() -> void:
+	_start(5, GameSession.MODE_SURVIVAL) # the single save of older versions
+	check(app.save_game(), "old world saved")
+	var old: String = FileAccess.get_sha256(SAVE)
+	app.quit_to_menu()
+	for i in 2:
+		app.new_game(6 + i, GameSession.MODE_CREATIVE, "Con: my/../Mill")
+		app.finish_loading_blocking()
+		check(app.save_game(), "new world saved")
+		app.quit_to_menu()
+	var all: Array[Dictionary] = SaveManager.worlds(SAVE.get_base_dir())
+	eq(all.size(), 3, "three worlds")
+	eq(FileAccess.get_sha256(SAVE), old, "the first one was not touched")
+	var mine: Array = all.filter(func(w: Dictionary) -> bool: return w["name"] == "Con: my/../Mill")
+	eq(mine.size(), 2, "same name, two files")
+	for w: Dictionary in mine:
+		eq(String(w["path"]).get_base_dir(), SAVE.get_base_dir(), "a name cannot lead out of the folder")
+	check(SaveManager.rename_world(mine[0]["path"], "Mill two")["ok"], "renamed")
+	eq(SaveManager.load_game(mine[0]["path"])["session"].world_name, "Mill two", "with the new name")
+	app.play_world(mine[1]["path"])
+	app.finish_loading_blocking()
+	eq(app.session.world_seed, mine[1]["seed"], "the chosen world opens")
+	app.quit_to_menu()
+	app.menu.show_worlds()
+	eq(app.menu.worlds._rows.get_child_count(), 3, "all are listed")
+	for w: Dictionary in mine:
+		SaveManager.delete_all(w["path"])
+
+
+func test_map_markers_waypoint_and_mouse() -> void:
+	_start(5, GameSession.MODE_SURVIVAL)
+	var map: WorldMap = app.map
+	map.toggle()
+	check(map.visible and not app.world.rig.input_enabled and not app.world.interaction.enabled, "the map takes the mouse")
+	map.centre = Vector2(500, -300)
+	near(map.to_world(map.to_screen(Vector2(20, 30))).distance_to(Vector2(20, 30)), 0.0, 0.01, "screen and world agree")
+	check(map.add_marker(Vector2(120, 40)) and map.add_marker(Vector2(-50, 10)) and map.add_marker(Vector2(5, 5)), "three markers")
+	map.set_waypoint(2)
+	map.remove_marker(0)
+	eq(app.session.waypoint, 1, "the waypoint follows its marker")
+	eq(map.marker_at(map.to_screen(Vector2(5, 5))), 1, "found under the pointer")
+	check(app.save_game(), "saved")
+	var t: GameSession = SaveManager.load_game(SAVE)["session"]
+	eq([t.markers, t.waypoint], [app.session.markers, 1], "markers are kept")
+	map.toggle()
+	check(app.world.rig.input_enabled, "closing gives the mouse back")
+	var g: WorldGen = app.world.gen
+	var img: Image = WorldMap.paint(g, Vector3i(0, 0, 4))
+	var river: Vector2 = Vector2.INF
+	for x in range(60, 500):
+		if g.flow(x, 100.0) != Vector2.ZERO:
+			river = Vector2(x, 100.0)
+	if river != Vector2.INF:
+		var c: Color = img.get_pixel(int(river.x / 8.0), int(river.y / 8.0))
+		check(c.b > c.r, "rivers are blue on the map (%s)" % c)
