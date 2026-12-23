@@ -19,6 +19,7 @@ var j: Vector2i # first junction
 var bench: Variant = null # cell of the workbench
 var yard: Dictionary = {} # station kind -> its cell on the hand line
 var kept: Dictionary = {} # items set aside for something being made
+var raw: PackedStringArray = ["wood", "branch", "bark", "plant_fiber", "stone", "ore"]
 
 
 func check(name_: String, ok: bool, detail: Variant = "") -> bool:
@@ -38,15 +39,17 @@ func frames(n: int) -> void:
 
 func machines(seconds: float) -> void:
 	machine_seconds += seconds
-	for i in int(seconds * 60.0):
-		w.sim.advance(MechSim.TICK)
-		if i % 60 == 59:
+	for i in int(seconds * 12.0): # five ticks at a time, as many as one drawn frame may run
+		w.sim.advance(MechSim.TICK * 5.0)
+		if i % 12 == 11:
 			w._quest_clock = 0.0
 			w._process(0.0)
 	await frames(2)
 
 
 func shot(name_: String) -> void:
+	if DisplayServer.get_name() == "headless":
+		return
 	await frames(3)
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_jpg(out.path_join(name_ + ".jpg"), 0.9)
@@ -115,7 +118,7 @@ func make(id: String, n: int) -> bool:
 		var short: int = n - have(id) + int(kept.get(id, 0))
 		if short <= 0:
 			return true
-		if ["wood", "branch", "bark", "plant_fiber", "stone", "ore"].has(id):
+		if raw.has(id):
 			await gather(id, have(id) + short)
 			continue
 		var way: String = _way(id)
@@ -137,12 +140,16 @@ func make(id: String, n: int) -> bool:
 		if RecipeDB.by_hand(way):
 			if rec["at"] == RecipeDB.BENCH:
 				await go(w.build.model_position(bench))
-			app.hud.craft(way, runs)
+			await by_hand(way, runs)
 		else:
 			await process(way, runs)
 		if have(id) == before:
 			break
 	return check("make.%s" % id, false, said())
+
+
+func by_hand(way: String, runs: int) -> void:
+	app.hud.craft(way, runs)
 
 
 func _way(id: String) -> String:
@@ -173,6 +180,7 @@ func process(way: String, runs: int) -> void:
 func recipe(cell: Vector2i, way: String) -> void:
 	if not (s.crusher_entry(cell)["out"] as Dictionary).is_empty():
 		use(cell)
+	app.hud.close_panels() # a click without anything to do opens the machine itself
 	app.hud.open_machine(cell)
 	(app.hud.inventory_panel().pages["Machine"] as MachineTab).choose(way)
 	app.hud.close_panels()

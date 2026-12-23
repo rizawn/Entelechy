@@ -1,5 +1,5 @@
 extends "res://tests/play_check.gd"
-## The founder's walk through v0.3.5 with real keys and mouse buttons, from the menu and empty hands:
+## The founder's walk through the game with real keys and mouse buttons, from the menu and empty hands:
 ## hotbar, inventory, crafting grid, recipe book, workbench, a stair to an upper floor, gate, map,
 ## worlds. Nothing is given. The industrial half is career_check.gd.
 ##   godot --path <game> -s res://tests/founder_check.gd -- <shots dir>     exit 0 = every check passed

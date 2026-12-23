@@ -325,3 +325,37 @@ func test_custom_drive_ratio_is_real() -> void:
 	bm.configure(d, "gears", ["gear_wood", "iron_gear"])
 	_run(6.0)
 	near(absf(sim.rpm_of(out) / sim.rpm_of(Vector2i(-3, 0))), 0.75, 0.02, "12 on 16 slows it down")
+
+
+func test_old_assembler_becomes_a_steam_one() -> void:
+	_world(GameSession.create_new(42, GameSession.MODE_SURVIVAL))
+	for id: String in ["assembler", "assembler_upgrade_kit", "steam_crank", "crate"]:
+		s.inventory.add(id, 1)
+	s.stats["research:8"] = 1
+	var c: Vector2i = Vector2i.ZERO
+	s.buildings[c] = {"kind": "assembler", "rot": 0}
+	s.crusher_entry(c)["in"] = {"timber": 4}
+	bm._spawn(c)
+	s.buildings[Vector2i(-1, 0)] = {"kind": "crate", "rot": 0}
+	bm._spawn(Vector2i(-1, 0))
+	s.index_covers()
+	check(not bm.upgrade_assembler(c)["ok"], "no room behind it")
+	eq(s.inventory.count("steam_crank"), 1, "nothing is spent then")
+	bm.remove(Vector2i(-1, 0))
+	check(bm.upgrade_assembler(c)["ok"], "now it fits")
+	eq([s.buildings[c]["kind"], s.inventory.count("steam_crank"), s.inventory.count("assembler_upgrade_kit"), s.inventory.count("timber")], ["steam_assembler", 0, 0, 4], "paid, and its contents came back")
+
+
+func test_a_motor_cannot_feed_its_own_dynamo() -> void:
+	var m: Vector2i = _put("small_motor", 0, 0)
+	_put("junction", 1, 0)
+	var d: Vector2i = _put("small_dynamo", 2, 0)
+	_link(d, m, "insulated_cable")
+	var c: Vector2i = _put("crank", 1, 1, 3)
+	sim.set_crank_driven(c, true)
+	_run(10.0)
+	var first: float = absf(sim.rpm_of(m))
+	sim.set_crank_driven(c, false)
+	_run(60.0)
+	check(first > 3.0 and absf(sim.rpm_of(m)) < 1.0, "it runs down: %.0f to %.1f rpm" % [first, absf(sim.rpm_of(m))])
+	check(float(s.ledger.get("current_made", 0.0)) <= float(s.ledger.get("shaft_to_dynamo", 0.0)) * 0.7501, "no free current")

@@ -3,6 +3,8 @@ extends Node3D
 ## Shows water, steam, fire, current and arms: hoses and cables between machines, the fittings
 ## where two machines join, gauges, glow, vapour and swinging arms. It only reads the simulation.
 
+## What changes slowly is brought up to date five times a second, needles and arms every frame.
+const CALM: PackedStringArray = ["electric_lamp", "water_tank", "charcoal_kiln", "brick_kiln", "stone_furnace", "tree_tap", "fuse_module"]
 const RANGE: float = 60.0
 const LIGHT_RANGE: float = 30.0
 const LIGHTS: int = 8
@@ -167,7 +169,7 @@ func _process(delta: float) -> void:
 			continue
 		var away: float = node.position.distance_to(eye)
 		var near: bool = away < RANGE and node.visible
-		if near:
+		if near and (look or not CALM.has(world.session.buildings[c]["kind"])):
 			_show(c, world.session.buildings[c], node, delta)
 		if look:
 			_breathe(c, node, near and away < LIGHT_RANGE * 1.5)

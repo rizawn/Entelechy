@@ -213,12 +213,49 @@ func _run() -> void:
 	var cells: Array[Vector2i] = await _build_line()
 	await _run_line(cells)
 	await _pause_save_reload(cells)
+	await _swim()
 	await _explore()
 	check("log.no_errors", AppLog.error_count() == 0, AppLog.error_count())
 	print("PLAY RESULT %d passed, %d failed" % [passed, failed])
 	app.quit_to_menu()
 	SaveManager.delete_all(SAVE)
 	quit(1 if failed > 0 else 0)
+
+
+## Walks into the river with the keys, swims, dives, comes up and walks out on the far bank.
+func _swim() -> void:
+	var w: WorldView = app.world
+	var rig: CameraRig = w.rig
+	if not rig.first_person:
+		await tap(KEY_V)
+		await seconds(1.5)
+	var deep: Vector3 = Vector3.INF
+	for z in range(-300, 300, 4):
+		for x in range(-300, 300, 4):
+			if w.gen.height(x, z) < w.gen.water_level() - 2.5 and Vector3(x, 0, z).length() < deep.length():
+				deep = Vector3(x, 0, z)
+	var shore: Vector3 = deep
+	while w.gen.height(shore.x, shore.z) < w.gen.water_level() + 0.3:
+		shore.x -= 1.0
+	rig.fp_pos = Vector3(shore.x, w.gen.height(shore.x, shore.z), shore.z) # the walk to the river is walked in founder_check
+	while not w.chunks.is_ready_around(rig.fp_pos, 1):
+		await frames(2)
+	await walk_to(deep, 1.0)
+	check("swim.floats", rig.swimming and not rig.is_under_water(), "eyes %.2f m over the water" % (rig.camera.global_position.y - w.gen.water_level()))
+	look_at(rig.camera.global_position + Vector3(10, -0.6, 0))
+	await shot("swim")
+	key(KEY_CTRL, true)
+	await seconds(1.2)
+	check("swim.dives", rig.is_under_water(), "%.2f m" % (rig.camera.global_position.y - w.gen.water_level()))
+	look_at(rig.camera.global_position + Vector3(10, -0.6, 4))
+	await shot("dive")
+	key(KEY_CTRL, false)
+	key(KEY_SPACE, true)
+	await seconds(2.0)
+	key(KEY_SPACE, false)
+	check("swim.comes_up", not rig.is_under_water())
+	await walk_to(shore, 1.0)
+	check("swim.walks_out", not rig.swimming and rig.fp_pos.y > w.gen.water_level(), "%.2f m" % (rig.fp_pos.y - w.gen.water_level()))
 
 
 ## The founder's request: the pointer is free while the inventory is open, and the stage goals

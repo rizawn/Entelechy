@@ -1,3 +1,18 @@
+# Known issues | 0.3.6
+- Not yet played or listened to by a person. All checks are scripts.
+- The bag has 36 places and Era 1.5 has many small parts: build crates early. The workbench does not take things out of crates.
+- With one hand-turned line the parts for the converter cost hours of machine time. Let the river or the first steam crank turn the machines, and build a second furnace.
+- One dynamo or converter per cable network. A small motor gives at most 11 N·m: it does not turn a crusher or saw logs. The inspector says so.
+- Water, steam and current are simplified on purpose: one litre count, one steam store and one voltage per machine, no pipe friction, no explosion. A boiler that is too full blows off.
+- Loops in shaft lines are refused. Belts between pulleys join parallel pulleys on one level only.
+- Above about 1000 machines in view the frame rate falls to about 60 on the test PC. Changing a line that large causes a hitch of about 0.1 s. A thing that shows for the first time can cost up to 0.03 s, a boiler 0.06 s.
+- The camera eye passes through leaves. The world map shows forests only when zoomed in.
+- River banks still look slightly toothed from 300 m up. From 60 km up, the finer terrain in the middle is faintly visible as a square.
+- Roof ridges do not turn by themselves; rotate them along the roof with R.
+- Rivers exist only in worlds created with 0.3.0 or later. No progress for the time the game was closed.
+- All machine, tool, water, steam and interface sounds are synthesised and checked by level and event, not by ear.
+- Tested on one PC (Ryzen AI 7 350, RTX 5060 Laptop). Integrated and AMD graphics are untested, no temperatures were measured. English only, no gamepad.
+
 # Known issues | 0.3.5
 - Not yet played or listened to by a person. All checks are scripts.
 - Not built: blueprints, research bench, optional challenges, manufacturing quality, inclined conveyors, gable walls.

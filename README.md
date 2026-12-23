@@ -8,7 +8,11 @@ Windows build. The Godot project is entelechy/. Evidence is in docs/reports, pla
 3. From the repository root, with the Godot console:
    - `--headless --path entelechy --import`
    - `--headless --path entelechy -s res://tests/run_tests.gd`, then the same with `visual_check.gd`
-   - `--headless --path entelechy --export-release "Windows Desktop" ../builds/windows/v0.3.5/Entelechy.exe` (create the folder first)
+   - `--headless --path entelechy --export-release "Windows Desktop" ../builds/windows/v0.3.6/Entelechy.exe` (create the folder first)
+
+## 0.3.6 | 2026-12-23
+Era 1.5 Steambridge: patches in the ground, water, fire, steam, a little current, handwork at the bench, inserters and a steam assembler, plans, upper floors for machines. See docs/releases/v0.3.6.md, docs/architecture/STEAMBRIDGE.md, docs/reports/V036_REPORT.md.
+Extra check: `bridge_check.gd -- <folder> [A..H] [A..H]` after `career_check.gd` (survival, phase by phase; works headless without pictures), `bench.gd -- steam`.
 
 ## 0.3.5 | 2026-12-23
 Project Renaissance: slot inventory, workbench and recipe book, 98 items, storeys with stairs and ramps, assembler, routing, diagnostics, planner, several worlds, world map. See docs/releases/v0.3.5.md, docs/design/PROJECT_RENAISSANCE.md, docs/architecture/ITEMS_AND_PRODUCTION.md.

@@ -77,6 +77,14 @@ func release_all() -> void:
 	_driven.clear()
 
 
+## These two pairs hold each other; without this a closed world would stay in memory.
+func _exit_tree() -> void:
+	if logistics != null:
+		logistics.arms = null
+	if plant != null:
+		plant.current = null
+
+
 func _physics_process(delta: float) -> void:
 	_moved = _run(delta) or _moved
 

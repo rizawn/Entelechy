@@ -2,6 +2,7 @@ extends SceneTree
 ## Measures the running game in a window. Prints one line per scene; asserts nothing.
 ##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- world [preset]
 ##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- industry [preset]
+##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- steam [preset] [soak seconds]
 ## Untyped on purpose: the "world" part also runs against the released v0.2.0 sources.
 
 const SHOP = ["crank", "shaft", "gears", "shaft", "crusher"]
@@ -29,6 +30,8 @@ func _run():
 	w.start(GameSession.create_new(42, "creative"))
 	if args[0] == "world":
 		await _world()
+	elif args[0] == "steam":
+		await _steam(int(args[2]) if args.size() > 2 else 0)
 	else:
 		await _industry()
 	quit()
@@ -138,3 +141,46 @@ func _industry():
 		await _measure("%d components" % count, "| networks %d, rebuild %.2f ms, whole tick %.3f ms, native step %.4f ms, %d pieces in 10 s" % [
 			w.sim.net_count, rebuild, tick, core, int(s.stats.get("made:crushed_ore", 0)) - made])
 		w.sim.set_physics_process(false)
+
+
+## Steam works of twenty pieces each: boiler, pipes, steam crank, crusher, belts, crate, engine, dynamo, lamps.
+func _steam(soak):
+	await _look(false, Vector3(10, 0, 10), 35, 50, 45.0)
+	var s = w.session
+	var line = ["boiler", "steam_junction", "steam_crank", "junction", "crusher", "conveyor", "conveyor", "conveyor", "crate", "water_tank",
+		"steam_pipe", "steam_junction", "", "steam_engine", "small_dynamo", "power_pole", "electric_lamp", "electric_lamp", "electric_lamp", "electric_lamp", "electric_meter"]
+	w.sim.set_physics_process(false)
+	var works = 0
+	for target in [5, 25, 50]:
+		while works < target:
+			var o = Vector2i((works % 5) * 13 - 25, (works / 5) * 4 - 15)
+			var cells = []
+			for i in line.size():
+				cells.append(o + (Vector2i(i, 0) if i < 10 else Vector2i(i - 9, 1)))
+				if line[i] != "":
+					s.buildings[cells[i]] = {"kind": line[i], "rot": 1 if i == 10 else 0}
+			s.buildings[o].merge({"water": 20.0, "heat": 240000.0, "steam": 60000.0}, true)
+			Logistics.stoke(s.buildings[o], "coal", 20)
+			s.crusher_entry(o + Vector2i(4, 0))["in"] = {"ore": 9999}
+			for i in range(15, 21):
+				s.buildings[cells[i]]["links"] = [{"to": cells[i - 1], "item": "insulated_cable", "n": 1, "fill": 0.0}]
+			works += 1
+			for c in cells:
+				if s.buildings.has(c):
+					w.build._spawn(c)
+		s.index_covers()
+		w.build.buildings_changed.emit()
+		w.sim.refresh()
+		var t = Time.get_ticks_usec()
+		for i in 600:
+			w.sim.advance(1.0 / 60.0)
+		var tick = (Time.get_ticks_usec() - t) / 600000.0
+		w.sim.set_physics_process(true)
+		await _measure("steam, %d machines" % (works * 20), "| whole tick %.3f ms, %d pieces so far" % [tick, int(s.stats.get("made:crushed_ore", 0))])
+		w.sim.set_physics_process(false)
+	w.sim.set_physics_process(true)
+	for i in range(0, soak, 60):
+		var t0 = Time.get_ticks_msec()
+		while Time.get_ticks_msec() - t0 < 60000:
+			await process_frame
+		await _measure("soak %d s" % (i + 60), "| nodes %d objects %d" % [Performance.get_monitor(Performance.OBJECT_NODE_COUNT), Performance.get_monitor(Performance.OBJECT_COUNT)])

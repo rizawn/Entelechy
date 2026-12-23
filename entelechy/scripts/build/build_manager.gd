@@ -53,6 +53,8 @@ static func cell_of(pos: Vector3) -> Vector2i:
 ## Where the model of a machine stands: the middle of its own cell, on its storey. A tap hangs on
 ## its tree.
 func model_position(cell: Vector2i) -> Vector3:
+	if nodes.has(cell): # it stands already: the height of the ground is slow to work out
+		return (nodes[cell] as Node3D).position
 	var g: Vector2i = BuildingDB.ground(cell)
 	var tree: Dictionary = Deposits.find(chunks.gen, session.buildings[cell].get("vein", "")) if session.buildings.get(cell, {}).get("kind") == "tree_tap" else {}
 	if not tree.is_empty():

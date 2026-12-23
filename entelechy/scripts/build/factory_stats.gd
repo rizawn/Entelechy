@@ -48,7 +48,8 @@ func line(cell: Vector2i) -> String:
 	var does: float = measured(cell)
 	if can <= 0.0:
 		return "Made %.1f runs in the last minute. Not turning now." % does
-	return "Measured %.1f runs a minute of %.1f possible at %.0f rpm: busy %d%% of the time." % [does, can, absf(sim.rpm_of(cell)), int(clampf(does / can, 0.0, 1.0) * 100.0)]
+	var at: String = "" if RecipeDB.RECIPES[sim.session.crusher_entry(cell)["recipe"]].has("heat") else " at %.0f rpm" % absf(sim.rpm_of(cell))
+	return "Measured %.1f runs a minute of %.1f possible%s: busy %d%% of the time." % [does, can, at, int(clampf(does / can, 0.0, 1.0) * 100.0)]
 
 
 ## Item id -> [made per minute, used per minute].

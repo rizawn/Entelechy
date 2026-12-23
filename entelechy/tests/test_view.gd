@@ -126,3 +126,54 @@ func test_far_view_grows_with_altitude_and_stays_bounded() -> void:
 		var n: int = FarTerrain.level_count(alt)
 		check(n >= last and n <= FarTerrain.MAX_LEVELS, "levels at %.0f m: %d" % [alt, n])
 		last = n
+
+
+func test_trees_stop_the_walker_until_they_are_felled() -> void:
+	var w: WorldView = _start_first_person()
+	var id: String = ""
+	for c: Vector2i in w.chunks.chunks:
+		for r: String in w.chunks.get_chunk(c).resources:
+			if id == "" and w.chunks.get_resource(r)["kind"] == "tree":
+				id = r
+	var at: Vector3 = w.chunks.get_resource(id)["pos"]
+	w.rig.fp_pos = at + Vector3(2, 0, 0)
+	w.rig.fp_pos.y = w.gen.height(at.x + 2.0, at.z)
+	check(w.rig.is_blocked_at(at + Vector3(0.1, 0, 0)), "the trunk is solid")
+	for _i in 40:
+		if not w.chunks.get_resource(id).is_empty():
+			w.chunks.gather(id)
+	check(not w.rig.is_blocked_at(at + Vector3(0.1, 0, 0)), "nothing is left in the way")
+
+
+func test_a_swimmer_swims_on_after_loading() -> void:
+	var w: WorldView = _start_first_person()
+	var deep: Vector3 = Vector3.INF
+	for z in range(-300, 300, 4):
+		for x in range(-300, 300, 4):
+			if w.gen.height(x, z) < w.gen.water_level() - 2.0 and Vector3(x, 0, z).length() < deep.length():
+				deep = Vector3(x, w.gen.height(x, z), z)
+	w.rig.fp_pos = deep
+	w.rig.focus = deep
+	for _i in 300: # still water lifts slowly
+		w.rig.update_rig(0.05, Vector2.ZERO)
+	check(w.rig.swimming and not w.rig.is_under_water(), "it floats")
+	check(app.save_game(), "saved in the water")
+	app.show_menu()
+	check(app.continue_game(), "loaded")
+	app.finish_loading_blocking()
+	app.world.rig.update_rig(0.05, Vector2.ZERO)
+	check(app.world.rig.swimming and not app.world.rig.is_under_water(), "and still floats, eyes over the water")
+
+
+func test_a_lip_shows_only_where_a_belt_docks() -> void:
+	var w: WorldView = _start_first_person()
+	for c: Vector2i in w.chunks.chunks:
+		w.chunks.get_chunk(c).resources.clear()
+	var lips: Callable = func() -> int: return w.plant_views.get_children().filter(func(n: Node) -> bool:
+		return n is MeshInstance3D and not n.is_queued_for_deletion() and (n as MeshInstance3D).mesh == BuildManager.models.fitting("fit_lip")).size()
+	check(w.build.place("crusher", Vector2i(0, 4), 0)["ok"], "a crusher alone")
+	eq(lips.call(), 0, "has nothing sticking out")
+	check(w.build.place("conveyor", Vector2i(1, 4), 0)["ok"], "a belt at its output")
+	eq(lips.call(), 1, "is met by a lip")
+	w.build.remove(Vector2i(1, 4))
+	eq(lips.call(), 0, "which goes with the belt")

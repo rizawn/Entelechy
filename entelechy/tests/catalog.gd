@@ -12,19 +12,19 @@ func _initialize() -> void:
 		"Written by `entelechy/tests/catalog.gd` from the game's registries. Do not edit by hand.", "",
 		"%d items in all: %d materials, parts and tools, %d machines, %d construction pieces. %d recipes: %d by hand or at the workbench, %d in machines." % [
 			ids.size(), ItemDB.ITEMS.size(), BuildingDB.INFO.size(), BuildingDB.STRUCTURES.size(), RecipeDB.RECIPES.size(), by_hand, RecipeDB.RECIPES.size() - by_hand],
-		"", "Stage: when it opens in a survival world. All of it belongs to Era I."]
+		"", "Stage: when it opens in a survival world. Stages 1 to 7 are Era I, 8 to 13 are the phases A to F of Era 1.5."]
 	for g: String in ItemDB.GROUPS:
 		if g in ["machine", "structure"]:
 			continue
 		_table(t, ItemDB.GROUP_NAMES[ItemDB.GROUPS.find(g)], ItemDB.ITEMS.keys().filter(func(id: String) -> bool: return ItemDB.group(id) == g))
 	for g: String in BuildingDB.GROUPS:
 		_table(t, g, Array(ItemDB.placeables()).filter(func(id: String) -> bool: return BuildingDB.group(id) == g))
-	t.append_array(["", "## Recipes of the machines", "", "| Machine | Makes | From | Torque | Turns of the shaft |", "|---|---|---|---|---|"])
+	t.append_array(["", "## Recipes of the machines", "", "| Machine | Makes | From | Work |", "|---|---|---|---|"])
 	for id: String in RecipeDB.RECIPES:
 		var r: Dictionary = RecipeDB.RECIPES[id]
 		if not RecipeDB.by_hand(id):
-			t.append("| %s | %s | %s | %s N·m | %d |" % [BuildingDB.display_name(r["at"]), ItemDB.cost_text(r["out"]),
-				ItemDB.cost_text(r["in"]) if not (r["in"] as Dictionary).is_empty() else "the ground (%s)" % r["vein"], r["load"], RecipeDB.work(id) * int(RecipeDB.REVS)])
+			t.append("| %s | %s | %s | %s |" % [BuildingDB.display_name(r["at"]), ItemDB.cost_text(r["out"]),
+				ItemDB.cost_text(r["in"]) if not (r["in"] as Dictionary).is_empty() else "the ground (%s)" % r["vein"], "%d kJ of fire" % int(r["heat"] / 1000.0) if r.has("heat") else "steam, 400 W" if r["at"] == "steam_assembler" else "%s N·m, %d turns of the shaft" % [r["load"], RecipeDB.work(id) * int(RecipeDB.REVS)]])
 	var f: FileAccess = FileAccess.open(ProjectSettings.globalize_path("res://").path_join(OUT), FileAccess.WRITE)
 	f.store_string("\n".join(t) + "\n")
 	f.close()
