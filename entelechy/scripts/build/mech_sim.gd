@@ -14,6 +14,7 @@ const MAX_TICKS_PER_FRAME: int = 5
 const OUT: int = 7 # doubles per node from net_step
 const RPM: float = 60.0 / TAU
 const SEEN: float = 160.0 # m from the camera within which machines are animated
+const LAMP_TICKS: int = 12 # every lamp is looked at once in so many frames
 const HISTORY: int = 120 # samples kept for the inspected machine, 10 per second
 
 var session: GameSession = null
@@ -36,8 +37,10 @@ var _driven: Dictionary = {} # crank cell -> true while held
 var _driver: Dictionary = {} # network id -> node index of its source
 var _loaded: Array[Vector2i] = [] # machines that can resist
 var _lamps: Dictionary = {} # cell -> what its lamp shows
+var _views: Array[Array] = [] # [cell, model, output index of the input half, of the output half, posed once?]
 var _acc: float = 0.0
 var _dirty: bool = true
+var _moved: bool = false
 var _core_ok: bool = false
 
 
@@ -70,19 +73,30 @@ func release_all() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	advance(delta)
+	_moved = _run(delta) or _moved
+
+
+## Models move once per drawn frame, however many ticks it took.
+func _process(_delta: float) -> void:
+	if _moved:
+		_moved = false
+		_animate()
 
 
 ## Advance the simulation by `delta` seconds (fixed ticks). Public so tests can drive it.
 func advance(delta: float) -> void:
+	if _run(delta):
+		_animate()
+
+
+func _run(delta: float) -> bool:
 	_acc = minf(_acc + delta, TICK * MAX_TICKS_PER_FRAME)
 	var ran: bool = false
 	while _acc >= TICK - 1.0e-9:
 		_acc -= TICK
 		_tick()
 		ran = true
-	if ran:
-		_animate()
+	return ran
 
 
 func _tick() -> void:
@@ -213,33 +227,42 @@ func _process_machines() -> void:
 # ---------------------------------------------------------------- views
 
 func _animate() -> void:
-	if net == null:
+	if net == null or _dirty:
 		return
 	var cam: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
 	var eye: Vector3 = cam.global_position if cam != null else Vector3.ZERO
-	for cell: Vector2i in net.node_of:
-		if cam != null and maxf(absf(cell.x - eye.x), absf(cell.y - eye.z)) > SEEN:
-			continue
-		var n: Vector2i = net.node_of[cell]
-		if build.nodes.has(cell) and (build.nodes[cell] as Node3D).visible:
-			var turning: bool = _out[n.x * OUT] != 0.0 or _out[n.y * OUT] != 0.0
-			var node: Node3D = build.nodes[cell]
-			if turning or not node.has_meta("posed"):
-				node.set_meta("posed", true)
-				BuildManager.models.animate(node, _out[n.y * OUT + 1], _out[n.x * OUT + 1])
-	if ticks_run % 12 == 0:
-		_indicate_all()
+	var ahead: Vector3 = -cam.global_basis.z if cam != null else Vector3.ZERO
+	var i: int = 0
+	for v: Array in _views:
+		i += 1
+		if i % LAMP_TICKS == ticks_run % LAMP_TICKS:
+			_indicate(v[0])
+		var node: Node3D = v[1]
+		if cam != null:
+			var to: Vector3 = node.position - eye
+			if absf(to.x) > SEEN or absf(to.z) > SEEN or to.dot(ahead) < -4.0: # far away, or behind the viewer
+				continue
+		if not v[4] or _out[v[2]] != 0.0 or _out[v[3]] != 0.0:
+			v[4] = true
+			BuildManager.models.animate(node, _out[v[3] + 1], _out[v[2] + 1])
 
 
 func _indicate_all() -> void:
+	_views.clear()
 	for cell: Vector2i in net.node_of:
 		if build.nodes.has(cell):
-			var shows: String = lamp_state(cell)
-			if _lamps.get(cell) != shows:
-				_lamps[cell] = shows
-				var linked: bool = not (net.joined[cell] as Array).is_empty()
-				BuildManager.models.set_state(build.nodes[cell], shows)
-				BuildManager.models.set_connections(build.nodes[cell], linked, linked)
+			var n: Vector2i = net.node_of[cell]
+			_views.append([cell, build.nodes[cell], n.x * OUT, n.y * OUT, false])
+			_indicate(cell)
+
+
+func _indicate(cell: Vector2i) -> void:
+	var shows: String = lamp_state(cell)
+	if _lamps.get(cell) != shows:
+		_lamps[cell] = shows
+		var linked: bool = not (net.joined[cell] as Array).is_empty()
+		BuildManager.models.set_state(build.nodes[cell], shows)
+		BuildManager.models.set_connections(build.nodes[cell], linked, linked)
 
 
 func lamp_state(cell: Vector2i) -> String:

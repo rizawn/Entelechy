@@ -27,6 +27,9 @@ var smoke: bool = false
 
 
 func _ready() -> void:
+	get_tree().node_added.connect(func(n: Node) -> void:
+		if n is BaseButton:
+			(n as BaseButton).pressed.connect(_click))
 	get_tree().auto_accept_quit = false # closing the window must not lose unsaved play
 	InputSetup.register()
 	Settings.load_from()
@@ -341,3 +344,14 @@ func _debug_text() -> String:
 	for l: String in AppLog.recent(5):
 		lines.append("  " + l.left(110))
 	return "\n".join(lines)
+
+
+func _click() -> void:
+	var p: AudioStreamPlayer = AudioStreamPlayer.new()
+	p.stream = load("res://audio/tap_1.ogg")
+	p.bus = &"Interface"
+	p.volume_db = -10.0
+	p.pitch_scale = 1.5
+	p.finished.connect(p.queue_free)
+	add_child(p)
+	p.play()

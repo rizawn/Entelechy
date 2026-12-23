@@ -177,6 +177,15 @@ func walk_y(x: float, z: float, feet: float = INF) -> float:
 	return best
 
 
+## Kind of floor, stair or ramp under the feet, "" on bare ground.
+func floor_kind(x: float, z: float, feet: float) -> String:
+	for k: Vector3i in by_cell.get(Vector2i(floori(x), floori(z)), []):
+		var y: float = session.structures[k]["y"]
+		if (k.z % SLOT_COUNT == SLOTS["step"] and feet > y - 0.1 and feet < y + 1.0) or (k.z % SLOT_COUNT == 0 and absf(y - feet) < 0.2):
+			return session.structures[k]["kind"]
+	return ""
+
+
 ## True when a walker with feet at height `feet` would be inside a wall, or under a low ceiling.
 func wall_at(x: float, z: float, feet: float) -> bool:
 	var c: Vector2i = Vector2i(floori(x), floori(z))

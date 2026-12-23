@@ -199,7 +199,7 @@ func _feature_checks(world: Node3D) -> void:
 	var lb := b.get_meta("lamp_material") as StandardMaterial3D
 	_ok("state.lamp_per_instance", la != lb and la.emission.g > 0.8 and lb.emission.r > 0.9 and lb.emission.g < 0.3, "running %s stalled %s" % [la.emission, lb.emission])
 	mv.set_state(a, "off")
-	_ok("state.off_dark", la.emission_energy_multiplier == 0.0)
+	_ok("state.off_dark", (a.get_meta("lamp_material") as StandardMaterial3D).emission_energy_multiplier == 0.0)
 	mv.set_connections(a, true, false)
 	var rin := a.get_node("PortIn/Ring") as MeshInstance3D
 	var rout := a.get_node("PortOut/Ring") as MeshInstance3D

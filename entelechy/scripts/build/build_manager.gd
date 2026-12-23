@@ -175,6 +175,7 @@ func _spawn_part(key: Vector3i) -> void:
 	model.position = Vector3(key.x + 0.5, float(st["y"]), key.y + 0.5)
 	model.rotation.y = -int(st["rot"]) * PI * 0.5
 	add_child(model)
+	models.pack(model)
 	if st.get("open", false):
 		models.set_open(model, true)
 	if BuildingDB.STRUCTURES[st["kind"]]["slot"] == "step":
@@ -283,6 +284,7 @@ func _spawn(cell: Vector2i) -> void:
 	model.rotation.y = -int(b["rot"]) * PI * 0.5
 	add_child(model)
 	_add_footing(model)
+	models.pack(model)
 	models.configure(model, b)
 	nodes[cell] = model
 

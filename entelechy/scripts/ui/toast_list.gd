@@ -17,11 +17,20 @@ func _init() -> void:
 
 
 func push(text: String, level: int) -> void:
+	var last: Label = get_child(-1) as Label if get_child_count() > 0 else null
+	if last != null and last.get_meta("text") == text: # the same again: count instead of stacking
+		last.set_meta("times", int(last.get_meta("times")) + 1)
+		last.text = "%s  x%d" % [text, last.get_meta("times")]
+		_times[-1] = _clock + SECONDS
+		_fit(last)
+		return
 	var color: Color = UiKit.GOOD if level == 1 else (UiKit.BAD if level == 2 else UiKit.TEXT)
 	var l: Label = UiKit.label(text, 16, color)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	l.size_flags_horizontal = Control.SIZE_SHRINK_END
 	l.add_theme_stylebox_override("normal", UiKit.box(UiKit.SHADE, Color(0, 0, 0, 0), 3, 6))
+	l.set_meta("text", text)
+	l.set_meta("times", 1)
 	add_child(l)
 	_times.append(_clock + SECONDS)
 	while get_child_count() > MAX_COUNT:

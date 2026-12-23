@@ -90,7 +90,10 @@ func _game_tab() -> void:
 	_number(t, "Field of view", "fov", 1.0, "%d")
 	_toggle(t, "Camera motion while walking (turn off for reduced motion)", "camera_motion")
 	_number(t, "Volume", "volume_master", 0.05, "%.2f")
-	_number(t, "Wind and birds", "volume_ambience", 0.05, "%.2f")
+	_number(t, "Wind, birds and water", "volume_ambience", 0.05, "%.2f")
+	_number(t, "Machines", "volume_machines", 0.05, "%.2f")
+	_number(t, "Steps and tools", "volume_effects", 0.05, "%.2f")
+	_number(t, "Interface", "volume_interface", 0.05, "%.2f")
 
 
 func _controls_tab() -> void:

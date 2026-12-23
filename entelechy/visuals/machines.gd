@@ -83,6 +83,9 @@ const STATES: Dictionary = {
 var _base: String
 var _materials: Dictionary = {}
 var _merged: Dictionary = {} # id -> Mesh
+var _packed: Dictionary = {} # kind -> Array of meshes, one per moving part
+var _lamps: Dictionary = {} # state -> material, shared so that the renderer can batch the lamps
+var _ring: TorusMesh = TorusMesh.new()
 var _ghost_ok: StandardMaterial3D
 var _ghost_bad: StandardMaterial3D
 var _ring_on: StandardMaterial3D
@@ -91,6 +94,10 @@ var _ring_off: StandardMaterial3D
 
 func _init() -> void:
 	_base = (get_script() as Script).resource_path.get_base_dir()
+	_ring.inner_radius = 0.074
+	_ring.outer_radius = 0.081
+	_ring.rings = 24
+	_ring.ring_segments = 6
 	_ghost_ok = _flat(Color(0.35, 0.78, 1.0, 0.42))
 	_ghost_bad = _flat(Color(1.0, 0.32, 0.25, 0.42))
 	_ring_on = _enamel(Color(0.10, 0.36, 0.14))
@@ -129,6 +136,7 @@ func make(kind: String) -> Node3D:
 	root.name = "Machine_" + k
 	var body := root.get_child(0) as Node3D
 	var pivots: Array[Node3D] = []
+	var moves: Array = [] # the same as plain numbers, for animate()
 	var groups: Dictionary = SPIN.get(k, {})
 	for g: String in groups:
 		var spin := body.get_node_or_null(g) as Node3D
@@ -149,8 +157,11 @@ func make(kind: String) -> Node3D:
 		spin.owner = root
 		spin.position -= pivot.position  # same world pose, now relative to the pivot
 		pivots.append(pivot)
+		moves.append([pivot, pivot.get_meta("spin_ratio"), pivot.get_meta("spin_in"),
+			{"x": Vector3.RIGHT, "y": Vector3.UP, "z": Vector3.BACK}[pivot.get_meta("spin_axis")]])
 	root.set_meta("machine_kind", k)
 	root.set_meta("spin_pivots", pivots)
+	root.set_meta("moves", moves)
 	_apply_materials(root)
 	if LEVERS.has(k):
 		var lever := body.get_node("Lever") as Node3D
@@ -201,15 +212,10 @@ func configure(model: Node3D, b: Dictionary) -> void:
 
 ## Absolute pose: angle = output shaft angle, angle_in = input half (radians, signed).
 func animate(model: Node3D, angle: float, angle_in: float = NAN) -> void:
-	if model == null or not model.has_meta("spin_pivots"):
+	if model == null or not model.has_meta("moves"):
 		return
-	for p: Node3D in model.get_meta("spin_pivots"):
-		var r: float = p.get_meta("spin_ratio", 1.0)
-		var a: float = wrapf(r * (angle_in if p.get_meta("spin_in") and not is_nan(angle_in) else angle), -PI, PI)
-		match p.get_meta("spin_axis"):
-			"x": p.rotation = Vector3(a, 0.0, 0.0)
-			"y": p.rotation = Vector3(0.0, a, 0.0)
-			"z": p.rotation = Vector3(0.0, 0.0, a)
+	for m: Array in model.get_meta("moves"):
+		(m[0] as Node3D).rotation = (m[3] as Vector3) * wrapf(m[1] * (angle_in if m[2] and not is_nan(angle_in) else angle), -PI, PI)
 	if model.has_meta("rock"):
 		var r: Array = ROCKS[model.get_meta("machine_kind")]
 		var t: float = fposmod(angle * float(r[2]) / TAU, 1.0)
@@ -273,10 +279,13 @@ func item_mesh(id: String) -> Mesh:
 
 
 func _merge(root: Node3D) -> ArrayMesh:
+	return _join(_meshes(root).filter(func(mi: MeshInstance3D) -> bool: return mi.name != "Ring"), root)
+
+
+## Joins meshes into one with a surface per material and its own levels of detail.
+func _join(list: Array, root: Node3D) -> ArrayMesh:
 	var by_material: Dictionary = {}
-	for mi in _meshes(root):
-		if mi.name == "Ring":
-			continue
+	for mi: MeshInstance3D in list:
 		var at := Transform3D.IDENTITY
 		var n: Node = mi
 		while n != null and n != root:
@@ -288,22 +297,57 @@ func _merge(root: Node3D) -> ArrayMesh:
 				by_material[m] = SurfaceTool.new()
 				(by_material[m] as SurfaceTool).begin(Mesh.PRIMITIVE_TRIANGLES)
 			(by_material[m] as SurfaceTool).append_from(mi.mesh, i, at)
-	var out := ArrayMesh.new()
+	var out := ImporterMesh.new()
 	for m: Material in by_material:
-		(by_material[m] as SurfaceTool).commit(out)
-		out.surface_set_material(out.get_surface_count() - 1, m)
-	return out
+		out.add_surface(Mesh.PRIMITIVE_TRIANGLES, (by_material[m] as SurfaceTool).commit_to_arrays(), [], {}, m)
+	out.generate_lods(60.0, 25.0, [])
+	return out.get_mesh()
+
+
+## Replaces the many small meshes of a placed model by one per moving part: far fewer draw calls.
+func pack(model: Node3D) -> void:
+	var kind: String = model.get_meta("machine_kind")
+	var anchors: Array = [model] + (model.get_meta("spin_pivots", []) as Array)
+	for extra: String in ["hinge", "rock", "door"]:
+		if model.has_meta(extra):
+			anchors.append(model.get_meta(extra))
+	var lamp: Variant = model.get_meta("lamp") if model.has_meta("lamp") else null
+	var of: Dictionary = {}
+	for mi in _meshes(model):
+		if mi.name == "Ring" or mi == lamp:
+			continue
+		var n: Node = mi
+		while not anchors.has(n):
+			n = n.get_parent()
+		(of.get_or_add(n, []) as Array).append(mi)
+	if not _packed.has(kind):
+		_packed[kind] = anchors.map(func(a: Node3D) -> Mesh: return _join(of[a], a) if of.has(a) else null)
+	for i in anchors.size():
+		for mi: MeshInstance3D in of.get(anchors[i], []):
+			if mi.get_child_count() == 0: # some models hang parts below a mesh
+				mi.free()
+			else:
+				mi.mesh = null
+		if _packed[kind][i] != null:
+			var whole := MeshInstance3D.new()
+			whole.name = "Whole"
+			whole.mesh = _packed[kind][i]
+			(anchors[i] as Node3D).add_child(whole)
 
 
 ## Status lamp: running | idle | stalled | invalid | off.
 func set_state(model: Node3D, state: String) -> void:
-	if not model.has_meta("lamp_material"):
+	if not model.has_meta("lamp"):
 		return
-	var lamp_mat := model.get_meta("lamp_material") as StandardMaterial3D
-	var s: Array = STATES.get(state, STATES["off"])
-	lamp_mat.emission = s[0]
-	lamp_mat.emission_energy_multiplier = s[1]
-	lamp_mat.albedo_color = (s[0] as Color).lerp(Color(0.15, 0.15, 0.13), 0.55 if s[1] > 0.0 else 1.0)
+	if not _lamps.has(state):
+		var m := material("ent_lamp").duplicate() as StandardMaterial3D
+		var s: Array = STATES.get(state, STATES["off"])
+		m.emission = s[0]
+		m.emission_energy_multiplier = s[1]
+		m.albedo_color = (s[0] as Color).lerp(Color(0.15, 0.15, 0.13), 0.55 if s[1] > 0.0 else 1.0)
+		_lamps[state] = m
+	(model.get_meta("lamp") as MeshInstance3D).set_surface_override_material(0, _lamps[state])
+	model.set_meta("lamp_material", _lamps[state])
 	model.set_meta("machine_state", state)
 
 
@@ -348,7 +392,6 @@ func material(mat_name: String) -> StandardMaterial3D:
 
 
 func _apply_materials(root: Node3D) -> void:
-	var lamp: StandardMaterial3D = null
 	for mi in _meshes(root):
 		for i in mi.mesh.get_surface_count():
 			var src := mi.mesh.surface_get_material(i)
@@ -358,12 +401,8 @@ func _apply_materials(root: Node3D) -> void:
 				push_warning("machines: unknown surface material '%s' on %s" % [n, mi.name])
 				continue
 			if n == "ent_lamp":
-				if lamp == null:
-					lamp = m.duplicate() as StandardMaterial3D
-				m = lamp
+				root.set_meta("lamp", mi)
 			mi.set_surface_override_material(i, m)
-	if lamp:
-		root.set_meta("lamp_material", lamp)
 
 
 func _add_port(root: Node3D, port_name: String, x: float) -> void:
@@ -373,12 +412,7 @@ func _add_port(root: Node3D, port_name: String, x: float) -> void:
 	mk.gizmo_extents = 0.1
 	var ring := MeshInstance3D.new()
 	ring.name = "Ring"
-	var t := TorusMesh.new()
-	t.inner_radius = 0.074
-	t.outer_radius = 0.081
-	t.rings = 48
-	t.ring_segments = 8
-	ring.mesh = t
+	ring.mesh = _ring
 	ring.rotation = Vector3(0.0, 0.0, PI * 0.5)
 	ring.position = Vector3(-0.0125 * signf(x), 0.0, 0.0)
 	ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF

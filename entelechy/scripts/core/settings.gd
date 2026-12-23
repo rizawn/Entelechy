@@ -58,6 +58,9 @@ const SCHEMA: Dictionary = {
 	"atmosphere": ["graphics", 0, 2],
 	"volume_master": ["audio", 0.0, 1.0],
 	"volume_ambience": ["audio", 0.0, 1.0],
+	"volume_machines": ["audio", 0.0, 1.0],
+	"volume_effects": ["audio", 0.0, 1.0],
+	"volume_interface": ["audio", 0.0, 1.0],
 	"show_fps": ["ui", null, null],
 	"show_goals": ["ui", null, null],
 	"ui_scale": ["ui", UI_SCALE_MIN, UI_SCALE_MAX],
@@ -93,6 +96,9 @@ static var reflections: int = 1
 static var atmosphere: int = 1 # plain fog, + aerial perspective, + volumetric
 static var volume_master: float = 0.8
 static var volume_ambience: float = 0.6
+static var volume_machines: float = 1.0
+static var volume_effects: float = 1.0
+static var volume_interface: float = 0.5
 static var show_fps: bool = false
 static var show_goals: bool = true
 static var ui_scale: float = 1.0
@@ -186,6 +192,11 @@ static func apply(window: Window) -> void:
 		return
 	window.content_scale_factor = ui_scale
 	AudioServer.set_bus_volume_db(0, linear_to_db(maxf(volume_master, 0.0001)))
+	for bus: String in ["Machines", "Effects", "Interface"]:
+		if AudioServer.get_bus_index(bus) < 0:
+			AudioServer.add_bus()
+			AudioServer.set_bus_name(AudioServer.bus_count - 1, bus)
+		AudioServer.set_bus_volume_db(AudioServer.get_bus_index(bus), linear_to_db(maxf(value("volume_" + bus.to_lower()), 0.0001)))
 	Engine.max_fps = fps_limit
 	if DisplayServer.get_name() == "headless":
 		return

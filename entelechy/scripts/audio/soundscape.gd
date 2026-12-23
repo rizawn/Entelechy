@@ -57,6 +57,7 @@ func _flat(file: String, db: float) -> void:
 	var p: AudioStreamPlayer = AudioStreamPlayer.new()
 	p.stream = load(DIR % file)
 	p.volume_db = db
+	p.bus = &"Effects"
 	p.pitch_scale = randf_range(0.93, 1.07)
 	p.finished.connect(p.queue_free)
 	add_child(p)
@@ -73,6 +74,7 @@ func _at(file: String, pos: Vector3, db: float, delay: float = 0.0) -> void:
 	p.volume_db = db
 	p.unit_size = 6.0
 	p.max_distance = 120.0
+	p.bus = &"Effects"
 	p.pitch_scale = randf_range(0.94, 1.06)
 	p.finished.connect(p.queue_free)
 	add_child(p)
@@ -88,9 +90,13 @@ func _contact(what: String, pos: Vector3) -> void:
 
 func _step() -> void:
 	var p: Vector3 = world.rig.fp_pos
+	var under: String = world.build.rules.floor_kind(p.x, p.z, p.y)
+	if under != "" and not under.contains("stone") and under != "foundation": # boards
+		_flat("tap_%d" % (randi() % 3), -18.0 if world.rig.crouching else -12.0)
+		return
 	var ground: String = "grass"
 	var w: Color = world.gen.ground_weights(p.x, p.z, p.y) # litter, dry grass, soil, rock
-	if w.a > 0.5:
+	if w.a > 0.5 or under != "":
 		ground = "stone"
 	elif w.r > 0.5 or w.b > 0.4:
 		ground = "dirt"
@@ -140,6 +146,7 @@ func _machines() -> void:
 			var p: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
 			p.stream = _looped(LOOPS.get(kind, "shaft_loop"))
 			p.volume_db = -5.0 if BuildingDB.is_station(kind) else -11.0
+			p.bus = &"Machines"
 			p.unit_size = 3.0
 			p.max_distance = MACHINE_RANGE + 4.0
 			add_child(p)
