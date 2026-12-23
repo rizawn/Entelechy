@@ -150,7 +150,7 @@ func _recipe(id: String) -> Control:
 		where += ", with a %s" % ItemDB.item_name(r["needs"]).to_lower()
 	if r.has("heat"):
 		where += "   %.0f kJ of heat, %.1f a minute in a hot fire" % [float(r["heat"]) / 1000.0, RecipeDB.rate(id, 0.0)]
-	elif not RecipeDB.by_hand(id):
+	elif r.has("load"):
 		where += "   %.0f N·m, %.1f a minute at 60 rpm" % [r["load"], RecipeDB.rate(id, 60.0)]
 	vb.add_child(UiKit.label(where if open else "%s   opens at stage %d" % [where, RecipeDB.stage(id)], 13, UiKit.TEXT if open else UiKit.WARN))
 	var row: HBoxContainer = HBoxContainer.new()

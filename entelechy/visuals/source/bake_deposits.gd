@@ -5,7 +5,9 @@ extends SceneTree
 const OUT: String = "res://visuals/models/nature/%s.res"
 ## kind -> [material of the lumps, material of the ground between them, lumps, their size]
 const LOOKS: Dictionary = {"coal": ["ent_coal", "ent_coal", 9, 0.30], "iron_ore": ["ent_iron_ore", "ent_gravel", 8, 0.32],
-	"copper_ore": ["ent_copper_ore", "ent_gravel", 8, 0.32], "clay": ["ent_clay", "ent_clay", 5, 0.26], "sand": ["ent_sand", "ent_sand", 0, 0.0]}
+	"copper_ore": ["ent_copper_ore", "ent_gravel", 8, 0.32], "clay": ["ent_clay", "ent_clay", 5, 0.26], "sand": ["ent_sand", "ent_sand", 0, 0.0],
+	"limestone": ["ent_limestone", "ent_limestone", 8, 0.36], "gravel_patch": ["ent_gravel", "ent_gravel", 14, 0.13], "tin_ore": ["ent_tin_ore", "ent_gravel", 9, 0.26],
+	"silica": ["ent_silica", "ent_silica", 0, 0.0], "fireclay": ["ent_firebrick", "ent_firebrick", 5, 0.26]}
 
 
 func _initialize() -> void:
@@ -26,7 +28,7 @@ func _patch(kind: String) -> void:
 	var noise: FastNoiseLite = FastNoiseLite.new()
 	noise.seed = rng.randi() % 9999
 	noise.frequency = 0.9
-	var top: float = 0.26 if kind in ["sand", "clay"] else 0.07
+	var top: float = 0.26 if kind in ["sand", "clay", "silica", "fireclay"] else 0.07
 	var ground: SurfaceTool = SurfaceTool.new()
 	ground.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var rings: int = 10

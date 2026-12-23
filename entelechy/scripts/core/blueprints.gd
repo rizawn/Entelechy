@@ -35,7 +35,7 @@ static func capture(s: GameSession, a: Vector2i, b: Vector2i, name_: String) -> 
 		for prop: String in KEEP:
 			if m.has(prop):
 				p[prop] = m[prop].duplicate() if m[prop] is Array else m[prop]
-		if s.crushers.has(cell) and m["kind"] != "drill":
+		if s.crushers.has(cell) and not BuildingDB.digs(m["kind"]):
 			p["recipe"] = s.crushers[cell]["recipe"]
 		at[cell] = pieces.size()
 		pieces.append(p)
@@ -99,6 +99,12 @@ static func trial(build: BuildManager, plan: Dictionary, at: Vector2i) -> Dictio
 			var p: Dictionary = pieces[n]
 			var cell: Vector2i = cell_of(p, at)
 			var part: bool = BuildingDB.is_structure(p["kind"])
+			var stands: Dictionary = s.structures.get(BuildParts.key_of(p["kind"], cell, p["rot"], p["level"]), {}) if part else {}
+			if stands.get("kind") == p["kind"]: # cast before, or built by hand
+				heights[n] = float(stands["y"])
+				left.erase(n)
+				moved = true
+				continue
 			var r: Dictionary = build.where.part(p["kind"], cell, p["rot"], p["level"], true) if part else build.where.machine(p["kind"], cell, p["rot"], true)
 			if not r["ok"]:
 				reason = "%s: %s" % [BuildingDB.display_name(p["kind"]), r["reason"]]
@@ -151,6 +157,10 @@ static func build_all(build: BuildManager, plan: Dictionary, at: Vector2i) -> Di
 	if not need.is_empty():
 		return {"ok": false, "reason": "Missing %s" % ItemDB.cost_text(need)}
 	var t: Dictionary = trial(build, plan, at)
+	if not s.is_creative(): # concrete is not carried around: it is marked, cast, and the rest built on it
+		var cast: Dictionary = Concrete.from_plan(build, plan, at)
+		if int(cast["marked"]) > 0:
+			return {"ok": false, "reason": "Marked %d concrete site%s of this plan. Cast them, then place the plan here again for the rest." % [cast["marked"], "" if cast["marked"] == 1 else "s"]}
 	if not t["ok"]:
 		return t
 	var built: Array = []
@@ -204,7 +214,7 @@ static func missing(s: GameSession, plan: Dictionary) -> Dictionary:
 	var out: Dictionary = {}
 	var need: Dictionary = cost(plan) if not s.is_creative() else {}
 	for id: String in need:
-		if s.inventory.count(id) < int(need[id]):
+		if s.inventory.count(id) < int(need[id]) and not Concrete.is_cast(id): # cast on the spot, see build_all
 			out[id] = int(need[id]) - s.inventory.count(id)
 	return out
 
@@ -270,7 +280,7 @@ static func _read_settings(e: Dictionary, p: Dictionary, count: int) -> bool:
 		p["recipe"] = String(e["recipe"])
 	if e.has("belt"):
 		p["belt"] = GameSession._int_in(e["belt"], 0, count - 1)
-		if p["belt"] == null or p["kind"] != "pulley":
+		if p["belt"] == null or BuildingDB.like(p["kind"]) != "pulley":
 			return false
 	if e.has("links"):
 		if typeof(e["links"]) != TYPE_ARRAY or (e["links"] as Array).size() > 8:

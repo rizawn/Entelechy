@@ -23,7 +23,7 @@ func operate(cell: Vector2i, kind: String) -> void:
 	if BuildingDB.is_crate(kind):
 		i.crate_opened.emit(cell)
 		return
-	match kind:
+	match BuildingDB.like(kind):
 		"clutch":
 			var closed: bool = not b.get("on", true)
 			if absf(i.sim.rpm_of(cell)) > 1.0 or absf(float(i.sim.readings(cell).get("rpm_in", 0.0))) > 1.0:
@@ -139,7 +139,7 @@ func prompt(cell: Vector2i, kind: String) -> String:
 		return "%s   (%s)" % ["[LMB] Feed %s   [T] open" % ItemDB.cost_text(need) if can else "[LMB] Open", BuildingDB.display_name(kind)]
 	if BuildingDB.is_crate(kind):
 		return "[LMB] Open the %s" % BuildingDB.display_name(kind).to_lower()
-	match kind:
+	match BuildingDB.like(kind):
 		"crank":
 			return "Hold [LMB / F] to turn the crank"
 		"hand_water_pump":

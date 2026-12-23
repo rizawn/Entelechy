@@ -10,7 +10,10 @@ extends RefCounted
 const TICKS: int = 6
 const FULL: int = 1000
 const GAP: int = 250
-const CAPACITY: Dictionary = {"hopper": 1, "chute": 4, "conveyor": 4, "conveyor_corner": 4, "inclined_conveyor": 10, "splitter": 1, "merger": 1, "sorter": 1}
+const CAPACITY: Dictionary = {"hopper": 1, "chute": 4, "conveyor": 4, "conveyor_corner": 4, "inclined_conveyor": 10, "splitter": 1, "merger": 1, "sorter": 1, "fast_conveyor": 4, "fast_corner": 4}
+
+## Position units per turn and tenth of a second * 60 where it is not 100.
+const SPEEDS: Dictionary = {"inclined_conveyor": 33.0, "fast_conveyor": 200.0, "fast_corner": 200.0}
 
 var session: GameSession = null
 var arms: Arms = null
@@ -63,7 +66,7 @@ func _speed(c: Vector2i, b: Dictionary, speed_fn: Callable) -> int:
 	var rpm: float = float(speed_fn.call(c))
 	if rpm < 5.0:
 		return 0
-	return clampi(int(rpm / 60.0 * (100.0 if b["kind"] != "inclined_conveyor" else 33.0)), 0, gap_of(b))
+	return clampi(int(rpm / 60.0 * (100.0 if not SPEEDS.has(b["kind"]) else SPEEDS[b["kind"]])), 0, gap_of(b))
 
 
 func chutes_before(c: Vector2i, b: Dictionary) -> int:
@@ -135,7 +138,7 @@ func store_of(cell: Vector2i) -> Variant:
 	var b: Dictionary = session.buildings[c]
 	if BuildingDB.is_station(b["kind"]):
 		return session.crusher_entry(c)["out"]
-	return crate_items(b) if BuildingDB.is_crate(b["kind"]) else b.get("tray") if b["kind"] in ["boiler", "tree_tap"] else null
+	return crate_items(b) if BuildingDB.is_crate(b["kind"]) else b.get("tray") if BuildingDB.like(b["kind"]) in ["boiler", "tree_tap"] else null
 
 
 ## A machine pushes its products into a mover or crate on its output side.
@@ -143,9 +146,9 @@ func _eject(c: Vector2i) -> void:
 	var made: Dictionary = session.crushers[c]["out"]
 	if made.is_empty():
 		return
-	var ahead: Vector2i = c + BuildingDB.dir_of(session.buildings[c]["rot"])
+	var ahead: Vector2i = BuildingDB.ahead_of(c, session.buildings[c])
 	ahead = session.covers.get(ahead, ahead)
-	if not session.buildings.has(ahead) or session.buildings[ahead]["kind"] == "hopper":
+	if session.buildings.get(ahead, {}).get("kind") == "hopper":
 		return
 	for id: String in made.keys():
 		if give(ahead, id, c):
@@ -170,7 +173,7 @@ static func crate_total(b: Dictionary) -> int:
 ## How many more of `id` a crate takes from movers (its own limit) or by hand (its size).
 static func crate_room(b: Dictionary, id: String, by_hand: bool = false) -> int:
 	var size: int = BuildingDB.CRATES[b["kind"]]
-	if b["kind"] == "bin" and not crate_items(b).is_empty() and not crate_items(b).has(id):
+	if BuildingDB.like(b["kind"]) == "bin" and not crate_items(b).is_empty() and not crate_items(b).has(id):
 		return 0
 	return maxi((size if by_hand else mini(size, int(b.get("limit", size)))) - crate_total(b), 0)
 
@@ -196,6 +199,8 @@ static func hand_over(s: GameSession, b: Dictionary, id: String, amount: int) ->
 func accepts(cell: Vector2i, id: String, from: Vector2i, now: bool, seen: Dictionary = {}) -> bool:
 	cell = session.covers.get(cell, cell)
 	if not session.buildings.has(cell):
+		if id == "wet_concrete" and Concrete.pour_at(session, cell, 0) > 0:
+			return true
 		return not seen.is_empty() # the open end of a mover still carries things; bare ground takes nothing
 	if seen.has(cell):
 		return false
@@ -206,7 +211,7 @@ func accepts(cell: Vector2i, id: String, from: Vector2i, now: bool, seen: Dictio
 		var e: Dictionary = session.crusher_entry(cell)
 		if Processing.takes(e, id):
 			return not now or int(e["in"].get(id, 0)) < BuildingDB.FEED_MAX
-	if BuildingDB.INFO[b["kind"]].has("fire") and BuildingDB.FUELS.has(id):
+	if BuildingDB.INFO[b["kind"]].has("fire") and burns(b["kind"], id):
 		return not now or fuel_count(b) < BuildingDB.FUEL_MAX
 	if not BuildingDB.MOVERS.has(b["kind"]): # a pipe or shaft in the way is an open end as well
 		return not seen.is_empty() and not BuildingDB.is_station(b["kind"]) and not BuildingDB.INFO[b["kind"]].has("fire")
@@ -223,7 +228,7 @@ func accepts(cell: Vector2i, id: String, from: Vector2i, now: bool, seen: Dictio
 func give(cell: Vector2i, id: String, from: Vector2i) -> bool:
 	cell = session.covers.get(cell, cell)
 	if not session.buildings.has(cell):
-		return false
+		return id == "wet_concrete" and Concrete.pour_at(session, cell, 1) > 0
 	var b: Dictionary = session.buildings[cell]
 	if BuildingDB.is_crate(b["kind"]):
 		if crate_room(b, id) <= 0:
@@ -281,7 +286,7 @@ static func contents(s: GameSession, cell: Vector2i) -> Dictionary:
 		for id: String in b.get(box, {}):
 			out[id] = int(out.get(id, 0)) + int(b[box][id])
 	if b.has("held"):
-		out[b["held"]] = int(out.get(b["held"], 0)) + 1
+		out[b["held"]] = int(out.get(b["held"], 0)) + int(b.get("grip", 1))
 	for id: String in b.get("gears", []):
 		out[id] = int(out.get(id, 0)) + 1
 	if b.get("fit", false):
@@ -302,9 +307,14 @@ static func fuel_count(b: Dictionary) -> int:
 	return n
 
 
+## A firebox takes this as fuel.
+static func burns(kind: String, id: String) -> bool:
+	return BuildingDB.FUELS.has(id) and (BuildingDB.INFO[kind].get("burns", [id]) as Array).has(id)
+
+
 ## Puts fuel into a firebox. Returns how many pieces went in.
 static func stoke(b: Dictionary, id: String, amount: int) -> int:
-	var n: int = mini(amount, BuildingDB.FUEL_MAX - fuel_count(b)) if BuildingDB.FUELS.has(id) else 0
+	var n: int = mini(amount, BuildingDB.FUEL_MAX - fuel_count(b)) if burns(b["kind"], id) else 0
 	if n > 0:
 		Processing._change(b.get_or_add("coals", {}), id, n)
 	return maxi(n, 0)

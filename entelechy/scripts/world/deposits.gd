@@ -2,12 +2,16 @@ class_name Deposits
 extends RefCounted
 ## Open patches of coal, iron, copper, clay and sand, and groves of latex trees. They are an
 ## overlay on the terrain recipe: the older resources keep their order and ids, deposits are
-## numbered from FIRST on. Worlds from before v0.3.6 get none where the player already was.
+## numbered from FIRST on. Worlds from before v0.3.6 get none where the player already was. The
+## patches of Era II are a second layer with numbers of its own, for worlds from before v0.4.0 likewise.
 
-const VERSION: int = 1
+const VERSION: int = 2
 const FIRST: int = 1000
 const KINDS: PackedStringArray = ["coal", "iron_ore", "copper_ore", "clay", "sand", "latex_tree"]
-const PATCHES: PackedStringArray = ["coal", "iron_ore", "copper_ore", "clay", "sand"]
+const FIRST_2: int = 2000
+const KINDS_2: PackedStringArray = ["limestone", "gravel_patch", "tin_ore", "silica", "fireclay"]
+const HOME_2: int = 3
+const PATCHES: PackedStringArray = ["coal", "iron_ore", "copper_ore", "clay", "sand", "limestone", "gravel_patch", "tin_ore", "silica", "fireclay"]
 const CHANCE: float = 0.14 # of a patch, per chunk
 const PIECES: int = 5
 const SPREAD: float = 4.5
@@ -33,14 +37,40 @@ static func kind_of(gen: WorldGen, c: Vector2i) -> String:
 	return KINDS[(h >> 20) % KINDS.size()] if (h >> 8) % 1000 < CHANCE * 1000.0 else ""
 
 
+## The same for the second layer.
+static func kind_2_of(gen: WorldGen, c: Vector2i) -> String:
+	var ring: int = maxi(absi(c.x), absi(c.y))
+	if gen.no_deposits_2.has(c) or ring < HOME_2:
+		return ""
+	if ring == HOME_2: # twenty-four chunks, every kind three times
+		var n: int = 0
+		for z in range(-HOME_2, HOME_2 + 1):
+			for x in range(-HOME_2, HOME_2 + 1):
+				if Vector2i(x, z) == c:
+					n = (n * 7 + gen.world_seed) % 24
+					return KINDS_2[n % KINDS_2.size()] if n < 15 else ""
+				if maxi(absi(x), absi(z)) == HOME_2:
+					n += 1
+	var h: int = gen.chunk_seed(c) ^ 0x3C6EF372FE94
+	return KINDS_2[(h >> 20) % KINDS_2.size()] if (h >> 8) % 1000 < CHANCE * 1000.0 else ""
+
+
 ## Entries like those of WorldGen.chunk_resources; `placed` are the spots already taken.
 static func of_chunk(gen: WorldGen, c: Vector2i, placed: Array[Vector2]) -> Array[Dictionary]:
+	var out: Array[Dictionary] = _patch(gen, c, placed, kind_of(gen, c), FIRST, 0x2545F491)
+	var taken: Array[Vector2] = placed.duplicate()
+	for r: Dictionary in out:
+		taken.append(Vector2(r["pos"].x, r["pos"].z))
+	out.append_array(_patch(gen, c, taken, kind_2_of(gen, c), FIRST_2, 0x6A09E667))
+	return out
+
+
+static func _patch(gen: WorldGen, c: Vector2i, placed: Array[Vector2], kind: String, first: int, salt: int) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
-	var kind: String = kind_of(gen, c)
 	if kind == "":
 		return out
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
-	rng.seed = gen.chunk_seed(c) ^ 0x2545F491
+	rng.seed = gen.chunk_seed(c) ^ salt
 	var origin: Vector2 = WorldGen.chunk_origin(c)
 	var best: Array[Vector2] = []
 	for _try in 8: # the spot where most of the patch finds room
@@ -55,14 +85,14 @@ static func of_chunk(gen: WorldGen, c: Vector2i, placed: Array[Vector2]) -> Arra
 		if spots.size() > best.size():
 			best = spots
 	for i in best.size():
-		out.append({"id": GameSession.resource_id(c, FIRST + i), "kind": kind, "index": FIRST + i,
+		out.append({"id": GameSession.resource_id(c, first + i), "kind": kind, "index": first + i,
 			"pos": Vector3(best[i].x, gen.height(best[i].x, best[i].y), best[i].y),
 			"scale": rng.randf_range(0.9, 1.2), "yaw": rng.randf_range(0.0, TAU)})
 	return out
 
 
 static func _fits(gen: WorldGen, kind: String, p: Vector2) -> bool:
-	var y: float = gen.height(p.x, p.y)
+	var y: float = gen.raw(p.x, p.y)
 	return gen.normal(p.x, p.y).y > 0.86 and y > gen.water_level() + 0.6 and (y < WorldGen.TREE_LINE or kind != "latex_tree")
 
 

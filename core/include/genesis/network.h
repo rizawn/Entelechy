@@ -76,7 +76,10 @@ typedef enum mech_source_kind {
     MECH_SOURCE_WHEEL = 2, /* input: signed water speed across the axle, m/s */
     MECH_SOURCE_STEAM_CRANK = 3,  /* input 0..1; 200 W at best */
     MECH_SOURCE_STEAM_ENGINE = 4, /* input 0..1; 480 W at best */
-    MECH_SOURCE_MOTOR = 5         /* input 0..1; 45 W at best  */
+    MECH_SOURCE_MOTOR = 5,        /* input 0..1; 45 W at best  */
+    MECH_SOURCE_INDUSTRIAL_ENGINE = 6, /* input 0..1; 2400 W at 120 rpm */
+    MECH_SOURCE_TURBINE = 7,           /* input 0..1; 4500 W at 300 rpm */
+    MECH_SOURCE_INDUSTRIAL_MOTOR = 8   /* input 0..1; 750 W at 150 rpm */
 } mech_source_kind;
 
 typedef struct mech_node_def {

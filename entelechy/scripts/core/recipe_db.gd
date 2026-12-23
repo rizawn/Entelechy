@@ -10,15 +10,18 @@ extends RefCounted
 ##   grid   rows of the crafting grid, with key {letter: item}; without it the order is free
 ##   heat   joules of fire one run takes, for kilns and furnaces instead of load and work
 ##   vein   resource kind that has to lie under the machine
+##   litres water one run takes out of the machine's own tank
 ## The first recipe that makes an item carries the item's own id.
 
 const HAND: String = "hand"
+const SITE: String = "site" # poured in formwork, see Concrete
 const BENCH: String = "workbench"
 ## The native core: revolutions per standard piece, and the speed below which nothing is worked.
 const REVS: float = 4.0
 const MIN_RPM: float = 5.0
 
-const RECIPES: Dictionary = {
+static var RECIPES: Dictionary = _all()
+const BRIDGE: Dictionary = {
 	# ---- by hand
 	"peg": {"in": {"branch": 1}, "out": {"peg": 4}, "at": HAND},
 	"rope": {"in": {"plant_fiber": 3}, "out": {"rope": 1}, "at": HAND},
@@ -246,6 +249,19 @@ const RECIPES: Dictionary = {
 static var _by_station: Dictionary = {}
 
 
+static func _all() -> Dictionary:
+	var out: Dictionary = BRIDGE.merged(EraTwoRecipes.RECIPES)
+	for id: String in out.keys().filter(func(r: String) -> bool: return out[r].has("vein")):
+		var r: Dictionary = out[id]
+		for kind: String in EraTwoRecipes.DIGGERS:
+			var d: Array = EraTwoRecipes.DIGGERS[kind]
+			if (d[3] as Array).is_empty() or (d[3] as Array).has(r["vein"]):
+				var item: String = (r["out"] as Dictionary).keys()[0]
+				out[id.replace("drill_", kind + "_")] = {"in": {}, "out": {item: int(r["out"][item]) * int(d[0])}, "at": kind,
+					"load": float(r["load"]) * float(d[1]), "work": maxi(1, int(int(r["work"]) * float(d[2]))), "vein": r["vein"]}
+	return out
+
+
 static func has(id: String) -> bool:
 	return RECIPES.has(id)
 
@@ -281,7 +297,7 @@ static func title(id: String) -> String:
 
 static func station_name(id: String) -> String:
 	var where: String = RECIPES[id]["at"]
-	return "By hand" if where == HAND else BuildingDB.display_name(where)
+	return "By hand" if where == HAND else "Cast on the spot, with a measuring tape" if where == SITE else BuildingDB.display_name(where)
 
 
 static func work(id: String) -> int:
@@ -291,11 +307,11 @@ static func work(id: String) -> int:
 ## Runs per minute at a shaft speed.
 static func rate(id: String, rpm: float) -> float:
 	if RECIPES[id].has("heat"):
-		return 2400.0 * 60.0 / float(RECIPES[id]["heat"]) # a hot fire works with 2400 W
+		return 2400.0 * BuildingDB.INFO[RECIPES[id]["at"]].get("scale", 1.0) * 60.0 / float(RECIPES[id]["heat"]) # a hot fire works with 2400 W for its size
 	return absf(rpm) / (REVS * work(id)) if absf(rpm) >= MIN_RPM else 0.0
 
 
 ## Stage that opens a recipe: that of its machine or of what it builds, whichever is later.
 static func stage(id: String) -> int:
-	var where: int = Quests.tier_of(RECIPES[id]["at"]) if RECIPES[id]["at"] != HAND else 1
+	var where: int = Quests.tier_of(RECIPES[id]["at"]) if not RECIPES[id]["at"] in [HAND, SITE] else 1
 	return maxi(where, Quests.tier_of(product(id)))

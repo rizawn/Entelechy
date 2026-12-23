@@ -14,10 +14,10 @@ static func check(session: GameSession, id: String, bench: bool = true) -> Dicti
 		return _no("Creative mode: everything is free, no crafting needed")
 	if not Quests.unlocked_recipe(session, id):
 		var stage: int = RecipeDB.stage(id)
-		return _no("Locked: reach %s, %s" % ["stage %d" % stage if stage <= Quests.ERA_ONE else "the bridge to steam", Quests.TIERS[stage - 1]["name"]])
+		return _no("Locked: reach %s, %s" % [Quests.place_name(stage), Quests.TIERS[stage - 1]["name"]])
 	if r["at"] == RecipeDB.BENCH and not bench:
 		return _no("Needs a workbench within reach")
-	if r.has("needs") and session.inventory.count(r["needs"]) < 1:
+	if r.has("needs") and not ItemDB.tool_or_better(r["needs"]).any(func(t: String) -> bool: return session.inventory.count(t) > 0):
 		return _no("Needs a %s in your inventory" % ItemDB.item_name(r["needs"]).to_lower())
 	if Bench.BY_HAND.has(id) and not session.stats.has("by_hand:" + id):
 		return _no("Do this once with your own hands: look at the workbench and press E")

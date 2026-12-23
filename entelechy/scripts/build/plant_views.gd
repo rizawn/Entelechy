@@ -10,19 +10,23 @@ const LIGHT_RANGE: float = 30.0
 const LIGHTS: int = 8
 const PUFFS: int = 10
 ## Where a cable or hose is tied on, in the machine's own frame. Everything else: HOOK.
-const HOOKS: Dictionary = {"power_pole": Vector3(0.05, 2.28, 0.0), "electric_lamp": Vector3(0.0, 1.92, 0.0), "wall_terminal": Vector3(0.08, 0.95, 0.0),
+static var HOOKS: Dictionary = BuildingDB.shared({"power_pole": Vector3(0.05, 2.28, 0.0), "electric_lamp": Vector3(0.0, 1.92, 0.0), "wall_terminal": Vector3(0.08, 0.95, 0.0),
 	"dc_switch": Vector3(0.06, 1.06, 0.0), "fuse_module": Vector3(0.06, 1.05, 0.0), "electric_meter": Vector3(0.0, 1.14, 0.0),
 	"small_dynamo": Vector3(0.06, 0.88, 0.0), "small_motor": Vector3(-0.10, 0.82, 0.0), "steam_converter": Vector3(-0.10, 0.93, 0.0),
-	"siphon_valve": Vector3(0.0, 0.58, -0.16), "water_tank": Vector3(0.0, 0.95, 0.0), "water_intake": Vector3(0.0, 0.55, 0.0)}
+	"siphon_valve": Vector3(0.0, 0.58, -0.16), "water_tank": Vector3(0.0, 0.95, 0.0), "water_intake": Vector3(0.0, 0.55, 0.0),
+	"utility_pole": Vector3(0.05, 2.33, 0.40), "junction_box": Vector3(0.0, 1.17, 0.0), "disconnect_switch": Vector3(0.0, 1.23, 0.0), "circuit_breaker": Vector3(0.0, 1.27, 0.0),
+	"distribution_panel": Vector3(-0.02, 1.65, 0.0), "industrial_dynamo": Vector3(0.30, 1.10, 0.0), "industrial_motor": Vector3(-0.10, 0.87, 0.0), "industrial_tank": Vector3(-0.5, 2.5, 0.5)})
 const HOOK: Vector3 = Vector3(0.0, 0.45, 0.0)
 ## item -> [material, radius, sag per metre]
-const LINES: Dictionary = {"water_hose": ["ent_rubber", 0.03, 0.05], "steam_hose": ["ent_cloth", 0.045, 0.04], "insulated_cable": ["ent_rubber", 0.012, 0.05]}
+const LINES: Dictionary = {"water_hose": ["ent_rubber", 0.03, 0.05], "steam_hose": ["ent_cloth", 0.045, 0.04], "insulated_cable": ["ent_rubber", 0.012, 0.05], "reinforced_cable": ["ent_rubber", 0.026, 0.035]}
 ## Belts and trays a machine can dock to with a lip.
-const DOCKS: PackedStringArray = ["conveyor", "conveyor_corner", "inclined_conveyor", "splitter", "merger", "sorter"]
+const DOCKS: PackedStringArray = ["conveyor", "conveyor_corner", "inclined_conveyor", "splitter", "merger", "sorter", "fast_conveyor", "fast_corner"]
 ## Where vapour leaves a machine, in its own frame.
-const VENTS: Dictionary = {"steam_crank": Vector3(-0.22, 1.45, 0.0), "steam_engine": Vector3(-0.87, 1.5, 0.0), "steam_converter": Vector3(-1.87, 1.5, 0.0),
+static var VENTS: Dictionary = BuildingDB.shared({"steam_crank": Vector3(-0.22, 1.45, 0.0), "steam_engine": Vector3(-0.87, 1.5, 0.0), "steam_converter": Vector3(-1.87, 1.5, 0.0),
 	"steam_assembler": Vector3(-0.5, 2.05, 0.5), "steam_exhaust": Vector3(0.0, 1.4, 0.0), "steam_relief": Vector3(0.0, 0.75, 0.18),
-	"boiler": Vector3(-0.16, 2.2, 0.0), "stone_furnace": Vector3(0.0, 1.65, 0.0), "brick_kiln": Vector3(0.0, 1.45, 0.0), "charcoal_kiln": Vector3(0.0, 1.0, 0.0)}
+	"boiler": Vector3(-0.16, 2.2, 0.0), "stone_furnace": Vector3(0.0, 1.65, 0.0), "brick_kiln": Vector3(0.0, 1.45, 0.0), "charcoal_kiln": Vector3(0.0, 1.0, 0.0),
+	"industrial_boiler": Vector3(-1.16, 2.9, 0.5), "industrial_engine": Vector3(-1.24, 1.85, 0.0), "steam_turbine": Vector3(-0.80, 1.35, 0.0), "industrial_kiln": Vector3(-1.15, 2.4, 0.0),
+	"industrial_furnace": Vector3(-0.5, 2.95, 0.5), "blast_furnace": Vector3(-0.5, 3.45, 0.5), "steel_furnace": Vector3(-0.2, 2.2, 0.5), "foundry": Vector3(-0.98, 2.6, 0.0), "steam_drill": Vector3(0.0, 1.65, 0.0)})
 
 var world: WorldView = null
 var _things: Array[Node] = [] # hoses and fittings of the last refresh
@@ -54,7 +58,7 @@ func refresh() -> void:
 	for c: Vector2i in all:
 		var b: Dictionary = all[c]
 		var kind: String = b["kind"]
-		if MachineMotion.PARTS.has(kind) or VENTS.has(kind) or kind in ["hand_water_pump", "fuse_module", "custom_drive"]:
+		if MachineMotion.PARTS.has(kind) or VENTS.has(kind) or BuildingDB.INFO[kind].has("watts") or BuildingDB.like(kind) in ["hand_water_pump", "fuse_module", "custom_drive", "steam_pump"]:
 			_live.append(c)
 		for l: Dictionary in b.get("links", []):
 			if all.has(l["to"]):
@@ -169,7 +173,7 @@ func _process(delta: float) -> void:
 			continue
 		var away: float = node.position.distance_to(eye)
 		var near: bool = away < RANGE and node.visible
-		if near and (look or not CALM.has(world.session.buildings[c]["kind"])):
+		if near and (look or not CALM.has(BuildingDB.like(world.session.buildings[c]["kind"]))):
 			_show(c, world.session.buildings[c], node, delta)
 		if look:
 			_breathe(c, node, near and away < LIGHT_RANGE * 1.5)
@@ -178,16 +182,35 @@ func _process(delta: float) -> void:
 
 func _show(c: Vector2i, b: Dictionary, node: Node3D, delta: float) -> void:
 	var parts: Dictionary = node.get_meta("parts")
-	match String(b["kind"]):
+	match BuildingDB.like(b["kind"]):
 		"boiler", "steam_gauge":
-			(parts["Needle"] as Node3D).rotation.z = lerpf(2.1, -2.1, PlantSim.pressure(b))
+			(parts["Needle"] as Node3D).rotation.z = lerpf(2.1, -2.1, PlantSim.pressure(b)) * (-1.0 if b["kind"] == "industrial_boiler" else 1.0) # its dial is on the other side
 		"electric_meter":
 			var net: Dictionary = world.sim.plant.current.island(c)
-			(parts["Needle"] as Node3D).rotation.x = lerpf(1.4, -1.4, clampf(float(net["given"]) / PilotCurrent.DYNAMO_W, 0.0, 1.0))
+			(parts["Needle"] as Node3D).rotation.x = lerpf(1.4, -1.4, clampf(float(net["given"]) / (PilotCurrent.DYNAMO_W if b["kind"] == "electric_meter" else 2400.0), 0.0, 1.0))
 		"water_tank":
-			(parts["Level"] as Node3D).position.y = 0.13 + 0.78 * float(b.get("water", 0.0)) / PlantSim.capacity(b, "water")
+			(parts["Level"] as Node3D).position.y = 0.13 + (0.78 if b["kind"] == "water_tank" else 2.2) * float(b.get("water", 0.0)) / PlantSim.capacity(b, "water")
 			(parts["Level"] as Node3D).visible = float(b.get("water", 0.0)) > 0.5
-		"stone_furnace", "tree_tap":
+		"thermometer":
+			var hot: int = 20
+			for d: Vector2i in BuildingDB.DIRS:
+				var n: Vector2i = world.session.covers.get(c + d, c + d)
+				if world.session.buildings.has(n) and BuildingDB.INFO[world.session.buildings[n]["kind"]].has("fire"):
+					hot = maxi(hot, PlantText.degrees(world.session.buildings[n]))
+			(parts["Needle"] as Node3D).rotation.z = lerpf(2.1, -2.1, hot / 1600.0)
+		"tachometer":
+			(parts["Needle"] as Node3D).rotation.x = lerpf(1.4, -1.4, minf(absf(world.sim.rpm_of(c)) / 400.0, 1.0))
+		"water_meter":
+			(parts["Needle"] as Node3D).rotation.z = lerpf(2.1, -2.1, minf(float(world.sim.plant.seen.get(c, {}).get("flow", 0.0)) / 4.0, 1.0))
+		"steam_drill":
+			var digs: bool = world.sim.speed_of_steam(c) > 0.0
+			_turn(c, node, delta * 6.0 if digs else 0.0)
+			BuildManager.models.set_state(node, "running" if digs else "idle")
+		"steam_pump":
+			var lifts: bool = float(world.sim.plant.seen.get(c, {}).get("flow", 0.0)) > 0.0
+			_turn(c, node, delta * 5.0 if lifts else 0.0)
+			BuildManager.models.set_state(node, "running" if lifts else "idle")
+		"stone_furnace", "tree_tap", "foundry":
 			(parts["Fit"] as Node3D).visible = b.get("fit", false)
 		"steam_inserter":
 			_swing(c, b, node, parts)
@@ -240,13 +263,15 @@ func _swing(c: Vector2i, b: Dictionary, node: Node3D, parts: Dictionary) -> void
 
 ## A machine with a vent burns, blows off or uses steam right now.
 func _works(c: Vector2i, b: Dictionary) -> bool:
-	match String(b["kind"]):
+	match BuildingDB.like(b["kind"]):
 		"steam_crank", "steam_engine":
 			return absf(world.sim.rpm_of(c)) > 5.0 and float(b.get("steam", 0.0)) > 50.0
 		"steam_converter":
 			return float(world.sim.plant.seen.get(c, {}).get("given", 0.0)) > 1.0
-		"steam_assembler":
+		"steam_assembler", "steam_drill":
 			return world.sim.speed_of_steam(c) > 0.0
+		"steam_pump":
+			return float(world.sim.plant.seen.get(c, {}).get("flow", 0.0)) > 0.0
 		"steam_exhaust":
 			return b.get("on", false) and PlantSim.pressure(b) > 0.01
 		"steam_relief":

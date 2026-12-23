@@ -9,12 +9,17 @@ const MAX_STRUCTURES: int = 4096
 const MAX_RELIEF: float = 0.35
 const STOREY: float = 2.5
 const LEVELS: int = 4
+## Largest "reach" of a column.
+const FAR: int = 4
 ## First slot number of each layer. Saves store the sum with the storey, so never renumber.
 const SLOTS: Dictionary = {"floor": 0, "edge": 1, "post": 5, "beam": 9, "roof": 11, "step": 12, "brace": 13, "mount": 17}
 const SLOT_COUNT: int = 20
 ## A walker climbs this much without jumping, and needs this much head room.
 const STEP_UP: float = 0.55
 const BODY: float = 1.65
+## Load classes of a floor, and how far down a levelling floor may reach.
+const CLASSES: PackedStringArray = ["", "a concrete foundation (class 1)", "a reinforced foundation (class 2)", "a heavy machine foundation (class 3)"]
+const DEEP: float = 1.5
 
 var session: GameSession = null
 var gen: WorldGen = null
@@ -61,6 +66,26 @@ func base_y(cell: Vector2i) -> float:
 	return float(f["y"]) if not f.is_empty() else gen.cell_height(g) + BuildingDB.storey_of(cell) * STOREY
 
 
+## Load class of the floor on a cell: 0 for ground, stone and planks, up to 3.
+func bears(cell: Vector2i, level: int) -> int:
+	var f: Dictionary = _at(cell, 0, level)
+	return 0 if f.is_empty() else int(BuildingDB.STRUCTURES[f["kind"]].get("bears", 0))
+
+
+## Height at which something of the storey below holds a floor on this cell, or null. A strong
+## column holds floors several cells away.
+func support(cell: Vector2i, level: int, without: Vector3i = Vector3i(0, 0, -1)) -> Variant:
+	for x in range(-FAR, FAR + 1):
+		for z in range(-FAR, FAR + 1):
+			var far: int = maxi(absi(x), absi(z))
+			for k: Vector3i in by_cell.get(cell + Vector2i(x, z), []):
+				if k == without or k.z / SLOT_COUNT != level - 1 or not _carries(session.structures[k]["kind"]):
+					continue
+				if absi(x) + absi(z) <= 1 or far <= int(BuildingDB.STRUCTURES[session.structures[k]["kind"]].get("reach", 0)):
+					return float(session.structures[k]["y"]) + STOREY
+	return null
+
+
 ## Height a part would stand at (float), or why nothing holds it (String).
 func stand(kind: String, cell: Vector2i, rot: int, level: int) -> Variant:
 	match String(BuildingDB.STRUCTURES[kind]["slot"]):
@@ -95,29 +120,56 @@ static func _carries(kind: String) -> bool:
 	return st["slot"] in ["post", "beam"] or (st["slot"] == "edge" and (float(st["top"]) >= STOREY or st["top"] == 0.0))
 
 
+## Height of a levelling floor over several cells poured as one, or why not.
+func stand_wide(kind: String, cells: Array[Vector2i], level: int) -> Variant:
+	var y: float = -INF
+	var low: float = INF
+	var why: String = ""
+	for c: Vector2i in cells:
+		var at: Variant = _stand_floor(kind, c, level)
+		if at is String:
+			why = at
+		else:
+			y = maxf(y, at)
+		if level == 0:
+			for h: float in gen.cell_corners(c):
+				low = minf(low, h)
+	if y == -INF or (level == 0 and why != ""):
+		return why
+	return y if level > 0 or y - _raised(kind) - low <= DEEP else "The ground falls %.1f m under it, at most %.1f m: level it with a hoe first" % [y - _raised(kind) - low, DEEP]
+
+
 func _stand_floor(kind: String, cell: Vector2i, level: int) -> Variant:
 	if level > 0:
-		if kind != "floor":
-			return "Only plank floors can hang between storeys"
-		for d: Vector2i in [Vector2i.ZERO] + BuildingDB.DIRS:
-			for k: Vector3i in by_cell.get(cell + d, []):
-				var st: Dictionary = session.structures[k]
-				if k.z / SLOT_COUNT == level - 1 and _carries(st["kind"]):
-					return float(st["y"]) + STOREY
-				if k.z == level * SLOT_COUNT:
-					return float(st["y"])
+		if kind != "floor" and not BuildingDB.STRUCTURES[kind].has("hangs"):
+			return "Only floors of planks, concrete slabs or steel can hang between storeys"
+		var held: Variant = support(cell, level)
+		if held != null:
+			return held
+		for d: Vector2i in BuildingDB.DIRS:
+			if not _at(cell + d, 0, level).is_empty():
+				return float(_at(cell + d, 0, level)["y"])
 		return "Needs a wall, post or beam below, or a floor beside it"
-	if kind != "foundation":
+	if not levels(kind):
 		return gen.cell_height(cell) if gen.cell_relief(cell) <= MAX_RELIEF else "Ground is too uneven (a foundation levels it)"
+	var up: float = _raised(kind)
 	var c: PackedFloat32Array = gen.cell_corners(cell)
 	var top: float = maxf(maxf(c[0], c[1]), maxf(c[2], c[3]))
 	var low: float = minf(minf(c[0], c[1]), minf(c[2], c[3]))
 	for d: Vector2i in BuildingDB.DIRS: # continue a neighbour's level when it clears the ground here
 		var f: Dictionary = _at(cell + d, 0, 0)
-		if not f.is_empty() and float(f["y"]) >= top - 0.05 and float(f["y"]) - low <= 1.5:
+		if not f.is_empty() and _raised(f["kind"]) == up and float(f["y"]) - up >= top - 0.05 and float(f["y"]) - up - low <= DEEP:
 			return float(f["y"])
 	var y: float = ceilf((top - 0.05) * 4.0) / 4.0
-	return y if y - low <= 1.5 else "Too steep: the foundation would not reach the ground"
+	return y + up if y - low <= DEEP else "Too steep: the foundation would not reach the ground"
+
+
+static func levels(kind: String) -> bool:
+	return kind == "foundation" or BuildingDB.STRUCTURES[kind].has("levels")
+
+
+static func _raised(kind: String) -> float:
+	return BuildingDB.STRUCTURES[kind].get("raised", 0.0)
 
 
 ## Beams and roofs keep the height of the storey they cover; their models sit STOREY above it.
@@ -126,7 +178,7 @@ func _stand_top(cell: Vector2i, level: int) -> Variant:
 	for d: Vector2i in [Vector2i.ZERO] + BuildingDB.DIRS:
 		for k: Vector3i in by_cell.get(cell + d, []):
 			var kind: String = session.structures[k]["kind"]
-			if k.z / SLOT_COUNT == level and (_carries(kind) or kind.begins_with("roof")):
+			if k.z / SLOT_COUNT == level and (_carries(kind) or BuildingDB.STRUCTURES[kind]["slot"] == "roof"):
 				best = minf(best, float(session.structures[k]["y"]))
 	return best if best < INF else "Needs a post, wall or beam next to it"
 
@@ -248,7 +300,7 @@ func ray(origin: Vector3, d: Vector3, key: Vector3i) -> float:
 		"mount":
 			hi.y = 0.08
 		"floor":
-			lo.y = -1.5 if st["kind"] == "foundation" else -0.08
+			lo.y = -DEEP if levels(st["kind"]) else -0.08
 	var base: Vector3 = Vector3(key.x, st["y"], key.y)
 	return ray_box(origin, d, base + lo, base + hi)
 

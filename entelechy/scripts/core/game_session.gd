@@ -12,6 +12,7 @@ const CRUSHER_STATE_SIZE: int = 4
 const NAME_MAX: int = 40
 const MAX_MARKERS: int = 100
 const MAX_FOUND: int = 4096
+const MAX_EDITS: int = 200_000
 
 var world_seed: int = 1
 ## Terrain recipe this world was made with (WorldGen.VERSION for new worlds).
@@ -26,8 +27,8 @@ var buildings: Dictionary = {}
 var covers: Dictionary = {}
 ## "cx:cz:index" -> remaining gather hits (0 = exhausted). Absent = untouched.
 var depleted: Dictionary = {}
-## Open patches (Deposits): {version, skip: [[chunk x, chunk z], ...]}.
-var deposits: Dictionary = {"version": Deposits.VERSION, "skip": []}
+## Open patches (Deposits): {version, skip: [[chunk x, chunk z], ...], skip_2: the same for the second layer}.
+var deposits: Dictionary = {"version": Deposits.VERSION, "skip": [], "skip_2": []}
 ## Every processing machine: Vector2i cell -> what it works on, see Processing.
 var crushers: Dictionary = {}
 var focus: Vector3 = Vector3.ZERO
@@ -43,6 +44,11 @@ var play_seconds: float = 0.0
 var spin: Dictionary = {}
 ## Workshop parts: Vector3i(cell x, cell z, slot) -> {kind, rot, y} and open: true. See BuildParts.
 var structures: Dictionary = {}
+## Ground the player reshaped, grid vertex -> height. The generator shares it.
+var terrain: Dictionary = {}
+## Concrete being made, first part key -> site, and part key -> site key. See Concrete.
+var sites: Dictionary = {}
+var site_cells: Dictionary = {}
 ## Lifetime counters that quests read, name -> int.
 var stats: Dictionary = {}
 ## Where water and energy went, name -> litres or joules (PlantSim).
@@ -63,6 +69,9 @@ func make_gen() -> WorldGen:
 	var gen: WorldGen = WorldGen.new(world_seed, world_version)
 	for c: Array in deposits["skip"]:
 		gen.no_deposits[Vector2i(c[0], c[1])] = true
+	for c: Array in deposits["skip_2"]:
+		gen.no_deposits_2[Vector2i(c[0], c[1])] = true
+	gen.edits = terrain
 	return gen
 
 
@@ -95,7 +104,7 @@ func crusher_entry(cell: Vector2i) -> Dictionary:
 	if not crushers.has(cell):
 		var st: PackedInt64Array = PackedInt64Array()
 		st.resize(CRUSHER_STATE_SIZE)
-		crushers[cell] = {"state": st, "recipe": RecipeDB.at(buildings[cell]["kind"])[0], "done": 0, "in": {}, "out": {}}
+		crushers[cell] = {"state": st, "recipe": RecipeDB.at(buildings[cell]["kind"])[0], "done": 0, "in": {}, "out": {}, "host": buildings[cell]}
 	return crushers[cell]
 
 
@@ -167,6 +176,8 @@ func to_payload() -> Dictionary:
 		"markers": markers.duplicate(true),
 		"found": found.keys().map(func(c: Vector2i) -> Array: return [c.x, c.y]),
 		"waypoint": waypoint,
+		"terrain": terrain.keys().map(func(v: Vector2i) -> Array: return [v.x, v.y, terrain[v]]),
+		"sites": Concrete.write(self),
 	}
 
 
@@ -365,7 +376,7 @@ static func _read_v3(d: Dictionary, s: GameSession) -> String:
 	if typeof(hb) != TYPE_ARRAY or not (hb as Array).size() in [9, 10]: # the tenth slot went in version 3
 		return "hotbar has the wrong size"
 	for i in s.hotbar.size():
-		if typeof(hb[i]) != TYPE_STRING or (hb[i] != "" and not BuildingDB.is_placeable(hb[i])):
+		if typeof(hb[i]) != TYPE_STRING or (hb[i] != "" and not ItemDB.is_item(hb[i])):
 			return "unknown item in the hotbar"
 		s.hotbar[i] = hb[i]
 	return _read_v4(d, s)
@@ -417,19 +428,32 @@ static func _read_v5(d: Dictionary, s: GameSession) -> String:
 		s.ledger[k] = float(led[k])
 	if not d.has("deposits"): # a world from before v0.3.6
 		s.deposits["skip"] = Deposits.touched(s)
+		s.deposits["skip_2"] = s.deposits["skip"].duplicate(true)
 	else:
 		var dep: Variant = d["deposits"]
 		if typeof(dep) != TYPE_DICTIONARY or _int_in(dep.get("version"), 1, Deposits.VERSION) == null or typeof(dep.get("skip")) != TYPE_ARRAY:
 			return "invalid deposits"
-		for c: Variant in dep["skip"]:
-			if BuildingIo.cell(c) == null:
-				return "invalid deposit chunk"
-			(s.deposits["skip"] as Array).append([int(c[0]), int(c[1])])
+		if not dep.has("skip_2"): # a world from before v0.4.0
+			dep["skip_2"] = Deposits.touched(s)
+		for list: String in ["skip", "skip_2"]:
+			if typeof(dep[list]) != TYPE_ARRAY:
+				return "invalid deposits"
+			for c: Variant in dep[list]:
+				if BuildingIo.cell(c) == null:
+					return "invalid deposit chunk"
+				(s.deposits[list] as Array).append([int(c[0]), int(c[1])])
 	var way: Variant = _int_in(d.get("waypoint", -1), -1, s.markers.size() - 1)
 	if way == null:
 		return "invalid waypoint"
 	s.waypoint = way
-	return ""
+	var ground: Variant = d.get("terrain", [])
+	if typeof(ground) != TYPE_ARRAY or (ground as Array).size() > MAX_EDITS:
+		return "reshaped ground is not a valid list"
+	for v: Variant in ground:
+		if typeof(v) != TYPE_ARRAY or (v as Array).size() != 3 or BuildingIo.cell([v[0], v[1]]) == null or not _number(v[2], 1000.0):
+			return "invalid ground height"
+		s.terrain[Vector2i(int(v[0]), int(v[1]))] = float(v[2])
+	return Concrete.read(d.get("sites", []), s)
 
 
 static func _number(v: Variant, limit: float) -> bool:

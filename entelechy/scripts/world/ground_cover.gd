@@ -24,6 +24,7 @@ func setup(cm: ChunkManager, b: BuildManager, building_map: Dictionary) -> void:
 	buildings = building_map
 	cm.chunk_unloaded.connect(_drop)
 	cm.resource_exhausted.connect(func(c: Vector2i) -> void: _stale[c] = true)
+	cm.reshaped.connect(func(c: Vector2i) -> void: _stale[c] = true)
 	b.cell_changed.connect(func(cell: Vector2i) -> void:
 		for ox: int in [-1, 1]:
 			for oz: int in [-1, 1]:

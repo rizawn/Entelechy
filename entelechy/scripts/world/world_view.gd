@@ -21,6 +21,7 @@ var far: FarTerrain = FarTerrain.new()
 var cover: GroundCover = GroundCover.new()
 var views: MachineViews = MachineViews.new()
 var plant_views: PlantViews = PlantViews.new()
+var site_views: SiteViews = SiteViews.new()
 
 ## A goal or stage was finished.
 signal quests_changed
@@ -66,6 +67,10 @@ func start(s: GameSession, ui_hover: Callable = Callable()) -> void:
 	plant_views.name = "PlantViews"
 	add_child(plant_views)
 	plant_views.setup(self)
+	site_views.name = "SiteViews"
+	add_child(site_views)
+	site_views.setup(self)
+	rig.pace = func(p: Vector3) -> float: return BuildingDB.STRUCTURES.get(build.rules.floor_kind(p.x, p.z, p.y), {}).get("pace", 1.0)
 	rig.apply_session(session)
 	interaction.name = "Interaction"
 	add_child(interaction)
@@ -154,6 +159,8 @@ func _process(delta: float) -> void:
 	chunks.update_focus(rig.stream_point())
 	_update_scenery()
 	if _running:
+		for line: String in Concrete.tick(session, delta):
+			toast.emit(line, 1)
 		session.play_seconds += delta
 		rig.write_session(session)
 
@@ -164,7 +171,7 @@ func _look_around() -> void:
 	for z in range(-1, 2):
 		for x in range(-1, 2):
 			var c: Vector2i = here + Vector2i(x, z)
-			if not session.found.has(c) and session.found.size() < GameSession.MAX_FOUND and Deposits.kind_of(gen, c) != "":
+			if not session.found.has(c) and session.found.size() < GameSession.MAX_FOUND and Deposits.kind_of(gen, c) + Deposits.kind_2_of(gen, c) != "":
 				session.found[c] = true
 				session.dirty = true
 

@@ -77,7 +77,7 @@ typedef struct plant_boiler {
     double burnt, lost, boiled; /* out */
 } plant_boiler;
 
-plant_status plant_boiler_step(plant_boiler *b, int32_t damper_open);
+plant_status plant_boiler_step(plant_boiler *b, int32_t damper_open, double scale);
 
 /* ---- Kiln or furnace: burnt = change of heat + work + lost. --------------------------------- */
 
@@ -86,8 +86,9 @@ typedef struct plant_fire {
     double burnt, work, lost; /* out */
 } plant_fire;
 
-/* wants: there is a charge to work on; without one the fire is banked and burns nothing. */
-plant_status plant_fire_step(plant_fire *f, int32_t wants);
+/* scale: size in small ones, for bigger boilers and furnaces; everything grows with it.
+   wants: there is a charge to work on; without one the fire is banked and burns nothing. */
+plant_status plant_fire_step(plant_fire *f, int32_t wants, double scale);
 
 /* ---- Direct current: loads are conductances, each edge a pair of wires (out and back). ------ */
 

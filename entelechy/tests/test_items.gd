@@ -81,6 +81,9 @@ func test_ten_slot_worlds_become_nine_slot_worlds() -> void:
 func test_every_recipe_can_be_laid_out_and_found_again() -> void:
 	for id: String in RecipeDB.RECIPES:
 		var r: Dictionary = RecipeDB.RECIPES[id]
+		if r["at"] == RecipeDB.SITE:
+			check(EraTwo.STRUCTURES[id].has("volume") or not (r["in"] as Dictionary).is_empty(), "%s takes concrete" % id)
+			continue
 		check(r["at"] == RecipeDB.HAND or BuildingDB.is_kind(r["at"]), "%s has a station" % id)
 		if not RecipeDB.by_hand(id):
 			check(float(r.get("load", r.get("heat", 0.0))) > 0.0, "%s takes torque or heat" % id)
@@ -118,7 +121,7 @@ func test_everything_can_be_made_from_the_wild() -> void:
 			grew = false
 			for id: String in RecipeDB.RECIPES:
 				var r: Dictionary = RecipeDB.RECIPES[id]
-				if RecipeDB.stage(id) > stage or (r["at"] != RecipeDB.HAND and not known.has(r["at"])) or (r.has("needs") and not known.has(r["needs"])):
+				if RecipeDB.stage(id) > stage or (not known.has(r["at"]) and not r["at"] in [RecipeDB.HAND, RecipeDB.SITE]) or (r["at"] == RecipeDB.SITE and not known.has_all(["formwork_panel", "carpenter_hammer", "wet_concrete"])) or (r.has("needs") and not known.has(r["needs"])):
 					continue
 				if known.has_all((r["in"] as Dictionary).keys()):
 					for item: String in r["out"]:
@@ -127,7 +130,7 @@ func test_everything_can_be_made_from_the_wild() -> void:
 			if known.has_all(["tree_tap", "collection_cup"]) and not known.has("latex"):
 				known["latex"] = true # drips from a tapped tree
 				grew = true
-			for from: Array in [["stone_furnace", "ash"], ["empty_bucket", "half_bucket"], ["empty_bucket", "filled_bucket"], ["copper_strip", "wire_offcut"]]:
+			for from: Array in [["stone_furnace", "ash"], ["empty_bucket", "half_bucket"], ["empty_bucket", "filled_bucket"], ["copper_strip", "wire_offcut"], ["wooden_shovel", "soil"]]:
 				if known.has(from[0]): # left over, filled at the water, cut off at the bench
 					known[from[1]] = true
 		for kind: String in Quests.TIERS[stage - 1]["unlocks"]:

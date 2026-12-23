@@ -25,7 +25,7 @@ func _init(l: Logistics, p: PlantSim) -> void:
 func refresh() -> void:
 	cells.clear()
 	for c: Vector2i in logistics.session.buildings:
-		if logistics.session.buildings[c]["kind"] == "steam_inserter":
+		if BuildingDB.like(logistics.session.buildings[c]["kind"]) == "steam_inserter":
 			cells.append(c)
 	cells.sort()
 
@@ -50,13 +50,18 @@ func step() -> void:
 					b["cycle"] = 0.0
 					logistics.session.dirty = true
 			PLACE:
-				if logistics.give(target(c, b), b["held"], c):
+				var left: int = int(b.get("grip", 1))
+				while left > 0 and logistics.give(target(c, b), b["held"], c):
+					left -= 1
+					b["grip"] = left
+					logistics.session.count_stat("arm_moves", 1)
+				if left == 0:
 					b.erase("held")
+					b.erase("grip")
 					b["phase"] = BACK
 					b["cycle"] = 0.0
-					logistics.session.count_stat("arm_moves", 1)
 			_:
-				var need: float = float(BuildingDB.INFO["steam_inserter"]["watts"]) * DT
+				var need: float = float(BuildingDB.INFO[b["kind"]]["watts"]) * DT
 				if float(b.get("steam", 0.0)) < need:
 					continue # without steam it stays exactly where it is
 				plant.use_steam(b, need)
@@ -79,7 +84,10 @@ func _grip(c: Vector2i, b: Dictionary) -> String:
 		ids.sort()
 		for id: String in ids:
 			if b.get("filter", id) == id and logistics.accepts(to, id, c, true):
-				Processing._change(store, id, -1)
+				var n: int = mini(3 if b["kind"] == "bulk_inserter" else 1, int(store[id]))
+				Processing._change(store, id, -n)
+				if n > 1:
+					b["grip"] = n
 				return id
 	elif logistics.session.buildings.has(from) and BuildingDB.MOVERS.has(logistics.session.buildings[from]["kind"]):
 		var items: Array = Logistics.items_of(logistics.session.buildings[from])

@@ -12,7 +12,8 @@ const DYNAMO_J: float = 100.0 # what its spinning field holds
 const MOTOR_J: float = 30.0
 const LAMP_W: float = 20.0
 const FUSE_A: float = 7.0
-const WIRE_OHM: float = 0.04 # per metre, out and back
+const WIRE_OHM: Dictionary = {"insulated_cable": 0.04, "reinforced_cable": 0.005} # per metre, out and back
+const MOTOR_W: float = 60.0
 
 var plant: PlantSim = null
 var _wired: Array[Vector2i] = []
@@ -31,12 +32,23 @@ func refresh(cells: Array) -> void:
 		if BuildingDB.INFO[b["kind"]].has("wire"):
 			_wired.append(c)
 			for l: Dictionary in b.get("links", []):
-				if l["item"] == "insulated_cable":
+				if WIRE_OHM.has(l["item"]):
 					_wires.append([c, l["to"], l])
 
 
+## Watts a dynamo gives at full speed, or a motor takes.
+static func watts_of(kind: String) -> float:
+	var info: Dictionary = BuildingDB.INFO[kind]
+	return float(info.get("dynamo", info.get("motor", MOTOR_W if kind == "small_motor" else DYNAMO_W)))
+
+
+## Joules a dynamo or motor holds between shaft and wire: as many as a small one for its size.
+static func store_of(kind: String) -> float:
+	return MOTOR_J * watts_of(kind) / MOTOR_W if BuildingDB.like(kind) == "small_motor" else DYNAMO_J * watts_of(kind) / DYNAMO_W
+
+
 static func conducts(b: Dictionary) -> bool:
-	return not b.get("tripped", false) and (b["kind"] != "dc_switch" or b.get("on", true))
+	return not b.get("tripped", false) and (BuildingDB.like(b["kind"]) != "dc_switch" or b.get("on", true))
 
 
 func step() -> void:
@@ -52,17 +64,18 @@ func step() -> void:
 		var cap: float = 0.0
 		var source: bool = false
 		index[c] = index.size()
-		match String(b["kind"]):
+		var most: float = watts_of(b["kind"])
+		match BuildingDB.like(b["kind"]):
 			"electric_lamp":
 				load_s = LAMP_W / (VOLTS * VOLTS)
 			"small_motor":
 				var v: float = maxf(float(b.get("volts", 0.0)), 6.0)
-				load_s = minf((MOTOR_J - minf(store, MOTOR_J)) / PlantSim.STEP / (v * v), 60.0 / (VOLTS * VOLTS))
+				load_s = minf((store_of(b["kind"]) - minf(store, store_of(b["kind"]))) / PlantSim.STEP / (v * v), most / (VOLTS * VOLTS))
 			"small_dynamo":
 				var speed: float = minf(absf(plant.sim.rpm_of(c)) / DYNAMO_RPM, 1.0)
 				source = speed > 0.05 or store > 0.0
 				volts = VOLTS * speed
-				cap = minf(DYNAMO_W * speed, store / PlantSim.STEP)
+				cap = minf(most * speed, store / PlantSim.STEP)
 			"steam_converter":
 				source = true
 				volts = VOLTS * minf(PlantSim.pressure(b) / 0.25, 1.0)
@@ -73,7 +86,7 @@ func step() -> void:
 	for x: Array in _wires:
 		if conducts(plant.session.buildings[x[0]]) and conducts(plant.session.buildings[x[1]]):
 			live.append(x)
-			w.append_array([index[x[0]], index[x[1]], WIRE_OHM * int(x[2]["n"])])
+			w.append_array([index[x[0]], index[x[1]], WIRE_OHM[x[2]["item"]] * int(x[2]["n"])])
 		else:
 			x[2]["amps"] = 0.0
 	var r: PackedFloat64Array = SimBridge.plant_step(3, t, w)
@@ -94,7 +107,7 @@ func step() -> void:
 		var used: float = t[i] * r[i] * r[i]
 		b["volts"] = r[i]
 		plant.seen[c] = {"amps": amps.get(c, 0.0), "wanted": r[i + 1], "given": r[i + 2], "cap": t[i + 2], "used": used, "fault": int(r[i + 3]), "island": islands.get(c, c)}
-		match String(b["kind"]):
+		match BuildingDB.like(b["kind"]):
 			"small_motor":
 				b["heat"] = float(b.get("heat", 0.0)) + used * PlantSim.STEP
 				plant.count("current_used", used * PlantSim.STEP)
@@ -104,15 +117,16 @@ func step() -> void:
 				b["heat"] = maxf(float(b.get("heat", 0.0)) - r[i + 2] * PlantSim.STEP, 0.0)
 				plant.count("current_made", r[i + 2] * PlantSim.STEP)
 				var omega: float = absf(plant.sim.rpm_of(c)) * TAU / 60.0
-				var ask: float = clampf(r[i + 2] + (DYNAMO_J - float(b["heat"])) / 0.5, 0.0, (DYNAMO_W + 10.0) * minf(omega * 60.0 / TAU / DYNAMO_RPM, 1.0))
+				var ask: float = clampf(r[i + 2] + (store_of(b["kind"]) - float(b["heat"])) / 0.5, 0.0, (watts_of(b["kind"]) + 10.0) * minf(omega * 60.0 / TAU / DYNAMO_RPM, 1.0))
 				plant.loads[c] = ask / ELECTRIC_EFF / omega if omega > 0.5 else 0.0
 			"steam_converter":
 				plant.use_steam(b, r[i + 2] * PlantSim.STEP / (PlantSim.STEAM_EFF * ELECTRIC_EFF))
 				plant.count("current_made", r[i + 2] * PlantSim.STEP)
 			"fuse_module":
-				if float(amps.get(c, 0.0)) > FUSE_A:
+				var limit: float = BuildingDB.INFO[b["kind"]].get("amps", FUSE_A)
+				if float(amps.get(c, 0.0)) > limit:
 					b["tripped"] = true
-					plant.sim.told.emit("A pilot fuse has opened: more than %.0f A passed" % FUSE_A, 2)
+					plant.sim.told.emit("%s has opened: more than %.0f A passed" % [BuildingDB.display_name(b["kind"]), limit], 2)
 
 
 ## Terminal -> the lowest cell it is joined to by live cable.
@@ -149,7 +163,8 @@ func island(cell: Vector2i) -> Dictionary:
 			for k: String in ["cap", "wanted", "given", "used"]:
 				out[k] += float(s[k])
 			out["fault"] = mini(out["fault"], int(s["fault"]))
-			if plant.session.buildings[c]["kind"] in ["small_dynamo", "steam_converter"]:
-				out["source"] = plant.session.buildings[c]["kind"]
-				out["cap"] += (DYNAMO_W * minf(absf(plant.sim.rpm_of(c)) / DYNAMO_RPM, 1.0) if out["source"] == "small_dynamo" else DYNAMO_W * minf(PlantSim.pressure(plant.session.buildings[c]) / 0.25, 1.0)) - float(s["cap"])
+			var kind: String = plant.session.buildings[c]["kind"]
+			if BuildingDB.like(kind) in ["small_dynamo", "steam_converter"]:
+				out["source"] = kind
+				out["cap"] += (watts_of(kind) * minf(absf(plant.sim.rpm_of(c)) / DYNAMO_RPM, 1.0) if kind != "steam_converter" else DYNAMO_W * minf(PlantSim.pressure(plant.session.buildings[c]) / 0.25, 1.0)) - float(s["cap"])
 	return out

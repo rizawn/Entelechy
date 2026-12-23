@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_albedo.jpg" id="1_uky2y"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_orm.jpg" id="2_5dh78"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_normal.jpg" id="3_1t3om"]
+
+[resource]
+resource_name = "ent_tin_ore"
+albedo_color = Color(0.3, 0.26, 0.29, 1)
+albedo_texture = ExtResource("1_uky2y")
+metallic = 0.3
+roughness = 0.6
+roughness_texture = ExtResource("2_5dh78")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 1.4
+normal_texture = ExtResource("3_1t3om")
+ao_enabled = true
+ao_texture = ExtResource("2_5dh78")
+uv1_scale = Vector3(1.8, 1.8, 1.8)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

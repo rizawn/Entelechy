@@ -4,9 +4,11 @@ extends RefCounted
 ## Every click has one meaning, and `prompt` names it from the same rules `operate` follows.
 
 const TOGGLES: Dictionary = {"water_valve": "valve", "siphon_valve": "valve", "steam_valve": "valve", "boiler": "damper", "steam_crank": "throttle", "steam_engine": "throttle",
-	"steam_exhaust": "outlet", "dc_switch": "switch"}
+	"steam_exhaust": "outlet", "dc_switch": "switch", "drain_valve": "drain"}
+const SHUT_AT_FIRST: PackedStringArray = ["steam_exhaust", "drain_valve"]
 const BUCKETS: Dictionary = {"empty_bucket": 0, "half_bucket": 5, "filled_bucket": 10}
-const POURS: PackedStringArray = ["fill_funnel", "water_tank", "boiler"]
+const POURS: PackedStringArray = ["fill_funnel", "water_tank", "boiler", "heat_exchanger"]
+const DRAWS: PackedStringArray = ["water_tank", "condenser"]
 const HANDFUL: int = 5 # pieces of fuel per click
 
 var i: Interaction = null
@@ -22,15 +24,16 @@ func _means(cell: Vector2i, kind: String) -> String:
 	var b: Dictionary = i.session.buildings[cell]
 	var info: Dictionary = BuildingDB.INFO[kind]
 	var id: String = i.held()
+	kind = BuildingDB.like(kind)
 	if BuildingDB.LINKS.has(id):
 		return "link" if info.has(BuildingDB.LINKS[id]) else ""
-	if BUCKETS.has(id) and POURS.has(kind):
-		return "pour" if BUCKETS[id] > 0 else "draw" if kind == "water_tank" else "empty"
+	if BUCKETS.has(id) and (POURS.has(kind) or DRAWS.has(kind) or (info.has("litres") and BuildingDB.is_station(kind))):
+		return "pour" if BUCKETS[id] > 0 else "draw" if DRAWS.has(kind) else "empty"
 	if id == "priming_bulb" and info.has("water"):
 		return "prime"
 	if id != "" and info.get("fit") == id and not b.get("fit", false):
 		return "fit"
-	if BuildingDB.FUELS.has(id) and info.has("fire"):
+	if info.has("fire") and Logistics.burns(b["kind"], id):
 		return "fuel"
 	if id == "assembler_upgrade_kit" and kind == "assembler":
 		return "upgrade"
@@ -83,7 +86,7 @@ func prompt(cell: Vector2i, kind: String) -> String:
 		"fuse":
 			return "[LMB] Set the fuse again"
 		"toggle":
-			return "[LMB] %s the %s" % ["Close" if b.get("on", kind != "steam_exhaust") else "Open", TOGGLES[kind]]
+			return "[LMB] %s the %s" % ["Close" if b.get("on", not SHUT_AT_FIRST.has(kind)) else "Open", TOGGLES[BuildingDB.like(kind)]]
 	return ""
 
 
@@ -178,8 +181,8 @@ func operate(cell: Vector2i, kind: String) -> bool:
 			i.build.configure(cell, "tripped", null)
 			i._toast("Fuse set. If it opens again, take a load off the line.", 0)
 		"toggle":
-			i.build.configure(cell, "on", not b.get("on", kind != "steam_exhaust"))
-			i._toast("%s: %s %s" % [BuildingDB.display_name(kind), TOGGLES[kind], "open" if b["on"] else "closed"], 0)
+			i.build.configure(cell, "on", not b.get("on", not SHUT_AT_FIRST.has(kind)))
+			i._toast("%s: %s %s" % [BuildingDB.display_name(kind), TOGGLES[BuildingDB.like(kind)], "open" if b["on"] else "closed"], 0)
 	i.session.dirty = true
 	if done != "":
 		i.acted.emit(done, i.build.model_position(cell))
@@ -189,7 +192,7 @@ func operate(cell: Vector2i, kind: String) -> bool:
 ## The second key: how far an inserter reaches.
 func configure(cell: Vector2i) -> void:
 	var b: Dictionary = i.session.buildings[cell]
-	if b["kind"] == "steam_inserter" and int(b.get("phase", Arms.WAIT)) == Arms.WAIT:
+	if BuildingDB.like(b["kind"]) == "steam_inserter" and int(b.get("phase", Arms.WAIT)) == Arms.WAIT:
 		i.build.configure(cell, "reach", 1 if int(b.get("reach", 2)) == 2 else 2)
 		i._toast("The arm takes from %d cell%s ahead" % [b["reach"], "s" if b["reach"] == 2 else ""], 0)
 

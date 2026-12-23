@@ -20,7 +20,7 @@ func _init(p: InventoryPanel) -> void:
 	_pick = OptionButton.new()
 	_pick.focus_mode = Control.FOCUS_NONE
 	for id: String in ItemDB.ids():
-		if RecipeDB.making(id).any(func(r: String) -> bool: return not RecipeDB.by_hand(r) and not RecipeDB.RECIPES[r].has("vein")):
+		if RecipeDB.making(id).any(func(r: String) -> bool: return not RecipeDB.by_hand(r) and RecipeDB.RECIPES[r]["at"] != RecipeDB.SITE and not RecipeDB.RECIPES[r].has("vein")):
 			_ids.append(id)
 			_pick.add_item(ItemDB.item_name(id))
 	_pick.select(_ids.find(item))

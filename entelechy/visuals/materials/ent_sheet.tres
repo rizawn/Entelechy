@@ -1,0 +1,22 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/m_steel_albedo.jpg" id="1_8nxc4"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_steel_orm.jpg" id="2_7u0qp"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_steel_normal.jpg" id="3_4cf1i"]
+
+[resource]
+resource_name = "ent_sheet"
+albedo_color = Color(0.72, 0.76, 0.78, 1)
+albedo_texture = ExtResource("1_8nxc4")
+metallic = 0.7
+roughness = 0.9
+roughness_texture = ExtResource("2_7u0qp")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 0.6
+normal_texture = ExtResource("3_4cf1i")
+ao_enabled = true
+ao_texture = ExtResource("2_7u0qp")
+uv1_scale = Vector3(2, 2, 2)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

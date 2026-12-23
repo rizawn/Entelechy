@@ -47,6 +47,8 @@ var use: MachineUse = MachineUse.new(self)
 var hand: BuildUse = BuildUse.new(self)
 var plant: PlantUse = PlantUse.new(self)
 var plans: PlanUse = PlanUse.new(self)
+var site: SiteUse = SiteUse.new(self)
+var ground: GroundUse = GroundUse.new(self)
 
 
 func setup(s: GameSession, r: CameraRig, c: ChunkManager, b: BuildManager, m: MechSim, ui_hover: Callable) -> void:
@@ -68,7 +70,7 @@ func set_enabled(on: bool) -> void:
 		release_primary()
 		_down = false
 		build.hide_preview()
-		plans.hide()
+		_hide_marks()
 		_clear_highlights()
 		hover = {}
 		prompt = ""
@@ -88,6 +90,8 @@ func select_slot(i: int) -> void:
 	use.belt_from = null
 	plant.link_from = null
 	plans.cancel()
+	site.cancel()
+	ground.hide()
 	selected = i
 	build_kind = held() if not again and BuildingDB.is_placeable(held()) else ""
 	if build_kind == "":
@@ -97,8 +101,10 @@ func select_slot(i: int) -> void:
 
 ## Brings something the player owns into the hand and starts building with it.
 func select_build(kind: String) -> bool:
-	if not BuildingDB.is_placeable(kind):
-		return false
+	return BuildingDB.is_placeable(kind) and take_in_hand(kind)
+
+
+func take_in_hand(kind: String) -> bool:
 	var slot: int = range(Inventory.QUICK).map(session.quick_id).find(kind)
 	if slot < 0:
 		slot = range(Inventory.QUICK).map(session.quick_id).find("")
@@ -108,7 +114,7 @@ func select_build(kind: String) -> bool:
 		else:
 			var from: int = range(Inventory.SIZE).map(session.inventory.id_at).find(kind)
 			if from < 0:
-				_toast("You have no %s" % BuildingDB.display_name(kind).to_lower(), 2)
+				_toast("You have no %s" % ItemDB.item_name(kind).to_lower(), 2)
 				return false
 			session.inventory.move(from, slot, session.inventory.count_at(from))
 	build_kind = ""
@@ -126,7 +132,7 @@ func _sync_hand() -> void:
 
 
 func cancel_build() -> bool:
-	if plans.cancel():
+	if plans.cancel() or site.cancel():
 		return true
 	if use.belt_from != null or plant.link_from != null:
 		use.belt_from = null
@@ -197,6 +203,8 @@ func _unhandled_input(event: InputEvent) -> void:
 				machine_opened.emit(cell)
 			else:
 				plant.configure(cell)
+		elif site.active():
+			site.next_kind()
 	elif rig.first_person and event.is_action_pressed("zoom_in"):
 		select_slot(posmod(selected - 1, Inventory.QUICK))
 	elif rig.first_person and event.is_action_pressed("zoom_out"):
@@ -226,8 +234,11 @@ func _process(delta: float) -> void:
 	_update_hover()
 	if _down and build_kind != "" and _has_target and _place_ok and _target_cell != _last_cell:
 		hand.place()
-	elif _down and build_kind == "" and hover.get("type") == "resource" and _gather_cd <= 0.0:
-		_gather(hover["id"])
+	elif _down and build_kind == "" and _gather_cd <= 0.0:
+		if hover.get("type") == "resource":
+			ground.gather(hover["id"])
+		elif hover.get("type") == "ground":
+			ground.work(hover["cell"])
 	if _holding_on and (not build.nodes.has(_holding) or not _in_reach(build.model_position(_holding), REACH_FP + 1.5 if rig.first_person else INF)):
 		release_primary()
 
@@ -242,9 +253,8 @@ func _drop_stale_hover() -> void:
 		var cell: Vector2i = hover["cell"]
 		if not session.buildings.has(cell) or String(session.buildings[cell]["kind"]) != String(hover["kind"]):
 			hover = {}
-	elif t == "part":
-		if not session.structures.has(hover["part"]):
-			hover = {}
+	elif (t == "part" and not session.structures.has(hover["part"])) or (t == "site" and not session.sites.has(hover["key"])):
+		hover = {}
 	elif t == "resource":
 		var src: Dictionary = chunks.get_resource(String(hover["id"]))
 		if src.is_empty():
@@ -255,6 +265,9 @@ func primary_press() -> void:
 	_drop_stale_hover()
 	if plans.active():
 		plans.click()
+		return
+	if site.active():
+		site.click()
 		return
 	if build_kind != "":
 		if not _has_target:
@@ -268,7 +281,11 @@ func primary_press() -> void:
 		return
 	var t: String = String(hover.get("type", ""))
 	if t == "resource":
-		_gather(String(hover["id"]))
+		ground.gather(String(hover["id"]))
+	elif t == "ground":
+		ground.work(hover["cell"])
+	elif t == "site":
+		site.use(hover["key"])
 	elif t == "building":
 		_use_building(hover["cell"], String(hover["kind"]))
 	elif t == "water":
@@ -312,6 +329,9 @@ func remove_hovered() -> void:
 		cell = hover["machine"]
 	elif String(hover.get("type", "")) == "building":
 		cell = hover["cell"]
+	if hover.get("type") == "site":
+		site.give_up(hover["key"])
+		return
 	var part: Variant = hover.get("part")
 	if cell == null and part != null:
 		var pr: Dictionary = build.remove_part(part)
@@ -332,35 +352,6 @@ func remove_hovered() -> void:
 		acted.emit("remove", build.model_position(cell))
 	else:
 		_toast(String(r["reason"]), 2)
-
-
-func _gather(id: String) -> void:
-	if _gather_cd > 0.0:
-		return
-	var src: Dictionary = chunks.get_resource(id)
-	if src.is_empty():
-		return
-	var def: Dictionary = ItemDB.RESOURCES[src["kind"]]
-	var tool: Dictionary = ItemDB.TOOLS.get(held(), {"for": [], "wait": 0.0})
-	var fitting: bool = (tool["for"] as Array).has(src["kind"])
-	var got: Dictionary = {def["item"]: int(def["per_hit"])}
-	got.merge(def["extra"])
-	if not session.inventory.fits(got):
-		_gather_cd = ItemDB.BARE_HANDS_WAIT
-		_toast("No room for %s" % ItemDB.cost_text(got), 2)
-		return
-	var r: Dictionary = chunks.gather(id)
-	if not r["ok"]:
-		_toast(String(r["reason"]), 2)
-		return
-	_gather_cd = tool["wait"] if fitting else (0.45 if session.is_creative() else ItemDB.BARE_HANDS_WAIT)
-	acted.emit(String(src["kind"]), src["pos"])
-	if src["kind"] in ["tree", "latex_tree"] and int(r["remaining"]) <= 0:
-		felled.emit(src["pos"])
-	for item: String in got:
-		session.count_stat("gathered:" + item, session.inventory.add(item, int(got[item])))
-	session.dirty = true
-	_toast("+%s" % ItemDB.cost_text(got), 1)
 
 
 func _toast(text: String, level: int) -> void:
@@ -407,6 +398,9 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 	if plans.active():
 		plans.pick(origin, dir)
 		return
+	if site.active():
+		site.mark_at(origin, dir)
+		return
 	if build_kind != "":
 		hand.pick(origin, dir)
 		return
@@ -421,6 +415,10 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 			prompt = "[LMB] Fill the bucket"
 			_clear_highlights()
 			return
+	if site.pick(origin, dir, minf(float(bld.get("t", INF)), float(res.get("t", INF)))):
+		_clear_highlights()
+		ground.hide()
+		return
 	var use_building: bool = not bld.is_empty() and (res.is_empty() or float(bld["t"]) <= float(res["t"]))
 	if use_building:
 		var bp: Vector3 = origin + dir.normalized() * float(bld["t"])
@@ -439,6 +437,7 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 		return
 	_highlight_building(null)
 	if not res.is_empty():
+		ground.hide()
 		var def: Dictionary = ItemDB.RESOURCES[res["kind"]]
 		var in_reach: bool = _in_reach(res["pos"], REACH_FP if fp else REACH_ENG)
 		var node_src: Dictionary = chunks.get_resource(String(res["id"]))
@@ -457,6 +456,13 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 			prompt = "%s (too far away)" % title
 		return
 	_highlight_resource(null)
+	ground.pick(origin, dir)
+
+
+func _hide_marks() -> void:
+	plans.hide()
+	site.hide()
+	ground.hide()
 
 
 func _describe_building(cell: Vector2i, kind: String) -> void:

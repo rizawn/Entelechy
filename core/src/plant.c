@@ -101,25 +101,29 @@ plant_status plant_flow_step(plant_vessel *v, int32_t vessels, plant_edge *e, in
 
 /* ---- Boiler ------------------------------------------------------------------ */
 
-plant_status plant_boiler_step(plant_boiler *b, int32_t damper_open)
+plant_status plant_boiler_step(plant_boiler *b, int32_t damper_open, double scale)
 {
-    if (bad(b->water, 0.0, PLANT_BOILER_WATER_L * (1.0 + 1e-9)) || bad(b->heat, 0.0, 1e9) ||
-        bad(b->steam, 0.0, PLANT_BOILER_STEAM_J * (1.0 + 1e-9)) || bad(b->fuel, 0.0, 1e12)) {
+    if (bad(scale, 0.1, 100.0)) {
+        return PLANT_ERR_VALUE;
+    }
+    const double full = PLANT_BOILER_STEAM_J * scale;
+    if (bad(b->water, 0.0, PLANT_BOILER_WATER_L * scale * (1.0 + 1e-9)) || bad(b->heat, 0.0, 1e9) ||
+        bad(b->steam, 0.0, full * (1.0 + 1e-9)) || bad(b->fuel, 0.0, 1e12)) {
         return PLANT_ERR_VALUE;
     }
     b->burnt = b->lost = b->boiled = 0.0;
-    const double space = PLANT_BOILER_STEAM_J - b->steam;
-    if (damper_open && b->water >= PLANT_BOILER_DRY_L) {
+    const double space = full - b->steam;
+    if (damper_open && b->water >= PLANT_BOILER_DRY_L * scale) {
         /* The damper closes by itself over the last tenth of the pressure. */
-        const double draught = fmin(space / (0.1 * PLANT_BOILER_STEAM_J), 1.0);
-        b->burnt = fmin(PLANT_BOILER_BURN_W * draught * PLANT_DT, b->fuel);
+        const double draught = fmin(space / (0.1 * full), 1.0);
+        b->burnt = fmin(PLANT_BOILER_BURN_W * scale * draught * PLANT_DT, b->fuel);
     }
     b->fuel -= b->burnt;
     b->heat += b->burnt * PLANT_BOILER_EFF;
     b->lost = b->burnt * (1.0 - PLANT_BOILER_EFF);
     const double boil = PLANT_HEAT_J_L * b->water;
     const double warm = boil > 0.0 ? fmin(b->heat / boil, 1.0) : (b->heat > 0.0 ? 1.0 : 0.0);
-    const double off = fmin(PLANT_BOILER_LOSS_W * warm * PLANT_DT, b->heat);
+    const double off = fmin(PLANT_BOILER_LOSS_W * scale * warm * PLANT_DT, b->heat);
     b->heat -= off;
     b->lost += off;
     if (b->heat > boil && b->water > 0.0) {
@@ -128,7 +132,7 @@ plant_status plant_boiler_step(plant_boiler *b, int32_t damper_open)
         b->boiled = n;
         b->water -= n;
         b->heat -= n * PLANT_STEAM_J_L;
-        b->steam = fmin(b->steam + n * PLANT_STEAM_J_L, PLANT_BOILER_STEAM_J);
+        b->steam = fmin(b->steam + n * PLANT_STEAM_J_L, full);
         b->heat = fmax(b->heat, 0.0);
     }
     return PLANT_OK;
@@ -136,17 +140,21 @@ plant_status plant_boiler_step(plant_boiler *b, int32_t damper_open)
 
 /* ---- Kiln, furnace ------------------------------------------------------------ */
 
-plant_status plant_fire_step(plant_fire *f, int32_t wants)
+plant_status plant_fire_step(plant_fire *f, int32_t wants, double scale)
 {
-    if (bad(f->fuel, 0.0, 1e12) || bad(f->heat, 0.0, PLANT_FIRE_HEAT_J * (1.0 + 1e-9))) {
+    if (bad(scale, 0.1, 100.0)) {
         return PLANT_ERR_VALUE;
     }
-    f->burnt = wants ? fmin(fmin(PLANT_FIRE_BURN_W * PLANT_DT, f->fuel), PLANT_FIRE_HEAT_J - f->heat) : 0.0;
+    const double full = PLANT_FIRE_HEAT_J * scale;
+    if (bad(f->fuel, 0.0, 1e12) || bad(f->heat, 0.0, full * (1.0 + 1e-9))) {
+        return PLANT_ERR_VALUE;
+    }
+    f->burnt = wants ? fmin(fmin(PLANT_FIRE_BURN_W * scale * PLANT_DT, f->fuel), full - f->heat) : 0.0;
     f->fuel -= f->burnt;
     f->heat += f->burnt;
-    f->lost = PLANT_FIRE_LOSS_W * f->heat / PLANT_FIRE_HEAT_J * PLANT_DT;
+    f->lost = PLANT_FIRE_LOSS_W * scale * f->heat / full * PLANT_DT;
     f->heat -= f->lost;
-    f->work = wants ? fmin(PLANT_FIRE_WORK_W * PLANT_DT, fmax(f->heat - PLANT_FIRE_HOT * PLANT_FIRE_HEAT_J, 0.0)) : 0.0;
+    f->work = wants ? fmin(PLANT_FIRE_WORK_W * scale * PLANT_DT, fmax(f->heat - PLANT_FIRE_HOT * full, 0.0)) : 0.0;
     f->heat -= f->work;
     return PLANT_OK;
 }

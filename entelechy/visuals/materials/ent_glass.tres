@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[resource]
+resource_name = "ent_glass"
+transparency = 1
+albedo_color = Color(0.72, 0.86, 0.88, 0.32)
+roughness = 0.06
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0

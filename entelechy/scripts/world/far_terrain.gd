@@ -17,6 +17,7 @@ var chunks: ChunkManager = null
 var tree_radius: int = TREE_RADIUS_DEFAULT
 
 var _levels: Array[Dictionary] = [] # {size, tiles, mat, mask, tex, dirty}
+var _plain: WorldGen = null # threads read this one, never the ground the player digs in
 var _jobs: Dictionary = {} # Vector3i(x, z, level) -> {task, out}
 var _patches: Dictionary = {} # chunk -> its open patch as seen from far away
 var _stale: Dictionary = {} # tiles of level 1 where something was felled; the old one stays until the new one is there
@@ -132,7 +133,9 @@ func update(focus: Vector3, altitude: float) -> void:
 
 func _start(key: Vector3i, trees: bool) -> void:
 	var out: Dictionary = {}
-	var g: WorldGen = chunks.gen
+	if _plain == null:
+		_plain = chunks.gen.untouched()
+	var g: WorldGen = _plain
 	_jobs[key] = {"task": WorkerThreadPool.add_task(func() -> void: FarTerrain.compute(key, g, trees, out)), "out": out}
 
 

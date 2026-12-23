@@ -9,7 +9,9 @@ signal cell_changed(cell: Vector2i)
 
 const BOX_HEIGHT: float = 1.2
 ## Machines that are lower or higher than that, for picking.
-const PICK_TOP: Dictionary = {"conveyor": 0.6, "conveyor_corner": 0.6, "splitter": 0.6, "merger": 0.6, "sorter": 0.6, "water_pipe": 0.6, "steam_pipe": 0.6, "steam_elbow": 0.6, "inclined_conveyor": 2.8, "power_pole": 2.6, "boiler": 1.7, "steam_engine": 1.5}
+static var PICK_TOP: Dictionary = BuildingDB.shared({"conveyor": 0.6, "conveyor_corner": 0.6, "splitter": 0.6, "merger": 0.6, "sorter": 0.6, "water_pipe": 0.6, "steam_pipe": 0.6, "steam_elbow": 0.6, "inclined_conveyor": 2.8, "power_pole": 2.6, "boiler": 1.7, "steam_engine": 1.5,
+	"industrial_boiler": 2.8, "industrial_tank": 2.6, "silo": 3.4, "blast_furnace": 4.0, "steel_furnace": 2.6, "industrial_furnace": 2.6, "industrial_kiln": 2.0, "utility_pole": 4.4,
+	"industrial_press": 2.2, "steam_accumulator": 1.7, "quarry_machine": 1.8, "industrial_drill": 1.8, "steam_drill": 1.7, "concrete_mixer_2": 1.8, "ore_crusher": 1.7, "steam_main": 0.8, "steam_main_junction": 0.8})
 ## Machines stand on a stone footing that takes up the unevenness of the ground.
 const FOOTING: String = "res://visuals/models/foundation.glb"
 const FOOTING_HEIGHT: float = 0.12
@@ -86,12 +88,15 @@ func check_place(kind: String, cell: Vector2i, rot: int) -> Dictionary:
 	return where.machine(kind, cell, rot)
 
 
-func _place_part(kind: String, cell: Vector2i, rot: int) -> void:
-	var key: Vector3i = BuildParts.key_of(kind, cell, rot, level)
-	session.structures[key] = {"kind": kind, "rot": rot, "y": float(rules.stand(kind, cell, rot, level))}
+## Puts up a part that has passed every check, at a height that is known.
+func add_part(kind: String, cell: Vector2i, rot: int, storey: int, y: float) -> void:
+	var key: Vector3i = BuildParts.key_of(kind, cell, rot, storey)
+	session.structures[key] = {"kind": kind, "rot": rot, "y": y}
 	rules.index(key)
 	_spawn_part(key)
 	_shape_gables(cell)
+	session.dirty = true
+	cell_changed.emit(cell)
 
 
 ## Opens or closes a door or gate.
@@ -110,8 +115,14 @@ func remove_part(key: Vector3i) -> Dictionary:
 	var held: String = where.held_part(key)
 	if held != "":
 		return {"ok": false, "reason": held}
-	if not session.is_creative() and session.inventory.add(kind, 1) != 1:
-		return {"ok": false, "reason": "Not enough room in your inventory for the refund (%s)" % ItemDB.item_name(kind)}
+	var back: Dictionary = Concrete.rubble(kind) if Concrete.is_cast(kind) else {kind: 1}
+	if not session.is_creative():
+		if Concrete.is_cast(kind) and session.inventory.count("crowbar") < 1:
+			return {"ok": false, "reason": "Concrete does not come off by hand: you need a crowbar in the bag"}
+		if not session.inventory.fits(back):
+			return {"ok": false, "reason": "Not enough room in your inventory for the refund (%s)" % ItemDB.cost_text(back)}
+		for id: String in back:
+			session.inventory.add(id, int(back[id]))
 	session.structures.erase(key)
 	rules.unindex(key)
 	session.dirty = true
@@ -175,18 +186,16 @@ func place(kind: String, cell: Vector2i, rot: int) -> Dictionary:
 		session.count_stat("assembled:" + kind, -1)
 		session.count_stat("placed_assembled", 1)
 	if BuildingDB.is_structure(kind):
-		_place_part(kind, cell, rot)
-		session.dirty = true
+		add_part(kind, cell, rot, level, float(rules.stand(kind, cell, rot, level)))
 		_refresh_visibility()
-		cell_changed.emit(cell)
 		return check
 	session.buildings[cell] = {"kind": kind, "rot": rot}
 	session.index_covers()
 	if BuildingDB.is_station(kind):
 		session.crusher_entry(cell)
-		if kind == "drill":
+		if BuildingDB.digs(kind):
 			var vein: String = where.vein_at(cell)
-			session.crusher_entry(cell)["recipe"] = RecipeDB.at("drill").filter(func(id: String) -> bool: return RecipeDB.RECIPES[id]["vein"] == vein)[0]
+			session.crusher_entry(cell)["recipe"] = RecipeDB.at(kind).filter(func(id: String) -> bool: return RecipeDB.RECIPES[id]["vein"] == vein)[0]
 			if Deposits.is_patch(vein):
 				session.buildings[cell]["vein"] = where.vein_id(cell, [vein])
 	elif kind == "tree_tap":

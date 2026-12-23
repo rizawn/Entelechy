@@ -1,0 +1,186 @@
+# v0.4.0 building parts. Edge parts stand on the +X side of the cell, posts on its +X -Y corner.
+%include era2_common.forma
+
+%% board
+_gr = [B(0.32,0,0.62*i+0.61,0.012,1.02,0.012) for i in range(4)] | add([B(0.50,0,0.62*i+0.61,0.012,1.02,0.012) for i in range(4)])
+_th = [CX(0.41,-0.25+0.50*(i%2),0.40+1.15*int(i/2),0.018,0.05) | move(-0.085,0,0) for i in range(4)]
+_ho = _th | add(_th | move(0.170,0,0))
+%% bricks
+_bk = box(0.17,0.240,0.072) | bevel(all,0.006)
+_r1 = [_bk | move(0.41,-0.375+0.25*i,0.041) for i in range(4)]
+_r2 = [_bk | move(0.413,-0.25+0.25*i,0.1243) for i in range(3)] | add(box(0.17,0.116,0.072) | bevel(all,0.006) | move(0.413,0.4375,0.1243)) | add(box(0.17,0.116,0.072) | bevel(all,0.006) | move(0.413,-0.4375,0.1243))
+_rr = _r1 | add(_r2)
+_all = [_rr | move(0,0,0.16667*i) for i in range(15)]
+_jo = B(0.41,0,0,0.145,0.998,2.499)
+
+== concrete_foundation
+slab = B(0,0,-1.5,1.0,1.0,1.5) !concrete Static
+== reinforced_foundation
+slab = B(0,0,-1.5,1.0,1.0,1.5) !concrete Static
+studs = Q4(CZ(0.36,0.36,-0.01,0.030,0.022)) !steel Static
+== heavy_foundation
+slab = B(0,0,-1.5,1.0,1.0,1.5) !concrete Static
+plates = Q4(R(0.34,0.34,-0.012,0.18,0.18,0.024)) !iron_cast Static
+studs = Q4(CZ(0.34,0.34,0.01,0.026,0.035) | add(cyl(0.040,0.016,segs=6,z0=0.012) | move(0.34,0.34,0))) !steel Static
+== concrete_floor
+slab = B(0,0,-0.18,1.0,1.0,0.18) !concrete Static
+== concrete_platform
+body = B(0,0,-2.5,1.0,1.0,2.5) !concrete Static
+edge = TW(B(0,0.49,-0.09,1.0,0.03,0.092)) | add(TU(B(0.49,0,-0.09,0.03,1.0,0.092))) !paint_ochre Static
+== concrete_road
+slab = B(0,0,-0.18,1.0,1.0,0.18) !concrete Static
+line = B(0,0,-0.01,0.50,0.05,0.013) !silica Static
+== rail_bed
+bed = B(0,0,-1.5,1.0,1.0,1.44) !concrete Static
+_st = box(0.10,0.09,0.07) | bevel(all,0.016)
+ballast = B(0,0,-0.07,0.998,0.998,0.05) | add([_st | rot(i*47,i*83,i*31) | move(-0.44+0.1257*(i%8),-0.44+0.1257*int(i/8),-0.032) for i in range(64)]) !gravel Static
+== concrete_drain
+channel = B(0,0,-0.35,1.0,1.0,0.35) | cut(CX(0,0,0.0,0.20,1.2)) !concrete Static
+water_ = B(0,0,-0.18,1.0,0.20,0.03) !water Static
+== concrete_wall
+%board
+wall = B(0.41,0,0,0.17,1.0,2.5) | cut(_gr) | cut(_ho) !concrete Static
+== concrete_half_wall
+wall = B(0.41,0,0,0.17,1.0,1.02) !concrete Static
+cap = R(0.41,0,1.02,0.23,1.0,0.08) !concrete Static
+== retaining_wall
+wall = extrude2d([(-0.10,-0.4),(0.49,-0.4),(0.49,2.5),(0.28,2.5)],-0.5,0.5) | rot(90,0,0) | rot(0,0,0) !concrete Static
+drains = TW(CX(0.12,0.25,0.35,0.035,0.30)) !iron_cast Static
+== concrete_corner
+post = B(0.41,-0.41,0,0.18,0.18,2.5) | bevel(vertical,0.012) !concrete Static
+== concrete_column
+post = B(0.375,-0.375,-0.06,0.23,0.23,2.56) | bevel(vertical,0.02) !concrete Static
+foot = R(0.375,-0.375,-0.06,0.27,0.27,0.16) !concrete Static
+== reinforced_column
+post = B(0.36,-0.36,-0.06,0.28,0.28,2.30) | bevel(vertical,0.03) !concrete Static
+head = loft([(2.24,[(0.22,-0.50),(0.50,-0.50),(0.50,-0.22),(0.22,-0.22)]),(2.46,[(0.10,-0.62),(0.62,-0.62),(0.62,-0.10),(0.10,-0.10)]),(2.50,[(0.10,-0.62),(0.62,-0.62),(0.62,-0.10),(0.10,-0.10)])]) !concrete Static
+foot = R(0.34,-0.34,-0.06,0.32,0.32,0.18) !concrete Static
+bands = B(0.36,-0.36,1.0,0.292,0.292,0.05) !iron_cast Static
+== concrete_beam
+beam = B(0,0,2.22,1.0,0.20,0.28) !concrete Static
+== concrete_stairs
+fill = extrude2d([(-0.5,-0.30),(0.5,-0.30),(0.5,0.8333),(0.25,0.8333),(0.25,0.625),(0.0,0.625),(0.0,0.41667),(-0.25,0.41667),(-0.25,0.20833),(-0.5,0.20833)],-0.49,0.49) | rot(90,0,0) !concrete Static
+nosing = [B(-0.485+0.25*i,0,0.1983+0.20833*i,0.035,0.90,0.014) for i in range(4)] !iron_cast Static
+== concrete_ramp
+fill = extrude2d([(-0.5,-0.30),(0.5,-0.30),(0.5,0.5),(-0.5,0.0)],-0.49,0.49) | rot(90,0,0) !concrete Static
+grip = [box(0.03,0.86,0.012) | rot(0,-26.565,0) | move(-0.40+0.16*i,0,0.05+0.08*i) for i in range(6)] !iron_cast Static
+== precast_slab
+_sl = box(0.996,0.494,0.18,z0=-0.18) | bevel(top_rim,0.012)
+slabs = TW(_sl | move(0,0.25,0)) !concrete Static
+hooks = TW(torus(0.028,0.007) | rot(90,0,0) | move(0.30,0.25,-0.006)) !steel Static
+
+== block_wall
+_cb = box(0.17,0.486,0.236) | bevel(all,0.008)
+_ch = box(0.17,0.236,0.236) | bevel(all,0.008)
+_c1 = TW(_cb | move(0.41,0.25,0.125)) | add(_cb | move(0.412,0,0.375)) | add(TW(_ch | move(0.412,0.375,0.375)))
+blocks = [_c1 | move(0,0,0.5*i) for i in range(5)] !concrete Static
+joint = B(0.41,0,0,0.145,0.998,2.499) !gravel Static
+== reinforced_wall
+_cb = box(0.17,0.486,0.236) | bevel(all,0.008)
+_ch = box(0.17,0.236,0.236) | bevel(all,0.008)
+_c1 = TW(_cb | move(0.41,0.25,0.125)) | add(_cb | move(0.412,0,0.375)) | add(TW(_ch | move(0.412,0.375,0.375)))
+blocks = [_c1 | move(0,0,0.5*i) for i in range(5)] !concrete Static
+joint = B(0.41,0,0,0.145,0.998,2.499) !gravel Static
+straps = [B(0.41,0,0.62+0.62*i,0.196,1.0,0.055) for i in range(3)] | add(TW(B(0.41,0.42,0,0.196,0.055,2.5))) !iron_cast Static
+rivets = [CX(0.41,-0.30+0.15*(i%5),0.6475+0.62*int(i/5),0.014,0.212) for i in range(15)] !steel Static
+== brick_wall
+%bricks
+bricks = _all !brick Static
+joint = _jo !limestone Static
+== brick_half_wall
+%bricks
+bricks = [_rr | move(0,0,0.16667*i) for i in range(6)] | add([box(0.23,0.115,0.075) | bevel(all,0.006) | move(0.41,-0.4375+0.125*i,1.045) for i in range(8)]) !brick Static
+joint = B(0.41,0,0,0.145,0.998,1.02) !limestone Static
+== brick_window
+%bricks
+_hl = B(0.41,0,0.90,0.4,0.62,0.85) | add(CX(0.41,0,1.75,0.31,0.4))
+bricks = _all | cut(_hl) !brick Static
+joint = _jo | cut(_hl) !limestone Static
+arch = PX(0.41,0,1.75,0.40,0.31,0.19) | intersect(B(0.41,0,1.75,0.4,1.0,0.6)) !brick Static
+sill = R(0.41,0,0.85,0.25,0.72,0.06) !concrete Static
+frame = TW(B(0.41,0.29,0.90,0.05,0.04,0.86)) | add(B(0.41,0,0.90,0.05,0.60,0.04)) | add(B(0.41,0,1.30,0.03,0.58,0.025)) | add(B(0.41,0,1.72,0.03,0.58,0.025)) | add(B(0.41,0,0.90,0.03,0.025,1.14)) !paint_slate Static
+glass = _hl | intersect(B(0.41,0,0.8,0.008,1.0,1.5)) !glass Static
+== brick_doorway
+%bricks
+_hl = B(0.41,0,-0.1,0.4,0.76,1.95) | add(CX(0.41,0,1.85,0.38,0.4))
+bricks = _all | cut(_hl) !brick Static
+joint = _jo | cut(_hl) !limestone Static
+arch = PX(0.41,0,1.85,0.47,0.38,0.19) | intersect(B(0.41,0,1.85,0.4,1.0,0.6)) !brick Static
+key = R(0.41,0,2.20,0.21,0.11,0.15) !concrete Static
+== brick_column
+_b = box(0.245,0.118,0.075) | bevel(all,0.006)
+_c = TW(_b | move(0,0.0625,0)) | add(TW(_b | move(0,0.0625,0)) | rot(0,0,90) | move(0,0,0.0833))
+bricks = [_c | move(0.375,-0.375,0.041+0.16667*i) for i in range(15)] !brick Static
+core = B(0.375,-0.375,-0.06,0.225,0.225,2.55) !limestone Static
+== chimney_section
+_b = box(0.24,0.115,0.075) | bevel(all,0.006)
+_s = [_b | move(-0.25+0.25*i,-0.3175,0) for i in range(3)]
+_q = _s | add(_s | rot(0,0,90)) | add(_s | rot(0,0,180)) | add(_s | rot(0,0,270))
+_q2 = _q | rot(0,0,0) | scale(0.985,0.985,1)
+bricks = [_q | move(0,0,2.541+0.16667*i) for i in range(15)] | add([_q2 | move(0,0,2.6243+0.16667*i) for i in range(15)]) !brick Static
+core = B(0,0,2.5,0.72,0.72,2.499) | cut(B(0,0,2.4,0.50,0.50,2.8)) !limestone Static
+bands = B(0,0,3.10,0.775,0.775,0.05) | add(B(0,0,4.35,0.775,0.775,0.05)) | cut(B(0,0,2.4,0.60,0.60,2.8)) !iron_cast Static
+== refractory_wall
+%bricks
+bricks = _all !firebrick Static
+joint = _jo !clay Static
+
+== steel_floor
+bars = [B(0,-0.46+0.04*i,-0.045,1.0,0.008,0.045) for i in range(24)] | add([B(-0.40+0.20*i,0,-0.040,0.012,1.0,0.036) for i in range(5)]) !steel Static
+frame = TW(B(0,0.475,-0.13,1.0,0.05,0.13)) | add(TU(B(0.475,0,-0.13,0.05,1.0,0.13))) !paint_slate Static
+== steel_beam
+beam = B(0,0,2.20,1.0,0.16,0.025) | add(B(0,0,2.475,1.0,0.16,0.025)) | add(B(0,0,2.21,1.0,0.022,0.28)) !paint_slate Static
+plates = [B(-0.42+0.84*i,0,2.225,0.10,0.045,0.25) for i in range(2)] !paint_slate Static
+bolts = [CY(-0.42+0.84*(i%2),0,2.28+0.07*int(i/2),0.014,0.075) for i in range(6)] !steel Static
+== steel_column
+_h = B(0.40,-0.40,0,0.18,0.020,2.5) | add(B(0.40,-0.40,0,0.022,0.18,2.5) | move(0,0,0))
+column = B(0.40,-0.31,0,0.18,0.022,2.5) | add(B(0.40,-0.49,0,0.18,0.022,2.5)) | add(B(0.40,-0.40,0,0.020,0.18,2.5)) !paint_slate Static
+plates = R(0.38,-0.38,-0.02,0.30,0.30,0.04) | add(R(0.38,-0.38,2.46,0.26,0.26,0.04)) !iron_cast Static
+bolts = Q4(CZ(0.11,0.11,0.015,0.018,0.03)) | move(0.38,-0.38,0) !steel Static
+== steel_brace
+braces = tube([(0.42,0.36,2.46),(0.42,-0.40,1.62)],r=0.030) | add(tube([(-0.36,-0.42,2.46),(0.40,-0.42,1.62)],r=0.030)) !paint_slate Static
+gussets = B(0.42,0.34,2.38,0.012,0.18,0.12) | add(B(-0.34,-0.42,2.38,0.18,0.012,0.12)) | add(B(0.42,-0.40,1.54,0.012,0.14,0.18)) | add(B(0.40,-0.42,1.54,0.14,0.012,0.18)) !iron_cast Static
+bolts = TW(CX(0.42,0.04,2.44,0.012,0.04)) | move(0,0.34,0) | add(TU(CY(0.04,-0.42,2.44,0.012,0.04)) | move(-0.34,0,0)) !steel Static
+== steel_stairs
+treads = [B(-0.375+0.25*i,0,0.1783+0.20833*i,0.26,0.88,0.030) for i in range(4)] !sheet Static
+_st = extrude2d([(-0.5,-0.06),(-0.36,-0.06),(0.5,0.655),(0.5,0.8333),(0.44,0.8333),(-0.5,0.05)],-0.012,0.012) | rot(90,0,0)
+strings = TW(_st | move(0,0.46,0)) !paint_slate Static
+ribs = [B(-0.46+0.25*i+0.05*0,0,0.208+0.20833*i,0.02,0.86,0.006) for i in range(4)] !paint_ochre Static
+== steel_ramp
+deck = box(1.118,0.92,0.02) | rot(0,-26.565,0) | move(0,0,0.238) !sheet Static
+ribs = [box(0.022,0.84,0.012) | rot(0,-26.565,0) | move(-0.42+0.12*i,0,0.042+0.06*i) for i in range(8)] !steel Static
+strings = TW(box(1.118,0.03,0.12) | rot(0,-26.565,0) | move(0,0.46,0.18)) !paint_slate Static
+== steel_railing
+posts = TW(CZ(0.44,0.47,0,0.022,1.04)) !paint_slate Static
+rails = CY(0.44,0,1.03,0.024,1.0) | add(CY(0.44,0,0.55,0.016,1.0)) !paint_ochre Static
+kick = B(0.44,0,0,0.012,1.0,0.11) !paint_slate Static
+== steel_wall
+sheet_ = B(0.455,0,0,0.010,1.0,2.5) | add([box(0.036,0.055,2.496,z0=0.002) | bevel(vertical,0.012) | move(0.468,-0.4375+0.125*i,0) for i in range(8)]) !sheet Static
+girts = [B(0.40,0,0.03+1.14*i,0.07,1.0,0.09) for i in range(3)] !paint_slate Static
+== steel_window
+_pn = [B(0.44,-0.36+0.24*(i%4),0.86+0.36*int(i/4),0.2,0.205,0.325) for i in range(16)]
+panel = B(0.455,0,0,0.010,1.0,0.80) | add([box(0.036,0.055,0.796,z0=0.002) | bevel(vertical,0.012) | move(0.468,-0.4375+0.125*i,0) for i in range(8)]) !sheet Static
+frame = B(0.44,0,0.80,0.05,1.0,1.55) | cut(_pn) | add(B(0.42,0,0,0.05,1.0,0.09)) | add(B(0.42,0,2.33,0.09,1.0,0.17)) !paint_slate Static
+glass = B(0.44,0,0.84,0.008,0.98,1.48) !glass Static
+== steel_roof
+sheet_ = B(0,0,2.560,1.03,1.0,0.010) | add([box(1.026,0.055,0.034) | bevel(all,0.010) | move(0,-0.4375+0.125*i,2.578) for i in range(8)]) !sheet Static
+purlins = TU(B(0.35,0,2.48,0.06,1.0,0.08)) !paint_slate Static
+== glass_roof
+glass = B(0,0,2.565,1.0,1.0,0.010) !glass Static
+bars = [B(0,-0.48+0.32*i,2.535,1.0,0.03,0.05) for i in range(4)] | add(TU(B(0.35,0,2.48,0.06,1.0,0.07))) !paint_slate Static
+== steel_door
+frame = TW(B(0.43,0.47,0,0.12,0.06,2.50)) | add(B(0.43,0,2.16,0.12,0.90,0.34)) !paint_slate Static
+leaf = R(0.43,0,0.02,0.05,0.86,2.12) !sheet Leaf
+_f = B(0.43,0,0.10,0.066,0.78,0.09) | add(B(0.43,0,1.02,0.066,0.78,0.09)) | add(B(0.43,0,1.96,0.066,0.78,0.09)) | add(TW(B(0.43,0.36,0.10,0.066,0.08,1.95)))
+stiles = _f !paint_slate Leaf
+rivets = [CX(0.43,-0.30+0.20*(i%4),0.145+0.92*int(i/4),0.014,0.080) for i in range(12)] !steel Leaf
+latch = CX(0.43,-0.33,1.12,0.02,0.16) | add(TU(B(0.075,-0.29,1.11,0.02,0.12,0.025)) | move(0.43,0,0)) !bronze Leaf
+== steel_gate
+posts = TW(B(0.44,0.47,-0.05,0.06,0.06,1.22)) !paint_slate Static
+leaf = [CZ(0.44,-0.36+0.09*i,0.12,0.012,0.90) for i in range(9)] | add(B(0.44,0,0.12,0.035,0.84,0.04)) | add(B(0.44,0,0.98,0.035,0.84,0.04)) | add(B(0.44,0,0.60,0.030,0.84,0.03)) !paint_slate Leaf
+tips = [cone(0.018,0.002,0.06) | move(0.44,-0.36+0.09*i,1.02) for i in range(9)] !steel Leaf
+latch = B(0.40,-0.38,0.70,0.03,0.10,0.05) !bronze Leaf
+== gravel_road
+bed = B(0,0,-0.18,0.998,0.998,0.165) !gravel Static
+_st = box(0.09,0.08,0.05) | bevel(all,0.014)
+stones = [_st | rot(i*17,i*23,i*31) | move(-0.44+0.1257*(i%8),-0.44+0.1257*int(i/8),-0.022) for i in range(64)] !gravel Static

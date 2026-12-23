@@ -16,6 +16,7 @@ var edges: PackedFloat64Array = PackedFloat64Array()
 var hints: Dictionary = {}
 ## cell -> Array of joined neighbour cells
 var joined: Dictionary = {}
+var _owner: Dictionary = {} # further cells of large machines -> their origin
 
 
 ## spin: node key "x:z:half" -> Vector2(omega, angle), carried over an edit.
@@ -28,6 +29,10 @@ static func solve(buildings: Dictionary, spin: Dictionary) -> MechNetwork:
 	cells.sort()
 	for c: Vector2i in cells:
 		net._add_machine(c, buildings[c], spin)
+	for c: Vector2i in cells:
+		if BuildingDB.INFO[buildings[c]["kind"]].has("covers"):
+			for own: Vector2i in BuildingDB.cells_of(c, buildings[c]):
+				net._owner[own] = c
 	for c: Vector2i in cells:
 		net._join_ports(c, buildings)
 	for c: Vector2i in cells:
@@ -51,15 +56,17 @@ func _add_machine(c: Vector2i, b: Dictionary, spin: Dictionary) -> void:
 			float(info.get("source", 0)), s.x, s.y])
 		cell_of_node.append(c)
 	if halves == 2:
-		match String(b["kind"]):
+		match BuildingDB.like(b["kind"]):
 			"gears":
 				_edge(first, first + 1, false, -0.5, 0.95, 0.0)
 			"gears_large":
 				_edge(first, first + 1, false, -0.25, 0.95, 0.0)
 			"gearbox":
 				_edge(first, first + 1, false, BuildingDB.GEARBOX[int(b.get("gear", 0))], 0.95, 0.0)
-			"clutch":
-				_edge(first, first + 1, true, 1.0, 1.0, BuildingDB.CLUTCH_NM if b.get("on", true) else 0.0)
+			"clutch", "torque_limiter":
+				_edge(first, first + 1, true, 1.0, 1.0, float(info.get("nm", BuildingDB.CLUTCH_NM)) if b.get("on", true) else 0.0)
+			"steel_gears":
+				_edge(first, first + 1, false, float(info["ratio"]), 0.96, 0.0)
 			"custom_drive":
 				if BuildingDB.drive_ratio(b) != 0.0:
 					_edge(first, first + 1, false, BuildingDB.drive_ratio(b), 0.95, 0.0)
@@ -92,32 +99,34 @@ func _node_at(c: Vector2i, b: Dictionary, d: int) -> int:
 func _join_ports(c: Vector2i, buildings: Dictionary) -> void:
 	var b: Dictionary = buildings[c]
 	for d: int in ports(b):
-		var n: Vector2i = c + BuildingDB.DIRS[d]
+		var n: Vector2i = BuildingDB.beyond(c, b, d)
+		n = _owner.get(n, n)
 		if not buildings.has(n):
 			continue
 		var o: Dictionary = buildings[n]
 		if not BuildingDB.turns(o["kind"]):
 			continue
-		if not ports(o).has((d + 2) % 4):
+		var back: Vector2i = BuildingDB.beyond(n, o, d + 2)
+		if not ports(o).has((d + 2) % 4) or _owner.get(back, back) != c:
 			hints[c] = "%s next to it has no shaft end on this side" % BuildingDB.display_name(o["kind"])
 			continue
 		(joined[c] as Array).append(n)
 		if d < 2: # each joint is seen from both sides; add it once
 			_edge(_node_at(c, b, d), _node_at(n, o, (d + 2) % 4), false,
 				_axis_sign(b, d) * _axis_sign(o, (d + 2) % 4), 1.0, 0.0)
-	if b["kind"] in ["conveyor", "inclined_conveyor"]:
+	if BuildingDB.like(b["kind"]) in ["conveyor", "inclined_conveyor"]:
 		var ahead: Vector2i = BuildingDB.ahead_of(c, b)
-		if buildings.has(ahead) and buildings[ahead]["kind"] in ["conveyor", "inclined_conveyor"] and buildings[ahead]["rot"] == b["rot"]:
+		if buildings.has(ahead) and BuildingDB.like(buildings[ahead]["kind"]) in ["conveyor", "inclined_conveyor"] and buildings[ahead]["rot"] == b["rot"]:
 			(joined[c] as Array).append(ahead)
 			(joined[ahead] as Array).append(c)
 			_edge((node_of[c] as Vector2i).x, (node_of[ahead] as Vector2i).x, false, 1.0, 0.98, 0.0)
-	if b["kind"] == "conveyor_corner": # driven by the belt that feeds it, drives the one it feeds
+	if BuildingDB.like(b["kind"]) == "conveyor_corner": # driven by the belt that feeds it, drives the one it feeds
 		var feed: Vector2i = corner_feed(c, buildings)
 		var ahead: Vector2i = c + BuildingDB.dir_of(b["rot"])
 		var to: Array[Vector2i] = []
-		if feed != c and String(buildings[feed]["kind"]).begins_with("conveyor"):
+		if feed != c and BuildingDB.like(buildings[feed]["kind"]).begins_with("conveyor"):
 			to.append(feed)
-		if buildings.has(ahead) and buildings[ahead]["kind"] == "conveyor" and buildings[ahead]["rot"] == b["rot"]:
+		if buildings.has(ahead) and BuildingDB.like(buildings[ahead]["kind"]) == "conveyor" and buildings[ahead]["rot"] == b["rot"]:
 			to.append(ahead)
 		for n: Vector2i in to:
 			(joined[c] as Array).append(n)
@@ -136,7 +145,7 @@ static func corner_feed(c: Vector2i, buildings: Dictionary) -> Vector2i:
 
 func _join_belt(c: Vector2i, buildings: Dictionary) -> void:
 	var b: Dictionary = buildings[c]
-	if b["kind"] != "pulley" or not b.has("link"):
+	if BuildingDB.like(b["kind"]) != "pulley" or not b.has("link"):
 		return
 	var other: Vector2i = b["link"]
 	if belt_problem(buildings, c, other) != "":
@@ -146,7 +155,11 @@ func _join_belt(c: Vector2i, buildings: Dictionary) -> void:
 	(joined[other] as Array).append(c)
 	_edge((node_of[c] as Vector2i).x, (node_of[other] as Vector2i).x, true,
 		_axis_sign(b, b["rot"]) * _axis_sign(buildings[other], buildings[other]["rot"]),
-		BuildingDB.BELT_EFF, BuildingDB.BELT_NM)
+		BuildingDB.BELT_EFF, minf(belt_nm(b["kind"]), belt_nm(buildings[other]["kind"])))
+
+
+static func belt_nm(kind: String) -> float:
+	return BuildingDB.INFO[kind].get("nm", BuildingDB.BELT_NM)
 
 
 ## Why a belt cannot run between two pulleys, or "".
@@ -154,7 +167,7 @@ static func belt_problem(buildings: Dictionary, a: Vector2i, b: Vector2i) -> Str
 	if a == b:
 		return "a belt needs two pulleys"
 	for c: Vector2i in [a, b]:
-		if not buildings.has(c) or buildings[c]["kind"] != "pulley":
+		if not buildings.has(c) or BuildingDB.like(buildings[c]["kind"]) != "pulley":
 			return "the other pulley is gone"
 	var ra: int = buildings[a]["rot"]
 	if ra % 2 != int(buildings[b]["rot"]) % 2:

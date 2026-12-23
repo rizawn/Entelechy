@@ -21,7 +21,7 @@ static func read(e: Dictionary, b: Dictionary) -> String:
 		b["gear"] = gear
 	if e.has("link"):
 		var l: Variant = e["link"]
-		if b["kind"] != "pulley" or cell(l) == null:
+		if BuildingDB.like(b["kind"]) != "pulley" or cell(l) == null:
 			return "invalid belt"
 		b["link"] = cell(l)
 	if e.has("items"):
@@ -67,13 +67,13 @@ static func _read_plant(e: Dictionary, b: Dictionary) -> String:
 				return "%s out of range" % prop[0]
 			b[prop[0]] = minf(float(e[prop[0]]), float(prop[1]))
 	if e.has("vein"):
-		if not b["kind"] in ["drill", "tree_tap"] or typeof(e["vein"]) != TYPE_STRING or not RegEx.create_from_string("^-?\\d{1,6}:-?\\d{1,6}:\\d{4}$").search(e["vein"]):
+		if not (BuildingDB.digs(b["kind"]) or b["kind"] == "tree_tap") or typeof(e["vein"]) != TYPE_STRING or not RegEx.create_from_string("^-?\\d{1,6}:-?\\d{1,6}:\\d{4}$").search(e["vein"]):
 			return "invalid deposit"
 		b["vein"] = String(e["vein"])
 	for prop: String in ["fit", "tripped"]:
 		if e.get(prop) == true:
 			b[prop] = true
-	for prop: Array in [["drop", 0, 3], ["reach", 1, 2], ["phase", 0, 3]]:
+	for prop: Array in [["drop", 0, 3], ["reach", 1, 2], ["phase", 0, 3], ["grip", 1, 3]]:
 		if e.has(prop[0]):
 			b[prop[0]] = GameSession._int_in(e[prop[0]], prop[1], prop[2])
 			if b[prop[0]] == null:
@@ -86,7 +86,7 @@ static func _read_plant(e: Dictionary, b: Dictionary) -> String:
 			for id: String in e[box]:
 				b[box][id] = int(e[box][id])
 	if e.has("held"):
-		if b["kind"] != "steam_inserter" or typeof(e["held"]) != TYPE_STRING or not ItemDB.is_item(e["held"]):
+		if BuildingDB.like(b["kind"]) != "steam_inserter" or typeof(e["held"]) != TYPE_STRING or not ItemDB.is_item(e["held"]):
 			return "invalid item in a gripper"
 		b["held"] = String(e["held"])
 	if e.has("gears"):
@@ -99,7 +99,7 @@ static func _read_plant(e: Dictionary, b: Dictionary) -> String:
 		b["links"] = []
 		for l: Variant in e["links"]:
 			if typeof(l) != TYPE_DICTIONARY or cell(l.get("to")) == null or typeof(l.get("item")) != TYPE_STRING or not BuildingDB.LINKS.has(l["item"]) \
-					or not info.has(BuildingDB.LINKS[l["item"]]) or GameSession._int_in(l.get("n"), 1, BuildingDB.LINK_MAX + 4) == null \
+					or not info.has(BuildingDB.LINKS[l["item"]]) or GameSession._int_in(l.get("n"), 1, BuildingDB.SPAN_MAX + 4) == null \
 					or not GameSession._number(l.get("fill", 0.0), 100.0) or float(l.get("fill", 0.0)) < 0.0:
 				return "invalid cable or hose"
 			(b["links"] as Array).append({"to": cell(l["to"]), "item": String(l["item"]), "n": int(l["n"]), "fill": float(l.get("fill", 0.0))})
@@ -109,7 +109,7 @@ static func _read_plant(e: Dictionary, b: Dictionary) -> String:
 ## Everything of a building that is not its place, as plain JSON values.
 static func write(b: Dictionary, row: Dictionary) -> void:
 	for prop: String in ["on", "gear", "items", "limit", "turn", "filter", "water", "steam", "heat", "fuel", "burnt", "volts", "cycle", "ooze",
-			"fit", "tripped", "drop", "reach", "phase", "coals", "tray", "held", "gears", "vein", "job", "sheet", "scrap"]:
+			"fit", "tripped", "drop", "reach", "phase", "grip", "coals", "tray", "held", "gears", "vein", "job", "sheet", "scrap"]:
 		if b.has(prop):
 			row[prop] = b[prop].duplicate(true) if b[prop] is Dictionary or b[prop] is Array else b[prop]
 	if b.has("link"):

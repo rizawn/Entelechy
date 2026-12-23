@@ -22,6 +22,7 @@ var centre: Vector2 = Vector2.ZERO # world x, z
 var zoom: int = 4
 
 var _tiles: Dictionary = {} # Vector3i(x, z, zoom) -> [ImageTexture, last frame used]
+var _plain: WorldGen = null # for the painting threads
 var _jobs: Dictionary = {} # key -> {task, out}
 var _list: VBoxContainer = VBoxContainer.new()
 var _where: Label = UiKit.label("", 13, UiKit.DIM)
@@ -131,7 +132,9 @@ func _process(delta: float) -> void:
 func _want(key: Vector3i) -> void:
 	if _jobs.size() < MAX_JOBS and not _jobs.has(key):
 		var out: Dictionary = {}
-		var gen: WorldGen = world.gen
+		if _plain == null or _plain.world_seed != world.gen.world_seed:
+			_plain = world.gen.untouched()
+		var gen: WorldGen = _plain
 		_jobs[key] = {"out": out, "task": WorkerThreadPool.add_task(func() -> void: out["image"] = paint(gen, key))}
 	if _tiles.size() > MAX_TILES:
 		var old: Array = _tiles.keys()

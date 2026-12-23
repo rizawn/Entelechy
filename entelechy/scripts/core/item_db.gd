@@ -10,7 +10,8 @@ const GROUPS: PackedStringArray = ["raw", "material", "part", "tool", "machine",
 const GROUP_NAMES: PackedStringArray = ["Raw", "Materials", "Parts", "Tools", "Machines", "Construction"]
 
 ## id -> {name, desc, group}. Machines and workshop parts are described in BuildingDB.
-const ITEMS: Dictionary = {
+static var ITEMS: Dictionary = BRIDGE_ITEMS.merged(EraTwoItems.ITEMS)
+const BRIDGE_ITEMS: Dictionary = {
 	"wood": {"name": "Wood", "group": "raw", "desc": "A rough log. The start of nearly everything."},
 	"branch": {"name": "Branch", "group": "raw", "desc": "Springy green wood for handles and pegs."},
 	"bark": {"name": "Bark", "group": "raw", "desc": "Tough strips. Twisted into rope or stitched into belts."},
@@ -113,7 +114,8 @@ const ITEMS: Dictionary = {
 }
 
 ## Tools that speed up gathering: id -> {for: resource kinds, wait: seconds between strokes}.
-const TOOLS: Dictionary = {
+static var TOOLS: Dictionary = _tools()
+const BRIDGE_TOOLS: Dictionary = {
 	"stone_axe": {"for": ["tree", "latex_tree"], "wait": 0.45},
 	"copper_axe": {"for": ["tree", "latex_tree"], "wait": 0.3},
 	"stone_pickaxe": {"for": ["rock", "ore", "coal", "iron_ore", "copper_ore", "clay", "sand"], "wait": 0.45},
@@ -124,7 +126,8 @@ const BARE_HANDS_WAIT: float = 0.9
 
 ## Gatherable world resources. "hits" gather actions empty one; each yields "per_hit" items and
 ## what "extra" lists. pick_center / pick_radius: analytic picking sphere (local, scaled).
-const RESOURCES: Dictionary = {
+static var RESOURCES: Dictionary = BRIDGE_RESOURCES.merged(EraTwoItems.RESOURCES)
+const BRIDGE_RESOURCES: Dictionary = {
 	"tree": {"name": "Tree", "item": "wood", "per_hit": 3, "hits": 3, "block_radius": 0.7, "extra": {"branch": 2, "bark": 1},
 		"pick_center": Vector3(0, 2.0, 0), "pick_radius": 1.5, "verb": "Chop"},
 	"rock": {"name": "Rock", "item": "stone", "per_hit": 2, "hits": 4, "block_radius": 1.0, "extra": {},
@@ -146,6 +149,18 @@ const RESOURCES: Dictionary = {
 	"sand": {"name": "Sand patch", "item": "sand", "per_hit": 2, "hits": 90, "block_radius": 1.2, "extra": {},
 		"pick_center": Vector3(0, 0.1, 0), "pick_radius": 1.1, "verb": "Dig"},
 }
+
+
+static func _tools() -> Dictionary:
+	var out: Dictionary = BRIDGE_TOOLS.duplicate(true)
+	for id: String in EraTwoItems.TOOLS_ALSO:
+		out[id]["for"].append_array(EraTwoItems.TOOLS_ALSO[id])
+	return out.merged(EraTwoItems.TOOLS)
+
+
+## The tool itself and every better one that does the same work.
+static func tool_or_better(id: String) -> Array:
+	return [id] + (EraTwoItems.BETTER.get(id, []) as Array)
 
 
 static func ids() -> PackedStringArray:

@@ -10,9 +10,9 @@ extends RefCounted
 const STEP: float = 0.1
 const TICKS: int = 6
 const PIPE_SPAN: float = 20.0
-const LINES: Dictionary = {"water": ["water_pipe", "fluid_junction", "water_valve", "siphon_valve"],
-	"steam": ["steam_pipe", "steam_elbow", "steam_junction", "steam_valve", "steam_relief", "steam_gauge", "steam_exhaust"]}
-const VALVES: PackedStringArray = ["water_valve", "siphon_valve", "steam_valve"]
+const LINES: Dictionary = {"water": ["water_pipe", "fluid_junction", "water_valve", "siphon_valve", "drain_valve", "water_meter"],
+	"steam": ["steam_pipe", "steam_elbow", "steam_junction", "steam_valve", "steam_relief", "steam_gauge", "steam_exhaust", "steam_main", "steam_main_junction", "isolation_valve"]}
+const VALVES: PackedStringArray = ["water_valve", "siphon_valve", "steam_valve", "isolation_valve"]
 const STEAM_W: float = 2400.0 # through one port
 const SEGMENT_LOSS_W: float = 4.0
 const VENT_W: float = 3000.0
@@ -20,6 +20,9 @@ const LIMIT: float = 0.9 # fill at which a relief opens
 const STEAM_EFF: float = 0.2 # shaft work from steam; the rest leaves with the exhaust
 const HAND_PUMP_L: float = 0.4 # per second
 const BEAM_L: float = 0.5 # per turn
+const STEAM_PUMP_L: float = 0.6 # per second
+const STEAM_PUMP_EFF: float = 0.2
+const DRAIN_L: float = 2.0 # per second
 const PUMP_EFF: float = 0.6
 const HOSE_L: float = 0.5 # per metre
 const LATEX_S: float = 40.0 # seconds per piece
@@ -39,6 +42,7 @@ var _nets: Dictionary = {} # medium -> {of: {cell: vessel}, cells: [[...]], edge
 var _fires: Array[Vector2i] = []
 var _pumps: Array = [] # [cell, water vessel behind, in front]
 var _taps: Array[Vector2i] = []
+var heat: WasteHeat = WasteHeat.new(self)
 
 
 func _init(s: MechSim) -> void:
@@ -85,6 +89,7 @@ func refresh() -> void:
 			_fires.append(c)
 		if session.buildings[c]["kind"] == "tree_tap":
 			_taps.append(c)
+	heat.refresh(cells)
 	current.refresh(cells)
 	for medium: String in LINES:
 		_nets[medium] = _connect(medium, cells)
@@ -95,7 +100,7 @@ func _connect(medium: String, cells: Array) -> Dictionary:
 	var groups: Array = []
 	for c: Vector2i in cells:
 		var kind: String = session.buildings[c]["kind"]
-		if not has(kind, medium) or of.has(c) or has(kind, "lift"):
+		if not has(kind, medium) or of.has(c) or _pumps_it(kind, medium):
 			continue
 		of[c] = groups.size()
 		var group: Array[Vector2i] = [c]
@@ -105,7 +110,7 @@ func _connect(medium: String, cells: Array) -> Dictionary:
 		var i: int = 0
 		while i < group.size():
 			for n: Vector2i in _mates(group[i], medium):
-				if not of.has(n) and _is_line(n, medium):
+				if not of.has(n) and _is_line(n, medium) and _bore(n) == _bore(c): # a wide main is its own vessel
 					of[n] = groups.size() - 1
 					group.append(n)
 			i += 1
@@ -114,7 +119,7 @@ func _connect(medium: String, cells: Array) -> Dictionary:
 		var b: Dictionary = session.buildings[c]
 		if not has(b["kind"], medium):
 			continue
-		if has(b["kind"], "lift"):
+		if _pumps_it(b["kind"], medium):
 			var ends: Array = [-1, -1]
 			for i in 2:
 				var side: Vector2i = c + BuildingDB.dir_of(int(b["rot"])) * (1 if i == 1 else -1)
@@ -127,15 +132,33 @@ func _connect(medium: String, cells: Array) -> Dictionary:
 			continue
 		for n: Vector2i in _mates(c, medium):
 			if of.has(n) and of[n] > of[c] and not _shut(session.buildings[n]):
-				edges.append([of[c], of[n], 0, 0.0, 0.0, null])
+				edges.append([of[c], of[n], 0, 0.0, 0.0, null, minf(_bore(c), _bore(n)), _one_way(c, n)])
 		for l: Dictionary in b.get("links", []):
 			if BuildingDB.LINKS[l["item"]] == medium and of[l["to"]] != of[c] and not _shut(session.buildings[l["to"]]):
-				edges.append([of[c], of[l["to"]], 1 if medium == "water" else 0, _crest(c, l["to"]), hose_litres(l), l])
+				edges.append([of[c], of[l["to"]], 1 if medium == "water" else 0, _crest(c, l["to"]), hose_litres(l), l, 1.0, 0])
 	return {"of": of, "cells": groups, "edges": edges}
 
 
 static func hose_litres(l: Dictionary) -> float:
 	return HOSE_L * int(l["n"])
+
+
+static func _pumps_it(kind: String, medium: String) -> bool:
+	return medium == "water" and has(kind, "lift")
+
+
+## Size of a machine's steam ports, 1 for ordinary pipe.
+func _bore(c: Vector2i) -> float:
+	return float(BuildingDB.INFO[session.buildings[c]["kind"]].get("flow", 1.0))
+
+
+## A check valve passes water from its back to its front: 1 when that is a to b, -1 for b to a.
+func _one_way(a: Vector2i, b: Vector2i) -> int:
+	for pair: Array in [[a, b, 1], [b, a, -1]]:
+		var v: Dictionary = session.buildings[pair[0]]
+		if v["kind"] == "check_valve":
+			return int(pair[2]) if (pair[0] as Vector2i) + BuildingDB.dir_of(v["rot"]) == session.covers.get(pair[1], pair[1]) else -int(pair[2])
+	return 0
 
 
 static func _shut(b: Dictionary) -> bool:
@@ -192,10 +215,14 @@ func _water_shape(c: Vector2i, kind: String) -> Array:
 			return [sim.build.chunks.gen.water_level(), 0.0, true, false]
 		"fill_funnel":
 			return [y + 0.5, 0.4, true, false]
-		"boiler":
-			return [y + 0.5, 0.4, false, true]
 		"water_tank":
 			return [y + 0.1, 0.9, true, true]
+		"industrial_tank":
+			return [y + 0.1, 2.4, true, true]
+		"condenser":
+			return [y + 0.3, 0.4, true, false]
+	if not LINES["water"].has(kind) and kind != "check_valve": # boilers and machines that use it up
+		return [y + 0.5, 0.4, false, true]
 	return [y + 0.2, PIPE_SPAN, true, true]
 
 
@@ -217,15 +244,15 @@ func _settle_drawn() -> void:
 			continue
 		var b: Dictionary = session.buildings[c]
 		var work: float = drawn[c]
-		match String(b["kind"]):
+		match BuildingDB.like(b["kind"]):
 			"steam_crank", "steam_engine":
-				use_steam(b, work / STEAM_EFF)
+				heat.condense(c, use_steam(b, work / float(BuildingDB.INFO[b["kind"]].get("eff", STEAM_EFF))), work)
 				count("shaft_from_steam", work)
 			"small_motor":
 				b["heat"] = maxf(float(b.get("heat", 0.0)) - work / PilotCurrent.ELECTRIC_EFF, 0.0)
 				count("shaft_from_current", work)
 			"small_dynamo":
-				b["heat"] = minf(float(b.get("heat", 0.0)) + work * PilotCurrent.ELECTRIC_EFF, PilotCurrent.DYNAMO_J * 2.0)
+				b["heat"] = minf(float(b.get("heat", 0.0)) + work * PilotCurrent.ELECTRIC_EFF, PilotCurrent.store_of(b["kind"]) * 2.0)
 				count("shaft_to_dynamo", work)
 	drawn.clear()
 
@@ -240,7 +267,7 @@ func use_steam(b: Dictionary, joules: float) -> float:
 
 ## Pushes the next piece of fuel into the fire when it needs one.
 func _feed(b: Dictionary) -> void:
-	if float(b.get("fuel", 0.0)) >= 500.0 or Logistics.fuel_count(b) == 0:
+	if float(b.get("fuel", 0.0)) >= 500.0 * size_of(b) or Logistics.fuel_count(b) == 0:
 		return
 	var id: String = (b["coals"] as Dictionary).keys()[0]
 	Processing._change(b["coals"], id, -1)
@@ -248,15 +275,20 @@ func _feed(b: Dictionary) -> void:
 	count("fuel", BuildingDB.FUELS[id])
 
 
+static func size_of(b: Dictionary) -> float:
+	return float(BuildingDB.INFO[b["kind"]].get("scale", 1.0))
+
+
 func _burn() -> void:
 	for c: Vector2i in _fires:
 		var b: Dictionary = session.buildings[c]
 		var fuel: float = 0.0
-		if b["kind"] == "boiler":
+		var size: float = size_of(b)
+		if BuildingDB.like(b["kind"]) == "boiler":
 			var open: bool = b.get("on", true)
-			if open and float(b.get("water", 0.0)) >= 1.0 and pressure(b) < 0.99:
+			if open and float(b.get("water", 0.0)) >= size and pressure(b) < 0.99:
 				_feed(b)
-			var r: PackedFloat64Array = SimBridge.plant_step(1, PackedFloat64Array([b.get("water", 0.0), b.get("heat", 0.0), b.get("steam", 0.0), b.get("fuel", 0.0)]), PackedFloat64Array([float(open)]))
+			var r: PackedFloat64Array = SimBridge.plant_step(1, PackedFloat64Array([b.get("water", 0.0), b.get("heat", 0.0), b.get("steam", 0.0), b.get("fuel", 0.0)]), PackedFloat64Array([float(open), size]))
 			if r.size() != 7:
 				continue
 			b["water"] = r[0]
@@ -264,7 +296,7 @@ func _burn() -> void:
 			b["steam"] = r[2]
 			b["fuel"] = r[3]
 			fuel = r[4]
-			count("lost", r[5])
+			count("lost", r[5] - heat.catch_from(c, r[5]))
 			count("boiled", r[6])
 			seen[c] = {"burn": r[4] / STEP}
 		else:
@@ -275,14 +307,14 @@ func _burn() -> void:
 			elif float(b.get("heat", 0.0)) <= 0.0:
 				seen[c] = {"burn": 0.0}
 				continue
-			var r: PackedFloat64Array = SimBridge.plant_step(2, PackedFloat64Array([b.get("fuel", 0.0), b.get("heat", 0.0)]), PackedFloat64Array([float(wants)]))
+			var r: PackedFloat64Array = SimBridge.plant_step(2, PackedFloat64Array([b.get("fuel", 0.0), b.get("heat", 0.0)]), PackedFloat64Array([float(wants), size]))
 			if r.size() != 5:
 				continue
 			b["fuel"] = r[0]
 			b["heat"] = r[1] if r[1] > 1.0 else 0.0
 			fuel = r[2]
 			count("fire_work", r[3])
-			count("lost", r[4] + (r[1] if r[1] <= 1.0 else 0.0))
+			count("lost", r[4] - heat.catch_from(c, r[4]) + (r[1] if r[1] <= 1.0 else 0.0))
 			seen[c] = {"burn": r[2] / STEP}
 			e["joule"] = float(e.get("joule", 0.0)) + r[3]
 			var runs: int = 0
@@ -295,8 +327,9 @@ func _burn() -> void:
 		b["burnt"] = float(b.get("burnt", 0.0)) + fuel
 		if float(b["burnt"]) >= BuildingDB.ASH_J:
 			b["burnt"] = float(b["burnt"]) - BuildingDB.ASH_J
-			Processing._change(b.get_or_add("tray", {}) if b["kind"] == "boiler" else session.crusher_entry(c)["out"], "ash", 1)
+			Processing._change(b.get_or_add("tray", {}) if BuildingDB.like(b["kind"]) == "boiler" else session.crusher_entry(c)["out"], "ash", 1)
 		session.dirty = session.dirty or fuel > 0.0
+	heat.boil()
 
 
 static func fitted(b: Dictionary) -> bool:
@@ -318,10 +351,13 @@ func _flow(medium: String) -> void:
 			cap += capacity(session.buildings[c], medium)
 			amount += float(session.buildings[c].get(medium, 0.0))
 		amount = minf(amount, cap)
-		var shape: Array = [0.0, 1.0, b["kind"] == "boiler" or b["kind"] == "steam_buffer" or LINES[medium].has(b["kind"]), b["kind"] != "boiler"]
+		var shape: Array = [0.0, 1.0, BuildingDB.like(b["kind"]) in ["boiler", "steam_buffer"] or b["kind"] == "heat_exchanger" or LINES[medium].has(b["kind"]), BuildingDB.like(b["kind"]) != "boiler" and b["kind"] != "heat_exchanger"]
 		var leak: float = 0.0
 		if medium == "water":
 			shape = _water_shape(g[0], b["kind"])
+			for c: Vector2i in g:
+				if session.buildings[c]["kind"] == "drain_valve" and session.buildings[c].get("on", false):
+					leak += DRAIN_L
 		elif LINES[medium].has(b["kind"]):
 			leak = SEGMENT_LOSS_W * g.size()
 			for c: Vector2i in g:
@@ -333,9 +369,9 @@ func _flow(medium: String) -> void:
 	var e: PackedFloat64Array = PackedFloat64Array()
 	for d: Array in net["edges"]:
 		var high: int = d[0] if rules[d[0]][0] >= rules[d[1]][0] else d[1]
-		var open: bool = rules[high][1] and rules[d[1] if high == d[0] else d[0]][2]
-		var rate: float = 0.0 if not open else 40000.0 if medium == "steam" else 0.5 if d[2] == 1 else 2.0
-		e.append_array([d[0], d[1], d[2], rate, STEAM_W if medium == "steam" else 0.6 if d[2] == 1 else 2.0, d[3], d[4], minf(d[5]["fill"], d[4]) if d[2] == 1 else 0.0])
+		var open: bool = (int(d[7]) == 0 or (high == d[0]) == (int(d[7]) > 0)) and rules[high][1] and rules[d[1] if high == d[0] else d[0]][2]
+		var rate: float = 0.0 if not open else 40000.0 * d[6] if medium == "steam" else 0.5 if d[2] == 1 else 2.0
+		e.append_array([d[0], d[1], d[2], rate, STEAM_W * d[6] if medium == "steam" else 0.6 if d[2] == 1 else 2.0, d[3], d[4], minf(d[5]["fill"], d[4]) if d[2] == 1 else 0.0])
 	if medium == "water":
 		for p: Array in _pumps:
 			if p[1] >= 0 and p[2] >= 0 and p[1] != p[2]:
@@ -376,18 +412,29 @@ func _flow(medium: String) -> void:
 					count("drawn_water", moved)
 				at += 3
 			seen[p[0]] = {"flow": moved / STEP, "lift": lift, "joined": p[1] >= 0 and p[2] >= 0}
-			loads[p[0]] = 9.81 * BEAM_L * lift / (TAU * PUMP_EFF) if moved > 0.0 else 0.0
+			var pump: Dictionary = session.buildings[p[0]]
+			if pump["kind"] == "steam_pump":
+				use_steam(pump, 9.81 * moved * lift / STEAM_PUMP_EFF)
+			elif BuildingDB.turns(pump["kind"]):
+				loads[p[0]] = 9.81 * _stroke(pump) * lift / (TAU * PUMP_EFF) if moved > 0.0 else 0.0
 	else:
 		for i in groups.size():
 			for c: Vector2i in groups[i]:
-				if session.buildings[c]["kind"] != "boiler":
+				if BuildingDB.like(session.buildings[c]["kind"]) != "boiler":
 					seen[c] = {"flow": through[i]}
 
 
 func _pump_litres(c: Vector2i) -> float:
 	if session.buildings[c]["kind"] == "hand_water_pump":
 		return HAND_PUMP_L * STEP if sim.is_crank_driven(c) else 0.0
-	return BEAM_L * absf(sim.rpm_of(c)) / 60.0 * STEP
+	if session.buildings[c]["kind"] == "steam_pump":
+		return STEAM_PUMP_L * STEP * minf(pressure(session.buildings[c]) / 0.25, 1.0)
+	return _stroke(session.buildings[c]) * absf(sim.rpm_of(c)) / 60.0 * STEP
+
+
+## Litres a turning pump lifts per turn.
+static func _stroke(b: Dictionary) -> float:
+	return float(BuildingDB.INFO[b["kind"]].get("stroke", BEAM_L))
 
 
 ## The boiler, tank or lake that would fill a hose, highest first: for priming by hand.
@@ -405,7 +452,7 @@ func prime(cell: Vector2i) -> String:
 			var b: Dictionary = session.buildings[c]
 			if b["kind"] == "water_intake":
 				count("drawn_water", need)
-			elif float(b.get("water", 0.0)) >= need and b["kind"] == "water_tank":
+			elif float(b.get("water", 0.0)) >= need and BuildingDB.like(b["kind"]) == "water_tank":
 				b["water"] = float(b["water"]) - need
 			else:
 				continue
@@ -434,7 +481,7 @@ func _tap() -> void:
 ## What drives a steam or electric source right now, 0..1.
 func input_of(cell: Vector2i) -> float:
 	var b: Dictionary = session.buildings[cell]
-	if b["kind"] == "small_motor":
+	if BuildingDB.like(b["kind"]) == "small_motor":
 		return clampf(float(b.get("volts", 0.0)) / PilotCurrent.VOLTS, 0.0, 1.0) * minf(float(b.get("heat", 0.0)) / 10.0, 1.0)
 	return minf(pressure(b) / 0.25, 1.0) if b.get("on", true) else 0.0
 
@@ -448,6 +495,6 @@ func stocks() -> Dictionary:
 		for l: Dictionary in b.get("links", []):
 			out["water"] += float(l["fill"])
 		out["energy"] += float(b.get("steam", 0.0)) + float(b.get("fuel", 0.0))
-		if BuildingDB.INFO[b["kind"]].has("fire"):
+		if BuildingDB.INFO[b["kind"]].has("scale") or BuildingDB.INFO[b["kind"]].has("fire"):
 			out["energy"] += float(b.get("heat", 0.0))
 	return out

@@ -83,6 +83,7 @@ func _exit_tree() -> void:
 		logistics.arms = null
 	if plant != null:
 		plant.current = null
+		plant.heat = null
 
 
 func _physics_process(delta: float) -> void:
@@ -132,7 +133,7 @@ func _tick() -> void:
 		var s: int = (net.node_of[cell] as Vector2i).x * OUT
 		plant.drawn[cell] = float(plant.drawn.get(cell, 0.0)) + absf(_out[s + 4] * _out[s]) * TICK
 	for cell: Vector2i in plant.loads: # what a dynamo's shaft really received
-		if session.buildings[cell]["kind"] == "small_dynamo":
+		if BuildingDB.like(session.buildings[cell]["kind"]) == "small_dynamo":
 			plant.drawn[cell] = float(plant.drawn.get(cell, 0.0)) + absf(float(plant.loads[cell]) * _out[(net.node_of[cell] as Vector2i).x * OUT]) * TICK
 	if ticks_run % PlantSim.TICKS == 3:
 		plant.step()
@@ -160,7 +161,7 @@ func _rebuild() -> void:
 	_loaded.clear()
 	_lamps.clear()
 	for cell: Vector2i in net.node_of:
-		var kind: String = session.buildings[cell]["kind"]
+		var kind: String = BuildingDB.like(session.buildings[cell]["kind"])
 		if kind in ["load", "brake", "conveyor", "conveyor_corner", "inclined_conveyor", "small_dynamo", "beam_water_pump"] or BuildingDB.is_station(kind):
 			_loaded.append(cell)
 			if session.buildings[cell].has("vein"):
@@ -221,7 +222,7 @@ func _gather_inputs() -> void:
 ## Resisting torque a machine asks for right now, N*m.
 func load_of(cell: Vector2i) -> float:
 	var b: Dictionary = session.buildings[cell]
-	match String(b["kind"]):
+	match BuildingDB.like(b["kind"]):
 		"load":
 			return BuildingDB.LOAD_BLOCK_NM
 		"brake":
@@ -276,13 +277,15 @@ func speed_of_steam(cell: Vector2i) -> float:
 func finished(cell: Vector2i, runs: int) -> void:
 	var kind: String = session.buildings[cell]["kind"]
 	var out: Dictionary = Processing.recipe_of(session.crushers[cell])["out"]
-	var by: Array = source_kinds(cell)
+	var by: Array = source_kinds(cell).map(func(k: String) -> String: return BuildingDB.like(k))
 	session.count_stat("worked:" + kind, runs)
+	if kind in ["industrial_drill", "quarry_machine"]:
+		session.count_stat("worked:big_drill", runs)
 	stats.finished(cell, runs)
 	for id: String in out:
 		var made: int = runs * int(out[id])
 		session.count_stat("made:" + id, made)
-		if kind in ["assembler", "steam_assembler"]:
+		if kind in ["assembler", "steam_assembler", "industrial_assembler"]:
 			session.count_stat("assembled:" + id, made)
 		for how: Array in [["waterwheel", "made_by_water"], ["steam_crank", "made_by_steam"], ["steam_engine", "made_by_steam"], ["small_motor", "made_by_current"]]:
 			if by.has(how[0]):

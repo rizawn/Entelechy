@@ -6,7 +6,7 @@ const AXIS := Vector3(0.0, 0.5, 0.0)
 const PLANET_R := 0.216
 
 ## kind -> { spin group name: [ratio, pivot, follows the input half?, axis if not "x"] }
-static var SPIN: Dictionary = {
+static var SPIN: Dictionary = BuildingDB.shared({
 	"crank": {"Spin_Main": [1.0, AXIS]},
 	"shaft": {"Spin_Main": [1.0, AXIS]},
 	"gears": {
@@ -49,10 +49,34 @@ static var SPIN: Dictionary = {
 	"custom_drive": {"Spin_In": [1.0, AXIS, true], "Spin_Out": [1.0, AXIS]},
 	"beam_water_pump": {"Spin_Side": [1.0, AXIS, false, "z"]},
 	"inclined_conveyor": {"Spin_Side": [1.0, Vector3(0.0, 0.40, 0.0), false, "z"]},
-}
+	"ball_mill": {"Spin_Main": [1.0, AXIS]},
+	"concrete_mixer": {"Spin_Main": [1.0, AXIS]},
+	"concrete_mixer_2": {"Spin_Main": [1.0, AXIS]},
+	"block_machine": {"Spin_Main": [1.0, AXIS]},
+	"ore_crusher": {"Spin_Main": [1.0, AXIS]},
+	"ore_washer": {"Spin_Main": [1.0, AXIS]},
+	"rolling_mill": {"Spin_Main": [1.0, AXIS]},
+	"industrial_press": {"Spin_Main": [1.0, AXIS]},
+	"precision_lathe": {"Spin_Main": [1.0, AXIS]},
+	"milling_machine": {"Spin_Main": [1.0, AXIS]},
+	"wire_mill": {"Spin_Main": [1.0, AXIS]},
+	"winding_machine": {"Spin_Main": [1.0, AXIS]},
+	"pipe_former": {"Spin_Main": [1.0, AXIS]},
+	"fastener_machine": {"Spin_Main": [1.0, AXIS]},
+	"industrial_assembler": {"Spin_Main": [1.0, AXIS]},
+	"tachometer": {"Spin_Main": [1.0, AXIS]},
+	"drill_press": {"Spin_Main": [1.0, AXIS], "Spin_Rod": [4.0, Vector3(0.20, 0.0, 0.0), false, "y"]},
+	"industrial_saw": {"Spin_Main": [1.0, AXIS], "Spin_Side": [5.0, Vector3(0.08, 0.5, 0.0), false, "z"]},
+	"industrial_drill": {"Spin_Main": [1.0, AXIS], "Spin_Rod": [0.8, Vector3.ZERO, false, "y"]},
+	"quarry_machine": {"Spin_Main": [1.0, AXIS], "Spin_Side": [-1.0, Vector3(0.24, 0.60, 0.0), false, "z"]},
+	"steam_drill": {"Spin_Main": [1.0, Vector3.ZERO, false, "y"]},
+	"steam_pump": {"Spin_Main": [1.0, Vector3(0.0, 0.80, 0.24), false, "z"]},
+	"steel_gears": {"Spin_In": [1.0, AXIS, true], "Spin_Out": [1.0, AXIS]},
+	"torque_limiter": {"Spin_In": [1.0, AXIS, true], "Spin_Out": [1.0, AXIS]},
+})
 ## Parts that the shaft shakes or lifts: kind -> [pivot, turn (rad) or move (m) at the top, times per
 ## turn, falls back at once?]
-const ROCKS: Dictionary = {
+static var ROCKS: Dictionary = BuildingDB.shared({
 	"sifter": [Vector3.ZERO, Vector3(0.022, 0.0, 0.0), 1.0, false],
 	"trip_hammer": [Vector3(0.07, 0.69, 0.40), Vector3(0.2, 0.0, 0.0), 4.0, true],
 	"assembler": [Vector3.ZERO, Vector3(0.0, 0.09, 0.0), 1.0, true],
@@ -62,9 +86,14 @@ const ROCKS: Dictionary = {
 	"steam_assembler": [Vector3.ZERO, Vector3(0.0, -0.28, 0.0), 1.0, true],
 	"hand_water_pump": [Vector3(-0.10, 0.96, 0.0), Vector3(0.0, 0.0, 0.32), 1.0, false],
 	"beam_water_pump": [Vector3(0.0, 1.29, 0.0), Vector3(0.0, 0.0, 0.17), 1.0, false],
-}
+	"block_machine": [Vector3.ZERO, Vector3(0.0, -0.20, 0.0), 0.5, true],
+	"ore_crusher": [Vector3(0.46, 1.42, 0.75), Vector3(0.0, 0.0, 0.06), 1.0, false],
+	"industrial_press": [Vector3.ZERO, Vector3(0.0, -0.24, 0.0), 0.5, true],
+	"fastener_machine": [Vector3.ZERO, Vector3(-0.05, 0.0, 0.0), 2.0, true],
+	"industrial_assembler": [Vector3.ZERO, Vector3(0.0, -0.18, 0.0), 1.0, true],
+})
 ## Parts that show an amount or a state; PlantViews moves them. kind -> group -> pivot.
-const PARTS: Dictionary = {
+static var PARTS: Dictionary = BuildingDB.shared({
 	"charcoal_kiln": {"Glow": Vector3(0.18, 0.1, 0.0)},
 	"brick_kiln": {"Glow": Vector3(0.18, 0.1, 0.0)},
 	"stone_furnace": {"Glow": Vector3(0.12, 0.2, 0.0), "Fit": Vector3.ZERO},
@@ -75,17 +104,27 @@ const PARTS: Dictionary = {
 	"water_tank": {"Level": Vector3.ZERO},
 	"tree_tap": {"Fit": Vector3.ZERO},
 	"steam_inserter": {"Boom": Vector3.ZERO, "Arm": Vector3.ZERO, "Grip": Vector3.ZERO},
+	"industrial_kiln": {"Glow": Vector3(0.18, 0.49, 0.0)},
+	"industrial_furnace": {"Glow": Vector3(0.0, 0.65, 0.5)},
+	"blast_furnace": {"Glow": Vector3(-0.05, 0.53, 0.5)},
+	"steel_furnace": {"Glow": Vector3(-0.35, 1.85, 0.5)},
+	"foundry": {"Glow": Vector3(-0.70, 0.54, 0.0), "Fit": Vector3.ZERO},
+	"industrial_boiler": {"Glow": Vector3(0.02, 0.34, 0.5), "Needle": Vector3(-0.10, 1.02, 0.0)},
+	"thermometer": {"Needle": Vector3(0.0, 1.0, 0.0)},
+	"water_meter": {"Needle": Vector3(0.0, 0.44, 0.0)},
+	"tachometer": {"Needle": Vector3(0.0, 0.88, 0.0)},
 	"gable_wall": {"Slope": Vector3.ZERO, "Fill": Vector3.ZERO},
-}
+})
 ## kind -> [lever pivot, axis, and for simple switches: property, its resting value, angle otherwise]
-const LEVERS: Dictionary = {"gearbox": [Vector3(0.0, 0.66, 0.0), Vector3(0, 0, 1)],
+static var LEVERS: Dictionary = BuildingDB.shared({"gearbox": [Vector3(0.0, 0.66, 0.0), Vector3(0, 0, 1)],
 	"clutch": [Vector3(0.145, 0.35, 0.22), Vector3(0, 0, 1)], "brake": [Vector3(0.06, 0.53, 0.31), Vector3(1, 0, 0), "on", false, 0.42],
 	"water_valve": [Vector3(0.0, 0.5, 0.0), Vector3(0, 1, 0), "on", true, PI / 2.0],
 	"siphon_valve": [Vector3(0.0, 0.5, 0.0), Vector3(0, 1, 0), "on", true, PI / 2.0],
 	"steam_valve": [Vector3(0.0, 0.62, 0.0), Vector3(0, 1, 0), "on", true, 1.2],
+	"drain_valve": [Vector3(0.0, 0.5, 0.0), Vector3(0, 1, 0), "on", true, PI / 2.0],
 	"steam_exhaust": [Vector3(0.0, 0.62, 0.0), Vector3(0, 0, 1), "on", false, 0.9],
 	"dc_switch": [Vector3(0.05, 0.80, 0.0), Vector3(0, 0, 1), "on", true, -1.0],
-	"fuse_module": [Vector3(0.09, 1.06, 0.0), Vector3(0, 0, 1), "tripped", false, -1.5]}
+	"fuse_module": [Vector3(0.09, 1.06, 0.0), Vector3(0, 0, 1), "tripped", false, -1.5]})
 
 
 static func _planet(phi: float, r: float = PLANET_R) -> Vector3:

@@ -60,6 +60,8 @@ func _cell_problem(kind: String, cell: Vector2i) -> String:
 		return "Cell is occupied"
 	if build.wheel_cells.has(cell):
 		return "A waterwheel turns here"
+	if session.site_cells.has(Vector3i(g.x, g.y, BuildParts.SLOT_COUNT * storey)):
+		return "Concrete is being cast here"
 	if session.structures.has(Vector3i(g.x, g.y, BuildParts.SLOTS["step"] + BuildParts.SLOT_COUNT * storey)):
 		return "Stairs are in the way"
 	if not chunks.has_chunk(WorldGen.chunk_of(Vector3(g.x + 0.5, 0.0, g.y + 0.5))):
@@ -68,29 +70,37 @@ func _cell_problem(kind: String, cell: Vector2i) -> String:
 		if rules._at(g, 0, storey).is_empty():
 			return "Needs a floor on this storey"
 		if (BuildingDB.turns(kind) or BuildingDB.INFO[kind].has("fire")) and not BuildingDB.MOVERS.has(kind) \
-				and rules._at(g, BuildParts.SLOTS["mount"], storey).is_empty():
+				and rules.bears(g, storey) < 1 and rules._at(g, BuildParts.SLOTS["mount"], storey).is_empty():
 			return "Too heavy for a bare floor: put a machine floor mount here first"
+	var base: int = BuildingDB.INFO[kind].get("base", 0)
+	if rules.bears(g, storey) < base:
+		return "Needs %s under every cell" % BuildParts.CLASSES[base]
+	if storey > 0:
 		return ""
 	if kind == "tree_tap":
 		return ""
+	var digs: bool = BuildingDB.digs(kind)
 	if kind != "drill" and chunks.gen.cell_relief(g) > BuildParts.MAX_RELIEF and not session.structures.has(Vector3i(g.x, g.y, 0)):
 		return "Ground is too uneven (a foundation levels it)"
 	if rules.base_y(cell) < chunks.gen.water_level():
 		return "Under water"
-	if chunks.blocks_cell(g, kind == "drill"):
+	if chunks.blocks_cell(g, digs):
 		return "Blocked by a tree, rock or bush"
 	return ""
 
 
 func _special(kind: String, cell: Vector2i, rot: int, cells: Array[Vector2i]) -> String:
-	if BuildingDB.storey_of(cell) > 0 and kind in ["waterwheel", "drill", "tree_tap", "water_intake"]:
+	if BuildingDB.storey_of(cell) > 0 and (kind in ["waterwheel", "tree_tap", "water_intake"] or BuildingDB.digs(kind)):
 		return "This one only works on the ground"
+	if BuildingDB.digs(kind):
+		var vein: String = vein_at(cell)
+		if vein == "":
+			return "Nothing to drill here. Stand it on an open patch, or on the place of a cleared rock or ore deposit."
+		if not RecipeDB.at(kind).any(func(id: String) -> bool: return RecipeDB.RECIPES[id]["vein"] == vein):
+			return "It cannot dig this. It breaks stone, limestone and gravel."
 	match kind:
 		"waterwheel":
 			return _wheel_problem(cell, rot)
-		"drill":
-			if vein_at(cell) == "":
-				return "Nothing to drill here. Stand it on an open patch, or on the place of a cleared rock or ore deposit."
 		"tree_tap":
 			if vein_id(cell, ["latex_tree"]) == "":
 				return "A tap needs a living latex tree: aim at the trunk"
@@ -131,8 +141,8 @@ func _wheel_problem(cell: Vector2i, rot: int) -> String:
 	return ""
 
 
-## Placement rules of a workshop part.
-func part(kind: String, cell: Vector2i, rot: int, level: int, free: bool = false) -> Dictionary:
+## Placement rules of a workshop part. With `y` its height is already known.
+func part(kind: String, cell: Vector2i, rot: int, level: int, free: bool = false, y: Variant = null) -> Dictionary:
 	if rot < 0 or rot > 3:
 		return _no("Bad rotation")
 	if maxi(absi(cell.x), absi(cell.y)) >= GameSession.COORD_LIMIT:
@@ -141,11 +151,14 @@ func part(kind: String, cell: Vector2i, rot: int, level: int, free: bool = false
 		return _no("Building limit reached")
 	if session.structures.has(BuildParts.key_of(kind, cell, rot, level)):
 		return _no("There is already a part here")
+	if session.site_cells.has(BuildParts.key_of(kind, cell, rot, level)):
+		return _no("Concrete is being cast here")
 	if not chunks.has_chunk(WorldGen.chunk_of(Vector3(cell.x + 0.5, 0.0, cell.y + 0.5))):
 		return _no("Terrain not loaded here")
 	if chunks.blocks_cell(cell):
 		return _no("Blocked by a tree, rock or bush")
-	var y: Variant = rules.stand(kind, cell, rot, level)
+	if y == null:
+		y = rules.stand(kind, cell, rot, level)
 	if y is String:
 		return _no(y)
 	var slot: String = BuildingDB.STRUCTURES[kind]["slot"]
@@ -176,9 +189,12 @@ func held_part(key: Vector3i) -> String:
 		return "A machine stands on it. Remove the machine first." if machine_on(cell, level) != null else ""
 	if not BuildParts._carries(session.structures[key]["kind"]) or level + 1 >= BuildParts.LEVELS:
 		return ""
-	for d: Vector2i in [Vector2i.ZERO] + BuildingDB.DIRS:
-		if not rules._at(cell + d, 0, level + 1).is_empty() and not _platform_held(cell + d, level + 1, key):
-			return "It is the last support of a floor with a machine on it"
+	var far: int = BuildingDB.STRUCTURES[session.structures[key]["kind"]].get("reach", 1)
+	for x in range(-far, far + 1):
+		for z in range(-far, far + 1):
+			var at: Vector2i = cell + Vector2i(x, z)
+			if not rules._at(at, 0, level + 1).is_empty() and not _platform_held(at, level + 1, key):
+				return "It is the last support of a floor with a machine on it"
 	return ""
 
 
@@ -190,10 +206,9 @@ func _platform_held(from: Vector2i, level: int, without: Vector3i) -> bool:
 	while not open.is_empty():
 		var c: Vector2i = open.pop_back()
 		loaded = loaded or machine_on(c, level) != null
-		for d: Vector2i in [Vector2i.ZERO] + BuildingDB.DIRS:
-			for k: Vector3i in rules.by_cell.get(c + d, []):
-				if k != without and k.z / BuildParts.SLOT_COUNT == level - 1 and BuildParts._carries(session.structures[k]["kind"]):
-					return true
+		if rules.support(c, level, without) != null:
+			return true
+		for d: Vector2i in BuildingDB.DIRS:
 			if not seen.has(c + d) and not rules._at(c + d, 0, level).is_empty():
 				seen[c + d] = true
 				open.append(c + d)

@@ -5,6 +5,8 @@
 `== name` starts a model. `!steel Spin_Main` at the end of a line is short for the material
 ent_steel and the group <name>/Spin_Main. `%base`, `%lamp` ... insert the block of that name.
 `[shape for i in range(n)]` joins n copies into one part.
+`%include file` puts another source in its place.
+`&NAME(a,b) = expression` makes a short form for the whole file; later ones may use earlier ones.
 """
 import json, pathlib, re, subprocess, sys
 
@@ -24,16 +26,44 @@ MATS = {
     "ceramic": "(0.90,0.88,0.82), metallic=0, roughness=0.25", "ember": "(1.0,0.36,0.08), metallic=0, roughness=1",
     "glow_lamp": "(1.0,0.86,0.6), metallic=0, roughness=1", "water": "(0.20,0.42,0.50), metallic=0.1, roughness=0.1",
     "rubber": "(0.05,0.05,0.05), metallic=0, roughness=0.9",
+    "concrete": "(0.58,0.57,0.54), metallic=0, roughness=0.95", "limestone": "(0.72,0.68,0.58), metallic=0, roughness=0.95",
+    "firebrick": "(0.80,0.68,0.48), metallic=0, roughness=0.95", "tin_ore": "(0.16,0.14,0.15), metallic=0.2, roughness=0.6",
+    "silica": "(0.88,0.86,0.80), metallic=0, roughness=0.9", "soil": "(0.24,0.17,0.11), metallic=0, roughness=1",
+    "glass": "(0.70,0.85,0.88), metallic=0, roughness=0.08", "paint_slate": "(0.30,0.37,0.44), metallic=0.1, roughness=0.6",
+    "paint_red": "(0.55,0.14,0.09), metallic=0.1, roughness=0.6", "sheet": "(0.55,0.58,0.60), metallic=0.8, roughness=0.5",
 }
 src, out, only = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]).resolve(), sys.argv[3:]
-blocks, models, cur = {}, {}, None
-for line in src.read_text(encoding="utf8").splitlines():
+blocks, models, cur, short = {}, {}, None, {}
+text = re.sub(r"(?m)^%include (\S+)$", lambda m: (src.parent / m[1]).read_text(encoding="utf8"), src.read_text(encoding="utf8"))
+for line in text.splitlines():
     if line.startswith("== "):
         cur = models.setdefault(line[3:].strip(), [])
     elif line.startswith("%% "):
         cur = blocks.setdefault(line[3:].strip(), [])
+    elif line.startswith("&"):
+        m = re.match(r"&(\w+)\(([^)]*)\) = (.*)", line)
+        short[m[1]] = (m[2].replace(" ", "").split(","), m[3])
     elif line.strip() and not line.startswith("#"):
         cur.append(line)
+
+
+def expand(line):
+    """Puts the long form in place of every &short(...) use."""
+    while m := re.search(r"\b(%s)\(" % "|".join(short or ["$^"]), line):
+        depth, a, args = 1, m.end(), [""]
+        while depth:
+            c = line[a]
+            depth += (c in "([") - (c in ")]")
+            if c == "," and depth == 1:
+                args.append("")
+            elif depth:
+                args[-1] += c
+            a += 1
+        names, body = short[m[1]]
+        assert len(names) == len(args), line
+        given = dict(zip(names, (x.strip() for x in args)))
+        line = line[:m.start()] + "(" + re.sub(r"\b(%s)\b" % "|".join(names), lambda k: given[k[1]] if re.fullmatch(r"\w[\w.]*", given[k[1]]) else "(%s)" % given[k[1]], body) + ")" + line[a:]
+    return line
 
 
 def repeat(line):
@@ -55,7 +85,7 @@ def code(name):
     for l in models[name]:
         lines += blocks[l[1:].strip()] if l.startswith("%") else [l]
     return "\n".join(re.sub(r"!(\w+) (\w+)$", lambda m: '| smooth(35) | mat("ent_%s", color=%s) | group("%s/%s")' % (
-        m[1], MATS[m[1]], name.capitalize(), m[2]), repeat(l)) for l in lines)
+        m[1], MATS[m[1]], name.capitalize(), m[2]), repeat(expand(l))) for l in lines)
 
 
 proc = subprocess.Popen("npx -y -p forma-3d forma-3d-mcp", shell=True, stdin=subprocess.PIPE, stdout=subprocess.PIPE,

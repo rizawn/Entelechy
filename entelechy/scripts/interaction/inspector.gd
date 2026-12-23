@@ -44,10 +44,10 @@ static func _turning(lines: Array[String], kind: String, b: Dictionary, r: Dicti
 	if BuildingDB.INFO[kind].get("halves", false):
 		lines.append("Speed in %.1f rpm, out %.1f rpm" % [_rpm(r["rpm_in"]), _rpm(r["rpm"])])
 		lines.append("Torque in %.1f N·m, out %.1f N·m" % [r["torque_in"], r["torque"]])
-		if kind == "gearbox":
+		if BuildingDB.like(kind) == "gearbox":
 			lines.append("Ratio %s" % BuildingDB.GEARBOX_NAMES[int(b.get("gear", 0))])
-		elif kind == "clutch":
-			lines.append("Holds up to %.0f N·m" % BuildingDB.CLUTCH_NM)
+		elif BuildingDB.like(kind) in ["clutch", "torque_limiter"]:
+			lines.append("Holds up to %.0f N·m" % BuildingDB.INFO[kind].get("nm", BuildingDB.CLUTCH_NM))
 		else:
 			lines.append("Lost in the teeth: %.1f W" % maxf(float(r["power_in"]) - float(r["power"]), 0.0))
 	elif int(BuildingDB.INFO[kind].get("source", 0)) != 0:
@@ -62,7 +62,7 @@ static func _turning(lines: Array[String], kind: String, b: Dictionary, r: Dicti
 		lines.append("Speed %.1f rpm" % _rpm(r["rpm"]))
 		lines.append("Load asks for %.1f N·m, delivered %.1f N·m" % [r["demand"], r["torque"]])
 		lines.append("Power through here %.0f W" % r["power"])
-	if kind == "flywheel":
+	if BuildingDB.like(kind) == "flywheel":
 		lines.append("Stored energy %.0f J" % r["energy"])
 	if not src.is_empty() and int(BuildingDB.INFO[kind].get("source", 0)) == 0 and float(src["stall"]) > 0.0:
 		lines.append("Source: %s, %.0f of %.0f W used" % ["%d sources" % src["count"] if int(src["count"]) > 1 else BuildingDB.display_name(src["kind"]).to_lower(), src["power"], src["peak"]])

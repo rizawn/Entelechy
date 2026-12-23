@@ -245,7 +245,7 @@ void fill_net_step(void *out, int64_t slot, const void *inputs, int64_t ticks)
 void fill_curve(void *out, int64_t kind, double input)
 {
     double v[3] = {0.0, 0.0, 0.0};
-    if (kind >= MECH_SOURCE_NONE && kind <= MECH_SOURCE_MOTOR && input >= -MECH_MAX_FLOW_M_S &&
+    if (kind >= MECH_SOURCE_NONE && kind <= MECH_SOURCE_INDUSTRIAL_MOTOR && input >= -MECH_MAX_FLOW_M_S &&
         input <= MECH_MAX_FLOW_M_S) {
         mech_source_curve(static_cast<int32_t>(kind), input, &v[0], &v[1], &v[2]);
     }
@@ -323,12 +323,12 @@ bool plant_current(const double *a, int64_t n, const double *b, int64_t m, void 
     return true;
 }
 
-bool plant_vessels_of_fire(int64_t kind, const double *a, const double *b, void *out)
+bool plant_vessels_of_fire(int64_t kind, const double *a, const double *b, double scale, void *out)
 {
     double r[7];
     if (kind == 1) {
         plant_boiler s = {a[0], a[1], a[2], a[3], 0.0, 0.0, 0.0};
-        if (plant_boiler_step(&s, b[0] != 0.0) != PLANT_OK) {
+        if (plant_boiler_step(&s, b[0] != 0.0, scale) != PLANT_OK) {
             return false;
         }
         const double all[7] = {s.water, s.heat, s.steam, s.fuel, s.burnt, s.lost, s.boiled};
@@ -337,7 +337,7 @@ bool plant_vessels_of_fire(int64_t kind, const double *a, const double *b, void 
         }
     } else {
         plant_fire s = {a[0], a[1], 0.0, 0.0, 0.0};
-        if (plant_fire_step(&s, b[0] != 0.0) != PLANT_OK) {
+        if (plant_fire_step(&s, b[0] != 0.0, scale) != PLANT_OK) {
             return false;
         }
         const double all[5] = {s.fuel, s.heat, s.burnt, s.work, s.lost};
@@ -360,9 +360,10 @@ void fill_plant(void *out, int64_t kind, const void *a_arr, const void *b_arr)
     const int64_t n = packed_size(g_f64, a_arr), m = packed_size(g_f64, b_arr);
     const double *a = n > 0 ? g_api.f64_index_const(a_arr, 0) : nullptr;
     const double *b = m > 0 ? g_api.f64_index_const(b_arr, 0) : nullptr;
+    const double scale = m == 2 ? b[1] : 1.0; // size of a firebox, in small ones
     const bool ok = kind == 0   ? plant_flow(a, n, b, m, out)
-                    : kind == 1 ? n == 4 && m == 1 && plant_vessels_of_fire(kind, a, b, out)
-                    : kind == 2 ? n == 2 && m == 1 && plant_vessels_of_fire(kind, a, b, out)
+                    : kind == 1 ? n == 4 && (m == 1 || m == 2) && plant_vessels_of_fire(kind, a, b, scale, out)
+                    : kind == 2 ? n == 2 && (m == 1 || m == 2) && plant_vessels_of_fire(kind, a, b, scale, out)
                     : kind == 3 && plant_current(a, n, b, m, out);
     if (!ok) {
         g_f64.ctor(out, nullptr);

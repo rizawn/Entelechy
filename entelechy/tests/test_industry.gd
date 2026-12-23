@@ -259,7 +259,7 @@ func test_removing_a_full_machine_returns_its_content() -> void:
 
 func test_workshop_kit_rules_refunds_and_save() -> void:
 	session.mode = GameSession.MODE_SURVIVAL
-	for k: String in BuildingDB.STRUCTURES:
+	for k: String in ["foundation", "wall", "roof", "post", "beam"]:
 		session.inventory.add(k, 4)
 	check(not bm.check_place("roof", Vector2i(1, 1), 0)["ok"], "a roof needs support")
 	check(not bm.check_place("beam", Vector2i(1, 1), 0)["ok"], "a beam needs support")

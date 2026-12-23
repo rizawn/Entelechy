@@ -51,6 +51,8 @@ var fp_pos: Vector3 = Vector3.ZERO # feet position
 var fp_pitch: float = 0.0
 var crouching: bool = false
 var swimming: bool = false
+## (feet) -> how much faster one walks on what lies there.
+var pace: Callable = Callable()
 var speed: float = 0.0 # smoothed walking speed, m/s
 var bob_phase: float = 0.0 # radians, one step every PI
 ## Feet position (Vector3) the player walks to and leans in at while working a machine, or null.
@@ -294,6 +296,8 @@ func _update_walk(delta: float, move: Vector2, sprint: bool) -> void:
 	crouching = input_enabled and Input.is_action_pressed("crouch")
 	crouching = crouching and not swimming
 	var top: float = SWIM_SPEED * (1.3 if sprint else 1.0) if swimming else CROUCH_SPEED if crouching else (SPRINT_SPEED if sprint else WALK_SPEED)
+	if pace.is_valid() and not swimming:
+		top *= float(pace.call(fp_pos))
 	var step: Vector3 = (_forward() * move.y + _right() * move.x)
 	if step.length_squared() > 1.0:
 		step = step.normalized()

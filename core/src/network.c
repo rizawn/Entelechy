@@ -25,8 +25,8 @@ static void source_line(int32_t kind, double input, double *t0, double *k)
         *t0 = push * input;
         *k = push * MECH_WHEEL_RADIUS_M;
     } else if (kind >= MECH_SOURCE_STEAM_CRANK && input > 0.0) {
-        static const double watt[3] = {200.0, 480.0, 45.0};
-        static const double rpm[3] = {150.0, 240.0, 150.0}; /* free speed; best at half of it */
+        static const double watt[6] = {200.0, 480.0, 45.0, 2400.0, 4500.0, 750.0};
+        static const double rpm[6] = {150.0, 240.0, 150.0, 240.0, 600.0, 300.0}; /* free speed; best at half of it */
         const double w0 = rpm[kind - MECH_SOURCE_STEAM_CRANK] * MECH_TWO_PI / 60.0;
         *t0 = 4.0 * watt[kind - MECH_SOURCE_STEAM_CRANK] / w0 * fmin(input, 1.0);
         *k = *t0 / w0;
@@ -55,7 +55,7 @@ static mech_net_status check_defs(const mech_node_def *n, int32_t nc, const mech
             n[i].friction > MECH_NET_MAX_LOAD || !finite_d(n[i].drag) || n[i].drag < 0.0 ||
             n[i].drag > MECH_NET_MAX_LOAD || !finite_d(n[i].omega) || fabs(n[i].omega) > 1e6 ||
             !finite_d(n[i].angle) || n[i].source < MECH_SOURCE_NONE ||
-            n[i].source > MECH_SOURCE_MOTOR) {
+            n[i].source > MECH_SOURCE_INDUSTRIAL_MOTOR) {
             return MECH_NET_ERR_NODE;
         }
     }

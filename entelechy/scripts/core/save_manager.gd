@@ -15,8 +15,9 @@ extends RefCounted
 const FORMAT: String = "entelechy-save"
 ## Version 2 added workshop parts, item logistics, spin, quests and the hotbar. Version 1 files
 ## still load; the first save over one keeps the original next to it (keep_original). Version 4 (v0.3.6)
-## added water, steam, current, benches, blueprints and deposits.
-const VERSION: int = 4
+## added water, steam, current, benches, blueprints and deposits. Version 5 (v0.4.0) added reshaped
+## ground, concrete sites and the second layer of deposits.
+const VERSION: int = 5
 const OLDEST_VERSION: int = 1
 const DEFAULT_PATH: String = "user://saves/world.json"
 const MAX_BYTES: int = 32 * 1024 * 1024

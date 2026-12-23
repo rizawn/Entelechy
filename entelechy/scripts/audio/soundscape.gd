@@ -7,13 +7,17 @@ const DIR: String = "res://audio/%s.ogg"
 const MACHINE_RANGE: float = 28.0
 const MACHINE_VOICES: int = 10
 ## Machines with a voice of their own; every other turning part sounds like a shaft.
-const LOOPS: Dictionary = {"gears": "gears_loop", "gearbox": "gears_loop", "junction": "gears_loop",
+static var LOOPS: Dictionary = BuildingDB.shared({"gears": "gears_loop", "gearbox": "gears_loop", "junction": "gears_loop",
 	"crusher": "crusher_loop", "sawmill": "saw_loop", "waterwheel": "water_loop", "conveyor": "belt_loop",
 	"gears_large": "gears_loop", "drill": "crusher_loop", "grinder": "crusher_loop", "sifter": "belt_loop",
 	"lathe": "saw_loop", "trip_hammer": "gears_loop", "assembler": "gears_loop",
 	"custom_drive": "gears_loop", "inclined_conveyor": "belt_loop", "steam_crank": "chuff_loop", "steam_engine": "chuff_loop",
 	"small_dynamo": "hum_loop", "small_motor": "hum_loop", "steam_converter": "chuff_loop", "steam_assembler": "chuff_loop",
-	"steam_exhaust": "hiss_loop", "steam_relief": "hiss_loop"}
+	"steam_exhaust": "hiss_loop", "steam_relief": "hiss_loop",
+	"ball_mill": "crusher_loop", "ore_crusher": "crusher_loop", "industrial_drill": "crusher_loop", "quarry_machine": "crusher_loop", "concrete_mixer": "crusher_loop", "concrete_mixer_2": "crusher_loop",
+	"industrial_saw": "saw_loop", "precision_lathe": "saw_loop", "milling_machine": "saw_loop", "drill_press": "saw_loop", "ore_washer": "water_loop", "rolling_mill": "gears_loop", "steel_gears": "gears_loop",
+	"industrial_press": "gears_loop", "industrial_assembler": "gears_loop", "wire_mill": "belt_loop", "pipe_former": "gears_loop", "fastener_machine": "gears_loop", "winding_machine": "belt_loop",
+	"block_machine": "gears_loop", "steam_drill": "chuff_loop", "steam_pump": "chuff_loop"})
 const RIVER_RANGE: float = 30.0
 ## contact -> [sound, variants, volume dB]
 const CONTACTS: Dictionary = {
@@ -21,6 +25,7 @@ const CONTACTS: Dictionary = {
 	"bush": ["rustle", 3, -6.0], "place": ["tap", 3, -4.0], "remove": ["tap", 3, -7.0],
 	"craft": ["tap", 3, -6.0], "operate": ["tap", 3, -5.0], "feed": ["stones", 3, -4.0], "collect": ["stones", 3, -8.0],
 	"coal": ["mine", 3, -5.0], "iron_ore": ["mine", 3, -4.0], "copper_ore": ["mine", 3, -4.0], "clay": ["stones", 3, -5.0], "sand": ["stones", 3, -7.0],
+	"limestone": ["mine", 3, -4.0], "tin_ore": ["mine", 3, -4.0], "gravel_patch": ["stones", 3, -5.0], "silica": ["stones", 3, -7.0], "fireclay": ["stones", 3, -5.0], "dig": ["stones", 3, -5.0],
 	"latex_tree": ["chop", 3, 0.0], "pour": ["pour", 2, -3.0], "fill": ["pour", 2, -5.0],
 }
 
@@ -98,7 +103,7 @@ func _contact(what: String, pos: Vector3) -> void:
 func _step() -> void:
 	var p: Vector3 = world.rig.fp_pos
 	var under: String = world.build.rules.floor_kind(p.x, p.z, p.y)
-	if under != "" and not under.contains("stone") and under != "foundation": # boards
+	if under != "" and not under.contains("stone") and under != "foundation" and BuildingDB.STRUCTURES[under].get("group") != "Concrete" and under != "gravel_road": # boards
 		_flat("tap_%d" % (randi() % 3), -18.0 if world.rig.crouching else -12.0)
 		return
 	var ground: String = "grass"

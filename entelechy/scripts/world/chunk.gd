@@ -79,6 +79,34 @@ static func _solid(kind: String, mesh: Mesh, sc: float) -> Vector2:
 	return Vector2(minf(box.size.x, box.size.z) * 0.42, box.end.y) * sc
 
 
+## Takes over new heights of the vertices from lo to hi, without building the chunk again.
+func regrade(gen: WorldGen, lo: Vector2i, hi: Vector2i) -> void:
+	var n: int = WorldGen.VERTS
+	var origin: Vector2i = coord * WorldGen.CHUNK_SIZE
+	var fresh: Array = terrain.duplicate() # a thread may still be planting grass on the old one
+	var verts: PackedVector3Array = fresh[Mesh.ARRAY_VERTEX]
+	var norms: PackedVector3Array = fresh[Mesh.ARRAY_NORMAL]
+	var cols: PackedColorArray = fresh[Mesh.ARRAY_COLOR]
+	for z in range(maxi(lo.y - 1 - origin.y, 0), mini(hi.y + 1 - origin.y, n - 1) + 1):
+		for x in range(maxi(lo.x - 1 - origin.x, 0), mini(hi.x + 1 - origin.x, n - 1) + 1):
+			var at: Vector2i = origin + Vector2i(x, z)
+			var h: float = gen.height(at.x, at.y)
+			verts[z * n + x] = Vector3(x, h, z)
+			norms[z * n + x] = Vector3(gen.height(at.x - 1, at.y) - gen.height(at.x + 1, at.y), 2.0, gen.height(at.x, at.y - 1) - gen.height(at.x, at.y + 1)).normalized()
+			cols[z * n + x] = gen.ground_weights(at.x, at.y, h)
+	fresh[Mesh.ARRAY_VERTEX] = verts
+	fresh[Mesh.ARRAY_NORMAL] = norms
+	fresh[Mesh.ARRAY_COLOR] = cols
+	terrain = fresh
+	terrain_instance.mesh = _terrain_mesh(terrain)
+	var area: Rect2 = Rect2(lo - Vector2i.ONE, hi - lo + Vector2i(2, 2))
+	for id: String in resources:
+		var r: Dictionary = resources[id]
+		if area.has_point(Vector2(r["pos"].x, r["pos"].z)):
+			r["pos"] = Vector3(r["pos"].x, gen.height(r["pos"].x, r["pos"].z), r["pos"].z)
+			(r["node"] as Node3D).position.y = r["pos"].y
+
+
 ## Normal of the terrain vertex nearest to a chunk-local point.
 func _slope(x: float, z: float) -> Vector3:
 	var n: int = WorldGen.VERTS

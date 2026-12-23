@@ -9,7 +9,6 @@ extends RefCounted
 
 const BELT_Y: float = 0.36
 const HEIGHTS: Dictionary = {"shaft": 0.5, "water": 0.3, "steam": 0.3, "wire": 0.9}
-const BELTS: PackedStringArray = ["conveyor", "conveyor_corner", "inclined_conveyor"]
 
 
 static func of(cell: Vector2i, b: Dictionary, e: Dictionary = {}) -> Array[Dictionary]:
@@ -17,7 +16,9 @@ static func of(cell: Vector2i, b: Dictionary, e: Dictionary = {}) -> Array[Dicti
 	var info: Dictionary = BuildingDB.INFO[b["kind"]]
 	var rot: int = b["rot"]
 	for d: int in MechNetwork.ports(b):
-		out.append(_port("shaft", cell, d, "both"))
+		var p: Dictionary = _port("shaft", cell, d, "both")
+		_push_out(p, cell, b)
+		out.append(p)
 	for medium: String in ["water", "steam"]:
 		for side: Array in BuildingDB.pipe_sides(cell, b, medium):
 			out.append(_port(medium, side[0], side[1], "both"))
@@ -34,7 +35,7 @@ static func _items(out: Array[Dictionary], cell: Vector2i, b: Dictionary, e: Dic
 	var rot: int = b["rot"]
 	var own: Array[Vector2i] = BuildingDB.cells_of(cell, b)
 	var recipe: Dictionary = Processing.recipe_of(e) if not e.is_empty() else {"in": {}, "out": {}}
-	if kind == "steam_inserter":
+	if BuildingDB.like(kind) == "steam_inserter":
 		for end: Array in [[Arms.pickup(cell, b), "in"], [Arms.target(cell, b), "out"]]:
 			var p: Dictionary = _port("item", cell, rot, end[1])
 			p["next"] = end[0]
@@ -54,19 +55,34 @@ static func _items(out: Array[Dictionary], cell: Vector2i, b: Dictionary, e: Dic
 			p["cell"] = own[-1]
 			p["height"] += BuildParts.STOREY
 			p["at"] += Vector3(BuildingDB.dir_of(rot).x * 2.0, BuildParts.STOREY, BuildingDB.dir_of(rot).y * 2.0)
+		else:
+			_push_out(p, cell, b)
 		p["filter"] = (recipe["out"] as Dictionary).keys()
 		out.append(p)
-	if not (BuildingDB.MOVERS.has(kind) or BuildingDB.is_station(kind) or BuildingDB.is_crate(kind) or kind == "boiler"):
+	if not (BuildingDB.MOVERS.has(kind) or BuildingDB.is_station(kind) or BuildingDB.is_crate(kind) or BuildingDB.like(kind) == "boiler"):
 		return
 	for c: Vector2i in own:
 		for d in 4:
 			# A hopper only draws from behind; everything else takes from any side it does not push to.
-			if own.has(c + BuildingDB.DIRS[d]) or (c == cell and outs.has(d)) or (kind == "hopper" and d != posmod(rot + 2, 4)) or (kind == "inclined_conveyor" and c != cell):
+			if own.has(c + BuildingDB.DIRS[d]) or (outs.has(d) and BuildingDB.beyond(cell, b, d) == c + BuildingDB.DIRS[d]) or (kind == "hopper" and d != posmod(rot + 2, 4)) or (kind == "inclined_conveyor" and c != cell):
 				continue
 			var p: Dictionary = _port("item", c, d, "in")
-			p["filter"] = (recipe["in"] as Dictionary).keys() if BuildingDB.is_station(kind) else BuildingDB.FUELS.keys() if kind == "boiler" else []
+			p["filter"] = (recipe["in"] as Dictionary).keys() if BuildingDB.is_station(kind) else info_burns(kind) if BuildingDB.like(kind) == "boiler" else []
 			p["capacity"] = BuildingDB.FEED_MAX if BuildingDB.is_station(kind) else int(Logistics.CAPACITY.get(kind, BuildingDB.CRATES.get(kind, BuildingDB.FUEL_MAX)))
 			out.append(p)
+
+
+## Moves a port of a large machine from its origin to the edge it really leaves at.
+static func _push_out(p: Dictionary, cell: Vector2i, b: Dictionary) -> void:
+	var next: Vector2i = BuildingDB.beyond(cell, b, p["side"])
+	var off: Vector2i = next - (p["next"] as Vector2i)
+	p["next"] = next
+	p["cell"] += off
+	p["at"] += Vector3(off.x, 0.0, off.y)
+
+
+static func info_burns(kind: String) -> Array:
+	return BuildingDB.INFO[kind].get("burns", BuildingDB.FUELS.keys())
 
 
 static func _port(kind: String, cell: Vector2i, side: int, flow: String) -> Dictionary:
@@ -116,6 +132,7 @@ static func link_problem(buildings: Dictionary, a: Vector2i, b: Vector2i, item: 
 			return "the %s has no place for it" % BuildingDB.display_name(buildings[c]["kind"]).to_lower()
 		if (buildings[c].get("links", []) as Array).size() >= 8:
 			return "too many ends on one machine"
-	if link_length(a, b) > BuildingDB.LINK_MAX:
-		return "%d m apart, at most %d m" % [link_length(a, b), BuildingDB.LINK_MAX]
+	var most: int = mini(BuildingDB.INFO[buildings[a]["kind"]].get("span", BuildingDB.LINK_MAX), BuildingDB.INFO[buildings[b]["kind"]].get("span", BuildingDB.LINK_MAX)) if item == "reinforced_cable" else BuildingDB.LINK_MAX
+	if link_length(a, b) > most:
+		return "%d m apart, at most %d m" % [link_length(a, b), most]
 	return ""

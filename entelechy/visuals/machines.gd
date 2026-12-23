@@ -150,7 +150,7 @@ func configure(model: Node3D, b: Dictionary) -> void:
 		return
 	var hinge := model.get_meta("hinge") as Node3D
 	var kind: String = model.get_meta("machine_kind")
-	match kind:
+	match BuildingDB.like(kind):
 		"clutch":
 			var on: bool = b.get("on", true)
 			hinge.basis = Basis(MachineMotion.LEVERS[kind][1], 0.0 if on else -0.32)

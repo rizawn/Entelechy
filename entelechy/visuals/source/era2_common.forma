@@ -1,0 +1,54 @@
+# Short forms and shared blocks of the v0.4.0 models. Metres, Z up, front along +X.
+# Cells: a cover (0,1) of the game lies at y = -1 here. Shafts at 0.5, water and steam ports at 0.30.
+&B(px,py,pz,sx,sy,sz) = box(sx,sy,sz,z0=pz) | move(px,py,0)
+&R(px,py,pz,sx,sy,sz) = box(sx,sy,sz,z0=pz) | bevel(all,0.014) | move(px,py,0)
+&CX(px,py,pz,rr,ln) = cyl(rr,ln,segs=40,axis=x,at=(px,py,pz))
+&CY(px,py,pz,rr,ln) = cyl(rr,ln,segs=40,axis=y,at=(px,py,pz))
+&CZ(px,py,pz,rr,ln) = cyl(rr,ln,segs=40,z0=pz) | move(px,py,0)
+&PX(px,py,pz,ro,ri,ln) = pipe(ro,ri,ln,segs=56) | rot(0,90,0) | move(px,py,pz)
+&PZ(px,py,pz,ro,ri,ln) = pipe(ro,ri,ln,segs=56) | move(px,py,pz)
+&TW(ee) = ee | add(ee | mirror(y))
+&TU(ee) = ee | add(ee | mirror(x))
+&Q4(ee) = ee | add(ee | mirror(x)) | add(ee | mirror(y)) | add(ee | mirror(x) | mirror(y))
+&RING(ee,nn) = [ee | rot(0,0,i*360/nn) for i in range(nn)]
+%% flange
+_fb = cyl(0.0105,0.014,segs=6,axis=x,at=(0.469,0.054,0))
+_flange = cyl(0.075,0.025,segs=48,axis=x,at=(0.4875,0,AX)) | bevel(outer_rim,0.003) | add(cyl(0.041,0.03,axis=x,at=(0.462,0,AX))) | add([_fb | rot(i*60,0,0) for i in range(6)] | move(0,0,AX))
+%% in
+_fb = cyl(0.0105,0.014,segs=6,axis=x,at=(0.469,0.054,0))
+_flange = cyl(0.075,0.025,segs=48,axis=x,at=(0.4875,0,AX)) | bevel(outer_rim,0.003) | add(cyl(0.041,0.03,axis=x,at=(0.462,0,AX))) | add([_fb | rot(i*60,0,0) for i in range(6)] | move(0,0,AX))
+stub = CX(-0.24,0,AX,0.032,0.50) | add(_flange | mirror(x)) !steel Spin_Main
+mark = B(-0.42,0,0.530,0.06,0.016,0.008) !paint_ochre Spin_Main
+%% lampf
+lamp_post = CZ(0.45,0.45,0,0.012,0.30) | add(CZ(0.45,0.45,0.28,0.03,0.04)) !iron_cast Static
+status_lamp = CZ(0.45,0.45,0.32,0.026,0.035) | bevel(top_rim,0.01) !lamp Static
+%% lampb
+lamp_post = CZ(-0.45,0.45,0,0.012,0.30) | add(CZ(-0.45,0.45,0.28,0.03,0.04)) !iron_cast Static
+status_lamp = CZ(-0.45,0.45,0.32,0.026,0.035) | bevel(top_rim,0.01) !lamp Static
+%% bed1
+bed = TW(B(0,0.36,0,0.96,0.10,0.09)) | add(TU(B(0.40,0,0.01,0.09,0.72,0.07))) !iron_cast Static
+%% bed2
+bed = TW(B(0.5,0.36,0,1.94,0.11,0.10)) | add([B(-0.38+0.586*i,0,0.01,0.10,0.72,0.08) for i in range(4)]) !iron_cast Static
+_an = CZ(0,0,0.10,0.016,0.03)
+anchors = [_an | move(-0.38+0.586*i,0.36,0) | add(_an | move(-0.38+0.586*i,-0.36,0)) for i in range(4)] !steel Static
+%% slabf
+bed = R(0.5,-0.5,0,1.94,1.94,0.10) !iron_cast Static
+%% slabb
+bed = R(-0.5,-0.5,0,1.94,1.94,0.10) !iron_cast Static
+%% nose
+_brg = B(0,0,0.08,0.10,0.20,0.36) | add(CX(0,0,AX,0.07,0.10)) | cut(CX(0,0,AX,0.033,0.3))
+bearing = _brg | move(-0.34,0,0) !paint_slate Static
+%% terminal
+_ins = revolve([(0.0,0.0),(0.030,0.0),(0.030,0.012),(0.020,0.020),(0.030,0.030),(0.020,0.040),(0.024,0.052),(0.0,0.052)],segs=24)
+%% wpipe
+_wf = pipe(0.078,0.044,0.022,segs=40) | rot(0,90,0) | move(0.489,0,0.30)
+_wa = cyl(0.048,0.494,segs=32,axis=x,at=(0.245,0,0.30)) | add(_wf) | add(pipe(0.056,0.04,0.03,segs=32) | rot(0,90,0) | move(0.40,0,0.30))
+_st = box(0.05,0.16,0.25,z0=0) | bevel(vertical,0.006) | add(box(0.09,0.24,0.03,z0=0))
+%% smain
+_sf = pipe(0.150,0.10,0.028,segs=48) | rot(0,90,0) | move(0.486,0,0.30)
+_sg = cyl(0.012,0.034,segs=6,axis=x,at=(0.486,0.128,0))
+_sr = [_sg | rot(i*45,0,0) for i in range(8)] | move(0,0,0.30)
+_sa = cyl(0.115,0.48,segs=40,axis=x,at=(0.24,0,0.30))
+_sb = pipe(0.120,0.09,0.024,segs=40) | rot(0,90,0) | move(0.32,0,0.30)
+_st = box(0.07,0.22,0.20,z0=0) | bevel(vertical,0.006) | add(box(0.12,0.32,0.03,z0=0))
+

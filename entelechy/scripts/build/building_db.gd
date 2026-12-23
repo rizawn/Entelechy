@@ -14,6 +14,9 @@ const SOURCE_WHEEL: int = 2
 const SOURCE_STEAM_CRANK: int = 3
 const SOURCE_STEAM_ENGINE: int = 4
 const SOURCE_MOTOR: int = 5
+const SOURCE_INDUSTRIAL_ENGINE: int = 6
+const SOURCE_TURBINE: int = 7
+const SOURCE_INDUSTRIAL_MOTOR: int = 8
 
 ## Machines on upper floors keep one Vector2i per cell: the storey is added to z in steps far
 ## beyond the world's edge, so neighbours, shafts and movers work the same on every floor.
@@ -38,7 +41,7 @@ const WHEEL_SPACING: int = 4
 const WHEEL_MIN_FLOW: float = 0.3
 
 ## What a storage building holds. A bin takes one kind of item only.
-const CRATES: Dictionary = {"crate_small": 60, "crate": 200, "bin": 400, "crate_large": 600}
+const CRATES: Dictionary = {"crate_small": 60, "crate": 200, "bin": 400, "crate_large": 600, "steel_crate": 1200, "silo": 4000}
 ## How many pieces of each input movers put into a machine before they wait (hands may add more).
 const FEED_MAX: int = 20
 
@@ -50,7 +53,8 @@ const FEED_MAX: int = 20
 ##   water, steam  sides with a pipe port (0..3 as above), or ALL for every free side
 ##   litres, joules  water and steam it holds;  wire: it has electric terminals
 ##   fire    it burns fuel;  fit: a tool that has to be built in before it works
-const INFO: Dictionary = {
+static var INFO: Dictionary = STEAM_AGE.merged(EraTwo.MACHINES)
+const STEAM_AGE: Dictionary = {
 	"crank": {"name": "Hand crank", "group": "Power", "ports": [0], "inertia": 1.0, "friction": 0.2, "source": SOURCE_CRANK,
 		"role": "Power source: your arm. Hold the interact button on it. It slows down under load."},
 	"waterwheel": {"name": "Waterwheel", "group": "Power", "ports": [0], "inertia": 300.0, "friction": 4.0, "source": SOURCE_WHEEL,
@@ -193,22 +197,24 @@ const INFO: Dictionary = {
 }
 const ALL: Array = [0, 1, 2, 3, "sides"]
 ## Cables and hoses that are hung between two machines: item -> what both ends need, reach in cells.
-const LINKS: Dictionary = {"water_hose": "water", "steam_hose": "steam", "insulated_cable": "wire"}
+const LINKS: Dictionary = {"water_hose": "water", "steam_hose": "steam", "insulated_cable": "wire", "reinforced_cable": "wire"}
 const LINK_MAX: int = 8
+const SPAN_MAX: int = 16 # between two utility poles
 ## Joules in one piece of fuel, and how many pieces a firebox holds.
-const FUELS: Dictionary = {"coal": 900000.0, "charcoal": 360000.0, "wood": 200000.0, "branch": 40000.0}
+const FUELS: Dictionary = {"coke": 1000000.0, "coal": 900000.0, "charcoal": 360000.0, "wood": 200000.0, "branch": 40000.0}
 const FUEL_MAX: int = 20
 const ASH_J: float = 1500000.0
 ## Gears a custom transmission takes -> teeth.
 const DRIVE_GEARS: Dictionary = {"gear_wood": 12, "iron_gear": 16, "gear_large": 24}
-const GROUPS: PackedStringArray = ["Power", "Transmission", "Control", "Processing", "Logistics", "Water", "Steam", "Electric", "Structure", "Walls", "Roof", "Access"]
-const MOVERS: PackedStringArray = ["hopper", "chute", "conveyor", "conveyor_corner", "inclined_conveyor", "splitter", "merger", "sorter"]
+const GROUPS: PackedStringArray = ["Power", "Transmission", "Control", "Processing", "Logistics", "Water", "Steam", "Electric", "Concrete", "Structure", "Walls", "Roof", "Access"]
+const MOVERS: PackedStringArray = ["hopper", "chute", "conveyor", "conveyor_corner", "inclined_conveyor", "fast_conveyor", "fast_corner", "splitter", "merger", "sorter"]
 const MAX_CHUTES: int = 3
 
 ## Workshop parts live in their own layer (session.structures) and share a cell with a machine.
 ## slot: "floor", "mount", "edge" (one per side, by rotation), "post" (cell corner), "beam", "roof", "step".
 ## top: how high an edge part blocks (metres). opens: a click opens it. rise: metres climbed per cell.
-const STRUCTURES: Dictionary = {
+static var STRUCTURES: Dictionary = WORKSHOP.merged(EraTwo.STRUCTURES)
+const WORKSHOP: Dictionary = {
 	"foundation": {"name": "Foundation", "group": "Structure", "slot": "floor", "role": "Level stone base. Evens out ground that is too rough for machines."},
 	"floor": {"name": "Plank floor", "group": "Structure", "slot": "floor", "role": "Wooden floor for level ground, and for the storeys above."},
 	"floor_stone": {"name": "Paving", "group": "Structure", "slot": "floor", "role": "Stone slabs on gravel for yards and paths."},
@@ -282,6 +288,25 @@ static func is_station(kind: String) -> bool:
 	return INFO.has(kind) and INFO[kind]["group"] == "Processing" and not kind in ["workbench", "research_workbench"]
 
 
+## A drill: works on what lies in the ground.
+static func digs(kind: String) -> bool:
+	return kind == "drill" or (INFO.has(kind) and INFO[kind].has("digs"))
+
+
+## A table by kind, with the entry of an older machine also under the newer ones that are like it.
+static func shared(table: Dictionary) -> Dictionary:
+	var out: Dictionary = table.duplicate()
+	for kind: String in EraTwo.MACHINES:
+		if not out.has(kind) and table.has(like(kind)):
+			out[kind] = table[like(kind)]
+	return out
+
+
+## The kind whose controls, texts and rules a machine shares: itself, or an older machine.
+static func like(kind: String) -> String:
+	return INFO[kind].get("like", kind) if INFO.has(kind) else kind
+
+
 static func is_crate(kind: String) -> bool:
 	return CRATES.has(kind)
 
@@ -324,7 +349,17 @@ static func cells_of(cell: Vector2i, b: Dictionary) -> Array[Vector2i]:
 static func ahead_of(cell: Vector2i, b: Dictionary) -> Vector2i:
 	if b["kind"] == "inclined_conveyor":
 		return on_storey(cell + dir_of(b["rot"]) * 3, 1)
-	return cell + dir_of(b["rot"])
+	return beyond(cell, b, b["rot"])
+
+
+## The first cell that is not its own, straight away from its origin in a world direction.
+static func beyond(cell: Vector2i, b: Dictionary, d: int) -> Vector2i:
+	var at: Vector2i = cell + dir_of(d)
+	if INFO[b["kind"]].has("covers"):
+		var own: Array[Vector2i] = cells_of(cell, b)
+		while own.has(at):
+			at += dir_of(d)
+	return at
 
 
 ## World sides [cell, direction] of a machine that carry a "water" or "steam" port.

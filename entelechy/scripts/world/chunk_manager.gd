@@ -8,6 +8,8 @@ signal chunk_loaded(coord: Vector2i)
 signal chunk_unloaded(coord: Vector2i)
 ## A resource was used up; its chunk looks different from now on.
 signal resource_exhausted(coord: Vector2i)
+## The player changed the ground of a chunk.
+signal reshaped(coord: Vector2i)
 
 var gen: WorldGen = WorldGen.new()
 ## Shared with GameSession.depleted: resource id -> remaining hits.
@@ -97,6 +99,31 @@ func _update_threaded() -> int:
 		var task: int = WorkerThreadPool.add_task(func() -> void: out.merge(Chunk.compute(c, g)))
 		_jobs[c] = {"task": task, "out": out}
 	return built
+
+
+## Sets new ground heights, grid vertex -> metres, and shows them. Blocks for the few chunks that are
+## being computed, because they read the same heights.
+func reshape(heights: Dictionary) -> void:
+	for c: Vector2i in _jobs:
+		while not WorkerThreadPool.is_task_completed(_jobs[c]["task"]):
+			OS.delay_usec(200)
+	var lo: Vector2i = heights.keys()[0]
+	var hi: Vector2i = lo
+	for v: Vector2i in heights:
+		gen.edits[v] = heights[v]
+		lo = lo.min(v)
+		hi = hi.max(v)
+	var from: Vector2i = WorldGen.chunk_of(Vector3(lo.x - 1, 0, lo.y - 1))
+	var to: Vector2i = WorldGen.chunk_of(Vector3(hi.x + 1, 0, hi.y + 1))
+	for z in range(from.y, to.y + 1):
+		for x in range(from.x, to.x + 1):
+			var c: Vector2i = Vector2i(x, z)
+			if chunks.has(c):
+				(chunks[c] as Chunk).regrade(gen, lo, hi)
+				reshaped.emit(c)
+			elif _jobs.has(c):
+				_jobs[c]["out"].clear()
+				_jobs[c]["out"].merge(Chunk.compute(c, gen))
 
 
 func _exit_tree() -> void:

@@ -15,7 +15,7 @@ static func _held_by(sim: MechSim, cell: Vector2i) -> String:
 		var b: Dictionary = sim.session.buildings[c]
 		source = source or int(BuildingDB.INFO[b["kind"]].get("source", 0)) != 0
 		brake = brake or (b["kind"] == "brake" and b.get("on", false))
-		if b["kind"] == "clutch" and not b.get("on", true):
+		if BuildingDB.like(b["kind"]) == "clutch" and not b.get("on", true):
 			clutch = true
 			continue
 		for n: Vector2i in sim.net.joined[c]:
@@ -52,7 +52,7 @@ static func diagnose(sim: MechSim, cell: Vector2i) -> String:
 		return "STALLED: too much load behind this point"
 	if bool(r["slipping"]):
 		return "SLIPPING: more torque asked than this coupling can hold"
-	if kind == "clutch" and not b.get("on", true):
+	if BuildingDB.like(kind) == "clutch" and not b.get("on", true):
 		return "CLUTCH OPEN: the far side gets no power"
 	if absf(float(r["rpm"])) < 0.5 and absf(float(r["rpm_in"])) < 0.5:
 		if sim.net.hints.has(cell):
@@ -67,7 +67,7 @@ static func diagnose(sim: MechSim, cell: Vector2i) -> String:
 		if src["kind"] == "waterwheel" and absf(float(src["input"])) < BuildingDB.WHEEL_MIN_FLOW:
 			return "IDLE: the water here does not flow"
 		if int(BuildingDB.INFO[src["kind"]]["source"]) >= BuildingDB.SOURCE_STEAM_CRANK and float(src["input"]) < 0.02:
-			return "NO CURRENT: the motor on this line gets no voltage" if src["kind"] == "small_motor" else "NO STEAM: the steam machine on this line gets none"
+			return "NO CURRENT: the motor on this line gets no voltage" if BuildingDB.like(src["kind"]) == "small_motor" else "NO STEAM: the steam machine on this line gets none"
 		return "IDLE"
 	if BuildingDB.is_station(kind) and absf(float(r["rpm"])) < RecipeDB.MIN_RPM:
 		return "TOO SLOW: needs at least 5 rpm"

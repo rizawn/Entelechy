@@ -39,8 +39,13 @@ const RIVER_BLEND: float = 90.0
 
 var world_seed: int = 1
 var version: int = VERSION
-## Chunks without open patches (Deposits): where an older world was already lived in.
+## Chunks without open patches (Deposits): where an older world was already lived in. The second
+## list is for the patches that came with v0.4.0.
 var no_deposits: Dictionary = {}
+var no_deposits_2: Dictionary = {}
+## Ground the player reshaped: grid vertex -> height. Shared with GameSession.terrain. Only the main
+## thread changes it, and only while no chunk is being computed (ChunkManager.reshape).
+var edits: Dictionary = {}
 var _base: FastNoiseLite = FastNoiseLite.new()
 var _hills: FastNoiseLite = FastNoiseLite.new()
 var _detail: FastNoiseLite = FastNoiseLite.new()
@@ -83,9 +88,32 @@ static func chunk_origin(c: Vector2i) -> Vector2:
 	return Vector2(c.x * CHUNK_SIZE, c.y * CHUNK_SIZE)
 
 
-## `grain` is the sampling distance of a coarse far-terrain mesh: narrow channels widen and
-## deepen with it so that a river does not break up or turn to sand between its vertices.
+## The same world without what the player did to the ground, for threads that draw the distance.
+func untouched() -> WorldGen:
+	var g: WorldGen = WorldGen.new(world_seed, version)
+	g.no_deposits = no_deposits
+	g.no_deposits_2 = no_deposits_2
+	return g
+
+
+## Height of the ground as it is now.
 func height(x: float, z: float, grain: float = 0.0) -> float:
+	if edits.is_empty() or grain > 1.0:
+		return raw(x, z, grain)
+	var v: Vector2i = Vector2i(floori(x), floori(z))
+	var fx: float = x - v.x
+	var fz: float = z - v.y
+	if fx == 0.0 and fz == 0.0:
+		return edits[v] if edits.has(v) else raw(x, z)
+	if not (edits.has(v) or edits.has(v + Vector2i(1, 0)) or edits.has(v + Vector2i(0, 1)) or edits.has(v + Vector2i(1, 1))):
+		return raw(x, z)
+	return lerpf(lerpf(height(v.x, v.y), height(v.x + 1, v.y), fx), lerpf(height(v.x, v.y + 1), height(v.x + 1, v.y + 1), fx), fz)
+
+
+## Height the seed alone gives. What grows where is decided on it, so that a spade never renumbers
+## a resource. `grain` is the sampling distance of a coarse far-terrain mesh: narrow channels widen and
+## deepen with it so that a river does not break up or turn to sand between its vertices.
+func raw(x: float, z: float, grain: float = 0.0) -> float:
 	var h: float = PLATEAU_H + _base.get_noise_2d(x, z) * 16.0 \
 		+ _hills.get_noise_2d(x, z) * 4.5 + _detail.get_noise_2d(x, z) * 0.35
 	if version >= 2:
@@ -164,17 +192,20 @@ func water_level() -> float:
 	return WATER_Y if version >= 2 else -100000.0
 
 
+## Slope of the untouched ground.
 func normal(x: float, z: float) -> Vector3:
-	var hl: float = height(x - 1.0, z)
-	var hr: float = height(x + 1.0, z)
-	var hd: float = height(x, z - 1.0)
-	var hu: float = height(x, z + 1.0)
+	var hl: float = raw(x - 1.0, z)
+	var hr: float = raw(x + 1.0, z)
+	var hd: float = raw(x, z - 1.0)
+	var hu: float = raw(x, z + 1.0)
 	return Vector3(hl - hr, 2.0, hd - hu).normalized()
 
 
 ## Biome weights for the terrain shader and ground cover:
 ## r = forest floor, g = dryness, b = bare soil, a = stony ground.
 func ground_weights(x: float, z: float, h: float) -> Color:
+	if not edits.is_empty() and edits.has(Vector2i(roundi(x), roundi(z))):
+		return Color(0.0, 0.4, 1.0, 0.0) # turned over: bare soil
 	var forest: float = _forest.get_noise_2d(x, z) * 0.5 + 0.5
 	var rocky: float = _rocky.get_noise_2d(x, z) * 0.5 + 0.5
 	var dry: float = _hills.get_noise_2d(z * 0.45, x * 0.45) * 0.5 + 0.5
@@ -256,7 +287,7 @@ func chunk_resources(c: Vector2i) -> Array[Dictionary]:
 				if normal(x, z).y < 0.80:
 					continue
 				if version >= 2:
-					var y: float = height(x, z)
+					var y: float = raw(x, z)
 					if y < WATER_Y + 0.6 or (y > TREE_LINE and kind != "rock" and kind != "ore"):
 						continue
 				placed.append(Vector2(x, z))

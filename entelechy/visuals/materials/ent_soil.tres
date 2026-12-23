@@ -1,0 +1,20 @@
+[gd_resource type="StandardMaterial3D" format=3]
+
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_albedo.jpg" id="1_wwd61"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_orm.jpg" id="2_qotqf"]
+[ext_resource type="Texture2D" path="res://visuals/textures/m_stone_normal.jpg" id="3_be52n"]
+
+[resource]
+resource_name = "ent_soil"
+albedo_color = Color(0.42, 0.29, 0.18, 1)
+albedo_texture = ExtResource("1_wwd61")
+roughness_texture = ExtResource("2_qotqf")
+roughness_texture_channel = 1
+normal_enabled = true
+normal_scale = 1.2
+normal_texture = ExtResource("3_be52n")
+ao_enabled = true
+ao_texture = ExtResource("2_qotqf")
+uv1_scale = Vector3(3, 3, 3)
+uv1_triplanar = true
+uv1_triplanar_sharpness = 4.0
