@@ -1,5 +1,5 @@
 {
- "manifest": "Entelechy visuals, audio and UI theme (0.3.6)",
+ "manifest": "Entelechy visuals, audio and UI theme (0.4.0)",
  "author": "Prism (OpenBot agent) for the Entelechy project",
  "created": "2026-12-22",
  "origin": "Machines, items, icons, trees, shaders, terrain and synthesised sounds are original work. Third-party sources, all CC0 1.0 unless stated, are listed under third_party.",
@@ -22,6 +22,15 @@
    "source_bytes": 35842,
    "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
    "description": "Model \"assembler\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/ball_mill.glb",
+   "bytes": 868256,
+   "sha256": "c4697e33014223ed6fe0ebb37ea04d9fafc6a660652a78cba2e6666cd7db3b83",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"ball mill\", built by source/bake_forma.py"
   },
   {
    "file": "models/beam.glb",
@@ -51,6 +60,33 @@
    "description": "Model \"bin\", built by source/bake_forma.py"
   },
   {
+   "file": "models/blast_furnace.glb",
+   "bytes": 186076,
+   "sha256": "657c370be39efdd24401c499441856a1ea04d5324c00eed6a364f169bfd488eb",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"blast furnace\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/block_machine.glb",
+   "bytes": 118388,
+   "sha256": "5f819797eead47f1371578fa02b39f9a88f3d70b4b0d7f2e68db70e33f2bcc28",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"block machine\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/block_wall.glb",
+   "bytes": 66832,
+   "sha256": "d951ead6b2e69bb5dfead76448d0952882c38f4f16a6c2667fdb5716706663ce",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"block wall\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/boiler.glb",
    "bytes": 845172,
    "sha256": "bfce25cba39eb3cbbb5acbb1f815783d61f24b7a1bf709504eda0cfd28656dc1",
@@ -78,6 +114,33 @@
    "description": "v0.3.0 industry part \"brake\", built by source/bake_forma.py"
   },
   {
+   "file": "models/brick_column.glb",
+   "bytes": 156736,
+   "sha256": "ad03d3f2ca3f9e0e64931b15db4ca887d85300645e0b636b879f304079bdeb9b",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"brick column\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/brick_doorway.glb",
+   "bytes": 194344,
+   "sha256": "c1d83479d6d8c2cc02ce3338a6ad588ed6435be334791af8a3a206ea120b1822",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"brick doorway\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/brick_half_wall.glb",
+   "bytes": 161864,
+   "sha256": "a127118a9a6eec5f278a87978e4d1dbdbfc24b9f944bebccf359b70e5d1b4008",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"brick half wall\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/brick_kiln.glb",
    "bytes": 63960,
    "sha256": "f0b1ce6bb6b0b51b6275dc95e655f6c16cabfed9daca11134a4dacce2874dc13",
@@ -85,6 +148,33 @@
    "source_bytes": 38124,
    "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
    "description": "Model \"brick kiln\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/brick_wall.glb",
+   "bytes": 349328,
+   "sha256": "409dba384bbff984b058d4297f732c8aeb2fa33757349e4c76c6858cc793db63",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"brick wall\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/brick_window.glb",
+   "bytes": 309528,
+   "sha256": "7747170b36e422f3edeaca8d2c3d67466c9f7c2bbe667c457e0c83e218720bfb",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"brick window\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/bulk_inserter.glb",
+   "bytes": 90436,
+   "sha256": "8f6c3ad10904386ed0b4c2012301d87964565764c856ea1b239e893138722138",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"bulk inserter\", built by source/bake_forma.py"
   },
   {
    "file": "models/charcoal_kiln.glb",
@@ -96,6 +186,24 @@
    "description": "Model \"charcoal kiln\", built by source/bake_forma.py"
   },
   {
+   "file": "models/check_valve.glb",
+   "bytes": 93536,
+   "sha256": "952edc5be6a032b17c2b4c0406765400901e3e926ed89d70190cd28c37bf65c2",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"check valve\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/chimney_section.glb",
+   "bytes": 800984,
+   "sha256": "cd5f8bda97454d6b36f8f83a415917faec1679e3272134e8d7ab623c21cc6df6",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"chimney section\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/chute.glb",
    "bytes": 10984,
    "sha256": "717dbfde4865f7ad9f7595d849b10d3f71fb7b167040d2315d0499e65d2096c6",
@@ -105,6 +213,15 @@
    "description": "v0.3.0 industry part \"chute\", built by source/bake_forma.py"
   },
   {
+   "file": "models/circuit_breaker.glb",
+   "bytes": 142356,
+   "sha256": "0f50f4509eb08a25919ad4af42909bce9b628d2d222728f4dc6f7e48685aa729",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"circuit breaker\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/clutch.glb",
    "bytes": 188800,
    "sha256": "0d5c5f9e5a0b146a0443b0134955b195164e37ac367b27124396daa8676f9c9d",
@@ -112,6 +229,141 @@
    "source_bytes": 35842,
    "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
    "description": "v0.3.0 industry part \"clutch\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/concrete_beam.glb",
+   "bytes": 1748,
+   "sha256": "4d7cb245164732ba6d37c3bf6c5e7313ea798e2b84ef1e0c5908e469f3e74450",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"concrete beam\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/concrete_column.glb",
+   "bytes": 5676,
+   "sha256": "06d7e64ef5f5150d359918dc8c2cf3ea6ebe583accba1d79e545a48d2645c3d0",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"concrete column\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/concrete_corner.glb",
+   "bytes": 2404,
+   "sha256": "82de6eefe19421fc1da08a28fb2824b0c29f8483352e7aee31ea93ae8a4c9e77",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"concrete corner\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/concrete_drain.glb",
+   "bytes": 5844,
+   "sha256": "8d76618ce812577b4231b427bad72051ea2c8308ac075b42e6cb641badcfda41",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"concrete drain\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/concrete_floor.glb",
+   "bytes": 1716,
+   "sha256": "85ccec487ffa0996cfb69779ffb22b0cf4cf04cf47f51947b27109539bb67f4a",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"concrete floor\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/concrete_foundation.glb",
+   "bytes": 1708,
+   "sha256": "33b16db212679a1952efb18dc5259061b9bce5bcf49b3c8ef3bffc29dcd1d934",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"concrete foundation\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/concrete_half_wall.glb",
+   "bytes": 4936,
+   "sha256": "7dc4358ca202098fa804637252375055af8b55ee0abd2175ccfa4dde9ab0ebdb",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"concrete half wall\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/concrete_mixer.glb",
+   "bytes": 134492,
+   "sha256": "90784fa3ef17f888e99a28b3a9a7989a32e659125993bc1d06641a9804b9e4b1",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"concrete mixer\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/concrete_mixer_2.glb",
+   "bytes": 211000,
+   "sha256": "958af3857aa1d5981317a7813d17e806e30a6db989b104d9bc12be143d7ea8d7",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"concrete mixer 2\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/concrete_platform.glb",
+   "bytes": 5688,
+   "sha256": "77ebcaf4a567f619be82e2a1ac2c917290c1de769e5c1811a41b1c2a58540b7f",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"concrete platform\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/concrete_ramp.glb",
+   "bytes": 6480,
+   "sha256": "99c1703b0fbc456fe5140ee528030295e95d6832ac1458cab1f851abfadf0a56",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"concrete ramp\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/concrete_road.glb",
+   "bytes": 3172,
+   "sha256": "6952c422a6e95be6a8f3409051e1a85d1abe47b37c95c61d64a9bdf6fd53eeb5",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"concrete road\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/concrete_stairs.glb",
+   "bytes": 6216,
+   "sha256": "111a282fc9f108a04502893dc2791707786ea9add47797a12c4161da1aa062f9",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"concrete stairs\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/concrete_wall.glb",
+   "bytes": 45872,
+   "sha256": "c5607f72b911e3d28dbf606bb7b5ee33e51f69f480c69778c364277b6a6ac884",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"concrete wall\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/condenser.glb",
+   "bytes": 189556,
+   "sha256": "ff56f856821d561462df39df3e0059f5b1bf5503b990eb88f4c3456df54448ef",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"condenser\", built by source/bake_forma.py"
   },
   {
    "file": "models/conveyor.glb",
@@ -202,6 +454,24 @@
    "description": "Model \"dc switch\", built by source/bake_forma.py"
   },
   {
+   "file": "models/disconnect_switch.glb",
+   "bytes": 48924,
+   "sha256": "2bd9272eaca20a975c2258d7f25d46fa8fadc11ecfdcbd34df70900e959a9fc6",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"disconnect switch\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/distribution_panel.glb",
+   "bytes": 88824,
+   "sha256": "2b11830389588ec25fc0ff037280344559c0b807861d5ddff5d07279274c3750",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"distribution panel\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/door.glb",
    "bytes": 32252,
    "sha256": "d2ac862233ec6c71ee748fc3e1dc24b68b0e03c94ef410c67e770dec09b715fa",
@@ -229,6 +499,15 @@
    "description": "Model \"doorway stone\", built by source/bake_forma.py"
   },
   {
+   "file": "models/drain_valve.glb",
+   "bytes": 70696,
+   "sha256": "298ae7129bcab70e21126f71b7de22e7a2b509fc486cb0a119c19a47c0890834",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"drain valve\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/drill.glb",
    "bytes": 307268,
    "sha256": "444acb9b5697d4496f11feb797c539b3d5ae9b9e5cfece723c35035044716ca0",
@@ -236,6 +515,15 @@
    "source_bytes": 35842,
    "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
    "description": "Model \"drill\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/drill_press.glb",
+   "bytes": 189832,
+   "sha256": "53651ef42d5bb20e93d13ce41bd382436fb0829b19aa5b5d71f1c38c704fd2ac",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"drill press\", built by source/bake_forma.py"
   },
   {
    "file": "models/electric_lamp.glb",
@@ -254,6 +542,33 @@
    "source_bytes": 38124,
    "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
    "description": "Model \"electric meter\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/fast_conveyor.glb",
+   "bytes": 86096,
+   "sha256": "32fbfb8a15531b5b85c8000216661de0caf4fcb7156f44a9d41c84a3507bbfb8",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"fast conveyor\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/fast_corner.glb",
+   "bytes": 47420,
+   "sha256": "9480d81c752d903174121fe556d2b57e1f9b08b332c2ae52b8814e972811ed67",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"fast corner\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/fastener_machine.glb",
+   "bytes": 296404,
+   "sha256": "03ab44e4efeef6e8dbd8e17601dabcc2a526804d00fb441bfad39e9c8e8f4ab5",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"fastener machine\", built by source/bake_forma.py"
   },
   {
    "file": "models/fence.glb",
@@ -364,6 +679,15 @@
    "description": "v0.3.0 industry part \"foundation block\", built by source/bake_forma.py"
   },
   {
+   "file": "models/foundry.glb",
+   "bytes": 146196,
+   "sha256": "f1cf9857dd10077c978cf1cda3e17967e1a6859ddc14ce8c18a74ca1b5d0f670",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"foundry\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/fuse_module.glb",
    "bytes": 26344,
    "sha256": "4bec6bf9fd9d1c40bc144afaa236228266cf10576552ca530c6b068f2ec78cdc",
@@ -425,6 +749,24 @@
    "description": "Model \"gears large\", built by source/bake_forma.py"
   },
   {
+   "file": "models/glass_roof.glb",
+   "bytes": 11988,
+   "sha256": "9acd81c504388fcb996fae903268dfe21121f2696f07c757beb465862aaea5f2",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"glass roof\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/gravel_road.glb",
+   "bytes": 166820,
+   "sha256": "2690ee4303e6024779678be8393c761a59bc25f641fed757c9f069af1d1f1ab0",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"gravel road\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/grinder.glb",
    "bytes": 109948,
    "sha256": "3f69e3fe5590b68dd4fa7633bae884b5a5605965b18c118a3f8211062f9794c4",
@@ -461,6 +803,24 @@
    "description": "Model \"hand water pump\", built by source/bake_forma.py"
   },
   {
+   "file": "models/heat_exchanger.glb",
+   "bytes": 76248,
+   "sha256": "4fbcf683069e4b4b4108ff4fe24d552046a9dc4928fa0730ae970a04de0781c9",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"heat exchanger\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/heavy_foundation.glb",
+   "bytes": 54484,
+   "sha256": "6254419f2a8ca17c8cfc1f4b4806e9c526c5a6cc71b3db7ae1927385e91ae469",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"heavy foundation\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/hopper.glb",
    "bytes": 11916,
    "sha256": "9f896da153148561bf9582be8a630a36ea005ac030163e02f7633dbc006da53d",
@@ -479,6 +839,150 @@
    "description": "Model \"inclined conveyor\", built by source/bake_forma.py"
   },
   {
+   "file": "models/industrial_assembler.glb",
+   "bytes": 213620,
+   "sha256": "3fea6eccc0c22004c030bb10100d9742042d58593ea02144467a3d0379ee5f65",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"industrial assembler\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/industrial_boiler.glb",
+   "bytes": 628928,
+   "sha256": "48289a030317128318bc81c89e545d429c8f2429e9fd28e1c41ab7c828253b62",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"industrial boiler\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/industrial_clutch.glb",
+   "bytes": 203008,
+   "sha256": "937b3cd69ef8df97a81728c3841dce88903893dbc5c0a72e8b21f09fc6027bd9",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"industrial clutch\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/industrial_drill.glb",
+   "bytes": 235772,
+   "sha256": "3837ad4cdf2913622d562236f803363280221d7fc4a8862a6aa32a5101ece8cf",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"industrial drill\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/industrial_dynamo.glb",
+   "bytes": 248984,
+   "sha256": "6992df366d4daaae7f562b64c05b3d967a4d189d702dbe56f3df4cdeb9cc4edc",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"industrial dynamo\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/industrial_engine.glb",
+   "bytes": 403452,
+   "sha256": "6426175e4122a2a41fb9cf9d5a3c9228812c205e4bd67a0d7cd7bf2ec58a5e0d",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"industrial engine\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/industrial_flywheel.glb",
+   "bytes": 163924,
+   "sha256": "a4ef8a6b3f6b2933e3cb94d927f28201666393316e64b52ba1f788732c6068bc",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"industrial flywheel\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/industrial_furnace.glb",
+   "bytes": 57284,
+   "sha256": "cdad20ebf55faef8952ccb5ced93038ce2fa263d6fb5e2d9dd991cf81d475568",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"industrial furnace\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/industrial_gearbox.glb",
+   "bytes": 184588,
+   "sha256": "2a8666913e1e752fe6165f2821f23197658a71056237805365437ce2598add32",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"industrial gearbox\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/industrial_kiln.glb",
+   "bytes": 73768,
+   "sha256": "1fe39ab54e24ba2bf47dc76b2c2d0f5462394f9b809d663892e3c3ed34e72ab9",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"industrial kiln\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/industrial_motor.glb",
+   "bytes": 107312,
+   "sha256": "a9a70aafd8343faac0cb99498412166d9b421a75c4998ff62c1603e305d2e870",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"industrial motor\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/industrial_press.glb",
+   "bytes": 158628,
+   "sha256": "552e93e774c105afa5a6d39cf8f48b0f0a147860e86463fdfd612d0b23107559",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"industrial press\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/industrial_pump.glb",
+   "bytes": 163320,
+   "sha256": "cada99b659da929f390c1b8fc5c94c8494897b90ea4cc20f6c9406cec4e9138a",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"industrial pump\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/industrial_saw.glb",
+   "bytes": 140264,
+   "sha256": "2237670d8582fa4b3fdf59b4b51801f2ff8ff410dc57b1fe3dd628965a59526e",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"industrial saw\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/industrial_tank.glb",
+   "bytes": 3464864,
+   "sha256": "e16e5dccc7e8d52b039697c9765404f7e48e15cd0171db4e6bec973721e80be0",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"industrial tank\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/isolation_valve.glb",
+   "bytes": 122524,
+   "sha256": "6c834f1dff560c5158343ff111c6129e89b55806f38117b5f063a76785f7428a",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"isolation valve\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/junction.glb",
    "bytes": 153288,
    "sha256": "b27aa8907d4ed07d2df0cdf955c8941db909ea9c7a040aa44de9846569fabaab",
@@ -486,6 +990,15 @@
    "source_bytes": 35842,
    "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
    "description": "v0.3.0 industry part \"junction\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/junction_box.glb",
+   "bytes": 44428,
+   "sha256": "7abf0546adb38b2676eb9164cd2d1f4f59df002ef43bba8f11ea7eaa31f90400",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"junction box\", built by source/bake_forma.py"
   },
   {
    "file": "models/lathe.glb",
@@ -518,6 +1031,42 @@
    "description": "Model \"merger\", built by source/bake_forma.py"
   },
   {
+   "file": "models/milling_machine.glb",
+   "bytes": 197068,
+   "sha256": "f907d4ace7746e32fc050964e59da3ce4d040212ea670c5e49831e644a76cb45",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"milling machine\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/ore_crusher.glb",
+   "bytes": 144312,
+   "sha256": "b145850499e748b1bd24b945b54a0e425d3e6faaac7099283b8f8ec8678d6d33",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"ore crusher\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/ore_washer.glb",
+   "bytes": 262584,
+   "sha256": "6cdcc4faea246913746f6e0f1f9377b4010555e8bfb1661f151f7c8ac98fd476",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"ore washer\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/pipe_former.glb",
+   "bytes": 244652,
+   "sha256": "525891ecaaf31d565d7b6eba05919dccf92dd7268c91f4ad2bf287fe95baf026",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"pipe former\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/post.glb",
    "bytes": 3840,
    "sha256": "531ef1aa58feca6b39dc53af8b8797722f31a33e7550212b5d207abeb76d956e",
@@ -545,6 +1094,24 @@
    "description": "Model \"power pole\", built by source/bake_forma.py"
   },
   {
+   "file": "models/precast_slab.glb",
+   "bytes": 41020,
+   "sha256": "2cab19751b196975b2740c426ae19942deb5dce4dbeea14cb5398d286a8d57a5",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"precast slab\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/precision_lathe.glb",
+   "bytes": 202456,
+   "sha256": "0cc467d4db645bc612475a9cd6d5f682d66fc3d4836f6269e2329b86d8b29bf9",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"precision lathe\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/pulley.glb",
    "bytes": 159928,
    "sha256": "9c035acdea631eae1c67ba16a890852d12f75619ce4ebd2f0a9e0fd1e4dd4e76",
@@ -552,6 +1119,24 @@
    "source_bytes": 35842,
    "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
    "description": "v0.3.0 industry part \"pulley\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/quarry_machine.glb",
+   "bytes": 141968,
+   "sha256": "ae170f5292b7f948006c8ad3843b9d72e03252865c1269c25684a863998ae179",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"quarry machine\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/radiator.glb",
+   "bytes": 85212,
+   "sha256": "f691ca8f22bb311356c485264ebc6e70b6f7f71f873db1a569bca27a52ae1c4b",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"radiator\", built by source/bake_forma.py"
   },
   {
    "file": "models/railing.glb",
@@ -581,6 +1166,42 @@
    "description": "Model \"ramp stone\", built by source/bake_forma.py"
   },
   {
+   "file": "models/refractory_wall.glb",
+   "bytes": 349328,
+   "sha256": "baafe19014bf5e0dd518f0d37b08001ff4bc37a6d8c3b1cb7b3f458028f89fc3",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"refractory wall\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/reinforced_column.glb",
+   "bytes": 11740,
+   "sha256": "f814f37fa49ac258394a1e3be526e6eeade59522e9343209e6acc10f79e240e8",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"reinforced column\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/reinforced_foundation.glb",
+   "bytes": 21664,
+   "sha256": "ec8b1718833f45a66ed8a2e2eca97416656f6dd5800fa53015a2b7f7419b8c29",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"reinforced foundation\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/reinforced_wall.glb",
+   "bytes": 148408,
+   "sha256": "1c9df977869a2f77c178f12ba9eec1d4ba8d6e1e3ce8bf4dcce759b22da69631",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"reinforced wall\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/research_workbench.glb",
    "bytes": 104468,
    "sha256": "c5a7f114236d37d3a3225358c180f0ef6f476a6f44a27dd4de9a0566e20ec6e7",
@@ -588,6 +1209,24 @@
    "source_bytes": 38124,
    "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
    "description": "Model \"research workbench\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/retaining_wall.glb",
+   "bytes": 12156,
+   "sha256": "2938bc3dd96b2703847e452314854c8c16c9284bd0fbfb9cfdf3ce7a71663d33",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"retaining wall\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/rolling_mill.glb",
+   "bytes": 263208,
+   "sha256": "1b3c0ac0fba796666b70a472444d532ed52e69b67295c4f1ccffe8b2ea7917b1",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"rolling mill\", built by source/bake_forma.py"
   },
   {
    "file": "models/roof.glb",
@@ -665,6 +1304,15 @@
    "description": "Model \"sifter\", built by source/bake_forma.py"
   },
   {
+   "file": "models/silo.glb",
+   "bytes": 195664,
+   "sha256": "a7be81b3e63da60f0cc29d2a8522c30263e524403cf8cbcbaa2aaca799de8efb",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"silo\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/siphon_valve.glb",
    "bytes": 72000,
    "sha256": "9e9055bdac3f6a332deb2030087320d064b471a394fc774eeab2a518fa429000",
@@ -737,6 +1385,15 @@
    "description": "Model \"stairs stone\", built by source/bake_forma.py"
   },
   {
+   "file": "models/steam_accumulator.glb",
+   "bytes": 1351192,
+   "sha256": "2dc11f02caa761182cb3ddddb47abccaafd340c814b32e65ebee6a146d4e95ed",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"steam accumulator\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/steam_assembler.glb",
    "bytes": 115564,
    "sha256": "0796695a39a6d5fd03a20ed0c1da4c4137cb22a5f2b4d453ed54bedbde7776fc",
@@ -771,6 +1428,15 @@
    "source_bytes": 38124,
    "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
    "description": "Model \"steam crank\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steam_drill.glb",
+   "bytes": 183560,
+   "sha256": "f1823af216c7f557091c6fec65817a3302882036273f34ed1ad20767d3d24c7a",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"steam drill\", built by source/bake_forma.py"
   },
   {
    "file": "models/steam_elbow.glb",
@@ -827,6 +1493,24 @@
    "description": "Model \"steam junction\", built by source/bake_forma.py"
   },
   {
+   "file": "models/steam_main.glb",
+   "bytes": 84500,
+   "sha256": "1b1ede1a0910e7e846f7e7e8158c2645b7425f97500fe0b6d57233e43a6c22ec",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"steam main\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steam_main_junction.glb",
+   "bytes": 148508,
+   "sha256": "b162d04c70e72ef43a5f6536887c4d60e9dcc90838fdf17566f40552489dfc5e",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"steam main junction\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/steam_pipe.glb",
    "bytes": 52368,
    "sha256": "146bebbcd44ddbfcbc0409469554015eae94d5a351630436f6689aea3b8be0a1",
@@ -834,6 +1518,15 @@
    "source_bytes": 38124,
    "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
    "description": "Model \"steam pipe\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steam_pump.glb",
+   "bytes": 144644,
+   "sha256": "567efd0603220bd17cf3b2713bd423dffc7a3b58c335a8e0f9d4cb0bd5745323",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"steam pump\", built by source/bake_forma.py"
   },
   {
    "file": "models/steam_relief.glb",
@@ -845,6 +1538,15 @@
    "description": "Model \"steam relief\", built by source/bake_forma.py"
   },
   {
+   "file": "models/steam_turbine.glb",
+   "bytes": 304828,
+   "sha256": "185f79f5cb50892ccef06e2dbf1d3f4e510e2ff1af78522cf949a4b035473460",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"steam turbine\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/steam_valve.glb",
    "bytes": 87688,
    "sha256": "1e490e353ea3d6b7912135c999ffc2f117a720c419102b7515e0d9d2219d5767",
@@ -854,6 +1556,159 @@
    "description": "Model \"steam valve\", built by source/bake_forma.py"
   },
   {
+   "file": "models/steel_beam.glb",
+   "bytes": 34712,
+   "sha256": "8ea8c2cdc83cd2e8d5a8fbdf247a4bf3d7281bcc81d7b819698c5bda37026371",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"steel beam\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steel_brace.glb",
+   "bytes": 28228,
+   "sha256": "3c2ed44383db99f41e714346e865a66661d3054d243542e5507bc84599d0460d",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"steel brace\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steel_column.glb",
+   "bytes": 29204,
+   "sha256": "51f5dad129b9a914752debb2da9b1eaa828150d1be5c0d4872d9f28e8dbff47b",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"steel column\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steel_crate.glb",
+   "bytes": 51488,
+   "sha256": "ad9d8b396610660001972ad4e4910cf73da9ef91416b45b3eb3a264cf6dc03e6",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"steel crate\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steel_door.glb",
+   "bytes": 77144,
+   "sha256": "7f1346cc87f83768dc2099ac17c43064557b1c0db1ab43d66fe23c43354184c7",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"steel door\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steel_floor.glb",
+   "bytes": 106448,
+   "sha256": "b65725fa3208d00b529599f7e5bd6ff7f74494e2f277e560eed9220830e492e6",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"steel floor\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steel_furnace.glb",
+   "bytes": 145324,
+   "sha256": "d7692bde35209b771e44faaf5296193bff15cd01e8c80ee662a4264671364ad3",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"steel furnace\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steel_gate.glb",
+   "bytes": 161696,
+   "sha256": "21734c780b182831586e21311d8ae8faac6401d58da6331923542b48da276ff3",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"steel gate\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steel_gears.glb",
+   "bytes": 231888,
+   "sha256": "8d5525791b600dc03a3b5850741c3ccd2b975cae04968669cf8333b45445a481",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"steel gears\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steel_pulley.glb",
+   "bytes": 137240,
+   "sha256": "e31908baca2fe14594fb6f8ec5dd34a1ee001b6cd1b64180bd13ae7578100e4f",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"steel pulley\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steel_railing.glb",
+   "bytes": 22344,
+   "sha256": "48943ff7876ba225a656c6b8f27b85312c141bbc788af62bfb7e3d9d759a5e3e",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"steel railing\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steel_ramp.glb",
+   "bytes": 9972,
+   "sha256": "44ac4405eee72c3b458b593660a6a9d71839ea9593b44d844fd40f145e61131a",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"steel ramp\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steel_roof.glb",
+   "bytes": 27392,
+   "sha256": "885f586637f02ed97c1a80b5a80ff90aa0c6fd35ce4fa8573b1c6182037a47e1",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"steel roof\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steel_shaft.glb",
+   "bytes": 114904,
+   "sha256": "27b9131ab044e2541f15fccefb87c09d3e8db795df35e8ab6af6dd70ae018e12",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"steel shaft\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steel_stairs.glb",
+   "bytes": 9992,
+   "sha256": "6e93adf49af8cc2766ac506d3999fc01dff7bf9b211c0384867f7e855c78acb4",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"steel stairs\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steel_wall.glb",
+   "bytes": 15264,
+   "sha256": "feb345a16e5b87f07671cdc24fefbac06f568bbbae09da7c0f2d31bfcf5542b6",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"steel wall\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steel_window.glb",
+   "bytes": 27832,
+   "sha256": "347e01b8f1087cea6681208d57f999a153e172cc88938290da50f2bbb9d5e996",
+   "source": "source/era2_build.forma",
+   "source_bytes": 11703,
+   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "description": "Model \"steel window\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/stone_furnace.glb",
    "bytes": 58544,
    "sha256": "cd16eacb1fd821b6a2019bb1d759a334c6d06d908e4f8eaaf7ad073a41886825",
@@ -861,6 +1716,33 @@
    "source_bytes": 38124,
    "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
    "description": "Model \"stone furnace\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/tachometer.glb",
+   "bytes": 101260,
+   "sha256": "689f7c92a0feb931ef14a44536a985eb7d503c5e2886345eca3b74995093e33a",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"tachometer\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/thermometer.glb",
+   "bytes": 40224,
+   "sha256": "6334afd9afe30401f1dbf78eec12df5b5fa0810e032841ecf2bd8e10af9a5725",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"thermometer\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/torque_limiter.glb",
+   "bytes": 243904,
+   "sha256": "9318886323b8c0111a85f5a4495db773f62d03c9343a1683759d5c33ec3e5592",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"torque limiter\", built by source/bake_forma.py"
   },
   {
    "file": "models/tree_tap.glb",
@@ -888,6 +1770,15 @@
    "source_bytes": 38124,
    "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
    "description": "Model \"upper floor mount\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/utility_pole.glb",
+   "bytes": 84884,
+   "sha256": "c6658e6449fae4b6f0f29a30fd46470991efa843657196afc566dc4070932d3f",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"utility pole\", built by source/bake_forma.py"
   },
   {
    "file": "models/wall.glb",
@@ -935,6 +1826,15 @@
    "description": "Model \"water intake\", built by source/bake_forma.py"
   },
   {
+   "file": "models/water_meter.glb",
+   "bytes": 72020,
+   "sha256": "039e8b37cc85c9e89f9ea49ec28f1757e175089f87f9151d003c53eee1cbdc56",
+   "source": "source/era2_power.forma",
+   "source_bytes": 29964,
+   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "description": "Model \"water meter\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/water_pipe.glb",
    "bytes": 43828,
    "sha256": "4bbe68ca04dcb07c0c9ce5d667e4602bcf62a1c34ff24edb7c84e460de479184",
@@ -971,6 +1871,15 @@
    "description": "v0.3.0 industry part \"waterwheel\", built by source/bake_forma.py"
   },
   {
+   "file": "models/winding_machine.glb",
+   "bytes": 307200,
+   "sha256": "350b2d3c59cd5603a6b3853e7d660764d07485b66d0cb2931ee8df02d64625e9",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"winding machine\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/window.glb",
    "bytes": 21148,
    "sha256": "1d435cd8b977e4b4427468182d30e361188a4a240cbf0c7aee812044b07f125d",
@@ -987,6 +1896,15 @@
    "source_bytes": 10402,
    "source_sha256": "76787b336054b67fd20511b4672ff9a87c24e0b6de300f564a13e3eab7ea1d52",
    "description": "Model \"window stone\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/wire_mill.glb",
+   "bytes": 554788,
+   "sha256": "f7183da4435cf68a335196b3e7da71ce0984333896f90f381246073d56549666",
+   "source": "source/era2_machines.forma",
+   "source_bytes": 28673,
+   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "description": "Model \"wire mill\", built by source/bake_forma.py"
   },
   {
    "file": "models/workbench.glb",
@@ -1037,6 +1955,11 @@
     "sha256": "0934d9af6d26512371e3973980400e0f07189e633c23f1a6ce34c37f05edccd4"
    },
    {
+    "file": "materials/ent_concrete.tres",
+    "bytes": 746,
+    "sha256": "31cb363d8dba59ddf5ce3a476b1b5f8bd14f7be3f675f1c04f43ed505a99c081"
+   },
+   {
     "file": "materials/ent_copper.tres",
     "bytes": 774,
     "sha256": "bbdb22b70ad27a1fb86385cd0d6bb83dfc6cef91ddcc1b25d3b946635daf6a18"
@@ -1050,6 +1973,16 @@
     "file": "materials/ent_ember.tres",
     "bytes": 271,
     "sha256": "215c5264f1dc510d4392a15ca33a0961d168100c3d30a6e94e4c4cd7be5f27ec"
+   },
+   {
+    "file": "materials/ent_firebrick.tres",
+    "bytes": 749,
+    "sha256": "d5f6ec807a028c940430fcce9b3ec6e3a51f0897364d092ea97f7ef4464b38f2"
+   },
+   {
+    "file": "materials/ent_glass.tres",
+    "bytes": 219,
+    "sha256": "c1a0d1e151f6eb54dc7549ae47e6fa9fa096ba895d1ccd4ff2ea664f7b2a5b74"
    },
    {
     "file": "materials/ent_glow_lamp.tres",
@@ -1092,6 +2025,11 @@
     "sha256": "daaacabf1442a938426d58cf06c572a91cf14f5804b1e5608b4f94f95c553559"
    },
    {
+    "file": "materials/ent_limestone.tres",
+    "bytes": 749,
+    "sha256": "c43d0c199d92ade3708e60182680a146961dabb3073852a217f50cbf8ea38814"
+   },
+   {
     "file": "materials/ent_paint_green.tres",
     "bytes": 765,
     "sha256": "8acf9fd6ded356083874909e95ed6dd0971df57b9be465dd85fae6bc529154ca"
@@ -1100,6 +2038,16 @@
     "file": "materials/ent_paint_ochre.tres",
     "bytes": 782,
     "sha256": "a9503a4b3f4a0e78b3c443988700b864d965ba34a13ef011aa76cb11b45c4e39"
+   },
+   {
+    "file": "materials/ent_paint_red.tres",
+    "bytes": 781,
+    "sha256": "f7672fa5ef79aa382fdadf3cae39417ba8c1c333100f93f9dd58cf326fe541f0"
+   },
+   {
+    "file": "materials/ent_paint_slate.tres",
+    "bytes": 783,
+    "sha256": "2ab9068e22d884687474e177ddb5b6dfefb2c543e310ef1a8c76652c276f59e4"
    },
    {
     "file": "materials/ent_rope.tres",
@@ -1117,9 +2065,24 @@
     "sha256": "5ae7de78304f42eaf3b08ce6c63798ed2b9eeababf28679c7ce17d8f933d7c05"
    },
    {
+    "file": "materials/ent_sheet.tres",
+    "bytes": 770,
+    "sha256": "a2290252a65a4ac1540e0e344895c06759939548edb08ca36d1d543f3fb0a5ca"
+   },
+   {
     "file": "materials/ent_shingle.tres",
     "bytes": 749,
     "sha256": "ddf97cbe9bc9ee71eb1a94bd59b36c0bdeed5aafd884b7ec94f531196c04f18c"
+   },
+   {
+    "file": "materials/ent_silica.tres",
+    "bytes": 738,
+    "sha256": "39721bbaeab2f38d6a0f64a43aa0673a41b059c6ecaba5e9982b2b0031ab887f"
+   },
+   {
+    "file": "materials/ent_soil.tres",
+    "bytes": 738,
+    "sha256": "e45836c5d1cfea1a71f0c7a799fa10d39514d310df061b0f4ecb1e0e8685d7e6"
    },
    {
     "file": "materials/ent_steel.tres",
@@ -1135,6 +2098,11 @@
     "file": "materials/ent_timber.tres",
     "bytes": 688,
     "sha256": "7e4a1e2189cd3b438369e4141f1c5040be3d84ff81eb315efe3f07b79e4209a6"
+   },
+   {
+    "file": "materials/ent_tin_ore.tres",
+    "bytes": 777,
+    "sha256": "c1cbe20a0b1f7452228a7393fadc8c51c9f5d35a95522c554c794fa388febb54"
    },
    {
     "file": "materials/ent_water.tres",
@@ -1155,13 +2123,13 @@
  "code": [
   {
    "file": "machines.gd",
-   "bytes": 15332,
-   "sha256": "87dd2dde5fcac559dcf6a83d665cac7df9dcce2313165d58fdd86648451a983f"
+   "bytes": 15349,
+   "sha256": "6b99f65896f677c06d3424839f16ee99d677aa8508868a2111d5b201713db2d3"
   },
   {
    "file": "material_library.gd",
-   "bytes": 4264,
-   "sha256": "c94da52a48d805c89959a3e78d5b2ad0abad3979d98455e3d9f3a15c3b6b0e6a"
+   "bytes": 5157,
+   "sha256": "626379603760c7c9fb802507cf98cf669807089f827d80981551e69dd1e0ff49"
   },
   {
    "file": "shaders/hand.gdshader",
@@ -1169,7 +2137,7 @@
    "sha256": "d3c7cc73a9c31a4abe75ce7e6af414c8a53fb520b4ed18858a1069f7bc62a8c0"
   }
  ],
- "updated": "2026-12-23",
+ "updated": "2026-12-24",
  "third_party": [
   {
    "asset": "Aerial Grass Rock",
@@ -1695,6 +2663,16 @@
  },
  "generated_files": [
   {
+   "file": "icons/adjustable_wrench.png",
+   "bytes": 5635,
+   "sha256": "94f222201dbfc7c561dd6b7b8f49c32986b0259282be6ee8f06b3b1a2818d89c"
+  },
+  {
+   "file": "icons/anchor_bolt.png",
+   "bytes": 13454,
+   "sha256": "be5f4207693d3ffbe8ca4237d59dcfaba93aa0faae5bcb68ec6d997ffda93264"
+  },
+  {
    "file": "icons/ash.png",
    "bytes": 14392,
    "sha256": "481db7393cedd8f0bf57dc2c3e0459ab6c6369706a66a6abb139c106c7504f15"
@@ -1708,6 +2686,11 @@
    "file": "icons/assembler_upgrade_kit.png",
    "bytes": 22931,
    "sha256": "be5d93127f41dd30cb119d7f231ec4b40566e0e81dbfa3b1125a15d805326882"
+  },
+  {
+   "file": "icons/ball_mill.png",
+   "bytes": 19999,
+   "sha256": "91a98088fcb35fdd774f5c5596413eaf865717a21996840add4d78777a92d07a"
   },
   {
    "file": "icons/bark.png",
@@ -1780,6 +2763,21 @@
    "sha256": "c1aa06458198973aa935eae08944a850bd49ca1429cf56876d5f18ef44f4ac39"
   },
   {
+   "file": "icons/blast_furnace.png",
+   "bytes": 21772,
+   "sha256": "7e48f3942fb20bddd34bbebae74e9eec9a6d06e22498244294618f5e2145cfd9"
+  },
+  {
+   "file": "icons/block_machine.png",
+   "bytes": 19046,
+   "sha256": "8279ca2d1988f5aff6cb3351f3671bbff6d8e090660b2798e588fc60ae287a43"
+  },
+  {
+   "file": "icons/block_wall.png",
+   "bytes": 13711,
+   "sha256": "f9191cfbb2695233cfc3d4b5ce892f5cea35bb0b0f653f13d7bac0460ae44df3"
+  },
+  {
    "file": "icons/blueprint_sheet.png",
    "bytes": 11581,
    "sha256": "8921ecfb652c965e698126bd9e529c345ed3141c9a646a5c32887cee0c788b40"
@@ -1810,14 +2808,89 @@
    "sha256": "c9b3fbf5c3b8fa844e1ff0e3705a195920354608b86ce827ab2eda35fc877184"
   },
   {
+   "file": "icons/brick_column.png",
+   "bytes": 8103,
+   "sha256": "0851b874c21dc3501891db174bb0e921f90a7c64b9a08cc9dd2786e82ec1d49e"
+  },
+  {
+   "file": "icons/brick_doorway.png",
+   "bytes": 12023,
+   "sha256": "ca51cb8a273f1c1a45fb24bd2bbfe34ea3f5580088197332361f921ed09a71bb"
+  },
+  {
+   "file": "icons/brick_half_wall.png",
+   "bytes": 26775,
+   "sha256": "e75818680b44a25e7bc1e7a88a211f7edba3d44eb15de77c5ea08bcec484e0d0"
+  },
+  {
    "file": "icons/brick_kiln.png",
    "bytes": 26368,
    "sha256": "5edc4c776e5e1c191d713ac734ea479faf61541d5f0b0fb4313482acc43c1524"
   },
   {
+   "file": "icons/brick_wall.png",
+   "bytes": 16781,
+   "sha256": "c9bc020c6c39cf4e1f3220737785f7219a826067c7e8936917915a69a60e080f"
+  },
+  {
+   "file": "icons/brick_window.png",
+   "bytes": 16480,
+   "sha256": "1de08a83c8f3d8c185ead1ef9ab7852e93a7f0d9f9d5628902f5cf9d2914ed48"
+  },
+  {
+   "file": "icons/bronze_bushing.png",
+   "bytes": 12726,
+   "sha256": "63e42f924712a591e0becf1e03ea6c9017c75d38659e0396b3c8e10293c2e2aa"
+  },
+  {
+   "file": "icons/bronze_fitting.png",
+   "bytes": 22630,
+   "sha256": "10f7dcfc399dd3f943d67a20012b3ad7bdbf2ffdf7aa63a6267fd4fdd2f50dbe"
+  },
+  {
+   "file": "icons/bronze_ingot.png",
+   "bytes": 15851,
+   "sha256": "f9d0030d1577f5d56416a40cc3602d070d31f786d78eb994d17bb19f2042c6ea"
+  },
+  {
    "file": "icons/brush_assembly.png",
    "bytes": 20777,
    "sha256": "39e8b7da723b63e82c5e14584416cfdecb2289403075628a5e53b1762ca8e772"
+  },
+  {
+   "file": "icons/bulk_inserter.png",
+   "bytes": 19069,
+   "sha256": "f31d22a9ad5a7a8a594671a8d0b239cb3053b756c6a523080bf4aec6b1c6885a"
+  },
+  {
+   "file": "icons/carpenter_hammer.png",
+   "bytes": 7425,
+   "sha256": "9de8e37a11820e3d6a56d0afcd6b3c56eaaa3e4af35e455745b5b92152e0c974"
+  },
+  {
+   "file": "icons/carpenter_saw.png",
+   "bytes": 6008,
+   "sha256": "5c9fb5c74bd97d00b8ab0dd78f830b5dfbb3b60ec6dc8d7dfc49c721c5aa8092"
+  },
+  {
+   "file": "icons/cast_iron.png",
+   "bytes": 15652,
+   "sha256": "6c2599511dcc2d23c0c294135a3536b4a62f6f3f9f92bb740099eae9afbadf6f"
+  },
+  {
+   "file": "icons/casting_frame.png",
+   "bytes": 23086,
+   "sha256": "fea667fa1498986f685b46450a775f0aa8e2fbfec8c542b162ea2ce0565129d9"
+  },
+  {
+   "file": "icons/cement.png",
+   "bytes": 21259,
+   "sha256": "8a7623cada4930d86ccf5a0fc60bd1a9d055b12ea042546d13d2bf58a64728fc"
+  },
+  {
+   "file": "icons/cement_sack.png",
+   "bytes": 15416,
+   "sha256": "39edde772d2558fc7d61ba5cc23b297c8a38607f580f3bdecae6a59bc926d858"
   },
   {
    "file": "icons/ceramic_insulator.png",
@@ -1840,6 +2913,16 @@
    "sha256": "132116a26b797008a7d91ee856473ed64f130ba413a5647031e08fc7b71e2e69"
   },
   {
+   "file": "icons/check_valve.png",
+   "bytes": 13154,
+   "sha256": "b4039724e1d079cc04bda5725ce0c7fa2579baeab2dd0d18703bc6a6ecd3bf56"
+  },
+  {
+   "file": "icons/chimney_section.png",
+   "bytes": 19525,
+   "sha256": "0263d960d76551c5cfc50329d8665d3bfc3d3596e6b841b4838d913ca253af4c"
+  },
+  {
    "file": "icons/chisel.png",
    "bytes": 13815,
    "sha256": "7da96dc4c0ed39a5a7c0444317f71805e3f293af5a374006efa59bcdcb2a3689"
@@ -1850,9 +2933,19 @@
    "sha256": "a8a8fbf90805e371e696c3c6aa821a64e294380bff4cc5f20f2e2ed8b0c550f0"
   },
   {
+   "file": "icons/circuit_breaker.png",
+   "bytes": 9288,
+   "sha256": "c52d6af52dc0b487141eeadb6bc5c91a8bc0eb22241501ab4694d75909f9b1bf"
+  },
+  {
    "file": "icons/clay.png",
    "bytes": 16123,
    "sha256": "0d09d034a0c874710e4f655cd3cf82c87b83b3645d1ea6576226ed172ce66b63"
+  },
+  {
+   "file": "icons/clinker.png",
+   "bytes": 22955,
+   "sha256": "f3ca21b68b44b1ba9e321680f6f2c8a496a8980c4c12572a047e31b83530863a"
   },
   {
    "file": "icons/clutch.png",
@@ -1865,9 +2958,19 @@
    "sha256": "d9d4fd51b9dfaf711bc645de5da938a07c9c9ae1d4de07dd658cd72e77c51a9c"
   },
   {
+   "file": "icons/coal_tar.png",
+   "bytes": 20480,
+   "sha256": "95b1e7465b3078e6e11ed19d536aef4415c44d7968b0510adef72d52aadec91b"
+  },
+  {
    "file": "icons/coil.png",
    "bytes": 22538,
    "sha256": "31a8f9f630d6682d4b737066327d02e04fbd532f0a7ee6a50516778b32e7283a"
+  },
+  {
+   "file": "icons/coke.png",
+   "bytes": 21260,
+   "sha256": "eefb9e22ee8ecde440ac56d6119930cad7080fbf37869cbcfedb31ba837f0291"
   },
   {
    "file": "icons/collection_cup.png",
@@ -1878,6 +2981,106 @@
    "file": "icons/commutator.png",
    "bytes": 20048,
    "sha256": "2d95bcd60a1e33023d9df6cd355bcbd050f76f4e4c3844f3cc25218a64b186b6"
+  },
+  {
+   "file": "icons/concrete_beam.png",
+   "bytes": 17492,
+   "sha256": "dfe34d01f931fc8bfc28f00e95220296f6861724306a2dc48d4930681f3c2200"
+  },
+  {
+   "file": "icons/concrete_block.png",
+   "bytes": 23916,
+   "sha256": "6ad04098387a983c3f379635f89ab5b1f6d6b5b0a92799f77e01850281baaf30"
+  },
+  {
+   "file": "icons/concrete_column.png",
+   "bytes": 5748,
+   "sha256": "b1c8ae05db1769821c3160f7ab12088971aa7046f880ecdca8031f69446eb999"
+  },
+  {
+   "file": "icons/concrete_corner.png",
+   "bytes": 4820,
+   "sha256": "081b0c95b6f2490c406a8721e176946811330ecf9c27429080e6f2ba68ccee1d"
+  },
+  {
+   "file": "icons/concrete_drain.png",
+   "bytes": 20726,
+   "sha256": "6494c42e555e62941436ad4b8d5166f8f291dec4ed23e23bf83170d0fc682571"
+  },
+  {
+   "file": "icons/concrete_float.png",
+   "bytes": 11223,
+   "sha256": "64426d242a26b0b4137152eb4cff490b6d773f171538d9c91146b2d942308296"
+  },
+  {
+   "file": "icons/concrete_floor.png",
+   "bytes": 17080,
+   "sha256": "81c983bb862da74f7ba4960b2bf6ee9cff24fd25bbec964c55c97116a025e789"
+  },
+  {
+   "file": "icons/concrete_foundation.png",
+   "bytes": 23479,
+   "sha256": "c598510cfc17c31891daf9e0adeddea95d35c5be30ed0112ff0fa6489cbb4e71"
+  },
+  {
+   "file": "icons/concrete_half_wall.png",
+   "bytes": 22482,
+   "sha256": "faad60501a6431dcb6b5f01d311192940983e1c856a8924c35b1d48b9a70434f"
+  },
+  {
+   "file": "icons/concrete_mixer.png",
+   "bytes": 22135,
+   "sha256": "9d2efb01fb0f1922bf36876eeb19fb7a168713e920191f299c1579ab36c0dbc1"
+  },
+  {
+   "file": "icons/concrete_mixer_2.png",
+   "bytes": 18999,
+   "sha256": "b1b8e6cf149d2f2a894b96cdf46a35432949a020e3886dc5bed63ce21d3c20bd"
+  },
+  {
+   "file": "icons/concrete_platform.png",
+   "bytes": 17551,
+   "sha256": "2eb73352700d5a353145154705a6e7d507e2c91c73c5dc06c17b7f0dd176e5e4"
+  },
+  {
+   "file": "icons/concrete_ramp.png",
+   "bytes": 31094,
+   "sha256": "ae10749390303aa35142a3aa1d2010fb752adcbca76343a67e8bcf1e2f94f5d1"
+  },
+  {
+   "file": "icons/concrete_road.png",
+   "bytes": 17278,
+   "sha256": "3969cda30ada7338833b58f84ef5e3a78ebbbc641b453e70a7cad1bd0fad6bd1"
+  },
+  {
+   "file": "icons/concrete_stairs.png",
+   "bytes": 27374,
+   "sha256": "39075d91db1c61641c19dfdf3acc0d6c1ffef3927697f05b470ba3407c0d1e5d"
+  },
+  {
+   "file": "icons/concrete_wall.png",
+   "bytes": 13133,
+   "sha256": "217b00e3fca0379e073c9b976868d6ce0b0d049a9ea7f41ab12ca55060280f90"
+  },
+  {
+   "file": "icons/condenser.png",
+   "bytes": 26096,
+   "sha256": "8198cc9d8818d955a5f0ba15af8ee1529ce02514f43787cf77af23febce8c2f8"
+  },
+  {
+   "file": "icons/connecting_rod.png",
+   "bytes": 8793,
+   "sha256": "7a9e4b2fe69b3366c6766d8151e15dc0da1f39b46dbe55667d93754e18978219"
+  },
+  {
+   "file": "icons/construction_bucket.png",
+   "bytes": 20353,
+   "sha256": "468157ddda7d46725449b9ddc6bbf94cef79be659cc365f06598824bdaa94f12"
+  },
+  {
+   "file": "icons/construction_pickaxe.png",
+   "bytes": 6591,
+   "sha256": "c68428c21c9ed3341eb3e60e4df63d26bc5f3ce55720b758c4d9e953bcd9185c"
   },
   {
    "file": "icons/conveyor.png",
@@ -1893,6 +3096,11 @@
    "file": "icons/copper_axe.png",
    "bytes": 10591,
    "sha256": "9b520f9806de75eb343af5fcfe65b0cf7d25449d3f941dfa7f3e3a87c933c8cc"
+  },
+  {
+   "file": "icons/copper_concentrate.png",
+   "bytes": 21045,
+   "sha256": "db44252444a507f0a8b8270ebc0c8e812cdc01f5d59a041f00076d1e5b78adbd"
   },
   {
    "file": "icons/copper_grit.png",
@@ -1923,6 +3131,11 @@
    "file": "icons/copper_strip.png",
    "bytes": 10168,
    "sha256": "20a98b9ce387f134696a9780301739c11ddc1bab4ded89e0805f037fcd8ede50"
+  },
+  {
+   "file": "icons/copper_tube.png",
+   "bytes": 15438,
+   "sha256": "3d7b28b10bddbd7ac9b2e8c6498dafaf9b02defe3cbbd4d0af4aa23189e8412a"
   },
   {
    "file": "icons/copper_wire.png",
@@ -1960,9 +3173,29 @@
    "sha256": "4487d121a96cdf9bc83ff2c08ad3c0b0be7a1ea809eac12dc59d6310e4456e5b"
   },
   {
+   "file": "icons/crowbar.png",
+   "bytes": 3633,
+   "sha256": "2978a58b01faf8aff3f4d322f63c0bc5f4f44d27e5a98437f65f6dedf2c6845b"
+  },
+  {
    "file": "icons/crucible.png",
    "bytes": 25812,
    "sha256": "f493f848f0a4dacfaaa7f3045ad4b8cb940afe7add2e38b422f59292c5f174cb"
+  },
+  {
+   "file": "icons/crushed_copper_ore.png",
+   "bytes": 21552,
+   "sha256": "089947b908900f4febf07c9298549944fe0331b8a1aae78a10a6efcdd31392ab"
+  },
+  {
+   "file": "icons/crushed_iron_ore.png",
+   "bytes": 21313,
+   "sha256": "7ba98120625192b399cef51eff190b4e821c44772a633037ef792b5370d862d3"
+  },
+  {
+   "file": "icons/crushed_limestone.png",
+   "bytes": 22439,
+   "sha256": "438baa4d29d1bbe31de4d1fbb7227db75ef45a2dc7ebcc7e603a8f93584e7eae"
   },
   {
    "file": "icons/crushed_ore.png",
@@ -1980,9 +3213,29 @@
    "sha256": "e37a92fe85d919cf61a2a1bfe56ef8674667a2779a218a9a5fbb8d4b2f8f5778"
   },
   {
+   "file": "icons/cutting_tool.png",
+   "bytes": 10317,
+   "sha256": "22df9a8f0af5ea881a0f6401ee24c225b98e5b13807e34c3d3e3fed30bb80408"
+  },
+  {
+   "file": "icons/cylinder_casting.png",
+   "bytes": 22827,
+   "sha256": "22132df690f40ff58e73b945896663c5e92cfe8f4f4ff02ae99b2baf7e8122f7"
+  },
+  {
    "file": "icons/dc_switch.png",
    "bytes": 9555,
    "sha256": "27d4b7ef58b753fe0dcb540e1733e145608dd26216e18f091ea138ed0fbcc7a3"
+  },
+  {
+   "file": "icons/disconnect_switch.png",
+   "bytes": 8597,
+   "sha256": "069a14abc8cc8265fa3f559fa4b3f5a6d832eda01d3624bafc4f9a6cbeb6f44d"
+  },
+  {
+   "file": "icons/distribution_panel.png",
+   "bytes": 12227,
+   "sha256": "e527feed29cc71d20d0c5cf494094c0df148446c6d237c02d795cf93a2464764"
   },
   {
    "file": "icons/door.png",
@@ -2000,9 +3253,29 @@
    "sha256": "17de46a1e91cc2dc1a5b4ef2b5768c173d9992f6b371b41921f480ba02ac88e1"
   },
   {
+   "file": "icons/drain_valve.png",
+   "bytes": 15991,
+   "sha256": "d3533d7224a01e04b10fc57bbe3938a01c93b86f0d587aaed3514ff1722d9683"
+  },
+  {
    "file": "icons/drill.png",
    "bytes": 25296,
    "sha256": "c17b4d45e7e75498c48c467d91e8d38b33728647cec08507819e9a1b50e183d5"
+  },
+  {
+   "file": "icons/drill_head.png",
+   "bytes": 16227,
+   "sha256": "96b9bc235ba301e910706545dc60d5c626aa2f92ddcc3eb4357981a5ad668b01"
+  },
+  {
+   "file": "icons/drill_press.png",
+   "bytes": 16603,
+   "sha256": "36f3e2f91936d6577ce9e75854d208415a1d34bd4fc6d20aba0e15ca41d55dc4"
+  },
+  {
+   "file": "icons/dry_concrete_mix.png",
+   "bytes": 23433,
+   "sha256": "052bf956e7c04b9b87446820b9d466142c25257a79c01f69fb2dfa66ead327e5"
   },
   {
    "file": "icons/electric_lamp.png",
@@ -2020,6 +3293,21 @@
    "sha256": "5d528195d137cb7fa00f05956f6bcd39dc4d840cd77330bb774cf44afd5cab61"
   },
   {
+   "file": "icons/fast_conveyor.png",
+   "bytes": 17286,
+   "sha256": "8db9d626bb7220e27aff1a1e16c20ba6e9a58cccb502f56e9228a4c951a1fbdf"
+  },
+  {
+   "file": "icons/fast_corner.png",
+   "bytes": 12436,
+   "sha256": "91155aef94c411c81833f3c6493d58913664dcb7d7ef5fa998b44145083a693e"
+  },
+  {
+   "file": "icons/fastener_machine.png",
+   "bytes": 22502,
+   "sha256": "a9f137a91861a6463f2706a5d76833271f7c72fce0793366db5b65b8b6c9b93d"
+  },
+  {
    "file": "icons/fence.png",
    "bytes": 24426,
    "sha256": "ffb37bab888ab5d1775979515accb3df6054c9f23e90b9527e46245f77aa36aa"
@@ -2033,6 +3321,16 @@
    "file": "icons/filled_bucket.png",
    "bytes": 18986,
    "sha256": "8560afac0e15db00dfa0f10d23e4bffe4725b7b37c4b93bfd7a5692239269084"
+  },
+  {
+   "file": "icons/fine_sand.png",
+   "bytes": 18617,
+   "sha256": "ef5d5d759d8f99e8f507819ec3c85314fd735b3c1596995f08345d8be45a8a63"
+  },
+  {
+   "file": "icons/fireclay.png",
+   "bytes": 19487,
+   "sha256": "105eac1259c760714f771f7f541a05023f2804be3375ea3638eaf1c7ba25e85b"
   },
   {
    "file": "icons/fired_brick.png",
@@ -2060,14 +3358,54 @@
    "sha256": "a0639463f5251bd3288e62e6bb36d7ca1b14fce5170f221241ae7ff562646008"
   },
   {
+   "file": "icons/flywheel_rim.png",
+   "bytes": 16466,
+   "sha256": "1a85637592eb06f14e808f3bc791d5a184f0a76fe41fa6ec82b9a523b4ec4170"
+  },
+  {
+   "file": "icons/formwork_corner.png",
+   "bytes": 16905,
+   "sha256": "cc3b1e4832a9dbf36e7ed0e442110eec41ccae5a08963fabd41918055992f038"
+  },
+  {
+   "file": "icons/formwork_panel.png",
+   "bytes": 16487,
+   "sha256": "5486360d478a04b8741fb16558930d73285aa5febf470e2fdbb4d0d26453c47c"
+  },
+  {
+   "file": "icons/formwork_support.png",
+   "bytes": 7425,
+   "sha256": "667af8e36c29fdf4d1ae9079ff324c614ce66d89b5f494c68b6b36e0263c8da0"
+  },
+  {
    "file": "icons/foundation.png",
    "bytes": 24096,
    "sha256": "213368191224de00992c12d6fb6ec0703788a1157a5f5530d750b5ad6a695213"
   },
   {
+   "file": "icons/foundry.png",
+   "bytes": 16324,
+   "sha256": "166db9031c4f7a9390d06f04dc54a5b486f9554480b7e94756ead7e0bd2bdf6a"
+  },
+  {
+   "file": "icons/foundry_sand.png",
+   "bytes": 18190,
+   "sha256": "ebf5abc0d9e7e578e8a228cdf9c57880b05438f83ab1c8fc572d7f8424e9a12c"
+  },
+  {
+   "file": "icons/foundry_waste.png",
+   "bytes": 21297,
+   "sha256": "de83af07391d853bdc8d086234094a0ccd5ea4591dbabb908eaf122ec43e401d"
+  },
+  {
    "file": "icons/frame.png",
    "bytes": 23314,
    "sha256": "c24c7c3f9920b1d6143f9b63ec13b8d334f1a36f312e0deccf5a5c2b83f60171"
+  },
+  {
+   "file": "icons/furnace_lining.png",
+   "bytes": 15649,
+   "sha256": "41b32e4a387b67de1a41bc754a3fa833f3c8d009a5e5345b5c4ad7b35337e758"
   },
   {
    "file": "icons/fuse_module.png",
@@ -2088,6 +3426,11 @@
    "file": "icons/gear_blank.png",
    "bytes": 23899,
    "sha256": "9bd1e3c36d8cbe884ae7d496bd4254f502bfe9b50380ba0020d920145eb9ca11"
+  },
+  {
+   "file": "icons/gear_casting.png",
+   "bytes": 18276,
+   "sha256": "32a2533b424b61654058b836b9eceed58804f67eb2a86cfdcf6bcf411bff42c3"
   },
   {
    "file": "icons/gear_large.png",
@@ -2125,9 +3468,29 @@
    "sha256": "2ddc00021fadf27c7b450e54ae554ec9562d85fa93bebbb01b50708c9ac293ba"
   },
   {
+   "file": "icons/glass_pane.png",
+   "bytes": 20769,
+   "sha256": "8c689963eabe2971bb0ed5ba87d681acc448edf9bf75377921f1963ebed145d8"
+  },
+  {
+   "file": "icons/glass_roof.png",
+   "bytes": 12635,
+   "sha256": "68e09adb2ad06e500f6029527c7bd18adcbc58ed4891459117328f841cb80084"
+  },
+  {
+   "file": "icons/governor.png",
+   "bytes": 16837,
+   "sha256": "858d84643406888bb9374e7da078026090033f900c103ba7e355bb7dbff70702"
+  },
+  {
    "file": "icons/gravel.png",
    "bytes": 26075,
    "sha256": "cf1579963c6220ef72731492767df977a8f94e3b3e17aae4207a9ff6f0f76823"
+  },
+  {
+   "file": "icons/gravel_road.png",
+   "bytes": 18916,
+   "sha256": "9d4ea369efae3d2c0bea7047f2314614f6eb4a324cc4108537ef687e01ec64d9"
   },
   {
    "file": "icons/grinder.png",
@@ -2165,9 +3528,24 @@
    "sha256": "647ef044c7a03a3976266e1087537871a75138a5b85370272f59192083571dc9"
   },
   {
+   "file": "icons/heat_exchanger.png",
+   "bytes": 20665,
+   "sha256": "1f429cb5d0043f54ccb3251d182996c7eeb42a451ccb83bd4f0ba2e2a5be0919"
+  },
+  {
    "file": "icons/heat_insulation.png",
    "bytes": 17421,
    "sha256": "48e854d222958ff2b2278be5233f8c6e9f36e32a39b4ffa14ab1f88e7fb49ee5"
+  },
+  {
+   "file": "icons/heavy_coil.png",
+   "bytes": 26917,
+   "sha256": "eb0ff645e025f8f3b24e09b1cd6667e62a47d34c5576dc3557f30309849d795d"
+  },
+  {
+   "file": "icons/heavy_foundation.png",
+   "bytes": 23902,
+   "sha256": "69e576cf42654bef83f1cb29584555603840f5a2747e361e09b794ddc27edd56"
   },
   {
    "file": "icons/hopper.png",
@@ -2175,14 +3553,134 @@
    "sha256": "981a0668496ee2305d0dccab38ba2fa758be19dc25ffa1bd36d40154b247792b"
   },
   {
+   "file": "icons/housing_casting.png",
+   "bytes": 19720,
+   "sha256": "c31409e5adf19527a27caef444eaa2fe4b3bae9f54b4d77f741c24585f66fc44"
+  },
+  {
+   "file": "icons/i_beam.png",
+   "bytes": 14888,
+   "sha256": "b3c2fed5a0ddae44ef8dc5c52f9fb9dae9ea221c7f14c5057f916ade0e90999b"
+  },
+  {
    "file": "icons/inclined_conveyor.png",
    "bytes": 19276,
    "sha256": "d628ba8c8136501e4ad102b8ab1989def49dce672db9ea6d6eb356c4cbe9bbec"
   },
   {
+   "file": "icons/industrial_assembler.png",
+   "bytes": 21794,
+   "sha256": "0e93b2a11811c32a653b561a0e71a4d9082edee2710db5e061827b09102972bf"
+  },
+  {
+   "file": "icons/industrial_bearing.png",
+   "bytes": 20397,
+   "sha256": "6548d73640c9cc3d30ad5b33abeac5ebb19301cf285313cc128b10a7b9219028"
+  },
+  {
+   "file": "icons/industrial_boiler.png",
+   "bytes": 19659,
+   "sha256": "51d5338f8b551108f270daa5602b291c2da67cb7fcdcf67dde188ff65099fcd6"
+  },
+  {
+   "file": "icons/industrial_clutch.png",
+   "bytes": 19940,
+   "sha256": "b3933f77ad01a91edb11fac871b9fceb6ad17fec11367abc31c3dfcfffbeea33"
+  },
+  {
+   "file": "icons/industrial_drill.png",
+   "bytes": 24591,
+   "sha256": "fad88f0082b0b1359166d45d61641b62ddc10f9da5cbc556f5e0244d61bf13ad"
+  },
+  {
+   "file": "icons/industrial_dynamo.png",
+   "bytes": 18328,
+   "sha256": "90a83272ddc4b8a1931ab3c124613d7b549b8dbab6863e60af5fcdb5830b33ec"
+  },
+  {
+   "file": "icons/industrial_engine.png",
+   "bytes": 20616,
+   "sha256": "854413de639996e09328be1102cc17d333c2eb203ebe04b82ec484d369e4a7d4"
+  },
+  {
+   "file": "icons/industrial_flywheel.png",
+   "bytes": 23851,
+   "sha256": "306d02e0633b35b3ccd5ce69495e914a03b4db8b5e5f516792889db91b49c824"
+  },
+  {
+   "file": "icons/industrial_furnace.png",
+   "bytes": 20900,
+   "sha256": "35c9ce146638a193283d1fba7a2ad3f022297dff6502760008bcc2a2103299be"
+  },
+  {
+   "file": "icons/industrial_gearbox.png",
+   "bytes": 20131,
+   "sha256": "b2442eaee3afedd10e683a428839cb47e2bca811c08fdf2cd22929f3ceb2854b"
+  },
+  {
+   "file": "icons/industrial_kiln.png",
+   "bytes": 18728,
+   "sha256": "c8c2c4a2596fd871b50bdfe8ce6cd10aab7728518db6e056a591369df9bed5a9"
+  },
+  {
+   "file": "icons/industrial_motor.png",
+   "bytes": 23003,
+   "sha256": "7fbf2e349ea2ff1e0765e4be2b24488a90be13ae1f870fc5a06444133f3bedf7"
+  },
+  {
+   "file": "icons/industrial_piston.png",
+   "bytes": 25750,
+   "sha256": "66b5222e0f0f0d70230ab67f29b691e405c4ce51aa4055fc17dcba9d25e76d7f"
+  },
+  {
+   "file": "icons/industrial_press.png",
+   "bytes": 20847,
+   "sha256": "319c7996ce9718cd463869730e8bbfe2fdc32ab911a4449a0f05dce71b038feb"
+  },
+  {
+   "file": "icons/industrial_pump.png",
+   "bytes": 18258,
+   "sha256": "ef5e83da4ddbdb2f3cec935067eeafb0060224d5bd19bcdcf1f80c9c0c07ec78"
+  },
+  {
+   "file": "icons/industrial_rotor.png",
+   "bytes": 17582,
+   "sha256": "c79c2335d76a1e9917ac965d3e5074bec1145d91a4197f196fd01183f0175cd7"
+  },
+  {
+   "file": "icons/industrial_saw.png",
+   "bytes": 24869,
+   "sha256": "27f8a0fca69bc843e302d74072100ec68bc077135529e6eaefe49a332b18e59a"
+  },
+  {
+   "file": "icons/industrial_seal.png",
+   "bytes": 13924,
+   "sha256": "6c160b7b96d048de05d583a683e19bcd937aecb9301876df5b6a31ea1fb194f4"
+  },
+  {
+   "file": "icons/industrial_stator.png",
+   "bytes": 23971,
+   "sha256": "003fa302cd0744f27e7e063e79585f358012bf57ce073019440f9016c68da0f4"
+  },
+  {
+   "file": "icons/industrial_tank.png",
+   "bytes": 17723,
+   "sha256": "92bb8aa0394b953a13bb24c630c45b8a00241084ed644c4369f45a203387a573"
+  },
+  {
    "file": "icons/insulated_cable.png",
    "bytes": 12926,
    "sha256": "c406ea2730c203a6531283d69aca6e900acb53c82de13b2856b896c9826ec7ab"
+  },
+  {
+   "file": "icons/insulation_panel.png",
+   "bytes": 14092,
+   "sha256": "80ef4b071534a660ab9d36a64e3c4edd356d7cd3321a530b68d6a74898b0be66"
+  },
+  {
+   "file": "icons/iron_concentrate.png",
+   "bytes": 20639,
+   "sha256": "72d508ec8bf17b5b2e18b0fcb8ef4044e05096da7cedcca662914ee4cc668079"
   },
   {
    "file": "icons/iron_fastener_pack.png",
@@ -2193,6 +3691,16 @@
    "file": "icons/iron_gear.png",
    "bytes": 16700,
    "sha256": "4be1f6f952e767adab7a3d12b52b32a17d65aa11af85f1418a50b5732ff5e791"
+  },
+  {
+   "file": "icons/iron_hoe.png",
+   "bytes": 6004,
+   "sha256": "b43097873a45ca7da0729c9eb130f3c0a577629b786268d35ca482bc937995e2"
+  },
+  {
+   "file": "icons/iron_nails.png",
+   "bytes": 17594,
+   "sha256": "b939360c546db03750c128636d2d63e364fcd7e3ba46ee21782c945e268ebf73"
   },
   {
    "file": "icons/iron_ore.png",
@@ -2210,9 +3718,24 @@
    "sha256": "c2dceb7457e800e922ac9b44e999ee69dc13f2cc2055c4caf26870a19dfa0cc5"
   },
   {
+   "file": "icons/iron_shovel.png",
+   "bytes": 5023,
+   "sha256": "ad19f337b56c5843c275651bb8dd66582c8df427308a1aaebe063f92eaa5ed84"
+  },
+  {
+   "file": "icons/isolation_valve.png",
+   "bytes": 19382,
+   "sha256": "d3be75868b7134328e2cde97bc75f7c0b429495709e9ccd49ab75aa496313af2"
+  },
+  {
    "file": "icons/junction.png",
    "bytes": 24243,
    "sha256": "84bfefc2bfbe736539f4cf6e304d2adcdbb2e17633d6c24cf35d257337497170"
+  },
+  {
+   "file": "icons/junction_box.png",
+   "bytes": 9445,
+   "sha256": "f2712a0105b78a1c23a79798e235e2202f237bb9d3bf1332a15a62000106656c"
   },
   {
    "file": "icons/latex.png",
@@ -2225,9 +3748,29 @@
    "sha256": "ac700b49fa31f78c665fead8cbe59250c9f4d5075bb84d36905ad379de872a8e"
   },
   {
+   "file": "icons/limestone.png",
+   "bytes": 20467,
+   "sha256": "0fe1c82cc11050f112c53da18e757c4b80c58f303e6812003caf1157adc9068f"
+  },
+  {
+   "file": "icons/limestone_powder.png",
+   "bytes": 17971,
+   "sha256": "3048b82f188cfd3a4c3a0e44ad5f19d48d43993f25fa39b3566a28df8129ca44"
+  },
+  {
    "file": "icons/load.png",
    "bytes": 24842,
    "sha256": "4c32a332d1b8e976ae98b02f0020866bce0f05e259dbde4809abf58e8f4c2520"
+  },
+  {
+   "file": "icons/lubricant.png",
+   "bytes": 15499,
+   "sha256": "607353be4b726b4dde52d5d5bd75cc8effc41a71db893c8544f03f414a729aa6"
+  },
+  {
+   "file": "icons/machine_casing.png",
+   "bytes": 21356,
+   "sha256": "f7424b0735de2b1462651dd0c8f8ab30824a3971f7659c244953d78f29e049ae"
   },
   {
    "file": "icons/magnet_core.png",
@@ -2235,9 +3778,24 @@
    "sha256": "f3e40f3a035b8078d884b65da18b56ea1d0f0a06dbd25f6a3f7df298413a9809"
   },
   {
+   "file": "icons/mallet.png",
+   "bytes": 9066,
+   "sha256": "3a09a088d5a138dea1806e31faccfb64fbc0fcca399d9e39d32cf1c25cb15269"
+  },
+  {
    "file": "icons/manual_shears.png",
    "bytes": 13452,
    "sha256": "5fe1aca9bb792cce6863edaf1fd730c3a28d428db0551e03f7ac3da0e9033e38"
+  },
+  {
+   "file": "icons/masonry_hammer.png",
+   "bytes": 7354,
+   "sha256": "0fc30e63b402efe72ebc475d29f8cc8ef721bea67801b485da07c242d22ef3b2"
+  },
+  {
+   "file": "icons/measuring_tape.png",
+   "bytes": 8009,
+   "sha256": "1559182ea53e3342af1cff88e2db1771347543fa1ed8d8d1d1f21002ee6f460b"
   },
   {
    "file": "icons/merger.png",
@@ -2265,14 +3823,44 @@
    "sha256": "edda7bd5f82b2500f6e1ff07b4fc9ad31b89455f005b50acc27eda43e854caac"
   },
   {
+   "file": "icons/milling_machine.png",
+   "bytes": 20120,
+   "sha256": "546a090935b90e7c55cc411b25139d9c55175f688280567eafc8ba1ee2358e03"
+  },
+  {
+   "file": "icons/mortar.png",
+   "bytes": 14512,
+   "sha256": "628c43ff056cffee430185f29c6aafb899c196f81687259f577185fe3aa542cd"
+  },
+  {
+   "file": "icons/mounting_plate.png",
+   "bytes": 13112,
+   "sha256": "311b1ea55775cfaeebf224c2687fb1f60adbc708a212b7873e1009607dd4d8fa"
+  },
+  {
    "file": "icons/nails.png",
    "bytes": 20276,
    "sha256": "f1cf561d8012d5043ba85fc0fbe525846606e7aa05756c788dc75f07319cb359"
   },
   {
+   "file": "icons/nut.png",
+   "bytes": 19604,
+   "sha256": "6801e80a5b1aabe59164932d0876fa686fb6fd6d6901d20f03be7517d9fb3988"
+  },
+  {
    "file": "icons/ore.png",
    "bytes": 22279,
    "sha256": "38fac793dd90bea820760f5d624703904140899272e0e9d006ecabb3a542b139"
+  },
+  {
+   "file": "icons/ore_crusher.png",
+   "bytes": 18810,
+   "sha256": "de2d7ee7eb6a38ab97ac6aa5a29bdf8223eff5e6e47939f8e1d1a33332cfed1b"
+  },
+  {
+   "file": "icons/ore_washer.png",
+   "bytes": 21660,
+   "sha256": "e62d82670bf3e7179971f5b26d6d1c1bbbc46c2a1ed0dfd8c6a0751031543856"
   },
   {
    "file": "icons/paddle.png",
@@ -2288,6 +3876,16 @@
    "file": "icons/permanent_magnet.png",
    "bytes": 20610,
    "sha256": "ca0c9b463dba6adf53f5744d7e026c3499ab77b6efbd29e4b5c6d190a444a36d"
+  },
+  {
+   "file": "icons/pipe_flange.png",
+   "bytes": 16258,
+   "sha256": "5aef4445d030d0cce31b26f10f050db5e8155f9476134c14ecbaad149379f9b2"
+  },
+  {
+   "file": "icons/pipe_former.png",
+   "bytes": 17452,
+   "sha256": "4a6a9a3a6df2db9a01d818d1f09012690a3b4257762792aa887ee67cfea94740"
   },
   {
    "file": "icons/piston_assembly.png",
@@ -2325,6 +3923,21 @@
    "sha256": "37e696184477bac2e2901185e63dbf3ab106d6df7a64589e560512f2360e6bb9"
   },
   {
+   "file": "icons/precast_slab.png",
+   "bytes": 17183,
+   "sha256": "a8b15a158946527ec3414252474b0b5fad388c2bb0ce6f2289e7c5ffebf4d01f"
+  },
+  {
+   "file": "icons/precision_gear.png",
+   "bytes": 16523,
+   "sha256": "28e7cd102bf8da33f067978901f51804bd66ec31f190001aaa0cea31a0abcc55"
+  },
+  {
+   "file": "icons/precision_lathe.png",
+   "bytes": 16899,
+   "sha256": "11b6361843cbc03ad770e218f07bf3df461bade22fd704e87fc875fc98148681"
+  },
+  {
    "file": "icons/prepared_fibre_sheet.png",
    "bytes": 11842,
    "sha256": "17cb79a56dc00ab8b03b79dee0b7e3b02036f515bff5d4b9aff76fa283d3d8a0"
@@ -2338,6 +3951,16 @@
    "file": "icons/pulley.png",
    "bytes": 24390,
    "sha256": "4af8e13f3f0e06b4e9f9eb3d9dc849ee33f36c3896470b57965c7da8caace902"
+  },
+  {
+   "file": "icons/quarry_machine.png",
+   "bytes": 21295,
+   "sha256": "d8a5c9676f21ddfa3b1561b052812c18e9226cc89bb3acb2406e1c98962aece9"
+  },
+  {
+   "file": "icons/radiator.png",
+   "bytes": 21503,
+   "sha256": "b9ae6a5169a16c8d22dab72def2b81ede98168fed821be4655e769b23d658588"
   },
   {
    "file": "icons/railing.png",
@@ -2355,6 +3978,41 @@
    "sha256": "24a6ae4c5f4297286bb9b0939ba9bbc3425c649568477ef75071cc8246f98262"
   },
   {
+   "file": "icons/raw_cement_mix.png",
+   "bytes": 21873,
+   "sha256": "990c1e301d813166e5bd14951596154c1668fdd5dfa42b8aa0755489962ecd5f"
+  },
+  {
+   "file": "icons/rebar.png",
+   "bytes": 10287,
+   "sha256": "cf4908942bd029a1ebb40a6ba4a8d67e699ded8ad88f42057c94d07847c75a54"
+  },
+  {
+   "file": "icons/rebar_bender.png",
+   "bytes": 4573,
+   "sha256": "418434eeceb39b1b4003b0034d30a6f164228c78dd3684c6482aae69a2c234f4"
+  },
+  {
+   "file": "icons/rebar_cage.png",
+   "bytes": 21407,
+   "sha256": "8d400c27f56945ca5ddd261f84b4796278a3ecc5844745a3f5ef3e6b3e35859d"
+  },
+  {
+   "file": "icons/rebar_cutter.png",
+   "bytes": 6480,
+   "sha256": "34a49c4c88a2b7e9071f2feeeea46e986f7be5566cf07452cc8a20e32eeaa064"
+  },
+  {
+   "file": "icons/rebar_mesh.png",
+   "bytes": 15290,
+   "sha256": "f08b578ffe31049771c65b343c2e99338a64b545e80f65ffb118009930fd7b3c"
+  },
+  {
+   "file": "icons/rebar_tie.png",
+   "bytes": 26572,
+   "sha256": "5f23a793cf89fd405e5500a3073f70744063c9e227d68c4dd8e8fc43ac1e1ae4"
+  },
+  {
    "file": "icons/refined_copper.png",
    "bytes": 16012,
    "sha256": "6667b28b686a08276254275e2aa723d203f2f7cbf40eccec7d4a17ba4d11098a"
@@ -2370,14 +4028,64 @@
    "sha256": "5d081ed41441361a82593e2abd9ef62a0e23609333b7633e6c7e09ec6978dfc2"
   },
   {
+   "file": "icons/refractory_wall.png",
+   "bytes": 15096,
+   "sha256": "fcc72ce8a89dfffb054e06b91e36842c9682683f3dcec47d9639cbd8aaa08ed6"
+  },
+  {
+   "file": "icons/reinforced_block.png",
+   "bytes": 24504,
+   "sha256": "eb707e1327db8285f6a85497aaf7771ec9e2e6fa4ef57633790d2a7596a0ae87"
+  },
+  {
+   "file": "icons/reinforced_cable.png",
+   "bytes": 13546,
+   "sha256": "498479349c1a8d92df4c04d34f6e780e720431ab938f7ee0a7ee0d216b50fa1b"
+  },
+  {
+   "file": "icons/reinforced_column.png",
+   "bytes": 8073,
+   "sha256": "fb66a2341c0cdbe19908092bfa5073cd6d122dec4db0398f8e1ce431215090b2"
+  },
+  {
+   "file": "icons/reinforced_foundation.png",
+   "bytes": 23605,
+   "sha256": "f84808c9c05754630024e191e9d6d20bdbe2a3e85ac37ee36c17b65569453c30"
+  },
+  {
+   "file": "icons/reinforced_rubber.png",
+   "bytes": 19497,
+   "sha256": "1216d4b64da8777acac5217a71e36d11e33b00cb4901936dd4f9c94e5b5074ed"
+  },
+  {
+   "file": "icons/reinforced_wall.png",
+   "bytes": 14955,
+   "sha256": "a86507c51d3f5e45830a3ae21c72c1f5f82358bafd7adb52e72a9ad7f2f75df4"
+  },
+  {
    "file": "icons/research_workbench.png",
    "bytes": 18267,
    "sha256": "059c95cb8e48feeee7710b7be00fe316295012092cc935a7d887519d9e1dd59f"
   },
   {
+   "file": "icons/retaining_wall.png",
+   "bytes": 13835,
+   "sha256": "ab8fa0ea2c9a81aefbacbed066fc64725bfe2665cc88d1bd141d092a1abcf357"
+  },
+  {
+   "file": "icons/rivet.png",
+   "bytes": 22723,
+   "sha256": "b80f470546fd482b56fe65d462dd68a122cdeec82cd2cb05cf3855c938adb42a"
+  },
+  {
    "file": "icons/rod.png",
    "bytes": 12935,
    "sha256": "841da9857a22a5f0bea25a23e79cc24d33f16fbad5da75c91b1ccd5f212e3cb4"
+  },
+  {
+   "file": "icons/rolling_mill.png",
+   "bytes": 21825,
+   "sha256": "4a6e93d0e90e1d37dcdec8bcc35e61ac53e6f2d9d97a5892f53c0b71332da983"
   },
   {
    "file": "icons/roof.png",
@@ -2450,6 +4158,16 @@
    "sha256": "868e7688eaa74fb804a9c77d97e079b369b13c94abea59e09df1f2cb404e632a"
   },
   {
+   "file": "icons/silica_sand.png",
+   "bytes": 17958,
+   "sha256": "bbf989ed40bfa66b642c65c496c34ed94cb87182a215768593a183b80995c685"
+  },
+  {
+   "file": "icons/silo.png",
+   "bytes": 20088,
+   "sha256": "8e119530a627e03f3f354ab5f186a158a4601173b66fe98e4716b780bc2f77c7"
+  },
+  {
    "file": "icons/siphon_valve.png",
    "bytes": 14646,
    "sha256": "ea22db0e4ad69c3b081cf656461c566c6fddef98e9c4d8f1d0a2b965fb62600b"
@@ -2470,9 +4188,24 @@
    "sha256": "9fe367c2e0dde3a958400892befb343892d912c290eee8a91842404a5fa87ce4"
   },
   {
+   "file": "icons/soil.png",
+   "bytes": 19945,
+   "sha256": "4ff313b27ba2d4f1000b9920ac50d7365458367cb8b5c2149195f373f35ff20d"
+  },
+  {
    "file": "icons/sorter.png",
    "bytes": 22516,
    "sha256": "e5ce9eb83e5b57f49e5e573f59e3e832d2a687633afcf5e64cfd8fa899125f93"
+  },
+  {
+   "file": "icons/spindle.png",
+   "bytes": 10914,
+   "sha256": "0c0e2347e6533fe018737c7ba91e2b5da5ae9618edb659a91944ca156b57a55f"
+  },
+  {
+   "file": "icons/spirit_level.png",
+   "bytes": 4373,
+   "sha256": "8af6eacaa74c27d33173e0a2a69cb8b00a44b9279da1ada5d6d8d2c522152750"
   },
   {
    "file": "icons/splitter.png",
@@ -2488,6 +4221,11 @@
    "file": "icons/stairs_stone.png",
    "bytes": 26843,
    "sha256": "296267c78a434c9c456c36cda7fba9bfafed885668bcacb772372dfc6de13ce3"
+  },
+  {
+   "file": "icons/steam_accumulator.png",
+   "bytes": 14733,
+   "sha256": "23452f6e2100017cfe0a58b292ea68d02f15ac7ae557ee8c5535114f96bf662a"
   },
   {
    "file": "icons/steam_assembler.png",
@@ -2508,6 +4246,11 @@
    "file": "icons/steam_crank.png",
    "bytes": 17979,
    "sha256": "3ab5827d4396ba9eaf3967f51d7ed2eb49b43380e4d4bc5e232debe265c12e77"
+  },
+  {
+   "file": "icons/steam_drill.png",
+   "bytes": 13252,
+   "sha256": "83bd24c7abde04360f46a4cd0c974551bbc45ae1b5da15d9c66258f9d34a1e26"
   },
   {
    "file": "icons/steam_elbow.png",
@@ -2545,9 +4288,24 @@
    "sha256": "173b722c93b92907b759e11cff1d6d7c5f20b3af5492d3ece1ebac587674bf2b"
   },
   {
+   "file": "icons/steam_main.png",
+   "bytes": 14602,
+   "sha256": "9ebf8542dbb0410b2866bd05b3d48eb81a8d5d4e9a957f9f12aa9cb58288ac5b"
+  },
+  {
+   "file": "icons/steam_main_junction.png",
+   "bytes": 20470,
+   "sha256": "67ebad4ee47b1ff6b17b2c7e45c4d3c7a57aee6e17883c39358662a682b2115f"
+  },
+  {
    "file": "icons/steam_pipe.png",
    "bytes": 11406,
    "sha256": "725f2c8c4897b5d260d795bf763cb9c8d80f0956793cf535ed07aa10816daf7f"
+  },
+  {
+   "file": "icons/steam_pump.png",
+   "bytes": 26967,
+   "sha256": "0ef361e5e0b666e14e5e177fa5ba34d65d2ba3c2325e4eb26171b96b4eed6f0e"
   },
   {
    "file": "icons/steam_relief.png",
@@ -2555,9 +4313,164 @@
    "sha256": "6ca45c65f9949fc03d0fa10138b8b0b7ea14b81377720544b0d8cfc6dc03bf8d"
   },
   {
+   "file": "icons/steam_turbine.png",
+   "bytes": 17586,
+   "sha256": "b146875fc5888f5dd12336c6fa47f82a648817cf7a18cf63c5212f37cfa1394f"
+  },
+  {
    "file": "icons/steam_valve.png",
    "bytes": 14994,
    "sha256": "5cfc628bff15a66fc27cefc85bfe9e6799a1701d8e313fabd6f720a34541dee2"
+  },
+  {
+   "file": "icons/steel_axe.png",
+   "bytes": 5043,
+   "sha256": "25f9290c52fd2e7925c657054a5e09aa9e01286af77122bc7f6247f81b339093"
+  },
+  {
+   "file": "icons/steel_beam.png",
+   "bytes": 14487,
+   "sha256": "e876e02dcfed4801aafd3d8120cc65534faabd7a1836e34daba18cab5b19bf08"
+  },
+  {
+   "file": "icons/steel_bolt.png",
+   "bytes": 12341,
+   "sha256": "5df39785a8a3599017a6b66d42a28680784f998198d224487e9667629c342211"
+  },
+  {
+   "file": "icons/steel_brace.png",
+   "bytes": 12334,
+   "sha256": "972a51f5ed6af8e5633513ad7cbf2188e7e621dc3edeb427c14ecd6912162f63"
+  },
+  {
+   "file": "icons/steel_column.png",
+   "bytes": 4425,
+   "sha256": "a0f6df8ee0d52c4f6b7df755b2c53671807f7d808a3fc81e516d98bfbf6434e2"
+  },
+  {
+   "file": "icons/steel_crate.png",
+   "bytes": 22251,
+   "sha256": "e6d4c23224c03842d8c7a8aa533a3f1e383f2c63e9e81b9236348cccd55b46a2"
+  },
+  {
+   "file": "icons/steel_door.png",
+   "bytes": 9627,
+   "sha256": "6a01b1730403066da670608c7928af5f50f22f391956c5294d51e9df1eaa0c3a"
+  },
+  {
+   "file": "icons/steel_floor.png",
+   "bytes": 14844,
+   "sha256": "bcbad25a8b1ee5d605066c5058fec82172cae633e8b56716714b9ac5fa374d92"
+  },
+  {
+   "file": "icons/steel_frame.png",
+   "bytes": 14800,
+   "sha256": "5d961215d22c74825c0e6de3cb32198733efcfbbd861dc22d3dbdab79a91168a"
+  },
+  {
+   "file": "icons/steel_furnace.png",
+   "bytes": 24279,
+   "sha256": "b22877656bcb5d8703f57885c119abadab49cfc7e5cad0efa30240858a6151ce"
+  },
+  {
+   "file": "icons/steel_gate.png",
+   "bytes": 12782,
+   "sha256": "1853afb446b150e77264dadd67a35e900c2c145a0fe04d9fb13f2df22e761aab"
+  },
+  {
+   "file": "icons/steel_gear.png",
+   "bytes": 15937,
+   "sha256": "905023f23e10fb1518e1c2d0c5c42e70fd531733cf5d29c5309cddbeb5aa6bb5"
+  },
+  {
+   "file": "icons/steel_gears.png",
+   "bytes": 18001,
+   "sha256": "0fb1f0ab7a403bad97c4be974a7854555c70b19da03977baafcac6f5233fa442"
+  },
+  {
+   "file": "icons/steel_hoe.png",
+   "bytes": 7015,
+   "sha256": "7ae1a96ecaebdebb044490d3405004c852109e523c30b6312ed38385e13f2a21"
+  },
+  {
+   "file": "icons/steel_ingot.png",
+   "bytes": 17148,
+   "sha256": "7104c6bf8f402e834b29cf6aedea86a3e691c4f75360145c3ccb7c52984d3309"
+  },
+  {
+   "file": "icons/steel_plate.png",
+   "bytes": 12946,
+   "sha256": "08386df0bed78d6d3e74cbcfc1aecde767ab881ce5c7c3c8a0a8f6f13944d687"
+  },
+  {
+   "file": "icons/steel_pulley.png",
+   "bytes": 21052,
+   "sha256": "76c14f4fb6b4eb6edd56dcd2265d83028c7b32665aeb8e74980ad699cf091573"
+  },
+  {
+   "file": "icons/steel_railing.png",
+   "bytes": 12979,
+   "sha256": "da19601312e4549d44685dbbcc513b5eadd9cf70c0234e826d2d7db1bd009cdd"
+  },
+  {
+   "file": "icons/steel_ramp.png",
+   "bytes": 20390,
+   "sha256": "a85b57b633fc6b3a48df65910c2ea56e1b60c7b1ec97aebd0a20d10b7af02c25"
+  },
+  {
+   "file": "icons/steel_rod.png",
+   "bytes": 11353,
+   "sha256": "ef08447fc427698d865cc4a84a689b508bdf52a6c87fd80c8f1b31dbba8c4a43"
+  },
+  {
+   "file": "icons/steel_roof.png",
+   "bytes": 13910,
+   "sha256": "8c7282a326de9c81c37ce7252af28d1fceb6dc63f273a62c565b5d8690983787"
+  },
+  {
+   "file": "icons/steel_scrap.png",
+   "bytes": 24858,
+   "sha256": "27affcad9b7031c5f612d63fb5fd4a5f81807cf193c429b607c1b1737599a165"
+  },
+  {
+   "file": "icons/steel_shaft.png",
+   "bytes": 18442,
+   "sha256": "4712d2a279914fcf9b5ecaa2d7c7c002a70b31fda7b1b5f22f198f1f8e8e6bd8"
+  },
+  {
+   "file": "icons/steel_sheet.png",
+   "bytes": 13039,
+   "sha256": "098e0eeb7733d1c838ce052be9d9685368fd57afea94359d8f304e04b5000873"
+  },
+  {
+   "file": "icons/steel_shovel.png",
+   "bytes": 5508,
+   "sha256": "02261a9b76635da3620fc79f2926cdc025bd23485dc1d3cd7477e28ce23cd7cb"
+  },
+  {
+   "file": "icons/steel_stairs.png",
+   "bytes": 25260,
+   "sha256": "0e05b1204abb280dc01d2af31f4f3f5c8fc7c5c19edbdb31a4aec7129fcd01c6"
+  },
+  {
+   "file": "icons/steel_tube.png",
+   "bytes": 15013,
+   "sha256": "362b953de93508efcb8673cbf5857e241c310c5c24204dba9d0bc4b1e962ffd3"
+  },
+  {
+   "file": "icons/steel_wall.png",
+   "bytes": 10415,
+   "sha256": "c8c9883a8e1b1fe1efd695168ac65076224cbd87e6bdd53485420b7b103295fc"
+  },
+  {
+   "file": "icons/steel_window.png",
+   "bytes": 11186,
+   "sha256": "d2ae3403b6e8f6f90b9b66eeb05e67c98df13884c8b80246c486ee7c72f8d0a7"
+  },
+  {
+   "file": "icons/steel_wire.png",
+   "bytes": 28373,
+   "sha256": "aa45ff4edc8d6634dd5ee0fc34ffabeae5afe8c8d08c4b29126ece7b1eb202aa"
   },
   {
    "file": "icons/stone.png",
@@ -2585,14 +4498,49 @@
    "sha256": "9ed614ab72ec7a50922d67e7348a12882b38f1d6d6f91986d738605e8d7f020f"
   },
   {
+   "file": "icons/survey_marker.png",
+   "bytes": 10679,
+   "sha256": "32d64662c0fc8ce6552a163455ae794e036ac3c5650c9589a6d5712a2a98214e"
+  },
+  {
+   "file": "icons/tachometer.png",
+   "bytes": 17769,
+   "sha256": "3e0535f83721c90686997744474ca5626affa663dc25ccaeeba47938617548c4"
+  },
+  {
    "file": "icons/terminal_block.png",
    "bytes": 14990,
    "sha256": "fa4b496fb28dd34f90ce6e6ccfa0f78a2f5b9400bb1278185bf9a40b5adba1ea"
   },
   {
+   "file": "icons/thermal_gasket.png",
+   "bytes": 14639,
+   "sha256": "fa1284f4d86f7f0fa9c4212d73e62b62294b4acb222f6e5de893f33f71c2ad73"
+  },
+  {
+   "file": "icons/thermometer.png",
+   "bytes": 14061,
+   "sha256": "c5215f376793cd6dae20068e165588e851addda15c75e74532beb9feaefccd87"
+  },
+  {
    "file": "icons/timber.png",
    "bytes": 18214,
    "sha256": "ea89b66fbf67f81ccac5c0f4433fcd7d8897121a50883ec8e2ea5f0dc050fa5b"
+  },
+  {
+   "file": "icons/tin_ingot.png",
+   "bytes": 17099,
+   "sha256": "e98337fdae91dc3e31a0ccfc59fd109c2eee2b50424564f822bab10711951fbe"
+  },
+  {
+   "file": "icons/tin_ore.png",
+   "bytes": 21600,
+   "sha256": "2502b1a7fabbe0012e532972fcc7a63edd0dc85fa14144369f15613db7b5ba90"
+  },
+  {
+   "file": "icons/torque_limiter.png",
+   "bytes": 19249,
+   "sha256": "023d259f1ed4e95539e83e091536bad067ffe7670479a344e2a2301828a4424e"
   },
   {
    "file": "icons/tree_tap.png",
@@ -2605,9 +4553,29 @@
    "sha256": "a8a0f1f514d8a6c74bf3c69433d70609a588cd038e9d55de27ef7593facfa3ef"
   },
   {
+   "file": "icons/trowel.png",
+   "bytes": 7785,
+   "sha256": "c94c968f87f771a5d8b5343a16a292e381551f085a34812739246d94e0e18dd4"
+  },
+  {
+   "file": "icons/turbine_rotor.png",
+   "bytes": 17090,
+   "sha256": "a1e6c417442d2fc81a03deb97c6607398b893b528c350643879f373744374cce"
+  },
+  {
    "file": "icons/upper_floor_mount.png",
    "bytes": 14186,
    "sha256": "3db4d9014e53801bb696678c6e4a9c262f15a3d3c9e1420eb54d8866dca3c0cf"
+  },
+  {
+   "file": "icons/utility_pole.png",
+   "bytes": 8546,
+   "sha256": "78e64375869cba4ac65daeebdd7e9d4f941b7d1ad968a0b709ecc44f15d97de5"
+  },
+  {
+   "file": "icons/valve_body.png",
+   "bytes": 19444,
+   "sha256": "e61bd0f11d508f4a49d2eaa469a6c13965121a6bdeb7c588f09ba216e67a1169"
   },
   {
    "file": "icons/wall.png",
@@ -2630,6 +4598,11 @@
    "sha256": "f402cb89b999eda1272dc5a95d6ac77f472a3d40871214a41d39205f8211d020"
   },
   {
+   "file": "icons/washer.png",
+   "bytes": 15282,
+   "sha256": "eb5674c0325a48b9083e353b0dff5c5e64fa104a19c84cf6e91891e7bc385193"
+  },
+  {
    "file": "icons/water_hose.png",
    "bytes": 18929,
    "sha256": "e6a4b09bd43ef102a5d9a264286aa7149bb386ea02e3e8892a49279a366f6610"
@@ -2638,6 +4611,11 @@
    "file": "icons/water_intake.png",
    "bytes": 16913,
    "sha256": "40a0fb1c07e8be4955f40fc2c731b0b27e93ab59632d44daeab49f97eb6c25d5"
+  },
+  {
+   "file": "icons/water_meter.png",
+   "bytes": 14870,
+   "sha256": "110fe79c738a57ec871619d6447ef6c7b514da8150156591f7cb1006e188870e"
   },
   {
    "file": "icons/water_pipe.png",
@@ -2660,6 +4638,21 @@
    "sha256": "1656241430548ece65e6d9ae64f2e8bd13cc009cc15483594bea532e5b860b22"
   },
   {
+   "file": "icons/wet_concrete.png",
+   "bytes": 20439,
+   "sha256": "1c73e7735cc18219d4e27f427a72a008e36ba830ea8e39e707b89408aa8e6a8a"
+  },
+  {
+   "file": "icons/wheelbarrow.png",
+   "bytes": 15860,
+   "sha256": "ba15db9ea41c3625f4a3360c80b5c4066ae77a4e85f231f9898ab76312a7d272"
+  },
+  {
+   "file": "icons/winding_machine.png",
+   "bytes": 22216,
+   "sha256": "3f3aa3493b61f884ec18033ef97383df0d3f73e4460e3d6e72bcdb08ad995847"
+  },
+  {
    "file": "icons/window.png",
    "bytes": 13498,
    "sha256": "e31fa201864aef746fa89dd74b74791cd3ebc27c1f99c680e44bab1c234bbe03"
@@ -2680,6 +4673,11 @@
    "sha256": "dc0f5a39ce54ec654136394593603a180651e05360b1d92ff867d528a1fe129d"
   },
   {
+   "file": "icons/wire_mill.png",
+   "bytes": 17606,
+   "sha256": "841c5a62d68fefcfa1ca1228473bf783699b82357e541e258e66b09e1ffb8f55"
+  },
+  {
    "file": "icons/wire_offcut.png",
    "bytes": 20421,
    "sha256": "3b5a15addb1869b96d998d829cb43b0fd76fa05c675ce988eae7895689c7e15c"
@@ -2690,9 +4688,19 @@
    "sha256": "87619fe967d8a6bc220967b5b09b5a0c04e52a41032f45e0a051a294d1a40a7c"
   },
   {
+   "file": "icons/wooden_shovel.png",
+   "bytes": 5164,
+   "sha256": "ca33bf5545202ece9aec42ccbc908d238f7fecab076d7837bef8f0b0a352149b"
+  },
+  {
    "file": "icons/workbench.png",
    "bytes": 28051,
    "sha256": "3c74d729f34d1de60c81afca15c1622bead8af2ac09bfdbaaf686dfda71a0a8e"
+  },
+  {
+   "file": "icons/wrench.png",
+   "bytes": 5913,
+   "sha256": "0a1746b65a950a34b167dde9277f091bd6cabfa97daddbc89c907439cf005c7c"
   },
   {
    "file": "models/hands/Hand_Glove_L.gltf",
@@ -2773,6 +4781,1031 @@
    "file": "models/hands/right_Straight.res",
    "bytes": 6022,
    "sha256": "70ff93c9545412c7edadd3d4c8046bb8b737e5953599a47ff8e90eba1323ade6"
+  },
+  {
+   "file": "models/items/adjustable_wrench.glb",
+   "bytes": 17408,
+   "sha256": "673075c38310507e5ea28c52da4deaadd6ee57fb6b7a7dc51bb05528f7a77eb2"
+  },
+  {
+   "file": "models/items/anchor_bolt.glb",
+   "bytes": 317460,
+   "sha256": "10e36591e24639fb318ac3098eec1cbb6c6e33027f00e2146840f787814bf238"
+  },
+  {
+   "file": "models/items/ash.glb",
+   "bytes": 16624,
+   "sha256": "eec049ee0cf5ef8c92fcfed0524bb1407a6f86353d34f6683f3e7e69c5a900eb"
+  },
+  {
+   "file": "models/items/assembler_upgrade_kit.glb",
+   "bytes": 43680,
+   "sha256": "160b42f0a8d98c39507a845116507c2b9faccc68b7019650c2acc23be81daaa0"
+  },
+  {
+   "file": "models/items/bark.glb",
+   "bytes": 39360,
+   "sha256": "ba630d0c8e48580cc10f3512354dc15231ce7a53497083885ec3932fd70e4d5f"
+  },
+  {
+   "file": "models/items/bearing.glb",
+   "bytes": 33704,
+   "sha256": "54d3dc6c54fee7fadd510bdd0aee1ad68d05980d5d02a439de3213af6997a5ae"
+  },
+  {
+   "file": "models/items/belt.glb",
+   "bytes": 39788,
+   "sha256": "cb72e38bb6154e109a016568d114565b4080a2b0a5adc6bce045742fa585b1c9"
+  },
+  {
+   "file": "models/items/bench_cutter.glb",
+   "bytes": 10700,
+   "sha256": "ce1263965fcf1f6781f667922137b6a1ecd04b6a61ed1164e31a333610eff4f5"
+  },
+  {
+   "file": "models/items/bench_insulation_jig.glb",
+   "bytes": 34512,
+   "sha256": "38854eea5da19d783c3c8edf33d87f2acee7d62c1907e060404020043323df90"
+  },
+  {
+   "file": "models/items/bench_press.glb",
+   "bytes": 17284,
+   "sha256": "83ce04e6f6b05520657a4a4a906b317ac8319082f5501b2f4173aef3d4397212"
+  },
+  {
+   "file": "models/items/bench_roller.glb",
+   "bytes": 21564,
+   "sha256": "0bf63a77d7b46fd5025bc813829b87ccd4203db653c4b23e649c3d3b3f47acfc"
+  },
+  {
+   "file": "models/items/bench_stripper.glb",
+   "bytes": 17804,
+   "sha256": "2726d5d3a9c420666f83beb68c154dfd5b3ab12568c0e3593d73ffbb84abc659"
+  },
+  {
+   "file": "models/items/bench_vice.glb",
+   "bytes": 20400,
+   "sha256": "45f7c9e4bd042a4e9dc37c3e772fe4d5ec6d6de84877c4d4bfa17ec6cdf89a1b"
+  },
+  {
+   "file": "models/items/bench_winder.glb",
+   "bytes": 38620,
+   "sha256": "c72a5e5ca01cbc2ec64dbe8f4d9312e85b88148de450bddd1018939e533d01ff"
+  },
+  {
+   "file": "models/items/blade.glb",
+   "bytes": 11396,
+   "sha256": "99dc9ffc526e9adf235f2758b5ca5f4daaaeb885f8c97a50e07c8967a741f48f"
+  },
+  {
+   "file": "models/items/blueprint_sheet.glb",
+   "bytes": 30176,
+   "sha256": "554e4bc1e4ce57d21de75124043ab4d29ca666831017f65c40c2215ae05c8939"
+  },
+  {
+   "file": "models/items/bracket.glb",
+   "bytes": 20128,
+   "sha256": "022263a94ce9a04b8d15b556ad61a9188a136a0982d93681f48686738c24cb9a"
+  },
+  {
+   "file": "models/items/branch.glb",
+   "bytes": 99656,
+   "sha256": "842901633d7194c2f289a165dd76a35932ceb956c07f8e9c36e1a9e5110cbc53"
+  },
+  {
+   "file": "models/items/bronze_bushing.glb",
+   "bytes": 35712,
+   "sha256": "c9edd2154d4beb64485b06d84ed43a0ffddfe390ced4d10679dbddd5654483e0"
+  },
+  {
+   "file": "models/items/bronze_fitting.glb",
+   "bytes": 29728,
+   "sha256": "b43b63d7a1ccdaa661450a90c511b77435a8567c7c2df5ebe275da4b656aad06"
+  },
+  {
+   "file": "models/items/bronze_ingot.glb",
+   "bytes": 10288,
+   "sha256": "fd315c6f33024c204a781ce9ad3b8b6ce8ce05eaf835d5af0dcc9430fe0082ba"
+  },
+  {
+   "file": "models/items/brush_assembly.glb",
+   "bytes": 11048,
+   "sha256": "735efcf1b085e3f2961a18e168aa391e840e1eab11a5bef646cc62c17a3379c9"
+  },
+  {
+   "file": "models/items/carpenter_hammer.glb",
+   "bytes": 22636,
+   "sha256": "5b5df0e193ee0f42f9b31f5ab09cbceff0fb12f3e16099fd0b6601c5abde2b05"
+  },
+  {
+   "file": "models/items/carpenter_saw.glb",
+   "bytes": 19300,
+   "sha256": "25817f22f903d56dd1200aac8bbfb4b5d007b91c4dda1bddc0d52ff771f8f508"
+  },
+  {
+   "file": "models/items/cast_iron.glb",
+   "bytes": 10288,
+   "sha256": "c282bd3f114f6a81937cb916aa38d08360690b6980723387891b350e6591c03f"
+  },
+  {
+   "file": "models/items/casting_frame.glb",
+   "bytes": 7272,
+   "sha256": "8e1d4a211d2c972a4dee5646eedcc7c76e7f7dc842e9380e3886eabb4fb27517"
+  },
+  {
+   "file": "models/items/cement.glb",
+   "bytes": 20132,
+   "sha256": "017613183f5901fe6e3ed1fa6195a12bf12bc4fb38c503c1c356e9ab44c37494"
+  },
+  {
+   "file": "models/items/cement_sack.glb",
+   "bytes": 9844,
+   "sha256": "46ee95f98652c1e4d9d70d551c800acdff8852ff23429c0d037f89d95104ef12"
+  },
+  {
+   "file": "models/items/ceramic_insulator.glb",
+   "bytes": 22784,
+   "sha256": "9dbcb7b01951347811bfa3245f537263ac7f50d09fed38b04f5eab00f71bac58"
+  },
+  {
+   "file": "models/items/charcoal.glb",
+   "bytes": 14400,
+   "sha256": "d9db007ef4a0e4084c263384e2e4574902b091a4cf8164ca2fcae5d0ad6aa560"
+  },
+  {
+   "file": "models/items/charcoal_mark.glb",
+   "bytes": 12780,
+   "sha256": "986fc28c2cb122e3ed12bc0545c2d9bdc67a94fa71507791f2e913e4d6072a0a"
+  },
+  {
+   "file": "models/items/chisel.glb",
+   "bytes": 64856,
+   "sha256": "a343797431fe9e7bf0fe5a6cb9d2ff6f36a1b86a63b044c0b35516779fb09a78"
+  },
+  {
+   "file": "models/items/clay.glb",
+   "bytes": 42624,
+   "sha256": "f78897dda129096cb0f651d3c168a9d851641541538da8c1cff6a96a25b395bb"
+  },
+  {
+   "file": "models/items/clinker.glb",
+   "bytes": 65364,
+   "sha256": "91f00831bc59b085d4312473be1f9ac42714b889203127ea00591b966dcd867f"
+  },
+  {
+   "file": "models/items/coal.glb",
+   "bytes": 73736,
+   "sha256": "e38e4b7148fae77e1c34cc113ff4a0a48f026ec30492769489905aac4162a5f3"
+  },
+  {
+   "file": "models/items/coal_tar.glb",
+   "bytes": 19044,
+   "sha256": "5d05a2e2b94dd92a5e90d2d4a748effae443003322cefeb198c2f78b1e618b6b"
+  },
+  {
+   "file": "models/items/coil.glb",
+   "bytes": 166372,
+   "sha256": "521d2b19c6ded646872c4697e38e79f1de2beec1a183d04758047565f34c1bcb"
+  },
+  {
+   "file": "models/items/coke.glb",
+   "bytes": 70976,
+   "sha256": "cbd265fbee67e5d02bf6d9c3a994e0b743e3fb6721e1eba43d10f7d3048ded0d"
+  },
+  {
+   "file": "models/items/collection_cup.glb",
+   "bytes": 19532,
+   "sha256": "7562dafee8ea3737c9c344b075a3e97447a6e2012bad8abca21cc7baf785573f"
+  },
+  {
+   "file": "models/items/commutator.glb",
+   "bytes": 19296,
+   "sha256": "e9cfc86b7b98d009aa46f341de78fed79c5f14d68cab308ec365e3d869e9ccf7"
+  },
+  {
+   "file": "models/items/concrete_block.glb",
+   "bytes": 4048,
+   "sha256": "ebe75d599712fed8a6b41b19403696a1788ed7081ed67097823db3aebc8d87be"
+  },
+  {
+   "file": "models/items/concrete_float.glb",
+   "bytes": 7556,
+   "sha256": "bb9e6381e60288c4703f0911508f315b206005aba5c35dee2e0041c9f25fefb3"
+  },
+  {
+   "file": "models/items/connecting_rod.glb",
+   "bytes": 42672,
+   "sha256": "599f984c158e672cdb7db1e51145691230d6ea3b4e7c7d5586a5ee7637e0ac2a"
+  },
+  {
+   "file": "models/items/construction_bucket.glb",
+   "bytes": 48116,
+   "sha256": "1e09f43291907736f401819015627a6692e5b462bd73813f5e8008097595146b"
+  },
+  {
+   "file": "models/items/construction_pickaxe.glb",
+   "bytes": 46244,
+   "sha256": "d40334c609b19d5f8bd7c4e00fb519e0be144394ea8dfabdbb378aff00063e8d"
+  },
+  {
+   "file": "models/items/copper_axe.glb",
+   "bytes": 26464,
+   "sha256": "06fffd2157771a08cd8478331f6aff418613705707602f03bf0b9c52b53167bb"
+  },
+  {
+   "file": "models/items/copper_concentrate.glb",
+   "bytes": 34284,
+   "sha256": "5ecb4eaf353f38d137b6df467fe61369bfaee47bf6f8978b736b4f2aa9a6eb7d"
+  },
+  {
+   "file": "models/items/copper_grit.glb",
+   "bytes": 34092,
+   "sha256": "cf86d7cdf93f51871157aa279c000bd34fdf37fea0ccab2cef1ea4d8cf65bf74"
+  },
+  {
+   "file": "models/items/copper_ore.glb",
+   "bytes": 64864,
+   "sha256": "2ceca6273375bc7f94314f87c0da02babba3a89005cf1dd4b595c34ca70895c1"
+  },
+  {
+   "file": "models/items/copper_pickaxe.glb",
+   "bytes": 28836,
+   "sha256": "f9bd1115195fb4f3e6bbb9086d1e085debe5aa8e43735be5315a9aafa7e2c8c0"
+  },
+  {
+   "file": "models/items/copper_plate.glb",
+   "bytes": 6548,
+   "sha256": "749ef77b28335e1a4f3229cd932d1bb5bb75665504c0a293fa46f14f324ae6d2"
+  },
+  {
+   "file": "models/items/copper_rod.glb",
+   "bytes": 19512,
+   "sha256": "aeded23e1100bef5aeaaf184c767f70584848f95a17e5599e1947a9358487c6c"
+  },
+  {
+   "file": "models/items/copper_strip.glb",
+   "bytes": 3736,
+   "sha256": "eceec6183427e315baeacb4b1a98bb40dc2cf1fc237e8dc3eb27a83b219498f2"
+  },
+  {
+   "file": "models/items/copper_tube.glb",
+   "bytes": 68372,
+   "sha256": "3c7c6c834a0e7737218df58e869cb0975c6722b510d99bae40eb84eac132fc23"
+  },
+  {
+   "file": "models/items/copper_wire.glb",
+   "bytes": 104860,
+   "sha256": "f608ec9007c3e8a004a2a3cb60f5bc8850a8905eee111b38279dc674c4489239"
+  },
+  {
+   "file": "models/items/coupling.glb",
+   "bytes": 70752,
+   "sha256": "f6f888db3a2352925b0568debac8aca6593dae117fd5f7fca7213da845edf319"
+  },
+  {
+   "file": "models/items/crankshaft_assembly.glb",
+   "bytes": 23136,
+   "sha256": "1e5240645aa3f0306d2c0d9c4c8cf75829c4ac1acfc7e774f5e78bc406acf08b"
+  },
+  {
+   "file": "models/items/crowbar.glb",
+   "bytes": 8080,
+   "sha256": "394789702b828090b5e2538a401600d5ff921f0bce13bba965e69fa03d698666"
+  },
+  {
+   "file": "models/items/crucible.glb",
+   "bytes": 12244,
+   "sha256": "513d88dc9838049ee13d3dea713b6d9c714adac1f33836b80f36802e1c22c305"
+  },
+  {
+   "file": "models/items/crushed_copper_ore.glb",
+   "bytes": 37892,
+   "sha256": "fcba05e135decaba66603622b9bb3b063c14753799582695e221f39a9149ba7c"
+  },
+  {
+   "file": "models/items/crushed_iron_ore.glb",
+   "bytes": 37892,
+   "sha256": "4637e2e49f9e87191c4ddbf14f6d09289f92f0cdd0c59fc840d488f8aababd17"
+  },
+  {
+   "file": "models/items/crushed_limestone.glb",
+   "bytes": 47768,
+   "sha256": "9803fe4dded0525ea8823061cb2f31ae33a5c3d759596f454c80c68a4af1d956"
+  },
+  {
+   "file": "models/items/crushed_ore.glb",
+   "bytes": 130152,
+   "sha256": "d31bd12141ac9c225d758b9e35e58767947d86f56eed6c3845243f7ea20f8e45"
+  },
+  {
+   "file": "models/items/cutting_tool.glb",
+   "bytes": 4828,
+   "sha256": "c3005ce1c59273b7654db4f802d9b535824d3782fb5bf6d7199898806a8b87cf"
+  },
+  {
+   "file": "models/items/cylinder_casting.glb",
+   "bytes": 36488,
+   "sha256": "11d0550d1a09cab25dc8e673beacb3bcf9679272230afef452ada24be1816757"
+  },
+  {
+   "file": "models/items/drill_head.glb",
+   "bytes": 137756,
+   "sha256": "c2c38308a2a8757085d26c80bf9340ef810c64570e4ae3537d29dc8222f63ad6"
+  },
+  {
+   "file": "models/items/dry_concrete_mix.glb",
+   "bytes": 34280,
+   "sha256": "eb66555bfbd9c98fac26d86d60426a6c6439537b088449fe3bf92ce6cf71490c"
+  },
+  {
+   "file": "models/items/empty_bucket.glb",
+   "bytes": 39596,
+   "sha256": "63291daa816825af3dfea25ef582de7a0fd51726ffe97b151e47342543e7778d"
+  },
+  {
+   "file": "models/items/filled_bucket.glb",
+   "bytes": 45236,
+   "sha256": "1a496b93bd9f5a94cf22fa6c8c9f0933407ff115e1f09b5e68215d9f8e43cf33"
+  },
+  {
+   "file": "models/items/fine_sand.glb",
+   "bytes": 34068,
+   "sha256": "53615644451e5ae9ae5c44a07ad150c8634d2a977291e010c54de333f2e3b787"
+  },
+  {
+   "file": "models/items/fireclay.glb",
+   "bytes": 25524,
+   "sha256": "08cffbc922d5300f9bcf18b03cf6e183baa6372c3f7fe35c518a051c187aa487"
+  },
+  {
+   "file": "models/items/fired_brick.glb",
+   "bytes": 8832,
+   "sha256": "16398bcb5b6782421c5d800c8664e7035d0f960fad8832621b8ad06a482e6284"
+  },
+  {
+   "file": "models/items/flywheel_rim.glb",
+   "bytes": 28732,
+   "sha256": "72376a782e145e35c53ca541af08c3d44bc5468edb5b76e4f831de5991184f46"
+  },
+  {
+   "file": "models/items/formwork_corner.glb",
+   "bytes": 12008,
+   "sha256": "13c9f294ee5270727e938b65a1bbfa4798be504160e50c10751c5e317a2189ef"
+  },
+  {
+   "file": "models/items/formwork_panel.glb",
+   "bytes": 16776,
+   "sha256": "e2c4e51247f253c2ae1742aa62f8c1a08907dabe3abd01ca6cef38db4815aac6"
+  },
+  {
+   "file": "models/items/formwork_support.glb",
+   "bytes": 25484,
+   "sha256": "9d52da5c8cd734dec926ac5d55e2205337d0c44e6da1c8b678736fd29d75bf58"
+  },
+  {
+   "file": "models/items/foundry_sand.glb",
+   "bytes": 36420,
+   "sha256": "696c61d0c8410013785a44d24121b63c9bb425e8032740aa48418dee6fe756dc"
+  },
+  {
+   "file": "models/items/foundry_waste.glb",
+   "bytes": 58868,
+   "sha256": "de71b2d08c6cc751313304eab006f434e90a17054cb667a1fd4d94c4e647e0b6"
+  },
+  {
+   "file": "models/items/frame.glb",
+   "bytes": 17788,
+   "sha256": "55eda56930a5d7783501aeb4a06fe2876868fc9bbf2caa21f909473c6e4faf7d"
+  },
+  {
+   "file": "models/items/furnace_lining.glb",
+   "bytes": 10408,
+   "sha256": "ad1d0b17634a526ff20397c680244217d2036586bff1d1161f403ff3fbe0874d"
+  },
+  {
+   "file": "models/items/gear_blank.glb",
+   "bytes": 26072,
+   "sha256": "620bfb7e3b26bedbc6cace194c6917fae790940074082ead2a35e5b042b0ac07"
+  },
+  {
+   "file": "models/items/gear_casting.glb",
+   "bytes": 50084,
+   "sha256": "5bb883efb932b7d77ea9f51ade3d5acdd611ba59ec0e97b545761382726ff9ef"
+  },
+  {
+   "file": "models/items/gear_large.glb",
+   "bytes": 94928,
+   "sha256": "2ec351708d6444fd942271d9a861fbb1cf7df69025c8e4c67aac745e34b5331e"
+  },
+  {
+   "file": "models/items/gear_wood.glb",
+   "bytes": 55904,
+   "sha256": "33b46791c20943e93628fec99842181d7ddd3eb4a5ceaf53e338256fc65a3eb3"
+  },
+  {
+   "file": "models/items/generator_rotor.glb",
+   "bytes": 20656,
+   "sha256": "be887e432759dea3025863a259054682e8e327005d56b8cb9219d406870bc25b"
+  },
+  {
+   "file": "models/items/generator_stator.glb",
+   "bytes": 28076,
+   "sha256": "abc5036c572eef7af1f4112049c7c0486f0c9d435415f4e708073b6836307276"
+  },
+  {
+   "file": "models/items/glass_pane.glb",
+   "bytes": 6924,
+   "sha256": "95f694924c499a3613c9cce8ff7c2d6e5213e3465c6430b8b99d15f7ac1c20b2"
+  },
+  {
+   "file": "models/items/governor.glb",
+   "bytes": 66452,
+   "sha256": "e727a1840c35406486be3361482c694fb7bc147bc35cde52353293ef8c3188de"
+  },
+  {
+   "file": "models/items/gravel.glb",
+   "bytes": 93080,
+   "sha256": "38d44ebbf645c48126cc46406ff09c7017a7c2d9274b252cec9249957efd2a5c"
+  },
+  {
+   "file": "models/items/half_bucket.glb",
+   "bytes": 45240,
+   "sha256": "4aed3006b96c4a3ae4c8094ae1d26b774476c326f759dbcfaa9c0a6e05fc0219"
+  },
+  {
+   "file": "models/items/hammer.glb",
+   "bytes": 180608,
+   "sha256": "5363671e5329c3d0a273a3b094d0d364bbea90a977b2e7b18c0b51c91be4fe27"
+  },
+  {
+   "file": "models/items/hand_saw.glb",
+   "bytes": 36864,
+   "sha256": "ed15a609327d7ee8abbcc1f991595ecf83ecffc180c7ab2ff6e814cba0ee805a"
+  },
+  {
+   "file": "models/items/heat_insulation.glb",
+   "bytes": 31524,
+   "sha256": "d4fd91d319bb413359b90787c7f644c32d8577f0b0e77ccb1dbe051663d399f9"
+  },
+  {
+   "file": "models/items/heavy_coil.glb",
+   "bytes": 181440,
+   "sha256": "25d3a0172590a6f841beacf81e81cbccc5997d7c1d1b4aadd5367cf6d420aec3"
+  },
+  {
+   "file": "models/items/housing_casting.glb",
+   "bytes": 19724,
+   "sha256": "f65d9c7204aca7d5074685f07b3e76bf82fdd37ef4fa0eb1da560771aba38e4e"
+  },
+  {
+   "file": "models/items/i_beam.glb",
+   "bytes": 3304,
+   "sha256": "1a647c4f7976b60f67f741bd6a7c895650c8a013de1684b591679947d4d80dec"
+  },
+  {
+   "file": "models/items/industrial_bearing.glb",
+   "bytes": 29108,
+   "sha256": "102c548186318b542bdb63caecb5d65f339f80a391481a36eaf3af66d256b9bb"
+  },
+  {
+   "file": "models/items/industrial_piston.glb",
+   "bytes": 92408,
+   "sha256": "87448e780880a8be5b53d4bee5fef57f55556568c800da14e5f16fa0c5d45447"
+  },
+  {
+   "file": "models/items/industrial_rotor.glb",
+   "bytes": 22720,
+   "sha256": "8150ea01754ca5d5afdee2ebe337e2bff2e64c1b1228ec1b7c752723112a9de6"
+  },
+  {
+   "file": "models/items/industrial_seal.glb",
+   "bytes": 43008,
+   "sha256": "03e593efe137991f19e8782e164785f65c82610422ee0afc67687956efffd002"
+  },
+  {
+   "file": "models/items/industrial_stator.glb",
+   "bytes": 52188,
+   "sha256": "a8a10eef2f97bc93d8461007f7d02c9a449a92eff63192a06c595e51b9653278"
+  },
+  {
+   "file": "models/items/insulated_cable.glb",
+   "bytes": 67792,
+   "sha256": "c036d0e6e6e3ab6a5b1e8bb94f7d1ec58b2e51064108777a16b25f1a759f239f"
+  },
+  {
+   "file": "models/items/insulation_panel.glb",
+   "bytes": 28152,
+   "sha256": "f9d7cf1b988b4f4d0eed289ef6ac71e2c57247670f290e6e5c5e904608a593d2"
+  },
+  {
+   "file": "models/items/iron_concentrate.glb",
+   "bytes": 34284,
+   "sha256": "9d802ad35d23b0f4d7fb0a057a4a767318459289e7d44bd1e7e58b48fbaeb24a"
+  },
+  {
+   "file": "models/items/iron_fastener_pack.glb",
+   "bytes": 53880,
+   "sha256": "991857ef0bbf6c47172e9bfe110da0f98dd315e5ce532d74ab928bf15218a1f5"
+  },
+  {
+   "file": "models/items/iron_gear.glb",
+   "bytes": 59004,
+   "sha256": "ae68168124ee74d91960e572165a8de999e8f68e96fb45c93d2a4e9d9cc2c7f2"
+  },
+  {
+   "file": "models/items/iron_hoe.glb",
+   "bytes": 42560,
+   "sha256": "5115d60fb00299efdb2ae73bb522f3faf0919108a8853a5489699cbb8fcf2371"
+  },
+  {
+   "file": "models/items/iron_nails.glb",
+   "bytes": 98504,
+   "sha256": "f9ae36a18d258cd246f767e898cf10ac9fe200ab9e2c7d5039b5d99ed7b0f0f3"
+  },
+  {
+   "file": "models/items/iron_ore.glb",
+   "bytes": 66592,
+   "sha256": "1039389c980612c7fe4a18c7b6ccea8cce58252a5f93805b3475b33dd0a722a4"
+  },
+  {
+   "file": "models/items/iron_plate.glb",
+   "bytes": 6548,
+   "sha256": "a72821c07a1a9e4f5fabae28213f0c6d3bd99e1e4c828b7cc47c78dfe24b0887"
+  },
+  {
+   "file": "models/items/iron_rod.glb",
+   "bytes": 19512,
+   "sha256": "3a6da579b0c29f90148225eeaa61e6c7bf3f3b694e00e12717bac61cceecacae"
+  },
+  {
+   "file": "models/items/iron_shovel.glb",
+   "bytes": 28080,
+   "sha256": "3c270c5a213f4dd6eb964f80574b996e74a64f4ad81094097bfce25162448ea5"
+  },
+  {
+   "file": "models/items/latex.glb",
+   "bytes": 16384,
+   "sha256": "9f7c7e661405894429fb73c4b76699c691845e7de8c509c53d2abecb0f54559c"
+  },
+  {
+   "file": "models/items/limestone.glb",
+   "bytes": 27228,
+   "sha256": "d651dd513cf73fe924f5afb1ef535899f748e8ac1a6ba1dc2c3a5f9f5966984f"
+  },
+  {
+   "file": "models/items/limestone_powder.glb",
+   "bytes": 7048,
+   "sha256": "a650733ae2aa57188904b3e90b45b32bc86369fce9c06bfaa87f61b2709ae37e"
+  },
+  {
+   "file": "models/items/lubricant.glb",
+   "bytes": 37132,
+   "sha256": "2181336acb6a6bb1534ba742df0959f972959b6adbb00de1bcc9a58adbea1446"
+  },
+  {
+   "file": "models/items/machine_casing.glb",
+   "bytes": 43076,
+   "sha256": "69186440a9c494849d33687ab37f9b5daad97cfb7389739dff00917f0b51b452"
+  },
+  {
+   "file": "models/items/magnet_core.glb",
+   "bytes": 10364,
+   "sha256": "2bd9fed3983e23d7949fb8c571694fd7583bb1ba6c2f4656cac83d99d447f062"
+  },
+  {
+   "file": "models/items/mallet.glb",
+   "bytes": 10500,
+   "sha256": "1a766f9d5f832675d06c1b494c5e139d2f8875b82ce4887157e07e4c3093c440"
+  },
+  {
+   "file": "models/items/manual_shears.glb",
+   "bytes": 16728,
+   "sha256": "2da45eb8fa9825004aa6767b808032720022185926e99a66946b0d2ddabf9230"
+  },
+  {
+   "file": "models/items/masonry_hammer.glb",
+   "bytes": 13188,
+   "sha256": "bb759cbc1c1faab99a5b5a805255f84a2ee54cf554f74ae0d28610c926a345cf"
+  },
+  {
+   "file": "models/items/measuring_tape.glb",
+   "bytes": 61684,
+   "sha256": "d63ffb704a7f3ab624222f665668c410a3ce7b3ac91099cc156d77af4c985336"
+  },
+  {
+   "file": "models/items/metal_cylinder.glb",
+   "bytes": 36556,
+   "sha256": "df5c3b991834fcea5bf3d3ffc89282c0f26cd7d461fd5f8653d444ab49f68ed3"
+  },
+  {
+   "file": "models/items/metal_mould.glb",
+   "bytes": 11540,
+   "sha256": "4c675ad5febc26789fbe810946df44eef92edb6336267b1d42c63ccc971c35e7"
+  },
+  {
+   "file": "models/items/metal_seal.glb",
+   "bytes": 36572,
+   "sha256": "ddae90ff5044de7fb92323d53eff9a2631406714077de72c3f18b5dd43894d76"
+  },
+  {
+   "file": "models/items/metal_tube.glb",
+   "bytes": 24208,
+   "sha256": "496498f544cdf56e20dee3668629ec38823962d899ae8f522f04fad128edc773"
+  },
+  {
+   "file": "models/items/mortar.glb",
+   "bytes": 7720,
+   "sha256": "567601ff69a294fa4a0765aa7e1fa24b1a54ab937f05ba1923da32b781604948"
+  },
+  {
+   "file": "models/items/mounting_plate.glb",
+   "bytes": 33128,
+   "sha256": "450b7683254e50367bb563fca89c79fd15c19251e08f0506cc96c4ff1bcc9e08"
+  },
+  {
+   "file": "models/items/nails.glb",
+   "bytes": 99624,
+   "sha256": "384ed1c28d73eac91b1ff7c4260f6b73609c0d4a1c147d554a408b4aa5893059"
+  },
+  {
+   "file": "models/items/nut.glb",
+   "bytes": 22612,
+   "sha256": "0e1d2df0468fb47781b819a5c399192b0c393c5cc90d5a06fae493e5a66f4d90"
+  },
+  {
+   "file": "models/items/ore.glb",
+   "bytes": 44416,
+   "sha256": "72b0bd34cb001a24c25dd6abcabfb2c2cb37366c3913028d9d00d80d19172f1d"
+  },
+  {
+   "file": "models/items/paddle.glb",
+   "bytes": 11012,
+   "sha256": "2e53247ba7ae5149dc8e06df387abdae5d3548a66fb2a6f855310a01e2b592bb"
+  },
+  {
+   "file": "models/items/peg.glb",
+   "bytes": 51344,
+   "sha256": "f16f2dba67b7f1753a560b330c74291094a921c6c8ad433cb8ab18ea45a65ea2"
+  },
+  {
+   "file": "models/items/permanent_magnet.glb",
+   "bytes": 5880,
+   "sha256": "21b3535bb5bd39c2a433cacf12d7c6049940dbb9320c74c6fe21b1e289f2eae7"
+  },
+  {
+   "file": "models/items/pipe_flange.glb",
+   "bytes": 73876,
+   "sha256": "bededf356bf6e32719e6057e19dccb6e755c6e9fe377f7c84fe6c5536607a947"
+  },
+  {
+   "file": "models/items/piston_assembly.glb",
+   "bytes": 31224,
+   "sha256": "8d808f8893039c2e13eae4c4f3d1cd845aa9adb3fd280122b31693510d53c426"
+  },
+  {
+   "file": "models/items/planks.glb",
+   "bytes": 14388,
+   "sha256": "854876d011c87e6fc4d427c28186cf4763a6d3eb0256e23c8780be99eefa7e19"
+  },
+  {
+   "file": "models/items/plant_fiber.glb",
+   "bytes": 105320,
+   "sha256": "d11d5dbed4ff36f92e6c7dcb3c0b46077636d790f11a7bf30f29faade6392837"
+  },
+  {
+   "file": "models/items/port_adapter.glb",
+   "bytes": 5844,
+   "sha256": "32713881e9327794db5521e1a5edb0f70df2ca9934653dc727b75b0816b9c46f"
+  },
+  {
+   "file": "models/items/precision_gear.glb",
+   "bytes": 101376,
+   "sha256": "eb566ba95181f901e408941f219ee8db22c04d556dcac9f21414026b95ef2c09"
+  },
+  {
+   "file": "models/items/prepared_fibre_sheet.glb",
+   "bytes": 3088,
+   "sha256": "b171379bace8b3ab30cce19ee410e05e249731c89148b173bf499765784a7b94"
+  },
+  {
+   "file": "models/items/priming_bulb.glb",
+   "bytes": 30852,
+   "sha256": "b94b6e676ee75866d73a100ea6be2713a4bfb5f770c6472b2cdbfd075dc9e23e"
+  },
+  {
+   "file": "models/items/raw_cement_mix.glb",
+   "bytes": 34276,
+   "sha256": "6fb195b9a0a9ab9ab617d713c2c1c0e329653854745884ab1eddfeefb6e0225a"
+  },
+  {
+   "file": "models/items/rebar.glb",
+   "bytes": 792320,
+   "sha256": "33899c44127995116161b61ed2b66151a23ae3740a4f00124cf7bc7b589c2db6"
+  },
+  {
+   "file": "models/items/rebar_bender.glb",
+   "bytes": 30860,
+   "sha256": "2d49fbbcbd2499ee6887f82bd9a6b513a35aeb9e51a87bc768ce88a7b92ab583"
+  },
+  {
+   "file": "models/items/rebar_cage.glb",
+   "bytes": 238592,
+   "sha256": "2dac1d9bac3a4ce79a147eeb1fa57db7e89327a3da86064ee57f94d8719fd879"
+  },
+  {
+   "file": "models/items/rebar_cutter.glb",
+   "bytes": 29904,
+   "sha256": "4b2d149871d2ffbff1444535de36f93fbb8ba20958f3e81ce3ca507d7eb96290"
+  },
+  {
+   "file": "models/items/rebar_mesh.glb",
+   "bytes": 93364,
+   "sha256": "1b02d3fa1479a0bc7008ad15e32dc3a4048a9f6f2fc2f336c6b7e4cfa2cca4df"
+  },
+  {
+   "file": "models/items/rebar_tie.glb",
+   "bytes": 145048,
+   "sha256": "e7eb1f969a98bbc6b2fe6c50669c6c60768c9608c60910bc4559ec6cc38af874"
+  },
+  {
+   "file": "models/items/refined_copper.glb",
+   "bytes": 20076,
+   "sha256": "594d09881eb4bbf28b3b162ecdfa48ccf4c2ffdaebc73d6a494e353095f944b1"
+  },
+  {
+   "file": "models/items/refined_iron.glb",
+   "bytes": 20076,
+   "sha256": "28fde24f9c1bb423047da6f919c4d6c3e4ce2087369ddc5111bf572d8a15fe95"
+  },
+  {
+   "file": "models/items/refractory_brick.glb",
+   "bytes": 14832,
+   "sha256": "858e82d8ce90fb38b0623d1bdab4ee5c0daef53698cc98582a2323e4d6ce5344"
+  },
+  {
+   "file": "models/items/reinforced_block.glb",
+   "bytes": 23144,
+   "sha256": "d72c7a2b6aba58fed11e4d242157efcce49727505037e702808435ffab6f0596"
+  },
+  {
+   "file": "models/items/reinforced_cable.glb",
+   "bytes": 122388,
+   "sha256": "ad768a16167f799c9a3ea943b664261edb24d6406160eded2e1d3433a2d999c0"
+  },
+  {
+   "file": "models/items/reinforced_rubber.glb",
+   "bytes": 82648,
+   "sha256": "926209bd144c74098ea3fe6aec3e078e6a3298485e860e7b90521b3c1f2715d6"
+  },
+  {
+   "file": "models/items/rivet.glb",
+   "bytes": 139176,
+   "sha256": "bc349e3ba3dab6253105a2ed26f4539865dbf32727e6a40be5315e1e355a8815"
+  },
+  {
+   "file": "models/items/rod.glb",
+   "bytes": 13920,
+   "sha256": "34277153d58c0c21c469dbca7f27f3cc35e55a4d6bdd24e472a3bf081ae1f7b0"
+  },
+  {
+   "file": "models/items/rope.glb",
+   "bytes": 143256,
+   "sha256": "eb9a68b78617d3ed41efc74947d6aa066779b1dcc7d12cf3b8fe7e5529299220"
+  },
+  {
+   "file": "models/items/rubber_gel.glb",
+   "bytes": 33440,
+   "sha256": "757392333d82cde8dff0fdedfbdf79d3227649a93203b29412080c30e1fcaefd"
+  },
+  {
+   "file": "models/items/rubber_sheet.glb",
+   "bytes": 11500,
+   "sha256": "de6df06b0fe475d5be1910fe589d27f72d53c5c47b62b224cbe562fb7369dfbe"
+  },
+  {
+   "file": "models/items/sand.glb",
+   "bytes": 26424,
+   "sha256": "5d7695982bd585e4025019497df28b0cb980be133873d5b6eef9f586d0e1c48c"
+  },
+  {
+   "file": "models/items/shingle.glb",
+   "bytes": 26440,
+   "sha256": "05c6b9a2384872f8b8cf72beacc1f9571ae9db413f4d13eba8fc2dca663d1e54"
+  },
+  {
+   "file": "models/items/sickle.glb",
+   "bytes": 104204,
+   "sha256": "ae9211f351f0bdf9acd6d131a886be2195e02bba6080a4069ed98a37373e72d0"
+  },
+  {
+   "file": "models/items/silica_sand.glb",
+   "bytes": 34088,
+   "sha256": "e5889b9818b537f8797b1938094408dd5b79f5cb9eb5c23f26a9d007f69b7208"
+  },
+  {
+   "file": "models/items/slag.glb",
+   "bytes": 45612,
+   "sha256": "fd2a6b5219d5ec9f9d677acfd28af68a835ee3a64b05613378c52d28ff4f8493"
+  },
+  {
+   "file": "models/items/soil.glb",
+   "bytes": 37860,
+   "sha256": "7522d29f3d3b27da2a93db7cec4287487a6479b060d271a59727254fa0096948"
+  },
+  {
+   "file": "models/items/spindle.glb",
+   "bytes": 25204,
+   "sha256": "cafde08efb24e8ea8971a0cbace77ceac15b23fcc95f7db0f834e5fd9afadd72"
+  },
+  {
+   "file": "models/items/spirit_level.glb",
+   "bytes": 35864,
+   "sha256": "ea383b30a5e27ef05ad77e06a4d819d8a2857153598ea8b1e7cae5578543b1c3"
+  },
+  {
+   "file": "models/items/steam_hose.glb",
+   "bytes": 52316,
+   "sha256": "10bb5e8bb04d019f912a7250a31b647088b818f322ade385198b2bced814dae6"
+  },
+  {
+   "file": "models/items/steel_axe.glb",
+   "bytes": 39316,
+   "sha256": "3a7bd42f282154e6fdafde7c2d52a1dd44d20e7a5dc0ca3242a9629afb59004f"
+  },
+  {
+   "file": "models/items/steel_bolt.glb",
+   "bytes": 509912,
+   "sha256": "5558265d110fd3afda7d8b5743fff363e115ea72b47b224a2dc1d5cb5ec05f95"
+  },
+  {
+   "file": "models/items/steel_frame.glb",
+   "bytes": 23972,
+   "sha256": "c83041f0514781512115c21f535fd2b2330c984d8ef80c4e74261c04c44c0abc"
+  },
+  {
+   "file": "models/items/steel_gear.glb",
+   "bytes": 49936,
+   "sha256": "ff1df49731e38647c0a258376530e999bdec5514321d7118c86c6ca6cff5974e"
+  },
+  {
+   "file": "models/items/steel_hoe.glb",
+   "bytes": 62384,
+   "sha256": "5985576670666159f0bda02792cb7cc9f3d53ce1ea443852b44d4061e7f54e74"
+  },
+  {
+   "file": "models/items/steel_ingot.glb",
+   "bytes": 10284,
+   "sha256": "33762eeb4e94ee1faf47dec35d2a5261d4d1996cb6a3a54d4627a80f666445d9"
+  },
+  {
+   "file": "models/items/steel_plate.glb",
+   "bytes": 3780,
+   "sha256": "bbe89c26ce280353e8ca80a311d463ac1c766f9122a7f80c2c4442823a2e8aa9"
+  },
+  {
+   "file": "models/items/steel_rod.glb",
+   "bytes": 25040,
+   "sha256": "2a0aa5184f3e73825382bb86934cef8e7d84cc3fe23b7ddfef9fa280a747bdd7"
+  },
+  {
+   "file": "models/items/steel_scrap.glb",
+   "bytes": 193884,
+   "sha256": "b70e9b2f317f15a0e3dd9ddbe62d6051fa3ff6963302f99b59e333a35d466f91"
+  },
+  {
+   "file": "models/items/steel_sheet.glb",
+   "bytes": 4396,
+   "sha256": "0b44b55bae143a94014a9fe3cb083b980521d8c5ce8d42d3058e6a8fedda43de"
+  },
+  {
+   "file": "models/items/steel_shovel.glb",
+   "bytes": 33716,
+   "sha256": "85284de02ca853bccd4d2ce044fc3e486425e6567119d39d7e60da6283667ac2"
+  },
+  {
+   "file": "models/items/steel_tube.glb",
+   "bytes": 41492,
+   "sha256": "b9a8f83626f9f4ae81d483aab48676ad06738f05e0ff76f7a4edfcac197696f9"
+  },
+  {
+   "file": "models/items/steel_wire.glb",
+   "bytes": 239968,
+   "sha256": "1eabc2060aecaee51c9ed3f76b1c20af41a5bdc012500f782e4a9f60b7bed11f"
+  },
+  {
+   "file": "models/items/stone.glb",
+   "bytes": 11024,
+   "sha256": "09d6b93ad9f26793d541b79b729ca78a1aa74f2be0de5a0e92e47534bb94d354"
+  },
+  {
+   "file": "models/items/stone_axe.glb",
+   "bytes": 183544,
+   "sha256": "ae0bae6e6cab576c0fc6ee8bb805d4a9f437c4bf42f15a1fefb06829d24635dd"
+  },
+  {
+   "file": "models/items/stone_block.glb",
+   "bytes": 5192,
+   "sha256": "6b54ccbb5ac5e2e61e54cb5830468013fe4a90444684e4ef433ced8eb8e8ec8f"
+  },
+  {
+   "file": "models/items/stone_pickaxe.glb",
+   "bytes": 181144,
+   "sha256": "3e5df48bf1a5fe57bfa438be46719e69dc5f202c1981a8542bd6c9329c99864b"
+  },
+  {
+   "file": "models/items/survey_marker.glb",
+   "bytes": 186020,
+   "sha256": "892b586e3dcf4a048171c7850011760417ce9fe9435f864def1ac132fdb7497d"
+  },
+  {
+   "file": "models/items/terminal_block.glb",
+   "bytes": 41064,
+   "sha256": "0203d53d18aa43f8c142910f0103ae1d2937fa85cf708dfecc37abaff8e820f8"
+  },
+  {
+   "file": "models/items/thermal_gasket.glb",
+   "bytes": 53988,
+   "sha256": "0426178fcfe6d4fb7926fcce9b462d35035753abf58bad2abe7c2919671fa4ad"
+  },
+  {
+   "file": "models/items/timber.glb",
+   "bytes": 5188,
+   "sha256": "596f48ab24be78d40534ae13f4fba5b08d3f99dd035b37f24a36668b0e010e4e"
+  },
+  {
+   "file": "models/items/tin_ingot.glb",
+   "bytes": 10276,
+   "sha256": "8b7e75fe6eebd9fe097109c979d7ea43e336316b4d095548b6de43e89ca1bba5"
+  },
+  {
+   "file": "models/items/tin_ore.glb",
+   "bytes": 58980,
+   "sha256": "8a5c46e172a8bcb341ab14bbb76e711f053f1c8d3303c9b1ab8dd94c1f260170"
+  },
+  {
+   "file": "models/items/trowel.glb",
+   "bytes": 11276,
+   "sha256": "c2f69bc57c6a50f2ce988f7408b6e38809c544e84597e96337a70d863095bbf5"
+  },
+  {
+   "file": "models/items/turbine_rotor.glb",
+   "bytes": 74644,
+   "sha256": "84ce6b6a6c52f11530e35131794c00a53387d42cc9a01f123ccbc3de1568e7a2"
+  },
+  {
+   "file": "models/items/valve_body.glb",
+   "bytes": 57716,
+   "sha256": "b16a25fce4d80407740e280aa75c92158736cabb0db169a63f0dfac3f083000e"
+  },
+  {
+   "file": "models/items/washer.glb",
+   "bytes": 33856,
+   "sha256": "e38d9da03d44b5c4b2025c20242447e49b6b9f40ba7a6946f6168c7a5c8e6a9b"
+  },
+  {
+   "file": "models/items/water_hose.glb",
+   "bytes": 67396,
+   "sha256": "34831b2fcfc134c2a09b8ec1891a1298653bbebd124e186fbd371f801106390e"
+  },
+  {
+   "file": "models/items/wet_concrete.glb",
+   "bytes": 66860,
+   "sha256": "bd8b15079d871672bcb5efa3d9d6e92439c8dcd79f759929916e7cea501a5e66"
+  },
+  {
+   "file": "models/items/wheelbarrow.glb",
+   "bytes": 47736,
+   "sha256": "a5e7169bb38293068eebb0b8ad70ee8b5f6f8818f0d4de49f4523aaab03dd22b"
+  },
+  {
+   "file": "models/items/wire_draw_die.glb",
+   "bytes": 15308,
+   "sha256": "927eb0c630968f2a5f022fafeccd56866b2867af62f169c610393ebe33da3a34"
+  },
+  {
+   "file": "models/items/wire_drawer.glb",
+   "bytes": 152212,
+   "sha256": "c4c6257e3e7bc6999c9874ac0b3a47ebbd8826c2133201f3c9428ecfa40a9c0e"
+  },
+  {
+   "file": "models/items/wire_offcut.glb",
+   "bytes": 21080,
+   "sha256": "ed10af8b78131527aaa09bd92a49e33a037d7a9e6ea6ae5008dc62d6d63cb06e"
+  },
+  {
+   "file": "models/items/wood.glb",
+   "bytes": 8712,
+   "sha256": "721dce5c1e884aa4ac7dcd7fbedc90e81300874be3dad1899386b16622eec86b"
+  },
+  {
+   "file": "models/items/wooden_shovel.glb",
+   "bytes": 23932,
+   "sha256": "a335f8bc29191ae2906d43b87ce9db22038be685263a93854d75bebd6e588b4b"
+  },
+  {
+   "file": "models/items/wrench.glb",
+   "bytes": 12156,
+   "sha256": "dfe47a84a31429f5b5cf8be85c200fba58eeced36009da8fa3d2c4a35f211430"
   },
   {
    "file": "models/nature/bush_0.res",
@@ -2895,14 +5928,39 @@
    "sha256": "5b21fc2a32019b1eb83929ad9e828e6f25f20e25df6cbb4374da22acfac7242f"
   },
   {
+   "file": "models/nature/patch_fireclay.res",
+   "bytes": 109443,
+   "sha256": "310cded00f517971e78b72b46acfcf1c8aefa7b575f999f0d2abbb26aed84ad1"
+  },
+  {
+   "file": "models/nature/patch_gravel_patch.res",
+   "bytes": 296684,
+   "sha256": "02fb43ea0b3bad11e29b4d251943f098ef3eeb0f5da9edbf8045472eacfec8b1"
+  },
+  {
    "file": "models/nature/patch_iron_ore.res",
    "bytes": 174983,
    "sha256": "d5376d09933ae88b3688f8ee1f413869b9241b7d309b251d9116bddef77d06a6"
   },
   {
+   "file": "models/nature/patch_limestone.res",
+   "bytes": 174919,
+   "sha256": "6a2a9a6c5f1fc57541e62a1d0079c5e1948f32c74cb42b5953483f57e3809b1c"
+  },
+  {
    "file": "models/nature/patch_sand.res",
    "bytes": 12986,
    "sha256": "299774977451924ac82b37fc8540877e7902223aaf222ed4ef73a5c406a00785"
+  },
+  {
+   "file": "models/nature/patch_silica.res",
+   "bytes": 12988,
+   "sha256": "d1cb9ac2aaaf1504d013b15a9701943cbe60f6b111c8cb9a31cc26861511baf9"
+  },
+  {
+   "file": "models/nature/patch_tin_ore.res",
+   "bytes": 190958,
+   "sha256": "7249b84a8d55dd9f29ad230d550615300a0ebbe908b788e4082f2f819eff49a0"
   },
   {
    "file": "models/nature/rock_0.res",
@@ -3249,5 +6307,6 @@
    "bytes": 24431390,
    "sha256": "a24a8f88a5da7f3ee0c49ce16a74e874ae3189dcce66e723d65b8b38076d568e"
   }
- ]
+ ],
+ "item_models": "models/items/*.glb are baked from the *.forma sheets by source/bake_forma.py, original work"
 }

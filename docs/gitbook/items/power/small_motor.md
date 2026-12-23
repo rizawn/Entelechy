@@ -1,0 +1,47 @@
+# Small motor
+
+Turns a shaft from 48 V. 45 W at best, from 60 W of current.
+
+| | |
+|---|---|
+| Identifier | `small_motor` |
+| Era | Era 1.5, Steambridge |
+| Category | Power |
+| Required research | Stage 12, Phase E: Pilot current |
+| Workstation | Workbench |
+| Stack in a bag slot | 200 |
+| Status | Available in current release |
+
+## Acquisition
+
+- Workbench: 1 [Generator rotor](../materials/generator_rotor.md), 1 [Generator stator](../materials/generator_stator.md), 1 [Commutator](../materials/commutator.md), 1 [Brushes](../materials/brush_assembly.md), 1 [Terminal block](../materials/terminal_block.md), 1 [Coupling](../materials/coupling.md) → 1 [Small motor](../power/small_motor.md)
+
+## Machine
+
+| | |
+|---|---|
+| Dimensions | 1 by 1 cells (one cell is a metre) |
+| Foundation | none needed on level ground |
+| Input ports | shaft at the front; cable terminal |
+| Output ports | as input, both ways |
+| Energy | it is a power source, see the description |
+| Buffer | none |
+| Replaced in place by | [Industrial motor](../power/industrial_motor.md) |
+| Automation | part of a line |
+
+### What its panel says, and what to do
+
+- NO CURRENT
+- LIVE
+- OVERLOAD: the voltage drops for everyone
+- TWO SOURCES: only one dynamo may feed a group of cables
+
+## Main uses
+
+- Placed in the world.
+
+## Related
+
+[Generator rotor](../materials/generator_rotor.md), [Generator stator](../materials/generator_stator.md), [Commutator](../materials/commutator.md), [Brushes](../materials/brush_assembly.md), [Terminal block](../materials/terminal_block.md), [Coupling](../materials/coupling.md)
+
+[All power](README.md)

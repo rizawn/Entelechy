@@ -1,0 +1,51 @@
+# Small dynamo
+
+Turns shaft power into 48 V, at most 320 W. It wants 120 rpm and gives back three quarters.
+
+| | |
+|---|---|
+| Identifier | `small_dynamo` |
+| Era | Era 1.5, Steambridge |
+| Category | Electric |
+| Required research | Stage 12, Phase E: Pilot current |
+| Workstation | Workbench |
+| Stack in a bag slot | 200 |
+| Status | Available in current release |
+
+## Acquisition
+
+- Workbench: 1 [Generator rotor](../materials/generator_rotor.md), 1 [Generator stator](../materials/generator_stator.md), 1 [Commutator](../materials/commutator.md), 1 [Brushes](../materials/brush_assembly.md), 1 [Terminal block](../materials/terminal_block.md), 1 [Machine frame](../materials/frame.md) → 1 [Small dynamo](../power/small_dynamo.md)
+
+## Machine
+
+| | |
+|---|---|
+| Dimensions | 1 by 1 cells (one cell is a metre) |
+| Foundation | none needed on level ground |
+| Input ports | shaft at the back; cable terminal |
+| Output ports | as input, both ways |
+| Energy | passes the shaft on, friction 0.4 N·m |
+| Buffer | none |
+| Replaced in place by | [Industrial dynamo](../power/industrial_dynamo.md) |
+| Automation | part of a line |
+
+### What its panel says, and what to do
+
+- NO POWER: no source reaches it
+- TOO SLOW: under 5 rpm
+- STALLED: the load needs more torque than the source gives
+- HELD: a brake is applied
+- NO CURRENT
+- LIVE
+- OVERLOAD: the voltage drops for everyone
+- TWO SOURCES: only one dynamo may feed a group of cables
+
+## Main uses
+
+- Goes into: [Steam-electric converter](../power/steam_converter.md)
+
+## Related
+
+[Generator rotor](../materials/generator_rotor.md), [Generator stator](../materials/generator_stator.md), [Commutator](../materials/commutator.md), [Brushes](../materials/brush_assembly.md), [Terminal block](../materials/terminal_block.md), [Machine frame](../materials/frame.md), [Steam-electric converter](../power/steam_converter.md)
+
+[All power](README.md)

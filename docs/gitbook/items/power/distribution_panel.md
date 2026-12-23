@@ -1,0 +1,47 @@
+# Distribution panel
+
+Shows supply, demand, delivery and losses of the whole net.
+
+| | |
+|---|---|
+| Identifier | `distribution_panel` |
+| Era | Era II, Industrial Revolution |
+| Category | Electric |
+| Required research | Stage 18, Industrial power |
+| Workstation | Workbench |
+| Stack in a bag slot | 200 |
+| Status | Available in current release |
+
+## Acquisition
+
+- Workbench: 2 [Steel sheet](../materials/steel_sheet.md), 1 [Pilot power meter](../instrumentation/electric_meter.md), 4 [Terminal block](../materials/terminal_block.md) → 1 [Distribution panel](../power/distribution_panel.md)
+
+## Machine
+
+| | |
+|---|---|
+| Dimensions | 1 by 1 cells (one cell is a metre) |
+| Foundation | none needed on level ground |
+| Input ports | cable terminal |
+| Output ports | as input, both ways |
+| Energy | none |
+| Buffer | none |
+| Replaced in place by | none |
+| Automation | part of a line |
+
+### What its panel says, and what to do
+
+- NO CURRENT
+- LIVE
+- OVERLOAD: the voltage drops for everyone
+- TWO SOURCES: only one dynamo may feed a group of cables
+
+## Main uses
+
+- Placed in the world.
+
+## Related
+
+[Steel sheet](../materials/steel_sheet.md), [Pilot power meter](../instrumentation/electric_meter.md), [Terminal block](../materials/terminal_block.md)
+
+[All power](README.md)

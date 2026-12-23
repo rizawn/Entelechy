@@ -1,0 +1,27 @@
+# Limestone powder
+
+Ground fine. Thickens grease and goes into the raw mix.
+
+| | |
+|---|---|
+| Identifier | `limestone_powder` |
+| Era | Era II, Industrial Revolution |
+| Category | Materials |
+| Required research | Stage 14, Ground and cement |
+| Workstation | Ball mill |
+| Stack in a bag slot | 200 |
+| Status | Available in current release |
+
+## Acquisition
+
+- Ball mill: 1 [Crushed limestone](../materials/crushed_limestone.md) → 1 [Limestone powder](../materials/limestone_powder.md) (16.0 N·m, 15.0 runs a minute at 60 rpm)
+
+## Main uses
+
+- Goes into: [Grease](../materials/lubricant.md)
+
+## Related
+
+[Crushed limestone](../materials/crushed_limestone.md), [Grease](../materials/lubricant.md)
+
+[All materials and parts](README.md)

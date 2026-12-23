@@ -1,0 +1,27 @@
+# Steel wire
+
+Drawn from rod. Strengthens belts.
+
+| | |
+|---|---|
+| Identifier | `steel_wire` |
+| Era | Era II, Industrial Revolution |
+| Category | Materials |
+| Required research | Stage 17, Heat under control |
+| Workstation | Wire mill |
+| Stack in a bag slot | 200 |
+| Status | Available in current release |
+
+## Acquisition
+
+- Wire mill: 1 [Steel rod](../materials/steel_rod.md) → 4 [Steel wire](../materials/steel_wire.md) (28.0 N·m, 7.5 runs a minute at 60 rpm)
+
+## Main uses
+
+- Goes into: [Reinforced rubber](../materials/reinforced_rubber.md), [Industrial seal](../materials/industrial_seal.md), [Industrial clutch](../power/industrial_clutch.md), [Torque limiter](../power/torque_limiter.md), [Circuit breaker](../power/circuit_breaker.md), [Rebar ties](../materials/rebar_tie.md)
+
+## Related
+
+[Steel rod](../materials/steel_rod.md), [Reinforced rubber](../materials/reinforced_rubber.md), [Industrial seal](../materials/industrial_seal.md), [Industrial clutch](../power/industrial_clutch.md), [Torque limiter](../power/torque_limiter.md), [Circuit breaker](../power/circuit_breaker.md), [Rebar ties](../materials/rebar_tie.md)
+
+[All materials and parts](README.md)

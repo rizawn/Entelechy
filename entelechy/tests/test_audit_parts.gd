@@ -84,6 +84,23 @@ func test_steam_line_parts() -> void:
 	near(_energy_gap(), 0.0, 200.0, "what left is written down")
 
 
+## The hose alone joins the two pipes: without it nothing arrives.
+func test_steam_hose_bridges_a_gap() -> void:
+	_pad(-8, -4, 8, 8)
+	_boiler(-4, 0)
+	var a: Vector2i = _put("steam_pipe", -3, 0)
+	var b: Vector2i = _put("steam_pipe", 1, 0)
+	var store: Vector2i = _put("steam_buffer", 2, 0)
+	_run(30.0)
+	eq(float(s.buildings[store].get("steam", 0.0)), 0.0, "no steam across a gap")
+	_link(a, b, "steam_hose")
+	_run(30.0)
+	var got: float = float(s.buildings[store].get("steam", 0.0))
+	note("together", "steam_hose", got > 5000.0, "%.0f J through the hose" % got)
+	note("functional", "steam_hose", got > 5000.0, "%.0f J through the hose" % got)
+	near(_energy_gap(), 0.0, 200.0, "nothing lost on the way that is not written down")
+
+
 func test_thermometer_and_poles() -> void:
 	_pad(-8, -4, 30, 4)
 	var b: Vector2i = _boiler(-4, 0)
@@ -162,3 +179,78 @@ func test_belts_dock_and_let_go_at_every_machine() -> void:
 			if int(e["out"].get(out, 0)) != 1:
 				why = "turned %d: goods vanish after the store is gone" % rot
 		note("docking", kind, why == "", why)
+
+
+# ---------------------------------------------------------------- drills
+
+## Each drill on each deposit it can dig: the right goods come up.
+func test_every_drill_on_every_deposit() -> void:
+	_world(GameSession.create_new(42, GameSession.MODE_CREATIVE), false)
+	var places: Dictionary = {} # vein -> [position, id]
+	for z in range(-5, 6):
+		for x in range(-5, 6):
+			for r: Dictionary in cm.gen.chunk_resources(Vector2i(x, z)):
+				(places.get_or_add(r["kind"], []) as Array).append([r["pos"], r["id"]])
+	for id: String in RecipeDB.RECIPES:
+		var r: Dictionary = RecipeDB.RECIPES[id]
+		if not r.has("vein"):
+			continue
+		var c: Variant = null
+		for p: Array in places.get(r["vein"], []):
+			cm.load_all_around(p[0])
+			if r["vein"] in ["rock", "ore"]: # stands where one was cleared
+				s.depleted[p[1]] = 0
+				cm.get_chunk(WorldGen.chunk_of(p[0])).resources.erase(p[1])
+			for rot in 4:
+				if c == null and bm.check_place(r["at"], Vector2i(floori(p[0].x), floori(p[0].z)), rot)["ok"]:
+					c = _put(r["at"], floori(p[0].x), floori(p[0].z), rot)
+			if c != null:
+				break
+		if c == null:
+			note("recipe", id, false, "no place for a %s on %s" % [r["at"], r["vein"]])
+			continue
+		var e: Dictionary = s.crusher_entry(c)
+		for _i in 6000:
+			if BuildingDB.INFO[r["at"]].has("watts"):
+				s.buildings[c]["steam"] = PlantSim.capacity(s.buildings[c], "steam")
+				sim.advance(MechSim.TICK)
+			else:
+				Processing.step(s, e, 90.0, 1, sim._dig.bind(c) if s.buildings[c].has("vein") else Callable())
+			if int(e["out"].get(RecipeDB.product(id), 0)) >= 2 * int(r["out"][RecipeDB.product(id)]):
+				break
+		var made: int = int(e["out"].get(RecipeDB.product(id), 0))
+		note("recipe", id, e["recipe"] == id and made > 0 and made % int(r["out"][RecipeDB.product(id)]) == 0, "%s gave %s" % [e["recipe"], e["out"]])
+		note("functional", r["at"], made > 0, "digs nothing on %s" % r["vein"])
+		_there_and_back(c)
+		s.crushers.erase(c)
+		bm.remove(c)
+
+
+# ---------------------------------------------------------------- machines with a place of their own
+
+## A machine that stands: saved, loaded, taken away, and nothing of it stays.
+func _there_and_back(cell: Vector2i) -> void:
+	var was: Dictionary = s.buildings[cell].duplicate(true)
+	var back: GameSession = GameSession.create_new(42, GameSession.MODE_SURVIVAL)
+	back.buildings[cell] = was
+	check(SaveManager.save_game(back, "user://test_audit_parts/world.json")["ok"], "saved")
+	var now: Dictionary = SaveManager.load_game("user://test_audit_parts/world.json")["session"].buildings.get(cell, {})
+	var why: String = "" if now.get("kind") == was["kind"] and int(now["rot"]) == int(was["rot"]) and now.get("vein") == was.get("vein") else "changed by saving: %s" % [now]
+	note("save_load", was["kind"], why == "", why)
+	s.crushers.erase(cell)
+	if not bm.remove(cell)["ok"] or s.buildings.has(cell) or bm.nodes.has(cell):
+		why = "does not go away"
+	elif not bm.check_place(was["kind"], cell, was["rot"])["ok"]:
+		why = "its place stays taken"
+	note("placement", was["kind"], why == "", why)
+
+
+func test_wheel_intake_and_tap_at_their_own_places() -> void:
+	_world(GameSession.create_new(42, GameSession.MODE_CREATIVE), false)
+	for kind: String in ["waterwheel", "tree_tap", "water_intake"]:
+		check(not bm.check_place(kind, Vector2i.ZERO, 0)["ok"], "%s is refused on a meadow" % kind)
+		var spot: Array = _spot(kind)
+		note("placement", kind, not spot.is_empty(), "no place within 12 chunks")
+		if not spot.is_empty():
+			_put(kind, spot[0].x, spot[0].y, spot[1])
+			_there_and_back(spot[0])

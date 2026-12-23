@@ -1,0 +1,28 @@
+# Pipe flange
+
+Drilled ring that joins heavy pipe.
+
+| | |
+|---|---|
+| Identifier | `pipe_flange` |
+| Era | Era II, Industrial Revolution |
+| Category | Parts |
+| Required research | Stage 16, Iron and steel |
+| Workstation | Lathe, Drill press |
+| Stack in a bag slot | 200 |
+| Status | Available in current release |
+
+## Acquisition
+
+- Lathe: 1 [Steel plate](../materials/steel_plate.md) → 1 [Pipe flange](../materials/pipe_flange.md), 1 [Steel scrap](../materials/steel_scrap.md) (14.0 N·m, 7.5 runs a minute at 60 rpm)
+- Drill press: 1 [Steel plate](../materials/steel_plate.md) → 2 [Pipe flange](../materials/pipe_flange.md), 1 [Steel scrap](../materials/steel_scrap.md) (26.0 N·m, 7.5 runs a minute at 60 rpm)
+
+## Main uses
+
+- Goes into: [Steam main](../thermal/steam_main.md), [Steam accumulator](../thermal/steam_accumulator.md), [Condenser](../thermal/condenser.md), [Heat exchanger](../thermal/heat_exchanger.md), [Industrial tank](../fluids/industrial_tank.md)
+
+## Related
+
+[Steel plate](../materials/steel_plate.md), [Steam main](../thermal/steam_main.md), [Steam accumulator](../thermal/steam_accumulator.md), [Condenser](../thermal/condenser.md), [Heat exchanger](../thermal/heat_exchanger.md), [Industrial tank](../fluids/industrial_tank.md)
+
+[All materials and parts](README.md)

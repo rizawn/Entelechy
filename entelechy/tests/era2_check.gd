@@ -166,10 +166,19 @@ func _phase_3() -> void:
 	await stage_done(n)
 
 
+## Whole batches ahead of the many small ones: fewer changes of machine.
+func stock_up() -> void:
+	await make("coke", 45)
+	await make("iron_concentrate", 60)
+	await make("cast_iron", 60)
+	await make("steel_ingot", 45)
+
+
 # ------------------------------------------------------------------ 4: heat under control
 
 func _phase_4() -> void:
 	var n: int = Quests.tier(s)
+	await stock_up()
 	for k: String in ["wire_mill", "pipe_former", "industrial_furnace"]:
 		await own(k)
 	await cast("heavy_foundation", 0, 0, 1, 1)
@@ -197,6 +206,7 @@ func _phase_4() -> void:
 
 func _phase_5() -> void:
 	var n: int = Quests.tier(s)
+	await stock_up()
 	for k: String in ["precision_lathe", "milling_machine", "winding_machine"]:
 		await own(k)
 	await cast("heavy_foundation", 3, 0, 5, 0)
@@ -231,6 +241,7 @@ func _phase_5() -> void:
 
 func _phase_6() -> void:
 	var n: int = Quests.tier(s)
+	await stock_up()
 	for k: String in ["drill_press", "fastener_machine"]:
 		await own(k)
 	await make("precision_gear", 8)
@@ -307,6 +318,7 @@ func fire_up(b: Vector2i, buckets: int, coal: int) -> void:
 func _phase_7() -> void:
 	var n: int = Quests.tier(s)
 	var works: Vector2i = site
+	await stock_up()
 	await tidy(24)
 	for k: String in ["quarry_machine", "steam_drill", "ore_crusher", "bulk_inserter"]:
 		await make(k, 1)

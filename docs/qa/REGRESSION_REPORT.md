@@ -1,0 +1,32 @@
+# Regression
+
+Last run of every suite before the release build. Written by `entelechy/tests/audit_report.gd`.
+
+| Suite | Passed | Failed |
+|---|---|---|
+| test_audit.gd | 8 | 0 |
+| test_audit_parts.gd | 8 | 0 |
+| test_audit_stress.gd | 7 | 0 |
+| test_audit_water.gd | 10 | 0 |
+| test_bench.gd | 5 | 0 |
+| test_build.gd | 11 | 0 |
+| test_era2_civil.gd | 12 | 0 |
+| test_era2_heat.gd | 9 | 0 |
+| test_era2_power.gd | 11 | 0 |
+| test_era2_recipes.gd | 8 | 0 |
+| test_era2_works.gd | 4 | 0 |
+| test_factory.gd | 13 | 0 |
+| test_flow.gd | 13 | 0 |
+| test_foundation.gd | 11 | 0 |
+| test_industry.gd | 12 | 0 |
+| test_items.gd | 11 | 0 |
+| test_limits.gd | 7 | 0 |
+| test_native.gd | 15 | 0 |
+| test_plans.gd | 3 | 0 |
+| test_save.gd | 16 | 0 |
+| test_sim.gd | 14 | 0 |
+| test_steam.gd | 19 | 0 |
+| test_streaming.gd | 8 | 0 |
+| test_view.gd | 10 | 0 |
+| test_world.gd | 9 | 0 |
+| **Sum** | **254** | **0** |

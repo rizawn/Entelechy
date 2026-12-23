@@ -333,6 +333,8 @@ func test_every_tool_on_right_and_wrong_targets() -> void:
 			i.hover = {"type": "resource", "id": near_[kind], "kind": kind}
 			i.ground.gather(near_[kind])
 			var fits: bool = ItemDB.TOOLS.has(tool) and (ItemDB.TOOLS[tool]["for"] as Array).has(kind)
+			if fits:
+				note("together", tool, g.inventory.count(ItemDB.RESOURCES[kind]["item"]) > 0, "nothing from %s in the bag" % kind)
 			if (i._gather_cd < ItemDB.BARE_HANDS_WAIT) != fits:
 				why = "%s with it takes %.2f s" % [kind, i._gather_cd]
 			if g.inventory.count(tool) != 1:
@@ -355,45 +357,63 @@ func test_every_tool_on_right_and_wrong_targets() -> void:
 		note("functional", tool, why == "", why)
 
 
-# ---------------------------------------------------------------- drills
+# ---------------------------------------------------------------- tools on a site
 
-## Each drill on each deposit it can dig: the right goods come up.
-func test_every_drill_on_every_deposit() -> void:
-	_world(GameSession.create_new(42, GameSession.MODE_CREATIVE), false)
-	var places: Dictionary = {} # vein -> [position, id]
-	for z in range(-5, 6):
-		for x in range(-5, 6):
-			for r: Dictionary in cm.gen.chunk_resources(Vector2i(x, z)):
-				(places.get_or_add(r["kind"], []) as Array).append([r["pos"], r["id"]])
-	for id: String in RecipeDB.RECIPES:
-		var r: Dictionary = RecipeDB.RECIPES[id]
-		if not r.has("vein"):
-			continue
-		var c: Variant = null
-		for p: Array in places.get(r["vein"], []):
-			cm.load_all_around(p[0])
-			if r["vein"] in ["rock", "ore"]: # stands where one was cleared
-				s.depleted[p[1]] = 0
-				cm.get_chunk(WorldGen.chunk_of(p[0])).resources.erase(p[1])
-			for rot in 4:
-				if c == null and bm.check_place(r["at"], Vector2i(floori(p[0].x), floori(p[0].z)), rot)["ok"]:
-					c = _put(r["at"], floori(p[0].x), floori(p[0].z), rot)
-			if c != null:
-				break
-		if c == null:
-			note("recipe", id, false, "no place for a %s on %s" % [r["at"], r["vein"]])
-			continue
-		var e: Dictionary = s.crusher_entry(c)
-		for _i in 6000:
-			if BuildingDB.INFO[r["at"]].has("watts"):
-				s.buildings[c]["steam"] = PlantSim.capacity(s.buildings[c], "steam")
-				sim.advance(MechSim.TICK)
-			else:
-				Processing.step(s, e, 90.0, 1, sim._dig.bind(c) if s.buildings[c].has("vein") else Callable())
-			if int(e["out"].get(RecipeDB.product(id), 0)) >= 2 * int(r["out"][RecipeDB.product(id)]):
-				break
-		var made: int = int(e["out"].get(RecipeDB.product(id), 0))
-		note("recipe", id, e["recipe"] == id and made > 0 and made % int(r["out"][RecipeDB.product(id)]) == 0, "%s gave %s" % [e["recipe"], e["out"]])
-		note("functional", r["at"], made > 0, "digs nothing on %s" % r["vein"])
-		s.crushers.erase(c)
-		bm.remove(c)
+## Tools that only matter together with something else: what they change is measured.
+func test_tools_of_the_building_site() -> void:
+	_main()
+	var g: GameSession = app.session
+	var i: Interaction = app.world.interaction
+	_open_all(g)
+	g.mode = GameSession.MODE_SURVIVAL
+	var take: Callable = func(ids: Dictionary) -> void:
+		g.inventory.slots.fill(null)
+		for id: String in ids:
+			g.inventory.add(id, ids[id])
+		i.select_slot(0)
+		i._gather_cd = 0.0
+	# pouring: hand, bucket, wheelbarrow
+	var cells: Array = [4, 8, 24]
+	for n in 3:
+		var load_of: String = ["", "construction_bucket", "wheelbarrow"][n]
+		var bag: Dictionary = {"wet_concrete": 60}
+		if load_of != "":
+			bag[load_of] = 1
+		take.call(bag)
+		eq(i.site._load(), cells[n], "one go with %s" % load_of)
+		if load_of != "":
+			note("together", load_of, i.site._load() == cells[n], "carries %d" % i.site._load())
+	# a large slab only with survey markers
+	var made: Array = []
+	for bag: Dictionary in [{"measuring_tape": 1}, {"measuring_tape": 1, "survey_marker": 1}]:
+		take.call(bag)
+		i.site.kind = "concrete_foundation"
+		i.site.corner = Vector2i(0, 0)
+		i.site._at = Vector2i(5, 5)
+		i.site._plan = Concrete.outline(i.build, "concrete_foundation", Vector2i(0, 0), Vector2i(5, 5), 0, 0)
+		check(i.site._plan["ok"], "36 cells fit: %s" % i.site._plan["reason"])
+		i.hover = {"type": "tape", "cell": Vector2i(5, 5)}
+		i.site.click()
+		made.append(g.sites.size())
+	eq(made, [0, 1], "sites marked without and with markers")
+	note("together", "survey_marker", made == [0, 1], "%s sites" % [made])
+	g.sites.clear()
+	# spirit level, hoe and shovel share one ground
+	var gen: WorldGen = i.chunks.gen
+	var at: Vector2i = Vector2i(14, 14)
+	take.call({"steel_shovel": 1})
+	var before: float = gen.cell_height(at)
+	check(i.ground.work(at), "the shovel digs")
+	note("together", "steel_shovel", absf(before - gen.cell_height(at) - GroundUse.STEP) < 0.01 and g.inventory.count("soil") == 1, "dug %.2f m" % (before - gen.cell_height(at)))
+	take.call({"spirit_level": 1})
+	i.ground.work(at)
+	var aim: float = gen.cell_height(at)
+	take.call({"steel_hoe": 1, "spirit_level": 1})
+	var far: Vector2i = at + Vector2i(3, 0)
+	check(i.ground.work(far), "the hoe levels")
+	var flat: bool = true
+	for z in range(-2, 3):
+		for x in range(-2, 3):
+			flat = flat and absf(gen.cell_height(far + Vector2i(x, z)) - aim) < 0.01
+	note("together", "steel_hoe", flat, "not 5 x 5 level cells")
+	note("together", "spirit_level", flat, "the hoe does not keep to its height")

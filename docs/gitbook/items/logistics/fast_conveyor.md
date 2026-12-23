@@ -1,0 +1,48 @@
+# Industrial conveyor
+
+Steel rollers and a strong belt: twice as fast as a conveyor at the same speed of its shaft.
+
+| | |
+|---|---|
+| Identifier | `fast_conveyor` |
+| Era | Era II, Industrial Revolution |
+| Category | Logistics |
+| Required research | Stage 20, Mining and transport |
+| Workstation | Workbench, Industrial assembler |
+| Stack in a bag slot | 200 |
+| Status | Available in current release |
+
+## Acquisition
+
+- Workbench: 1 [Steel sheet](../materials/steel_sheet.md), 1 [Steel rod](../materials/steel_rod.md), 1 [Reinforced rubber](../materials/reinforced_rubber.md) → 2 [Industrial conveyor](../logistics/fast_conveyor.md)
+- Industrial assembler: 1 [Steel sheet](../materials/steel_sheet.md), 1 [Steel rod](../materials/steel_rod.md), 1 [Reinforced rubber](../materials/reinforced_rubber.md) → 3 [Industrial conveyor](../logistics/fast_conveyor.md) (40.0 N·m, 7.5 runs a minute at 60 rpm)
+
+## Machine
+
+| | |
+|---|---|
+| Dimensions | 1 by 1 cells (one cell is a metre) |
+| Foundation | none needed on level ground |
+| Input ports | shaft at the right, left |
+| Output ports | goods at the front |
+| Energy | passes the shaft on, friction 1.2 N·m |
+| Buffer | none |
+| Replaced in place by | none |
+| Automation | part of a line |
+
+### What its panel says, and what to do
+
+- NO POWER: no source reaches it
+- TOO SLOW: under 5 rpm
+- STALLED: the load needs more torque than the source gives
+- HELD: a brake is applied
+
+## Main uses
+
+- Placed in the world.
+
+## Related
+
+[Steel sheet](../materials/steel_sheet.md), [Steel rod](../materials/steel_rod.md), [Reinforced rubber](../materials/reinforced_rubber.md)
+
+[All logistics](README.md)

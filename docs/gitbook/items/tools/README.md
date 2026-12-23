@@ -1,0 +1,64 @@
+# Tools
+
+## Era I, Mechanical Age
+
+| Item | Stage | What for |
+|---|---|---|
+| [Stone axe](stone_axe.md) | 1 | Fells trees twice as fast as bare hands. |
+| [Stone pickaxe](stone_pickaxe.md) | 1 | Breaks rock and ore twice as fast as bare hands. |
+| [Copper axe](copper_axe.md) | 1 | Fells trees three times as fast as bare hands. |
+| [Copper pickaxe](copper_pickaxe.md) | 1 | Breaks rock and ore three times as fast as bare hands. |
+| [Sickle](sickle.md) | 1 | Cuts bushes twice as fast as bare hands. |
+| [Hand saw](hand_saw.md) | 1 | Saws planks and timber at a workbench. A sawmill gives twice as much. |
+| [Chisel](chisel.md) | 1 | Dresses stone blocks at a workbench. A grinder wastes less. |
+| [Stone hammer](hammer.md) | 1 | Beats copper at a workbench. A trip hammer wastes less. |
+| [Bucket, half full](half_bucket.md) | 1 | Five litres of water. |
+| [Bucket of water](filled_bucket.md) | 1 | Ten litres of water. Pour it into a funnel, tank or boiler. |
+
+## Era 1.5, Steambridge
+
+| Item | Stage | What for |
+|---|---|---|
+| [Marking stick](charcoal_mark.md) | 8 | Draws on fibre sheets. It is not used up. |
+| [Bucket](empty_bucket.md) | 10 | Fill it at a lake or river: 10 litres. |
+| [Priming bulb](priming_bulb.md) | 10 | Click a hose end with it to fill the hose with water. |
+| [Crucible](crucible.md) | 9 | Holds glowing metal. A furnace needs one built in. |
+| [Casting mould](metal_mould.md) | 9 | Gives gears and cylinders their shape. |
+| [Metal shears](manual_shears.md) | 10 | Cut plate on the workbench. |
+| [Bench vice](bench_vice.md) | 10 | Holds a piece still on the workbench. |
+| [Hand roller](bench_roller.md) | 10 | Rolls strips into rods on the workbench. |
+| [Wire die](wire_draw_die.md) | 10 | A hard plate with a fine hole. |
+| [Wire drawer](wire_drawer.md) | 10 | Pulls rods through a die into wire. |
+| [Bench press](bench_press.md) | 10 | Presses rubber and plate flat. |
+| [Wire cutter](bench_cutter.md) | 10 | Cuts wire and cable to length. |
+| [Wire stripper](bench_stripper.md) | 10 | Bares the ends of a cable. |
+| [Coil winder](bench_winder.md) | 10 | Winds wire evenly on a core. |
+| [Insulation jig](bench_insulation_jig.md) | 10 | Guides a wire into its rubber sleeve. |
+
+## Era II, Industrial Revolution
+
+| Item | Stage | What for |
+|---|---|---|
+| [Wooden shovel](wooden_shovel.md) | 14 | Digs sand, clay and gravel, takes ground away a quarter metre at a time, and mixes concrete. |
+| [Iron shovel](iron_shovel.md) | 14 | Digs twice as fast as wood. |
+| [Steel shovel](steel_shovel.md) | 16 | Digs three times as fast as wood. |
+| [Iron hoe](iron_hoe.md) | 14 | Levels 3 by 3 cells of ground and clears bushes. |
+| [Steel hoe](steel_hoe.md) | 16 | Levels 5 by 5 cells of ground and clears bushes at once. |
+| [Construction pickaxe](construction_pickaxe.md) | 16 | Steel. Breaks rock, ore and limestone six times as fast as bare hands. |
+| [Steel axe](steel_axe.md) | 16 | Fells trees six times as fast as bare hands. |
+| [Masonry hammer](masonry_hammer.md) | 14 | Splits bricks and blocks to size for walls. |
+| [Carpenter's hammer](carpenter_hammer.md) | 14 | Sets up formwork. |
+| [Trowel](trowel.md) | 14 | Spreads mortar and smooths concrete walls, columns and stairs. |
+| [Concrete float](concrete_float.md) | 15 | Smooths poured slabs, so that they can start to cure. |
+| [Spirit level](spirit_level.md) | 14 | Hold it: shows height and slope of the ground. In the bag it keeps the hoe on one height. |
+| [Carpenter's saw](carpenter_saw.md) | 16 | Steel teeth. Two planks from a log at the workbench, and formwork boards. |
+| [Mallet](mallet.md) | 14 | Wood on wood: drives wedges without splitting them. |
+| [Wrench](wrench.md) | 16 | Bolts frames and machines together. |
+| [Adjustable wrench](adjustable_wrench.md) | 16 | Fits every flange, valve and pipe. |
+| [Rebar cutter](rebar_cutter.md) | 15 | Long handles, short jaws: cuts bars to length for a mesh. |
+| [Rebar bender](rebar_bender.md) | 15 | Bends bars into a cage. |
+| [Construction bucket](construction_bucket.md) | 14 | Mixes mortar, and doubles what you pour at one go. |
+| [Wheelbarrow](wheelbarrow.md) | 15 | Carry it along to pour 24 pieces of concrete at one go. |
+| [Survey markers](survey_marker.md) | 14 | Four pegs and a line. Needed to mark out more than 25 cells. |
+| [Crowbar](crowbar.md) | 14 | Takes formwork off, and breaks up concrete. |
+

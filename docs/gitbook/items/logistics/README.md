@@ -1,0 +1,35 @@
+# Logistics
+
+## Era I, Mechanical Age
+
+| Item | Stage | What for |
+|---|---|---|
+| [Small crate](crate_small.md) | 2 | Holds 60 items. |
+| [Storage crate](crate.md) | 3 | Holds 200 items. Hoppers empty it, conveyors and chutes fill it. |
+| [Open bin](bin.md) | 4 | Holds 400 pieces of one single item, open to see. |
+| [Reinforced crate](crate_large.md) | 7 | Holds 600 items. |
+| [Feeder hopper](hopper.md) | 6 | Takes items from the crate or machine behind it and drops them ahead. Needs no power. |
+| [Gravity chute](chute.md) | 6 | Items slide ahead without power. At most 3 chutes in a row, then the slope runs out. |
+| [Conveyor](conveyor.md) | 6 | Carries items ahead while a shaft from the side turns it. Conveyors in a row share the drive. |
+| [Conveyor corner](conveyor_corner.md) | 6 | Leads a conveyor around a corner. The belt that feeds it also drives it and the next one. |
+| [Splitter](splitter.md) | 7 | Deals items out in turn: ahead, right, left. Skips a side that is full. |
+| [Merger](merger.md) | 6 | Joins up to three lines into one and takes from each in turn. |
+| [Sorter](sorter.md) | 7 | The chosen item goes ahead, everything else to the right. Click it with that item in hand. |
+
+## Era 1.5, Steambridge
+
+| Item | Stage | What for |
+|---|---|---|
+| [Inclined conveyor](inclined_conveyor.md) | 8 | Carries items up one storey over three cells. The shaft turns it at the low end. |
+| [Steam inserter](steam_inserter.md) | 13 | An arm that takes one item two cells ahead and puts it beside or behind itself. Click it to turn the drop side. |
+
+## Era II, Industrial Revolution
+
+| Item | Stage | What for |
+|---|---|---|
+| [Industrial conveyor](fast_conveyor.md) | 20 | Steel rollers and a strong belt: twice as fast as a conveyor at the same speed of its shaft. |
+| [Industrial corner](fast_corner.md) | 20 | Leads an industrial conveyor around a corner. |
+| [Bulk inserter](bulk_inserter.md) | 20 | A steam inserter that takes three pieces at a time. |
+| [Steel crate](steel_crate.md) | 20 | Holds 1200 items. |
+| [Silo](silo.md) | 20 | Holds 4000 pieces of one single item: ore, coal, cement, sand. |
+

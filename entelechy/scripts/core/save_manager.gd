@@ -3,7 +3,7 @@ extends RefCounted
 ## One file per world with integrity checking. All worlds lie in one folder; the single save of
 ## the versions before v0.3.5 ("world.json") is simply one of them.
 ##
-## File layout (JSON): {"format": "entelechy-save", "version": 4, "checksum": sha256(payload),
+## File layout (JSON): {"format": "entelechy-save", "version": 5, "checksum": sha256(payload),
 ##                      "payload": "<JSON text of GameSession.to_payload()>"}
 ## The payload is stored as a string so the checksum covers the exact bytes written
 ## (re-serialising parsed numbers would change "5" into "5.0").

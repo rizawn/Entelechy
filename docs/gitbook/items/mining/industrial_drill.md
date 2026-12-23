@@ -1,0 +1,67 @@
+# Industrial drill
+
+Two heads, four pieces a run. Its front cell has to reach the patch.
+
+| | |
+|---|---|
+| Identifier | `industrial_drill` |
+| Era | Era II, Industrial Revolution |
+| Category | Processing |
+| Required research | Stage 20, Mining and transport |
+| Workstation | Workbench |
+| Stack in a bag slot | 200 |
+| Status | Available in current release |
+
+## Acquisition
+
+- Workbench: 2 [Steel machine frame](../materials/steel_frame.md), 2 [Drill head](../materials/drill_head.md), 4 [Machined gear](../materials/steel_gear.md), 2 [Industrial bearing](../materials/industrial_bearing.md), 1 [Machine casing](../materials/machine_casing.md) → 1 [Industrial drill](../mining/industrial_drill.md) (needs a [Wrench](../tools/wrench.md) in the bag)
+
+## Machine
+
+| | |
+|---|---|
+| Dimensions | 2 by 1 cells (one cell is a metre) |
+| Foundation | none needed on level ground |
+| Input ports | shaft at the back |
+| Output ports | goods at the front |
+| Energy | shaft: every recipe below says its torque; friction 3.0 N·m on top |
+| Buffer | 20 pieces of each material from belts and arms |
+| Replaced in place by | none |
+| Automation | belts dock to it by themselves, arms reach it |
+
+### Recipes
+
+- from the patch → 2 [Ore](../resources/ore.md) (60.0 N·m, 5.0 runs a minute at 60 rpm)
+- from the patch → 2 [Stone](../resources/stone.md) (52.0 N·m, 7.5 runs a minute at 60 rpm)
+- from the patch → 4 [Coal](../resources/coal.md) (44.0 N·m, 3.0 runs a minute at 60 rpm)
+- from the patch → 4 [Iron ore](../resources/iron_ore.md) (60.0 N·m, 2.1 runs a minute at 60 rpm)
+- from the patch → 4 [Copper ore](../resources/copper_ore.md) (56.0 N·m, 2.1 runs a minute at 60 rpm)
+- from the patch → 4 [Clay](../resources/clay.md) (28.0 N·m, 3.8 runs a minute at 60 rpm)
+- from the patch → 4 [Sand](../resources/sand.md) (24.0 N·m, 3.8 runs a minute at 60 rpm)
+- from the patch → 4 [Limestone](../resources/limestone.md) (52.0 N·m, 2.5 runs a minute at 60 rpm)
+- from the patch → 4 [Gravel](../materials/gravel.md) (28.0 N·m, 3.8 runs a minute at 60 rpm)
+- from the patch → 4 [Tin ore](../resources/tin_ore.md) (56.0 N·m, 2.1 runs a minute at 60 rpm)
+- from the patch → 4 [Silica sand](../resources/silica_sand.md) (24.0 N·m, 3.8 runs a minute at 60 rpm)
+- from the patch → 4 [Fireclay](../resources/fireclay.md) (32.0 N·m, 3.8 runs a minute at 60 rpm)
+
+### What its panel says, and what to do
+
+- RUNNING
+- WAITING: a material is missing, it says which
+- STOPPED: output full. Collect it or lead it away
+- BLOCKED: what stands ahead cannot take more
+- NO POWER: no source reaches it
+- TOO SLOW: under 5 rpm
+- STALLED: the load needs more torque than the source gives
+- HELD: a brake is applied
+- USED UP: this patch has nothing left. Move the drill
+
+## Main uses
+
+- Placed in the world.
+
+## Related
+
+[Steel machine frame](../materials/steel_frame.md), [Drill head](../materials/drill_head.md), [Machined gear](../materials/steel_gear.md), [Industrial bearing](../materials/industrial_bearing.md), [Machine casing](../materials/machine_casing.md)
+
+[All mining](README.md)

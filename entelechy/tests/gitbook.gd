@@ -1,0 +1,327 @@
+extends SceneTree
+## Writes the reference pages of docs/gitbook and the Era II catalogues from the registries the game
+## itself reads, so that no page can promise something the game does not have.
+##   godot --headless --path <game> -s res://tests/gitbook.gd
+
+const BOOK: String = "../docs/gitbook/"
+const CATALOGUES: String = "../docs/engineering/"
+const FOLDERS: Dictionary = {"resources": "Resources", "materials": "Materials and parts", "tools": "Tools", "construction": "Construction", "thermal": "Thermal", "power": "Power",
+	"manufacturing": "Manufacturing", "mining": "Mining", "logistics": "Logistics", "fluids": "Fluids", "instrumentation": "Instrumentation"}
+const DIALS: PackedStringArray = ["tachometer", "thermometer", "steam_gauge", "water_meter", "electric_meter", "current_meter", "measuring_tape", "load"]
+const ERAS: PackedStringArray = ["Era I, Mechanical Age", "Era 1.5, Steambridge", "Era II, Industrial Revolution"]
+const SIDES: PackedStringArray = ["front", "right", "back", "left"]
+## What the panel of a machine says, by what the machine is.
+const STATES: Dictionary = {
+	"station": ["RUNNING", "WAITING: a material is missing, it says which", "STOPPED: output full. Collect it or lead it away", "BLOCKED: what stands ahead cannot take more"],
+	"shaft": ["NO POWER: no source reaches it", "TOO SLOW: under 5 rpm", "STALLED: the load needs more torque than the source gives", "HELD: a brake is applied"],
+	"fire": ["NO FUEL", "HEATING UP", "DAMPER CLOSED"],
+	"boiler": ["LOW WATER: the fire is held back", "NO FUEL", "HEATING THE WATER", "STEAM: with the pressure", "HELD BACK: full pressure"],
+	"steam": ["NO STEAM: connect it to a steam line"],
+	"water": ["NEEDS WATER: lead water to its side or pour a bucket in"],
+	"digs": ["USED UP: this patch has nothing left. Move the drill"],
+	"wire": ["NO CURRENT", "LIVE", "OVERLOAD: the voltage drops for everyone", "TWO SOURCES: only one dynamo may feed a group of cables"]}
+
+var pages: Dictionary = {} # id -> folder
+
+
+func _initialize() -> void:
+	for id: String in ItemDB.ids():
+		pages[id] = _folder(id)
+	for f: String in FOLDERS:
+		DirAccess.make_dir_recursive_absolute(_path(BOOK + "items/" + f))
+	for id: String in pages:
+		_write(BOOK + "items/%s/%s.md" % [pages[id], id], _page(id))
+	for f: String in FOLDERS:
+		_write(BOOK + "items/%s/README.md" % f, _index(f))
+	_summary()
+	_catalogues()
+	print("GITBOOK %d pages, %d of Era II" % [pages.size(), pages.keys().filter(func(id: String) -> bool: return _era(id) == 2).size()])
+	quit()
+
+
+func _path(rel: String) -> String:
+	return ProjectSettings.globalize_path("res://").path_join(rel)
+
+
+func _write(rel: String, lines: PackedStringArray) -> void:
+	DirAccess.make_dir_recursive_absolute(_path(rel).get_base_dir())
+	var f: FileAccess = FileAccess.open(_path(rel), FileAccess.WRITE)
+	f.store_string("\n".join(lines) + "\n")
+	f.close()
+
+
+func _folder(id: String) -> String:
+	if id in DIALS:
+		return "instrumentation"
+	if BuildingDB.is_structure(id):
+		return "construction"
+	if BuildingDB.INFO.has(id):
+		if BuildingDB.digs(id):
+			return "mining"
+		if BuildingDB.INFO[id].has("fire"):
+			return "thermal"
+		return {"Processing": "manufacturing", "Logistics": "logistics", "Water": "fluids", "Steam": "thermal", "Concrete": "construction"}.get(BuildingDB.group(id), "power")
+	return {"raw": "resources", "tool": "tools"}.get(ItemDB.group(id), "materials")
+
+
+## Stage that opens it: 1 when it is simply found.
+func _stage(id: String) -> int:
+	var ways: Array = RecipeDB.making(id)
+	if ItemDB.group(id) == "raw" or ways.is_empty():
+		return maxi(1, Quests.tier_of(id))
+	return ways.map(RecipeDB.stage).min()
+
+
+func _era(id: String) -> int:
+	var new: bool = EraTwoItems.ITEMS.has(id) or EraTwoItems.TOOLS.has(id) or EraTwo.MACHINES.has(id) or EraTwo.STRUCTURES.has(id)
+	return 2 if new else 0 if _stage(id) <= 7 else 1
+
+
+func _link(id: String, up: String = "../") -> String:
+	return "[%s](%s%s/%s.md)" % [ItemDB.item_name(id), up, pages[id], id]
+
+
+func _links(ids: Array, most: int = 99) -> String:
+	var seen: Dictionary = {}
+	for id: String in ids:
+		if pages.has(id):
+			seen[id] = true
+	var all: Array = seen.keys()
+	return ", ".join(all.slice(0, most).map(_link)) + (" and %d more" % (all.size() - most) if all.size() > most else "") if not all.is_empty() else "none"
+
+
+func _cost(cost: Dictionary) -> String:
+	return ", ".join(cost.keys().map(func(id: String) -> String: return "%d %s" % [int(cost[id]), _link(id)]))
+
+
+func _way(id: String) -> String:
+	var r: Dictionary = RecipeDB.RECIPES[id]
+	var from: String = "from the patch" if r.has("vein") else _cost(r["in"])
+	var more: PackedStringArray = []
+	if r.has("needs"):
+		more.append("needs a %s in the bag" % _link(r["needs"]))
+	if r.has("litres"):
+		more.append("%d litres of water a run" % int(r["litres"]))
+	if r.has("heat"):
+		more.append("%d kJ of fire, %.1f runs a minute in a hot fire" % [int(r["heat"] / 1000.0), RecipeDB.rate(id, 0.0)])
+	elif r.has("load"):
+		var watts: float = float(BuildingDB.INFO[r["at"]].get("watts", 0.0))
+		more.append("%d turns a run, steam %d W" % [int(RecipeDB.REVS) * RecipeDB.work(id), int(watts)] if watts > 0.0 else "%s N·m, %.1f runs a minute at 60 rpm" % [r["load"], RecipeDB.rate(id, 60.0)])
+	return "%s → %s%s" % [from, _cost(r["out"]), " (%s)" % ", ".join(more) if not more.is_empty() else ""]
+
+
+func _found(id: String) -> Array:
+	return ItemDB.RESOURCES.values().filter(func(r: Dictionary) -> bool: return r["item"] == id or (r["extra"] as Dictionary).has(id)).map(func(r: Dictionary) -> String: return r["name"])
+
+
+func _page(id: String) -> PackedStringArray:
+	var ways: Array = RecipeDB.making(id)
+	var found: Array = _found(id)
+	var uses: Array = RecipeDB.using(id)
+	var stage: int = _stage(id)
+	var stations: Dictionary = {}
+	for w: String in ways:
+		stations[RecipeDB.station_name(w)] = true
+	var t: PackedStringArray = ["# " + ItemDB.item_name(id), "", ItemDB.desc(id), "", "| | |", "|---|---|",
+		"| Identifier | `%s` |" % id, "| Era | %s |" % ERAS[_era(id)],
+		"| Category | %s |" % (BuildingDB.group(id) if BuildingDB.is_placeable(id) else ItemDB.GROUP_NAMES[ItemDB.GROUPS.find(ItemDB.group(id))]),
+		"| Required research | Stage %d, %s |" % [stage, Quests.TIERS[stage - 1]["name"]],
+		"| Workstation | %s |" % (", ".join(stations.keys()) if not stations.is_empty() else "none, it is found"),
+		"| Stack in a bag slot | %d |" % ItemDB.stack_of(id), "| Status | Available in current release |", "", "## Acquisition", ""]
+	if not found.is_empty():
+		t.append("- Found in the world: %s" % ", ".join(found))
+	for w: String in ways:
+		t.append("- %s: %s" % [RecipeDB.station_name(w), _way(w)])
+	if ways.is_empty() and found.is_empty():
+		t.append("- Left over by work, or picked up with a tool. See the description.")
+	if BuildingDB.INFO.has(id):
+		_machine(t, id)
+	elif BuildingDB.is_structure(id):
+		_part(t, id)
+	elif ItemDB.TOOLS.has(id):
+		var tool: Dictionary = ItemDB.TOOLS[id]
+		t.append_array(["", "## Properties", ""])
+		for k: String in tool:
+			if not k in ["name", "desc", "group"]:
+				t.append("- %s: %s" % [k, tool[k]])
+	t.append_array(["", "## Main uses", ""])
+	if not uses.is_empty():
+		t.append("- Goes into: %s" % _links(uses.map(RecipeDB.product), 14))
+	var needing: Array = RecipeDB.RECIPES.keys().filter(func(w: String) -> bool: return RecipeDB.RECIPES[w].get("needs", "") == id).map(RecipeDB.product)
+	if not needing.is_empty():
+		t.append("- Tool for making: %s" % _links(needing, 14))
+	if BuildingDB.FUELS.has(id):
+		t.append("- Fuel: %d kJ a piece" % int(BuildingDB.FUELS[id] / 1000.0))
+	if uses.is_empty() and needing.is_empty() and not BuildingDB.FUELS.has(id):
+		t.append("- " + ("Placed in the world." if BuildingDB.is_placeable(id) else "Used by hand, as described above."))
+	var family: Array = []
+	for w: String in ways:
+		family.append_array((RecipeDB.RECIPES[w]["in"] as Dictionary).keys())
+	t.append_array(["", "## Related", "", _links(family + uses.map(RecipeDB.product), 10), "", "[All %s](README.md)" % FOLDERS[pages[id]].to_lower()])
+	return t
+
+
+func _machine(t: PackedStringArray, id: String) -> void:
+	var info: Dictionary = BuildingDB.INFO[id]
+	var b: Dictionary = {"kind": id, "rot": 0}
+	var cells: Array = BuildingDB.cells_of(Vector2i.ZERO, b)
+	var lo: Vector2i = cells.reduce(func(a: Vector2i, c: Vector2i) -> Vector2i: return a.min(c), Vector2i.ZERO)
+	var hi: Vector2i = cells.reduce(func(a: Vector2i, c: Vector2i) -> Vector2i: return a.max(c), Vector2i.ZERO)
+	var base: int = int(info.get("base", 0))
+	var ins: PackedStringArray = []
+	var out: PackedStringArray = []
+	var station: bool = BuildingDB.is_station(id)
+	if not (info["ports"] as Array).is_empty():
+		ins.append("shaft at the %s" % ", ".join((info["ports"] as Array).map(func(d: int) -> String: return SIDES[d])))
+	for medium: String in ["water", "steam"]:
+		var sides: Dictionary = {}
+		for s: Array in BuildingDB.pipe_sides(Vector2i.ZERO, b, medium):
+			sides[SIDES[s[1]]] = true
+		if not sides.is_empty():
+			ins.append("%s at the %s" % [medium, ", ".join(sides.keys())])
+	if info.has("wire"):
+		ins.append("cable terminal")
+	if station and not BuildingDB.digs(id):
+		ins.append("goods from belts and arms at every side but the front")
+	if BuildingDB.is_crate(id):
+		ins.append("goods from belts and arms at every side")
+	if station or BuildingDB.MOVERS.has(id):
+		out.append("goods at the front")
+	if BuildingDB.is_crate(id):
+		out.append("goods, taken by hoppers and arms")
+	var energy: String = "none"
+	if info.has("watts"):
+		energy = "steam, %d W while it works" % int(info["watts"])
+	elif info.has("fire"):
+		energy = "fire: %s. Up to %d W of heat, %d pieces of fuel inside" % [_links(info.get("burns", BuildingDB.FUELS.keys())), int(2400.0 * info.get("scale", 1.0)), BuildingDB.FUEL_MAX]
+	elif station:
+		energy = "shaft: every recipe below says its torque; friction %s N·m on top" % info.get("friction", 0.0)
+	elif info.has("source"):
+		energy = "it is a power source, see the description"
+	elif not (info["ports"] as Array).is_empty():
+		energy = "passes the shaft on, friction %s N·m" % info.get("friction", 0.0)
+	var store: PackedStringArray = []
+	if BuildingDB.CRATES.has(id):
+		store.append("%d items" % BuildingDB.CRATES[id])
+	if station:
+		store.append("%d pieces of each material from belts and arms" % BuildingDB.FEED_MAX)
+	for medium: String in ["water", "steam"]:
+		var cap: float = PlantSim.capacity(b, medium)
+		if cap > 0.0:
+			store.append("%d litres of water" % int(cap) if medium == "water" else "%.0f kJ of steam" % (cap / 1000.0))
+	var newer: Array = BuildingDB.INFO.keys().filter(func(k: String) -> bool: return k != id and BuildingDB.like(k) == id)
+	t.append_array(["", "## Machine", "", "| | |", "|---|---|", "| Dimensions | %d by %d cells (one cell is a metre) |" % [hi.x - lo.x + 1, hi.y - lo.y + 1],
+		"| Foundation | %s |" % ("none needed on level ground" if base == 0 else "class %d: %s" % [base, _links(EraTwo.STRUCTURES.keys().filter(func(k: String) -> bool: return int(EraTwo.STRUCTURES[k].get("bears", 0)) >= base))]),
+		"| Input ports | %s |" % ("; ".join(ins) if not ins.is_empty() else "none"), "| Output ports | %s |" % ("; ".join(out) if not out.is_empty() else "as input, both ways" if not ins.is_empty() else "none"),
+		"| Energy | %s |" % energy, "| Buffer | %s |" % ("; ".join(store) if not store.is_empty() else "none"),
+		"| Replaced in place by | %s |" % _links(newer),
+		"| Automation | %s |" % ("belts dock to it by themselves, arms reach it" if station or BuildingDB.is_crate(id) else "part of a line")])
+	if station:
+		t.append_array(["", "### Recipes", ""])
+		for w: String in RecipeDB.at(id):
+			t.append("- " + _way(w))
+	t.append_array(["", "### What its panel says, and what to do", ""])
+	var kinds: Array = ["boiler"] if BuildingDB.like(id) == "boiler" else ["fire", "station"] if info.has("fire") else []
+	if station and not info.has("fire"):
+		kinds.append("station")
+	if not (info["ports"] as Array).is_empty() and not info.has("source"):
+		kinds.append("shaft")
+	for key: String in ["steam", "water", "digs", "wire"]:
+		if info.has(key) and not kinds.has("boiler"):
+			kinds.append(key)
+	for k: String in kinds:
+		for line: String in STATES[k]:
+			t.append("- " + line)
+	if kinds.is_empty():
+		t.append("- It has no states of its own. The panel shows what is in it and what it is connected to.")
+
+
+func _part(t: PackedStringArray, id: String) -> void:
+	var p: Dictionary = BuildingDB.STRUCTURES[id]
+	t.append_array(["", "## Building with it", "", "| | |", "|---|---|", "| Place | %s |" % p["slot"]])
+	if p.has("bears"):
+		t.append("| Load class | carries machines of class %d |" % int(p["bears"]))
+	if p.has("reach"):
+		t.append("| Support | holds a floor up to %d cells away |" % int(p["reach"]))
+	if p.has("pace"):
+		t.append("| Walking | %d %% of the speed on bare ground |" % int(float(p["pace"]) * 100.0))
+	if p.get("levels", false):
+		t.append("| Ground | evens out rough ground |")
+	if Concrete.is_cast(id):
+		t.append_array(["| Pour | %s, %.2f m deep |" % [p["cast"]["over"], p["cast"]["deep"]], "| Wet concrete | %d for each cell or piece |" % Concrete.wet_of(id),
+			"| Rebar cages | %d for each cell or piece |" % Concrete.bars_of(id), "| Curing | %s |" % ", ".join([1, 4, 9, 25, 100, 400].map(func(n: int) -> String: return "%d cells %d s" % [n, int(Concrete.cure_time(id, n))]))])
+
+
+func _index(folder: String) -> PackedStringArray:
+	var t: PackedStringArray = ["# " + FOLDERS[folder], ""]
+	for era in 3:
+		var ids: Array = pages.keys().filter(func(id: String) -> bool: return pages[id] == folder and _era(id) == era)
+		if ids.is_empty():
+			continue
+		t.append_array(["## " + ERAS[era], "", "| Item | Stage | What for |", "|---|---|---|"])
+		for id: String in ids:
+			t.append("| [%s](%s.md) | %d | %s |" % [ItemDB.item_name(id), id, _stage(id), ItemDB.desc(id)])
+		t.append("")
+	return t
+
+
+## The navigation: hand-written chapters first, then every reference page.
+func _summary() -> void:
+	var t: PackedStringArray = ["# Summary", "", "* [Entelechy](README.md)"]
+	for part: String in ["", "eras", "guides", "tutorials"]:
+		var dir: String = _path(BOOK + part)
+		if part != "":
+			t.append_array(["", "## " + {"eras": "Technology eras", "guides": "Engineering guides", "tutorials": "Tutorials"}[part], ""])
+		var files: Array = Array(DirAccess.get_files_at(dir)) if DirAccess.dir_exists_absolute(dir) else []
+		files.sort()
+		for f: String in files:
+			if f.ends_with(".md") and not f in ["README.md", "SUMMARY.md"]:
+				t.append("* [%s](%s)" % [FileAccess.get_file_as_string(dir.path_join(f)).get_slice("\n", 0).trim_prefix("# "), f if part == "" else part + "/" + f])
+	t.append_array(["", "## Reference", ""])
+	for f: String in FOLDERS:
+		t.append("* [%s](items/%s/README.md)" % [FOLDERS[f], f])
+		for id: String in pages:
+			if pages[id] == f:
+				t.append("  * [%s](items/%s/%s.md)" % [ItemDB.item_name(id), f, id])
+	_write(BOOK + "SUMMARY.md", t)
+
+
+# ---------------------------------------------------------------- catalogues of Era II
+
+func _table(file: String, title: String, head: String, ids: Array, row: Callable) -> void:
+	var t: PackedStringArray = ["# " + title, "", "Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit by hand. %d entries." % ids.size(), "", head, "|" + "---|".repeat(head.count("|") - 1)]
+	for id: String in ids:
+		t.append(row.call(id))
+	_write(CATALOGUES + file, t)
+
+
+func _catalogues() -> void:
+	var new: Array = pages.keys().filter(func(id: String) -> bool: return _era(id) == 2)
+	var ref: Callable = func(id: String) -> String: return "[%s](../gitbook/items/%s/%s.md) | `%s`" % [ItemDB.item_name(id), pages[id], id, id]
+	var ways: Callable = func(id: String) -> String: return "; ".join(RecipeDB.making(id).map(func(w: String) -> String: return "%s: %s" % [RecipeDB.station_name(w), ItemDB.cost_text(RecipeDB.RECIPES[w]["in"])]))
+	var general: Callable = func(id: String) -> String: return "| %s | %d | %s | %s |" % [ref.call(id), _stage(id), ItemDB.desc(id), ways.call(id) if not RecipeDB.making(id).is_empty() else "found"]
+	var head: String = "| Name | Id | Stage | What for | Made from |"
+	_table("ERA_II_ITEM_INDEX.md", "Era II: every new definition", head, new, general)
+	_table("ERA_II_TOOL_CATALOG.md", "Era II: tools", head, new.filter(func(id: String) -> bool: return ItemDB.TOOLS.has(id)), general)
+	_table("ERA_II_MATERIAL_CATALOG.md", "Era II: raw goods, materials and parts", head, new.filter(func(id: String) -> bool: return EraTwoItems.ITEMS.has(id)), general)
+	_table("ERA_II_CONSTRUCTION_CATALOG.md", "Era II: construction", "| Name | Id | Stage | Slot | Load class | Cast | Curing of 4 cells | Made from |", new.filter(BuildingDB.is_structure), func(id: String) -> String:
+		var p: Dictionary = BuildingDB.STRUCTURES[id]
+		return "| %s | %d | %s | %s | %s | %s | %s |" % [ref.call(id), _stage(id), p["slot"], p.get("bears", "-"), p["cast"]["over"] if p.has("cast") else "no", "%d s" % int(Concrete.cure_time(id, 4)) if p.has("cast") else "-", ways.call(id)])
+	_table("ERA_II_MACHINE_CATALOG.md", "Era II: machines and network parts", "| Name | Id | Stage | Group | Base class | Inertia kg·m² | Friction N·m | Steam W | Recipes | What for |", new.filter(func(id: String) -> bool: return BuildingDB.INFO.has(id)), func(id: String) -> String:
+		var i: Dictionary = BuildingDB.INFO[id]
+		return "| %s | %d | %s | %d | %s | %s | %s | %d | %s |" % [ref.call(id), _stage(id), i["group"], int(i.get("base", 0)), i.get("inertia", "-"), i.get("friction", "-"), i.get("watts", "-"), RecipeDB.at(id).size(), i["role"]])
+	var recipes: Array = EraTwoRecipes.RECIPES.keys() + RecipeDB.RECIPES.keys().filter(func(id: String) -> bool: return not RecipeDB.BRIDGE.has(id) and not EraTwoRecipes.RECIPES.has(id))
+	_table("ERA_II_RECIPE_INDEX.md", "Era II: recipes", "| Id | Stage | Where | In | Out | Work |", recipes, func(id: String) -> String:
+		var r: Dictionary = RecipeDB.RECIPES[id]
+		return "| `%s` | %d | %s | %s | %s | %s |" % [id, RecipeDB.stage(id), RecipeDB.station_name(id), ItemDB.cost_text(r["in"]) if not (r["in"] as Dictionary).is_empty() else "the patch", ItemDB.cost_text(r["out"]),
+			"%d kJ" % int(r["heat"] / 1000.0) if r.has("heat") else "%s N·m, %d turns" % [r["load"], RecipeDB.work(id) * int(RecipeDB.REVS)] if r.has("load") else "-"])
+	var t: PackedStringArray = ["# Technology tree", "", "Written by `entelechy/tests/gitbook.gd`. Stages open one after another in a survival world; every goal is measured in the world, nothing is bought with points.", ""]
+	for i in Quests.TIERS.size():
+		var q: Dictionary = Quests.TIERS[i]
+		t.append_array(["## Stage %d: %s (%s)" % [i + 1, q["name"], ERAS[0 if i < 7 else 1 if i < 13 else 2]], "", String(q.get("why", "")), ""])
+		for g: Array in q["goals"]:
+			t.append("- Goal: %s" % g[1])
+		t.append_array(["", "Opens: %s" % ", ".join((q["unlocks"] as Array).map(ItemDB.item_name)), ""])
+	_write(CATALOGUES + "ERA_II_TECHNOLOGY_TREE.md", t)
+	t[2] = "Copy of the tree in the game: the journal shows the same goals."
+	_write(BOOK + "eras/9-all-stages.md", t)

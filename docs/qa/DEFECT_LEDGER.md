@@ -1,0 +1,67 @@
+# Defect ledger
+
+Defects of the game found while building and auditing 0.4.0, and the ones the audit goes back to. Faults of test scripts are listed at the end and are not counted. Nothing is deleted here.
+
+| ID | Affected | Severity | Status |
+|---|---|---|---|
+| D-001 | Drain valve | P2 | closed |
+| D-002 | Water meter | P2 | closed |
+| D-003 | Factory page, bottlenecks | P2 | closed |
+| D-004 | Port adapter | P2 | closed |
+| D-005 | Concrete, tool handles, gaps in new models | P3 | closed |
+| D-006 | Recipe page of fired goods | P2 | closed in 0.3.6.1 |
+| D-007 | Recipe page, scrolling | P3 | closed in 0.3.6.1 |
+| D-008 | Belts that end against a pipe or funnel | P2 | closed in 0.3.6 |
+| D-009 | Closed world stays in memory | P2 | closed in 0.3.6 |
+| D-010 | Goal "products put into crates" | P3 | open, accepted |
+
+## D-001 Drain valve hardly drains
+- **Reproduce:** full industrial tank, pipe, drain valve, open it.
+- **Expected:** the line runs empty at the rate on the page. **Actual:** the flow became smaller and smaller; a large line never emptied.
+- **Cause:** the core lets a vessel leak in proportion to its fill; the valve passed a fixed rate as if the line were full.
+- **Changed:** `entelechy/scripts/build/plant_sim.gd`. The leak is worked out from the amount in the line.
+- **Retest:** `test_era2_heat :: test_drain_valve_empties_a_line`. **Regression:** `test_steam`, `test_audit_water`, native `test_plant`. Pass.
+
+## D-002 Water meter always shows nothing
+- **Reproduce:** water meter in a line with water running through.
+- **Expected:** litres a second. **Actual:** 0.
+- **Cause:** flow was only kept for steam lines, and only for the network as a whole.
+- **Changed:** `plant_sim.gd`. Flow through a group of pipes is summed while the step is made; the meter reads its group.
+- **Retest:** `test_era2_heat :: test_water_parts_keep_every_litre`. **Regression:** as D-001. Pass.
+
+## D-003 Bottleneck list blames the wrong thing
+- **Reproduce:** a furnace with material and no fuel, or a steam assembler, and the Factory page.
+- **Expected:** "no fire", or nothing. **Actual:** "no speed", although these machines have no shaft.
+- **Cause:** speed was always read from the shaft.
+- **Changed:** `entelechy/scripts/build/factory_stats.gd`.
+- **Retest:** `test_era2_works :: test_bottlenecks_name_the_cause`. **Regression:** `test_factory`. Pass.
+
+## D-004 Port adapter without a purpose
+- **Reproduce:** craft one and look for a recipe that uses it. **Expected:** a use. **Actual:** none.
+- **Cause:** its use was dropped while the recipes were written.
+- **Changed:** `entelechy/scripts/core/era_two_recipes.gd`: the silo needs two for its inlets.
+- **Retest:** `test_audit :: test_every_item_has_name_picture_text_and_a_purpose`, which found it. **Regression:** `test_items`, `test_era2_recipes`. Pass.
+
+## D-005 Visible faults in new models
+- **Reproduce:** pictures of `visual_check`. **Actual:** concrete too bright, tool handle beside the hand, a gap between two parts of a machine.
+- **Changed:** materials and Forma sources. **Retest:** pictures again, `visual_check` 570 of 570. Pass.
+
+## D-006 Recipe page empty for fired goods
+- **Reproduce:** 0.3.6, Recipes, charcoal or brick. **Actual:** no recipe and an error in the log.
+- **Cause:** the page read a field that recipes with heat do not have. **Changed:** recipe page and planner. **Retest:** `test_items :: test_every_item_shows_all_its_recipes`. Pass.
+
+## D-007 Description scrolls together with the list
+- **Reproduce:** 0.3.6, Recipes, scroll the pictures. **Cause:** one scroll area for both. **Changed:** two areas. **Retest:** `test_items :: test_recipe_pictures_scroll_without_the_description`. Pass.
+
+## D-008 Belt against a pipe or funnel stays empty
+- **Reproduce:** belt whose end faces a pipe, an arm beside the end. **Cause:** a belt only filled when it had a target. **Changed:** belts. **Retest:** `test_limits :: test_a_belt_against_a_pipe_still_fills_for_the_arms`, `test_audit_parts :: test_belts_dock_and_let_go_at_every_machine`. Pass.
+
+## D-009 Closed world stays in memory
+- **Reproduce:** open and close a world several times. **Cause:** a reference to the world outlived it. **Retest:** `test_flow :: test_new_game_replaces_the_old_world_without_leaks`; soak of `test_audit_stress`: plus 0 objects. Pass.
+
+## D-010 Crate to crate counts again
+- **Reproduce:** let an arm move goods from one crate to another. **Actual:** the goal counts them a second time.
+- **Why it stays:** no item is gained and no recipe opens early that could not be reached by the same line; telling "made" from "moved" would need a mark on every single piece.
+
+## Faults of test scripts, corrected
+Hammer put into a crate before use; a fuel that was also an ingredient burnt; the sand of the foundry made from its own waste without end; a click too many that fed the next run; dictionaries compared by their order; a hose expected to lift water to a pump. In each case the game was right and the script was changed, never a limit of the game.

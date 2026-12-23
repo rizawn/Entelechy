@@ -1,0 +1,56 @@
+# Winding machine
+
+Winds coils evenly, the thick ones too.
+
+| | |
+|---|---|
+| Identifier | `winding_machine` |
+| Era | Era II, Industrial Revolution |
+| Category | Processing |
+| Required research | Stage 18, Industrial power |
+| Workstation | Workbench |
+| Stack in a bag slot | 200 |
+| Status | Available in current release |
+
+## Acquisition
+
+- Workbench: 1 [Steel machine frame](../materials/steel_frame.md), 1 [Machine spindle](../materials/spindle.md), 2 [Machined gear](../materials/steel_gear.md), 1 [Coil winder](../tools/bench_winder.md) → 1 [Winding machine](../manufacturing/winding_machine.md) (needs a [Wrench](../tools/wrench.md) in the bag)
+
+## Machine
+
+| | |
+|---|---|
+| Dimensions | 1 by 1 cells (one cell is a metre) |
+| Foundation | none needed on level ground |
+| Input ports | shaft at the back; goods from belts and arms at every side but the front |
+| Output ports | goods at the front |
+| Energy | shaft: every recipe below says its torque; friction 0.6 N·m on top |
+| Buffer | 20 pieces of each material from belts and arms |
+| Replaced in place by | none |
+| Automation | belts dock to it by themselves, arms reach it |
+
+### Recipes
+
+- 4 [Copper wire](../materials/copper_wire.md), 1 [Rubber sheet](../materials/rubber_sheet.md) → 1 [Copper coil](../materials/coil.md) (14.0 N·m, 7.5 runs a minute at 60 rpm)
+- 8 [Copper wire](../materials/copper_wire.md), 2 [Rubber sheet](../materials/rubber_sheet.md) → 1 [Heavy coil](../materials/heavy_coil.md) (20.0 N·m, 5.0 runs a minute at 60 rpm)
+
+### What its panel says, and what to do
+
+- RUNNING
+- WAITING: a material is missing, it says which
+- STOPPED: output full. Collect it or lead it away
+- BLOCKED: what stands ahead cannot take more
+- NO POWER: no source reaches it
+- TOO SLOW: under 5 rpm
+- STALLED: the load needs more torque than the source gives
+- HELD: a brake is applied
+
+## Main uses
+
+- Placed in the world.
+
+## Related
+
+[Steel machine frame](../materials/steel_frame.md), [Machine spindle](../materials/spindle.md), [Machined gear](../materials/steel_gear.md), [Coil winder](../tools/bench_winder.md)
+
+[All manufacturing](README.md)

@@ -253,3 +253,89 @@ func test_one_hour_of_factory_work() -> void:
 	check(absf(sim.rpm_of(w["engine"])) > 10.0, "it still runs")
 	check(more < 5.0, "memory grows by %.1f MB" % more)
 	near(_energy_gap(), 0.0, float(s.ledger["fuel"]) * 0.0001 + 100.0, "the energy book closes")
+
+
+# ---------------------------------------------------------------- the world kept for later checks
+
+const FIXTURE: String = "res://../docs/qa/fixture/qa_world.json"
+
+
+## Every machine and part there is, a crate with every item, and a factory at work. Built once and kept;
+## later versions have to open it. Delete the file to build it anew.
+func _build_qa_world() -> void:
+	_world(GameSession.create_new(42, GameSession.MODE_CREATIVE))
+	_clear_at(Vector3.ZERO)
+	_factory()
+	var n: int = 0
+	for kind: String in BuildingDB.kinds():
+		if BuildingDB.digs(kind) or kind in ["waterwheel", "tree_tap", "water_intake"]:
+			continue
+		var at: Vector2i = Vector2i(-40 + n % 14 * 6, 22 + n / 14 * 6)
+		n += 1
+		_clear_at(Vector3(at.x, 0, at.y))
+		for x in range(-2, 3):
+			for z in range(-2, 3):
+				bm.add_part("heavy_foundation", at + Vector2i(x, z), 0, 0, 8.0)
+		_put(kind, at.x, at.y)
+	n = 0
+	for kind: String in BuildingDB.STRUCTURES:
+		var at: Vector2i = Vector2i(-40 + n % 20 * 4, -60 + n / 20 * 6)
+		n += 1
+		_clear_at(Vector3(at.x, 0, at.y))
+		if BuildingDB.STRUCTURES[kind]["slot"] in ["beam", "roof"]:
+			bm.add_part("post", at, 0, 0, 8.0)
+		bm.add_part(kind, at, 0, 0, 8.0)
+	n = 0
+	var ids: PackedStringArray = ItemDB.ids()
+	for i in range(0, ids.size(), 12):
+		var c: Vector2i = Vector2i(-40 + n * 2, -30)
+		_clear_at(Vector3(c.x, 0, c.y))
+		bm.add_part("foundation", c, 0, 0, 8.0)
+		_put("crate", c.x, c.y)
+		n += 1
+		s.buildings[c]["items"] = {}
+		for id: String in ids.slice(i, i + 12):
+			s.buildings[c]["items"][id] = 5
+	_world(s, false) # patches, trees and the lake as nature made them
+	for kind: String in BuildingDB.kinds():
+		if BuildingDB.digs(kind) or kind in ["waterwheel", "tree_tap", "water_intake"]:
+			var spot: Array = _spot(kind)
+			if check(not spot.is_empty(), "a place for %s" % kind):
+				_put(kind, spot[0].x, spot[0].y, spot[1])
+	_run(5.0)
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(FIXTURE).get_base_dir())
+	check(SaveManager.save_game(s, FIXTURE)["ok"], "kept")
+
+
+## Felled for good, so that nothing grows through a machine when the world is opened.
+func _clear_at(at: Vector3) -> void:
+	cm.load_all_around(at)
+	for c: Vector2i in cm.chunks:
+		for id: String in cm.get_chunk(c).resources:
+			s.depleted[id] = 0
+		cm.get_chunk(c).resources.clear()
+
+
+func test_qa_world_opens_whole_and_works() -> void:
+	if not FileAccess.file_exists(FIXTURE):
+		_build_qa_world()
+	var r: Dictionary = SaveManager.load_game(FIXTURE)
+	if not check(r["ok"], "opens: %s" % r.get("error", "")):
+		return
+	_world(r["session"], false)
+	var kinds: Dictionary = {}
+	for b: Dictionary in s.buildings.values() + s.structures.values():
+		kinds[b["kind"]] = true
+	var pieces: Dictionary = _pieces()
+	for id: String in ItemDB.ids():
+		if BuildingDB.is_placeable(id):
+			check(kinds.has(id), "%s stands in it" % id)
+		check(int(pieces.get(id, 0)) >= 5, "%s lies in a crate" % id)
+	var before: int = pieces.values().reduce(func(a: int, b: int) -> int: return a + b, 0)
+	_run(20.0)
+	var mill: float = 0.0
+	for c: Vector2i in s.buildings:
+		if s.buildings[c]["kind"] == "crusher":
+			mill = maxf(mill, absf(sim.rpm_of(c)))
+	check(mill > 10.0, "its factory works: %.0f rpm" % mill)
+	check(before > 2000, "%d pieces" % before)

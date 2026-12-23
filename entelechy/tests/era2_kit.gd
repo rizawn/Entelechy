@@ -33,6 +33,13 @@ func gather(item: String, want: int) -> void:
 	await super(item, want)
 
 
+## Waste is worked up when there is some, never made for its own sake: sand, waste, sand would go round.
+func _way(id: String) -> String:
+	var ways: Array = RecipeDB.making(id).filter(func(x: String) -> bool:
+		return Quests.unlocked_recipe(s, x) and yard.has(RecipeDB.RECIPES[x]["at"]) and not (RecipeDB.RECIPES[x]["in"] as Dictionary).has("foundry_waste"))
+	return ways[0] if not ways.is_empty() else super(id) if id != "foundry_sand" else "foundry_sand"
+
+
 func make(id: String, n: int) -> bool:
 	if id == "filled_bucket":
 		await tidy(8)
@@ -88,6 +95,7 @@ func steam_up() -> void:
 
 
 func process(way: String, runs: int) -> void:
+	print("ERA2 . %s x%d at %d s, cast iron %d kept %s, steel %d, bag %d" % [way, runs, int(machine_seconds), have("cast_iron"), kept.get("cast_iron", 0), have("steel_ingot"), s.inventory.to_dict().size()])
 	var r: Dictionary = RecipeDB.RECIPES[way]
 	var cell: Vector2i = Vector2i.MAX
 	for part: String in r["in"]: # not burnt, and not into a crate, while the machine is made ready
@@ -118,7 +126,9 @@ func process(way: String, runs: int) -> void:
 		print("ERA2 stuck on %s: %s, boiler %s" % [way, say(cell), say(boil)])
 	if (e["out"] as Dictionary).is_empty():
 		print("ERA2 nothing made of %s: %s, in %s, water %.1f, bag %s" % [way, say(cell), e["in"], float(s.buildings[cell].get("water", 0.0)), s.inventory.to_dict()])
-	use(cell, 2)
+	for _i in 3: # a click on an empty tray would feed the next run
+		if not (e["out"] as Dictionary).is_empty():
+			use(cell)
 
 
 ## The machine on its place, with fuel or steam and water for that many runs.

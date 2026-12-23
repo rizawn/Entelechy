@@ -83,3 +83,27 @@ func _boiler(x: int, z: int) -> Vector2i:
 func _energy_gap() -> float:
 	var l: Dictionary = s.ledger
 	return float(l.get("fuel", 0.0)) - sim.plant.stocks()["energy"] - float(l.get("lost", 0.0)) - float(l.get("steam_used", 0.0)) - float(l.get("steam_lost", 0.0)) - float(l.get("fire_work", 0.0))
+
+
+## Cell and direction where a kind that needs water, a tree or a patch may stand.
+func _spot(kind: String) -> Array:
+	for z in range(-12, 13):
+		for x in range(-12, 13):
+			var near_: Array[Vector2i] = []
+			if kind == "tree_tap" or BuildingDB.digs(kind):
+				for r: Dictionary in cm.gen.chunk_resources(Vector2i(x, z)):
+					if r["kind"] == "latex_tree" if kind == "tree_tap" else Deposits.is_patch(r["kind"]):
+						for d in 25:
+							near_.append(BuildManager.cell_of(r["pos"]) + Vector2i(d % 5 - 2, d / 5 - 2))
+			else:
+				for n in 256: # every second cell of the chunk, only at the water line
+					var c: Vector2i = Vector2i(x, z) * 32 + Vector2i(n % 16, n / 16) * 2
+					if absf(cm.gen.cell_height(c) - WorldGen.WATER_Y) < 1.0:
+						near_.append(c)
+			if not near_.is_empty():
+				cm.load_all_around(Vector3(x * 32 + 16, 0, z * 32 + 16))
+			for c: Vector2i in near_:
+				for rot in 4:
+					if bm.check_place(kind, c, rot)["ok"]:
+						return [c, rot]
+	return []

@@ -1,0 +1,47 @@
+# Workshop lamp
+
+20 W of warm light.
+
+| | |
+|---|---|
+| Identifier | `electric_lamp` |
+| Era | Era 1.5, Steambridge |
+| Category | Electric |
+| Required research | Stage 12, Phase E: Pilot current |
+| Workstation | Workbench |
+| Stack in a bag slot | 200 |
+| Status | Available in current release |
+
+## Acquisition
+
+- Workbench: 1 [Copper wire](../materials/copper_wire.md), 1 [Ceramic insulator](../materials/ceramic_insulator.md), 1 [Terminal block](../materials/terminal_block.md), 1 [Copper plate](../materials/copper_plate.md) → 1 [Workshop lamp](../power/electric_lamp.md)
+
+## Machine
+
+| | |
+|---|---|
+| Dimensions | 1 by 1 cells (one cell is a metre) |
+| Foundation | none needed on level ground |
+| Input ports | cable terminal |
+| Output ports | as input, both ways |
+| Energy | none |
+| Buffer | none |
+| Replaced in place by | none |
+| Automation | part of a line |
+
+### What its panel says, and what to do
+
+- NO CURRENT
+- LIVE
+- OVERLOAD: the voltage drops for everyone
+- TWO SOURCES: only one dynamo may feed a group of cables
+
+## Main uses
+
+- Placed in the world.
+
+## Related
+
+[Copper wire](../materials/copper_wire.md), [Ceramic insulator](../materials/ceramic_insulator.md), [Terminal block](../materials/terminal_block.md), [Copper plate](../materials/copper_plate.md)
+
+[All power](README.md)
