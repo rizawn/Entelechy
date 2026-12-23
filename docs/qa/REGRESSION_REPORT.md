@@ -5,8 +5,8 @@ Last run of every suite before the release build. Written by `entelechy/tests/au
 | Suite | Passed | Failed |
 |---|---|---|
 | test_audit.gd | 8 | 0 |
-| test_audit_parts.gd | 8 | 0 |
-| test_audit_stress.gd | 7 | 0 |
+| test_audit_parts.gd | 10 | 0 |
+| test_audit_stress.gd | 8 | 0 |
 | test_audit_water.gd | 10 | 0 |
 | test_bench.gd | 5 | 0 |
 | test_build.gd | 11 | 0 |
@@ -29,4 +29,4 @@ Last run of every suite before the release build. Written by `entelechy/tests/au
 | test_streaming.gd | 8 | 0 |
 | test_view.gd | 10 | 0 |
 | test_world.gd | 9 | 0 |
-| **Sum** | **254** | **0** |
+| **Sum** | **257** | **0** |

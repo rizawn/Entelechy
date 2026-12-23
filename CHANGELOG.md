@@ -1,3 +1,21 @@
+# 0.4.0 | 2026-12-24
+- Era II, the Industrial Revolution: eight stages, 208 new definitions (62 machines and network parts, 40 construction parts, 106 materials, parts and tools), 506 recipes in all.
+- Ground: a hoe levels it, a shovel digs, soil fills up. A spirit level sets the height.
+- Concrete is cast on the spot: mark with the tape, set up formwork, lay rebar cages, pour by hand, bucket, wheelbarrow, belt or arm, smooth, wait 5 to 180 seconds by volume, strip. The formwork comes back.
+- Four load classes. Blast furnace, industrial boiler, engine and turbine need a heavy foundation.
+- Patches of limestone, gravel, tin, silica sand and fireclay, also in older worlds where the player has not been.
+- Cement, coke, cast iron, steel, bronze, a foundry with sand moulds, a rolling mill.
+- Industrial boiler (14 400 W), steam mains, accumulator, condenser and radiators that give the water back, heat exchanger, steam pump.
+- Industrial engine (2400 W), turbine (4500 W), dynamo (2400 W), motors, reinforced cable, poles, panel, breaker.
+- Lathe, mill, drill press, press, saw, winding and fastener machines, industrial assembler.
+- Steam drill, industrial drill, quarry machine; belts twice as fast; an arm for three pieces; steel crate and silo.
+- Halls of steel, corrugated sheet and glass. Roads that make you faster.
+- A newer part placed on an older one of its kind replaces it. The view of lines can show shafts, water, steam or current alone. Works page with a history, Factory page with the plant's faults, a forecast how long a patch lasts.
+- Laptop preset.
+- Saves: format 5. Worlds of all earlier versions are converted and the original file is kept. 0.3.6 cannot open worlds saved by 0.4.0.
+- Fixed: drain valves hardly drained; water meters always showed nothing; fires and steam machines were blamed for "no speed"; a working condenser said "wrong port"; arms and belts never lit a furnace whose fuel is also its material; a pale block inside the ore crusher and on refined ingots.
+- Put off: railway.
+
 # 0.3.6.1 | 2026-12-24
 - Recipe book: the pictures and the description beside them scroll on their own, each with its own scroll bar.
 - Fixed: the pages of charcoal, bricks, crucible, insulator and the refined metals did not show how they are fired. The planner failed on goods made from them.

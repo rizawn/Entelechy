@@ -12,7 +12,7 @@ func _initialize() -> void:
 		"Written by `entelechy/tests/catalog.gd` from the game's registries. Do not edit by hand.", "",
 		"%d items in all: %d materials, parts and tools, %d machines, %d construction pieces. %d recipes: %d by hand or at the workbench, %d in machines." % [
 			ids.size(), ItemDB.ITEMS.size(), BuildingDB.INFO.size(), BuildingDB.STRUCTURES.size(), RecipeDB.RECIPES.size(), by_hand, RecipeDB.RECIPES.size() - by_hand],
-		"", "Stage: when it opens in a survival world. Stages 1 to 7 are Era I, 8 to 13 are the phases A to F of Era 1.5."]
+		"", "Stage: when it opens in a survival world. Stages 1 to 7 are Era I, 8 to 13 are the phases A to F of Era 1.5, 14 to 21 are Era II."]
 	for g: String in ItemDB.GROUPS:
 		if g in ["machine", "structure"]:
 			continue
@@ -24,7 +24,7 @@ func _initialize() -> void:
 		var r: Dictionary = RecipeDB.RECIPES[id]
 		if not RecipeDB.by_hand(id):
 			t.append("| %s | %s | %s | %s |" % [BuildingDB.display_name(r["at"]), ItemDB.cost_text(r["out"]),
-				ItemDB.cost_text(r["in"]) if not (r["in"] as Dictionary).is_empty() else "the ground (%s)" % r["vein"], "%d kJ of fire" % int(r["heat"] / 1000.0) if r.has("heat") else "steam, 400 W" if r["at"] == "steam_assembler" else "%s N·m, %d turns of the shaft" % [r["load"], RecipeDB.work(id) * int(RecipeDB.REVS)]])
+				ItemDB.cost_text(r["in"]) if not (r["in"] as Dictionary).is_empty() else "the ground (%s)" % r["vein"], "%d kJ of fire" % int(r["heat"] / 1000.0) if r.has("heat") else "steam, 400 W" if r["at"] == "steam_assembler" else "cast on the spot, 5 to 180 s of curing" if not r.has("load") else "%s N·m, %d turns of the shaft" % [r["load"], RecipeDB.work(id) * int(RecipeDB.REVS)]])
 	var f: FileAccess = FileAccess.open(ProjectSettings.globalize_path("res://").path_join(OUT), FileAccess.WRITE)
 	f.store_string("\n".join(t) + "\n")
 	f.close()

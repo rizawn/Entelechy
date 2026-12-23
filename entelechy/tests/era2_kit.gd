@@ -50,6 +50,12 @@ func make(id: String, n: int) -> bool:
 	return await super(id, n)
 
 
+## With something in the hand a click on a crate would build or pour instead of opening it.
+func stock(cell: Vector2i, id: String, n: int) -> int:
+	hand("")
+	return super(cell, id, n)
+
+
 func is_big(kind: String) -> bool:
 	return EraTwo.MACHINES.has(kind) and BuildingDB.is_station(kind)
 

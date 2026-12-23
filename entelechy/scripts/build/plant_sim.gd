@@ -186,7 +186,7 @@ func misfit(c: Vector2i) -> String:
 		for side: Array in BuildingDB.pipe_sides(c, session.buildings[c], medium):
 			var at: Vector2i = side[0] + BuildingDB.DIRS[side[1]]
 			var n: Vector2i = session.covers.get(at, at)
-			if session.buildings.has(n) and not BuildingDB.pipe_sides(n, session.buildings[n], medium).has([at, (int(side[1]) + 2) % 4]):
+			if session.buildings.has(n) and not heat.serves(c, n) and not BuildingDB.pipe_sides(n, session.buildings[n], medium).has([at, (int(side[1]) + 2) % 4]):
 				for other: String in LINES:
 					if other != medium and BuildingDB.pipe_sides(n, session.buildings[n], other).has([at, (int(side[1]) + 2) % 4]):
 						return "%s next to it carries %s, this port carries %s" % [BuildingDB.display_name(session.buildings[n]["kind"]), other, medium]

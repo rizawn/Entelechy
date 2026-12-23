@@ -135,6 +135,33 @@ func test_ore_to_steel_plate() -> void:
 	check(int(bag.get("steel_plate", 0)) >= 1, "steel plate at the end: %s" % bag)
 
 
+## Concentrate, coke and limestone in a crate, steel in another: steam arms do all of the carrying and stoking.
+func test_metal_line_works_by_itself() -> void:
+	for x in range(-1, 13):
+		for z in range(-4, 6):
+			bm.add_part("heavy_foundation", Vector2i(x, z), 0, 0, 8.0)
+	var ore: Vector2i = _put("steel_crate", 0, 0)
+	s.buildings[ore]["items"] = {"iron_concentrate": 24, "coke": 40, "crushed_limestone": 6}
+	var blast: Vector2i = _put("blast_furnace", 4, 0)
+	Processing.set_recipe(s, blast, "cast_iron")
+	var steel: Vector2i = _put("steel_furnace", 8, 0)
+	Processing.set_recipe(s, steel, "steel_ingot")
+	var side: Vector2i = _put("steel_crate", 8, -3)
+	s.buildings[side]["items"] = {"coke": 20, "crushed_limestone": 8}
+	var slag: Vector2i = _put("steel_crate", 4, 4)
+	var last: Vector2i = _put("steel_crate", 11, 0)
+	for a: Array in [[2, 0, 2, 2, -1, 1], [6, 0, 2, 6, -1, 1], [4, 3, 3, 3, 3, 0], [8, -1, 3, 7, -1, 0], [10, 0, 2, 10, -1, 1]]: # arm, its boiler
+		_put("steam_inserter", a[0], a[1], a[2])
+		var b: Dictionary = s.buildings[_put("boiler", a[3], a[4], a[5])]
+		b.merge({"water": 20.0, "heat": 240000.0}, true)
+		Logistics.stoke(b, "coal", 10)
+	s.buildings[Vector2i(4, 3)]["filter"] = "slag"
+	_run(900.0)
+	var got: Dictionary = Logistics.crate_items(s.buildings[last])
+	print("  AUDIT metal line, 15 minutes: %s at the end, %s beside the blast furnace, left %s; blast %s, steel %s" % [got, Logistics.crate_items(s.buildings[slag]), Logistics.crate_items(s.buildings[ore]), sim.diagnose(blast), sim.diagnose(steel)])
+	eq(int(got.get("steel_ingot", 0)), 24, "all of the iron became steel")
+
+
 func test_fires_only_burn_what_they_may() -> void:
 	_pad("blast_furnace", Vector2i.ZERO)
 	var c: Vector2i = _put("blast_furnace", 0, 0)

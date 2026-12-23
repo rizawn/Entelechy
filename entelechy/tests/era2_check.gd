@@ -262,6 +262,9 @@ func _phase_6() -> void:
 
 # ------------------------------------------------------------------ 7: mining and transport
 
+## Cells of the limestone works apart from the quarry machine, which stands on 0,0 and -1,0.
+const QUARRY: Array[Vector2i] = [Vector2i(-6, 0), Vector2i(-5, 0), Vector2i(-4, 0), Vector2i(-3, 0), Vector2i(-2, 0), Vector2i(-2, -1), Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1),
+	Vector2i(2, -1), Vector2i(3, -1), Vector2i(4, -1), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0), Vector2i(4, 0), Vector2i(3, 1), Vector2i(4, 1), Vector2i(4, 2), Vector2i(4, 4), Vector2i(4, 5), Vector2i(3, 4)]
 var turn_: int = 0 # quarter turns of the field works
 
 
@@ -274,8 +277,8 @@ func field(x: int, z: int) -> Vector2i:
 	return site + Vector2i(x, z)
 
 
-## Puts the site on a spot of a patch where the drill and everything after it finds room.
-func find_field(vein: String, drill: String, from: Vector2i, to: Vector2i) -> bool:
+## Puts the site beside a patch where the drill reaches it and each of these cells of the works has room.
+func find_field(vein: String, drill: String, cells: Array[Vector2i]) -> bool:
 	var here: Vector2i = WorldGen.chunk_of(w.rig.fp_pos)
 	for ring in 40:
 		for z in range(-ring, ring + 1):
@@ -283,20 +286,69 @@ func find_field(vein: String, drill: String, from: Vector2i, to: Vector2i) -> bo
 				var c: Vector2i = here + Vector2i(x, z)
 				if maxi(absi(x), absi(z)) != ring or not (Deposits.kind_of(w.gen, c) == vein or Deposits.kind_2_of(w.gen, c) == vein):
 					continue
-				await go(Vector3(c.x * 32 + 16, 0, c.y * 32 + 16))
 				for r: Dictionary in w.gen.chunk_resources(c):
 					if r["kind"] != vein or int(s.depleted.get(r["id"], 90)) < 80:
 						continue
-					site = Vector2i(floori(r["pos"].x), floori(r["pos"].z))
-					for k in 4:
-						turn_ = k
-						var ok: bool = w.build.where.machine(drill, site, k, true)["ok"]
-						for fz in range(from.y, to.y + 1):
-							for fx in range(from.x, to.x + 1):
-								ok = ok and (Vector2i(fx, fz) in [Vector2i.ZERO, Vector2i(-1, 0)] or w.build.where.machine("load", field(fx, fz), 0, true)["ok"])
-						if ok:
+					for k in 100:
+						turn_ = k % 4
+						site = Vector2i(floori(r["pos"].x) + (k / 4) % 5 - 2, floori(r["pos"].z) + k / 20 - 2)
+						if ([Vector2i.ZERO] + cells).any(func(f: Vector2i) -> bool: return w.gen.cell_relief(field(f.x, f.y)) > BuildParts.MAX_RELIEF):
+							continue
+						await go(r["pos"])
+						if not _clear(cells) or not await _even([Vector2i.ZERO] + cells):
+							continue
+						if w.build.where.vein_id(site, [vein]) == r["id"] and w.build.where.machine(drill, site, turn_, true)["ok"] \
+								and cells.all(func(f: Vector2i) -> bool: return w.build.where.machine("load", field(f.x, f.y), 0, true)["ok"]):
 							return true
 	return check("field.%s" % vein, false, "no spot with room")
+
+
+## Fells the trees and breaks the rocks in the way of the works. False when a piece of a patch is in the way.
+func _clear(cells: Array[Vector2i]) -> bool:
+	var ways: Array = []
+	for id: String in w.chunks.chunks.values().reduce(func(all: Array, ch: Chunk) -> Array: return all + ch.resources.keys(), []):
+		var r: Dictionary = w.chunks.get_resource(id)
+		var reach: float = float(ItemDB.RESOURCES[r["kind"]]["block_radius"]) * float(r["scale"]) + 0.5
+		if cells.any(func(f: Vector2i) -> bool: return Vector2(field(f.x, f.y).x + 0.5, field(f.x, f.y).y + 0.5).distance_to(Vector2(r["pos"].x, r["pos"].z)) < reach):
+			if Deposits.is_patch(r["kind"]) or r["kind"] == "latex_tree":
+				return false
+			ways.append(id)
+	for id: String in ways:
+		while not w.chunks.get_resource(id).is_empty():
+			w.interaction._gather_cd = 0.0
+			w.interaction.hover = {"type": "resource", "id": id, "kind": w.chunks.get_resource(id)["kind"]}
+			w.interaction.primary_press()
+			hits += 1
+	return true
+
+
+## Sets the spirit level in the middle of the works and hoes every cell to it.
+func _even(cells: Array) -> bool:
+	var y: float = w.gen.cell_height(site)
+	for f: Vector2i in cells:
+		var c: Vector2i = field(f.x, f.y)
+		if absf(w.gen.cell_height(c) - y) > GroundUse.FAR * 0.6 or y < w.gen.water_level() + 0.5:
+			return false
+	await make("spirit_level", 1)
+	await make("iron_hoe", 1)
+	for f: Vector2i in cells:
+		var c: Vector2i = field(f.x, f.y)
+		if f == cells[0]:
+			await go(w.build.model_position(c))
+			hand("spirit_level")
+			w.interaction._gather_cd = 0.0
+			aim(c)
+			w.interaction.primary_press()
+			hand("iron_hoe")
+		if w.gen.cell_relief(c) < 0.005 and absf(w.gen.cell_height(c) - y) < 0.005:
+			continue
+		await go(w.build.model_position(c))
+		w.interaction._gather_cd = 0.0
+		aim(c)
+		w.interaction.primary_press()
+		if absf(w.gen.cell_height(c) - y) > 0.01:
+			return false
+	return true
 
 
 func set_up(kind: String, x: int, z: int, rot: int = 0) -> Vector2i:
@@ -309,7 +361,9 @@ func set_up(kind: String, x: int, z: int, rot: int = 0) -> Vector2i:
 
 
 func fire_up(b: Vector2i, buckets: int, coal: int) -> void:
-	await pour(b, buckets)
+	for _i in buckets:
+		if float(s.buildings[b].get("water", 0.0)) + 10.0 <= float(BuildingDB.INFO[s.buildings[b]["kind"]]["litres"]):
+			await pour(b, 1)
 	await gather("coal", coal)
 	await go(w.build.model_position(b))
 	give(b, "coal", ceili(coal / 5.0))
@@ -324,9 +378,9 @@ func _phase_7() -> void:
 		await make(k, 1)
 	await make("fast_conveyor", 4)
 	# Limestone: quarry, belt, crusher, crate, arm, crate. One engine turns all of it.
-	if not await find_field("limestone", "quarry_machine", Vector2i(-6, -1), Vector2i(5, 6)):
+	if not await find_field("limestone", "quarry_machine", QUARRY):
 		return
-	var a: Vector2i = field(4, 0) - site
+	var a: Vector2i = field(3, 0) - site
 	var b: Vector2i = field(4, 1) - site
 	await cast("concrete_foundation", mini(a.x, b.x), mini(a.y, b.y), maxi(a.x, b.x), maxi(a.y, b.y))
 	var fire: Vector2i = await set_up("boiler", -6, 0)
@@ -339,7 +393,7 @@ func _phase_7() -> void:
 	await set_up("junction", 3, -1)
 	await set_up("junction", 4, -1)
 	var quarry: Vector2i = await set_up("quarry_machine", 0, 0)
-	for x in [1, 2, 3]:
+	for x in [1, 2]:
 		await set_up("fast_conveyor", x, 0)
 	var mill: Vector2i = await set_up("ore_crusher", 4, 0, 1)
 	recipe(mill, "crush_limestone_fast")
@@ -349,7 +403,7 @@ func _phase_7() -> void:
 	var small: Vector2i = await set_up("boiler", 3, 4)
 	await fire_up(small, 2, 10)
 	await fire_up(fire, 2, 20)
-	await machines(60.0)
+	await machines(240.0)
 	await view(field(1, 1), 11.0, 30, 35, "7_quarry")
 	print("ERA2 quarry %s, crusher %s, engine %.0f rpm, arm %s" % [say(quarry), say(mill), absf(w.sim.rpm_of(engine)), say(arm)])
 	var t: float = 0.0
@@ -362,7 +416,7 @@ func _phase_7() -> void:
 	print("ERA2 field works after %.0f s: %d in the first crate, %d in the second, quarry %s, mill %s, %d stored in all" % [t, Logistics.crate_total(s.buildings[first]), moved, say(quarry), say(mill), int(s.stats.get("stored_auto", 0))])
 	check("line.mine_to_crate", moved > 300, moved)
 	# Iron with steam alone.
-	if not await find_field("iron_ore", "steam_drill", Vector2i(-1, 0), Vector2i(1, 0)):
+	if not await find_field("iron_ore", "steam_drill", [Vector2i(-1, 0), Vector2i(1, 0)]):
 		return
 	var drill: Vector2i = await set_up("steam_drill", 0, 0)
 	var b2: Vector2i = await set_up("boiler", -1, 0)

@@ -13,6 +13,9 @@ Defects of the game found while building and auditing 0.4.0, and the ones the au
 | D-007 | Recipe page, scrolling | P3 | closed in 0.3.6.1 |
 | D-008 | Belts that end against a pipe or funnel | P2 | closed in 0.3.6 |
 | D-009 | Closed world stays in memory | P2 | closed in 0.3.6 |
+| D-011 | Ore crusher, refined copper, refined iron: models | P3 | closed |
+| D-012 | Condenser: text in the inspector | P2 | closed |
+| D-013 | Blast furnace fed by arms or belts | P1 | closed |
 | D-010 | Goal "products put into crates" | P3 | open, accepted |
 
 ## D-001 Drain valve hardly drains
@@ -62,6 +65,26 @@ Defects of the game found while building and auditing 0.4.0, and the ones the au
 ## D-010 Crate to crate counts again
 - **Reproduce:** let an arm move goods from one crate to another. **Actual:** the goal counts them a second time.
 - **Why it stays:** no item is gained and no recipe opens early that could not be reached by the same line; telling "made" from "moved" would need a mark on every single piece.
+
+## D-011 White block inside three models
+- **Reproduce:** 1000 machines in `bench.gd -- era2`; the log warns of a surface without a material. In the game: a pale plate in the middle of the ore crusher, pale flicker on the ingots.
+- **Cause:** a helper shape in the model sheet had no underscore before its name and was baked along with the model. The two ingots have carried this since 0.3.6.
+- **Changed:** `visuals/source/era2_machines.forma`, `visuals/source/items.forma`, three models and icons baked again.
+- **Retest:** `test_audit_parts :: test_every_model_surface_has_a_known_material`, new, over every model. **Regression:** `visual_check`. Pass.
+
+## D-012 A working condenser says "wrong port"
+- **Reproduce:** industrial engine, condenser beside it as its page says, look at the condenser. Seen in the survival play, stage 18.
+- **Expected:** how much water it wins back. **Actual:** "WRONG PORT: Industrial steam engine next to it carries steam, this port carries water", while water came back.
+- **Cause:** the condenser has water ports on all sides; the check for ports of different kinds did not know that an engine belongs there.
+- **Changed:** `entelechy/scripts/build/plant_sim.gd`, `waste_heat.gd`. A steam pipe against a water port is still reported.
+- **Retest:** `test_era2_heat :: test_condenser_wins_water_back`, with a new check. **Regression:** `test_steam` (wrong ports), `test_audit_water`. Pass.
+
+## D-013 A blast furnace cannot be fed without hands
+- **Reproduce:** crate with iron concentrate, coke and limestone, steam arm, blast furnace.
+- **Expected:** cast iron. **Actual:** "NO FUEL: click it with coke or charcoal" for ever, while coke lay in the crate. Automated steel was impossible. Found when step 31 of the acceptance scenario had no test of its own.
+- **Cause:** coke is material and fuel there. The check for a place (`accepts`) stopped at "the tray is full" and never offered the piece to the fire, although `give` would have put it there.
+- **Changed:** `entelechy/scripts/build/logistics.gd`. A full tray no longer refuses for the fire, and a cold fire comes before the tray.
+- **Retest:** `test_era2_recipes :: test_metal_line_works_by_itself`, new: 24 concentrate become 24 steel ingots, 20 slag beside them, nothing carried by hand. **Regression:** every suite. Pass.
 
 ## Faults of test scripts, corrected
 Hammer put into a crate before use; a fuel that was also an ingredient burnt; the sand of the foundry made from its own waste without end; a click too many that fed the next run; dictionaries compared by their order; a hose expected to lift water to a pump. In each case the game was right and the script was changed, never a limit of the game.

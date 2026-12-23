@@ -4,7 +4,7 @@ Era II is data in the registries of the older eras plus a few new parts of the s
 
 | Part | File | Job |
 |---|---|---|
-| Laws | `core/src/plant.c`, `core/src/network.c` | boiler, fire, flow, current, engines with a governor. C17 |
+| Laws | `core/src/plant.c`, `core/src/network.c` | boiler, fire, flow, current, sources of power by torque and speed. C17 |
 | Bridge | `native/src/mechanical_bridge.cpp` | calls of the core from GDScript |
 | Machines, parts, stages | `scripts/core/era_two.gd` | merged into `BuildingDB` and `Quests` |
 | Items, tools, patches | `scripts/core/era_two_items.gd` | merged into `ItemDB` |

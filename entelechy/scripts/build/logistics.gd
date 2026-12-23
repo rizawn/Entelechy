@@ -209,8 +209,8 @@ func accepts(cell: Vector2i, id: String, from: Vector2i, now: bool, seen: Dictio
 		return crate_room(b, id) > 0 or not now
 	if BuildingDB.is_station(b["kind"]):
 		var e: Dictionary = session.crusher_entry(cell)
-		if Processing.takes(e, id):
-			return not now or int(e["in"].get(id, 0)) < BuildingDB.FEED_MAX
+		if Processing.takes(e, id) and (not now or int(e["in"].get(id, 0)) < BuildingDB.FEED_MAX):
+			return true # a full tray is no refusal: coke may still go into the fire
 	if BuildingDB.INFO[b["kind"]].has("fire") and burns(b["kind"], id):
 		return not now or fuel_count(b) < BuildingDB.FUEL_MAX
 	if not BuildingDB.MOVERS.has(b["kind"]): # a pipe or shaft in the way is an open end as well
@@ -237,6 +237,8 @@ func give(cell: Vector2i, id: String, from: Vector2i) -> bool:
 		if ItemDB.group(id) != "raw":
 			session.count_stat("stored_auto", 1)
 		return true
+	if BuildingDB.INFO[b["kind"]].has("fire") and fuel_count(b) == 0 and stoke(b, id, 1) == 1:
+		return true # a cold fire comes before the tray of what is fuel and material in one
 	if BuildingDB.is_station(b["kind"]):
 		if Processing.put(session.crusher_entry(cell), id, 1, BuildingDB.FEED_MAX) == 1:
 			return true

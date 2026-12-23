@@ -8,7 +8,11 @@ Windows build. The Godot project is entelechy/. Evidence is in docs/reports, pla
 3. From the repository root, with the Godot console:
    - `--headless --path entelechy --import`
    - `--headless --path entelechy -s res://tests/run_tests.gd`, then the same with `visual_check.gd`
-   - `--headless --path entelechy --export-release "Windows Desktop" ../builds/windows/v0.3.6.1/Entelechy.exe` (create the folder first)
+   - `--headless --path entelechy --export-release "Windows Desktop" ../builds/windows/v0.4.0/Entelechy.exe` (create the folder first)
+
+## 0.4.0 | 2026-12-24
+Era II, the Industrial Revolution. See docs/releases/v0.4.0.md, docs/gitbook, docs/engineering/ERA_II_ARCHITECTURE.md, docs/reports/V040_RELEASE_REPORT.md, docs/qa/FINAL_QA_CERTIFICATION.md.
+Extra checks: `era2_check.gd -- <folder> <first> <last phase>` after `bridge_check.gd` (survival, real window, 1 to 9), `gitbook.gd` (headless, writes the reference pages and catalogues), `audit_report.gd` (headless, writes docs/qa from the results of the test runs), `bench.gd -- era2`.
 
 ## 0.3.6 | 2026-12-23
 Era 1.5 Steambridge: patches in the ground, water, fire, steam, a little current, handwork at the bench, inserters and a steam assembler, plans, upper floors for machines. See docs/releases/v0.3.6.md, docs/architecture/STEAMBRIDGE.md, docs/reports/V036_REPORT.md.

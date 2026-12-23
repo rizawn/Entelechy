@@ -11,3 +11,9 @@
 7. **Bronze:** copper with a quarter of tin, for bearings and fittings.
 
 Slag is not waste: crush it to gravel for concrete.
+
+## Steel without carrying
+
+A steel crate with iron concentrate, coke and crushed limestone, a steam inserter, the blast furnace, a second inserter, the steel furnace, a third inserter and a crate at the end. Give the steel furnace a second crate with coke and limestone from the side. The inserters light the fires themselves and keep them going. Let one inserter with its filter on slag empty the blast furnace to the side, or its tray fills up and it stops.
+
+Measured: 24 concentrate became 24 steel ingots within 15 minutes.

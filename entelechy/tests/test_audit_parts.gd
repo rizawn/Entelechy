@@ -254,3 +254,17 @@ func test_wheel_intake_and_tap_at_their_own_places() -> void:
 		if not spot.is_empty():
 			_put(kind, spot[0].x, spot[0].y, spot[1])
 			_there_and_back(spot[0])
+
+
+## A helper shape that slips out of a model sheet shows as a white block in the game.
+func test_every_model_surface_has_a_known_material() -> void:
+	for dir: String in ["res://visuals/models/", "res://visuals/models/items/"]:
+		for f: String in ResourceLoader.list_directory(dir):
+			if not f.ends_with(".glb"):
+				continue
+			var model: Node = (load(dir + f) as PackedScene).instantiate()
+			for mi: MeshInstance3D in model.find_children("*", "MeshInstance3D", true, false):
+				for i in mi.mesh.get_surface_count():
+					var m: Material = mi.mesh.surface_get_material(i)
+					check(m != null and m.resource_name != "" and ResourceLoader.exists("res://visuals/materials/%s.tres" % m.resource_name), "%s, %s: material '%s'" % [f, mi.name, "" if m == null else m.resource_name])
+			model.free()

@@ -242,14 +242,14 @@ dots = [box(0.02,0.02,0.002) | move(-0.08+0.05*(i%4),-0.052+0.104*int(i/4),0.063
 
 %% ingot
 _i = loft([(0.0,[(-0.12,-0.05),(0.12,-0.05),(0.12,0.05),(-0.12,0.05)]),(0.055,[(-0.10,-0.035),(0.10,-0.035),(0.10,0.035),(-0.10,0.035)])])
-ingots_ = _i | move(0,-0.055,0) | add(_i | move(0,0.055,0)) | add(_i | rot(0,0,80) | move(0,0,0.056))
+_ingots = _i | move(0,-0.055,0) | add(_i | move(0,0.055,0)) | add(_i | rot(0,0,80) | move(0,0,0.056))
 == refined_copper
 %ingot
-ingots = ingots_ !copper Static
+ingots = _ingots !copper Static
 
 == refined_iron
 %ingot
-ingots = ingots_ !iron_cast Static
+ingots = _ingots !iron_cast Static
 
 == iron_plate
 %strip

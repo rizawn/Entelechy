@@ -131,6 +131,7 @@ func test_condenser_wins_water_back() -> void:
 	check(back <= used + 0.001, "never more than the steam that was used")
 	near(sim.plant.stocks()["water"], water0 - boiled + back, 0.01, "water book")
 	near(float(s.buildings[cond]["water"]), back, 0.01, "it stands in the condenser")
+	check(not sim.diagnose(cond).begins_with("WRONG"), "an engine beside it is no wrong port: " + sim.diagnose(cond))
 	near(_energy_gap(), 0.0, 300.0, "energy book")
 	check(float(s.buildings[boiler]["water"]) < 120.0, "the boiler used water")
 

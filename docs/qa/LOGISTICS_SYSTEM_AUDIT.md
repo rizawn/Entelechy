@@ -9,4 +9,5 @@
 | Bulk inserter moves three and keeps them | `test_bulk_inserter_moves_three_and_keeps_them` | PASS |
 | Silo one kind, crates by size | `test_silo_holds_one_item`, `test_every_store_holds_what_it_says` | PASS |
 | Pieces counted after each of 2800 random steps | none lost, none made | PASS |
+| Concentrate to steel with arms alone, fires included | 24 of 24 ingots in 15 minutes, `test_metal_line_works_by_itself` (D-013) | PASS |
 | Railway | not in this version | DEFERRED |

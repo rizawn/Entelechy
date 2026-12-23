@@ -58,9 +58,9 @@ func cooling_of(c: Vector2i) -> float:
 	return _cooling.get(c, 0.0)
 
 
-## Has an engine beside it to take exhaust from.
-func serves(c: Vector2i) -> bool:
-	return _condensers.values().any(func(list: Array) -> bool: return list.has(c))
+## Has an engine, or this one, beside it to take exhaust from.
+func serves(c: Vector2i, engine: Variant = null) -> bool:
+	return _condensers.keys().any(func(e: Vector2i) -> bool: return (engine == null or e == engine) and (_condensers[e] as Array).has(c))
 
 
 ## An engine used `joules` of steam for `work`: its condensers win the water back, never more of it than

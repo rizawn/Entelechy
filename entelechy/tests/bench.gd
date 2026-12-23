@@ -3,6 +3,7 @@ extends SceneTree
 ##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- world [preset]
 ##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- industry [preset]
 ##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- steam [preset] [soak seconds]
+##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- era2 [preset]
 ## Untyped on purpose: the "world" part also runs against the released v0.2.0 sources.
 
 const SHOP = ["crank", "shaft", "gears", "shaft", "crusher"]
@@ -32,6 +33,8 @@ func _run():
 		await _world()
 	elif args[0] == "steam":
 		await _steam(int(args[2]) if args.size() > 2 else 0)
+	elif args[0] == "era2":
+		await _era2()
 	else:
 		await _industry()
 	quit()
@@ -184,3 +187,56 @@ func _steam(soak):
 		while Time.get_ticks_msec() - t0 < 60000:
 			await process_frame
 		await _measure("soak %d s" % (i + 60), "| nodes %d objects %d" % [Performance.get_monitor(Performance.OBJECT_NODE_COUNT), Performance.get_monitor(Performance.OBJECT_COUNT)])
+
+
+## Works of twenty Era II pieces: industrial boiler, main, engine, dynamo, ore crusher, fast belts, steel
+## crate, panel, motors with loads. Then the largest site of concrete and a house of four storeys.
+func _era2():
+	await _look(false, Vector3(10, 0, 10), 35, 50, 45.0)
+	var s = w.session
+	var line = [["industrial_boiler", 1, 0, 0], ["steam_main", 2, 0, 0], ["industrial_engine", 5, 0, 0], ["junction", 6, 0, 0], ["junction", 7, 0, 0], ["industrial_dynamo", 8, 0, 0],
+		["ore_crusher", 6, 1, 1], ["steel_shaft", 7, 1, 1], ["steel_shaft", 7, 2, 1], ["fast_conveyor", 6, 3, 0], ["fast_conveyor", 7, 3, 0], ["fast_conveyor", 8, 3, 0], ["steel_crate", 9, 3, 0],
+		["distribution_panel", 10, 0, 0], ["industrial_motor", 10, 1, 0], ["load", 11, 1, 0], ["industrial_motor", 10, 2, 0], ["load", 11, 2, 0], ["industrial_motor", 10, 3, 0], ["load", 11, 3, 0]]
+	w.sim.set_physics_process(false)
+	var works = 0
+	for target in [5, 25, 50]:
+		while works < target:
+			var o = Vector2i((works % 5) * 13 - 25, (works / 5) * 5 - 15)
+			for p in line:
+				s.buildings[o + Vector2i(p[1], p[2])] = {"kind": p[0], "rot": p[3]}
+			s.buildings[o + Vector2i(1, 0)].merge({"water": 120.0, "heat": 1440000.0, "steam": 360000.0}, true)
+			Logistics.stoke(s.buildings[o + Vector2i(1, 0)], "coal", 20)
+			Processing.set_recipe(s, o + Vector2i(6, 1), "crush_limestone_fast")
+			s.crusher_entry(o + Vector2i(6, 1))["in"] = {"limestone": 9999}
+			for l in [[10, 0, 8, 0], [10, 1, 10, 0], [10, 2, 10, 1], [10, 3, 10, 2]]:
+				s.buildings[o + Vector2i(l[0], l[1])]["links"] = [{"to": o + Vector2i(l[2], l[3]), "item": "reinforced_cable", "n": 1, "fill": 0.0}]
+			works += 1
+			for p in line:
+				w.build._spawn(o + Vector2i(p[1], p[2]))
+		s.index_covers()
+		w.build.buildings_changed.emit()
+		w.sim.refresh()
+		var t = Time.get_ticks_usec()
+		for i in 600:
+			w.sim.advance(1.0 / 60.0)
+		var tick = (Time.get_ticks_usec() - t) / 600000.0
+		w.sim.set_physics_process(true)
+		var o0 = Vector2i(-25, -15)
+		await _measure("era 2, %d machines" % (works * 20), "| whole tick %.3f ms, engine %.0f rpm, motor %.0f rpm, %d in the first crate" % [tick, w.sim.rpm_of(o0 + Vector2i(5, 0)), w.sim.rpm_of(o0 + Vector2i(10, 1)), Logistics.crate_total(s.buildings[o0 + Vector2i(9, 3)])])
+		w.sim.set_physics_process(false)
+	w.sim.set_physics_process(true)
+	var a = Vector2i(90, 90)
+	await _look(false, Vector3(100, 0, 100), 35, 45, 35.0)
+	var plan = Concrete.outline(w.build, "concrete_foundation", a, a + Vector2i(19, 19), 0, 0)
+	var key = Concrete.mark(s, "concrete_foundation", plan, 0)
+	Concrete.set_formwork(s.sites[key])
+	Concrete.pour(s.sites[key], 700)
+	await _measure("site of %d cells" % plan["cells"].size(), "| %s %s" % [plan["ok"], plan["reason"]])
+	for level in 4:
+		for x in 12:
+			for z in 12:
+				w.build.add_part("concrete_floor" if level > 0 else "reinforced_foundation", Vector2i(130 + x, 90 + z), 0, level, w.build.base_y(Vector2i(130, 90)))
+				if x % 3 == 0 and z % 3 == 0:
+					w.build.add_part("reinforced_column", Vector2i(130 + x, 90 + z), 0, level, w.build.base_y(Vector2i(130, 90)))
+	await _look(false, Vector3(136, 0, 96), 35, 30, 30.0)
+	await _measure("four storeys", "| %d parts" % s.structures.size())
