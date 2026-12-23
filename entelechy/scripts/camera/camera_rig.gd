@@ -55,6 +55,8 @@ var speed: float = 0.0 # smoothed walking speed, m/s
 var bob_phase: float = 0.0 # radians, one step every PI
 ## Feet position (Vector3) the player walks to and leans in at while working a machine, or null.
 var work_spot: Variant = null
+## Close look (Transform3D) at a workbench, or null. The player keeps standing where they stood.
+var bench_view: Variant = null
 signal stepped
 signal landed
 signal splashed(into: bool)
@@ -71,6 +73,8 @@ var _air: float = 0.0 # height above the ground while jumping
 var _fall: float = 0.0
 var _eye: float = EYE_HEIGHT
 var _dip: float = 0.0
+var _lean: float = 0.0 # 0 own eyes .. 1 bench_view
+var _last_bench: Transform3D = Transform3D.IDENTITY
 
 
 func _init() -> void:
@@ -280,6 +284,9 @@ func update_rig(delta: float, move: Vector2, sprint: bool = false, rotate_input:
 		focus += (_forward() * move.y + _right() * move.x) * pan * delta
 		distance = lerpf(distance, _target_distance, 1.0 - exp(-10.0 * delta))
 		_snap_focus()
+	if bench_view != null:
+		_last_bench = bench_view
+	_lean = move_toward(_lean, 1.0 if bench_view != null else 0.0, delta / SWITCH_TIME if Settings.camera_motion else 1.0)
 	_apply_transform()
 
 
@@ -378,13 +385,13 @@ func _in_machine(p: Vector3) -> bool:
 
 
 func _apply_transform() -> void:
-	camera.global_transform = _target_transform()
+	camera.global_transform = _target_transform().interpolate_with(_last_bench, smoothstep(0.0, 1.0, _lean)) if _lean > 0.0 else _target_transform()
 	_fit_clipping()
 
 
 ## Clip planes follow the scale of the view, so a bolt and a mountain range both draw.
 func _fit_clipping() -> void:
-	var d: float = 1.0 if first_person else distance
+	var d: float = 1.0 if first_person or _lean > 0.0 else distance
 	camera.near = clampf(d * 0.04, 0.005, 50.0)
 	camera.far = maxf(12000.0, d * 12.0)
 

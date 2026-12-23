@@ -54,7 +54,8 @@ static func read(e: Dictionary, b: Dictionary) -> String:
 		if typeof(e["filter"]) != TYPE_STRING or not ItemDB.is_item(e["filter"]):
 			return "sorter set to an unknown item"
 		b["filter"] = e["filter"]
-	return _read_plant(e, b)
+	var bench: String = Bench.read(e, b)
+	return bench if bench != "" else _read_plant(e, b)
 
 
 ## Fields of v0.3.6.
@@ -108,7 +109,7 @@ static func _read_plant(e: Dictionary, b: Dictionary) -> String:
 ## Everything of a building that is not its place, as plain JSON values.
 static func write(b: Dictionary, row: Dictionary) -> void:
 	for prop: String in ["on", "gear", "items", "limit", "turn", "filter", "water", "steam", "heat", "fuel", "burnt", "volts", "cycle", "ooze",
-			"fit", "tripped", "drop", "reach", "phase", "coals", "tray", "held", "gears", "vein"]:
+			"fit", "tripped", "drop", "reach", "phase", "coals", "tray", "held", "gears", "vein", "job", "sheet", "scrap"]:
 		if b.has(prop):
 			row[prop] = b[prop].duplicate(true) if b[prop] is Dictionary or b[prop] is Array else b[prop]
 	if b.has("link"):

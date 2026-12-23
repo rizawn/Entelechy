@@ -145,7 +145,7 @@ func prompt(cell: Vector2i, kind: String) -> String:
 		"hand_water_pump":
 			return "Hold [LMB / F] to pump"
 		"workbench":
-			return "[LMB] Work at the bench"
+			return "[E / LMB] Work at the bench"
 		"clutch":
 			return "[LMB] %s the clutch" % ("Open" if b.get("on", true) else "Close")
 		"brake":

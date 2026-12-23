@@ -21,6 +21,7 @@ var native_error: NativeErrorPanel = null
 var settings_menu: SettingsMenu = null
 var save_path: String = SaveManager.DEFAULT_PATH # file of the world being played, or of the last one
 var map: WorldMap = null
+var bench: BenchView = null
 
 var _loading_time: float = 0.0
 var smoke: bool = false
@@ -160,11 +161,22 @@ func _begin_world(s: GameSession) -> void:
 	ui.add_child(map)
 	ui.move_child(map, hud.get_index() + 1)
 	hud.add_child(WorldMap.Waypoint.new(world, session))
+	bench = BenchView.new(world, session)
+	bench.toggled.connect(func(open: bool) -> void:
+		hud.visible = not open
+		world.set_panel_open(open))
+	bench.worked.connect(func(what: String) -> void: world.sound._contact(what, world.rig.stream_point()))
+	ui.add_child(bench)
+	ui.move_child(bench, hud.get_index() + 1)
 	world.toast.connect(hud.show_toast)
 	hud.panel_toggled.connect(world.set_panel_open)
 	world.quests_changed.connect(hud.refresh_inventory)
 	world.interaction.crate_opened.connect(hud.open_crate)
-	world.interaction.machine_opened.connect(hud.open_machine)
+	world.interaction.machine_opened.connect(func(cell: Vector2i) -> void:
+		if session.buildings[cell]["kind"] == "workbench":
+			bench.open(cell)
+		else:
+			hud.open_machine(cell))
 	hud.world_event.connect(func(what: String) -> void: world.sound._contact(what, world.rig.stream_point()))
 
 
@@ -172,6 +184,9 @@ func _teardown_world() -> void:
 	if map != null:
 		map.queue_free()
 		map = null
+	if bench != null:
+		bench.queue_free()
+		bench = null
 	if world != null:
 		world.shutdown()
 		world.queue_free()
@@ -212,7 +227,7 @@ func resume() -> void:
 	state = State.PLAYING
 	pause_menu.visible = false
 	world.set_playing(true)
-	world.set_panel_open(hud.crafting_open or map.visible)
+	world.set_panel_open(hud.crafting_open or map.visible or bench.visible)
 
 
 func save_game(from_pause: bool = false) -> bool:

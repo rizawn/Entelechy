@@ -90,6 +90,10 @@ func apply_settings() -> void:
 	sky.apply_settings()
 
 
+func is_running() -> bool:
+	return _running
+
+
 func set_playing(on: bool) -> void:
 	_running = on
 	rig.input_enabled = on

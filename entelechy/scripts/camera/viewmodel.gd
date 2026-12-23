@@ -65,6 +65,9 @@ var build: BuildManager = null
 
 var tool: String = "" # id of the item in the right hand now
 var action: String = ""
+## The little crank on a workbench while the player works there, and whether it turns.
+var bench_crank: Node3D = null
+var bench_turning: bool = false
 var reach: float = 0.0 # 0 = free hands, 1 = right hand on the crank grip
 
 var _hands: Array[Dictionary] = [] # [right, left]: {root, skel, sleeve, bones, clip}
@@ -204,7 +207,7 @@ func play(what: String, pos: Vector3) -> void:
 ## away before the hand grabs a resource.
 func _wanted_tool() -> String:
 	var id: String = interaction.held()
-	if action in ["feed", "collect", "operate"] or interaction.is_cranking():
+	if action in ["feed", "collect", "operate"] or interaction.is_cranking() or bench_crank != null:
 		return ""
 	return "" if action in ["tree", "rock", "bush"] and not TOOLS.has(id) else id
 
@@ -213,7 +216,7 @@ func _process(delta: float) -> void:
 	if rig == null:
 		return
 	visible = rig.first_person and not rig.is_switching()
-	if not visible or not interaction.enabled:
+	if not visible or not (interaction.enabled or bench_crank != null):
 		return
 	_time += delta
 	if action != "":
@@ -331,9 +334,9 @@ static func _grip_frame(axis: Vector3, point: Vector3, shoulder: Vector3) -> Tra
 
 ## Where the crank's grip is right now, in camera space, or null when no crank is held.
 func _crank_frame() -> Variant:
-	if not interaction.is_cranking():
+	if not interaction.is_cranking() and not bench_turning:
 		return null
-	var node: Node3D = build.nodes.get(interaction.crank_cell(), null)
+	var node: Node3D = bench_crank if bench_turning else build.nodes.get(interaction.crank_cell(), null)
 	var pivot: Node3D = node.find_child("Pivot_Main", true, false) as Node3D if node != null else null
 	if pivot == null:
 		return null

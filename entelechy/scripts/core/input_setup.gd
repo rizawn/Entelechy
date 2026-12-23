@@ -19,6 +19,7 @@ const BINDINGS: Array = [
 	[&"toggle_camera", "Engineering / first-person camera", "V", [KEY_V], []],
 	[&"camera_reset", "Reset camera, back to the player", "Home / C", [KEY_HOME, KEY_C], []],
 	[&"interact", "Gather, feed, operate, hold to turn a crank", "Left mouse / F", [KEY_F], [MOUSE_BUTTON_LEFT]],
+	[&"use", "Use (first person): workbench, bucket, machine", "E", [KEY_E], []],
 	[&"build_toggle", "Build mode on / off", "B", [KEY_B], []],
 	[&"build_rotate", "Rotate building", "R", [KEY_R], []],
 	[&"build_level_up", "Build one storey higher", "Page up", [KEY_PAGEUP], []],

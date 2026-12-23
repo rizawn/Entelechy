@@ -219,10 +219,10 @@ _bx = box(0.24,0.16,0.07,z0=0.84) | cut(box(0.21,0.13,0.07,z0=0.855))
 tray_box = _bx | move(0.32,0.26,0) !timber Static
 pegs = [cyl(0.009,0.09,axis=x) | rot(0,0,i*37) | move(0.27+0.025*(i%5),0.23+0.03*(i%3),0.868+0.006*(i%2)) for i in range(9)] !handle Static
 _mh = box(0.12,0.075,0.08) | bevel(all,0.008)
-mallet = _mh | add(cyl(0.013,0.26,axis=y,at=(0,-0.15,0))) | rot(0,0,28) | move(0.10,0.10,0.881) !handle Static
-saw = box(0.34,0.004,0.07) | add(gear(9,m=0.005,h=0.004) | rot(90,0,0) | move(-0.17,0,0)) | rot(90,0,-12) | move(-0.16,0.16,0.844) !steel Static
-saw_grip = box(0.09,0.10,0.022) | bevel(all,0.008) | rot(0,0,-12) | move(0.04,0.118,0.852) !handle Static
-plan = box(0.24,0.18,0.003) | rot(0,0,7) | move(-0.10,-0.14,0.842) !cloth Static
+mallet = _mh | add(cyl(0.013,0.26,axis=y,at=(0,-0.15,0))) | rot(0,0,8) | move(0.06,0.34,0.881) !handle Static
+saw = box(0.34,0.004,0.07) | add(gear(9,m=0.005,h=0.004) | rot(90,0,0) | move(-0.17,0,0)) | rot(90,0,0) | move(-0.20,0.40,0.844) !steel Static
+saw_grip = box(0.09,0.10,0.022) | bevel(all,0.008) | move(0.0,0.40,0.852) !handle Static
+plan = box(0.16,0.12,0.003) | rot(0,0,7) | move(-0.38,0.26,0.842) !cloth Static
 
 == crate_small
 _bd = box(0.58,0.02,0.15)

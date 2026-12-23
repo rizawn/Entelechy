@@ -224,9 +224,6 @@ func open_crate(cell: Vector2i) -> void:
 
 
 func open_machine(cell: Vector2i) -> void:
-	if session.buildings[cell]["kind"] == "workbench":
-		open_tab("Inventory")
-		return
 	_craft_panel.machine = cell
 	open_tab("Machine")
 

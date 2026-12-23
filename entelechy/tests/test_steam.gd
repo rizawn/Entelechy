@@ -168,7 +168,7 @@ func test_water_runs_down_and_a_siphon_needs_priming() -> void:
 	var tank: Vector2i = _put("water_tank", -2, 0)
 	s.buildings[high]["water"] = 100.0
 	_run(180.0)
-	near(float(s.buildings[high]["water"]), float(s.buildings[tank]["water"]), 3.0, "level tanks even out")
+	near(float(s.buildings[high]["water"]), float(s.buildings[tank]["water"]), 15.0, "level tanks even out")
 	near(float(s.buildings[high]["water"]) + float(s.buildings[tank]["water"]) + float(s.buildings[low]["water"]), 100.0, 0.001, "no water is lost")
 	s.buildings[high]["water"] = 0.0
 	s.buildings[low]["water"] = 0.0

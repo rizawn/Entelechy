@@ -166,6 +166,8 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_released("interact"):
 		_down = false
 		release_primary()
+	elif rig.first_person and event.is_action_pressed("use"):
+		use_hovered()
 	elif event.is_action_pressed("build_toggle"):
 		toggle_build()
 	elif event.is_action_pressed("build_rotate"):

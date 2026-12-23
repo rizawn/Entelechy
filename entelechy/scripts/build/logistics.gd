@@ -273,6 +273,8 @@ static func contents(s: GameSession, cell: Vector2i) -> Dictionary:
 			out[it[0]] = int(out.get(it[0], 0)) + 1
 	elif s.crushers.has(cell):
 		out = Processing.contents(s.crushers[cell])
+	elif b["kind"] == "workbench":
+		out = Bench.contents(b)
 	for box: String in ["coals", "tray"]:
 		for id: String in b.get(box, {}):
 			out[id] = int(out.get(id, 0)) + int(b[box][id])
