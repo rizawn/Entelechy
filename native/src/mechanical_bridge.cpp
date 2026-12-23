@@ -19,6 +19,17 @@
 //   crusher_initial_state() -> PackedInt64Array [tick, progress, completed, stalled_ticks]
 //   crusher_step(state: PackedInt64Array, rpm: float, ticks: int)
 //       -> PackedInt64Array (new state); EMPTY on invalid state / rpm / ticks. Input is never modified.
+//   plant_step(kind: int, a: PackedFloat64Array, b: PackedFloat64Array) -> PackedFloat64Array
+//       one step of 0.1 s (genesis/plant.h); EMPTY when the input is invalid.
+//       kind 0 flow:   a = 5 per vessel: cap, amount, base, span, leak;
+//                      b = 8 per edge: a, b, kind, rate, max, crest, volume, fill
+//                      result 2 per vessel: amount, leaked; then 3 per edge: moved, fill, extra
+//       kind 1 boiler: a = water, heat, steam, fuel; b = damper open
+//                      result water, heat, steam, fuel, burnt, lost, boiled
+//       kind 2 fire:   a = fuel, heat; b = has a charge; result fuel, heat, burnt, work, lost
+//       kind 3 current: a = 4 per terminal: load S, volts, watt cap, is a source;
+//                      b = 3 per wire pair: a, b, ohm
+//                      result 4 per terminal: volts, wanted, given, status; then amps per wire
 //   tick_hz() -> int          fixed simulation rate (60)
 //   crush_full() -> int       progress units per piece
 #include <cstddef>
@@ -30,6 +41,7 @@
 extern "C" {
 #include "genesis/mechanics.h"
 #include "genesis/network.h"
+#include "genesis/plant.h"
 }
 
 namespace {
@@ -82,8 +94,8 @@ PackedOps g_i64;
 GDExtensionClassLibraryPtr g_library = nullptr;
 
 Opaque8 g_class_name, g_parent_name, g_empty_name, g_empty_string;
-Opaque8 g_n_slot, g_n_nodes, g_n_edges, g_n_inputs, g_n_kind, g_n_input, g_n_state, g_n_rpm, g_n_ticks;
-Opaque8 g_m_build, g_m_net_step, g_m_curve, g_m_initial, g_m_step, g_m_hz, g_m_full;
+Opaque8 g_n_slot, g_n_nodes, g_n_edges, g_n_inputs, g_n_kind, g_n_input, g_n_state, g_n_rpm, g_n_ticks, g_n_a, g_n_b;
+Opaque8 g_m_build, g_m_net_step, g_m_curve, g_m_initial, g_m_step, g_m_hz, g_m_full, g_m_plant;
 
 // ---- Packed array helpers ---------------------------------------------------
 
@@ -233,7 +245,7 @@ void fill_net_step(void *out, int64_t slot, const void *inputs, int64_t ticks)
 void fill_curve(void *out, int64_t kind, double input)
 {
     double v[3] = {0.0, 0.0, 0.0};
-    if (kind >= MECH_SOURCE_NONE && kind <= MECH_SOURCE_WHEEL && input >= -MECH_MAX_FLOW_M_S &&
+    if (kind >= MECH_SOURCE_NONE && kind <= MECH_SOURCE_MOTOR && input >= -MECH_MAX_FLOW_M_S &&
         input <= MECH_MAX_FLOW_M_S) {
         mech_source_curve(static_cast<int32_t>(kind), input, &v[0], &v[1], &v[2]);
     }
@@ -242,6 +254,118 @@ void fill_curve(void *out, int64_t kind, double input)
     }
     for (int i = 0; i < 3; ++i) {
         *g_api.f64_index(out, i) = v[i];
+    }
+}
+
+bool plant_flow(const double *a, int64_t n, const double *b, int64_t m, void *out)
+{
+    static plant_vessel v[PLANT_MAX_NODES];
+    static plant_edge e[PLANT_MAX_EDGES];
+    if (n % 5 != 0 || m % 8 != 0 || (n /= 5) > PLANT_MAX_NODES || (m /= 8) > PLANT_MAX_EDGES) {
+        return false;
+    }
+    for (int64_t i = 0; i < n; ++i, a += 5) {
+        v[i] = {a[0], a[1], a[2], a[3], a[4], 0.0};
+    }
+    for (int64_t i = 0; i < m; ++i, b += 8) {
+        e[i] = {0, 0, 0, b[3], b[4], b[5], b[6], b[7], 0.0, 0.0};
+        if (!to_index(b[0], &e[i].a) || !to_index(b[1], &e[i].b) || !to_index(b[2], &e[i].kind)) {
+            return false;
+        }
+    }
+    if (plant_flow_step(v, static_cast<int32_t>(n), e, static_cast<int32_t>(m)) != PLANT_OK ||
+        !packed_make(g_f64, out, 2 * n + 3 * m)) {
+        return false;
+    }
+    double *w = n + m > 0 ? g_api.f64_index(out, 0) : nullptr;
+    for (int64_t i = 0; i < n; ++i) {
+        *w++ = v[i].amount;
+        *w++ = v[i].leaked;
+    }
+    for (int64_t i = 0; i < m; ++i) {
+        *w++ = e[i].moved;
+        *w++ = e[i].fill;
+        *w++ = e[i].extra;
+    }
+    return true;
+}
+
+bool plant_current(const double *a, int64_t n, const double *b, int64_t m, void *out)
+{
+    static plant_terminal t[PLANT_MAX_NODES];
+    static plant_wire c[PLANT_MAX_EDGES];
+    if (n % 4 != 0 || m % 3 != 0 || (n /= 4) > PLANT_MAX_NODES || (m /= 3) > PLANT_MAX_EDGES) {
+        return false;
+    }
+    for (int64_t i = 0; i < n; ++i, a += 4) {
+        t[i] = {a[0], a[1], a[2], 0.0, 0.0, a[3] != 0.0, 0};
+    }
+    for (int64_t i = 0; i < m; ++i, b += 3) {
+        c[i] = {0, 0, b[2], 0.0};
+        if (!to_index(b[0], &c[i].a) || !to_index(b[1], &c[i].b)) {
+            return false;
+        }
+    }
+    if (plant_dc_solve(t, static_cast<int32_t>(n), c, static_cast<int32_t>(m)) != PLANT_OK ||
+        !packed_make(g_f64, out, 4 * n + m)) {
+        return false;
+    }
+    double *w = n > 0 ? g_api.f64_index(out, 0) : nullptr;
+    for (int64_t i = 0; i < n; ++i) {
+        *w++ = t[i].volts;
+        *w++ = t[i].wanted;
+        *w++ = t[i].given;
+        *w++ = t[i].status;
+    }
+    for (int64_t i = 0; i < m; ++i) {
+        *w++ = c[i].amps;
+    }
+    return true;
+}
+
+bool plant_vessels_of_fire(int64_t kind, const double *a, const double *b, void *out)
+{
+    double r[7];
+    if (kind == 1) {
+        plant_boiler s = {a[0], a[1], a[2], a[3], 0.0, 0.0, 0.0};
+        if (plant_boiler_step(&s, b[0] != 0.0) != PLANT_OK) {
+            return false;
+        }
+        const double all[7] = {s.water, s.heat, s.steam, s.fuel, s.burnt, s.lost, s.boiled};
+        for (int i = 0; i < 7; ++i) {
+            r[i] = all[i];
+        }
+    } else {
+        plant_fire s = {a[0], a[1], 0.0, 0.0, 0.0};
+        if (plant_fire_step(&s, b[0] != 0.0) != PLANT_OK) {
+            return false;
+        }
+        const double all[5] = {s.fuel, s.heat, s.burnt, s.work, s.lost};
+        for (int i = 0; i < 5; ++i) {
+            r[i] = all[i];
+        }
+    }
+    const int64_t count = kind == 1 ? 7 : 5;
+    if (!packed_make(g_f64, out, count)) {
+        return false;
+    }
+    for (int64_t i = 0; i < count; ++i) {
+        *g_api.f64_index(out, i) = r[i];
+    }
+    return true;
+}
+
+void fill_plant(void *out, int64_t kind, const void *a_arr, const void *b_arr)
+{
+    const int64_t n = packed_size(g_f64, a_arr), m = packed_size(g_f64, b_arr);
+    const double *a = n > 0 ? g_api.f64_index_const(a_arr, 0) : nullptr;
+    const double *b = m > 0 ? g_api.f64_index_const(b_arr, 0) : nullptr;
+    const bool ok = kind == 0   ? plant_flow(a, n, b, m, out)
+                    : kind == 1 ? n == 4 && m == 1 && plant_vessels_of_fire(kind, a, b, out)
+                    : kind == 2 ? n == 2 && m == 1 && plant_vessels_of_fire(kind, a, b, out)
+                    : kind == 3 && plant_current(a, n, b, m, out);
+    if (!ok) {
+        g_f64.ctor(out, nullptr);
     }
 }
 
@@ -378,6 +502,19 @@ void call_net_step(void *, GDExtensionClassInstancePtr, const GDExtensionConstVa
     });
 }
 
+void call_plant(void *, GDExtensionClassInstancePtr, const GDExtensionConstVariantPtr *a,
+                GDExtensionInt n, GDExtensionVariantPtr ret, GDExtensionCallError *err)
+{
+    static const GDExtensionVariantType t[3] = {T_INT, T_F64, T_F64};
+    if (!check_args(a, n, t, 3, err)) {
+        return;
+    }
+    PackedArg left(g_f64, a[1]), right(g_f64, a[2]);
+    return_packed(g_f64, ret, [&](void *out) {
+        fill_plant(out, v_int(a[0]), &left.storage, &right.storage);
+    });
+}
+
 void call_curve(void *, GDExtensionClassInstancePtr, const GDExtensionConstVariantPtr *a,
                 GDExtensionInt n, GDExtensionVariantPtr ret, GDExtensionCallError *err)
 {
@@ -449,6 +586,12 @@ void ptr_net_step(void *, GDExtensionClassInstancePtr, const GDExtensionConstTyp
                   GDExtensionTypePtr ret)
 {
     fill_net_step(ret, arg_as<int64_t>(a, 0), a[1], arg_as<int64_t>(a, 2));
+}
+
+void ptr_plant(void *, GDExtensionClassInstancePtr, const GDExtensionConstTypePtr *a,
+               GDExtensionTypePtr ret)
+{
+    fill_plant(ret, arg_as<int64_t>(a, 0), a[1], a[2]);
 }
 
 void ptr_curve(void *, GDExtensionClassInstancePtr, const GDExtensionConstTypePtr *a,
@@ -554,6 +697,9 @@ void register_all()
     reg(&g_m_build, call_build, ptr_build, GDEXTENSION_VARIANT_TYPE_PACKED_INT32_ARRAY, M_NONE,
         build, build_meta, 3);
     reg(&g_m_net_step, call_net_step, ptr_net_step, T_F64, M_NONE, run, run_meta, 3);
+    GDExtensionPropertyInfo plant[3] = {make_info(T_INT, &g_n_kind), make_info(T_F64, &g_n_a),
+                                        make_info(T_F64, &g_n_b)};
+    reg(&g_m_plant, call_plant, ptr_plant, T_F64, M_NONE, plant, build_meta, 3);
     reg(&g_m_curve, call_curve, ptr_curve, T_F64, M_NONE, curve, curve_meta, 2);
     reg(&g_m_initial, call_initial, ptr_initial, GDEXTENSION_VARIANT_TYPE_PACKED_INT64_ARRAY,
         M_NONE, nullptr, nullptr, 0);
@@ -664,10 +810,10 @@ extern "C" __declspec(dllexport) GDExtensionBool mechanical_bridge_init(
         {&g_class_name, "MechanicalBridge"}, {&g_parent_name, "Object"}, {&g_empty_name, ""},
         {&g_n_slot, "slot"}, {&g_n_nodes, "nodes"}, {&g_n_edges, "edges"}, {&g_n_inputs, "inputs"},
         {&g_n_kind, "kind"}, {&g_n_input, "input"}, {&g_n_state, "state"},
-        {&g_n_rpm, "rpm"}, {&g_n_ticks, "ticks"},
+        {&g_n_rpm, "rpm"}, {&g_n_ticks, "ticks"}, {&g_n_a, "a"}, {&g_n_b, "b"},
         {&g_m_build, "net_build"}, {&g_m_net_step, "net_step"}, {&g_m_curve, "source_curve"},
         {&g_m_initial, "crusher_initial_state"}, {&g_m_step, "crusher_step"},
-        {&g_m_hz, "tick_hz"}, {&g_m_full, "crush_full"},
+        {&g_m_hz, "tick_hz"}, {&g_m_full, "crush_full"}, {&g_m_plant, "plant_step"},
     };
     for (const Name &n : names) {
         g_api.string_name_new(n.slot, n.text, 1);

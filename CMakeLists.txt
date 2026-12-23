@@ -24,7 +24,7 @@ function(entelechy_strict tgt)
 endfunction()
 
 # ---- C17 core: no Godot headers, no allocation ----
-add_library(genesis_core STATIC core/src/mechanics.c core/src/network.c)
+add_library(genesis_core STATIC core/src/mechanics.c core/src/network.c core/src/plant.c)
 target_include_directories(genesis_core PUBLIC core/include)
 if(NOT MSVC)
   target_link_libraries(genesis_core PUBLIC m)
@@ -38,6 +38,9 @@ entelechy_strict(test_mechanics)
 add_executable(test_network tests/unit/test_network.c)
 target_link_libraries(test_network PRIVATE genesis_core)
 entelechy_strict(test_network)
+add_executable(test_plant tests/unit/test_plant.c)
+target_link_libraries(test_plant PRIVATE genesis_core)
+entelechy_strict(test_plant)
 
 # ---- GDExtension bridge (C++17 over the raw validated interface header) ----
 add_library(mechanical_bridge SHARED native/src/mechanical_bridge.cpp)
@@ -49,7 +52,7 @@ entelechy_strict(mechanical_bridge)
 
 enable_testing()
 foreach(cfg Debug Release)
-  foreach(unit mechanics network)
+  foreach(unit mechanics network plant)
     add_test(NAME unit_${unit}_${cfg} COMMAND test_${unit} CONFIGURATIONS ${cfg})
     set_tests_properties(unit_${unit}_${cfg} PROPERTIES
       PASS_REGULAR_EXPRESSION "SUMMARY: [0-9]+ checks, 0 failed")

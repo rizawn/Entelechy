@@ -14,15 +14,21 @@
  * - Fixed step 1/60 s, semi-implicit: sources and drag are linear in speed and solved
  *   implicitly, dry friction and couplings are bounded impulses (projected Gauss-Seidel).
  *   Dry friction can stop a shaft but never reverse it, so there is no chatter at rest.
- * - Each connected network is a tree with at most ONE source. A loop or a second source is
- *   rejected with a status on every node of that network, which then stands still; other
- *   networks are unaffected.
+ * - Each connected network is a tree. A loop is rejected with a status on every node of that
+ *   network, which then stands still; other networks are unaffected.
+ * - Several sources may drive one tree: their torques add at the shared speed. Gear losses are
+ *   counted along the tree from the first source, so the power of a second source is reduced on
+ *   its way there and never increased. Sources that push against each other (their turning
+ *   directions disagree through the gears) give nothing and report stalled = 2 (opposed).
  * - Load sharing at a branch: branches share one speed; each takes the torque its own loads
  *   demand, and the sum acts on the source. Nothing is allotted to a branch.
  *
  * SOURCES
  * - Hand crank: torque = MAX * (1 - w / FREE), in the turning direction, never negative (a
  *   hand lets go rather than brakes).
+ * - Steam crank, steam engine, motor: the same straight line, scaled by the input 0..1 (steam or
+ *   voltage at hand); a one-way clutch keeps them from braking. The caller takes the energy they
+ *   gave (source torque times speed) out of the steam or electricity it had set aside.
  * - Undershot waterwheel: F = eff * rho * A * v * (v - w R), torque = F * R. Zero for still
  *   water, greatest at standstill (finite), zero when the rim moves with the water, braking
  *   when it is driven faster than the water.
@@ -61,14 +67,16 @@ typedef enum mech_net_status {
     MECH_NET_ERR_EDGE = -4,  /* invalid edge parameter or end */
     MECH_NET_ERR_INPUT = -5, /* invalid source input, load or tick count */
     MECH_NET_LOOP = -20,         /* per network: closed mechanical loop */
-    MECH_NET_MULTI_SOURCE = -21, /* per network: more than one source   */
     MECH_NET_RATIO = -22         /* per network: overall ratio too extreme */
 } mech_net_status;
 
 typedef enum mech_source_kind {
     MECH_SOURCE_NONE = 0,
     MECH_SOURCE_CRANK = 1, /* input: -1, 0 or +1, the turning direction */
-    MECH_SOURCE_WHEEL = 2  /* input: signed water speed across the axle, m/s */
+    MECH_SOURCE_WHEEL = 2, /* input: signed water speed across the axle, m/s */
+    MECH_SOURCE_STEAM_CRANK = 3,  /* input 0..1; 200 W at best */
+    MECH_SOURCE_STEAM_ENGINE = 4, /* input 0..1; 480 W at best */
+    MECH_SOURCE_MOTOR = 5         /* input 0..1; 45 W at best  */
 } mech_source_kind;
 
 typedef struct mech_node_def {
@@ -96,7 +104,7 @@ typedef struct mech_node_out {
     double torque; /* torque entering this node from the source side, signed along omega's axis */
     double demand; /* static torque needed here to keep everything downstream turning, >= 0 */
     double source_torque; /* torque the source is putting in (source nodes only) */
-    int32_t stalled;      /* the node's network is driven but cannot turn */
+    int32_t stalled;      /* the node's line is driven but cannot turn; 2 = sources opposed */
     int32_t slipping;     /* the coupling feeding this node slips */
 } mech_node_out;
 
@@ -111,6 +119,9 @@ typedef struct mech_net {
     int32_t parent[MECH_NET_MAX_NODES];
     int32_t up_edge[MECH_NET_MAX_NODES];
     double up_ratio[MECH_NET_MAX_NODES]; /* w_node = up_ratio * w_parent */
+    int32_t line[MECH_NET_MAX_NODES];    /* root node of the part no open clutch separates */
+    int8_t sense[MECH_NET_MAX_NODES];    /* turning direction relative to that root, +1 or -1 */
+    int8_t push[MECH_NET_MAX_NODES];     /* by line root: bit 0 forward, bit 1 backward source */
     /* rigid sections */
     int32_t section[MECH_NET_MAX_NODES];
     double sec_ratio[MECH_NET_MAX_NODES];

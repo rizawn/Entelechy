@@ -57,6 +57,13 @@ func _init() -> void:
 		[0, nodes, PackedFloat64Array([0, 5, 0, 1, 1, 0])], [0, nodes, PackedFloat64Array([0, NAN, 0, 1, 1, 0])],
 		[0, nodes, PackedFloat64Array([0, 1.5, 0, 1, 1, 0])], [0, nodes, PackedFloat64Array([0, 1, 0, NAN, 1, 0])]]:
 		_check("net_build_rejects", MechanicalBridge.net_build(bad[0], bad[1], bad[2])[0] < 0, str(bad))
+	# ---- plant: two equal tanks settle level; a broken array is refused ----
+	var tanks: PackedFloat64Array = PackedFloat64Array([10, 8, 0, 1, 0, 10, 0, 0, 1, 0])
+	var pipe: PackedFloat64Array = PackedFloat64Array([0, 1, 0, 100, 1000, 0, 0, 0])
+	var flow: PackedFloat64Array = MechanicalBridge.plant_step(0, tanks, pipe)
+	_check("plant_flow", flow.size() == 7 and _near(flow[0], 4.0) and _near(flow[2], 4.0) and _near(flow[4], 4.0), str(flow))
+	_check("plant_rejects", MechanicalBridge.plant_step(0, PackedFloat64Array([1, NAN, 0, 0, 0]), PackedFloat64Array()).is_empty()
+		and MechanicalBridge.plant_step(1, tanks, pipe).is_empty() and MechanicalBridge.plant_step(9, tanks, pipe).is_empty(), "")
 	_check("net_survives_bad_build", MechanicalBridge.net_step(0, PackedFloat64Array([0, 0, 0, 0]), 1).size() == 14, "slot 0 still runs")
 	_check("net_step_bad_size", MechanicalBridge.net_step(0, PackedFloat64Array([0]), 1).is_empty(), "size 1")
 	_check("net_step_nan", MechanicalBridge.net_step(0, PackedFloat64Array([NAN, 0, 0, 0]), 1).is_empty(), "nan")

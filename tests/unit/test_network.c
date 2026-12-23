@@ -320,7 +320,7 @@ static void test_waterwheel(void)
 
 static void test_topology(void)
 {
-    /* Two networks; joining them with a second source is refused; cutting restores both. */
+    /* Two networks; joined they share both sources; a loop is refused; cutting restores all. */
     reset();
     const int32_t c1 = source(MECH_SOURCE_CRANK, 1.0), a = body(1.0, 0.0);
     const int32_t b = body(1.0, 0.0), c2 = source(MECH_SOURCE_CRANK, 1.0);
@@ -335,10 +335,9 @@ static void test_topology(void)
     CHECK(net.out[a].omega > 5.0 && net.out[b].omega == 0.0); /* independent */
     join(a, b, 1.0, 1.0);
     rebuild();
-    CHECK(net.net_count == 2 && net.status[a] == MECH_NET_MULTI_SOURCE &&
-          net.status[c2] == MECH_NET_MULTI_SOURCE && net.status[lone] == MECH_NET_OK);
+    CHECK(net.net_count == 2 && net.status[a] == MECH_NET_OK && net.status[c2] == MECH_NET_OK);
     run(1.0);
-    CHECK(net.out[a].omega == 0.0);
+    CHECK(net.out[a].omega > 0.0);
     --ne;
     nd[c2].source = MECH_SOURCE_NONE; /* the second crank taken away: a sound merge */
     join(a, b, 1.0, 1.0);
@@ -505,6 +504,72 @@ static void test_released_network_only_loses_energy(void)
     CHECK(e == 0.0);
 }
 
+/* Two cranks on one shaft against 40 N*m: each gives 20 N*m at half of its free speed. */
+static void test_sources_add(void)
+{
+    reset();
+    const int32_t c1 = source(MECH_SOURCE_CRANK, 1.0), m = body(1.0, 0.0);
+    const int32_t c2 = source(MECH_SOURCE_CRANK, 1.0);
+    join(c1, m, 1.0, 1.0);
+    join(m, c2, 1.0, 1.0);
+    src[c1] = src[c2] = 1.0;
+    load[m] = 40.0;
+    build();
+    run(30.0);
+    NEAR(net.out[m].omega, MECH_CRANK_FREE_RAD_S / 2.0, 1e-6);
+    NEAR(net.out[c1].source_torque, 20.0, 1e-6);
+    NEAR(net.out[c2].source_torque, 20.0, 1e-6);
+    NEAR(net.out[c1].torque, 20.0, 1e-6); /* what the first one has to push */
+    CHECK(net.out[m].stalled == 0);
+    src[c2] = 0.0; /* one lets go: 40 N*m is exactly the standstill torque of the other */
+    run(30.0);
+    CHECK(fabs(net.out[m].omega) < MECH_STALL_RAD_S && net.out[c2].stalled == 1);
+    src[c2] = -1.0; /* pushing the other way is refused, whatever the load */
+    load[m] = 0.0;
+    run(30.0);
+    CHECK(net.out[m].stalled == 2 && net.out[c1].source_torque == 0.0);
+    ed[1].ratio = -1.0; /* mirrored gears make the same input agree again */
+    rebuild();
+    run(30.0);
+    CHECK(net.out[m].omega > 7.0 && net.out[m].stalled == 0);
+}
+
+/* A second source behind lossy gears: what reaches the load never exceeds what was put in. */
+static void test_sources_conserve(void)
+{
+    reset();
+    const int32_t s1 = source(MECH_SOURCE_STEAM_CRANK, 2.0), hub = body(1.0, 0.1);
+    const int32_t s2 = source(MECH_SOURCE_STEAM_ENGINE, 4.0), g = body(1.0, 0.1), w = body(2.0, 0.1);
+    join(s1, hub, 1.0, 1.0);
+    join(s2, g, 0.5, 0.95);
+    join(g, hub, 1.0, 1.0);
+    join(hub, w, -2.0, 0.95);
+    src[s1] = src[s2] = 1.0;
+    build();
+    bool sane = true;
+    for (int t = 0; t < 60 * 60; ++t) {
+        load[w] = (t / 173) % 3 * 20.0;
+        const double e0 = mech_net_energy(&net);
+        mech_net_step(&net, src, load, 1);
+        const double in = (net.out[s1].source_torque * net.out[s1].omega +
+                           net.out[s2].source_torque * net.out[s2].omega) / 60.0;
+        const double used = load[w] * fabs(net.out[w].omega) / 60.0;
+        sane = sane && mech_net_energy(&net) - e0 + used <= in + 1e-6 * (1.0 + e0);
+        sane = sane && net.out[s1].source_torque >= 0.0 && net.out[s2].source_torque >= 0.0;
+        sane = sane && net.out[s1].source_torque * net.out[s1].omega <= 200.0001;
+        sane = sane && net.out[s2].source_torque * net.out[s2].omega <= 480.0001;
+    }
+    CHECK(sane);
+    CHECK(net.out[w].omega < -1.0);
+    double stall, free, peak;
+    mech_source_curve(MECH_SOURCE_STEAM_CRANK, 1.0, &stall, &free, &peak);
+    NEAR(peak, 200.0, 1e-9);
+    mech_source_curve(MECH_SOURCE_STEAM_ENGINE, 0.5, &stall, &free, &peak);
+    NEAR(peak, 240.0, 1e-9);
+    mech_source_curve(MECH_SOURCE_MOTOR, 0.0, &stall, &free, &peak);
+    NEAR(peak, 0.0, 0.0);
+}
+
 static double ms(clock_t from) { return (double)(clock() - from) * 1000.0 / CLOCKS_PER_SEC; }
 
 static void bench(void)
@@ -548,6 +613,8 @@ int main(int argc, char **argv)
     test_invalid();
     test_long_run_is_bounded_and_deterministic();
     test_released_network_only_loses_energy();
+    test_sources_add();
+    test_sources_conserve();
     printf("SUMMARY: %u checks, %u failed\n", g_checks, g_failed);
     return g_failed == 0 ? 0 : 1;
 }

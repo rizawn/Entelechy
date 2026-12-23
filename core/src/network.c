@@ -24,6 +24,12 @@ static void source_line(int32_t kind, double input, double *t0, double *k)
                             fabs(input) * MECH_WHEEL_RADIUS_M;
         *t0 = push * input;
         *k = push * MECH_WHEEL_RADIUS_M;
+    } else if (kind >= MECH_SOURCE_STEAM_CRANK && input > 0.0) {
+        static const double watt[3] = {200.0, 480.0, 45.0};
+        static const double rpm[3] = {150.0, 240.0, 150.0}; /* free speed; best at half of it */
+        const double w0 = rpm[kind - MECH_SOURCE_STEAM_CRANK] * MECH_TWO_PI / 60.0;
+        *t0 = 4.0 * watt[kind - MECH_SOURCE_STEAM_CRANK] / w0 * fmin(input, 1.0);
+        *k = *t0 / w0;
     }
 }
 
@@ -49,7 +55,7 @@ static mech_net_status check_defs(const mech_node_def *n, int32_t nc, const mech
             n[i].friction > MECH_NET_MAX_LOAD || !finite_d(n[i].drag) || n[i].drag < 0.0 ||
             n[i].drag > MECH_NET_MAX_LOAD || !finite_d(n[i].omega) || fabs(n[i].omega) > 1e6 ||
             !finite_d(n[i].angle) || n[i].source < MECH_SOURCE_NONE ||
-            n[i].source > MECH_SOURCE_WHEEL) {
+            n[i].source > MECH_SOURCE_MOTOR) {
             return MECH_NET_ERR_NODE;
         }
     }
@@ -150,9 +156,6 @@ mech_net_status mech_net_build(mech_net *net, const mech_node_def *nodes, int32_
     for (int32_t i = 0; i < node_count; ++i) {
         const int32_t r = find_root(net->net_of, i);
         if (nodes[i].source != MECH_SOURCE_NONE) {
-            if (root_source[r] >= 0 && net->status[r] == MECH_NET_OK) {
-                net->status[r] = MECH_NET_MULTI_SOURCE;
-            }
             root_source[r] = root_source[r] < 0 ? i : root_source[r];
         }
     }
@@ -183,6 +186,8 @@ mech_net_status mech_net_build(mech_net *net, const mech_node_def *nodes, int32_
         net->order[tail++] = first;
         net->section[first] = net->section_count++;
         net->sec_ratio[first] = net->sec_eff[first] = 1.0;
+        net->line[first] = first;
+        net->sense[first] = 1;
         while (head < tail) {
             const int32_t n = net->order[head++];
             for (int32_t j = adj.start[n]; j < adj.start[n + 1]; ++j) {
@@ -195,6 +200,9 @@ mech_net_status mech_net_build(mech_net *net, const mech_node_def *nodes, int32_
                 net->parent[m] = n;
                 net->up_edge[m] = e;
                 net->up_ratio[m] = d->a == n ? d->ratio : 1.0 / d->ratio;
+                const bool open = d->kind == MECH_EDGE_COUPLING && d->capacity <= 0.0;
+                net->line[m] = open ? m : net->line[n];
+                net->sense[m] = (int8_t)(open || (d->ratio > 0.0) == (net->sense[n] > 0) ? 1 : -1);
                 if (d->kind == MECH_EDGE_RIGID) {
                     net->section[m] = net->section[n];
                     net->sec_ratio[m] = net->sec_ratio[n] * net->up_ratio[m];
@@ -313,6 +321,23 @@ static void solve_contacts(mech_net *net)
     }
 }
 
+/* Which way the sources of every line push, as seen from its root. */
+static void find_pushes(mech_net *net, const double *source)
+{
+    for (int32_t i = 0; i < net->node_count; ++i) {
+        net->push[i] = 0;
+    }
+    for (int32_t i = 0; i < net->node_count; ++i) {
+        if (net->status[i] == MECH_NET_OK && net->node[i].source != MECH_SOURCE_NONE) {
+            double t0, k;
+            source_line(net->node[i].source, source[i], &t0, &k);
+            if (t0 != 0.0) {
+                net->push[net->line[i]] |= (t0 > 0.0) == (net->sense[i] > 0) ? 1 : 2;
+            }
+        }
+    }
+}
+
 static void one_tick(mech_net *net, const double *source, const double *load)
 {
     for (int32_t s = 0; s < net->section_count; ++s) {
@@ -332,11 +357,13 @@ static void one_tick(mech_net *net, const double *source, const double *load)
             double t0, k;
             source_line(n->source, source[i], &t0, &k);
             const double w = net->speed[s] * r;
-            if (n->source == MECH_SOURCE_CRANK && t0 * (t0 - k * w) <= 0.0) {
+            if ((n->source != MECH_SOURCE_WHEEL && t0 * (t0 - k * w) <= 0.0) ||
+                net->push[net->line[i]] == 3) {
                 t0 = k = 0.0;
             }
-            net->drive[s] += t0 * r;
-            net->slope[s] += k * r * r;
+            const double way = (t0 - k * w) * w >= 0.0 ? e : 1.0 / e; /* losses to the root */
+            net->drive[s] += t0 * r * way;
+            net->slope[s] += k * r * r * way;
             net->source_torque[i] = t0;
             net->inert[i] = k; /* finished after the solve */
         }
@@ -365,7 +392,7 @@ static void one_tick(mech_net *net, const double *source, const double *load)
 }
 
 /* Torque through every node, gathered from the leaves towards the source. */
-static void gather(mech_net *net, const double *source, const double *load)
+static void gather(mech_net *net, const double *load)
 {
     for (int32_t i = 0; i < net->node_count; ++i) {
         mech_node_out *o = &net->out[i];
@@ -382,7 +409,9 @@ static void gather(mech_net *net, const double *source, const double *load)
         o->demand = dry;
         net->inert[i] = net->node[i].inertia * accel;
         net->resist[i] = dry * share * (net->sec_ratio[i] < 0.0 ? -1.0 : 1.0) +
-                         net->node[i].drag * o->omega;
+                         net->node[i].drag * o->omega -
+                         (net->parent[i] >= 0 && net->node[i].source != MECH_SOURCE_NONE
+                              ? o->source_torque : 0.0);
     }
     for (int32_t c = 0; c < net->coupling_count; ++c) {
         const int32_t b = net->coupling[c];
@@ -409,26 +438,34 @@ static void gather(mech_net *net, const double *source, const double *load)
                 o->torque = 0.0;
                 continue;
             }
-            net->resist[p] += o->torque * r / d->efficiency;
+            net->resist[p] += o->torque * r *
+                              (o->torque * o->omega < 0.0 ? d->efficiency : 1.0 / d->efficiency);
         } else {
             net->inert[p] += net->inert[i] * r;
-            net->resist[p] += net->resist[i] * r / d->efficiency;
+            net->resist[p] += net->resist[i] * r * (net->resist[i] * o->omega < 0.0
+                                                        ? d->efficiency : 1.0 / d->efficiency);
         }
         net->out[p].demand += o->demand * fabs(r) / d->efficiency;
     }
-    for (int32_t i = 0; i < net->node_count; ++i) {
-        if (net->status[i] == MECH_NET_OK && net->parent[i] < 0 &&
-            net->node[i].source != MECH_SOURCE_NONE && source[i] != 0.0 &&
-            fabs(net->out[i].omega) < MECH_STALL_RAD_S) {
-            /* order[] is contiguous per network, so mark until the next root. */
-            int32_t q = 0;
-            while (net->order[q] != i) {
-                ++q;
+    /* A line is stalled when something pushes it and its fastest source still stands. */
+    for (int32_t q = 0; q < walked; ++q) {
+        const int32_t i = net->order[q], l = net->line[i];
+        if (net->status[i] == MECH_NET_OK && net->node[i].source != MECH_SOURCE_NONE &&
+            net->push[l] != 0) {
+            if (net->push[l] == 3) {
+                net->out[l].stalled = 2;
+            } else if (net->out[l].stalled != -1) {
+                net->out[l].stalled =
+                    fabs(net->out[i].omega) < MECH_STALL_RAD_S ? 1 : -1;
             }
-            do {
-                net->out[net->order[q]].stalled = 1;
-                ++q;
-            } while (q < walked && net->parent[net->order[q]] >= 0);
+        }
+    }
+    for (int32_t q = walked - 1; q >= 0; --q) { /* roots come first, so they are cleared last */
+        const int32_t i = net->order[q], l = net->line[i];
+        net->out[i].stalled = net->out[l].stalled > 0 ? net->out[l].stalled : 0;
+        if (net->parent[i] >= 0 && net->node[i].source != MECH_SOURCE_NONE &&
+            net->section[i] == net->section[l]) {
+            net->out[i].demand = net->out[l].demand / fabs(net->sec_ratio[i] / net->sec_ratio[l]);
         }
     }
 }
@@ -448,11 +485,12 @@ mech_net_status mech_net_step(mech_net *net, const double *source, const double 
             return MECH_NET_ERR_INPUT;
         }
     }
+    find_pushes(net, source);
     for (int32_t t = 0; t < ticks; ++t) {
         one_tick(net, source, load);
     }
     if (ticks > 0) {
-        gather(net, source, load);
+        gather(net, load);
     }
     return MECH_NET_OK;
 }
