@@ -152,7 +152,7 @@ func _use_view_materials(n: Node) -> void:
 				src = load("res://visuals/materials/%s.tres" % named)
 			if src == null:
 				continue
-			var m: BaseMaterial3D = _view_material(src)
+			var m: Material = _view_material(src)
 			if mi.material_override != null:
 				mi.material_override = m
 			else:
@@ -161,15 +161,32 @@ func _use_view_materials(n: Node) -> void:
 		_use_view_materials(c)
 
 
-func _view_material(src: BaseMaterial3D) -> BaseMaterial3D:
+func _view_material(src: BaseMaterial3D) -> ShaderMaterial:
 	if not _materials.has(src):
-		var m: BaseMaterial3D = src.duplicate()
-		m.use_z_clip_scale = true
-		m.z_clip_scale = 0.12
-		m.use_fov_override = true
-		m.fov_override = HAND_FOV
+		var m: ShaderMaterial = ShaderMaterial.new()
+		m.shader = load("res://visuals/shaders/hand.gdshader")
+		var look: Dictionary = {"fov": HAND_FOV, "albedo": src.albedo_color, "albedo_tex": src.albedo_texture, "metallic": src.metallic,
+			"roughness": src.roughness, "orm_tex": src.roughness_texture, "triplanar": src.uv1_triplanar, "uv_scale": src.uv1_scale, "sharpness": src.uv1_triplanar_sharpness}
+		if src.normal_enabled:
+			look.merge({"normal_tex": src.normal_texture, "normal_scale": src.normal_scale})
+		if src.emission_enabled:
+			look["emission"] = src.emission.srgb_to_linear() * src.emission_energy_multiplier
+		for key: String in look:
+			m.set_shader_parameter(key, look[key])
 		_materials[src] = m
 	return _materials[src]
+
+
+## Tells the shader where every piece is, seen from the camera.
+func _send_frames() -> void:
+	for mi: MeshInstance3D in find_children("*", "MeshInstance3D", true, false):
+		var t: Transform3D = mi.transform
+		var up: Node = mi.get_parent()
+		while up != self:
+			t = (up as Node3D).transform * t if up is Node3D else t
+			up = up.get_parent()
+		for i in 3:
+			mi.set_instance_shader_parameter(["row_x", "row_y", "row_z"][i], Vector4(t.basis.x[i], t.basis.y[i], t.basis.z[i], t.origin[i]))
 
 
 ## Puts an item into the right hand ("" = nothing).
@@ -269,8 +286,9 @@ func _pose(delta: float) -> void:
 		left = offset * _frame(REST_LEFT[0], REST_LEFT[1])
 	_left = left if _left == Transform3D.IDENTITY else _left.interpolate_with(left, 1.0 if second != 0.0 and _swap <= 0.0 else k)
 	_place_hand(1, _left, "Grip" if second != 0.0 else "Default_pose", k)
-	for m: BaseMaterial3D in _materials.values():
-		m.fov_override = lerpf(HAND_FOV, rig.camera.fov, reach)
+	for m: ShaderMaterial in _materials.values():
+		m.set_shader_parameter("fov", lerpf(HAND_FOV, rig.camera.fov, reach))
+	_send_frames()
 
 
 var _last_crank: Transform3D = Transform3D.IDENTITY

@@ -61,7 +61,7 @@ func _find_site() -> void:
 			for rot: int in [0, 2]:
 				var c: Vector2i = Vector2i(x, z)
 				var v: float = absf(MechSim.wheel_flow(w.gen, c, rot))
-				if v > best and w.build._wheel_problem(c, rot) == "" and _level_site(c, rot, bushes):
+				if v > best and w.build.where._wheel_problem(c, rot) == "" and _level_site(c, rot, bushes):
 					best = v
 					o = c
 					r = rot

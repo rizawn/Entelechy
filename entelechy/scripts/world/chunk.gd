@@ -17,6 +17,9 @@ var stumps: Array[Vector3] = []
 
 ## Everything heavy about a chunk, as plain data. Touches no nodes, so it may run on a
 ## worker thread.
+static var tree_end: float = 1024.0 # FarTerrain.tree_end()
+
+
 static func compute(c: Vector2i, gen: WorldGen) -> Dictionary:
 	return {"terrain": _terrain_arrays(WorldGen.chunk_origin(c), gen), "resources": gen.chunk_resources(c)}
 
@@ -57,6 +60,8 @@ func build(c: Vector2i, gen: WorldGen, depleted: Dictionary, data: Dictionary = 
 		node.scale = Vector3(sc, sc, sc)
 		if kind == "bush":
 			node.lod_bias = 2.0
+		if kind in TREES: # seen from high up they thin out like the far trees around them
+			node.visibility_range_end = tree_end * lerpf(0.55, 0.95, fposmod(float(r["yaw"]) * 7.13, 1.0))
 		add_child(node)
 		resources[id] = {
 			"kind": kind, "pos": r["pos"], "scale": sc, "yaw": r["yaw"],

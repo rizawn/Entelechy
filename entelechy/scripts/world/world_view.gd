@@ -85,7 +85,8 @@ func start(s: GameSession, ui_hover: Callable = Callable()) -> void:
 func apply_settings() -> void:
 	chunks.set_render_distance(Settings.render_distance)
 	far.tree_radius = Settings.terrain_detail + 2
-	RenderingServer.global_shader_parameter_set("tree_end", far.tree_end())
+	Chunk.tree_end = far.tree_end()
+	RenderingServer.global_shader_parameter_set("tree_end", Chunk.tree_end)
 	cover.configure(Settings.vegetation_density, Settings.vegetation_distance)
 	sky.apply_settings()
 

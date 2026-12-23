@@ -102,7 +102,7 @@ func _draw_page() -> void:
 	var col: VBoxContainer = VBoxContainer.new()
 	head.add_child(col)
 	col.add_child(UiKit.label(ItemDB.item_name(item), 18, UiKit.ACCENT))
-	col.add_child(UiKit.label("%s   Era I   you carry %d" % [ItemDB.GROUP_NAMES[ItemDB.GROUPS.find(ItemDB.group(item))], panel.session.inventory.count(item)], 12, UiKit.DIM))
+	col.add_child(UiKit.label("%s   %s   you carry %d" % [ItemDB.GROUP_NAMES[ItemDB.GROUPS.find(ItemDB.group(item))], Quests.place_name(maxi(Quests.tier_of(item), 1)), panel.session.inventory.count(item)], 12, UiKit.DIM))
 	_text(ItemDB.desc(item), UiKit.TEXT)
 	for kind: String in ItemDB.RESOURCES:
 		var def: Dictionary = ItemDB.RESOURCES[kind]

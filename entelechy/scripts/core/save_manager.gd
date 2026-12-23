@@ -3,7 +3,7 @@ extends RefCounted
 ## One file per world with integrity checking. All worlds lie in one folder; the single save of
 ## the versions before v0.3.5 ("world.json") is simply one of them.
 ##
-## File layout (JSON): {"format": "entelechy-save", "version": 3, "checksum": sha256(payload),
+## File layout (JSON): {"format": "entelechy-save", "version": 4, "checksum": sha256(payload),
 ##                      "payload": "<JSON text of GameSession.to_payload()>"}
 ## The payload is stored as a string so the checksum covers the exact bytes written
 ## (re-serialising parsed numbers would change "5" into "5.0").
@@ -14,8 +14,9 @@ extends RefCounted
 
 const FORMAT: String = "entelechy-save"
 ## Version 2 added workshop parts, item logistics, spin, quests and the hotbar. Version 1 files
-## still load; the first save over one keeps the original next to it (keep_original).
-const VERSION: int = 3
+## still load; the first save over one keeps the original next to it (keep_original). Version 4 (v0.3.6)
+## added water, steam, current, benches, blueprints and deposits.
+const VERSION: int = 4
 const OLDEST_VERSION: int = 1
 const DEFAULT_PATH: String = "user://saves/world.json"
 const MAX_BYTES: int = 32 * 1024 * 1024

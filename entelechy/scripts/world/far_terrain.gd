@@ -4,7 +4,6 @@ extends Node3D
 ## coarser than the last, centred on the camera focus. A tile is cut out (in the shader) where
 ## the next finer level is loaded, so there is never a hole or a double surface.
 ## Levels 0 and 1 also carry impostors of the very trees the near chunks will show.
-## shortcut: a tree felled this session stays on level 1 until that tile is rebuilt (seen from 500 m+).
 
 const TILE: int = 128
 const SIDE: int = 33
@@ -20,6 +19,7 @@ var tree_radius: int = TREE_RADIUS_DEFAULT
 var _levels: Array[Dictionary] = [] # {size, tiles, mat, mask, tex, dirty}
 var _jobs: Dictionary = {} # Vector3i(x, z, level) -> {task, out}
 var _patches: Dictionary = {} # chunk -> its open patch as seen from far away
+var _stale: Dictionary = {} # tiles of level 1 where something was felled; the old one stays until the new one is there
 var _centre: Vector3i = Vector3i(1 << 30, 0, 0)
 
 
@@ -51,6 +51,7 @@ func setup(cm: ChunkManager) -> void:
 				(_patches[c] as Node3D).visible = not on)
 	cm.resource_exhausted.connect(func(c: Vector2i) -> void:
 		_free_tile(0, Vector2i(floori(c.x / 4.0), floori(c.y / 4.0)))
+		_stale[Vector2i(floori(c.x / 16.0), floori(c.y / 16.0))] = true
 		_centre.x = 1 << 30)
 
 
@@ -118,6 +119,11 @@ func update(focus: Vector3, altitude: float) -> void:
 					var key: Vector3i = Vector3i(f.x + dx, f.y + dz, i)
 					if not _jobs.has(key) and not (_levels[i]["tiles"] as Dictionary).has(Vector2i(key.x, key.y)):
 						_start(key, (i == 0 and ring <= tree_radius) or (i == 1 and ring <= mini(tree_radius - 2, 2)))
+	if _jobs.is_empty() and not _stale.is_empty():
+		var t: Vector2i = _stale.keys()[0]
+		_stale.erase(t)
+		if (_levels[1]["tiles"] as Dictionary).has(t):
+			_start(Vector3i(t.x, t.y, 1), true)
 	for l: Dictionary in _levels:
 		if l["dirty"]:
 			(l["tex"] as ImageTexture).update(l["mask"])
@@ -196,6 +202,7 @@ func _spawn(key: Vector3i, out: Dictionary) -> void:
 	mi.mesh = mesh
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	add_child(mi)
+	_free_tile(key.z, t)
 	(l["tiles"] as Dictionary)[t] = mi
 	_mark(key.z + 1, t, true)
 	for c: Vector2i in out.get("patches", {}):

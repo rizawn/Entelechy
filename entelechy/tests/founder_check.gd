@@ -174,6 +174,7 @@ func book(id: String, button: String) -> bool:
 		Input.parse_input_event(ev)
 	await frames(3)
 	await click(slot(["", id]))
+	await frames(6) # the page finds its size
 	return await press(button, app.hud.inventory_panel().pages["Recipes"])
 
 
@@ -187,6 +188,12 @@ func _bench() -> void:
 	check("bench.placed", await build("workbench", site), [site, app.session.buildings.keys(), app.hud.toast_log[-1], app.world.rig.fp_pos])
 	await aim_cell(site, 0.5)
 	await click()
+	check("bench.opens_close_up", app.bench.visible and Input.mouse_mode == Input.MOUSE_MODE_VISIBLE)
+	await seconds(0.5)
+	await shot("bench")
+	await tap(KEY_ESCAPE)
+	check("bench.esc_leaves", not app.bench.visible and app.state == Main.State.PLAYING)
+	await tap(KEY_I)
 	check("bench.opens_3x3", app.hud.crafting_open and app.hud.inventory_panel().pages["Inventory"].width() == 3)
 	await tap(KEY_I)
 	check("book.pegs", await book("peg", "5") and inv.count("peg") == 20, inv.count("peg"))
@@ -197,6 +204,7 @@ func _bench() -> void:
 	check("bench.hand_saw", inv.count("hand_saw") == 1)
 	for id: String in ["crank", "crusher"]:
 		await book(id, "Craft")
+		check("book.%s" % id, inv.count(id) == 1, inv.to_dict())
 	await tap(KEY_I)
 	await seconds(1.0)
 	check("stage.2_opens", Quests.tier(app.session) == 2, app.hud.toast_log[-1])
