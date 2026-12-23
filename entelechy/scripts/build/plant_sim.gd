@@ -1,6 +1,6 @@
 class_name PlantSim
 extends RefCounted
-## Water, steam, fires and the pilot current, ten times a second. This class only decides what is
+## Water, steam, fires and current, ten times a second. This class only decides what is
 ## connected to what and keeps the amounts in the buildings; every flow, boiling, burning and
 ## current comes from SimBridge.plant_step (genesis/plant.h).
 ## Connected pipes of one line form one vessel. Water pipes act as a standpipe: how full the line
@@ -29,7 +29,7 @@ const CUP: int = 8
 
 var sim: MechSim = null
 var session: GameSession = null
-var current: PilotCurrent = null
+var current: Circuits = null
 ## Joules a machine has drawn from its store since the last step (shaft work, not yet converted).
 var drawn: Dictionary = {}
 ## Torque that pumps and dynamos ask of their shaft, N*m.
@@ -47,7 +47,7 @@ var heat: WasteHeat = WasteHeat.new(self)
 func _init(s: MechSim) -> void:
 	sim = s
 	session = s.session
-	current = PilotCurrent.new(self)
+	current = Circuits.new(self)
 
 
 func count(entry: String, amount: float) -> void:
@@ -247,12 +247,8 @@ func _settle_drawn() -> void:
 			"steam_crank", "steam_engine":
 				heat.condense(c, use_steam(b, work / float(BuildingDB.INFO[b["kind"]].get("eff", STEAM_EFF))), work)
 				count("shaft_from_steam", work)
-			"small_motor":
-				b["heat"] = maxf(float(b.get("heat", 0.0)) - work / PilotCurrent.ELECTRIC_EFF, 0.0)
-				count("shaft_from_current", work)
-			"small_dynamo":
-				b["heat"] = minf(float(b.get("heat", 0.0)) + work * PilotCurrent.ELECTRIC_EFF, PilotCurrent.store_of(b["kind"]) * 2.0)
-				count("shaft_to_dynamo", work)
+			_:
+				current.settle(c, work)
 	drawn.clear()
 
 
@@ -323,11 +319,13 @@ func _burn() -> void:
 				runs += 1
 			if runs > 0:
 				sim.finished(c, runs)
+		session.dirty = session.dirty or fuel > 0.0
+		if (BuildingDB.INFO[b["kind"]].get("burns", [""]) as Array).is_empty():
+			continue # glowing wire leaves no ash
 		b["burnt"] = float(b.get("burnt", 0.0)) + fuel
 		if float(b["burnt"]) >= BuildingDB.ASH_J:
 			b["burnt"] = float(b["burnt"]) - BuildingDB.ASH_J
 			Processing._change(b.get_or_add("tray", {}) if BuildingDB.like(b["kind"]) == "boiler" else session.crusher_entry(c)["out"], "ash", 1)
-		session.dirty = session.dirty or fuel > 0.0
 	heat.boil()
 
 
@@ -478,11 +476,9 @@ func _tap() -> void:
 			session.dirty = true
 
 
-## What drives a steam or electric source right now, 0..1.
+## What drives a steam engine right now, 0..1.
 func input_of(cell: Vector2i) -> float:
 	var b: Dictionary = session.buildings[cell]
-	if BuildingDB.like(b["kind"]) == "small_motor":
-		return clampf(float(b.get("volts", 0.0)) / PilotCurrent.VOLTS, 0.0, 1.0) * minf(float(b.get("heat", 0.0)) / 10.0, 1.0)
 	return minf(pressure(b) / 0.25, 1.0) if b.get("on", true) else 0.0
 
 

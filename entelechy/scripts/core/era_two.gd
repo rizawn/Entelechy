@@ -104,7 +104,7 @@ const MACHINES: Dictionary = {
 		"flow": 6, "eff": 0.24, "base": 3, "role": "2400 W from 10 kW of steam. Its governor lets it idle on almost nothing. Needs a heavy foundation."},
 	"steam_turbine": {"like": "steam_engine", "name": "Steam turbine", "group": "Power", "ports": [0], "inertia": 40.0, "friction": 1.5, "source": 7, "covers": [Vector2i(-1, 0), Vector2i(-2, 0)], "steam": ALL, "joules": 80000.0,
 		"flow": 6, "eff": 0.32, "base": 3, "role": "4500 W at 300 rpm from 14 kW of steam. Fast and thrifty, and weak when it stands still."},
-	"industrial_motor": {"like": "small_motor", "name": "Industrial motor", "group": "Power", "ports": [0], "inertia": 3.0, "friction": 0.4, "source": 8, "wire": true, "motor": 1000.0,
+	"industrial_motor": {"like": "small_motor", "name": "Industrial motor", "group": "Power", "ports": [0], "inertia": 3.0, "friction": 0.4, "source": EraThree.LINE, "wire": true, "motor": 1000.0,
 		"role": "750 W at the shaft from 48 V. Sets a machine free from the line shaft."},
 	"industrial_dynamo": {"like": "small_dynamo", "name": "Industrial dynamo", "group": "Electric", "ports": [2], "inertia": 12.0, "friction": 1.0, "wire": true, "dynamo": 2400.0, "covers": [Vector2i(1, 0)], "base": 1,
 		"role": "2400 W at 48 V and 120 rpm. Connect it with reinforced cable: thin cable would burn it all."},

@@ -41,7 +41,7 @@ func _run() -> void:
 	var failed: int = 0
 	var failed_names: Array[String] = []
 	var started: int = Time.get_ticks_msec()
-	for path: String in SUITES:
+	for path: String in (PackedStringArray([filter]) if filter.begins_with("res://") else SUITES):
 		var script: Variant = load(path)
 		if not (script is GDScript) or not (script as GDScript).can_instantiate():
 			print("FAIL  %s could not be loaded (parse error?)" % path)

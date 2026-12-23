@@ -1,5 +1,5 @@
 /*
- * genesis/plant.h - Entelechy fluids, fire, steam and pilot direct current (C17).
+ * genesis/plant.h - Entelechy fluids, fire and steam (C17).
  *
  * GAME ABSTRACTIONS, not engineering data: pressures are a fill fraction, the energy content of
  * steam is a balance number, nothing here may be used to size real equipment. What is real is the
@@ -38,8 +38,7 @@ extern "C" {
 typedef enum plant_status {
     PLANT_OK = 0,
     PLANT_ERR_SIZE = -2,
-    PLANT_ERR_VALUE = -3,
-    PLANT_TWO_SOURCES = -21 /* per node: more than one source on one electrical island */
+    PLANT_ERR_VALUE = -3
 } plant_status;
 
 /* ---- Flow of one medium between vessels. Level = base + span * amount / cap. --------------- */
@@ -89,26 +88,6 @@ typedef struct plant_fire {
 /* scale: size in small ones, for bigger boilers and furnaces; everything grows with it.
    wants: there is a charge to work on; without one the fire is banked and burns nothing. */
 plant_status plant_fire_step(plant_fire *f, int32_t wants, double scale);
-
-/* ---- Direct current: loads are conductances, each edge a pair of wires (out and back). ------ */
-
-typedef struct plant_terminal {
-    double load;    /* S */
-    double volts;   /* in: > 0 for a source at this voltage; out: voltage found */
-    double cap;     /* W a source can give; when the loads want more, the voltage sags */
-    double wanted;  /* out, sources: W the island would take at full voltage */
-    double given;   /* out, sources: W put in */
-    int32_t source; /* in */
-    int32_t status; /* out */
-} plant_terminal;
-
-typedef struct plant_wire {
-    int32_t a, b;
-    double ohm;
-    double amps; /* out, a to b */
-} plant_wire;
-
-plant_status plant_dc_solve(plant_terminal *t, int32_t terminals, plant_wire *w, int32_t wires);
 
 #ifdef __cplusplus
 }

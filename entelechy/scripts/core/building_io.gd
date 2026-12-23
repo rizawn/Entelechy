@@ -61,7 +61,7 @@ static func read(e: Dictionary, b: Dictionary) -> String:
 ## Fields of v0.3.6.
 static func _read_plant(e: Dictionary, b: Dictionary) -> String:
 	var info: Dictionary = BuildingDB.INFO[b["kind"]]
-	for prop: Array in [["water", info.get("litres", 0.0)], ["steam", info.get("joules", 0.0)], ["heat", 1.0e7], ["fuel", 1.0e7], ["burnt", 1.0e7], ["volts", 100.0], ["cycle", 100.0], ["ooze", 10.0]]:
+	for prop: Array in [["water", info.get("litres", 0.0)], ["steam", info.get("joules", 0.0)], ["heat", 1.0e7], ["fuel", 1.0e7], ["burnt", 1.0e7], ["volts", 20000.0], ["charge", 1.0e8], ["hot", 1.0e6], ["wait", 1000.0], ["push", 100.0], ["sum", 1.0e15], ["cycle", 100.0], ["ooze", 10.0]]:
 		if e.has(prop[0]):
 			if not GameSession._number(e[prop[0]], float(prop[1]) * 1.000001) or float(e[prop[0]]) < 0.0:
 				return "%s out of range" % prop[0]
@@ -70,10 +70,10 @@ static func _read_plant(e: Dictionary, b: Dictionary) -> String:
 		if not (BuildingDB.digs(b["kind"]) or b["kind"] == "tree_tap") or typeof(e["vein"]) != TYPE_STRING or not RegEx.create_from_string("^-?\\d{1,6}:-?\\d{1,6}:\\d{4}$").search(e["vein"]):
 			return "invalid deposit"
 		b["vein"] = String(e["vein"])
-	for prop: String in ["fit", "tripped"]:
+	for prop: String in ["fit", "tripped", "in"]:
 		if e.get(prop) == true:
 			b[prop] = true
-	for prop: Array in [["drop", 0, 3], ["reach", 1, 2], ["phase", 0, 3], ["grip", 1, 3]]:
+	for prop: Array in [["drop", 0, 3], ["reach", 1, 2], ["phase", 0, 3], ["grip", 1, 3], ["set", 0, 9]]:
 		if e.has(prop[0]):
 			b[prop[0]] = GameSession._int_in(e[prop[0]], prop[1], prop[2])
 			if b[prop[0]] == null:
@@ -94,7 +94,7 @@ static func _read_plant(e: Dictionary, b: Dictionary) -> String:
 			return "invalid gears"
 		b["gears"] = (e["gears"] as Array).duplicate()
 	if e.has("links"):
-		if typeof(e["links"]) != TYPE_ARRAY or (e["links"] as Array).size() > 8:
+		if typeof(e["links"]) != TYPE_ARRAY or (e["links"] as Array).size() > Ports.links_max(b["kind"]):
 			return "invalid cables"
 		b["links"] = []
 		for l: Variant in e["links"]:
@@ -103,12 +103,22 @@ static func _read_plant(e: Dictionary, b: Dictionary) -> String:
 					or not GameSession._number(l.get("fill", 0.0), 100.0) or float(l.get("fill", 0.0)) < 0.0:
 				return "invalid cable or hose"
 			(b["links"] as Array).append({"to": cell(l["to"]), "item": String(l["item"]), "n": int(l["n"]), "fill": float(l.get("fill", 0.0))})
+			for end: String in ["a", "b"]:
+				if l.has(end):
+					var way: Variant = GameSession._int_in(l[end], 0, 63)
+					if way == null:
+						return "invalid end of a cable"
+					b["links"][-1][end] = way
+			if l.get("burnt") == true:
+				b["links"][-1]["burnt"] = true
+			if GameSession._number(l.get("hot", 0.0), 1000.0):
+				b["links"][-1]["hot"] = float(l.get("hot", 0.0))
 	return ""
 
 
 ## Everything of a building that is not its place, as plain JSON values.
 static func write(b: Dictionary, row: Dictionary) -> void:
-	for prop: String in ["on", "gear", "items", "limit", "turn", "filter", "water", "steam", "heat", "fuel", "burnt", "volts", "cycle", "ooze",
+	for prop: String in ["on", "gear", "items", "limit", "turn", "filter", "water", "steam", "heat", "fuel", "burnt", "volts", "charge", "hot", "wait", "push", "sum", "in", "set", "cycle", "ooze",
 			"fit", "tripped", "drop", "reach", "phase", "grip", "coals", "tray", "held", "gears", "vein", "job", "sheet", "scrap"]:
 		if b.has(prop):
 			row[prop] = b[prop].duplicate(true) if b[prop] is Dictionary or b[prop] is Array else b[prop]
@@ -116,7 +126,11 @@ static func write(b: Dictionary, row: Dictionary) -> void:
 		row["link"] = [(b["link"] as Vector2i).x, (b["link"] as Vector2i).y]
 	if b.has("links"):
 		row["links"] = (b["links"] as Array).map(func(l: Dictionary) -> Dictionary:
-			return {"to": [l["to"].x, l["to"].y], "item": l["item"], "n": l["n"], "fill": l["fill"]})
+			var cable: Dictionary = {"to": [l["to"].x, l["to"].y], "item": l["item"], "n": l["n"], "fill": l["fill"]}
+			for k: String in ["a", "b", "burnt", "hot"]:
+				if l.has(k):
+					cable[k] = l[k]
+			return cable)
 
 
 ## A cell on any storey from [x, z], or null.

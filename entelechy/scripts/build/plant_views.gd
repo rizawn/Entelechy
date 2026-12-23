@@ -187,7 +187,7 @@ func _show(c: Vector2i, b: Dictionary, node: Node3D, delta: float) -> void:
 			(parts["Needle"] as Node3D).rotation.z = lerpf(2.1, -2.1, PlantSim.pressure(b)) * (-1.0 if b["kind"] == "industrial_boiler" else 1.0) # its dial is on the other side
 		"electric_meter":
 			var net: Dictionary = world.sim.plant.current.island(c)
-			(parts["Needle"] as Node3D).rotation.x = lerpf(1.4, -1.4, clampf(float(net["given"]) / (PilotCurrent.DYNAMO_W if b["kind"] == "electric_meter" else 2400.0), 0.0, 1.0))
+			(parts["Needle"] as Node3D).rotation.x = lerpf(1.4, -1.4, clampf(float(net["given"]) / (320.0 if b["kind"] == "electric_meter" else 2400.0), 0.0, 1.0))
 		"water_tank":
 			(parts["Level"] as Node3D).position.y = 0.13 + (0.78 if b["kind"] == "water_tank" else 2.2) * float(b.get("water", 0.0)) / PlantSim.capacity(b, "water")
 			(parts["Level"] as Node3D).visible = float(b.get("water", 0.0)) > 0.5

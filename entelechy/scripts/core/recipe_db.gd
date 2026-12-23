@@ -250,7 +250,7 @@ static var _by_station: Dictionary = {}
 
 
 static func _all() -> Dictionary:
-	var out: Dictionary = BRIDGE.merged(EraTwoRecipes.RECIPES)
+	var out: Dictionary = BRIDGE.merged(EraTwoRecipes.RECIPES).merged(EraThreeRecipes.all())
 	for id: String in out.keys().filter(func(r: String) -> bool: return out[r].has("vein")):
 		var r: Dictionary = out[id]
 		for kind: String in EraTwoRecipes.DIGGERS:
@@ -271,7 +271,7 @@ static func at(station: String) -> Array:
 	if _by_station.is_empty():
 		for id: String in RECIPES:
 			(_by_station.get_or_add(RECIPES[id]["at"], []) as Array).append(id)
-	return _by_station.get(station, [])
+	return _by_station.get(BuildingDB.INFO[station]["works_as"], []) + _by_station.get(station, []) if BuildingDB.INFO.has(station) and BuildingDB.INFO[station].has("works_as") else _by_station.get(station, [])
 
 
 static func making(item: String) -> Array:

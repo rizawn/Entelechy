@@ -57,7 +57,7 @@ static func diagnose(sim: MechSim, cell: Vector2i) -> String:
 			var hot: String = _temperature(sim, cell)
 			return hot if hot != "" else "NOT CONNECTED: put it against a furnace, kiln or boiler"
 	if BuildingDB.INFO[kind].has("wire"):
-		return _wired(p, cell, b)
+		return CircuitText.diagnose(p.current, cell, b)
 	if BuildingDB.INFO[kind].has("steam"):
 		var press: float = PlantSim.pressure(b)
 		if kind == "steam_exhaust" and b.get("on", false):
@@ -78,6 +78,8 @@ static func _station(b: Dictionary, e: Dictionary) -> String:
 		return why
 	if BuildingDB.INFO[b["kind"]].has("watts"):
 		return "RUNNING" if float(b.get("steam", 0.0)) >= float(BuildingDB.INFO[b["kind"]]["watts"]) else "NO STEAM: connect it to a steam line"
+	if BuildingDB.INFO[b["kind"]].has("wire") and float(b.get("fuel", 0.0)) < 500.0:
+		return "NO CURRENT: its wire glows only with %.0f V on it" % EraThree.el_of(b["kind"])["v"]
 	if float(b.get("fuel", 0.0)) <= 0.0 and Logistics.fuel_count(b) == 0 and float(b.get("heat", 0.0)) < 100000.0 * PlantSim.size_of(b):
 		return "NO FUEL: click it with %s" % _fuels(b["kind"])
 	return "RUNNING" if float(b.get("heat", 0.0)) >= 100000.0 * PlantSim.size_of(b) else "HEATING UP"
@@ -123,23 +125,6 @@ static func _boiler(b: Dictionary) -> String:
 	return "HEATING THE WATER" if p < 0.02 else "STEAM: %s" % PlantSim.band(p)
 
 
-static func _wired(p: PlantSim, cell: Vector2i, b: Dictionary) -> String:
-	if b.get("tripped", false):
-		return "FUSE OPEN: too much current passed. Take a load off, then click to set it again"
-	if not PilotCurrent.conducts(b):
-		return "SWITCHED OFF"
-	var net: Dictionary = p.current.island(cell)
-	if int(net["fault"]) == -21:
-		return "TWO SOURCES: only one dynamo may feed a group of cables. Separate them"
-	if net["source"] == "":
-		return "NO CURRENT: no dynamo reaches this terminal"
-	if float(net["cap"]) < 1.0:
-		return "NO CURRENT: the %s stands still" % BuildingDB.display_name(net["source"]).to_lower()
-	if float(net["wanted"]) > float(net["cap"]) + 1.0:
-		return "OVERLOAD: %.0f W asked for, %.0f W available. The voltage drops for everyone" % [net["wanted"], net["cap"]]
-	return "LIVE" if float(p.seen.get(cell, {}).get("amps", 0.0)) > 0.0 else "LIVE: nothing draws current here"
-
-
 ## Lines for the inspector, below the state and the role.
 static func lines(sim: MechSim, cell: Vector2i, out: Array[String]) -> void:
 	var b: Dictionary = sim.session.buildings[cell]
@@ -167,11 +152,7 @@ static func lines(sim: MechSim, cell: Vector2i, out: Array[String]) -> void:
 	if info.has("lift"):
 		out.append("Moves %.2f litres a second, %.1f m up (at most %.0f m)" % [float(seen.get("flow", 0.0)), float(seen.get("lift", 0.0)), info["lift"]])
 	if info.has("wire"):
-		var net: Dictionary = sim.plant.current.island(cell)
-		out.append("%.1f V, %.1f A here" % [float(b.get("volts", 0.0)), float(seen.get("amps", 0.0))])
-		if BuildingDB.like(kind) in ["electric_meter", "small_dynamo", "steam_converter", "fuse_module"]:
-			out.append("Source can give %.0f W, asked for %.0f W" % [net["cap"], net["wanted"]])
-			out.append("Delivered %.0f W, lost in cables %.0f W, still free %.0f W" % [net["used"], maxf(net["given"] - net["used"], 0.0), maxf(net["cap"] - net["given"], 0.0)])
+		CircuitText.lines(sim.plant.current, cell, out)
 	if kind == "water_meter":
 		out.append("Passing %.2f litres a second" % float(seen.get("flow", 0.0)))
 	if kind == "condenser":

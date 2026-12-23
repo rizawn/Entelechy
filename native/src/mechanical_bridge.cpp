@@ -12,7 +12,7 @@
 //       nodes, 6 per node: inertia, friction, drag, source kind, speed, angle
 //       edges, 6 per edge: a, b, kind, ratio, efficiency, capacity
 //   net_step(slot: int, inputs: PackedFloat64Array, ticks: int) -> PackedFloat64Array
-//       inputs, 2 per node: source input, load torque
+//       inputs, 2 per node: source input, load torque; or 3: also the fall of a line source
 //       result, 7 per node: speed, angle, torque, demand, source torque, stalled, slipping;
 //       EMPTY when the slot was never built or the inputs are invalid.
 //   source_curve(kind: int, input: float) -> PackedFloat64Array [stall N*m, free rad/s, peak W]
@@ -27,9 +27,13 @@
 //       kind 1 boiler: a = water, heat, steam, fuel; b = damper open
 //                      result water, heat, steam, fuel, burnt, lost, boiled
 //       kind 2 fire:   a = fuel, heat; b = has a charge; result fuel, heat, burnt, work, lost
-//       kind 3 current: a = 4 per terminal: load S, volts, watt cap, is a source;
-//                      b = 3 per wire pair: a, b, ohm
-//                      result 4 per terminal: volts, wanted, given, status; then amps per wire
+//       kind 4 circuit (genesis/circuit.h): a = nodes, then 8 per branch: a, b, r, x, e re, e im,
+//                      most A out, most A in; b = 7 per transformer: a, b, c, d, ratio, r, x
+//                      result status; 3 per node: re, im, island; 3 per branch: A re, A im, limited;
+//                      2 per transformer: A re, A im at c
+//       kind 5 motors and generators (genesis/emachine.h): a = 8 each: kind, volts, watts, rad/s,
+//                      efficiency, volts now, Hz now, rad/s now
+//                      result 7 each: r, x, e, magnetising x, torque at rest, its fall, Hz made
 //   tick_hz() -> int          fixed simulation rate (60)
 //   crush_full() -> int       progress units per piece
 #include <cstddef>
@@ -39,6 +43,8 @@
 #include "gdextension_interface.h"
 
 extern "C" {
+#include "genesis/circuit.h"
+#include "genesis/emachine.h"
 #include "genesis/mechanics.h"
 #include "genesis/network.h"
 #include "genesis/plant.h"
@@ -128,8 +134,8 @@ bool packed_make(const PackedOps &ops, void *out, int64_t count)
 
 // ---- Core adapters (shared by the call and ptrcall paths) --------------------
 
+constexpr int64_t kNodeStride = 6, kEdgeStride = 6, kOutStride = 7;
 constexpr int64_t kSlots = 4;
-constexpr int64_t kNodeStride = 6, kEdgeStride = 6, kInputStride = 2, kOutStride = 7;
 
 // One simulation with the buffers a call needs; allocated on first use, freed at shutdown.
 struct Slot {
@@ -211,16 +217,18 @@ void fill_build(void *out, int64_t slot, const void *nodes, const void *edges)
 void fill_net_step(void *out, int64_t slot, const void *inputs, int64_t ticks)
 {
     Slot *s = slot >= 0 && slot < kSlots ? g_slots[slot] : nullptr;
-    const int64_t count = s ? s->net.node_count : 0;
-    if (s == nullptr || !s->built || packed_size(g_f64, inputs) != count * kInputStride ||
+    const int64_t count = s ? s->net.node_count : 0, size = packed_size(g_f64, inputs);
+    if (s == nullptr || !s->built || (size != count * 2 && size != count * 3) ||
         ticks < 0 || ticks > MECH_NET_MAX_TICKS) {
         g_f64.ctor(out, nullptr);
         return;
     }
     const double *in = count > 0 ? g_api.f64_index_const(inputs, 0) : nullptr;
+    const int64_t stride = count > 0 ? size / count : 2;
     for (int64_t i = 0; i < count; ++i) {
-        s->source[i] = in[2 * i];
-        s->load[i] = in[2 * i + 1];
+        s->source[i] = in[stride * i];
+        s->load[i] = in[stride * i + 1];
+        s->net.line_k[i] = stride == 3 ? in[3 * i + 2] : 0.0;
     }
     if (mech_net_step(&s->net, s->source, s->load, static_cast<int32_t>(ticks)) != MECH_NET_OK) {
         g_f64.ctor(out, nullptr);
@@ -245,7 +253,7 @@ void fill_net_step(void *out, int64_t slot, const void *inputs, int64_t ticks)
 void fill_curve(void *out, int64_t kind, double input)
 {
     double v[3] = {0.0, 0.0, 0.0};
-    if (kind >= MECH_SOURCE_NONE && kind <= MECH_SOURCE_INDUSTRIAL_MOTOR && input >= -MECH_MAX_FLOW_M_S &&
+    if (kind >= MECH_SOURCE_NONE && kind <= MECH_SOURCE_RIVER && input >= -MECH_MAX_FLOW_M_S &&
         input <= MECH_MAX_FLOW_M_S) {
         mech_source_curve(static_cast<int32_t>(kind), input, &v[0], &v[1], &v[2]);
     }
@@ -290,35 +298,72 @@ bool plant_flow(const double *a, int64_t n, const double *b, int64_t m, void *ou
     return true;
 }
 
-bool plant_current(const double *a, int64_t n, const double *b, int64_t m, void *out)
+bool circuit(const double *a, int64_t n, const double *b, int64_t m, void *out)
 {
-    static plant_terminal t[PLANT_MAX_NODES];
-    static plant_wire c[PLANT_MAX_EDGES];
-    if (n % 4 != 0 || m % 3 != 0 || (n /= 4) > PLANT_MAX_NODES || (m /= 3) > PLANT_MAX_EDGES) {
+    static circ_node node[CIRC_MAX_NODES];
+    static circ_branch w[CIRC_MAX_BRANCHES];
+    static circ_trafo t[CIRC_MAX_TRAFOS];
+    int32_t nodes = 0;
+    if (n < 1 || (n - 1) % 8 != 0 || m % 7 != 0 || !to_index(a[0], &nodes) || nodes < 0 || nodes > CIRC_MAX_NODES ||
+        (n = (n - 1) / 8) > CIRC_MAX_BRANCHES || (m /= 7) > CIRC_MAX_TRAFOS) {
         return false;
     }
-    for (int64_t i = 0; i < n; ++i, a += 4) {
-        t[i] = {a[0], a[1], a[2], 0.0, 0.0, a[3] != 0.0, 0};
-    }
-    for (int64_t i = 0; i < m; ++i, b += 3) {
-        c[i] = {0, 0, b[2], 0.0};
-        if (!to_index(b[0], &c[i].a) || !to_index(b[1], &c[i].b)) {
+    ++a;
+    for (int64_t i = 0; i < n; ++i, a += 8) {
+        w[i] = {0, 0, a[2], a[3], a[4], a[5], a[6], a[7], 0.0, 0.0, 0};
+        if (!to_index(a[0], &w[i].a) || !to_index(a[1], &w[i].b)) {
             return false;
         }
     }
-    if (plant_dc_solve(t, static_cast<int32_t>(n), c, static_cast<int32_t>(m)) != PLANT_OK ||
-        !packed_make(g_f64, out, 4 * n + m)) {
+    for (int64_t i = 0; i < m; ++i, b += 7) {
+        t[i] = {0, 0, 0, 0, b[4], b[5], b[6], 0.0, 0.0};
+        if (!to_index(b[0], &t[i].a) || !to_index(b[1], &t[i].b) || !to_index(b[2], &t[i].c) || !to_index(b[3], &t[i].d)) {
+            return false;
+        }
+    }
+    const circ_status s = circ_solve(node, nodes, w, static_cast<int32_t>(n), t, static_cast<int32_t>(m));
+    if ((s != CIRC_OK && s != CIRC_UNSETTLED) || !packed_make(g_f64, out, 1 + 3 * nodes + 3 * n + 2 * m)) {
         return false;
     }
-    double *w = n > 0 ? g_api.f64_index(out, 0) : nullptr;
+    double *o = g_api.f64_index(out, 0);
+    *o++ = s;
+    for (int32_t i = 0; i < nodes; ++i) {
+        *o++ = node[i].re;
+        *o++ = node[i].im;
+        *o++ = node[i].island;
+    }
     for (int64_t i = 0; i < n; ++i) {
-        *w++ = t[i].volts;
-        *w++ = t[i].wanted;
-        *w++ = t[i].given;
-        *w++ = t[i].status;
+        *o++ = w[i].i_re;
+        *o++ = w[i].i_im;
+        *o++ = w[i].limited;
     }
     for (int64_t i = 0; i < m; ++i) {
-        *w++ = c[i].amps;
+        *o++ = t[i].i_re;
+        *o++ = t[i].i_im;
+    }
+    return true;
+}
+
+bool emachines(const double *a, int64_t n, void *out)
+{
+    static emach e[MECH_NET_MAX_NODES];
+    if (n % 8 != 0 || (n /= 8) > MECH_NET_MAX_NODES) {
+        return false;
+    }
+    for (int64_t i = 0; i < n; ++i, a += 8) {
+        e[i] = {0, a[1], a[2], a[3], a[4], a[5], a[6], a[7], 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0};
+        if (!to_index(a[0], &e[i].kind) || !emach_step(&e[i])) {
+            return false;
+        }
+    }
+    if (!packed_make(g_f64, out, 7 * n)) {
+        return false;
+    }
+    for (int64_t i = 0; i < n; ++i) {
+        const double all[7] = {e[i].r, e[i].x, e[i].e, e[i].xm, e[i].t0, e[i].k, e[i].made_hz};
+        for (int64_t k = 0; k < 7; ++k) {
+            *g_api.f64_index(out, 7 * i + k) = all[k];
+        }
     }
     return true;
 }
@@ -364,7 +409,8 @@ void fill_plant(void *out, int64_t kind, const void *a_arr, const void *b_arr)
     const bool ok = kind == 0   ? plant_flow(a, n, b, m, out)
                     : kind == 1 ? n == 4 && (m == 1 || m == 2) && plant_vessels_of_fire(kind, a, b, scale, out)
                     : kind == 2 ? n == 2 && (m == 1 || m == 2) && plant_vessels_of_fire(kind, a, b, scale, out)
-                    : kind == 3 && plant_current(a, n, b, m, out);
+                    : kind == 4 ? circuit(a, n, b, m, out)
+                    : kind == 5 && m == 0 && emachines(a, n, out);
     if (!ok) {
         g_f64.ctor(out, nullptr);
     }

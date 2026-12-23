@@ -15,7 +15,7 @@ func refresh() -> String:
 	var s: GameSession = panel.session
 	var now: int = Quests.tier(s)
 	for t in range(1, Quests.TIERS.size() + 1):
-		if t in [1, Quests.ERA_ONE + 1, Quests.BRIDGE + 1]:
+		if t in [1, Quests.ERA_ONE + 1, Quests.BRIDGE + 1, Quests.ERA_TWO + 1]:
 			_text(Quests.ERAS[int(t > Quests.ERA_ONE) + int(t > Quests.BRIDGE)]["name"], UiKit.ACCENT, 17)
 		else:
 			_text("        needs all of the above", UiKit.TEXT_OFF, 11)

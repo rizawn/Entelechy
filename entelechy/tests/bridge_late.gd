@@ -66,7 +66,7 @@ func _phase_e() -> void:
 	await machines(20.0)
 	net = w.sim.plant.current.island(meter)
 	print("BRIDGE overload: wanted %.0f W, given %.0f W, fuse tripped %s, %s" % [net["wanted"], net["given"], s.buildings[fuse].get("tripped", false), say(fuse)])
-	check("current.has_a_limit", float(net["given"]) <= PilotCurrent.DYNAMO_W + 0.5 and (s.buildings[fuse].get("tripped", false) or float(net["wanted"]) > float(net["given"])), say(meter))
+	check("current.has_a_limit", float(net["given"]) <= 320.0 + 0.5 and (s.buildings[fuse].get("tripped", false) or float(net["wanted"]) > float(net["given"])), say(meter))
 	for z in [8, 10]: # the two motors too many go again
 		remove(at(12, z))
 		remove(at(11, z))
