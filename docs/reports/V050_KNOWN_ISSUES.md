@@ -7,9 +7,14 @@
 - A free editor for machines of one's own.
 - Steel ladder, pipe rack, cable support, ventilation opening, conveyor support frame, steam flow meter (asked for in Era II).
 
+**Not finished before the release**
+- The electrical works were not yet measured under load, and the exported game was not yet tested (steps 81 to 88 of the survival acceptance).
+
 **Not proven**
 - No person has played or listened to this version. Pace, difficulty, comfort and sound are unknown. All play is scripted, moves the player instead of walking, and runs machine time faster than real time.
-- One PC (Ryzen AI 7 350, RTX 5060 Laptop, Windows 11). Integrated and AMD graphics untested. No temperatures measured.
+- 49 of the 95 placeable pieces of Era III and 15 of its 73 other things were used in tests only, not in the survival play. List in `V050_FULL_ITEM_AUDIT.md`.
+- One PC (Ryzen AI 7 350, RTX 5060 Laptop, Windows 11). Integrated and AMD graphics untested. No temperature or power draw measured. The native core and the headless tests also pass on Linux; the game is not offered there.
+- The played world ran at 5.69 ms a frame on High in one run and at 11.53 ms in another. The cause was not traced.
 - The solver was compared with circuits worked out by hand and with its own balance of watts, not with a professional circuit simulator.
 
 **Limits of the electrical model**
@@ -18,6 +23,13 @@
 - No earth faults and no electric shock. The earth rod is a building rule for 3300 V.
 - Trains do not derail. A train does not see a wagon that stands on the other branch of a switch.
 - Era III is seven stages in a row.
+
+**Small faults that were seen and left**
+- The build preview and the panel show the speed of the river for the waterwheel only, not for the river turbine.
+- The text of the electric inserter says a third of the power of a steam arm. By the data it is about half, 120 W against 250 W.
+- While riding the train, the prompt still asks to put the locomotive on the rails.
+- The dots of the posts hide small components on a board. The upper hoops of the industrial tank stand in the air. The box of the graph can stay empty.
+- More about these pictures in `V050_VISUAL_VALIDATION.md`.
 
 **Still open from earlier versions**
 - Loops of shafts are refused. Water and steam have no pipe friction. Boilers do not explode.

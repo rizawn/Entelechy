@@ -40,7 +40,7 @@ audit, survival run, book, export.
 
 ## Resume here (2026-12-24)
 
-- Content of all seven phases is in the game: 168 definitions, 85 machines, stages 22 to 28. Native tests, unit suites and audits pass.
-- Survival play `tests/era3_check.gd <folder> <first> <last>`: phases 1 (direct current) and 2 (alternating current) passed. 3 distribution, 4 control, 5 electrified works, 6 storage, 7 power station and railway, 8 plan and state, 9 a new process.
-- Written: engineering notes, guides, tutorials, catalogues, reports of the test benches and of the saves.
-- Still open: play phases 3 to 9, `bench.gd -- era3`, scene checks, `audit_report.gd`, provenance, export 0.5.0 and test of the exe, reports of play, performance, pictures, known issues and release.
+- Content of all seven phases is in the game: 168 definitions, 85 machines, stages 22 to 28. Native tests, all 31 suites, the scene checks and the audit pass.
+- Survival play `tests/era3_check.gd <folder> <first> <last>`: phases 1 to 9 passed in the last run of each: direct current, alternating current, distribution, control, electrified works, storage, power station and railway, plan and state, a new process.
+- Written: engineering notes, guides, tutorials, catalogues, provenance, pictures, reports of tests, items, play, performance, pictures, known issues, changelog for developers.
+- Still open, all on the Windows PC: benchmark of the electrical works with the engines in steam, last run of all tests, export 0.5.0, test of the exe (steps 81 to 88), release report and manifest. The order is in `docs/qa/QA_CONTINUATION_CHECKPOINT.md`.
