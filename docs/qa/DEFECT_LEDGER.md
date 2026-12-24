@@ -25,6 +25,10 @@ Defects of the game found while building and auditing 0.4.0, and the ones the au
 | D-020 | Electric train on natural ground | P1 | closed |
 | D-010 | Goal "products put into crates" | P3 | open, accepted |
 | D-021 | Direct3D 12 on Intel Iris Xe | P1 | closed: the game uses Vulkan |
+| D-022 | Oscilloscope and multimeter: script error | P2 | closed before 0.6.0 |
+| D-023 | Worlds of Era IV written as format 6 | P1 | closed before 0.6.0 |
+| D-024 | Empty computer or controller: error at every save | P3 | closed before 0.6.0 |
+| D-025 | One large net made electronics slow | P2 | closed before 0.6.0 |
 
 ## D-001 Drain valve hardly drains
 - **Reproduce:** full industrial tank, pipe, drain valve, open it.
@@ -144,6 +148,33 @@ Defects of the game found while building and auditing 0.4.0, and the ones the au
 - **Changed:** `entelechy/project.godot`: `rendering_device/driver.windows` is `vulkan` for everybody. Decided by the Founder on 2026-12-25. The fault of the driver is still there: who starts the game with `--rendering-driver d3d12`, or has no Vulkan, can meet it.
 - **Retest:** on the same PC with the setting of the game and no flag, 2026-12-25: `smoke_run` 76 of 76 and `visual_check` 695 of 695, both on Vulkan, no error of the graphics. Before that the electrical works ran for ten minutes with 1000 machines.
 - **Not tried:** a newer Intel driver; Vulkan on the RTX 5060, where all earlier versions ran with Direct3D 12; a PC without Vulkan.
+
+## D-022 Oscilloscope and multimeter raised a script error
+- **Found by:** the survival play of Era IV, phase 2, at the first look through the oscilloscope.
+- **Reproduce:** put the instrument on the bench and open its page before its probes have read anything.
+- **Expected:** an empty screen. **Actual:** "Out of bounds get index '0' (on base: 'Array')", the page stayed blank that time.
+- **Cause:** the page drew a line for every probe, whether there was a reading for it or not.
+- **Changed:** `entelechy/scripts/ui/instruments.gd`: only what has been read is drawn; before that it says "The probes have seen nothing yet".
+- **Retest:** `lab_check` in a window, survival phase 2 from the start.
+
+## D-023 Worlds of Era IV were written as format 6
+- **Found by:** reading the save code for the migration report.
+- **Reproduce:** save a world with a breadboard, open it with 0.5.0.
+- **Expected:** 0.5.0 refuses it. **Actual:** the format number was still that of 0.5.0, so it would have opened it, dropped every board and design and written the rest back. The copy of the original before the first save was not made either.
+- **Changed:** `entelechy/scripts/core/save_manager.gd`: format 7.
+- **Retest:** `test_audit_stress :: test_a_world_of_0_5_0_moves_on`, new: the old file is kept beside the new one.
+
+## D-024 An empty computer or controller wrote an error into the log at every save
+- **Reproduce:** place a controller, write no program, save.
+- **Cause:** an empty memory was packed all the same; the engine refuses to pack nothing.
+- **Changed:** `entelechy/scripts/electronics/processor.gd`: an empty memory is an empty text.
+- **Retest:** `test_era4_logic :: test_a_processor_in_a_save`, `test_era4_world`.
+
+## D-025 Circuits on one large net were slow
+- **Found by:** `bench_electronics`: 200 components on one net took 76 ms, 500 took 585 ms for a tenth of a second.
+- **Cause:** the solver went through every place of its table, though almost all are empty.
+- **Changed:** `core/src/analog.c`: only filled places are visited, in an order that keeps them few. `entelechy/scripts/electronics/`: boards far from the player take turns.
+- **Retest:** 200 components 8.4 ms, 500 components 46 ms. `test_analog :: test_large`; all answers as before.
 
 ## Faults of test scripts, corrected
 Hammer put into a crate before use; a fuel that was also an ingredient burnt; the sand of the foundry made from its own waste without end; a click too many that fed the next run; dictionaries compared by their order; a hose expected to lift water to a pump. In each case the game was right and the script was changed, never a limit of the game. The benchmark of the electrical works read its lamps right after sixty steps of the current without the shafts, when the alternators had run empty, and reported 0 W; in play they had 50 W the whole time (2026-12-25). Phase E of Era 1.5 gave a small motor one log to show that it is too weak for the saw. Since 0.5.0 a motor that already turns cuts that one log by its swing, and stalls at the second; the script now gives five (2026-12-25). Phase A of Era III asked for 200 pieces in a crate after a larger one was put over it; making the larger one had taken nine out of it. The script now compares before and after (2026-12-25).

@@ -222,7 +222,7 @@ func _drawing() -> void:
 		tools.which = t
 		return tools._said() == "")
 	tools._hold()
-	lab.bench.house().traces.clear()
+	lab.bench.house().listen(PackedInt32Array())
 	dumb.append_array(Instruments.NAMES.keys().filter(func(t: String) -> bool:
 		tools.which = t
 		return tools._said() == ""))
