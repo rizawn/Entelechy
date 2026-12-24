@@ -8,7 +8,7 @@
 | Varnish | coal tar and latex | wire, sheets and paper |
 | Insulating paper | fibre sheet and varnish | between windings and iron |
 | Electrical sheet, laminated core | steel sheet and varnish, rivets | cores of motors and transformers |
-| Copper bar | refined copper | busbars, slip rings, contacts |
+| Copper bar | refined copper | busbars, cage rotors, contacts |
 | Contact tips, steel springs | copper bar, tin and springs; steel wire | relays, switches, breakers |
 | Lead plate, sealed electrolyte | lead from slag of the furnaces | battery cells. A sealed game part: no chemistry to handle |
 | Porcelain, insulating oil | fireclay and silica sand; coal tar and fine sand | overhead lines and big transformers |
@@ -28,6 +28,10 @@ From these come the parts that machines share: electromagnet, wound stator, cage
 | Armoured cable, buried | 3 | 60 | 4000 | 24 | 0.004 |
 | Railway cable | 2 | 80 | 750 | 16 | 0.002 |
 | Contact wire, bare | 1 | 120 | 700 | 12 | 0.0005 |
+
+Between two ordinary machines any cable reaches 8 m at most. The longer spans hold only between posts made for it: poles, masts, rail feeders, busbars and cable pits.
+
+Not all of this comes with stage 22. Porcelain, three-core and feeder cable and the crimping tool open in stage 23, overhead line, armoured cable and insulating oil in 24, the railway cables in 28.
 
 A cable warms with the square of its amperes. A little too much is allowed for a while; far too much burns it through. More volts than its cover stands burn it as well. A burnt cable gives no copper back.
 

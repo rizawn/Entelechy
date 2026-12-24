@@ -8,7 +8,7 @@ alternator → main breaker → busbar → branch breaker → machine
                                    → lighting transformer → lamps
 ```
 
-- **Busbar:** sixteen cables may end on it, three on a pole. Build one near the source and one at every site.
+- **Busbar:** sixteen cables may start from it, eight from a pole or any other machine. Build one near the source and one at every site.
 - **Poles:** overhead line reaches 24 m between line poles and 40 m between towers. Armoured cable goes underground between two cable pits.
 - **One breaker for each branch**, a slower and bigger one in front. Then a fault puts out one branch only.
 - **Voltage drop:** the panel of a pole or meter lists each cable with its ohms, amperes and lost watts. More than a tenth lost is too much: thicker cable, or transformers.

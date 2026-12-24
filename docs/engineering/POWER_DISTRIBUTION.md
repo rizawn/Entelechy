@@ -10,4 +10,4 @@
 
 **Texts:** island summary (sources, asked, delivered, lost, free) and, with electrical help switched off, one line for each cable with ohms, amperes, drop and loss.
 
-Measured: 71 m at the same load lose 2.69 W a core at 400 V and 0.07 W at 3300 V.
+Measured: 71 m at the same load lose 2.69 W in all three wires together at 400 V and 0.07 W at 3300 V.

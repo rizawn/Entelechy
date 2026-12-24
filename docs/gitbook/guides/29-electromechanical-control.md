@@ -14,7 +14,7 @@ A coil pulls, a contact moves. With that, a small current switches a big one, an
 
 **Contact numbers:** a coil lies between A1 and A2. 13-14 closes when it pulls, 21-22 opens. A changeover leads 11 to 14 when worked and to 12 at rest.
 
-**Pick and drop:** a coil pulls at about 85 % of its volts and holds until well below that, so it does not chatter when the line sags a little.
+**Pick and drop:** a coil pulls at 70 % of its volts and holds down to 35 %, so it does not chatter when the line sags a little. Two are stricter: the transfer switch pulls at 85 % and lets go at 75 %, the load shedder at 90 and 82 %.
 
 | Switch | Stands against | [T] sets | Lets go at |
 |---|---|---|---|

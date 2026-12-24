@@ -4,7 +4,7 @@
 
 A bench with a mounting board. It is the place to learn on, and it makes finer electrical parts than a workbench.
 
-1. Click the bench. The board opens; it is drawn as a circuit diagram.
+1. Click the bench. The board opens and you look down on it: the components lie there as they are, each with bright dots for its posts.
 2. Choose a component on the left, then click the board. `R` turns it. The component comes out of your bag.
 3. Click a post, then another post: a wire joins them. The same two clicks take it off again. `X` takes off what is under the pointer.
 4. The eight posts of the strip at the lower edge lead outside. Tie cables to the bench at the same numbers.

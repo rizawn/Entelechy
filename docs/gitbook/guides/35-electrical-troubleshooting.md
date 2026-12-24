@@ -14,6 +14,10 @@
 | OVERHEATING | the winding carries too much | free the shaft, raise the volts, add a fan |
 | BURNT OUT | it went on for too long | mend it: copper coil for a motor, copper wire for a lamp |
 | BREAKER OPEN, FUSE OPEN | too much current passed | find the fault, then click it |
+| RELAY OPEN | an overload relay saw too much current | find out why the motor is overloaded, then click it |
+| SWITCHED OFF | a switch or machine is off by hand | click it |
+| NOT EARTHED | a big transformer without an earth rod | drive one into the ground within 4 m |
+| OUT OF STEP | an alternator runs at another frequency than the line | bring both to one speed |
 | WORKED, AT REST | state of a coil, with its volts | compare with what you expect |
 
 **A method that always works:** start at the source. Volts there? Then one device further, until they are gone. The fault lies between the last place with volts and the first without.
