@@ -1,6 +1,6 @@
 # Performance | 0.5.0
 
-Ryzen AI 7 350, RTX 5060 Laptop, Windows 11, on the mains, 1920x1080, VSync off. `tests/bench.gd`, one scene after another, run from the project and not from the exported game. Raw lines: `data/v050_bench.txt`. Milliseconds a frame: mean / p95 / p99. The 1 % low in frames a second is 1000 divided by p99.
+Ryzen AI 7 350, RTX 5060 Laptop, Windows 11, on the mains, 1920x1080, VSync off. `tests/bench.gd`, one scene after another, run from the project and not from the exported game. Raw lines: `data/v050_bench.txt`. These runs used Direct3D 12. The release uses Vulkan (D-021), and on this PC the figures were not measured again with it. Milliseconds a frame: mean / p95 / p99. The 1 % low in frames a second is 1000 divided by p99.
 
 ## Against 0.4.0, High
 
@@ -51,9 +51,23 @@ High was measured twice and one figure is double the other. The cause was not tr
 
 ## Electrical works and ten minutes without a break
 
-@@ERA3_BENCH@@
+Measured on 2026-12-25 on another PC, the only one at hand: Core i7-1165G7 with its integrated Iris Xe (driver 32.0.101.5768), 16 GB, on the mains, Vulkan. One works is 20 machines: steam engine, three-phase alternator, two transformers, two motors, charger, battery, control circuit, lamps and meters. The boilers are kept full. The figures say how the works behave under load and what integrated graphics can do. They cannot be compared with the tables above.
 
-The lines "era 3" and "soak" in the raw file are not used here. In those runs the steam engines had run out of steam and the lamps showed 0 W, so they show a works standing idle and not one under load. They are measured again.
+| Machines | Laptop, 1920x1061 | High, 1370x749 | Whole tick | One step of the current | Memory, Laptop / High |
+|---|---|---|---|---|---|
+| 20 | 38.63 / 37.25 / 38.52, first frames of up to 1.8 s in it | 67.90 / 70.97 / 78.05 | 0.09 ms | 0.28 ms | 164 / 210 MB |
+| 100 | 28.69 / 37.78 / 40.21 | 59.89 / 69.92 / 74.80 | 0.38 ms | 1.24 ms | 170 / 217 MB |
+| 500 | 33.58 / 47.92 / 61.78 | 69.35 / 88.89 / 95.17 | 1.84 ms | 7.09 ms | 193 / 246 MB |
+| 1000 | 46.90 / 80.22 / 106.76 | 76.73 / 106.23 / 122.34 | 4.54 ms | 13.09 ms | 220 / 271 MB |
+
+- The window was not the same size in both series, so the presets cannot be compared with each other either.
+- The motor of the first works turned at 150 rpm. In the series on High its lamp was read at 50 W at every size, and in both series at the end.
+- The graphics chip is the limit: 28 to 38 of the 29 to 47 ms on Laptop, 59 to 75 of the 60 to 77 ms on High. Laptop is the preset for such a PC. High is not playable there, 13 to 17 frames a second.
+- At 1000 machines one step of the current takes 13 ms. It comes ten times a second, so it makes single frames slow, which is seen in p95 and p99.
+
+**Ten minutes without a break**, 1000 machines, Laptop: every minute between 29.72 and 35.51 ms in the mean, 30.62 in the eighth and 31.79 in the tenth, so nothing grows slower. Memory 220 MB, 11 886 nodes and 17 630 objects in each of the ten minutes. The slowest frame of all was 173 ms. At the end the motor turned at 150 rpm and the lamp had 50 W.
+
+The older lines "era 3" and "soak" in the raw file, from the RTX 5060, are not used. They show lamps at 0 W. That was a fault of the script: it read them after sixty steps of the current without the shafts, when the alternators had run empty. Whether the engines of those runs had steam all the time cannot be told from the file. This scene has to be measured again on that PC.
 
 ## Where the time goes
 
@@ -71,6 +85,7 @@ As in 0.4.0, single slow frames of over 100 ms remain at 1000 machines. What mak
 
 - Temperature, power draw and fan noise.
 - Laptop and Low in any scene but the played world. The figures of 0.4.0 were not repeated.
-- Integrated graphics, AMD cards, battery.
-- The exported game.
+- AMD cards, battery. Of integrated graphics only the electrical works above.
+- The RTX 5060 with Vulkan.
+- The frame rate of the exported game.
 - A person's own factory.

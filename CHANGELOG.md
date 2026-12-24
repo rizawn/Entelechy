@@ -10,6 +10,7 @@
 - Meters for the panel and the hand. Setting "electrical help" with no effect on the balance of energy.
 - Several sources of current may share one group of cables.
 - Saves: format 6. Worlds of all earlier versions are converted and the original file is kept. 0.4.0 cannot open worlds saved by 0.5.0.
+- Windows: the game draws with Vulkan instead of Direct3D 12, whose driver on Intel Iris Xe could stop in the middle of play. Without Vulkan it falls back to Direct3D 12.
 - Put off: dams and pumped storage, steam locomotives, passenger cars.
 
 # 0.4.0 | 2026-12-24

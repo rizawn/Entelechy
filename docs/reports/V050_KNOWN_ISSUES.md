@@ -8,12 +8,12 @@
 - Steel ladder, pipe rack, cable support, ventilation opening, conveyor support frame, steam flow meter (asked for in Era II).
 
 **Not finished before the release**
-- The electrical works were not yet measured under load, and the exported game was not yet tested (steps 81 to 88 of the survival acceptance).
+- The exported game was not yet tested (steps 81 to 88 of the survival acceptance).
 
 **Not proven**
 - No person has played or listened to this version. Pace, difficulty, comfort and sound are unknown. All play is scripted, moves the player instead of walking, and runs machine time faster than real time.
 - 49 of the 95 placeable pieces of Era III and 15 of its 73 other things were used in tests only, not in the survival play. List in `V050_FULL_ITEM_AUDIT.md`.
-- One PC (Ryzen AI 7 350, RTX 5060 Laptop, Windows 11). Integrated and AMD graphics untested. No temperature or power draw measured. The native core and the headless tests also pass on Linux; the game is not offered there.
+- Two PCs, both with Windows 11: Ryzen AI 7 350 with RTX 5060 Laptop, and Core i7-1165G7 with Iris Xe. The first has only run the game with Direct3D 12, the second is the only one on which Vulkan, the present setting, was tried. AMD graphics untested. No temperature or power draw measured. The native core and the headless tests also pass on Linux; the game is not offered there.
 - The played world ran at 5.69 ms a frame on High in one run and at 11.53 ms in another. The cause was not traced.
 - The solver was compared with circuits worked out by hand and with its own balance of watts, not with a professional circuit simulator.
 
@@ -35,5 +35,5 @@
 - Loops of shafts are refused. Water and steam have no pipe friction. Boilers do not explode.
 - Goods that an arm moves from crate to crate count again for the goal "products put into crates" (D-010).
 - The bag has 36 places and there are now 576 kinds of things. Build large crates early.
-- Above about 1000 machines in view the frame rate falls, see the performance report. The first load after installing takes about 20 s.
+- On integrated graphics (Iris Xe) 1000 electrical machines in view run at 21 frames a second with the Laptop preset and 13 on High. On the RTX 5060 the frame rate falls above about 1000 machines. See the performance report. The first load after installing takes about 20 s.
 - English only, no gamepad, no progress for the time the game was closed.

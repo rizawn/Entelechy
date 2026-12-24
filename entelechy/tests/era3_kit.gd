@@ -46,8 +46,9 @@ func tidy(free: int = 16) -> void:
 		if not old.is_empty():
 			await make("steel_crate", 1)
 			await go(w.build.model_position(old[0]))
+			var had: int = Logistics.crate_total(s.buildings[old[0]]) # making the new one may have taken from it
 			place("steel_crate", old[0], int(s.buildings[old[0]]["rot"]))
-			check("yard.grows", Logistics.crate_total(s.buildings[old[0]]) == 200, "a steel crate over a crate, %d pieces kept in it" % Logistics.crate_total(s.buildings[old[0]]))
+			check("yard.grows", s.buildings[old[0]]["kind"] == "steel_crate" and Logistics.crate_total(s.buildings[old[0]]) == had, "a steel crate over a crate, %d of %d pieces kept in it" % [Logistics.crate_total(s.buildings[old[0]]), had])
 		_growing = false
 	await super(free)
 

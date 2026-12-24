@@ -20,6 +20,10 @@ The list for players is the first entry of [CHANGELOG.md](../../CHANGELOG.md). B
 - New fields of a machine: `el` (volts, watts, posts), `wire`, `works_as` (the older machine it is), `board`, `senses`, `span`, `shows`, `earth`.
 - An electric machine is the older machine with a motor in its own shaft node. Recipes, stalls and books stay the same code.
 
+## Drawing
+
+- `project.godot`: `rendering_device/driver.windows` is `vulkan`, it was `d3d12` since 0.1. Decided by the Founder on 2026-12-25 because of D-021. Godot's own fallback to Direct3D 12 stays on. `--rendering-driver d3d12` still starts the old way.
+
 ## Saves
 
 - Format 6. New: posts of a cable end, boards with parts and wires, positions of switches, heat of windings and cables, charge of batteries, trains. `SaveManager` converts 1 to 5 and keeps the original.

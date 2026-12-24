@@ -10,7 +10,7 @@
 - **Known limitation:** soil is one kind of material. There are no soil layers, and ground cannot be shaped under buildings.
 - **Known limitation:** concrete does not crack, and weather does not change its curing.
 - **Known limitation:** goods put from crate to crate by an arm count again for the goal "products put into crates".
-- **Known limitation:** English only, no gamepad, tested on one PC.
+- **Known limitation:** English only, no gamepad, tested on two PCs, one with an RTX 5060 and one with Intel Iris Xe graphics. AMD graphics were never tried.
 - **Known limitation:** no progress for the time the game was closed.
 
 The full list is in the known-issues report of the release.

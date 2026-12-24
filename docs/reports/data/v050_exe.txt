@@ -1,0 +1,27 @@
+# exe_check.ps1, 2026-12-25 03:16, Entelechy.exe SHA-256 2e171f91236b3aeeab748d134c6e02993b91dcd8608c61ea70a35dda9724c760
+# World: survival play after Era II phase 7 (seed 42). Core i7-1165G7, Iris Xe, Vulkan. Files: C:/IzoLabs/EntelechyCache/qa/exe-20261225-031622
+# The first comparison failed at reload.cables_and_boards: it asked for the same heat of cables to the last digit. Now with a tolerance, same saves.
+start 1
+2026-12-25 03:16:30 [INFO] app: continue seed=42
+2026-12-25 03:17:11 [INFO] app: world ready: 55 chunks, seed 42
+2026-12-25 03:18:12 [INFO] save: saved 183 buildings to user://saves/world.json
+2026-12-25 03:18:19 [INFO] app: exit
+start 2
+2026-12-25 03:18:27 [INFO] app: continue seed=42
+2026-12-25 03:18:34 [INFO] app: world ready: 31 chunks, seed 42
+2026-12-25 03:18:34 [INFO] save: saved 183 buildings to user://saves/world.json
+2026-12-25 03:19:37 [INFO] save: saved 183 buildings to user://saves/world.json
+2026-12-25 03:19:44 [INFO] app: exit
+EXE PASS production.first_start  61 s played, runs more: {'worked:steam_drill': 2}
+EXE PASS reload.machines  183 machines
+EXE PASS reload.parts  85 parts
+EXE PASS reload.bag  2 places used
+EXE PASS reload.goals  71 goals
+EXE PASS reload.cables_and_boards  15 links, 0 boards
+EXE PASS reload.heat_of_cables  at most 5.63e-14 apart
+EXE NOT TESTED reload.charge  nothing of it in this world
+EXE PASS reload.water  730.2, then 730.2 l of water; 0.4 s of play between the two saves
+EXE PASS reload.steam  293.5, then 293.5 kJ of steam; 0.4 s of play between the two saves
+EXE NOT TESTED reload.trains  none in this world
+EXE PASS production.second_start  62 s played, runs more: {'worked:steam_drill': 3}
+EXE RESULT 0 failed

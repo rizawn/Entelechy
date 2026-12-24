@@ -23,7 +23,8 @@ One line for each defect. How to reproduce it, the cause and the files are in [D
 | D-018 | Arms of newer machines without moving parts when classes load in another order | Shared tables copied from a list still empty | List made when first asked for | `test_a_newer_machine_moves_like_its_older_kind` |
 | D-019 | Load shedder switched on and off without end with a motor behind it | It let go within one step of a sag | The line has to stay low for 3 s; takes back at 90 % | `test_load_shedder_lets_a_motor_start` |
 | D-020 | An electric train stuck at the first step of the ground | Too heavy, geared too fast | Gear for 3 m/s, 2 tonnes, says when a place is too steep | `test_a_loaded_train_climbs_a_step_of_the_ground` |
+| D-021 | On Intel Iris Xe the picture died after one to three minutes, or the game crashed | The graphics driver hangs with Direct3D 12 | The game draws with Vulkan | `smoke_run` in a window on that PC |
 
-**Sum:** 20 found, 19 repaired, 1 open. D-006 to D-009 were repaired in 0.3.6 and 0.3.6.1; found in 0.4.0: eleven, one of them left open; found in 0.5.0: D-016 to D-020, all repaired. Open: D-010, P3, accepted: goods moved from crate to crate count again for one goal.
+**Sum:** 21 found, 20 repaired, 1 open. D-006 to D-009 were repaired in 0.3.6 and 0.3.6.1; found in 0.4.0: eleven, one of them left open; found in 0.5.0: D-016 to D-021, all repaired or, for D-021, avoided. Open: D-010, P3, accepted: goods moved from crate to crate count again for one goal.
 
 No repair raised a supply, removed a need for energy, switched off a collision, skipped a check or hid an item.

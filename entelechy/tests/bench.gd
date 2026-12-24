@@ -305,6 +305,9 @@ func _era3(soak):
 				_steam_for(works)
 			w.sim.advance(1.0 / 60.0)
 		var tick = (Time.get_ticks_usec() - t) / 600000.0
+		var o0 = Vector2i(-25, -15)
+		# Read before the steps below: they take current without turning the shafts, and the alternators run empty.
+		var lit = "motor %.0f rpm, lamp %.0f W" % [w.sim.rpm_of(o0 + Vector2i(9, 0)), w.sim.plant.current.by_cell[o0 + Vector2i(7, 1)].watts]
 		var step = 0
 		t = Time.get_ticks_usec()
 		for i in 60:
@@ -312,10 +315,11 @@ func _era3(soak):
 			step += 1
 		step = (Time.get_ticks_usec() - t) / 1000.0 / step
 		_steam_for(works)
-		var o0 = Vector2i(-25, -15)
+		for i in 60: # everything under current again before the frames are measured
+			w.sim.advance(1.0 / 60.0)
 		w.sim.set_physics_process(true)
-		await _measure("era 3, %d machines" % (works * 20), "| rebuild %.1f ms, whole tick %.3f ms, one current step %.3f ms, %d parts, motor %.0f rpm, lamp %.0f W" % [
-			rebuild, tick, step, w.sim.plant.current.parts.size(), w.sim.rpm_of(o0 + Vector2i(9, 0)), w.sim.plant.current.by_cell[o0 + Vector2i(7, 1)].watts])
+		await _measure("era 3, %d machines" % (works * 20), "| rebuild %.1f ms, whole tick %.3f ms, one current step %.3f ms, %d parts, %s" % [
+			rebuild, tick, step, w.sim.plant.current.parts.size(), lit])
 		w.sim.set_physics_process(false)
 	w.sim.set_physics_process(true)
 	await _soak(soak)

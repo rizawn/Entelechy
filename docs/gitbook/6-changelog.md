@@ -13,6 +13,7 @@
 - Nine meters, a test meter for the hand, and a setting for how much electrical help the game gives.
 - Saves move to a new format; the original is kept.
 - Sounds for transformers, contactors, bells and trains.
+- The game draws with Vulkan. Direct3D 12, used before, could stop the picture on Intel Iris Xe graphics.
 
 ## 0.4.0 The Industrial Revolution
 

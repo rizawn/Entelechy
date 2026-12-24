@@ -471,5 +471,7 @@ func _phase_9() -> void:
 	check("reload.current_flows", watts(at(6, 0)) > 50.0 and part(at(6, 0)).zone.hz > 40.0, "%.0f W at %.1f Hz" % [watts(at(6, 0)), part(at(6, 0)).zone.hz])
 	check("reload.work_goes_on", worked.call() > runs, "%d runs more by machines on current" % (worked.call() - runs))
 	await view(at(6, 3), 14.0, 30, 35, "9_after_loading")
+	app.save_game() # a world at work, for the test of the exported game (scripts/server/exe_check.ps1)
+	DirAccess.copy_absolute(ProjectSettings.globalize_path(app.save_path), ProjectSettings.globalize_path(_file(9)))
 	note("book of energy: %s" % s.ledger)
 	note("done in survival: %s" % [s.stats.keys().filter(func(k: String) -> bool: return k.contains(":")).size()])

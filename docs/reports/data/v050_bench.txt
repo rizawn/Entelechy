@@ -58,3 +58,26 @@ BENCH soak 60 s              avg 12.80 ms (78 fps) p95 20.73 p99 25.72 max 30.3 
 BENCH soak 60 s              avg 13.41 ms (75 fps) p95 21.29 p99 30.89 max 33.2 | cpu 6.67 gpu 7.04 | draws 5768 prims 7.44M chunks 57 | ram 339 vram 867 MB | nodes 13193 objects 19853
 BENCH soak 60 s              avg 20.65 ms (48 fps) p95 38.65 p99 44.06 max 47.8 | cpu 10.36 gpu 7.67 | draws 5768 prims 7.44M chunks 57 | ram 339 vram 867 MB | nodes 13193 objects 19853
 BENCH soak 60 s              avg 15.91 ms (63 fps) p95 26.60 p99 33.78 max 38.6 | cpu 7.92 gpu 7.21 | draws 5768 prims 7.44M chunks 57 | ram 339 vram 867 MB | nodes 13193 objects 19853
+# 2026-12-25, i7-1165G7 with Iris Xe, Vulkan, works under load. In the Laptop series "lamp 0 W" is a fault of reading that was repaired before the High series.
+BENCH Intel(R) Iris(R) Xe Graphics, 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz, (1920, 1061), preset 5
+BENCH era 3, 20 machines     avg 38.63 ms (26 fps) p95 37.25 p99 38.52 max 1794.6 | cpu 8.39 gpu 32.06 | draws 841 prims 1.09M chunks 37 | ram 164 vram 260 MB | rebuild 1.2 ms, whole tick 0.094 ms, one current step 0.283 ms, 17 parts, motor 150 rpm, lamp 0 W
+BENCH era 3, 100 machines    avg 28.69 ms (35 fps) p95 37.78 p99 40.21 max 67.7 | cpu 3.43 gpu 27.90 | draws 1093 prims 1.20M chunks 37 | ram 170 vram 260 MB | rebuild 5.0 ms, whole tick 0.378 ms, one current step 1.244 ms, 85 parts, motor 150 rpm, lamp 0 W
+BENCH era 3, 500 machines    avg 33.58 ms (30 fps) p95 47.92 p99 61.78 max 167.5 | cpu 4.62 gpu 32.29 | draws 1954 prims 1.87M chunks 37 | ram 193 vram 262 MB | rebuild 23.8 ms, whole tick 1.835 ms, one current step 7.090 ms, 425 parts, motor 150 rpm, lamp 0 W
+BENCH era 3, 1000 machines   avg 46.90 ms (21 fps) p95 80.22 p99 106.76 max 165.7 | cpu 8.40 gpu 38.27 | draws 3077 prims 2.94M chunks 37 | ram 220 vram 268 MB | rebuild 56.1 ms, whole tick 4.543 ms, one current step 13.093 ms, 850 parts, motor 150 rpm, lamp 0 W
+BENCH soak 60 s              avg 31.64 ms (32 fps) p95 57.98 p99 71.25 max 76.8 | cpu 7.51 gpu 23.06 | draws 3033 prims 2.51M chunks 37 | ram 220 vram 227 MB | nodes 11886 objects 17630
+BENCH soak 120 s             avg 34.95 ms (29 fps) p95 66.06 p99 94.38 max 106.7 | cpu 7.62 gpu 25.71 | draws 3033 prims 2.51M chunks 37 | ram 220 vram 227 MB | nodes 11886 objects 17630
+BENCH soak 180 s             avg 30.08 ms (33 fps) p95 56.19 p99 64.14 max 70.7 | cpu 6.81 gpu 24.24 | draws 3033 prims 2.51M chunks 37 | ram 220 vram 227 MB | nodes 11886 objects 17630
+BENCH soak 240 s             avg 29.72 ms (34 fps) p95 51.78 p99 62.88 max 74.5 | cpu 6.71 gpu 24.36 | draws 3033 prims 2.51M chunks 37 | ram 220 vram 227 MB | nodes 11886 objects 17630
+BENCH soak 300 s             avg 33.73 ms (30 fps) p95 63.70 p99 72.47 max 74.9 | cpu 6.97 gpu 27.78 | draws 3033 prims 2.51M chunks 37 | ram 220 vram 227 MB | nodes 11886 objects 17630
+BENCH soak 360 s             avg 35.51 ms (28 fps) p95 64.14 p99 75.23 max 84.6 | cpu 8.16 gpu 25.81 | draws 3033 prims 2.51M chunks 37 | ram 220 vram 227 MB | nodes 11886 objects 17630
+BENCH soak 420 s             avg 32.32 ms (31 fps) p95 59.80 p99 72.08 max 82.3 | cpu 7.23 gpu 25.26 | draws 3033 prims 2.51M chunks 37 | ram 220 vram 227 MB | nodes 11886 objects 17630
+BENCH soak 480 s             avg 30.62 ms (33 fps) p95 51.88 p99 59.95 max 62.7 | cpu 6.74 gpu 25.46 | draws 3033 prims 2.51M chunks 37 | ram 220 vram 227 MB | nodes 11886 objects 17630
+BENCH soak 540 s             avg 32.83 ms (30 fps) p95 59.02 p99 110.18 max 173.2 | cpu 6.82 gpu 25.37 | draws 3033 prims 2.51M chunks 37 | ram 220 vram 227 MB | nodes 11886 objects 17630
+BENCH soak 600 s             avg 31.79 ms (31 fps) p95 56.88 p99 62.18 max 81.1 | cpu 6.88 gpu 26.17 | draws 3033 prims 2.51M chunks 37 | ram 220 vram 227 MB | nodes 11886 objects 17630
+BENCH at the end: motor 150 rpm, lamp 50 W
+BENCH Intel(R) Iris(R) Xe Graphics, 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz, (1370, 749), preset 2
+BENCH era 3, 20 machines     avg 67.90 ms (15 fps) p95 70.97 p99 78.05 max 1795.7 | cpu 12.01 gpu 61.65 | draws 2174 prims 2.87M chunks 57 | ram 210 vram 368 MB | rebuild 1.4 ms, whole tick 0.108 ms, one current step 0.319 ms, 17 parts, motor 150 rpm, lamp 50 W
+BENCH era 3, 100 machines    avg 59.89 ms (17 fps) p95 69.92 p99 74.80 max 106.5 | cpu 7.41 gpu 59.30 | draws 2721 prims 3.14M chunks 57 | ram 217 vram 377 MB | rebuild 6.4 ms, whole tick 0.379 ms, one current step 1.291 ms, 85 parts, motor 150 rpm, lamp 50 W
+BENCH era 3, 500 machines    avg 69.35 ms (14 fps) p95 88.89 p99 95.17 max 1672.6 | cpu 15.61 gpu 63.64 | draws 4080 prims 4.49M chunks 57 | ram 246 vram 382 MB | rebuild 24.1 ms, whole tick 1.944 ms, one current step 6.167 ms, 425 parts, motor 150 rpm, lamp 50 W
+BENCH era 3, 1000 machines   avg 76.73 ms (13 fps) p95 106.23 p99 122.34 max 228.6 | cpu 14.13 gpu 74.78 | draws 5811 prims 6.22M chunks 57 | ram 271 vram 394 MB | rebuild 43.9 ms, whole tick 3.828 ms, one current step 12.637 ms, 850 parts, motor 150 rpm, lamp 50 W
+BENCH at the end: motor 150 rpm, lamp 50 W

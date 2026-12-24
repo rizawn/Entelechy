@@ -44,7 +44,7 @@ func check(name_: String, ok: bool, detail: Variant = "") -> bool:
 	super(name_, ok, detail)
 	if failed >= 4: # what follows only repeats the first failure
 		print("CAREER STOP after 4 failures\nBAG ", s.inventory.to_dict())
-		OS.kill(OS.get_process_id())
+		quit(1) # not OS.kill: on Windows that ends with exit code 0
 	return ok
 
 

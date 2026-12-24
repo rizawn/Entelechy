@@ -31,11 +31,11 @@ func _phase_e() -> void:
 	await make("planks", 40)
 	await _fire(12)
 	hand("")
-	await make("wood", 1)
+	await make("wood", 5)
 	await go(w.build.model_position(tools[1]))
 	hand("")
-	use(tools[1])
-	await machines(10.0)
+	use(tools[1], 5) # one log is cut by the swing of a motor that turns already
+	await machines(20.0)
 	check("motor.too_weak_is_named", say(tools[1]).begins_with("STALLED"), say(tools[1]))
 	for c: Vector2i in tools.slice(1, 3):
 		await go(w.build.model_position(c))
