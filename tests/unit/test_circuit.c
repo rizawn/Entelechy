@@ -163,6 +163,39 @@ static void test_transformer(void)
     CHECK(amps(&w[1]) < 2300.0 / 5.0);
 }
 
+/* An alternator of three phases at its limit: the three are held together, on uneven loads as well. */
+static void test_three_phases_at_the_limit(void)
+{
+    static const double load[3][3] = {{10.0, 10.0, 10.0}, {5.0, 20.0, 80.0}, {1e6, 8.0, 1e6}};
+    for (int c = 0; c < 3; ++c) {
+        for (int step = 0; step < 6; ++step) {
+            const double most = step * 2.0;
+            for (int k = 0; k < 3; ++k) {
+                const double angle = -2.0943951023931953 * k;
+                w[k] = part(k, 3, 0.5, 5.0, 230.0 * cos(angle));
+                w[k].e_im = 230.0 * sin(angle);
+                w[k].most = w[k].most_in = most;
+                w[3 + k] = part(k, (k + 1) % 3, load[c][k], 0.0, 0.0);
+            }
+            CHECK(circ_solve(n, 4, w, 6, t, 0) == CIRC_OK);
+            double re = 0.0, im = 0.0;
+            for (int k = 0; k < 3; ++k) {
+                CHECK(amps(&w[k]) <= most * 1.000001 + 1e-6 && fabs(n[k].re) < 1000.0 && fabs(n[k].im) < 1000.0);
+                re += w[k].i_re;
+                im += w[k].i_im;
+            }
+            NEAR(re, 0.0, 1e-9);
+            NEAR(im, 0.0, 1e-9);
+            CHECK(balanced(6, 0));
+        }
+    }
+    /* a purely magnetic load between two wires: one phase gives, the other takes some of it back */
+    w[3] = part(0, 1, 0.1, 100.0, 0.0);
+    w[4] = w[5] = part(1, 1, 1.0, 0.0, 0.0);
+    CHECK(circ_solve(n, 4, w, 6, t, 0) == CIRC_OK);
+    CHECK(amps(&w[3]) > 3.0 && !w[0].limited);
+}
+
 static void test_refusals(void)
 {
     w[0] = part(0, 1, 1.0, 0.0, 24.0);
@@ -317,6 +350,7 @@ int main(void)
     test_two_sources();
     test_alternating();
     test_transformer();
+    test_three_phases_at_the_limit();
     test_refusals();
     test_motors();
     test_generators();

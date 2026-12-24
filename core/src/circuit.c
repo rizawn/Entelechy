@@ -270,33 +270,54 @@ static int assemble(int32_t nodes, const circ_branch *w, int32_t branches, const
     return 1;
 }
 
-/* Holds or frees one source after a solution. Returns 1 when something changed. */
-static int limit(circ_branch *w, const circ_node *n, int may_free)
+/* Phases of the source at w[i]: three branches in a row that end on one star point are one machine. */
+static int phases(const circ_branch *w, int32_t branches, int32_t i)
 {
-    const cx v = {n[w->a].re - n[w->b].re, n[w->a].im - n[w->b].im}, e = {w->e_re, w->e_im}, z = {w->r, w->x};
-    if (!w->limited) {
-        const cx i = mul(sub(v, e), inverse(z));
-        w->i_re = i.re;
-        w->i_im = i.im;
-        const double amps = sqrt(size2(i));
-        const int supplies = i.re * e.re + i.im * e.im < 0.0;
-        const double most = supplies ? w->most : w->most_in;
-        if (most < 0.0 || amps <= most * (1.0 + 1e-9) + 1e-9) {
+    return i + 2 < branches && w[i].b == w[i + 1].b && w[i].b == w[i + 2].b && w[i].most >= 0.0 && w[i + 1].most >= 0.0 &&
+                   w[i + 2].most >= 0.0
+               ? 3
+               : 1;
+}
+
+/* Holds or frees one source of so many phases after a solution. Returns 1 when something changed.
+ * The phases are scaled together: held one by one, their currents would not add up to nothing at the star point. */
+static int limit(circ_branch *w, int phase, const circ_node *n, int may_free)
+{
+    double along = 0.0, full = 0.0, with_e = 0.0, amps = 0.0;
+    for (int k = 0; k < phase; ++k) {
+        const cx v = {n[w[k].a].re - n[w[k].b].re, n[w[k].a].im - n[w[k].b].im}, e = {w[k].e_re, w[k].e_im}, z = {w[k].r, w[k].x};
+        if (!w->limited) {
+            const cx i = mul(sub(v, e), inverse(z));
+            w[k].i_re = i.re;
+            w[k].i_im = i.im;
+            with_e += i.re * e.re + i.im * e.im;
+            amps = fmax(amps, sqrt(size2(i)));
+        } else {
+            /* what it would have to be inside for this current; beyond its real e it is no limit any more */
+            const cx inside = sub(v, mul((cx){w[k].i_re, w[k].i_im}, z));
+            along += inside.re * e.re + inside.im * e.im;
+            full += size2(e);
+        }
+    }
+    if (w->limited) {
+        if (!(may_free && full > 0.0 && (w->limited > 0 ? along > full * (1.0 + 1e-9) : along < full * (1.0 - 1e-9)))) {
             return 0;
         }
-        w->i_re *= most / amps;
-        w->i_im *= most / amps;
-        w->limited = supplies ? 1 : -1;
+        for (int k = 0; k < phase; ++k) {
+            w[k].limited = 0;
+        }
         return 1;
     }
-    /* What it would have to be inside for this current; beyond its real e it is no limit any more. */
-    const cx inside = sub(v, mul((cx){w->i_re, w->i_im}, z));
-    const double along = inside.re * e.re + inside.im * e.im, full = size2(e);
-    if (may_free && full > 0.0 && (w->limited > 0 ? along > full * (1.0 + 1e-9) : along < full * (1.0 - 1e-9))) {
-        w->limited = 0;
-        return 1;
+    const double most = with_e < 0.0 ? w->most : w->most_in;
+    if (most < 0.0 || amps <= most * (1.0 + 1e-9) + 1e-9) {
+        return 0;
     }
-    return 0;
+    for (int k = 0; k < phase; ++k) {
+        w[k].i_re *= most / amps;
+        w[k].i_im *= most / amps;
+        w[k].limited = with_e < 0.0 ? 1 : -1;
+    }
+    return 1;
 }
 
 circ_status circ_solve(circ_node *n, int32_t nodes, circ_branch *w, int32_t branches, circ_trafo *t, int32_t trafos)
@@ -333,8 +354,9 @@ circ_status circ_solve(circ_node *n, int32_t nodes, circ_branch *w, int32_t bran
         }
         substitute(n, nodes, count);
         changed = 0;
-        for (int32_t i = 0; i < branches; ++i) {
-            changed |= w[i].a != w[i].b && limit(&w[i], n, round < 12);
+        for (int32_t i = 0, k; i < branches; i += k) {
+            k = phases(w, branches, i);
+            changed |= w[i].a != w[i].b && limit(&w[i], k, n, round < 12);
         }
     }
     for (int32_t i = 0; i < nodes; ++i) {

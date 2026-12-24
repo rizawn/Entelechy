@@ -35,8 +35,8 @@ static func diagnose(sim: MechSim, cell: Vector2i) -> String:
 				return "PUMPING" if float(seen.get("flow", 0.0)) > 0.0 else "NO STEAM: lead steam to its side" if PlantSim.pressure(b) < 0.02 else "WAITING: no water behind it, or no room in front"
 			return "PUMPING" if float(seen.get("flow", 0.0)) > 0.0 else "IDLE: hold the interact button to pump"
 		"water_valve", "siphon_valve", "steam_valve":
-			if not b.get("on", true):
-				return "CLOSED"
+			if PlantSim.shut(b):
+				return "CLOSED" if not EraThree.el_of(b["kind"]).has("coil") else "CLOSED: its coil has too few volts"
 		"drain_valve":
 			if b.get("on", false):
 				return "OPEN: the line runs out onto the ground"

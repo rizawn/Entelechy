@@ -9,9 +9,9 @@ extends RefCounted
 const STEP: float = 0.1
 const TICKS: int = 6
 const PIPE_SPAN: float = 20.0
-const LINES: Dictionary = {"water": ["water_pipe", "fluid_junction", "water_valve", "siphon_valve", "drain_valve", "water_meter"],
-	"steam": ["steam_pipe", "steam_elbow", "steam_junction", "steam_valve", "steam_relief", "steam_gauge", "steam_exhaust", "steam_main", "steam_main_junction", "isolation_valve"]}
-const VALVES: PackedStringArray = ["water_valve", "siphon_valve", "steam_valve", "isolation_valve"]
+const LINES: Dictionary = {"water": ["water_pipe", "fluid_junction", "water_valve", "siphon_valve", "solenoid_valve", "drain_valve", "water_meter"],
+	"steam": ["steam_pipe", "steam_elbow", "steam_junction", "steam_valve", "steam_relief", "steam_gauge", "steam_exhaust", "steam_main", "steam_main_junction", "isolation_valve", "steam_solenoid_valve"]}
+const VALVES: PackedStringArray = ["water_valve", "siphon_valve", "solenoid_valve", "steam_valve", "isolation_valve", "steam_solenoid_valve"]
 const STEAM_W: float = 2400.0 # through one port
 const SEGMENT_LOSS_W: float = 4.0
 const VENT_W: float = 3000.0
@@ -127,13 +127,13 @@ func _connect(medium: String, cells: Array) -> Dictionary:
 					ends[i] = of[n]
 			_pumps.append([c, ends[0], ends[1]])
 			continue
-		if _shut(b):
+		if shut(b):
 			continue
 		for n: Vector2i in _mates(c, medium):
-			if of.has(n) and of[n] > of[c] and not _shut(session.buildings[n]):
+			if of.has(n) and of[n] > of[c] and not shut(session.buildings[n]):
 				edges.append([of[c], of[n], 0, 0.0, 0.0, null, minf(_bore(c), _bore(n)), _one_way(c, n)])
 		for l: Dictionary in b.get("links", []):
-			if BuildingDB.LINKS[l["item"]] == medium and of[l["to"]] != of[c] and not _shut(session.buildings[l["to"]]):
+			if BuildingDB.LINKS[l["item"]] == medium and of[l["to"]] != of[c] and not shut(session.buildings[l["to"]]):
 				edges.append([of[c], of[l["to"]], 1 if medium == "water" else 0, _crest(c, l["to"]), hose_litres(l), l, 1.0, 0])
 	return {"of": of, "cells": groups, "edges": edges}
 
@@ -160,12 +160,12 @@ func _one_way(a: Vector2i, b: Vector2i) -> int:
 	return 0
 
 
-static func _shut(b: Dictionary) -> bool:
-	return VALVES.has(b["kind"]) and not b.get("on", true)
+static func shut(b: Dictionary) -> bool:
+	return VALVES.has(b["kind"]) and not b.get("on", not EraThree.el_of(b["kind"]).get("opens", false)) # a magnetic one is shut until its coil lifts it
 
 
 func _is_line(c: Vector2i, medium: String) -> bool:
-	return LINES[medium].has(session.buildings[c]["kind"]) and not _shut(session.buildings[c])
+	return LINES[medium].has(session.buildings[c]["kind"]) and not shut(session.buildings[c])
 
 
 ## Machines whose port of this medium meets one of this machine's.
@@ -479,7 +479,11 @@ func _tap() -> void:
 ## What drives a steam engine right now, 0..1.
 func input_of(cell: Vector2i) -> float:
 	var b: Dictionary = session.buildings[cell]
-	return minf(pressure(b) / 0.25, 1.0) if b.get("on", true) else 0.0
+	var held: Array = BuildingDB.INFO[b["kind"]].get("govern", [0])
+	var goal: float = held[int(b.get("set", 0)) % held.size()]
+	# the governor closes the steam over the last 4 % of its speed
+	var open: float = clampf((1.02 - absf(sim.rpm_of(cell)) / goal) / 0.04, 0.0, 1.0) if goal > 0.0 else 1.0
+	return minf(pressure(b) / 0.25, 1.0) * open if b.get("on", true) else 0.0
 
 
 ## All water (litres) and stored heat (joules) in the world, for the books.

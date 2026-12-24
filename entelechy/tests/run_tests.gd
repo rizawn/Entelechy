@@ -21,6 +21,7 @@ const SUITES: PackedStringArray = [
 	"res://tests/test_bench.gd",
 	"res://tests/test_plans.gd",
 	"res://tests/test_era2_civil.gd", "res://tests/test_era2_recipes.gd", "res://tests/test_era2_heat.gd", "res://tests/test_era2_power.gd", "res://tests/test_era2_works.gd",
+	"res://tests/test_era3_dc.gd", "res://tests/test_era3_ac.gd", "res://tests/test_era3_control.gd", "res://tests/test_era3_use.gd",
 	"res://tests/test_audit.gd", "res://tests/test_audit_parts.gd", "res://tests/test_audit_water.gd", "res://tests/test_audit_stress.gd",
 ]
 

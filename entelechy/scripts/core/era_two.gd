@@ -101,9 +101,9 @@ const MACHINES: Dictionary = {
 		"role": "Shows how full a line is, its height of pressure and how much passes."},
 	# ---- power
 	"industrial_engine": {"like": "steam_engine", "name": "Industrial steam engine", "group": "Power", "ports": [0], "inertia": 60.0, "friction": 2.0, "source": 6, "covers": [Vector2i(-1, 0), Vector2i(-2, 0)], "steam": ALL, "joules": 60000.0,
-		"flow": 6, "eff": 0.24, "base": 3, "role": "2400 W from 10 kW of steam. Its governor lets it idle on almost nothing. Needs a heavy foundation."},
+		"flow": 6, "eff": 0.24, "base": 3, "govern": [0, 90, 120, 150, 180], "role": "2400 W from 10 kW of steam. Needs a heavy foundation. [T] sets its governor, which holds a steady speed."},
 	"steam_turbine": {"like": "steam_engine", "name": "Steam turbine", "group": "Power", "ports": [0], "inertia": 40.0, "friction": 1.5, "source": 7, "covers": [Vector2i(-1, 0), Vector2i(-2, 0)], "steam": ALL, "joules": 80000.0,
-		"flow": 6, "eff": 0.32, "base": 3, "role": "4500 W at 300 rpm from 14 kW of steam. Fast and thrifty, and weak when it stands still."},
+		"flow": 6, "eff": 0.32, "base": 3, "govern": [0, 150, 300], "role": "4500 W at 300 rpm from 14 kW of steam. Fast and thrifty, and weak when it stands still. [T] sets its governor."},
 	"industrial_motor": {"like": "small_motor", "name": "Industrial motor", "group": "Power", "ports": [0], "inertia": 3.0, "friction": 0.4, "source": EraThree.LINE, "wire": true, "motor": 1000.0,
 		"role": "750 W at the shaft from 48 V. Sets a machine free from the line shaft."},
 	"industrial_dynamo": {"like": "small_dynamo", "name": "Industrial dynamo", "group": "Electric", "ports": [2], "inertia": 12.0, "friction": 1.0, "wire": true, "dynamo": 2400.0, "covers": [Vector2i(1, 0)], "base": 1,

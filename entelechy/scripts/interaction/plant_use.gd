@@ -95,7 +95,7 @@ func prompt(cell: Vector2i, kind: String) -> String:
 		"fuse":
 			return "[LMB] Set the fuse again"
 		"toggle":
-			return "[LMB] %s the %s" % ["Close" if b.get("on", not SHUT_AT_FIRST.has(kind)) else "Open", TOGGLES[BuildingDB.like(kind)]]
+			return "[LMB] %s the %s" % ["Close" if b.get("on", not SHUT_AT_FIRST.has(kind)) else "Open", TOGGLES[BuildingDB.like(kind)]] + ("   [T] governor: %s" % CircuitText.setting(kind, b) if BuildingDB.INFO[kind].has("govern") else "")
 	return ""
 
 

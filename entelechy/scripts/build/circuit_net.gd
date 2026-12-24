@@ -5,7 +5,7 @@ extends RefCounted
 
 const CONTACT_OHM: float = 0.001
 const VOLTMETER_OHM: float = 1.0e5
-const SYNC_HZ: float = 0.6 # how close a second alternator has to be to join
+const SYNC_HZ: float = 2.2 # how close a second alternator has to be to join: as far as a governor lets it wander
 
 enum {JOINT, LOAD, COIL, CAPACITOR, DC_MOTOR, MOTOR, MOTOR3, DYNAMO, ALTERNATOR, ALTERNATOR3, STEAM, BATTERY, CONTACT, TRAFO, TRAFO3, METER, CHARGER, DRAW}
 const TYPES: Dictionary = {"joint": JOINT, "load": LOAD, "coil": COIL, "capacitor": CAPACITOR, "dc_motor": DC_MOTOR, "motor": MOTOR, "motor3": MOTOR3, "dynamo": DYNAMO,
@@ -29,6 +29,7 @@ class Part extends RefCounted:
 	var zone: Zone = null
 	var feed: Zone = null
 	var left_out: bool = false
+	var lame: bool = false # a three-phase motor without its third wire
 	var fault: String = ""
 	var volts: float = 0.0 # signed for direct current
 	var amps: float = 0.0
@@ -78,6 +79,7 @@ var _w: PackedFloat64Array = PackedFloat64Array()
 var _t: PackedFloat64Array = PackedFloat64Array()
 var _r: PackedFloat64Array = PackedFloat64Array()
 var _stale: bool = true
+var _was: Dictionary = {} # [cell, index] -> Part before a refresh
 var _runs: int = 0
 
 
@@ -94,7 +96,11 @@ static func conducts(b: Dictionary) -> bool:
 
 ## Call when buildings, cables or boards changed.
 func refresh(cells: Array) -> void:
+	_was.clear()
+	for p: Part in parts:
+		_was[[p.cell, p.index]] = p
 	parts.clear()
+	_r.clear()
 	by_cell.clear()
 	on_board.clear()
 	_wires.clear()
@@ -127,7 +133,9 @@ func refresh(cells: Array) -> void:
 
 
 func _add(c: Vector2i, index: int, kind: String, b: Dictionary) -> Part:
-	var p: Part = Part.new()
+	var p: Part = _was.get([c, index])
+	if p == null or p.kind != kind or not is_same(p.b, b):
+		p = Part.new() # else it goes on where it was: a relay must not drop because somebody builds next door
 	p.cell = c
 	p.index = index
 	p.kind = kind
@@ -171,8 +179,8 @@ func _add(c: Vector2i, index: int, kind: String, b: Dictionary) -> Part:
 			var v1: float = float(p.el["from"])
 			for x: Array in ([[0, 1, 2, 3]] if p.type == TRAFO else [[0, 1, 3, 4], [1, 2, 4, 5], [2, 0, 5, 3]]):
 				_t.append_array([p.node + x[0], p.node + x[1], p.node + x[2], p.node + x[3], v2 / v1, 0.015 * v2 * v2 / va, 0.04 * v2 * v2 / va])
-				# iron: 1 % of its rating as heat, 5 % to magnetise it
-				_branch(p.node + x[0], p.node + x[1], v1 * v1 / va * 0.01 / 0.0026, v1 * v1 / va * 0.05 / 0.0026)
+				# iron: 0.4 % of its rating as heat, 3 % to magnetise it
+				_branch(p.node + x[0], p.node + x[1], v1 * v1 / va * 0.004 / 0.000916, v1 * v1 / va * 0.03 / 0.000916)
 		METER:
 			if p.el.has("across"):
 				_branch(p.node + int(p.el["across"][0]), p.node + int(p.el["across"][1]), VOLTMETER_OHM)

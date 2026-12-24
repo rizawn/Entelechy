@@ -135,7 +135,7 @@ static func link_problem(buildings: Dictionary, a: Vector2i, b: Vector2i, item: 
 	if a == b:
 		return "both ends are the same machine"
 	for c: Vector2i in [a, b]:
-		if not BuildingDB.INFO[buildings[c]["kind"]].has(medium) or BuildingDB.INFO[buildings[c]["kind"]].has("lift"):
+		if not BuildingDB.INFO[buildings[c]["kind"]].has(medium) or (medium == "water" and BuildingDB.INFO[buildings[c]["kind"]].has("lift")): # a pump sits in the line
 			return "the %s has no place for it" % BuildingDB.display_name(buildings[c]["kind"]).to_lower()
 		if (buildings[c].get("links", []) as Array).size() >= links_max(buildings[c]["kind"]):
 			return "too many ends on one machine"

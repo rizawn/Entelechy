@@ -98,7 +98,7 @@ func _drive() -> void:
 				p.omega = plant.sim.rpm_of(p.cell) * TAU / 60.0 if p.index < 0 else _spin(p)
 				turning.append(p)
 				plates.append_array([EMACH[p.type], p.el["v"], p.el["w"], float(p.el["rpm"]) * TAU / 60.0, p.el.get("eff", 0.85),
-					p.volts if p.type == DC_MOTOR else absf(p.volts), p.feed.hz if p.feed.ac else 0.0, p.omega if p.type == DC_MOTOR else absf(p.omega)])
+					p.volts if p.type == DC_MOTOR else absf(p.volts) if p.feed.hz > 2.0 else 0.0, p.feed.hz if p.feed.ac else 0.0, p.omega if p.type == DC_MOTOR else absf(p.omega)])
 			LOAD:
 				if p.el.has("steps"):
 					_w[1 + p.first * 8 + 2] = p.el["steps"][int(p.b.get("set", 0)) % (p.el["steps"] as Array).size()]
@@ -174,10 +174,11 @@ func _turn(p: Part, m: PackedFloat64Array, at: int) -> void:
 			p.line = Vector2(m[at + 4], m[at + 5]) if p.debt <= 0.0 and not _dead(p) else Vector2.ZERO
 		MOTOR, MOTOR3:
 			p.want = w / float(p.el.get("eff", 0.85))
+			var turns: bool = absf(p.omega) > float(p.el["rpm"]) * TAU / 120.0
 			var z: Vector2 = _beside(Vector2(m[at], m[at + 1]), m[at + 3])
 			for i in (3 if p.type == MOTOR3 else 1):
 				_source(p.first + i, z.x, z.y, 0.0, 0.0, -1.0, -1.0)
-			p.line = Vector2(m[at + 4], m[at + 5]) if p.debt <= 0.0 and not _dead(p) and absf(p.volts) > 1.0 else Vector2.ZERO
+			p.line = Vector2(m[at + 4], m[at + 5]) if p.debt <= 0.0 and not _dead(p) and absf(p.volts) > 1.0 and (turns or not p.lame) else Vector2.ZERO
 		_:
 			var share: float = absf(p.omega) / (float(p.el["rpm"]) * TAU / 60.0)
 			var e: float = minf(absf(m[at + 2]), float(p.el["v"]) * 1.05) # its regulator weakens the field above rated speed
@@ -190,7 +191,7 @@ func _turn(p: Part, m: PackedFloat64Array, at: int) -> void:
 			if p.type == ALTERNATOR3:
 				for i in 3:
 					var angle: float = -TAU / 3.0 * i
-					_source(p.first + i, m[at], m[at + 1], e / sqrt(3.0) * cos(angle), e / sqrt(3.0) * sin(angle), most / sqrt(3.0), 0.0)
+					_source(p.first + i, m[at], m[at + 1], e / sqrt(3.0) * cos(angle), e / sqrt(3.0) * sin(angle), most / sqrt(3.0), most / sqrt(3.0)) # one phase may take back what the others give
 			else:
 				_source(p.first, m[at], m[at + 1], e, 0.0, most, 0.0)
 
@@ -281,13 +282,13 @@ func _read() -> void:
 				plant.count("wire_loss", (used - p.watts) * STEP)
 			BATTERY:
 				var e: float = _w[1 + p.first * 8 + 4]
-				plant.count("wire_loss", p.amps * p.amps * float(p.el["ohm"]) * STEP)
+				plant.count("wire_loss", i.x * (v.x - e) * STEP) # at its limit it warms more than its resistance alone would
 				plant.count("battery_in" if i.x > 0.0 else "battery_out", absf(i.x) * e * STEP)
 				p.b["charge"] = clampf(float(p.b.get("charge", 0.0)) + i.x * e * STEP * (0.85 if i.x > 0.0 else 1.0), 0.0, float(p.el["kj"]) * 1000.0)
 			CHARGER:
 				plant.count("current_used", p.watts * STEP)
 				var out: Vector2 = _i(p.first + 1)
-				var given: float = -out.x * float(p.el["v"])
+				var given: float = -out.x * _v(p.node + 2, p.node + 3).x + out.length_squared() * 0.02
 				plant.count("current_made", given * STEP)
 				plant.count("wire_loss", out.length_squared() * 0.02 * STEP)
 				p.va = given
@@ -317,13 +318,16 @@ func _three(p: Part) -> void:
 	var sum: float = 0.0
 	var amps: float = 0.0
 	var low: float = INF
+	var high: float = 0.0
 	for k in 3:
 		sum += _v(p.node + k, p.node + 3).dot(_i(p.first + k))
 		amps += _i(p.first + k).length() / 3.0
 		low = minf(low, _v(p.node + k, p.node + (k + 1) % 3).length())
+		high = maxf(high, _v(p.node + k, p.node + (k + 1) % 3).length())
+	p.lame = low < high * 0.7 # two phases carry on a motor that turns, but do not start one
 	p.watts = sum
 	p.amps = amps
-	p.volts = low # with a phase missing it does not start
+	p.volts = low
 	p.va = sqrt(3.0) * low * amps
 
 
@@ -341,7 +345,10 @@ func _give(p: Part) -> void:
 	p.watts = maxf(out, 0.0)
 	p.amps = amps * (sqrt(3.0) if p.type == ALTERNATOR3 else 1.0)
 	p.va = p.amps * absf(p.volts)
-	made = maxf(made, 0.0)
+	if made < 0.0: # a faster one drives it: that warms its winding
+		plant.count("wire_loss", -made * STEP)
+		made = 0.0
+		p.watts = 0.0
 	plant.count("current_made", made * STEP)
 	plant.count("wire_loss", (made - p.watts) * STEP)
 	var store: float = maxf(float(p.b.get("heat", 0.0)) - made * STEP, 0.0)
@@ -463,7 +470,9 @@ func _warm(w: Wire, amps: float) -> void:
 	if x > 1.0:
 		x /= maxf(_blown(w.a.cell), _blown(w.b.cell))
 	var hot: float = float(l.get("hot", 0.0)) + (x * x - float(l.get("hot", 0.0))) / 20.0
-	var volts: float = maxf(w.a.b.get("volts", 0.0), w.b.b.get("volts", 0.0)) if w.cores > 1 else 0.0
+	var volts: float = 0.0
+	for i in range(1, w.cores):
+		volts = maxf(volts, maxf(_v(_a[w.first + i - 1], _a[w.first + i]).length(), _v(_b[w.first + i - 1], _b[w.first + i]).length()))
 	if volts > w.volts * 1.1:
 		hot += 1.0
 	l["hot"] = hot

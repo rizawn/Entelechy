@@ -49,7 +49,7 @@ static func diagnose(c: Circuits, cell: Vector2i, b: Dictionary) -> String:
 	if float(net["cap"]) < 1.0:
 		return "NO CURRENT: the %s stands still" % EraThree.name_of(net["source"]).to_lower()
 	if p.type in [CircuitNet.DC_MOTOR, CircuitNet.MOTOR, CircuitNet.MOTOR3]:
-		if p.type == CircuitNet.MOTOR3 and p.volts < float(p.el["v"]) * 0.3:
+		if p.lame:
 			return "PHASE MISSING: it needs all three wires"
 		if absf(p.volts) < float(p.el["v"]) * 0.75:
 			return "LOW VOLTAGE: %.0f of %.0f V. Its torque falls with the square of that" % [absf(p.volts), p.el["v"]] if p.type != CircuitNet.DC_MOTOR else "LOW VOLTAGE: %.0f of %.0f V" % [absf(p.volts), p.el["v"]]
@@ -133,6 +133,9 @@ static func needle(p: CircuitNet.Part) -> float:
 static func setting(kind: String, b: Dictionary) -> String:
 	var el: Dictionary = EraThree.el_of(kind)
 	var k: int = int(b.get("set", 0))
+	if BuildingDB.INFO.has(kind) and BuildingDB.INFO[kind].has("govern"):
+		var rpm: int = BuildingDB.INFO[kind]["govern"][k % (BuildingDB.INFO[kind]["govern"] as Array).size()]
+		return "%d rpm" % rpm if rpm > 0 else "full steam"
 	if BuildingDB.INFO.has(kind) and BuildingDB.INFO[kind].has("senses"):
 		return "%.0f%s" % [Sensors.set_point(kind, b), Sensors.SETS[BuildingDB.INFO[kind]["senses"]][2]]
 	if el.has("steps"):
@@ -145,6 +148,8 @@ static func setting(kind: String, b: Dictionary) -> String:
 ## How many settings a part has, 0 for none.
 static func settings(kind: String) -> int:
 	var el: Dictionary = EraThree.el_of(kind)
+	if BuildingDB.INFO.has(kind) and BuildingDB.INFO[kind].has("govern"):
+		return (BuildingDB.INFO[kind]["govern"] as Array).size()
 	if BuildingDB.INFO.has(kind) and BuildingDB.INFO[kind].has("senses"):
 		return (Sensors.SETS[BuildingDB.INFO[kind]["senses"]][0] as Array).size()
 	return (el.get("steps", el.get("sets", [])) as Array).size() if el.has("steps") or el.has("sets") else 4 if el.has("delay") else 0
