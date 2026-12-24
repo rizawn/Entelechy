@@ -26,8 +26,15 @@ A branch point for cable inside a workshop.
 | Output ports | as input, both ways |
 | Energy | none |
 | Buffer | none |
-| Replaced in place by | [Junction box](../power/junction_box.md) |
+| Replaced in place by | [Junction box](../power/junction_box.md), [Cable pit](../electrical/cable_marker.md), [Busbar](../electrical/busbar.md) |
 | Automation | part of a line |
+
+### Electrical
+
+| | |
+|---|---|
+| Posts | 1, 2, 3 |
+| Current | direct and alternating |
 
 ### What its panel says, and what to do
 

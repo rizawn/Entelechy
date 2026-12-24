@@ -29,6 +29,17 @@
 | Replaced in place by | none |
 | Automation | part of a line |
 
+### Electrical
+
+| | |
+|---|---|
+| Posts | +, - |
+| Current | makes direct current |
+| Rated voltage | 48.0 V |
+| Rated power | 2400.0 W |
+| Rated speed | 120.0 rpm |
+| Efficiency | 88 % |
+
 ### What its panel says, and what to do
 
 - NO POWER: no source reaches it

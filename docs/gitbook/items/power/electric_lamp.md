@@ -26,8 +26,17 @@
 | Output ports | as input, both ways |
 | Energy | none |
 | Buffer | none |
-| Replaced in place by | none |
+| Replaced in place by | [Signal lamp](../electrical/signal_lamp.md), [Factory lamp](../electrical/factory_lamp.md), [Floodlight](../electrical/arc_floodlight.md), [Street lamp](../electrical/street_lamp.md) |
 | Automation | part of a line |
+
+### Electrical
+
+| | |
+|---|---|
+| Posts | +, - |
+| Current | direct and alternating |
+| Rated voltage | 48.0 V |
+| Rated power | 20.0 W |
 
 ### What its panel says, and what to do
 

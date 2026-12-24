@@ -102,7 +102,7 @@ func _connect(medium: String, cells: Array) -> Dictionary:
 	var groups: Array = []
 	for c: Vector2i in cells:
 		var kind: String = session.buildings[c]["kind"]
-		if not has(kind, medium) or of.has(c) or _pumps_it(kind, medium):
+		if not has(kind, medium) or of.has(c) or (medium == "water" and has(kind, "lift")):
 			continue
 		of[c] = groups.size()
 		var group: Array[Vector2i] = [c]
@@ -121,7 +121,7 @@ func _connect(medium: String, cells: Array) -> Dictionary:
 		var b: Dictionary = session.buildings[c]
 		if not has(b["kind"], medium):
 			continue
-		if _pumps_it(b["kind"], medium):
+		if (medium == "water" and has(b["kind"], "lift")):
 			var ends: Array = [-1, -1]
 			for i in 2:
 				var side: Vector2i = c + BuildingDB.dir_of(int(b["rot"])) * (1 if i == 1 else -1)
@@ -143,10 +143,6 @@ func _connect(medium: String, cells: Array) -> Dictionary:
 
 static func hose_litres(l: Dictionary) -> float:
 	return HOSE_L * int(l["n"])
-
-
-static func _pumps_it(kind: String, medium: String) -> bool:
-	return medium == "water" and has(kind, "lift")
 
 
 ## Size of a machine's steam ports, 1 for ordinary pipe.

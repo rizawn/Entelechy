@@ -26,7 +26,7 @@ Cuts gears. Machined gears from castings, precision gears from solid steel.
 | Output ports | goods at the front |
 | Energy | shaft: every recipe below says its torque; friction 1.0 N·m on top |
 | Buffer | 20 pieces of each material from belts and arms |
-| Replaced in place by | none |
+| Replaced in place by | [Electric milling machine](../manufacturing/electric_milling_machine.md) |
 | Automation | belts dock to it by themselves, arms reach it |
 
 ### Recipes
@@ -47,10 +47,10 @@ Cuts gears. Machined gears from castings, precision gears from solid steel.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric milling machine](../manufacturing/electric_milling_machine.md)
 
 ## Related
 
-[Steel machine frame](../materials/steel_frame.md), [Machine spindle](../materials/spindle.md), [Cast iron](../materials/cast_iron.md), [Machined gear](../materials/steel_gear.md), [Cutting tool](../materials/cutting_tool.md)
+[Steel machine frame](../materials/steel_frame.md), [Machine spindle](../materials/spindle.md), [Cast iron](../materials/cast_iron.md), [Machined gear](../materials/steel_gear.md), [Cutting tool](../materials/cutting_tool.md), [Electric milling machine](../manufacturing/electric_milling_machine.md)
 
 [All manufacturing](README.md)

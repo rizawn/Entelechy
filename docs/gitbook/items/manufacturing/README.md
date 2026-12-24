@@ -42,3 +42,24 @@
 | [Fastener machine](fastener_machine.md) | 19 | Heads and threads bolts, nuts, rivets and nails. |
 | [Industrial assembler](industrial_assembler.md) | 19 | Puts three kinds of parts together: bearings, frames, shafts, belts, cages and rotors. |
 
+## Era III, Electrical Revolution
+
+| Item | Stage | What for |
+|---|---|---|
+| [Electric crusher](electric_crusher.md) | 26 | Jaws for four pieces at a time. Wants the torque of an engine. Jaws for four pieces on their own motor. |
+| [Electric ball mill](electric_grinder.md) | 26 | A drum of iron balls. Grinds limestone and clay into raw mix, and clinker into cement. Grinds half as fast again as on a line shaft. |
+| [Electric rolling mill](electric_rolling_mill.md) | 26 | Rolls hot ingots into plate, sheet, rod, rebar and girders. Heavy work: 35 N·m and more. Holds its speed when the ingot bites. |
+| [Electric lathe](electric_lathe.md) | 26 | Turns spindles, bushings and valves to a hair. Turns without the shaking of a long belt. |
+| [Electric milling machine](electric_milling_machine.md) | 26 | Cuts gears. Machined gears from castings, precision gears from solid steel. Cuts gears at a steady speed. |
+| [Electric drill press](electric_drill_press.md) | 26 | Drills flanges and mounting plates. Drills flanges and plates wherever a cable reaches. |
+| [Electric press](electric_press.md) | 26 | A flywheel and a crank press casings and brackets out of sheet in one stroke. The motor spins its flywheel up again between two strokes. |
+| [Electric saw](electric_saw.md) | 26 | Cuts plate and rebar, and logs with less waste. Plate, rebar and logs. |
+| [Electric wire drawing machine](electric_wire_mill.md) | 26 | Draws copper and steel through a row of dies. Draws copper and steel through a row of dies. |
+| [Electric coil winder](electric_coil_winder.md) | 26 | Winds coils evenly, the thick ones too. Winds armatures and transformer coils as well. |
+| [Electric assembler](electric_assembler.md) | 26 | Puts three kinds of parts together: bearings, frames, shafts, belts, cages and rotors. The third assembler. Does the work of an industrial one half as fast again and joins electrical parts. |
+| [Electric concrete mixer](electric_concrete_mixer.md) | 26 | Double batches, 240 litres of its own water. Feed it by belt and let a belt carry the concrete to the site. Double batches on a building site that has no steam. |
+| [Electric pipe former](electric_pipe_former.md) | 26 | Rolls plate into tube and closes the seam. Rolls plate into tube. |
+| [Electric fastener machine](electric_fastener_machine.md) | 26 | Heads and threads bolts, nuts, rivets and nails. Bolts, nuts and washers without end. |
+| [Electric mining drill](electric_drill.md) | 26 | Two heads, four pieces a run. Its front cell has to reach the patch. Goes where no steam pipe would reach. |
+| [Electric ore washer](electric_ore_washer.md) | 26 | Water carries the stone away and leaves the heavy ore. Uses four litres a run. Washes ore. Lead a water pipe to its side. |
+

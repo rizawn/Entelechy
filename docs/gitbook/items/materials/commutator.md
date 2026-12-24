@@ -18,10 +18,10 @@ Keeps the current flowing one way.
 
 ## Main uses
 
-- Goes into: [Small dynamo](../power/small_dynamo.md), [Small motor](../power/small_motor.md), [Industrial dynamo](../power/industrial_dynamo.md), [Industrial motor](../power/industrial_motor.md)
+- Goes into: [Small dynamo](../power/small_dynamo.md), [Small motor](../power/small_motor.md), [Industrial dynamo](../power/industrial_dynamo.md), [Industrial motor](../power/industrial_motor.md), [Hand generator](../electrical/hand_generator.md), [Bench motor](../electrical/bench_motor.md), [Direct current generator](../electrical/dc_generator.md), [Direct current motor](../electrical/dc_motor.md), [Heavy direct current motor](../electrical/heavy_dc_motor.md)
 
 ## Related
 
-[Copper plate](../materials/copper_plate.md), [Ceramic insulator](../materials/ceramic_insulator.md), [Iron rod](../materials/iron_rod.md), [Small dynamo](../power/small_dynamo.md), [Small motor](../power/small_motor.md), [Industrial dynamo](../power/industrial_dynamo.md), [Industrial motor](../power/industrial_motor.md)
+[Copper plate](../materials/copper_plate.md), [Ceramic insulator](../materials/ceramic_insulator.md), [Iron rod](../materials/iron_rod.md), [Small dynamo](../power/small_dynamo.md), [Small motor](../power/small_motor.md), [Industrial dynamo](../power/industrial_dynamo.md), [Industrial motor](../power/industrial_motor.md), [Hand generator](../electrical/hand_generator.md), [Bench motor](../electrical/bench_motor.md), [Direct current generator](../electrical/dc_generator.md) and 2 more
 
 [All materials and parts](README.md)

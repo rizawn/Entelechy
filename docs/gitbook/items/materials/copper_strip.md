@@ -18,10 +18,10 @@ A quarter of a plate, cut with shears.
 
 ## Main uses
 
-- Goes into: [Copper rod](../materials/copper_rod.md), [Spirit level](../tools/spirit_level.md), [Measuring tape](../instrumentation/measuring_tape.md), [Thermal gasket](../materials/thermal_gasket.md), [Tachometer](../instrumentation/tachometer.md)
+- Goes into: [Copper rod](../materials/copper_rod.md), [Spirit level](../tools/spirit_level.md), [Measuring tape](../instrumentation/measuring_tape.md), [Thermal gasket](../materials/thermal_gasket.md), [Tachometer](../instrumentation/tachometer.md), [Rheostat](../electrical/rheostat.md), [Push button, opening](../electrical/push_button_nc.md), [Panel ammeter](../electrical/panel_ammeter.md)
 
 ## Related
 
-[Copper plate](../materials/copper_plate.md), [Copper rod](../materials/copper_rod.md), [Spirit level](../tools/spirit_level.md), [Measuring tape](../instrumentation/measuring_tape.md), [Thermal gasket](../materials/thermal_gasket.md), [Tachometer](../instrumentation/tachometer.md)
+[Copper plate](../materials/copper_plate.md), [Copper rod](../materials/copper_rod.md), [Spirit level](../tools/spirit_level.md), [Measuring tape](../instrumentation/measuring_tape.md), [Thermal gasket](../materials/thermal_gasket.md), [Tachometer](../instrumentation/tachometer.md), [Rheostat](../electrical/rheostat.md), [Push button, opening](../electrical/push_button_nc.md), [Panel ammeter](../electrical/panel_ammeter.md)
 
 [All materials and parts](README.md)

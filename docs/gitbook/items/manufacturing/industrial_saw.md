@@ -26,7 +26,7 @@ Cuts plate and rebar, and logs with less waste.
 | Output ports | goods at the front |
 | Energy | shaft: every recipe below says its torque; friction 1.2 N·m on top |
 | Buffer | 20 pieces of each material from belts and arms |
-| Replaced in place by | none |
+| Replaced in place by | [Electric saw](../manufacturing/electric_saw.md) |
 | Automation | belts dock to it by themselves, arms reach it |
 
 ### Recipes
@@ -48,10 +48,10 @@ Cuts plate and rebar, and logs with less waste.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric saw](../manufacturing/electric_saw.md)
 
 ## Related
 
-[Steel machine frame](../materials/steel_frame.md), [Cutting tool](../materials/cutting_tool.md), [Industrial bearing](../materials/industrial_bearing.md), [Machined gear](../materials/steel_gear.md)
+[Steel machine frame](../materials/steel_frame.md), [Cutting tool](../materials/cutting_tool.md), [Industrial bearing](../materials/industrial_bearing.md), [Machined gear](../materials/steel_gear.md), [Electric saw](../manufacturing/electric_saw.md)
 
 [All manufacturing](README.md)

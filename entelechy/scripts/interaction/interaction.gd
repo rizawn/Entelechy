@@ -473,10 +473,8 @@ func _describe_building(cell: Vector2i, kind: String) -> void:
 
 ## A workbench stands within reach.
 func at_bench() -> bool:
-	for cell: Vector2i in session.buildings:
-		if session.buildings[cell]["kind"] == "workbench" and _in_reach(build.model_position(cell), REACH_FP + 1.0 if rig.first_person else REACH_ENG):
-			return true
-	return false
+	return session.buildings.keys().any(func(c: Vector2i) -> bool:
+		return session.buildings[c]["kind"] == "workbench" and _in_reach(build.model_position(c), REACH_FP + 1.0 if rig.first_person else REACH_ENG))
 
 
 # ------------------------------------------------------------------ highlight

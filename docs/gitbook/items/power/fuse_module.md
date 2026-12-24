@@ -29,6 +29,14 @@ Separates its cables when more than 7 A pass. Click it to set it again.
 | Replaced in place by | [Circuit breaker](../power/circuit_breaker.md) |
 | Automation | part of a line |
 
+### Electrical
+
+| | |
+|---|---|
+| Posts | 1, 2, 3 |
+| Current | direct and alternating |
+| Carries for good | 7.0 A |
+
 ### What its panel says, and what to do
 
 - NO CURRENT

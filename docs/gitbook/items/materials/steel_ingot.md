@@ -20,10 +20,10 @@ Iron with just enough carbon.
 
 ## Main uses
 
-- Goes into: [Drill head](../materials/drill_head.md), [Steel plate](../materials/steel_plate.md), [Steel rod](../materials/steel_rod.md), [Steel girder](../materials/i_beam.md), [Rebar](../materials/rebar.md), [Precision gear](../materials/precision_gear.md)
+- Goes into: [Drill head](../materials/drill_head.md), [Steel plate](../materials/steel_plate.md), [Steel rod](../materials/steel_rod.md), [Steel girder](../materials/i_beam.md), [Rebar](../materials/rebar.md), [Precision gear](../materials/precision_gear.md), [Rail](../railway/rail.md), [Wheelset](../materials/wheelset.md)
 
 ## Related
 
-[Cast iron](../materials/cast_iron.md), [Crushed limestone](../materials/crushed_limestone.md), [Refined iron](../materials/refined_iron.md), [Coke](../materials/coke.md), [Steel scrap](../materials/steel_scrap.md), [Drill head](../materials/drill_head.md), [Steel plate](../materials/steel_plate.md), [Steel rod](../materials/steel_rod.md), [Steel girder](../materials/i_beam.md), [Rebar](../materials/rebar.md) and 1 more
+[Cast iron](../materials/cast_iron.md), [Crushed limestone](../materials/crushed_limestone.md), [Refined iron](../materials/refined_iron.md), [Coke](../materials/coke.md), [Steel scrap](../materials/steel_scrap.md), [Drill head](../materials/drill_head.md), [Steel plate](../materials/steel_plate.md), [Steel rod](../materials/steel_rod.md), [Steel girder](../materials/i_beam.md), [Rebar](../materials/rebar.md) and 3 more
 
 [All materials and parts](README.md)

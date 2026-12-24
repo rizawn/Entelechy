@@ -26,7 +26,7 @@ Draws copper and steel through a row of dies.
 | Output ports | goods at the front |
 | Energy | shaft: every recipe below says its torque; friction 1.0 N·m on top |
 | Buffer | 20 pieces of each material from belts and arms |
-| Replaced in place by | none |
+| Replaced in place by | [Electric wire drawing machine](../manufacturing/electric_wire_mill.md) |
 | Automation | belts dock to it by themselves, arms reach it |
 
 ### Recipes
@@ -34,6 +34,8 @@ Draws copper and steel through a row of dies.
 - 1 [Steel rod](../materials/steel_rod.md) → 4 [Steel wire](../materials/steel_wire.md) (28.0 N·m, 7.5 runs a minute at 60 rpm)
 - 1 [Copper rod](../materials/copper_rod.md) → 5 [Copper wire](../materials/copper_wire.md) (18.0 N·m, 15.0 runs a minute at 60 rpm)
 - 1 [Steel wire](../materials/steel_wire.md) → 12 [Rebar ties](../materials/rebar_tie.md) (14.0 N·m, 15.0 runs a minute at 60 rpm)
+- 2 [Copper rod](../materials/copper_rod.md), 1 [Insulating varnish](../materials/varnish.md) → 12 [Magnet wire](../materials/magnet_wire.md) (20.0 N·m, 15.0 runs a minute at 60 rpm)
+- 2 [Copper rod](../materials/copper_rod.md) → 16 [Contact wire](../materials/contact_wire.md) (20.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 
@@ -48,10 +50,10 @@ Draws copper and steel through a row of dies.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric wire drawing machine](../manufacturing/electric_wire_mill.md)
 
 ## Related
 
-[Steel machine frame](../materials/steel_frame.md), [Wire die](../tools/wire_draw_die.md), [Machined gear](../materials/steel_gear.md), [Industrial bearing](../materials/industrial_bearing.md)
+[Steel machine frame](../materials/steel_frame.md), [Wire die](../tools/wire_draw_die.md), [Machined gear](../materials/steel_gear.md), [Industrial bearing](../materials/industrial_bearing.md), [Electric wire drawing machine](../manufacturing/electric_wire_mill.md)
 
 [All manufacturing](README.md)

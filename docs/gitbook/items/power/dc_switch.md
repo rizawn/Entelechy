@@ -29,6 +29,13 @@ Connects or separates the cables that end on it.
 | Replaced in place by | [Disconnect switch](../power/disconnect_switch.md) |
 | Automation | part of a line |
 
+### Electrical
+
+| | |
+|---|---|
+| Posts | 1, 2, 3 |
+| Current | direct and alternating |
+
 ### What its panel says, and what to do
 
 - NO CURRENT

@@ -29,6 +29,13 @@ Closed branch point for heavy cable.
 | Replaced in place by | none |
 | Automation | part of a line |
 
+### Electrical
+
+| | |
+|---|---|
+| Posts | 1, 2, 3 |
+| Current | direct and alternating |
+
 ### What its panel says, and what to do
 
 - NO CURRENT

@@ -67,7 +67,7 @@ func open(at: Vector2i) -> void:
 	var eye: Vector3 = Vector3(0.0, 1.34, 0.98)
 	var look: Vector3 = Vector3(0.0, 1.24, 0.0)
 	if _b()["kind"] == "electrical_workstation":
-		eye = Vector3(0.5, 1.86, 0.62)
+		eye = Vector3(0.5, 1.99, 0.7) # all eight posts of the strip between the panels
 		look = Vector3(0.5, 0.86, 0.02)
 	world.rig.bench_view = node.global_transform * Transform3D(Basis.looking_at(look - eye), eye)
 	visible = true

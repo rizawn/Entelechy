@@ -18,10 +18,10 @@ A core that keeps its field.
 
 ## Main uses
 
-- Goes into: [Generator stator](../materials/generator_stator.md)
+- Goes into: [Generator stator](../materials/generator_stator.md), [Meter movement](../materials/meter_movement.md), [Hand generator](../electrical/hand_generator.md), [Bench motor](../electrical/bench_motor.md)
 
 ## Related
 
-[Magnetic core](../materials/magnet_core.md), [Iron rod](../materials/iron_rod.md), [Generator stator](../materials/generator_stator.md)
+[Magnetic core](../materials/magnet_core.md), [Iron rod](../materials/iron_rod.md), [Generator stator](../materials/generator_stator.md), [Meter movement](../materials/meter_movement.md), [Hand generator](../electrical/hand_generator.md), [Bench motor](../electrical/bench_motor.md)
 
 [All materials and parts](README.md)

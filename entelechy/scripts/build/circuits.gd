@@ -216,15 +216,6 @@ static func _dead(p: Part) -> bool:
 	return p.left_out or p.b.get("tripped", false)
 
 
-## Impedance of r + jx with a reactance beside it.
-static func _beside(z: Vector2, xm: float) -> Vector2:
-	if xm <= 0.0:
-		return z
-	var top: Vector2 = Vector2(-z.y * xm, z.x * xm)
-	var low: Vector2 = Vector2(z.x, z.y + xm)
-	return Vector2(top.x * low.x + top.y * low.y, top.y * low.x - top.x * low.y) / low.length_squared()
-
-
 # ---------------------------------------------------------------- the answer
 
 func _v(a: int, b: int) -> Vector2:
@@ -501,33 +492,3 @@ func settle_part(p: Part, work: float) -> void:
 	var left: float = float(p.b.get("heat", 0.0)) - work
 	p.b["heat"] = maxf(left, 0.0)
 	p.debt = maxf(-left, 0.0) # it pushes again when that is paid
-
-
-## Torque at rest and its fall per rad/s of a motor's shaft.
-func line_of(c: Vector2i) -> Vector2:
-	var p: Part = by_cell.get(c)
-	return p.line if p != null else Vector2.ZERO
-
-
-## {cap, wanted, given, used, volts, hz, ac, fault, source} of everything joined to this machine.
-func island(cell: Vector2i) -> Dictionary:
-	var out: Dictionary = {"cap": 0.0, "wanted": 0.0, "given": 0.0, "used": 0.0, "fault": "", "source": "", "hz": 0.0, "ac": false, "sources": 0, "loads": 0}
-	var own: Part = by_cell.get(cell)
-	if own == null or own.zone == null:
-		return out
-	out["fault"] = own.zone.fault if own.zone.fault != "" else own.fault
-	out["ac"] = own.zone.ac
-	out["hz"] = own.zone.hz
-	for p: Part in parts:
-		if p.zone != own.zone:
-			continue
-		if SOURCES.has(p.type):
-			out["cap"] += p.cap
-			out["given"] += maxf(-p.watts, 0.0) if p.type == BATTERY else p.va if p.type == CHARGER else p.watts
-			out["source"] = p.kind if out["source"] == "" or p.type != BATTERY else out["source"]
-			out["sources"] += 1
-		elif p.type in [LOAD, DRAW, DC_MOTOR, MOTOR, MOTOR3]:
-			out["wanted"] += p.want
-			out["used"] += p.watts
-			out["loads"] += 1
-	return out

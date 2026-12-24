@@ -62,6 +62,14 @@ static func diagnose(c: Circuits, cell: Vector2i, b: Dictionary) -> String:
 	return "LIVE" if p.amps > 0.001 else "LIVE: nothing draws current here"
 
 
+## Volts and amperes of its rating plate, nothing for a part that only passes current on.
+static func plate(kind: String) -> Vector2:
+	var el: Dictionary = EraThree.el_of(kind)
+	if not el.has("v") or not (el.has("w") or el.has("va")) or el["type"] == "contact":
+		return Vector2.ZERO
+	return Vector2(el["v"], float(el.get("va", float(el.get("w", 0.0)) / float(el.get("eff", 1.0)))) / float(el["v"]) / (sqrt(3.0) if String(el["type"]).ends_with("3") else 1.0))
+
+
 ## Lines for the inspector.
 static func lines(c: Circuits, cell: Vector2i, out: Array[String]) -> void:
 	var p: CircuitNet.Part = c.by_cell.get(cell)
@@ -83,7 +91,7 @@ static func lines(c: Circuits, cell: Vector2i, out: Array[String]) -> void:
 			out.append("%.1f V, %.1f A %s, %.0f of %.0f kJ" % [absf(p.volts), p.amps, "going in" if p.watts > 0.0 else "coming out", float(p.b.get("charge", 0.0)) / 1000.0, el["kj"]])
 		_:
 			out.append("%.1f V, %.2f A, %.0f W, %s" % [absf(p.volts), p.amps, absf(p.watts), kind])
-			if net["ac"] and p.va > 1.0:
+			if net["ac"] and p.va > 1.0 and not Settings.electrical_help:
 				out.append("Power factor %.2f, %.0f VA" % [clampf(absf(p.watts) / p.va, 0.0, 1.0), p.va])
 	if float(p.b.get("hot", 0.0)) > 0.2 and (el.has("amps") or el.has("rpm")):
 		out.append("Winding or wire at %.0f %% of the heat it stands" % (float(p.b["hot"]) / (1.3 if el.has("amps") else Circuits.BURN) * 100.0))
@@ -94,6 +102,11 @@ static func lines(c: Circuits, cell: Vector2i, out: Array[String]) -> void:
 	if BuildingDB.like(p.kind) in ["electric_meter", "small_dynamo", "steam_converter", "fuse_module"] or BuildingDB.group(p.kind) in ["Meters", "Switchgear"] or p.type == CircuitNet.JOINT:
 		out.append("%d sources can give %.0f W, %d loads ask for %.0f W" % [net["sources"], net["cap"], net["loads"], net["wanted"]])
 		out.append("Delivered %.0f W, lost on the way %.0f W, still free %.0f W" % [net["used"], maxf(net["given"] - net["used"], 0.0), maxf(net["cap"] - net["given"], 0.0)])
+	if not Settings.electrical_help:
+		for l: Dictionary in p.b.get("links", []):
+			if EraThree.CABLES.has(l["item"]):
+				var ohm: float = float(EraThree.CABLES[l["item"]]["ohm"]) * int(l["n"])
+				out.append("%s, %d m: %.3f ohm a core, %.1f A, drops %.2f V, %.1f W lost a core" % [ItemDB.item_name(l["item"]), l["n"], ohm, l.get("amps", 0.0), ohm * float(l.get("amps", 0.0)), ohm * float(l.get("amps", 0.0)) ** 2])
 
 
 ## What a meter's dial says.

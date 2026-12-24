@@ -29,6 +29,15 @@ Engine and dynamo on one bed. 320 W at best, from the same steam the two would t
 | Replaced in place by | none |
 | Automation | part of a line |
 
+### Electrical
+
+| | |
+|---|---|
+| Posts | +, - |
+| Current | direct and alternating |
+| Rated voltage | 48.0 V |
+| Rated power | 320.0 W |
+
 ### What its panel says, and what to do
 
 - NO STEAM: connect it to a steam line

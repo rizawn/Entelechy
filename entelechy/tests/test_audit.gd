@@ -58,6 +58,8 @@ func _uses(id: String) -> PackedStringArray:
 		out.append("mounted on a board")
 	if id == "multimeter":
 		out.append("measures")
+	if Rails.CARS.has(id):
+		out.append("runs on rails")
 	if BuildingDB.DRIVE_GEARS.has(id):
 		out.append("gear of a drive")
 	if PlantUse.BUCKETS.has(id) or id in ["priming_bulb", "assembler_upgrade_kit", "marking_stick", "blueprint_sheet"] or GroundUse.HOES.has(id) or GroundUse.SHOVELS.has(id):

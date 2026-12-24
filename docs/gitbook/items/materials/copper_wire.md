@@ -19,10 +19,10 @@ Bare wire drawn through a die.
 
 ## Main uses
 
-- Goes into: [Insulated cable](../materials/insulated_cable.md), [Copper coil](../materials/coil.md), [Pilot fuse](../power/fuse_module.md), [Workshop lamp](../power/electric_lamp.md), [Rebar ties](../materials/rebar_tie.md), [Heavy coil](../materials/heavy_coil.md), [Reinforced cable](../materials/reinforced_cable.md)
+- Goes into: [Insulated cable](../materials/insulated_cable.md), [Copper coil](../materials/coil.md), [Pilot fuse](../power/fuse_module.md), [Workshop lamp](../power/electric_lamp.md), [Rebar ties](../materials/rebar_tie.md), [Heavy coil](../materials/heavy_coil.md), [Reinforced cable](../materials/reinforced_cable.md), [Magnet wire](../materials/magnet_wire.md), [Slip rings](../materials/slip_rings.md), [Lamp bulb](../materials/lamp_bulb.md), [Control wire](../materials/control_wire.md), [Three-core cable](../materials/three_core_cable.md), [Overhead line](../materials/overhead_line.md), [Armoured cable](../materials/armoured_cable.md) and 3 more
 
 ## Related
 
-[Copper rod](../materials/copper_rod.md), [Insulated cable](../materials/insulated_cable.md), [Copper coil](../materials/coil.md), [Pilot fuse](../power/fuse_module.md), [Workshop lamp](../power/electric_lamp.md), [Rebar ties](../materials/rebar_tie.md), [Heavy coil](../materials/heavy_coil.md), [Reinforced cable](../materials/reinforced_cable.md)
+[Copper rod](../materials/copper_rod.md), [Insulated cable](../materials/insulated_cable.md), [Copper coil](../materials/coil.md), [Pilot fuse](../power/fuse_module.md), [Workshop lamp](../power/electric_lamp.md), [Rebar ties](../materials/rebar_tie.md), [Heavy coil](../materials/heavy_coil.md), [Reinforced cable](../materials/reinforced_cable.md), [Magnet wire](../materials/magnet_wire.md), [Slip rings](../materials/slip_rings.md) and 8 more
 
 [All materials and parts](README.md)

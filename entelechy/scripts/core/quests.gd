@@ -113,7 +113,7 @@ const ERAS: Array[Dictionary] = [
 	{"name": "Era I: Mechanical industry", "text": "Rotation, gears, water power and the first automatic line."},
 	{"name": "Era 1.5: Steambridge", "text": "Fire, water, steam and the first current, built on the shafts you have."},
 	{"name": "Era II: Industrial Revolution", "text": "Concrete, steel, kilowatts and machines that make machines."},
-	{"name": "Era III: Electrical age", "text": "Planned for v0.5.0. Not in this version."},
+	{"name": "Era III: Electrical Revolution", "text": "Generators, motors, transformers, relays, batteries and an electric railway, on the steam you have."},
 	{"name": "Era IV: Electronic and digital age", "text": "Planned for v0.6.0. Not in this version."},
 ]
 

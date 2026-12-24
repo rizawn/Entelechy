@@ -16,13 +16,13 @@ func refresh() -> String:
 	var now: int = Quests.tier(s)
 	for t in range(1, Quests.TIERS.size() + 1):
 		if t in [1, Quests.ERA_ONE + 1, Quests.BRIDGE + 1, Quests.ERA_TWO + 1]:
-			_text(Quests.ERAS[int(t > Quests.ERA_ONE) + int(t > Quests.BRIDGE)]["name"], UiKit.ACCENT, 17)
+			_text(Quests.ERAS[int(t > Quests.ERA_ONE) + int(t > Quests.BRIDGE) + int(t > Quests.ERA_TWO)]["name"], UiKit.ACCENT, 17)
 		else:
 			_text("        needs all of the above", UiKit.TEXT_OFF, 11)
 		add_child(_stage(t, now))
 	if now > Quests.TIERS.size():
-		_text("The industrial revolution is complete.", UiKit.GOOD)
-	for i in range(3, Quests.ERAS.size()):
+		_text("The electrical revolution is complete.", UiKit.GOOD)
+	for i in range(4, Quests.ERAS.size()):
 		_text("%s. %s" % [Quests.ERAS[i]["name"], Quests.ERAS[i]["text"]], UiKit.TEXT_OFF)
 	_text("Good to know", UiKit.ACCENT, 15)
 	for line: String in ["Machines keep running wherever you are. They stop only while the game is paused or closed.",

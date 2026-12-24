@@ -4,7 +4,13 @@ extends "res://tests/era2_kit.gd"
 ##   godot --path <game> -s res://tests/era2_check.gd -- <dir> [first phase, 1 to 9] [last phase]
 ## Each phase leaves a save. 9 is a new process that only loads.
 
-const FROM: String = "user://bridge_phases/G.json"
+## Where this play begins, and the name its own saves go under. era3_check.gd goes on from here.
+func _from() -> String:
+	return "user://bridge_phases/G.json"
+
+
+func _era() -> String:
+	return "era2"
 
 
 func _initialize() -> void:
@@ -18,12 +24,12 @@ func _run() -> void:
 	_start()
 	var first: int = int(args[1]) if args.size() > 1 else 1
 	var last: int = int(args[2]) if args.size() > 2 else first
-	app.save_path = "user://era2/world.json"
-	for dir: String in ["user://era2", "user://era2_phases"]:
+	app.save_path = "user://%s/world.json" % _era()
+	for dir: String in ["user://" + _era(), "user://%s_phases" % _era()]:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
 	for end: String in [".bak", ".tmp"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(app.save_path + end))
-	DirAccess.copy_absolute(ProjectSettings.globalize_path(FROM if first == 1 else _file(first - 1)), ProjectSettings.globalize_path(app.save_path))
+	DirAccess.copy_absolute(ProjectSettings.globalize_path(_from() if first == 1 else _file(first - 1)), ProjectSettings.globalize_path(app.save_path))
 	app.show_menu()
 	await process_frame
 	if not check("load.%d" % first, app.continue_game()):
@@ -48,7 +54,7 @@ func _run() -> void:
 		if i < 9:
 			app.save_game()
 			DirAccess.copy_absolute(ProjectSettings.globalize_path(app.save_path), ProjectSettings.globalize_path(_file(i)))
-		print("ERA2 phase %d took %.0f s" % [i, (Time.get_ticks_msec() - t0) / 1000.0])
+		print("ERA phase %d took %.0f s" % [i, (Time.get_ticks_msec() - t0) / 1000.0])
 	check("log.no_errors", AppLog.error_count() == 0, AppLog.error_count())
 	print("CAREER RESULT %d passed, %d failed; %d gathering hits, %.0f s of machine time" % [passed, failed, hits, machine_seconds])
 	if failed > 0:
@@ -59,7 +65,7 @@ func _run() -> void:
 
 
 func _file(phase: int) -> String:
-	return "user://era2_phases/%d.json" % phase
+	return "user://%s_phases/%d.json" % [_era(), phase]
 
 
 func _mark(name_: String) -> Vector2i:

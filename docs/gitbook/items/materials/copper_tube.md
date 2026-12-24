@@ -18,10 +18,10 @@ Leads heat better than anything else here.
 
 ## Main uses
 
-- Goes into: [Condenser](../thermal/condenser.md), [Radiator](../thermal/radiator.md), [Heat exchanger](../thermal/heat_exchanger.md), [Pyrometer](../instrumentation/thermometer.md)
+- Goes into: [Condenser](../thermal/condenser.md), [Radiator](../thermal/radiator.md), [Heat exchanger](../thermal/heat_exchanger.md), [Pyrometer](../instrumentation/thermometer.md), [Float switch](../electrical/float_switch.md)
 
 ## Related
 
-[Copper plate](../materials/copper_plate.md), [Condenser](../thermal/condenser.md), [Radiator](../thermal/radiator.md), [Heat exchanger](../thermal/heat_exchanger.md), [Pyrometer](../instrumentation/thermometer.md)
+[Copper plate](../materials/copper_plate.md), [Condenser](../thermal/condenser.md), [Radiator](../thermal/radiator.md), [Heat exchanger](../thermal/heat_exchanger.md), [Pyrometer](../instrumentation/thermometer.md), [Float switch](../electrical/float_switch.md)
 
 [All materials and parts](README.md)

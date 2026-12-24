@@ -94,7 +94,7 @@ const MACHINES: Dictionary = {
 	"rail_switch": {"name": "Rail switch, right", "group": "Railway", "ports": [], "covers": [Vector2i(1, 0), Vector2i(2, 0), Vector2i(1, 1), Vector2i(2, 1), Vector2i(2, 2)], "role": "Leads straight on or to the right. Click it to set it over; not while a car stands on it."},
 	"rail_switch_left": {"name": "Rail switch, left", "group": "Railway", "ports": [], "covers": [Vector2i(1, 0), Vector2i(2, 0), Vector2i(1, -1), Vector2i(2, -1), Vector2i(2, -2)], "role": "Leads straight on or to the left. Click it to set it over; not while a car stands on it."},
 	"rail_buffer": {"name": "Buffer stop", "group": "Railway", "ports": [], "role": "The end of a track. An automatic train turns back in front of it."},
-	"rail_station": {"name": "Loading platform", "group": "Railway", "ports": [], "role": "Stands beside a rail and faces it. Holds 400 pieces and gives them to the wagon in front of it, or takes them. Arms and belts serve it like a crate."},
+	"rail_station": {"name": "Railway platform", "group": "Railway", "ports": [], "role": "Stands beside a rail and faces it. Holds 400 pieces and gives them to the wagon in front of it, or takes them. Arms and belts serve it like a crate."},
 	"rail_signal": {"name": "Rail signal", "group": "Railway", "ports": [], "el": {"type": "load", "posts": ["1", "2"], "v": 24.0, "w": 5.0}, "role": "Faces the rail on the right of the coming train. With 24 V it shows clear; without current it is at danger and automatic trains wait."},
 	"catenary_mast": {"name": "Railway mast", "group": "Railway", "ports": [], "span": 12, "el": {"type": "joint", "posts": ["+"]}, "role": "Faces the rail and holds the contact wire over its middle. Up to 12 m to the next mast, closer in a curve. Where no wire hangs between two masts, a section ends."},
 	"rail_feeder": {"name": "Rail feeder", "group": "Railway", "ports": [], "span": 12, "el": {"type": "joint", "posts": ["+", "-"]}, "role": "Faces the rail. The cable from the substation ends here: contact wire leads its plus up to a mast, a copper bond joins its minus to the rails."},
@@ -189,7 +189,7 @@ const ELECTRIFIED: Dictionary = {
 	"electric_fastener_machine": ["fastener_machine", "Electric fastener machine", 230.0, 600.0, 180.0, "Bolts, nuts and washers without end."],
 	"electric_drill": ["industrial_drill", "Electric mining drill", 400.0, 1600.0, 150.0, "Goes where no steam pipe would reach."],
 	"electric_ore_washer": ["ore_washer", "Electric ore washer", 230.0, 400.0, 180.0, "Washes ore. Lead a water pipe to its side."],
-	"electric_conveyor": ["fast_conveyor", "Electric conveyor", 230.0, 120.0, 120.0, "A drum with a motor inside. Pulls the belts in front of it and behind it along."],
+	"electric_conveyor": ["fast_conveyor", "Electric conveyor", 230.0, 250.0, 120.0, "A drum with a motor inside. Pulls the belts in front of it and behind it along, eight in all."],
 }
 
 static var _el: Dictionary = {}
@@ -226,6 +226,10 @@ static func el_of(kind: String) -> Dictionary:
 	return _el.get(kind, {})
 
 
+static func owns(id: String) -> bool:
+	return EraThreeItems.ITEMS.has(id) or MACHINES.has(id) or ELECTRIFIED.has(id) or EraThreeParts.PARTS.has(id)
+
+
 static func name_of(kind: String) -> String:
 	return ItemDB.item_name(kind)
 
@@ -237,6 +241,8 @@ static func ways_of(kind: String, cores: int) -> Array:
 		return range(posts.size()).map(func(i: int) -> Array: return [posts[i], [i]])
 	if el_of(kind).has("ways"):
 		return (el_of(kind)["ways"] as Array).map(func(x: Array) -> Array: return [x[0], (x[1] as Array).slice(0, cores)])
+	if cores == 2 and posts.size() == 3: # any two of three
+		return [[0, 1], [1, 2], [2, 0]].map(func(x: Array) -> Array: return ["%s-%s" % [posts[x[0]], posts[x[1]]], x])
 	var out: Array = []
 	for i in range(0, posts.size(), mini(cores, posts.size())):
 		var own: Array = range(i, mini(i + cores, posts.size()))

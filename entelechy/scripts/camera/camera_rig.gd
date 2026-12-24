@@ -299,7 +299,7 @@ func _update_walk(delta: float, move: Vector2, sprint: bool) -> void:
 		fp_pos = seat
 		speed = 0.0
 		_air = 0.0
-		_eye = WORK_HEIGHT
+		_eye = 1.12
 		return
 	crouching = input_enabled and Input.is_action_pressed("crouch")
 	crouching = crouching and not swimming

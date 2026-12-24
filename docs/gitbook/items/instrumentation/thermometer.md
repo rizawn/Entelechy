@@ -35,10 +35,10 @@ Reads the temperature of the furnace, kiln or boiler it stands against.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Temperature switch](../electrical/temperature_switch.md)
 
 ## Related
 
-[Copper tube](../materials/copper_tube.md), [Glass pane](../materials/glass_pane.md), [Tin ingot](../materials/tin_ingot.md)
+[Copper tube](../materials/copper_tube.md), [Glass pane](../materials/glass_pane.md), [Tin ingot](../materials/tin_ingot.md), [Temperature switch](../electrical/temperature_switch.md)
 
 [All instrumentation](README.md)

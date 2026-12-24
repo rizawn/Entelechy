@@ -36,6 +36,7 @@ Burns raw mix to clinker, and fires bricks, insulators and coke by the load. Fou
 - 4 [Fireclay](../resources/fireclay.md), 1 [Silica sand](../resources/silica_sand.md) → 6 [Refractory brick](../materials/refractory_brick.md) (120 kJ of fire, 4.8 runs a minute in a hot fire)
 - 3 [Clay](../resources/clay.md), 1 [Silica sand](../resources/silica_sand.md) → 6 [Ceramic insulator](../materials/ceramic_insulator.md) (100 kJ of fire, 5.8 runs a minute in a hot fire)
 - 12 [Coal](../resources/coal.md) → 10 [Coke](../materials/coke.md), 3 [Coal tar](../materials/coal_tar.md) (150 kJ of fire, 3.8 runs a minute in a hot fire)
+- 4 [Fireclay](../resources/fireclay.md), 2 [Silica sand](../resources/silica_sand.md) → 6 [Porcelain insulator](../materials/porcelain.md) (110 kJ of fire, 5.2 runs a minute in a hot fire)
 
 ### What its panel says, and what to do
 

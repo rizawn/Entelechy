@@ -19,10 +19,10 @@ Set hot, never taken out: for boilers and beams.
 
 ## Main uses
 
-- Goes into: [Steel shovel](../tools/steel_shovel.md), [Steel hoe](../tools/steel_hoe.md), [Carpenter's saw](../tools/carpenter_saw.md), [Industrial furnace](../thermal/industrial_furnace.md), [Industrial boiler](../thermal/industrial_boiler.md), [Steam accumulator](../thermal/steam_accumulator.md), [Industrial tank](../fluids/industrial_tank.md), [Steel crate](../logistics/steel_crate.md), [Silo](../logistics/silo.md)
+- Goes into: [Steel shovel](../tools/steel_shovel.md), [Steel hoe](../tools/steel_hoe.md), [Carpenter's saw](../tools/carpenter_saw.md), [Industrial furnace](../thermal/industrial_furnace.md), [Industrial boiler](../thermal/industrial_boiler.md), [Steam accumulator](../thermal/steam_accumulator.md), [Industrial tank](../fluids/industrial_tank.md), [Steel crate](../logistics/steel_crate.md), [Silo](../logistics/silo.md), [Laminated core](../materials/laminated_core.md), [Combination pliers](../tools/pliers.md)
 
 ## Related
 
-[Steel rod](../materials/steel_rod.md), [Steel shovel](../tools/steel_shovel.md), [Steel hoe](../tools/steel_hoe.md), [Carpenter's saw](../tools/carpenter_saw.md), [Industrial furnace](../thermal/industrial_furnace.md), [Industrial boiler](../thermal/industrial_boiler.md), [Steam accumulator](../thermal/steam_accumulator.md), [Industrial tank](../fluids/industrial_tank.md), [Steel crate](../logistics/steel_crate.md), [Silo](../logistics/silo.md)
+[Steel rod](../materials/steel_rod.md), [Steel shovel](../tools/steel_shovel.md), [Steel hoe](../tools/steel_hoe.md), [Carpenter's saw](../tools/carpenter_saw.md), [Industrial furnace](../thermal/industrial_furnace.md), [Industrial boiler](../thermal/industrial_boiler.md), [Steam accumulator](../thermal/steam_accumulator.md), [Industrial tank](../fluids/industrial_tank.md), [Steel crate](../logistics/steel_crate.md), [Silo](../logistics/silo.md) and 2 more
 
 [All materials and parts](README.md)

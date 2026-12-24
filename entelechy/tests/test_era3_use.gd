@@ -268,3 +268,26 @@ func test_a_railway_by_hand() -> void:
 	eq([i.rail.riding, i.rig.seat], [0, null], "out again")
 	i.rail.second(id)
 	check(t["auto"], "and it may run by itself")
+
+
+func test_electrical_help_changes_words_only() -> void:
+	_main()
+	var i: Interaction = app.world.interaction
+	var g: Vector2i = _stand("alternator", 2, 2)
+	var m: Vector2i = _stand("induction_motor", 6, 2)
+	var c: CircuitUse = i.plant.circuit
+	check(CircuitText.plate("three_phase_motor").distance_to(Vector2(400.0, 4.81)) < 0.02, "3 kW at 400 V, 90 %%: %s" % CircuitText.plate("three_phase_motor"))
+	var weak: Vector2i = _stand("electric_crusher", 10, 2)
+	eq(c.advice(m, "insulated_cable"), "", "it fits")
+	check(c.advice(_stand("traction_substation", 10, 8), "insulated_cable") != "", "the thin one does not")
+	check(c.way_text(weak, "three_core_cable") != "", "names the posts")
+	app.world.build.configure(g, "links", [{"to": m, "item": "insulated_cable", "n": 4, "fill": 0.0, "a": 0, "b": 0}])
+	app.world.sim.advance(0.2)
+	var heard: Array = []
+	for help: bool in [true, false]:
+		Settings.electrical_help = help
+		var out: Array[String] = []
+		CircuitText.lines(app.world.sim.plant.current, g, out)
+		heard.append("\n".join(out))
+	Settings.reset_defaults()
+	check(not heard[0].contains("ohm") and heard[1].contains("ohm a core"), "engineering figures only when asked for: %s" % heard[1])

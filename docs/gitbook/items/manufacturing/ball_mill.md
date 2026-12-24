@@ -26,7 +26,7 @@ A drum of iron balls. Grinds limestone and clay into raw mix, and clinker into c
 | Output ports | goods at the front |
 | Energy | shaft: every recipe below says its torque; friction 1.2 N·m on top |
 | Buffer | 20 pieces of each material from belts and arms |
-| Replaced in place by | none |
+| Replaced in place by | [Electric ball mill](../manufacturing/electric_grinder.md) |
 | Automation | belts dock to it by themselves, arms reach it |
 
 ### Recipes
@@ -49,10 +49,10 @@ A drum of iron balls. Grinds limestone and clay into raw mix, and clinker into c
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric ball mill](../manufacturing/electric_grinder.md)
 
 ## Related
 
-[Machine frame](../materials/frame.md), [Iron plate](../materials/iron_plate.md), [Iron gear](../materials/iron_gear.md), [Bearing](../materials/bearing.md), [Fastener pack](../materials/iron_fastener_pack.md)
+[Machine frame](../materials/frame.md), [Iron plate](../materials/iron_plate.md), [Iron gear](../materials/iron_gear.md), [Bearing](../materials/bearing.md), [Fastener pack](../materials/iron_fastener_pack.md), [Electric ball mill](../manufacturing/electric_grinder.md)
 
 [All manufacturing](README.md)

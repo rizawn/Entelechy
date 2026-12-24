@@ -125,13 +125,15 @@ func _row(id: String) -> Array:
 	for t: String in named.get(id, []):
 		proof[t] = true
 	if _played(id):
-		proof["era2_check (survival)"] = true
+		proof["era3_check (survival)"] = true
 	row.append("; ".join(proof.keys().slice(0, 6)) if not proof.is_empty() else "test_audit: recipe, purpose, save")
 	row.append(DEFECTS.get(id, ""))
 	return row
 
 
 func _era(id: String) -> String:
+	if EraThree.owns(id):
+		return "III"
 	if EraTwoItems.ITEMS.has(id) or EraTwoItems.TOOLS.has(id) or EraTwo.MACHINES.has(id) or EraTwo.STRUCTURES.has(id):
 		return "II"
 	var ways: Array = RecipeDB.making(id)

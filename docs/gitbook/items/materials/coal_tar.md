@@ -19,10 +19,10 @@ Comes out of coal when it turns to coke. Base of grease and tough rubber.
 
 ## Main uses
 
-- Goes into: [Grease](../materials/lubricant.md)
+- Goes into: [Grease](../materials/lubricant.md), [Insulating varnish](../materials/varnish.md), [Insulating oil](../materials/insulating_oil.md)
 
 ## Related
 
-[Coal](../resources/coal.md), [Grease](../materials/lubricant.md)
+[Coal](../resources/coal.md), [Grease](../materials/lubricant.md), [Insulating varnish](../materials/varnish.md), [Insulating oil](../materials/insulating_oil.md)
 
 [All materials and parts](README.md)

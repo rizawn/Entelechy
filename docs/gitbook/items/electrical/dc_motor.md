@@ -1,0 +1,58 @@
+# Direct current motor
+
+500 W at 120 V. Strong from standstill, and it slows down under load. Swap its wires and it turns the other way.
+
+| | |
+|---|---|
+| Identifier | `dc_motor` |
+| Era | Era III, Electrical Revolution |
+| Category | Power |
+| Required research | Stage 22, Direct current |
+| Workstation | Workbench |
+| Stack in a bag slot | 200 |
+| Status | Available in current release |
+
+## Acquisition
+
+- Workbench: 1 [Industrial rotor](../materials/industrial_rotor.md), 1 [Wound stator](../materials/wound_stator.md), 1 [Commutator](../materials/commutator.md), 1 [Brushes](../materials/brush_assembly.md), 1 [Mounting plate](../materials/mounting_plate.md) → 1 [Direct current motor](../electrical/dc_motor.md) (needs a [Wrench](../tools/wrench.md) in the bag)
+
+## Machine
+
+| | |
+|---|---|
+| Dimensions | 1 by 1 cells (one cell is a metre) |
+| Foundation | none needed on level ground |
+| Input ports | shaft at the front; cable terminal |
+| Output ports | as input, both ways |
+| Energy | current, see below |
+| Buffer | none |
+| Replaced in place by | none |
+| Automation | part of a line |
+
+### Electrical
+
+| | |
+|---|---|
+| Posts | +, - |
+| Current | direct |
+| Rated voltage | 120.0 V |
+| Rated power | 500.0 W |
+| Rated speed | 150.0 rpm |
+| Efficiency | 85 % |
+
+### What its panel says, and what to do
+
+- NO CURRENT
+- LIVE
+- OVERLOAD: the voltage drops for everyone
+- TWO SOURCES: only one dynamo may feed a group of cables
+
+## Main uses
+
+- Placed in the world.
+
+## Related
+
+[Industrial rotor](../materials/industrial_rotor.md), [Wound stator](../materials/wound_stator.md), [Commutator](../materials/commutator.md), [Brushes](../materials/brush_assembly.md), [Mounting plate](../materials/mounting_plate.md)
+
+[All electrical](README.md)

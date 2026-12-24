@@ -18,10 +18,10 @@ Milky sap of the latex tree.
 
 ## Main uses
 
-- Goes into: [Rubber gel](../materials/rubber_gel.md)
+- Goes into: [Rubber gel](../materials/rubber_gel.md), [Insulating varnish](../materials/varnish.md)
 
 ## Related
 
-[Rubber gel](../materials/rubber_gel.md)
+[Rubber gel](../materials/rubber_gel.md), [Insulating varnish](../materials/varnish.md)
 
 [All resources](README.md)

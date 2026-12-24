@@ -26,8 +26,19 @@ Turns shaft power into 48 V, at most 320 W. It wants 120 rpm and gives back thre
 | Output ports | as input, both ways |
 | Energy | passes the shaft on, friction 0.4 N·m |
 | Buffer | none |
-| Replaced in place by | [Industrial dynamo](../power/industrial_dynamo.md) |
+| Replaced in place by | [Industrial dynamo](../power/industrial_dynamo.md), [Direct current generator](../electrical/dc_generator.md), [Single-phase alternator](../electrical/alternator.md), [Three-phase alternator](../electrical/three_phase_alternator.md), [Turbo alternator](../electrical/turbo_alternator.md) |
 | Automation | part of a line |
+
+### Electrical
+
+| | |
+|---|---|
+| Posts | +, - |
+| Current | makes direct current |
+| Rated voltage | 48.0 V |
+| Rated power | 320.0 W |
+| Rated speed | 120.0 rpm |
+| Efficiency | 85 % |
 
 ### What its panel says, and what to do
 
@@ -42,10 +53,10 @@ Turns shaft power into 48 V, at most 320 W. It wants 120 rpm and gives back thre
 
 ## Main uses
 
-- Goes into: [Steam-electric converter](../power/steam_converter.md)
+- Goes into: [Steam-electric converter](../power/steam_converter.md), [Battery charger](../electrical/battery_charger.md)
 
 ## Related
 
-[Generator rotor](../materials/generator_rotor.md), [Generator stator](../materials/generator_stator.md), [Commutator](../materials/commutator.md), [Brushes](../materials/brush_assembly.md), [Terminal block](../materials/terminal_block.md), [Machine frame](../materials/frame.md), [Steam-electric converter](../power/steam_converter.md)
+[Generator rotor](../materials/generator_rotor.md), [Generator stator](../materials/generator_stator.md), [Commutator](../materials/commutator.md), [Brushes](../materials/brush_assembly.md), [Terminal block](../materials/terminal_block.md), [Machine frame](../materials/frame.md), [Steam-electric converter](../power/steam_converter.md), [Battery charger](../electrical/battery_charger.md)
 
 [All power](README.md)

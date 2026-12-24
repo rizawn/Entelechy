@@ -29,6 +29,13 @@ Shows what the source can give, what is asked for, what arrives and what the cab
 | Replaced in place by | [Distribution panel](../power/distribution_panel.md) |
 | Automation | part of a line |
 
+### Electrical
+
+| | |
+|---|---|
+| Posts | 1, 2, 3 |
+| Current | direct and alternating |
+
 ### What its panel says, and what to do
 
 - NO CURRENT

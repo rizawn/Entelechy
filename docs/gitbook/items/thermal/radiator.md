@@ -35,10 +35,10 @@ Gives heat to the air. Put it against a condenser.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Forced cooler](../electrical/cooling_tower.md)
 
 ## Related
 
-[Copper tube](../materials/copper_tube.md), [Steel sheet](../materials/steel_sheet.md)
+[Copper tube](../materials/copper_tube.md), [Steel sheet](../materials/steel_sheet.md), [Forced cooler](../electrical/cooling_tower.md)
 
 [All thermal](README.md)

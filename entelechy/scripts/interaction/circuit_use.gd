@@ -209,7 +209,17 @@ func _free(cell: Vector2i, item: String) -> int:
 
 func way_text(cell: Vector2i, item: String) -> String:
 	var ways: Array = EraThree.ways_of(i.session.buildings[cell]["kind"], EraThree.CABLES[item]["cores"])
-	return " to %s%s" % [ways[way_on(cell, item)][0], "   [T] other posts" if ways.size() > 1 else ""]
+	return " to %s%s" % [ways[way_on(cell, item)][0], "   [T] other posts" if ways.size() > 1 else ""] + (advice(cell, item) if Settings.electrical_help else "")
+
+
+## Whether this cable stands what is written on the rating plate, and which one would.
+func advice(cell: Vector2i, item: String) -> String:
+	var need: Vector2 = CircuitText.plate(i.session.buildings[cell]["kind"])
+	var cable: Dictionary = EraThree.CABLES[item]
+	if need == Vector2.ZERO or way > 0 or cable["cores"] == 1 or (need.x <= cable["volts"] and need.y <= cable["amps"]):
+		return ""
+	var fit: Array = EraThree.CABLES.keys().filter(func(k: String) -> bool: return EraThree.CABLES[k]["cores"] == cable["cores"] and EraThree.CABLES[k]["volts"] >= need.x and EraThree.CABLES[k]["amps"] >= need.y)
+	return "\nToo weak for %.0f V and %.0f A%s" % [need.x, need.y, ". Take %s" % ItemDB.item_name(fit[0]).to_lower() if not fit.is_empty() else ""]
 
 
 ## Takes one cable off. Its pieces come back unless it is burnt.
