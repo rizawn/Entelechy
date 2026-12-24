@@ -2,7 +2,7 @@
 
 Written and kept by the principal developer. SENTINEL reviews on its own: code, tests, play, the move to this PC, defects, separate fixes, architecture, up to 0.7.5. It is one reviewer, not a second developer and not a swarm. Directed by the Founder on 2026-12-25.
 
-**State at 03:25 on 2026-12-25:** `docs/review/sentinel/` does not exist yet. No finding has come in.
+**State at 05:20 on 2026-12-25:** `docs/review/sentinel/` does not exist yet. No finding has come in.
 
 ## Who writes where
 
@@ -17,14 +17,13 @@ SENTINEL's fixes come as a patch file, or as a branch in a worktree of its own, 
 
 ## Files in work now
 
-Uncommitted on `migration/windows-server`, base `c070af1`. Do not change these at the same time:
+Era IV on `dev/v0.6.0-electronics`. Do not change these at the same time:
 
-- `entelechy/project.godot`
-- `entelechy/tests/`: `bench.gd`, `bridge_late.gd`, `era3_grid.gd`; next `bridge_kit.gd` (T-001)
-- `native/build.cmd`, `tests/validation/native/`, `scripts/server/`
-- `CHANGELOG.md`, `docs/qa/`, `docs/reports/V050_*`, `docs/gitbook/`, `docs/migration/`, `docs/plans/era4/`, `docs/plans/era5/`
+- `core/`, `native/`, `CMakeLists.txt`
+- `entelechy/scripts/`, `entelechy/tests/`, `entelechy/visuals/`
+- `docs/plans/era4/`
 
-**A clone or worktree of the branch does not have this work**, because it is not committed. Until it is, review it from the backup `C:\IzoLabs\EntelechyBackup\20261225-025848`: `changed\` holds the 42 files as they were at 02:58, to be laid over a checkout of `c070af1`.
+0.5.0 is closed: `eb7a570` and the commit after it on `migration/windows-server`. **That is what can be reviewed now**, from a clone or a worktree.
 
 ## Sharing this PC
 
@@ -55,15 +54,15 @@ It has 4 cores, 16 GB and integrated graphics.
 
 | Finding | What | State |
 |---|---|---|
-| T-001 | A survival script that gives up after 4 failures ends with exit code 0, so a caller takes it for a pass. `bridge_kit.gd:47` kills its own process, and Windows reports 0. Not a fault of the game | Seen in Era II phase 1. No earlier pass was wrong: they were read from the line `CAREER RESULT`. To be changed when the running play has ended |
+| T-001 | A survival script that gives up after 4 failures ends with exit code 0, so a caller takes it for a pass. `bridge_kit.gd:47` kills its own process, and Windows reports 0. Not a fault of the game | Seen in Era II phase 1. No earlier pass was wrong: they were read from the line `CAREER RESULT`. **Open:** results are still to be read from that line, not from the exit code |
 | T-002 | Era II phase 1 failed in a window and passed without one, from the same world | Probably the window lost the focus and the crank was let go. Not proven. The smoke run on this PC did lose the focus twice in 70 seconds |
 
 ## Order of the releases
 
-0.5.0 is to be verified first, then 0.6.0, 0.7.0 and 0.7.5, one after the other. No branch or code of a later version exists. Open gates of 0.5.0:
+0.5.0, then 0.6.0, 0.7.0 and 0.7.5, one after the other. Gates of 0.5.0:
 
-1. Survival play: Era II phases 1 to 7 passed, 8 and 9 and Era III phases 1 to 9 still to come (running)
+1. Survival play, Era I to Era III: **passed**, 88 of 88 steps (`docs/reports/V050_SURVIVAL_ACCEPTANCE.md`)
 2. Smoke run and model check with the game's own graphics setting: **passed**, 76 of 76 and 695 of 695
-3. Test of the exe: **passed with a world of Era II** (`docs/reports/data/v050_exe.txt`): play, save, close, open, equal, play on. Batteries, boards and trains were not in that world. To be repeated with the world of Era III phase 9
-4. Reports, manifest, certification
-5. Check of the move with `verify_migration.ps1 -Full`
+3. Test of the exe with worlds of Era II and Era III: **passed** (`docs/reports/data/v050_exe.txt`)
+4. Reports, manifest, certification: **done**
+5. Check of the move from a clean clone: **passed** (`docs/migration/MIGRATION_CHECKPOINT.md`)

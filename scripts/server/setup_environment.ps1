@@ -25,8 +25,17 @@ if ($Reimport -or -not (Test-Path -LiteralPath (Join-Path $game '.godot\imported
     [IO.File]::WriteAllText((Join-Path $game '.godot\extension_list.cfg'), 'res://mechanical_bridge.gdextension')
     $log = Join-Path (Get-CacheRoot) 'logs\import.log'
     New-Item -ItemType Directory -Force -Path (Split-Path $log) | Out-Null
-    & cmd.exe /d /c "`"`"$(Find-Godot)`" --headless --path `"$game`" --import > `"$log`" 2>&1`""
-    if ($LASTEXITCODE -or (Select-String -LiteralPath $log -Pattern '^(SCRIPT )?ERROR' -Quiet)) { Write-Host "FAILED: import, see $log"; exit 1 }
+    # Now and then the engine itself crashes in its first import (0xC0000005 in Godot 4.7.2). What was imported
+    # stays, so a second run finishes the work. An error it reports is no crash and is not tried again.
+    foreach ($try in 1..3) {
+        # Start-Process, because cmd.exe takes a path with blanks apart.
+        $run = Start-Process -FilePath (Find-Godot) -ArgumentList "--headless --path `"$game`" --import" -NoNewWindow -PassThru -RedirectStandardOutput $log -RedirectStandardError "$log.err"
+        $null = $run.Handle # keeps the exit code readable
+        $run.WaitForExit()
+        if ($run.ExitCode -ne -1073741819) { break }
+        Write-Host "The engine crashed while importing (run $try)."
+    }
+    if ($run.ExitCode -or (Select-String -LiteralPath $log, "$log.err" -Pattern '^(SCRIPT )?ERROR' -Quiet)) { Write-Host "FAILED: import, see $log and $log.err"; exit 1 }
 }
 Write-Host 'READY'
 exit 0
