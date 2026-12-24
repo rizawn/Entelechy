@@ -268,7 +268,7 @@ func _build_qa_world() -> void:
 	_factory()
 	var n: int = 0
 	for kind: String in BuildingDB.kinds():
-		if BuildingDB.digs(kind) or kind in ["waterwheel", "tree_tap", "water_intake"]:
+		if BuildingDB.digs(kind) or kind in ["waterwheel", "hydro_turbine", "tree_tap", "water_intake"]:
 			continue
 		var at: Vector2i = Vector2i(-40 + n % 14 * 6, 22 + n / 14 * 6)
 		n += 1
@@ -298,7 +298,7 @@ func _build_qa_world() -> void:
 			s.buildings[c]["items"][id] = 5
 	_world(s, false) # patches, trees and the lake as nature made them
 	for kind: String in BuildingDB.kinds():
-		if BuildingDB.digs(kind) or kind in ["waterwheel", "tree_tap", "water_intake"]:
+		if BuildingDB.digs(kind) or kind in ["waterwheel", "hydro_turbine", "tree_tap", "water_intake"]:
 			var spot: Array = _spot(kind)
 			if check(not spot.is_empty(), "a place for %s" % kind):
 				_put(kind, spot[0].x, spot[0].y, spot[1])

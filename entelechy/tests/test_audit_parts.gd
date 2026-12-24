@@ -247,9 +247,11 @@ func _there_and_back(cell: Vector2i) -> void:
 
 func test_wheel_intake_and_tap_at_their_own_places() -> void:
 	_world(GameSession.create_new(42, GameSession.MODE_CREATIVE), false)
-	for kind: String in ["waterwheel", "tree_tap", "water_intake"]:
+	for kind: String in ["waterwheel", "hydro_turbine", "tree_tap", "water_intake"]:
 		check(not bm.check_place(kind, Vector2i.ZERO, 0)["ok"], "%s is refused on a meadow" % kind)
-		var spot: Array = _spot(kind)
+		var spot: Array = _spot(BuildingDB.like(kind))
+		if BuildingDB.INFO[kind].has("base") and not spot.is_empty():
+			bm.add_part("concrete_foundation", spot[0], 0, 0, cm.gen.cell_height(spot[0]))
 		note("placement", kind, not spot.is_empty(), "no place within 12 chunks")
 		if not spot.is_empty():
 			_put(kind, spot[0].x, spot[0].y, spot[1])
