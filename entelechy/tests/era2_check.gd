@@ -263,7 +263,7 @@ func _phase_6() -> void:
 # ------------------------------------------------------------------ 7: mining and transport
 
 ## Cells of the limestone works apart from the quarry machine, which stands on 0,0 and -1,0.
-const QUARRY: Array[Vector2i] = [Vector2i(-6, 0), Vector2i(-5, 0), Vector2i(-4, 0), Vector2i(-3, 0), Vector2i(-2, 0), Vector2i(-2, -1), Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1),
+const QUARRY: Array[Vector2i] = [Vector2i(-7, 0), Vector2i(-6, 0), Vector2i(-5, 0), Vector2i(-4, 0), Vector2i(-3, 0), Vector2i(-2, 0), Vector2i(-2, -1), Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1),
 	Vector2i(2, -1), Vector2i(3, -1), Vector2i(4, -1), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0), Vector2i(4, 0), Vector2i(3, 1), Vector2i(4, 1), Vector2i(4, 2), Vector2i(4, 4), Vector2i(4, 5), Vector2i(3, 4)]
 var turn_: int = 0 # quarter turns of the field works
 
@@ -383,13 +383,14 @@ func _phase_7() -> void:
 	var a: Vector2i = field(3, 0) - site
 	var b: Vector2i = field(4, 1) - site
 	await cast("concrete_foundation", mini(a.x, b.x), mini(a.y, b.y), maxi(a.x, b.x), maxi(a.y, b.y))
-	var fire: Vector2i = await set_up("boiler", -6, 0)
-	await set_up("steam_pipe", -5, 0)
-	var engine: Vector2i = await set_up("steam_engine", -3, 0)
+	var fire: Vector2i = await set_up("boiler", -7, 0)
+	await set_up("steam_pipe", -6, 0)
+	var engine: Vector2i = await set_up("steam_engine", -4, 0)
+	await set_up("gears", -3, 0) # quarry and crusher ask for more torque than the engine has
 	await set_up("junction", -2, 0)
 	await set_up("junction", -2, -1)
 	for x in range(-1, 3):
-		await set_up("shaft", x, -1)
+		await set_up("junction" if x == 1 else "shaft", x, -1) # the junction turns the belts beside it
 	await set_up("junction", 3, -1)
 	await set_up("junction", 4, -1)
 	var quarry: Vector2i = await set_up("quarry_machine", 0, 0)
@@ -407,7 +408,7 @@ func _phase_7() -> void:
 	await view(field(1, 1), 11.0, 30, 35, "7_quarry")
 	print("ERA2 quarry %s, crusher %s, engine %.0f rpm, arm %s" % [say(quarry), say(mill), absf(w.sim.rpm_of(engine)), say(arm)])
 	var t: float = 0.0
-	while t < 5400.0 and int(s.stats.get("stored_auto", 0)) < 1000 and not say(quarry).contains("USED UP"):
+	while t < 9000.0 and int(s.stats.get("stored_auto", 0)) < 1000 and not say(quarry).contains("USED UP"):
 		await fire_up(fire, 1, 10)
 		await fire_up(small, 1, 5)
 		await machines(300.0)
@@ -422,7 +423,7 @@ func _phase_7() -> void:
 	var b2: Vector2i = await set_up("boiler", -1, 0)
 	var ore: Vector2i = await set_up("crate", 1, 0)
 	await fire_up(b2, 2, 20)
-	await until(900.0, func() -> bool: return Logistics.crate_total(s.buildings[ore]) >= 60)
+	await until(1800.0, func() -> bool: return Logistics.crate_total(s.buildings[ore]) >= 60)
 	check("drill.iron", Logistics.crate_total(s.buildings[ore]) >= 60, "%d ore, %s" % [Logistics.crate_total(s.buildings[ore]), say(drill)])
 	await view(drill, 6.0, 30, 30, "7_steam_drill")
 	site = works
@@ -469,17 +470,27 @@ func _phase_8() -> void:
 		return
 	var plan: Dictionary = plans.plans[-1]
 	var cost: Dictionary = Blueprints.cost(plan)
+	for id: String in cost.keys().filter(func(k: String) -> bool: return Concrete.is_cast(k)):
+		cost.erase(id) # nobody carries a slab: the plan marks it and it is cast there
 	print("ERA2 plan of the hall costs %s" % cost)
 	for id: String in cost:
 		await make(id, int(cost[id]))
 		kept[id] = int(kept.get(id, 0)) + int(cost[id])
+	var before: Array = [s.buildings.size(), s.structures.size()]
+	for turn in 2:
+		await go(w.build.model_position(at(7, 1)))
+		plans.start(plan)
+		w.interaction.pick(w.build.model_position(at(7, 1)) + Vector3(0, 9, 0), Vector3.DOWN)
+		w.interaction.primary_press()
+		print("ERA2 plan placed: ", said())
+		if turn == 0 and check("plan.marks_its_concrete", s.sites.size() == 1, said()):
+			var cells: Array = s.sites.values()[0]["cells"]
+			var low: Vector2i = cells.reduce(func(m: Vector2i, c: Vector2i) -> Vector2i: return Vector2i(mini(m.x, c.x), mini(m.y, c.y)), cells[0])
+			var high: Vector2i = cells.reduce(func(m: Vector2i, c: Vector2i) -> Vector2i: return Vector2i(maxi(m.x, c.x), maxi(m.y, c.y)), cells[0])
+			plans.cancel()
+			await cast("reinforced_foundation", low.x - site.x, low.y - site.y, high.x - site.x, high.y - site.y, true)
 	for id: String in cost:
 		kept[id] = int(kept[id]) - int(cost[id])
-	var before: Array = [s.buildings.size(), s.structures.size()]
-	await go(w.build.model_position(at(7, 1)))
-	plans.start(plan)
-	w.interaction.pick(w.build.model_position(at(7, 1)) + Vector3(0, 9, 0), Vector3.DOWN)
-	w.interaction.primary_press()
 	check("plan.built_again", s.buildings.size() > before[0], "%d machines and %d parts more, %s" % [s.buildings.size() - before[0], s.structures.size() - before[1], said()])
 	await view(at(4, 1), 13.0, 30, 30, "8_plan")
 	app.hud.open_tab("Factory")
