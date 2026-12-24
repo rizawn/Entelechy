@@ -5,6 +5,7 @@ extends SceneTree
 ##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- steam [preset] [soak seconds]
 ##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- era2 [preset]
 ##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- era3 [preset] [soak seconds]
+##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- save [preset] <world.json>
 ## Untyped on purpose: the "world" part also runs against the released v0.2.0 sources.
 
 const SHOP = ["crank", "shaft", "gears", "shaft", "crusher"]
@@ -29,11 +30,14 @@ func _run():
 	print("BENCH %s, %s, %s, preset %d" % [RenderingServer.get_video_adapter_name(), OS.get_processor_name(), root.size, Settings.preset])
 	w = WorldView.new()
 	root.add_child(w)
-	w.start(GameSession.create_new(42, "creative"))
+	w.start(SaveManager.load_game(args[2])["session"] if args[0] == "save" else GameSession.create_new(42, "creative"))
 	if args[0] == "world":
 		await _world()
 	elif args[0] == "steam":
 		await _steam(int(args[2]) if args.size() > 2 else 0)
+	elif args[0] == "save":
+		await _look(false, Vector3(w.session.buildings.keys()[-1].x, 0, w.session.buildings.keys()[-1].y), 35, 40, 45.0)
+		await _measure("played world", "| %d machines, %d parts, %d trains" % [w.session.buildings.size(), w.session.structures.size(), w.session.trains.size()])
 	elif args[0] == "era2":
 		await _era2()
 	elif args[0] == "era3":
@@ -268,6 +272,7 @@ func _era3(soak):
 		[14, 16, "insulated_cable", 1, 0], [8, 17, "insulated_cable", 0, 0], [6, 18, "insulated_cable", 1, 0], [6, 19, "insulated_cable", 1, 0]]
 	w.sim.set_physics_process(false)
 	var works = 0
+	process_frame.connect(func(): _steam_for(s.buildings.size() / 20)) # full boilers, or the engines run dry within seconds
 	for target in [1, 5, 25, 50]:
 		while works < target:
 			var o = Vector2i((works % 5) * 13 - 25, (works / 5) * 5 - 15)
@@ -289,11 +294,15 @@ func _era3(soak):
 		w.sim.refresh()
 		var rebuild = (Time.get_ticks_usec() - t) / 1000.0
 		_steam_for(works)
-		for i in 1200:
+		for i in 3600:
+			if i % 60 == 0:
+				_steam_for(works)
 			w.sim.advance(1.0 / 60.0)
 		_steam_for(works)
 		t = Time.get_ticks_usec()
 		for i in 600:
+			if i % 60 == 0:
+				_steam_for(works)
 			w.sim.advance(1.0 / 60.0)
 		var tick = (Time.get_ticks_usec() - t) / 600000.0
 		var step = 0
@@ -309,9 +318,9 @@ func _era3(soak):
 			rebuild, tick, step, w.sim.plant.current.parts.size(), w.sim.rpm_of(o0 + Vector2i(9, 0)), w.sim.plant.current.by_cell[o0 + Vector2i(7, 1)].watts])
 		w.sim.set_physics_process(false)
 	w.sim.set_physics_process(true)
-	for i in range(0, soak, 60):
-		_steam_for(works)
-		await _soak(60)
+	await _soak(soak)
+	var o = Vector2i(-25, -15)
+	print("BENCH at the end: motor %.0f rpm, lamp %.0f W" % [w.sim.rpm_of(o + Vector2i(9, 0)), w.sim.plant.current.by_cell[o + Vector2i(7, 1)].watts])
 
 
 func _steam_for(works):
