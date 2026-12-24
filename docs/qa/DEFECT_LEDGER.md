@@ -16,6 +16,8 @@ Defects of the game found while building and auditing 0.4.0, and the ones the au
 | D-011 | Ore crusher, refined copper, refined iron: models | P3 | closed |
 | D-012 | Condenser: text in the inspector | P2 | closed |
 | D-013 | Blast furnace fed by arms or belts | P1 | closed |
+| D-014 | Goal of the steam drills: text | P3 | closed |
+| D-015 | Recipe book: opening a page | P2 | closed |
 | D-010 | Goal "products put into crates" | P3 | open, accepted |
 
 ## D-001 Drain valve hardly drains
@@ -85,6 +87,17 @@ Defects of the game found while building and auditing 0.4.0, and the ones the au
 - **Cause:** coke is material and fuel there. The check for a place (`accepts`) stopped at "the tray is full" and never offered the piece to the fire, although `give` would have put it there.
 - **Changed:** `entelechy/scripts/build/logistics.gd`. A full tray no longer refuses for the fire, and a cold fire comes before the tray.
 - **Retest:** `test_era2_recipes :: test_metal_line_works_by_itself`, new: 24 concentrate become 24 steel ingots, 20 slag beside them, nothing carried by hand. **Regression:** every suite. Pass.
+
+## D-014 The goal says 60 and counts to 30
+- **Reproduce:** stage 20, goal "Let steam drills bring up 60 pieces", counter 0/30. Seen on a picture of the survival play.
+- **Cause:** the goal counts runs, a run brings two pieces. **Changed:** `entelechy/scripts/core/era_two.gd`: "work 30 runs, 2 pieces each". The amount to do is the same.
+- **Retest:** `test_items`, `test_era2_works`. Pass.
+
+## D-015 A click in the recipe book takes 0.4 seconds
+- **Reproduce:** page Recipes, click a picture: about 400 ms without a new frame.
+- **Cause:** every slot of the page searched all 506 recipes, and the stage of each.
+- **Changed:** `entelechy/scripts/core/recipe_db.gd`, `quests.gd`: an index made once. Now 12 ms. The first opening of the page after the start still takes about 0.6 s.
+- **Retest:** `test_items`, `test_view`. **Regression:** every suite. Pass.
 
 ## Faults of test scripts, corrected
 Hammer put into a crate before use; a fuel that was also an ingredient burnt; the sand of the foundry made from its own waste without end; a click too many that fed the next run; dictionaries compared by their order; a hose expected to lift water to a pump. In each case the game was right and the script was changed, never a limit of the game.

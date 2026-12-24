@@ -13,8 +13,8 @@ Last run of every suite before the release build. Written by `entelechy/tests/au
 | test_era2_civil.gd | 12 | 0 |
 | test_era2_heat.gd | 9 | 0 |
 | test_era2_power.gd | 11 | 0 |
-| test_era2_recipes.gd | 8 | 0 |
-| test_era2_works.gd | 4 | 0 |
+| test_era2_recipes.gd | 9 | 0 |
+| test_era2_works.gd | 5 | 0 |
 | test_factory.gd | 13 | 0 |
 | test_flow.gd | 13 | 0 |
 | test_foundation.gd | 11 | 0 |
@@ -29,4 +29,4 @@ Last run of every suite before the release build. Written by `entelechy/tests/au
 | test_streaming.gd | 8 | 0 |
 | test_view.gd | 10 | 0 |
 | test_world.gd | 9 | 0 |
-| **Sum** | **257** | **0** |
+| **Sum** | **259** | **0** |

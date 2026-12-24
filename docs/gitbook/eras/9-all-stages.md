@@ -207,7 +207,7 @@ Opens: Drill press, Industrial press, Industrial saw, Nuts, Washers, Fastener ma
 
 A blast furnace eats more than two hands can carry.
 
-- Goal: Let steam drills bring up 60 pieces
+- Goal: Let steam drills work 30 runs, 2 pieces each
 - Goal: Let an industrial drill or a quarry machine work 20 runs
 - Goal: Let the line put 1000 products into crates by itself
 

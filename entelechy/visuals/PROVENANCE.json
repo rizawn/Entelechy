@@ -19,8 +19,8 @@
    "bytes": 241348,
    "sha256": "594693f91b212d81e05734dbf8f5b4991ed961af131930fa3f52ed40d0ad5205",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "Model \"assembler\", built by source/bake_forma.py"
   },
   {
@@ -28,8 +28,8 @@
    "bytes": 868256,
    "sha256": "c4697e33014223ed6fe0ebb37ea04d9fafc6a660652a78cba2e6666cd7db3b83",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"ball mill\", built by source/bake_forma.py"
   },
   {
@@ -37,8 +37,8 @@
    "bytes": 3668,
    "sha256": "585ed27b9e4857e69e9eafe7a8434ca5349ff7d3252af5cb797c09bd526721e1",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "v0.3.0 industry part \"beam\", built by source/bake_forma.py"
   },
   {
@@ -46,8 +46,8 @@
    "bytes": 143864,
    "sha256": "60f31def59a61761a5f8c052cc94507e0af65c2fbf02e64d8d97e00671d28308",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"beam water pump\", built by source/bake_forma.py"
   },
   {
@@ -55,8 +55,8 @@
    "bytes": 20512,
    "sha256": "cc1d0b51ac627ef86ffce40d9e04246876484424be6be726636b74c69d8d8fdb",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "Model \"bin\", built by source/bake_forma.py"
   },
   {
@@ -64,8 +64,8 @@
    "bytes": 186076,
    "sha256": "657c370be39efdd24401c499441856a1ea04d5324c00eed6a364f169bfd488eb",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"blast furnace\", built by source/bake_forma.py"
   },
   {
@@ -73,8 +73,8 @@
    "bytes": 118388,
    "sha256": "5f819797eead47f1371578fa02b39f9a88f3d70b4b0d7f2e68db70e33f2bcc28",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"block machine\", built by source/bake_forma.py"
   },
   {
@@ -82,8 +82,8 @@
    "bytes": 66832,
    "sha256": "d951ead6b2e69bb5dfead76448d0952882c38f4f16a6c2667fdb5716706663ce",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"block wall\", built by source/bake_forma.py"
   },
   {
@@ -91,8 +91,8 @@
    "bytes": 845172,
    "sha256": "bfce25cba39eb3cbbb5acbb1f815783d61f24b7a1bf709504eda0cfd28656dc1",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"boiler\", built by source/bake_forma.py"
   },
   {
@@ -109,8 +109,8 @@
    "bytes": 167244,
    "sha256": "2502a6e80a8c0e4aa346b1f17c3aa085f5bc4584a924999e031461a209f0f424",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "v0.3.0 industry part \"brake\", built by source/bake_forma.py"
   },
   {
@@ -118,8 +118,8 @@
    "bytes": 156736,
    "sha256": "ad03d3f2ca3f9e0e64931b15db4ca887d85300645e0b636b879f304079bdeb9b",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"brick column\", built by source/bake_forma.py"
   },
   {
@@ -127,8 +127,8 @@
    "bytes": 194344,
    "sha256": "c1d83479d6d8c2cc02ce3338a6ad588ed6435be334791af8a3a206ea120b1822",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"brick doorway\", built by source/bake_forma.py"
   },
   {
@@ -136,8 +136,8 @@
    "bytes": 161864,
    "sha256": "a127118a9a6eec5f278a87978e4d1dbdbfc24b9f944bebccf359b70e5d1b4008",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"brick half wall\", built by source/bake_forma.py"
   },
   {
@@ -145,8 +145,8 @@
    "bytes": 63960,
    "sha256": "f0b1ce6bb6b0b51b6275dc95e655f6c16cabfed9daca11134a4dacce2874dc13",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"brick kiln\", built by source/bake_forma.py"
   },
   {
@@ -154,8 +154,8 @@
    "bytes": 349328,
    "sha256": "409dba384bbff984b058d4297f732c8aeb2fa33757349e4c76c6858cc793db63",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"brick wall\", built by source/bake_forma.py"
   },
   {
@@ -163,8 +163,8 @@
    "bytes": 309528,
    "sha256": "7747170b36e422f3edeaca8d2c3d67466c9f7c2bbe667c457e0c83e218720bfb",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"brick window\", built by source/bake_forma.py"
   },
   {
@@ -172,8 +172,8 @@
    "bytes": 90436,
    "sha256": "8f6c3ad10904386ed0b4c2012301d87964565764c856ea1b239e893138722138",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"bulk inserter\", built by source/bake_forma.py"
   },
   {
@@ -181,8 +181,8 @@
    "bytes": 86880,
    "sha256": "db3116f01c0e7c6ff8831f5a40b397038815739588c8154a155bb4e46ede6a9c",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"charcoal kiln\", built by source/bake_forma.py"
   },
   {
@@ -190,8 +190,8 @@
    "bytes": 93536,
    "sha256": "952edc5be6a032b17c2b4c0406765400901e3e926ed89d70190cd28c37bf65c2",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"check valve\", built by source/bake_forma.py"
   },
   {
@@ -199,8 +199,8 @@
    "bytes": 800984,
    "sha256": "cd5f8bda97454d6b36f8f83a415917faec1679e3272134e8d7ab623c21cc6df6",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"chimney section\", built by source/bake_forma.py"
   },
   {
@@ -208,8 +208,8 @@
    "bytes": 10984,
    "sha256": "717dbfde4865f7ad9f7595d849b10d3f71fb7b167040d2315d0499e65d2096c6",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "v0.3.0 industry part \"chute\", built by source/bake_forma.py"
   },
   {
@@ -217,8 +217,8 @@
    "bytes": 142356,
    "sha256": "0f50f4509eb08a25919ad4af42909bce9b628d2d222728f4dc6f7e48685aa729",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"circuit breaker\", built by source/bake_forma.py"
   },
   {
@@ -226,8 +226,8 @@
    "bytes": 188800,
    "sha256": "0d5c5f9e5a0b146a0443b0134955b195164e37ac367b27124396daa8676f9c9d",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "v0.3.0 industry part \"clutch\", built by source/bake_forma.py"
   },
   {
@@ -235,8 +235,8 @@
    "bytes": 1748,
    "sha256": "4d7cb245164732ba6d37c3bf6c5e7313ea798e2b84ef1e0c5908e469f3e74450",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"concrete beam\", built by source/bake_forma.py"
   },
   {
@@ -244,8 +244,8 @@
    "bytes": 5676,
    "sha256": "06d7e64ef5f5150d359918dc8c2cf3ea6ebe583accba1d79e545a48d2645c3d0",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"concrete column\", built by source/bake_forma.py"
   },
   {
@@ -253,8 +253,8 @@
    "bytes": 2404,
    "sha256": "82de6eefe19421fc1da08a28fb2824b0c29f8483352e7aee31ea93ae8a4c9e77",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"concrete corner\", built by source/bake_forma.py"
   },
   {
@@ -262,8 +262,8 @@
    "bytes": 5844,
    "sha256": "8d76618ce812577b4231b427bad72051ea2c8308ac075b42e6cb641badcfda41",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"concrete drain\", built by source/bake_forma.py"
   },
   {
@@ -271,8 +271,8 @@
    "bytes": 1716,
    "sha256": "85ccec487ffa0996cfb69779ffb22b0cf4cf04cf47f51947b27109539bb67f4a",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"concrete floor\", built by source/bake_forma.py"
   },
   {
@@ -280,8 +280,8 @@
    "bytes": 1708,
    "sha256": "33b16db212679a1952efb18dc5259061b9bce5bcf49b3c8ef3bffc29dcd1d934",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"concrete foundation\", built by source/bake_forma.py"
   },
   {
@@ -289,8 +289,8 @@
    "bytes": 4936,
    "sha256": "7dc4358ca202098fa804637252375055af8b55ee0abd2175ccfa4dde9ab0ebdb",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"concrete half wall\", built by source/bake_forma.py"
   },
   {
@@ -298,8 +298,8 @@
    "bytes": 134492,
    "sha256": "90784fa3ef17f888e99a28b3a9a7989a32e659125993bc1d06641a9804b9e4b1",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"concrete mixer\", built by source/bake_forma.py"
   },
   {
@@ -307,8 +307,8 @@
    "bytes": 211000,
    "sha256": "958af3857aa1d5981317a7813d17e806e30a6db989b104d9bc12be143d7ea8d7",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"concrete mixer 2\", built by source/bake_forma.py"
   },
   {
@@ -316,8 +316,8 @@
    "bytes": 5688,
    "sha256": "77ebcaf4a567f619be82e2a1ac2c917290c1de769e5c1811a41b1c2a58540b7f",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"concrete platform\", built by source/bake_forma.py"
   },
   {
@@ -325,8 +325,8 @@
    "bytes": 6480,
    "sha256": "99c1703b0fbc456fe5140ee528030295e95d6832ac1458cab1f851abfadf0a56",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"concrete ramp\", built by source/bake_forma.py"
   },
   {
@@ -334,8 +334,8 @@
    "bytes": 3172,
    "sha256": "6952c422a6e95be6a8f3409051e1a85d1abe47b37c95c61d64a9bdf6fd53eeb5",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"concrete road\", built by source/bake_forma.py"
   },
   {
@@ -343,8 +343,8 @@
    "bytes": 6216,
    "sha256": "111a282fc9f108a04502893dc2791707786ea9add47797a12c4161da1aa062f9",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"concrete stairs\", built by source/bake_forma.py"
   },
   {
@@ -352,8 +352,8 @@
    "bytes": 45872,
    "sha256": "c5607f72b911e3d28dbf606bb7b5ee33e51f69f480c69778c364277b6a6ac884",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"concrete wall\", built by source/bake_forma.py"
   },
   {
@@ -361,8 +361,8 @@
    "bytes": 189556,
    "sha256": "ff56f856821d561462df39df3e0059f5b1bf5503b990eb88f4c3456df54448ef",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"condenser\", built by source/bake_forma.py"
   },
   {
@@ -370,8 +370,8 @@
    "bytes": 60020,
    "sha256": "e7afa1bb3a93fe30499315418b63c90028df0a9d80cfab7976312691cec5a7c2",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "v0.3.0 industry part \"conveyor\", built by source/bake_forma.py"
   },
   {
@@ -379,8 +379,8 @@
    "bytes": 50032,
    "sha256": "fa3d3d59cf18c17e9760f08900f9733f038713a5244443a8810f819c419e8c67",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "Model \"conveyor corner\", built by source/bake_forma.py"
   },
   {
@@ -388,8 +388,8 @@
    "bytes": 361312,
    "sha256": "5f02218d4a909a89613b08c6690428f86a66b64ab32691546de086934e731582",
    "source": "source/crank.forma",
-   "source_bytes": 6264,
-   "source_sha256": "209b7fb56afd84c5dc71f93d4a6e5f3de876faf386c6d45aad45ef067b226637",
+   "source_bytes": 6306,
+   "source_sha256": "5e7c95169b3422fd8c1dddfcafc76b5d67ec9a4fcd34e6b0518cd1b1c75548b2",
    "moving_groups": [
     "Spin_Main"
    ],
@@ -400,8 +400,8 @@
    "bytes": 23792,
    "sha256": "808561a759008773c9c6fcfd5b24418ea9f2678427e5fe986073ed098119ebdb",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "v0.3.0 industry part \"crate\", built by source/bake_forma.py"
   },
   {
@@ -409,8 +409,8 @@
    "bytes": 357028,
    "sha256": "b724d2b62af5cfedc5cab72c7557eda7fad7722e0e5240240d0bccd7c0e3df3d",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "Model \"crate large\", built by source/bake_forma.py"
   },
   {
@@ -418,8 +418,8 @@
    "bytes": 33180,
    "sha256": "e428d014353ccfb976a0474a1e626b54b3ac315ebe9932ca394518fc33df87f3",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "Model \"crate small\", built by source/bake_forma.py"
   },
   {
@@ -427,8 +427,8 @@
    "bytes": 343496,
    "sha256": "e266ba0cddcd93270c17fc9843226840b1081410c9526faae48e85a52267f1b8",
    "source": "source/crusher.forma",
-   "source_bytes": 5814,
-   "source_sha256": "3fbcb593b6f4d6719c973ca71ccd2b7c71ce555a4f52755c42d9c8af20ff54ec",
+   "source_bytes": 5855,
+   "source_sha256": "9febdd1dc723cbf1cf6114a0160d43867bd0efd95dd7b589d3c90f62076c0dcd",
    "moving_groups": [
     "Spin_A",
     "Spin_B"
@@ -440,8 +440,8 @@
    "bytes": 107764,
    "sha256": "bc0b7336ab48d4f45096febd9c4f372c7d9900a63fa9d8d86cb6ab11de8cadca",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"custom drive\", built by source/bake_forma.py"
   },
   {
@@ -449,8 +449,8 @@
    "bytes": 16848,
    "sha256": "6ac3e1e83c5bfce280245dea1ac4e46a24c564338af2218bf6a8d5c76df75c46",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"dc switch\", built by source/bake_forma.py"
   },
   {
@@ -458,8 +458,8 @@
    "bytes": 48924,
    "sha256": "2bd9272eaca20a975c2258d7f25d46fa8fadc11ecfdcbd34df70900e959a9fc6",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"disconnect switch\", built by source/bake_forma.py"
   },
   {
@@ -467,8 +467,8 @@
    "bytes": 88824,
    "sha256": "2b11830389588ec25fc0ff037280344559c0b807861d5ddff5d07279274c3750",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"distribution panel\", built by source/bake_forma.py"
   },
   {
@@ -485,8 +485,8 @@
    "bytes": 4984,
    "sha256": "a537495622615f8a96cae9afb5d54b55d08899e80749d069599c990c03912bb8",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "v0.3.0 industry part \"doorway\", built by source/bake_forma.py"
   },
   {
@@ -503,8 +503,8 @@
    "bytes": 70696,
    "sha256": "298ae7129bcab70e21126f71b7de22e7a2b509fc486cb0a119c19a47c0890834",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"drain valve\", built by source/bake_forma.py"
   },
   {
@@ -512,8 +512,8 @@
    "bytes": 307268,
    "sha256": "444acb9b5697d4496f11feb797c539b3d5ae9b9e5cfece723c35035044716ca0",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "Model \"drill\", built by source/bake_forma.py"
   },
   {
@@ -521,8 +521,8 @@
    "bytes": 189832,
    "sha256": "53651ef42d5bb20e93d13ce41bd382436fb0829b19aa5b5d71f1c38c704fd2ac",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"drill press\", built by source/bake_forma.py"
   },
   {
@@ -530,8 +530,8 @@
    "bytes": 74812,
    "sha256": "84e307830125bd48c3e8ff281d39c9a7b9bcfc96fc2b6a253bb36c8c69bc3ce8",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"electric lamp\", built by source/bake_forma.py"
   },
   {
@@ -539,8 +539,8 @@
    "bytes": 39000,
    "sha256": "3be61fe86f40a795102e98b15b00a2f19a4461f66b45009142b5321a0848ac19",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"electric meter\", built by source/bake_forma.py"
   },
   {
@@ -548,8 +548,8 @@
    "bytes": 86096,
    "sha256": "32fbfb8a15531b5b85c8000216661de0caf4fcb7156f44a9d41c84a3507bbfb8",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"fast conveyor\", built by source/bake_forma.py"
   },
   {
@@ -557,8 +557,8 @@
    "bytes": 47420,
    "sha256": "9480d81c752d903174121fe556d2b57e1f9b08b332c2ae52b8814e972811ed67",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"fast corner\", built by source/bake_forma.py"
   },
   {
@@ -566,8 +566,8 @@
    "bytes": 296404,
    "sha256": "03ab44e4efeef6e8dbd8e17601dabcc2a526804d00fb441bfad39e9c8e8f4ab5",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"fastener machine\", built by source/bake_forma.py"
   },
   {
@@ -584,8 +584,8 @@
    "bytes": 50820,
    "sha256": "bf1ca4aa7e21fafe57b36b52c9846b0f87cac4a0515fbe9fa6f74c580cf5b144",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"fill funnel\", built by source/bake_forma.py"
   },
   {
@@ -593,8 +593,8 @@
    "bytes": 23948,
    "sha256": "80d694afd7645e82b124745059460a61938bc7a6f431f0389f9bda00312750b5",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"fit drive\", built by source/bake_forma.py"
   },
   {
@@ -602,8 +602,8 @@
    "bytes": 5896,
    "sha256": "5807919ec5a080c6e15d48e75a7980354fd7c24d7165f6d9c3573684e2a0e6c5",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"fit lip\", built by source/bake_forma.py"
   },
   {
@@ -611,8 +611,8 @@
    "bytes": 23080,
    "sha256": "5785fdb3b5bf521bd7a0c260385625e4cf5a059154da6ccec5c04d401560d64b",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"fit steam\", built by source/bake_forma.py"
   },
   {
@@ -620,8 +620,8 @@
    "bytes": 13500,
    "sha256": "7c97bb572eefad5f5de2d15aca347ae95a7bb823bed101a09bc3b168b9bb07ce",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"fit water\", built by source/bake_forma.py"
   },
   {
@@ -629,8 +629,8 @@
    "bytes": 12508,
    "sha256": "dbabdccf62f5128f7a331247a51163352ec3b937d5cae0fcc182388602b8cfd7",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "v0.3.0 industry part \"floor\", built by source/bake_forma.py"
   },
   {
@@ -647,8 +647,8 @@
    "bytes": 106392,
    "sha256": "efbb79da0789c27bf48cf1de865809823ed612f81b2c08003a2a0e851925a396",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"fluid junction\", built by source/bake_forma.py"
   },
   {
@@ -656,8 +656,8 @@
    "bytes": 141900,
    "sha256": "cb097f8b32aed985e8e6bb8f61f61a2755b8ab836502617b1dc4cb946639d97d",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "v0.3.0 industry part \"flywheel\", built by source/bake_forma.py"
   },
   {
@@ -665,8 +665,8 @@
    "bytes": 7548,
    "sha256": "0906e884bf892153778609d214cb908ed68823ec8967995d7cf831a31ce8312b",
    "source": "source/foundation.forma",
-   "source_bytes": 510,
-   "source_sha256": "2d97574d35e58b9536ea0abf5a95af97a181344780b6b9edbc10ca4c69f3dcfe",
+   "source_bytes": 514,
+   "source_sha256": "b6df3c9602f6d33328c39d1c500b25b35d3dbe41d66564ad16c7177a2c6f5ba2",
    "description": "Stone footing under every machine"
   },
   {
@@ -674,8 +674,8 @@
    "bytes": 8720,
    "sha256": "e8ad5be7fac2e3f162b66cd5733d4c8508fab1ce1fdd52c051ebb0b65ff7935c",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "v0.3.0 industry part \"foundation block\", built by source/bake_forma.py"
   },
   {
@@ -683,8 +683,8 @@
    "bytes": 146196,
    "sha256": "f1cf9857dd10077c978cf1cda3e17967e1a6859ddc14ce8c18a74ca1b5d0f670",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"foundry\", built by source/bake_forma.py"
   },
   {
@@ -692,8 +692,8 @@
    "bytes": 26344,
    "sha256": "4bec6bf9fd9d1c40bc144afaa236228266cf10576552ca530c6b068f2ec78cdc",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"fuse module\", built by source/bake_forma.py"
   },
   {
@@ -701,8 +701,8 @@
    "bytes": 2968,
    "sha256": "b86f46dd774602a33f285bc7d16600654895cd3a47cad9e87b912b18e02856bd",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"gable wall\", built by source/bake_forma.py"
   },
   {
@@ -719,8 +719,8 @@
    "bytes": 144856,
    "sha256": "f6b0dda69556526c24b6769ad44704f41d64fb99d5fda5fcc6e99f6633d10e6f",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "v0.3.0 industry part \"gearbox\", built by source/bake_forma.py"
   },
   {
@@ -728,8 +728,8 @@
    "bytes": 446204,
    "sha256": "706958358268499be2f34b5ffa57ab75e6853c9a443434235b0b695af7ad463a",
    "source": "source/gears.forma",
-   "source_bytes": 6735,
-   "source_sha256": "cca2c309d51d74c654d16e7c5e44bd0fd3c081853657eb2bfb6c4468dd3b091e",
+   "source_bytes": 6784,
+   "source_sha256": "2bd34d976699ae3a59a92ecc1ed59ba19fd01be565be2f128fd2080a80bd1b02",
    "moving_groups": [
     "Spin_Sun",
     "Spin_Ring",
@@ -744,8 +744,8 @@
    "bytes": 303276,
    "sha256": "c55ee9c88f22775a6342b54fb822cb714223c741571d8816e827d2b155380b72",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "Model \"gears large\", built by source/bake_forma.py"
   },
   {
@@ -753,8 +753,8 @@
    "bytes": 11988,
    "sha256": "9acd81c504388fcb996fae903268dfe21121f2696f07c757beb465862aaea5f2",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"glass roof\", built by source/bake_forma.py"
   },
   {
@@ -762,8 +762,8 @@
    "bytes": 166820,
    "sha256": "2690ee4303e6024779678be8393c761a59bc25f641fed757c9f069af1d1f1ab0",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"gravel road\", built by source/bake_forma.py"
   },
   {
@@ -771,8 +771,8 @@
    "bytes": 109948,
    "sha256": "3f69e3fe5590b68dd4fa7633bae884b5a5605965b18c118a3f8211062f9794c4",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "Model \"grinder\", built by source/bake_forma.py"
   },
   {
@@ -798,8 +798,8 @@
    "bytes": 97768,
    "sha256": "bcf97ffe442b0a1ee783fabe883e43363c4f1f3127d9b83c3f3fc13160c95f2a",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"hand water pump\", built by source/bake_forma.py"
   },
   {
@@ -807,8 +807,8 @@
    "bytes": 76248,
    "sha256": "4fbcf683069e4b4b4108ff4fe24d552046a9dc4928fa0730ae970a04de0781c9",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"heat exchanger\", built by source/bake_forma.py"
   },
   {
@@ -816,8 +816,8 @@
    "bytes": 54484,
    "sha256": "6254419f2a8ca17c8cfc1f4b4806e9c526c5a6cc71b3db7ae1927385e91ae469",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"heavy foundation\", built by source/bake_forma.py"
   },
   {
@@ -825,8 +825,8 @@
    "bytes": 11916,
    "sha256": "9f896da153148561bf9582be8a630a36ea005ac030163e02f7633dbc006da53d",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "v0.3.0 industry part \"hopper\", built by source/bake_forma.py"
   },
   {
@@ -834,8 +834,8 @@
    "bytes": 76524,
    "sha256": "859d9d54cf389103ee620328280d56bf68bb470592f1549d1d63c0b879669c25",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"inclined conveyor\", built by source/bake_forma.py"
   },
   {
@@ -843,8 +843,8 @@
    "bytes": 213620,
    "sha256": "3fea6eccc0c22004c030bb10100d9742042d58593ea02144467a3d0379ee5f65",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"industrial assembler\", built by source/bake_forma.py"
   },
   {
@@ -852,8 +852,8 @@
    "bytes": 628928,
    "sha256": "48289a030317128318bc81c89e545d429c8f2429e9fd28e1c41ab7c828253b62",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"industrial boiler\", built by source/bake_forma.py"
   },
   {
@@ -861,8 +861,8 @@
    "bytes": 203008,
    "sha256": "937b3cd69ef8df97a81728c3841dce88903893dbc5c0a72e8b21f09fc6027bd9",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"industrial clutch\", built by source/bake_forma.py"
   },
   {
@@ -870,8 +870,8 @@
    "bytes": 235772,
    "sha256": "3837ad4cdf2913622d562236f803363280221d7fc4a8862a6aa32a5101ece8cf",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"industrial drill\", built by source/bake_forma.py"
   },
   {
@@ -879,8 +879,8 @@
    "bytes": 248984,
    "sha256": "6992df366d4daaae7f562b64c05b3d967a4d189d702dbe56f3df4cdeb9cc4edc",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"industrial dynamo\", built by source/bake_forma.py"
   },
   {
@@ -888,8 +888,8 @@
    "bytes": 403452,
    "sha256": "6426175e4122a2a41fb9cf9d5a3c9228812c205e4bd67a0d7cd7bf2ec58a5e0d",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"industrial engine\", built by source/bake_forma.py"
   },
   {
@@ -897,8 +897,8 @@
    "bytes": 163924,
    "sha256": "a4ef8a6b3f6b2933e3cb94d927f28201666393316e64b52ba1f788732c6068bc",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"industrial flywheel\", built by source/bake_forma.py"
   },
   {
@@ -906,8 +906,8 @@
    "bytes": 57284,
    "sha256": "cdad20ebf55faef8952ccb5ced93038ce2fa263d6fb5e2d9dd991cf81d475568",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"industrial furnace\", built by source/bake_forma.py"
   },
   {
@@ -915,8 +915,8 @@
    "bytes": 184588,
    "sha256": "2a8666913e1e752fe6165f2821f23197658a71056237805365437ce2598add32",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"industrial gearbox\", built by source/bake_forma.py"
   },
   {
@@ -924,8 +924,8 @@
    "bytes": 73768,
    "sha256": "1fe39ab54e24ba2bf47dc76b2c2d0f5462394f9b809d663892e3c3ed34e72ab9",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"industrial kiln\", built by source/bake_forma.py"
   },
   {
@@ -933,8 +933,8 @@
    "bytes": 107312,
    "sha256": "a9a70aafd8343faac0cb99498412166d9b421a75c4998ff62c1603e305d2e870",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"industrial motor\", built by source/bake_forma.py"
   },
   {
@@ -942,8 +942,8 @@
    "bytes": 158628,
    "sha256": "552e93e774c105afa5a6d39cf8f48b0f0a147860e86463fdfd612d0b23107559",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"industrial press\", built by source/bake_forma.py"
   },
   {
@@ -951,8 +951,8 @@
    "bytes": 163320,
    "sha256": "cada99b659da929f390c1b8fc5c94c8494897b90ea4cc20f6c9406cec4e9138a",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"industrial pump\", built by source/bake_forma.py"
   },
   {
@@ -960,8 +960,8 @@
    "bytes": 140264,
    "sha256": "2237670d8582fa4b3fdf59b4b51801f2ff8ff410dc57b1fe3dd628965a59526e",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"industrial saw\", built by source/bake_forma.py"
   },
   {
@@ -969,8 +969,8 @@
    "bytes": 3464864,
    "sha256": "e16e5dccc7e8d52b039697c9765404f7e48e15cd0171db4e6bec973721e80be0",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"industrial tank\", built by source/bake_forma.py"
   },
   {
@@ -978,8 +978,8 @@
    "bytes": 122524,
    "sha256": "6c834f1dff560c5158343ff111c6129e89b55806f38117b5f063a76785f7428a",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"isolation valve\", built by source/bake_forma.py"
   },
   {
@@ -987,8 +987,8 @@
    "bytes": 153288,
    "sha256": "b27aa8907d4ed07d2df0cdf955c8941db909ea9c7a040aa44de9846569fabaab",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "v0.3.0 industry part \"junction\", built by source/bake_forma.py"
   },
   {
@@ -996,8 +996,8 @@
    "bytes": 44428,
    "sha256": "7abf0546adb38b2676eb9164cd2d1f4f59df002ef43bba8f11ea7eaa31f90400",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"junction box\", built by source/bake_forma.py"
   },
   {
@@ -1005,8 +1005,8 @@
    "bytes": 153488,
    "sha256": "1430ce308c0ef42605ebea3c0589aeb16d893693b6f43a179026cd691fef4ceb",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "Model \"lathe\", built by source/bake_forma.py"
   },
   {
@@ -1014,8 +1014,8 @@
    "bytes": 322620,
    "sha256": "8f9b58b756c3bfe867f15c4fba9961b4fd4c4a5deb02fba289b50e8556a6d8ad",
    "source": "source/load.forma",
-   "source_bytes": 6438,
-   "source_sha256": "9ed1613805c0b421df2c95dfbb3f5b289ce27d32316023deb7fa62fc81269e1a",
+   "source_bytes": 6482,
+   "source_sha256": "f92258c05fe2107b2e12d9eb5ccf8689fb34f1afd8bdb65bc24fc68f6dbf5d25",
    "moving_groups": [
     "Spin_Main"
    ],
@@ -1026,8 +1026,8 @@
    "bytes": 31668,
    "sha256": "6bca88f1e1e69321854e38311a4f683d8361a381fa135faba0cb2e3126ea9a8f",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "Model \"merger\", built by source/bake_forma.py"
   },
   {
@@ -1035,17 +1035,17 @@
    "bytes": 197068,
    "sha256": "f907d4ace7746e32fc050964e59da3ce4d040212ea670c5e49831e644a76cb45",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"milling machine\", built by source/bake_forma.py"
   },
   {
    "file": "models/ore_crusher.glb",
-   "bytes": 144312,
-   "sha256": "b145850499e748b1bd24b945b54a0e425d3e6faaac7099283b8f8ec8678d6d33",
+   "bytes": 142900,
+   "sha256": "6a77aa8a819a42a7a9857d13dd372b9902943eddfeedf265bc9f10fdb077a766",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"ore crusher\", built by source/bake_forma.py"
   },
   {
@@ -1053,8 +1053,8 @@
    "bytes": 262584,
    "sha256": "6cdcc4faea246913746f6e0f1f9377b4010555e8bfb1661f151f7c8ac98fd476",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"ore washer\", built by source/bake_forma.py"
   },
   {
@@ -1062,8 +1062,8 @@
    "bytes": 244652,
    "sha256": "525891ecaaf31d565d7b6eba05919dccf92dd7268c91f4ad2bf287fe95baf026",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"pipe former\", built by source/bake_forma.py"
   },
   {
@@ -1071,8 +1071,8 @@
    "bytes": 3840,
    "sha256": "531ef1aa58feca6b39dc53af8b8797722f31a33e7550212b5d207abeb76d956e",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "v0.3.0 industry part \"post\", built by source/bake_forma.py"
   },
   {
@@ -1089,8 +1089,8 @@
    "bytes": 47512,
    "sha256": "7d67d16b44ff41d56abb5401c211ba9e2ab8a4721bd2e3f4d26772cd5a3e45bc",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"power pole\", built by source/bake_forma.py"
   },
   {
@@ -1098,8 +1098,8 @@
    "bytes": 41020,
    "sha256": "2cab19751b196975b2740c426ae19942deb5dce4dbeea14cb5398d286a8d57a5",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"precast slab\", built by source/bake_forma.py"
   },
   {
@@ -1107,8 +1107,8 @@
    "bytes": 202456,
    "sha256": "0cc467d4db645bc612475a9cd6d5f682d66fc3d4836f6269e2329b86d8b29bf9",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"precision lathe\", built by source/bake_forma.py"
   },
   {
@@ -1116,8 +1116,8 @@
    "bytes": 159928,
    "sha256": "9c035acdea631eae1c67ba16a890852d12f75619ce4ebd2f0a9e0fd1e4dd4e76",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "v0.3.0 industry part \"pulley\", built by source/bake_forma.py"
   },
   {
@@ -1125,8 +1125,8 @@
    "bytes": 141968,
    "sha256": "ae170f5292b7f948006c8ad3843b9d72e03252865c1269c25684a863998ae179",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"quarry machine\", built by source/bake_forma.py"
   },
   {
@@ -1134,8 +1134,8 @@
    "bytes": 85212,
    "sha256": "f691ca8f22bb311356c485264ebc6e70b6f7f71f873db1a569bca27a52ae1c4b",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"radiator\", built by source/bake_forma.py"
   },
   {
@@ -1143,8 +1143,8 @@
    "bytes": 4488,
    "sha256": "4e498b2d6404ba475c340748ad063834404d082aa6fc9204397aa762a229e43e",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "v0.3.0 industry part \"railing\", built by source/bake_forma.py"
   },
   {
@@ -1170,8 +1170,8 @@
    "bytes": 349328,
    "sha256": "baafe19014bf5e0dd518f0d37b08001ff4bc37a6d8c3b1cb7b3f458028f89fc3",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"refractory wall\", built by source/bake_forma.py"
   },
   {
@@ -1179,8 +1179,8 @@
    "bytes": 11740,
    "sha256": "f814f37fa49ac258394a1e3be526e6eeade59522e9343209e6acc10f79e240e8",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"reinforced column\", built by source/bake_forma.py"
   },
   {
@@ -1188,8 +1188,8 @@
    "bytes": 21664,
    "sha256": "ec8b1718833f45a66ed8a2e2eca97416656f6dd5800fa53015a2b7f7419b8c29",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"reinforced foundation\", built by source/bake_forma.py"
   },
   {
@@ -1197,8 +1197,8 @@
    "bytes": 148408,
    "sha256": "1c9df977869a2f77c178f12ba9eec1d4ba8d6e1e3ce8bf4dcce759b22da69631",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"reinforced wall\", built by source/bake_forma.py"
   },
   {
@@ -1206,8 +1206,8 @@
    "bytes": 104468,
    "sha256": "c5a7f114236d37d3a3225358c180f0ef6f476a6f44a27dd4de9a0566e20ec6e7",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"research workbench\", built by source/bake_forma.py"
   },
   {
@@ -1215,8 +1215,8 @@
    "bytes": 12156,
    "sha256": "2938bc3dd96b2703847e452314854c8c16c9284bd0fbfb9cfdf3ce7a71663d33",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"retaining wall\", built by source/bake_forma.py"
   },
   {
@@ -1224,8 +1224,8 @@
    "bytes": 263208,
    "sha256": "1b3c0ac0fba796666b70a472444d532ed52e69b67295c4f1ccffe8b2ea7917b1",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"rolling mill\", built by source/bake_forma.py"
   },
   {
@@ -1233,8 +1233,8 @@
    "bytes": 5932,
    "sha256": "9c63905290c132494ccfc456a644aa234f25189834fce69de0e06b3679c78d5b",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "v0.3.0 industry part \"roof\", built by source/bake_forma.py"
   },
   {
@@ -1269,8 +1269,8 @@
    "bytes": 170940,
    "sha256": "410fbb05223a245299cdae51bea5ad92c364f1c4f2b73ae086c3e60877495e09",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "v0.3.0 industry part \"sawmill\", built by source/bake_forma.py"
   },
   {
@@ -1278,8 +1278,8 @@
    "bytes": 232660,
    "sha256": "0f16dc3acc518d3ddafdedbc336aa06bafc1c21d75e590bc28931c0b71e73ab9",
    "source": "source/shaft.forma",
-   "source_bytes": 4243,
-   "source_sha256": "a091ab212806eb74031543f492fc2521583a74110e2cf96218cad82d5117d2b2",
+   "source_bytes": 4273,
+   "source_sha256": "b297ecbd0af3125cb577b52bd2e22e2a6c6cea9250757ddbcae585105c0c7728",
    "moving_groups": [
     "Spin_Main"
    ],
@@ -1290,8 +1290,8 @@
    "bytes": 115468,
    "sha256": "b18ac93c454a13f84bca61a561749b54921094683ebd7c8362cfd7a3e48aca9e",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "Model \"shaft bearing\", built by source/bake_forma.py"
   },
   {
@@ -1299,8 +1299,8 @@
    "bytes": 325204,
    "sha256": "c1d466e7fc1e3dba7ad50eacf7890bd09443f86db8cb914aba0a23b39d6c6baa",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "Model \"sifter\", built by source/bake_forma.py"
   },
   {
@@ -1308,8 +1308,8 @@
    "bytes": 195664,
    "sha256": "a7be81b3e63da60f0cc29d2a8522c30263e524403cf8cbcbaa2aaca799de8efb",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"silo\", built by source/bake_forma.py"
   },
   {
@@ -1317,8 +1317,8 @@
    "bytes": 72000,
    "sha256": "9e9055bdac3f6a332deb2030087320d064b471a394fc774eeab2a518fa429000",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"siphon valve\", built by source/bake_forma.py"
   },
   {
@@ -1326,8 +1326,8 @@
    "bytes": 66864,
    "sha256": "5328f0b9cb10a370811b88331e7e82f601c9824c0aba3687f256d043cca0d793",
    "source": "source/sleeve.forma",
-   "source_bytes": 44597,
-   "source_sha256": "8be2f6c44c705598eed21194d5220e132331633eb6b791a56406a8a581a8c47a",
+   "source_bytes": 44603,
+   "source_sha256": "4a8f1e95151341f457ca2499220483ca79b031fa1f4f7dd883b066580ade1dce",
    "description": "Jacket sleeve of the first-person arms"
   },
   {
@@ -1335,8 +1335,8 @@
    "bytes": 162592,
    "sha256": "525e6483cc67f0eb4fe6af2fe31532de92c3ff808d5a18798ed070fb77bbd200",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"small dynamo\", built by source/bake_forma.py"
   },
   {
@@ -1344,8 +1344,8 @@
    "bytes": 111340,
    "sha256": "50ac940c3960eebc0c4d53f0a1b827499238486f9c26f2fc5e144abef7098c83",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"small motor\", built by source/bake_forma.py"
   },
   {
@@ -1353,8 +1353,8 @@
    "bytes": 35712,
    "sha256": "dc7a10a4bdcc57c601e720a94e405ebbe9e257bdb010cbaefbe0b622c9d64aae",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "Model \"sorter\", built by source/bake_forma.py"
   },
   {
@@ -1362,8 +1362,8 @@
    "bytes": 33044,
    "sha256": "a9f04285a62dc8afedaa2f357d7989d71f6c69c246b1f02d7946bb86ae3cd55e",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "Model \"splitter\", built by source/bake_forma.py"
   },
   {
@@ -1389,8 +1389,8 @@
    "bytes": 1351192,
    "sha256": "2dc11f02caa761182cb3ddddb47abccaafd340c814b32e65ebee6a146d4e95ed",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"steam accumulator\", built by source/bake_forma.py"
   },
   {
@@ -1398,8 +1398,8 @@
    "bytes": 115564,
    "sha256": "0796695a39a6d5fd03a20ed0c1da4c4137cb22a5f2b4d453ed54bedbde7776fc",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"steam assembler\", built by source/bake_forma.py"
   },
   {
@@ -1407,8 +1407,8 @@
    "bytes": 311888,
    "sha256": "49233a0e35135a8b546b2bd9198a06dcbc75d789dbad8e3e7629f7fca33e754c",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"steam buffer\", built by source/bake_forma.py"
   },
   {
@@ -1416,8 +1416,8 @@
    "bytes": 252704,
    "sha256": "c4fa82d7d8adc863cf4b36a3237c25bc8365aff55667a5c93d1c51fc21abf6c1",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"steam converter\", built by source/bake_forma.py"
   },
   {
@@ -1425,8 +1425,8 @@
    "bytes": 155000,
    "sha256": "72814443c03074d4940537626b0620d5bf4e455827fda9f822047a7191c29fc8",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"steam crank\", built by source/bake_forma.py"
   },
   {
@@ -1434,8 +1434,8 @@
    "bytes": 183560,
    "sha256": "f1823af216c7f557091c6fec65817a3302882036273f34ed1ad20767d3d24c7a",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"steam drill\", built by source/bake_forma.py"
   },
   {
@@ -1443,8 +1443,8 @@
    "bytes": 64636,
    "sha256": "bd77eb3c38888c18f3c875f382bee35fb495b4b5568e3fd007ee37a428e6bd2a",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"steam elbow\", built by source/bake_forma.py"
   },
   {
@@ -1452,8 +1452,8 @@
    "bytes": 270756,
    "sha256": "d6db001cbe2f8f63437084872f7bacb229e39f5dca2a6132a6bbeed1e7fc68e3",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"steam engine\", built by source/bake_forma.py"
   },
   {
@@ -1461,8 +1461,8 @@
    "bytes": 119872,
    "sha256": "5d734c0fda5e9739a6de85eb083fe01f4a6474bd42d4f45fb0599553b611aa43",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"steam exhaust\", built by source/bake_forma.py"
   },
   {
@@ -1470,8 +1470,8 @@
    "bytes": 78624,
    "sha256": "c47ec70f45b166be75ba5654b5a88ef944b9c1f6e46bd41d93c1603a33c0b3b4",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"steam gauge\", built by source/bake_forma.py"
   },
   {
@@ -1479,8 +1479,8 @@
    "bytes": 69840,
    "sha256": "26ac99ca0280252a8456d797e206d1d3dc434f1a4fede25ad1a4e722e2c4e01e",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"steam inserter\", built by source/bake_forma.py"
   },
   {
@@ -1488,8 +1488,8 @@
    "bytes": 105596,
    "sha256": "6b34e667f04be4e86752fa0d1f7d12fdcd22cc9010df1f5f60107e55eab100dc",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"steam junction\", built by source/bake_forma.py"
   },
   {
@@ -1497,8 +1497,8 @@
    "bytes": 84500,
    "sha256": "1b1ede1a0910e7e846f7e7e8158c2645b7425f97500fe0b6d57233e43a6c22ec",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"steam main\", built by source/bake_forma.py"
   },
   {
@@ -1506,8 +1506,8 @@
    "bytes": 148508,
    "sha256": "b162d04c70e72ef43a5f6536887c4d60e9dcc90838fdf17566f40552489dfc5e",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"steam main junction\", built by source/bake_forma.py"
   },
   {
@@ -1515,8 +1515,8 @@
    "bytes": 52368,
    "sha256": "146bebbcd44ddbfcbc0409469554015eae94d5a351630436f6689aea3b8be0a1",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"steam pipe\", built by source/bake_forma.py"
   },
   {
@@ -1524,8 +1524,8 @@
    "bytes": 144644,
    "sha256": "567efd0603220bd17cf3b2713bd423dffc7a3b58c335a8e0f9d4cb0bd5745323",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"steam pump\", built by source/bake_forma.py"
   },
   {
@@ -1533,8 +1533,8 @@
    "bytes": 184320,
    "sha256": "ddb98ffea0bdb833f6fe71ebe85904cb0fdd4ae0d3b611ff654d6405ce1bf1df",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"steam relief\", built by source/bake_forma.py"
   },
   {
@@ -1542,8 +1542,8 @@
    "bytes": 304828,
    "sha256": "185f79f5cb50892ccef06e2dbf1d3f4e510e2ff1af78522cf949a4b035473460",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"steam turbine\", built by source/bake_forma.py"
   },
   {
@@ -1551,8 +1551,8 @@
    "bytes": 87688,
    "sha256": "1e490e353ea3d6b7912135c999ffc2f117a720c419102b7515e0d9d2219d5767",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"steam valve\", built by source/bake_forma.py"
   },
   {
@@ -1560,8 +1560,8 @@
    "bytes": 34712,
    "sha256": "8ea8c2cdc83cd2e8d5a8fbdf247a4bf3d7281bcc81d7b819698c5bda37026371",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"steel beam\", built by source/bake_forma.py"
   },
   {
@@ -1569,8 +1569,8 @@
    "bytes": 28228,
    "sha256": "3c2ed44383db99f41e714346e865a66661d3054d243542e5507bc84599d0460d",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"steel brace\", built by source/bake_forma.py"
   },
   {
@@ -1578,8 +1578,8 @@
    "bytes": 29204,
    "sha256": "51f5dad129b9a914752debb2da9b1eaa828150d1be5c0d4872d9f28e8dbff47b",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"steel column\", built by source/bake_forma.py"
   },
   {
@@ -1587,8 +1587,8 @@
    "bytes": 51488,
    "sha256": "ad9d8b396610660001972ad4e4910cf73da9ef91416b45b3eb3a264cf6dc03e6",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"steel crate\", built by source/bake_forma.py"
   },
   {
@@ -1596,8 +1596,8 @@
    "bytes": 77144,
    "sha256": "7f1346cc87f83768dc2099ac17c43064557b1c0db1ab43d66fe23c43354184c7",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"steel door\", built by source/bake_forma.py"
   },
   {
@@ -1605,8 +1605,8 @@
    "bytes": 106448,
    "sha256": "b65725fa3208d00b529599f7e5bd6ff7f74494e2f277e560eed9220830e492e6",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"steel floor\", built by source/bake_forma.py"
   },
   {
@@ -1614,8 +1614,8 @@
    "bytes": 145324,
    "sha256": "d7692bde35209b771e44faaf5296193bff15cd01e8c80ee662a4264671364ad3",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"steel furnace\", built by source/bake_forma.py"
   },
   {
@@ -1623,8 +1623,8 @@
    "bytes": 161696,
    "sha256": "21734c780b182831586e21311d8ae8faac6401d58da6331923542b48da276ff3",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"steel gate\", built by source/bake_forma.py"
   },
   {
@@ -1632,8 +1632,8 @@
    "bytes": 231888,
    "sha256": "8d5525791b600dc03a3b5850741c3ccd2b975cae04968669cf8333b45445a481",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"steel gears\", built by source/bake_forma.py"
   },
   {
@@ -1641,8 +1641,8 @@
    "bytes": 137240,
    "sha256": "e31908baca2fe14594fb6f8ec5dd34a1ee001b6cd1b64180bd13ae7578100e4f",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"steel pulley\", built by source/bake_forma.py"
   },
   {
@@ -1650,8 +1650,8 @@
    "bytes": 22344,
    "sha256": "48943ff7876ba225a656c6b8f27b85312c141bbc788af62bfb7e3d9d759a5e3e",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"steel railing\", built by source/bake_forma.py"
   },
   {
@@ -1659,8 +1659,8 @@
    "bytes": 9972,
    "sha256": "44ac4405eee72c3b458b593660a6a9d71839ea9593b44d844fd40f145e61131a",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"steel ramp\", built by source/bake_forma.py"
   },
   {
@@ -1668,8 +1668,8 @@
    "bytes": 27392,
    "sha256": "885f586637f02ed97c1a80b5a80ff90aa0c6fd35ce4fa8573b1c6182037a47e1",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"steel roof\", built by source/bake_forma.py"
   },
   {
@@ -1677,8 +1677,8 @@
    "bytes": 114904,
    "sha256": "27b9131ab044e2541f15fccefb87c09d3e8db795df35e8ab6af6dd70ae018e12",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"steel shaft\", built by source/bake_forma.py"
   },
   {
@@ -1686,8 +1686,8 @@
    "bytes": 9992,
    "sha256": "6e93adf49af8cc2766ac506d3999fc01dff7bf9b211c0384867f7e855c78acb4",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"steel stairs\", built by source/bake_forma.py"
   },
   {
@@ -1695,8 +1695,8 @@
    "bytes": 15264,
    "sha256": "feb345a16e5b87f07671cdc24fefbac06f568bbbae09da7c0f2d31bfcf5542b6",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"steel wall\", built by source/bake_forma.py"
   },
   {
@@ -1704,8 +1704,8 @@
    "bytes": 27832,
    "sha256": "347e01b8f1087cea6681208d57f999a153e172cc88938290da50f2bbb9d5e996",
    "source": "source/era2_build.forma",
-   "source_bytes": 11703,
-   "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
+   "source_bytes": 11885,
+   "source_sha256": "c4ec0fe8c770e7af1378a2101f45d5c752dddeb2fb83053047c39840de4ecb50",
    "description": "Model \"steel window\", built by source/bake_forma.py"
   },
   {
@@ -1713,8 +1713,8 @@
    "bytes": 58544,
    "sha256": "cd16eacb1fd821b6a2019bb1d759a334c6d06d908e4f8eaaf7ad073a41886825",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"stone furnace\", built by source/bake_forma.py"
   },
   {
@@ -1722,8 +1722,8 @@
    "bytes": 101260,
    "sha256": "689f7c92a0feb931ef14a44536a985eb7d503c5e2886345eca3b74995093e33a",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"tachometer\", built by source/bake_forma.py"
   },
   {
@@ -1731,8 +1731,8 @@
    "bytes": 40224,
    "sha256": "6334afd9afe30401f1dbf78eec12df5b5fa0810e032841ecf2bd8e10af9a5725",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"thermometer\", built by source/bake_forma.py"
   },
   {
@@ -1740,8 +1740,8 @@
    "bytes": 243904,
    "sha256": "9318886323b8c0111a85f5a4495db773f62d03c9343a1683759d5c33ec3e5592",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"torque limiter\", built by source/bake_forma.py"
   },
   {
@@ -1749,8 +1749,8 @@
    "bytes": 53308,
    "sha256": "d4c094a8d3eb0003e072161aadc4ab69796fbf25efed064a33b690c235988aec",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"tree tap\", built by source/bake_forma.py"
   },
   {
@@ -1758,8 +1758,8 @@
    "bytes": 124512,
    "sha256": "52f3b35fa2885cd4f10f7de300bbde9c281fae1f1ebfb3c8b69600307d55bd79",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "Model \"trip hammer\", built by source/bake_forma.py"
   },
   {
@@ -1767,8 +1767,8 @@
    "bytes": 13212,
    "sha256": "8aab2d7371dfbe6569dcc1f51b66c1fc5e9106405c3c596683b0fcd22bb789ba",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"upper floor mount\", built by source/bake_forma.py"
   },
   {
@@ -1776,8 +1776,8 @@
    "bytes": 84884,
    "sha256": "c6658e6449fae4b6f0f29a30fd46470991efa843657196afc566dc4070932d3f",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"utility pole\", built by source/bake_forma.py"
   },
   {
@@ -1785,8 +1785,8 @@
    "bytes": 10280,
    "sha256": "f509cfade55e4ff895bd25877d4c650245ee361f49b5e2cff3a00c355b79aa7a",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "v0.3.0 industry part \"wall\", built by source/bake_forma.py"
   },
   {
@@ -1812,8 +1812,8 @@
    "bytes": 26360,
    "sha256": "ed1fc98bd220aeefb7b9de98808801bfd9b42cc049f22aeb06230b5ca202382b",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"wall terminal\", built by source/bake_forma.py"
   },
   {
@@ -1821,8 +1821,8 @@
    "bytes": 67632,
    "sha256": "cd8a6629d752cc8bdbf2d99036d46abbfe726d2facd1257e60b540ec0f93e477",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"water intake\", built by source/bake_forma.py"
   },
   {
@@ -1830,8 +1830,8 @@
    "bytes": 72020,
    "sha256": "039e8b37cc85c9e89f9ea49ec28f1757e175089f87f9151d003c53eee1cbdc56",
    "source": "source/era2_power.forma",
-   "source_bytes": 29964,
-   "source_sha256": "57dda823891539f67174ee9dd98fce1cd280c217a866ca788a441421d66f5377",
+   "source_bytes": 30425,
+   "source_sha256": "e09f6679edce7cd954154fc54edbe4855a9c987d2885ec0afbf498747a79ff68",
    "description": "Model \"water meter\", built by source/bake_forma.py"
   },
   {
@@ -1839,8 +1839,8 @@
    "bytes": 43828,
    "sha256": "4bbe68ca04dcb07c0c9ce5d667e4602bcf62a1c34ff24edb7c84e460de479184",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"water pipe\", built by source/bake_forma.py"
   },
   {
@@ -1848,8 +1848,8 @@
    "bytes": 97804,
    "sha256": "57a2b2c714d4a1ede0bfedd16524b9c89d92bbba07086c027ffff5322462e257",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"water tank\", built by source/bake_forma.py"
   },
   {
@@ -1857,8 +1857,8 @@
    "bytes": 63040,
    "sha256": "78a3950dda8d08fc7e7dfd55e6d14860e221bf41ccec309d45de33907b422250",
    "source": "source/steam.forma",
-   "source_bytes": 38124,
-   "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
+   "source_bytes": 38623,
+   "source_sha256": "8696336a299f1176edc6c7de167b16b2c99fec17866b0d742a47ad0625d46b61",
    "description": "Model \"water valve\", built by source/bake_forma.py"
   },
   {
@@ -1866,8 +1866,8 @@
    "bytes": 196504,
    "sha256": "8cdff2170eb8c4a45ad26b5cbe97744347b35dc3148bc23fa623bb87d44a1d27",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "v0.3.0 industry part \"waterwheel\", built by source/bake_forma.py"
   },
   {
@@ -1875,8 +1875,8 @@
    "bytes": 307200,
    "sha256": "350b2d3c59cd5603a6b3853e7d660764d07485b66d0cb2931ee8df02d64625e9",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"winding machine\", built by source/bake_forma.py"
   },
   {
@@ -1902,8 +1902,8 @@
    "bytes": 554788,
    "sha256": "f7183da4435cf68a335196b3e7da71ce0984333896f90f381246073d56549666",
    "source": "source/era2_machines.forma",
-   "source_bytes": 28673,
-   "source_sha256": "89ebc58c17cc12c9467b68854c6879a5baac568f512ff96f0ae62e575708cea3",
+   "source_bytes": 28676,
+   "source_sha256": "f619ab5d7b53a6c094498204ad272e9a0d0d26c7a07abac7f7e13fbe736809d3",
    "description": "Model \"wire mill\", built by source/bake_forma.py"
   },
   {
@@ -1911,8 +1911,8 @@
    "bytes": 133240,
    "sha256": "b37753613c76c48b3c526e24d220ad4d7a2a0d85cca8ae640c0e78a2b7f28dbc",
    "source": "source/parts.forma",
-   "source_bytes": 35842,
-   "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
+   "source_bytes": 36279,
+   "source_sha256": "f60deb9602263bd04abfe3ba3e4460e30b7f9111076f4c0a8588216058bd517c",
    "description": "Model \"workbench\", built by source/bake_forma.py"
   }
  ],
@@ -3854,8 +3854,8 @@
   },
   {
    "file": "icons/ore_crusher.png",
-   "bytes": 18810,
-   "sha256": "de2d7ee7eb6a38ab97ac6aa5a29bdf8223eff5e6e47939f8e1d1a33332cfed1b"
+   "bytes": 18433,
+   "sha256": "668a4b9bed2ee44758189febe4b99e446db1c697ae2b9bfc306c81c7be0cd7ac"
   },
   {
    "file": "icons/ore_washer.png",
@@ -5529,13 +5529,13 @@
   },
   {
    "file": "models/items/refined_copper.glb",
-   "bytes": 20076,
-   "sha256": "594d09881eb4bbf28b3b162ecdfa48ccf4c2ffdaebc73d6a494e353095f944b1"
+   "bytes": 10292,
+   "sha256": "79574942dbb1de959d447583797b8856d4b681dc67790f45a979b0415621b9cf"
   },
   {
    "file": "models/items/refined_iron.glb",
-   "bytes": 20076,
-   "sha256": "28fde24f9c1bb423047da6f919c4d6c3e4ce2087369ddc5111bf572d8a15fe95"
+   "bytes": 10292,
+   "sha256": "cd74f8161154a31987bfb13f6f36b1fdcd50490cfb1ef76c42e1657f56ef2f47"
   },
   {
    "file": "models/items/refractory_brick.glb",

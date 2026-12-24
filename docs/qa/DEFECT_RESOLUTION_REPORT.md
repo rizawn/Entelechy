@@ -16,7 +16,9 @@ One line for each defect. How to reproduce it, the cause and the files are in [D
 | D-011 | Pale block in the ore crusher and on refined ingots | Helper shape baked with the model | Sources corrected, baked again | `test_every_model_surface_has_a_known_material` |
 | D-012 | A working condenser said "wrong port" | Port check did not know that an engine belongs beside it | Check knows the pair | `test_condenser_wins_water_back` |
 | D-013 | Arms and belts filled a blast furnace but never lit it | Coke is material and fuel; the check stopped at the full tray | A cold fire comes first, a full tray no longer refuses for the fire | `test_metal_line_works_by_itself` |
+| D-014 | Goal said 60 pieces and counted to 30 | It counts runs | Text | `test_items` |
+| D-015 | 0.4 s standstill at every click in the recipe book | Every slot searched all recipes | Index | `test_items`, `test_view` |
 
-**Sum:** 13 found, 12 repaired, 1 open. D-006 to D-009 were repaired in 0.3.6 and 0.3.6.1 and are tested again here; found in 0.4.0: eight, all repaired. Open: D-010, P3, accepted: goods moved from crate to crate count again for one goal.
+**Sum:** 15 found, 14 repaired, 1 open. D-006 to D-009 were repaired in 0.3.6 and 0.3.6.1 and are tested again here; found in 0.4.0: ten, all repaired. Open: D-010, P3, accepted: goods moved from crate to crate count again for one goal.
 
 No repair raised a supply, removed a need for energy, switched off a collision, skipped a check or hid an item.
