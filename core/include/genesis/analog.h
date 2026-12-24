@@ -77,6 +77,10 @@ ana_status ana_open(const ana_part *p, int32_t parts, int32_t nodes);
  * against the lowest node of its island. Neither s nor v changes when the answer is not ANA_OK. */
 ana_status ana_solve(const ana_state *s, double *v, double dt);
 
+/* The same, but gives up after so many rounds. An answer that exists is nearly always there after five; who can
+ * take a shorter step instead gains by not waiting for the rest. */
+ana_status ana_try(const ana_state *s, double *v, double dt, int32_t rounds);
+
 /* How far the step would carry what remembers: the biggest change of volts (coils: of their volts of
  * resistance or a volt per ampere, whichever is less). */
 double ana_change(const ana_state *s, const double *v, double dt);

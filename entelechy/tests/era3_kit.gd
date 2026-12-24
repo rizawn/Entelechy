@@ -76,7 +76,7 @@ func have_ready(items: Dictionary) -> void:
 ## "3a" plays phase 3 from here.
 func save_ready() -> void:
 	app.save_game()
-	DirAccess.copy_absolute(ProjectSettings.globalize_path(app.save_path), ProjectSettings.globalize_path("user://era3_phases/ready.json"))
+	DirAccess.copy_absolute(ProjectSettings.globalize_path(app.save_path), ProjectSettings.globalize_path("user://%s_phases/ready.json" % _era()))
 
 
 func let_go(items: Dictionary) -> void:

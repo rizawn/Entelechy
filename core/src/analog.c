@@ -16,7 +16,16 @@
 static const ana_part *g_p;
 static int32_t g_parts, g_nodes, g_count;
 static int32_t g_up[ANA_MAX_NODES], g_row[ANA_MAX_NODES], g_node[ANA_MAX_NODES];
-static double g_a[ANA_MAX_NODES][ANA_MAX_NODES], g_b[ANA_MAX_NODES];
+/* The matrix lies close together: rows a power of two apart would push each other out of the cache. */
+static double g_a[ANA_MAX_NODES * ANA_MAX_NODES], g_b[ANA_MAX_NODES];
+#define A(i, j) g_a[(size_t)(i) * (size_t)g_count + (size_t)(j)]
+/* Where the matrix can ever hold something, worked out once: for every row k the columns behind k, g_from[k] to
+   g_from[k + 1] of g_to. The same list serves for the column k, whose rows it names. */
+#define WORDS (ANA_MAX_NODES / 64)
+static uint64_t g_mask[ANA_MAX_NODES][WORDS];
+static int32_t g_from[ANA_MAX_NODES + 1];
+static int16_t g_to[ANA_MAX_NODES * ANA_MAX_NODES / 2];
+static int g_dirty; /* something may stand outside of those places */
 static double g_try[ANA_MAX_NODES], g_blur[ANA_MAX_NODES];
 /* Which rail an amplifier leans on (-1, 0, 1), and how a source, regulator or its like is held. */
 static int8_t g_zone[ANA_MAX_PARTS];
@@ -64,6 +73,48 @@ static int fine(const ana_part *p)
     case ANA_TRAFO: return !bad(q[0], 1e-3, 1e3) && !bad(q[1], 1e-4, 1e9);
     default: return 0;
     }
+}
+
+/* Every part ties its pins to each other; whoever is taken out ties those that are left behind it. */
+static void lay_out(const ana_part *p, int32_t parts)
+{
+    const int32_t n = g_count, words = (n + 63) / 64;
+    for (int32_t i = 0; i < n; ++i) {
+        memset(g_mask[i], 0, sizeof(uint64_t) * (size_t)words);
+    }
+    for (int32_t i = 0; i < parts; ++i) {
+        const int pins = ana_pins(p[i].kind);
+        for (int k = 0; k < pins; ++k) {
+            const int32_t r = g_row[p[i].n[k]];
+            for (int m = 0; r >= 0 && m < pins; ++m) {
+                const int32_t c = g_row[p[i].n[m]];
+                if (c > r) {
+                    g_mask[r][c / 64] |= 1ULL << (c % 64);
+                } else if (c >= 0 && c < r) {
+                    g_mask[c][r / 64] |= 1ULL << (r % 64);
+                }
+            }
+        }
+    }
+    int32_t at = 0;
+    for (int32_t k = 0; k < n; ++k) {
+        g_from[k] = at;
+        for (int32_t j = k + 1; j < n; ++j) {
+            if (g_mask[k][j / 64] == 0) {
+                j |= 63;
+            } else if (g_mask[k][j / 64] >> (j % 64) & 1) {
+                g_to[at++] = (int16_t)j;
+            }
+        }
+        for (int32_t m = g_from[k]; m < at; ++m) {
+            const int32_t j = g_to[m];
+            for (int32_t q = j / 64; q < words; ++q) {
+                g_mask[j][q] |= g_mask[k][q]; /* bits up to j itself are never looked at */
+            }
+        }
+    }
+    g_from[n] = at;
+    g_dirty = 1;
 }
 
 ana_status ana_open(const ana_part *p, int32_t parts, int32_t nodes)
@@ -114,6 +165,7 @@ ana_status ana_open(const ana_part *p, int32_t parts, int32_t nodes)
     for (int32_t k = 0; k < g_count; ++k) {
         g_row[g_node[k]] = k;
     }
+    lay_out(p, parts);
     g_p = p;
     g_parts = parts;
     g_nodes = nodes;
@@ -125,7 +177,7 @@ static void put(int32_t row, int32_t col, double y)
 {
     const int32_t r = g_row[row], c = g_row[col];
     if (r >= 0 && c >= 0) {
-        g_a[r][c] += y;
+        A(r, c) += y;
     }
 }
 
@@ -328,9 +380,16 @@ static double emf(const double *q, const ana_state *s, double dt)
 
 static void assemble(const ana_state *s, const double *v, double dt)
 {
+    if (g_dirty) {
+        memset(g_a, 0, sizeof(double) * (size_t)g_count * (size_t)g_count);
+        g_dirty = 0;
+    }
     for (int32_t i = 0; i < g_count; ++i) {
-        memset(g_a[i], 0, sizeof(double) * (size_t)g_count);
-        g_a[i][i] = LEAK;
+        for (int32_t m = g_from[i]; m < g_from[i + 1]; ++m) {
+            A(i, g_to[m]) = 0.0;
+            A(g_to[m], i) = 0.0;
+        }
+        A(i, i) = LEAK;
         g_b[i] = 0.0;
     }
     for (int32_t k = 0; k < g_parts; ++k) {
@@ -410,21 +469,18 @@ static void assemble(const ana_state *s, const double *v, double dt)
     }
 }
 
-/* Elimination on the spot, rows with nothing in the column are left out. Swaps only when it has to. */
-static int eliminate(void)
+/* From row k on, every place: for the rare matrix whose rows have to change places. */
+static int eliminate_all(int32_t from)
 {
+    static int32_t held[ANA_MAX_NODES];
     const int32_t n = g_count;
-    double top = 1.0;
-    for (int32_t k = 0; k < n; ++k) {
-        g_blur[k] = fabs(g_a[k][k]);
-        top = fmax(top, fabs(g_try[g_node[k]]));
-    }
-    for (int32_t k = 0; k < n; ++k) {
-        int32_t best = k;
-        double most = fabs(g_a[k][k]);
+    g_dirty = 1;
+    for (int32_t k = from; k < n; ++k) {
+        int32_t best = k, many = 0;
+        double most = fabs(A(k, k));
         for (int32_t i = k + 1; i < n; ++i) {
-            const double x = fabs(g_a[i][k]);
-            if (x > most && (best != k || x > 1e4 * fabs(g_a[k][k]))) {
+            const double x = fabs(A(i, k));
+            if (x > most && (best != k || x > 1e4 * fabs(A(k, k)))) {
                 most = x;
                 best = i;
             }
@@ -434,36 +490,86 @@ static int eliminate(void)
         }
         if (best != k) {
             for (int32_t j = k; j < n; ++j) {
-                const double x = g_a[k][j];
-                g_a[k][j] = g_a[best][j];
-                g_a[best][j] = x;
+                const double x = A(k, j);
+                A(k, j) = A(best, j);
+                A(best, j) = x;
             }
             const double x = g_b[k];
             g_b[k] = g_b[best];
             g_b[best] = x;
         }
-        /* Something that hangs on almost nothing has volts nobody can tell exactly: that is how far off
-           the last figure of its conductances puts them. */
-        g_blur[k] *= top * 1e-15 / fabs(g_a[k][k]);
-        const double inv = 1.0 / g_a[k][k];
+        const double inv = 1.0 / A(k, k);
+        for (int32_t j = k + 1; j < n; ++j) {
+            held[many] = j;
+            many += A(k, j) != 0.0;
+        }
         for (int32_t i = k + 1; i < n; ++i) {
-            if (g_a[i][k] == 0.0) {
+            if (A(i, k) == 0.0) {
                 continue;
             }
-            const double f = g_a[i][k] * inv;
-            for (int32_t j = k + 1; j < n; ++j) {
-                g_a[i][j] -= f * g_a[k][j];
+            const double f = A(i, k) * inv;
+            for (int32_t m = 0; m < many; ++m) {
+                A(i, held[m]) -= f * A(k, held[m]);
+            }
+            g_b[i] -= f * g_b[k];
+        }
+    }
+    return 1;
+}
+
+/* Elimination on the spot. A node touches a handful of others: only the places that can hold something are
+   visited. Rows change places only when they have to. */
+static int eliminate(void)
+{
+    const int32_t n = g_count;
+    double top = 1.0;
+    for (int32_t k = 0; k < n; ++k) {
+        g_blur[k] = fabs(A(k, k));
+        top = fmax(top, fabs(g_try[g_node[k]]));
+    }
+    for (int32_t k = 0; k < n; ++k) {
+        const int16_t *to = &g_to[g_from[k]];
+        const int32_t many = g_from[k + 1] - g_from[k];
+        const double own = fabs(A(k, k));
+        double most = own;
+        for (int32_t m = 0; m < many; ++m) {
+            most = fmax(most, fabs(A(to[m], k)));
+        }
+        if (most > 1e4 * own) {
+            if (!eliminate_all(k)) {
+                return 0;
+            }
+            break;
+        }
+        if (!(own > 1e-18)) {
+            return 0;
+        }
+        const double inv = 1.0 / A(k, k);
+        for (int32_t m = 0; m < many; ++m) {
+            const int32_t i = to[m];
+            if (A(i, k) == 0.0) {
+                continue;
+            }
+            const double f = A(i, k) * inv;
+            for (int32_t q = 0; q < many; ++q) {
+                A(i, to[q]) -= f * A(k, to[q]);
             }
             g_b[i] -= f * g_b[k];
         }
     }
     for (int32_t k = n - 1; k >= 0; --k) {
+        const double inv = 1.0 / A(k, k);
         double x = g_b[k];
-        for (int32_t j = k + 1; j < n; ++j) {
-            x -= g_a[k][j] * g_b[j];
-            g_blur[k] = fmax(g_blur[k], fabs(g_a[k][j] / g_a[k][k]) * g_blur[j]);
+        /* Something that hangs on almost nothing has volts nobody can tell exactly: that is how far off
+           the last figure of its conductances puts them. */
+        g_blur[k] *= top * 1e-15 * fabs(inv);
+        const int32_t many = g_dirty ? n - k - 1 : g_from[k + 1] - g_from[k];
+        for (int32_t m = 0; m < many; ++m) {
+            const int32_t j = g_dirty ? k + 1 + m : g_to[g_from[k] + m];
+            x -= A(k, j) * g_b[j];
+            g_blur[k] = fmax(g_blur[k], fabs(A(k, j) * inv) * g_blur[j]);
         }
-        g_b[k] = x / g_a[k][k];
+        g_b[k] = x * inv;
         if (!(fabs(g_b[k]) < 1e9)) {
             return 0;
         }
@@ -471,7 +577,9 @@ static int eliminate(void)
     return 1;
 }
 
-ana_status ana_solve(const ana_state *s, double *v, double dt)
+ana_status ana_solve(const ana_state *s, double *v, double dt) { return ana_try(s, v, dt, ROUNDS); }
+
+ana_status ana_try(const ana_state *s, double *v, double dt, int32_t rounds)
 {
     if (!(dt > 0.0 && dt <= 10.0)) {
         return ANA_ERR_VALUE;
@@ -484,7 +592,7 @@ ana_status ana_solve(const ana_state *s, double *v, double dt)
         linear &= g_p[k].kind <= ANA_COIL || g_p[k].kind == ANA_CURRENT || g_p[k].kind == ANA_TRAFO;
         g_zone[k] = 0;
     }
-    for (int round = 0; round < ROUNDS; ++round) {
+    for (int round = 0; round < rounds; ++round) {
         assemble(s, g_try, dt);
         if (!eliminate()) {
             break;

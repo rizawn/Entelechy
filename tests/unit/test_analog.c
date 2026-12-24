@@ -451,6 +451,57 @@ static void test_random(void)
     CHECK(no_answer == 0 && books == 0);
 }
 
+/* As big as it gets: only the filled places of the matrix are visited, and the answer must not notice. */
+static void test_large(void)
+{
+    const int32_t n = ANA_MAX_NODES;
+    fresh(n);
+    supply(1, 0, 51.0);
+    for (int32_t i = 1; i < n; ++i) { /* a chain of 510 equal resistors: a tenth of a volt at each */
+        res(i, i + 1 < n ? i + 1 : 0, 100.0);
+    }
+    CHECK(go(1e-3, 1));
+    int off = 0;
+    for (int32_t i = 1; i < n; ++i) {
+        off += fabs(u(i, 0) - 51.0 * (double)(n - i) / (double)(n - 1)) > 1e-3;
+    }
+    CHECK(off == 0 && kirchhoff(1e-6));
+    /* cross-links all over it, diodes and transistors among them */
+    uint32_t r = 7;
+    for (int k = 0; k < 600; ++k) {
+        r = r * 1664525u + 1013904223u;
+        const int32_t a = (int32_t)(r >> 8) % n, b = (int32_t)(r >> 17) % n;
+        if (a == b) {
+            continue;
+        }
+        if (k % 5 == 0) {
+            dio(a, b);
+        } else if (k % 7 == 0) {
+            npn(a, b, 0);
+        } else {
+            res(a, b, 470.0);
+        }
+    }
+    CHECK(ana_open(p, count, nodes) == ANA_OK);
+    /* what is given up early must not leave a trace */
+    static double was[ANA_MAX_NODES];
+    memcpy(was, v, sizeof v);
+    CHECK(ana_try(s, v, 1e-5, 1) == ANA_UNSETTLED && memcmp(was, v, sizeof v) == 0);
+    int reached = 0;
+    for (int k = 0; k < 20; ++k) { /* a step that finds no answer is shortened, as a board does it */
+        double dt = 1e-5;
+        while (ana_solve(s, v, dt) != ANA_OK && dt > 1e-10) {
+            dt *= 0.1;
+        }
+        if (dt > 1e-10) {
+            ana_commit(s, v, dt, f);
+            reached += kirchhoff(1e-3);
+        }
+    }
+    printf("large circuit: %d parts, %d of 20 steps\n", (int)count, reached);
+    CHECK(reached == 20);
+}
+
 int main(void)
 {
     test_plain();
@@ -464,5 +515,6 @@ int main(void)
     test_transformer();
     test_refusals();
     test_random();
+    test_large();
     return DONE("test_analog");
 }

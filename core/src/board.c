@@ -10,6 +10,8 @@
 #define STEP_MAX 0.05
 #define STEP_MIN 1e-7
 #define EDGE 2e-5       /* s, how finely the moment is found at which a chip notices something */
+#define PATIENT 1e-7    /* a step longer than this is rather shortened than thought over for long */
+#define HASTY 10
 #define SETTLE 64       /* times that chips may answer each other within one step */
 #define EVENTS 20000
 
@@ -120,7 +122,7 @@ static ana_status attempt(const brd_circuit *c, const brd_state *s, double *dt)
     for (;;) {
         memcpy(g_v, s->volts, sizeof(double) * (size_t)c->nodes);
         ++g_solves;
-        const ana_status a = ana_solve(g_s, g_v, *dt);
+        const ana_status a = *dt > PATIENT ? ana_try(g_s, g_v, *dt, HASTY) : ana_solve(g_s, g_v, *dt);
         if (a == ANA_UNSETTLED && *dt > 1e-9) {
             *dt *= 0.1;
             continue;

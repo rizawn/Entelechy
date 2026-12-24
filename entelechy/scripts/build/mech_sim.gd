@@ -140,6 +140,8 @@ func _tick() -> void:
 			plant.drawn[cell] = float(plant.drawn.get(cell, 0.0)) + absf(float(plant.loads[cell]) * _out[(net.node_of[cell] as Vector2i).x * OUT]) * TICK
 	if ticks_run % PlantSim.TICKS == 3:
 		plant.step()
+	else:
+		plant.boards.tick()
 	if ticks_run % Logistics.TICKS == 0:
 		logistics.step(func(cell: Vector2i) -> float: return absf(rpm_of(cell)))
 		_sample_history()

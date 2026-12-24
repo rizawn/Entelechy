@@ -236,6 +236,7 @@ func step() -> void:
 	trains.step()
 	boards.step()
 	current.step()
+	boards.begin()
 	_tap()
 
 

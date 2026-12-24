@@ -1,12 +1,15 @@
 class_name Electronics
 extends RefCounted
 ## Everything electronic in the world while it works: boards on benches and in housings, controllers, computers and
-## monitoring stations. PlantSim calls it ten times a second, just before the power network is worked out.
+## monitoring stations. Each lives in steps of a tenth of a second. They take turns in the ticks between two steps of
+## the power network, so that a hall full of boards does not hold up a single picture.
 
 var plant: PlantSim = null
 var data: DataNet = null
 var runs: Dictionary = {} # cell -> ElHouse, ElBrain, ElComputer or ElStation
 
+var _due: Array = [] # cells whose board has not lived through this step yet
+var _share: int = 1 # so many of them in one tick
 var _roofs: Dictionary = {} # ground cell -> highest storey with a roof over it
 var _lamps: Array = [] # [cell, strength, metres]
 var _fires: Array[Vector2i] = []
@@ -52,14 +55,28 @@ func refresh(cells: Array) -> void:
 	data.refresh(cells)
 
 
+## After the power network was worked out: every board has a step to live through again.
+func begin() -> void:
+	_due = runs.keys()
+	_share = ceili(_due.size() / float(PlantSim.TICKS - 1))
+
+
+func tick(most: int = _share) -> void:
+	for _i in mini(most, _due.size()):
+		var c: Vector2i = _due.pop_back()
+		if runs.has(c):
+			runs[c].step(ElPorts.STEP)
+
+
+## Before the power network is worked out: what is left over, and then the data cables.
 func step() -> void:
-	for c: Vector2i in runs:
-		runs[c].step(ElPorts.STEP)
+	tick(_due.size())
 	data.step()
 
 
 ## Writes what is on its way into the buildings, before a save.
 func keep() -> void:
+	tick(_due.size())
 	for c: Vector2i in runs:
 		if is_same(plant.session.buildings.get(c), runs[c].b):
 			runs[c].keep()
