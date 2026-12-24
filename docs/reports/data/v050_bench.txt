@@ -1,0 +1,60 @@
+BENCH NVIDIA GeForce RTX 5060 Laptop GPU, AMD Ryzen AI 7 350 w/ Radeon 860M, (1920, 1080), preset 2
+BENCH era 3, 20 machines     avg 6.40 ms (156 fps) p95 7.36 p99 8.51 max 10.9 | cpu 2.26 gpu 6.13 | draws 2196 prims 3.84M chunks 57 | ram 245 vram 742 MB | rebuild 0.9 ms, whole tick 0.061 ms, one current step 0.167 ms, 17 parts, motor 139 rpm, lamp 0 W
+BENCH era 3, 100 machines    avg 6.62 ms (151 fps) p95 7.96 p99 9.52 max 18.4 | cpu 3.02 gpu 6.22 | draws 2753 prims 4.12M chunks 57 | ram 256 vram 752 MB | rebuild 3.4 ms, whole tick 0.223 ms, one current step 0.757 ms, 85 parts, motor 142 rpm, lamp 0 W
+BENCH era 3, 500 machines    avg 9.69 ms (103 fps) p95 14.17 p99 19.65 max 104.6 | cpu 4.87 gpu 6.23 | draws 4103 prims 5.57M chunks 57 | ram 306 vram 799 MB | rebuild 18.8 ms, whole tick 1.345 ms, one current step 3.603 ms, 425 parts, motor 142 rpm, lamp 0 W
+BENCH era 3, 1000 machines   avg 17.45 ms (57 fps) p95 28.09 p99 53.73 max 131.7 | cpu 7.57 gpu 6.82 | draws 5803 prims 7.44M chunks 57 | ram 340 vram 867 MB | rebuild 34.8 ms, whole tick 2.921 ms, one current step 9.337 ms, 850 parts, motor 142 rpm, lamp 0 W
+BENCH NVIDIA GeForce RTX 5060 Laptop GPU, AMD Ryzen AI 7 350 w/ Radeon 860M, (1920, 1080), preset 2
+BENCH played world           avg 11.53 ms (87 fps) p95 18.00 p99 22.12 max 28.0 | cpu 6.80 gpu 4.47 | draws 3369 prims 1.79M chunks 57 | ram 258 vram 1010 MB | 315 machines, 186 parts, 1 trains
+BENCH NVIDIA GeForce RTX 5060 Laptop GPU, AMD Ryzen AI 7 350 w/ Radeon 860M, (1920, 1080), preset 5
+BENCH era 3, 20 machines     avg 2.19 ms (457 fps) p95 2.71 p99 2.90 max 6.9 | cpu 0.77 gpu 1.96 | draws 831 prims 1.10M chunks 37 | ram 174 vram 465 MB | rebuild 0.9 ms, whole tick 0.058 ms, one current step 0.166 ms, 17 parts, motor 139 rpm, lamp 0 W
+BENCH era 3, 100 machines    avg 3.40 ms (294 fps) p95 5.09 p99 6.76 max 22.3 | cpu 1.47 gpu 1.94 | draws 1085 prims 1.21M chunks 37 | ram 185 vram 474 MB | rebuild 3.9 ms, whole tick 0.276 ms, one current step 0.806 ms, 85 parts, motor 141 rpm, lamp 0 W
+BENCH era 3, 500 machines    avg 5.10 ms (196 fps) p95 8.37 p99 12.80 max 74.3 | cpu 2.02 gpu 2.00 | draws 1946 prims 1.88M chunks 37 | ram 226 vram 518 MB | rebuild 16.0 ms, whole tick 1.244 ms, one current step 3.727 ms, 425 parts, motor 142 rpm, lamp 0 W
+BENCH era 3, 1000 machines   avg 10.47 ms (95 fps) p95 17.34 p99 26.19 max 111.6 | cpu 3.70 gpu 2.28 | draws 3077 prims 2.95M chunks 37 | ram 260 vram 575 MB | rebuild 31.0 ms, whole tick 2.393 ms, one current step 7.748 ms, 850 parts, motor 142 rpm, lamp 0 W
+BENCH NVIDIA GeForce RTX 5060 Laptop GPU, AMD Ryzen AI 7 350 w/ Radeon 860M, (1920, 1080), preset 5
+BENCH played world           avg 3.24 ms (308 fps) p95 4.42 p99 6.99 max 7.3 | cpu 1.61 gpu 1.44 | draws 1490 prims 0.65M chunks 37 | ram 192 vram 742 MB | 315 machines, 186 parts, 1 trains
+BENCH NVIDIA GeForce RTX 5060 Laptop GPU, AMD Ryzen AI 7 350 w/ Radeon 860M, (1920, 1080), preset 0
+BENCH era 3, 20 machines     avg 1.57 ms (638 fps) p95 1.94 p99 2.57 max 6.4 | cpu 0.55 gpu 1.35 | draws 611 prims 0.54M chunks 21 | ram 162 vram 421 MB | rebuild 0.9 ms, whole tick 0.055 ms, one current step 0.159 ms, 17 parts, motor 139 rpm, lamp 0 W
+BENCH era 3, 100 machines    avg 1.83 ms (547 fps) p95 2.32 p99 3.40 max 14.4 | cpu 0.71 gpu 1.40 | draws 857 prims 0.64M chunks 21 | ram 172 vram 429 MB | rebuild 3.2 ms, whole tick 0.227 ms, one current step 0.727 ms, 85 parts, motor 141 rpm, lamp 0 W
+BENCH era 3, 500 machines    avg 4.74 ms (211 fps) p95 8.24 p99 10.92 max 81.3 | cpu 1.79 gpu 1.54 | draws 1677 prims 1.24M chunks 21 | ram 214 vram 474 MB | rebuild 15.3 ms, whole tick 1.123 ms, one current step 3.833 ms, 425 parts, motor 141 rpm, lamp 0 W
+BENCH era 3, 1000 machines   avg 10.36 ms (96 fps) p95 17.37 p99 26.42 max 108.9 | cpu 3.61 gpu 1.78 | draws 2838 prims 2.17M chunks 21 | ram 248 vram 531 MB | rebuild 31.2 ms, whole tick 2.440 ms, one current step 7.707 ms, 850 parts, motor 142 rpm, lamp 0 W
+BENCH NVIDIA GeForce RTX 5060 Laptop GPU, AMD Ryzen AI 7 350 w/ Radeon 860M, (1920, 1080), preset 0
+BENCH played world           avg 2.87 ms (348 fps) p95 3.93 p99 6.18 max 7.0 | cpu 1.37 gpu 1.20 | draws 1296 prims 0.46M chunks 21 | ram 181 vram 704 MB | 315 machines, 186 parts, 1 trains
+BENCH NVIDIA GeForce RTX 5060 Laptop GPU, AMD Ryzen AI 7 350 w/ Radeon 860M, (1920, 1080), preset 2
+BENCH 10 components          avg 5.89 ms (170 fps) p95 6.45 p99 6.94 max 7.8 | cpu 1.81 gpu 5.68 | draws 1934 prims 3.90M chunks 57 | ram 239 vram 721 MB | networks 1, rebuild 0.56 ms, whole tick 0.028 ms, native step 0.0015 ms, 1 pieces in 10 s
+BENCH 20 components          avg 5.84 ms (171 fps) p95 6.30 p99 6.64 max 7.2 | cpu 1.78 gpu 5.64 | draws 1976 prims 3.96M chunks 57 | ram 243 vram 722 MB | networks 2, rebuild 0.77 ms, whole tick 0.050 ms, native step 0.0017 ms, 3 pieces in 10 s
+BENCH 100 components         avg 6.08 ms (164 fps) p95 6.64 p99 8.34 max 20.5 | cpu 2.10 gpu 5.80 | draws 2157 prims 4.42M chunks 57 | ram 250 vram 722 MB | networks 10, rebuild 3.20 ms, whole tick 0.235 ms, native step 0.0035 ms, 12 pieces in 10 s
+BENCH 500 components         avg 8.17 ms (122 fps) p95 9.36 p99 10.16 max 86.0 | cpu 4.06 gpu 6.28 | draws 2277 prims 6.77M chunks 57 | ram 304 vram 726 MB | networks 50, rebuild 14.61 ms, whole tick 1.307 ms, native step 0.0125 ms, 60 pieces in 10 s
+BENCH 1000 components        avg 14.43 ms (69 fps) p95 16.39 p99 18.71 max 117.8 | cpu 6.42 gpu 7.14 | draws 2510 prims 9.86M chunks 57 | ram 337 vram 734 MB | networks 100, rebuild 31.05 ms, whole tick 3.466 ms, native step 0.0222 ms, 151 pieces in 10 s
+BENCH NVIDIA GeForce RTX 5060 Laptop GPU, AMD Ryzen AI 7 350 w/ Radeon 860M, (1920, 1080), preset 2
+BENCH steam, 100 machines    avg 6.27 ms (160 fps) p95 7.42 p99 8.46 max 23.7 | cpu 2.17 gpu 5.99 | draws 2407 prims 4.07M chunks 57 | ram 257 vram 741 MB | whole tick 0.217 ms, 15 pieces so far
+BENCH steam, 500 machines    avg 7.68 ms (130 fps) p95 9.86 p99 12.07 max 75.7 | cpu 3.53 gpu 6.06 | draws 2968 prims 5.30M chunks 57 | ram 302 vram 760 MB | whole tick 1.078 ms, 105 pieces so far
+BENCH steam, 1000 machines   avg 15.18 ms (66 fps) p95 19.18 p99 33.25 max 124.9 | cpu 5.47 gpu 6.63 | draws 3762 prims 6.94M chunks 57 | ram 331 vram 794 MB | whole tick 2.230 ms, 330 pieces so far
+BENCH NVIDIA GeForce RTX 5060 Laptop GPU, AMD Ryzen AI 7 350 w/ Radeon 860M, (1920, 1080), preset 2
+BENCH era 2, 100 machines    avg 6.40 ms (156 fps) p95 7.56 p99 8.92 max 26.9 | cpu 2.68 gpu 6.03 | draws 2385 prims 4.26M chunks 57 | ram 262 vram 738 MB | whole tick 0.416 ms, engine 114 rpm, motor 181 rpm, 3 in the first crate
+BENCH era 2, 500 machines    avg 11.38 ms (88 fps) p95 15.21 p99 18.22 max 127.1 | cpu 5.05 gpu 6.54 | draws 2870 prims 6.70M chunks 57 | ram 316 vram 753 MB | whole tick 2.346 ms, engine 181 rpm, motor 191 rpm, 32 in the first crate
+BENCH era 2, 1000 machines   avg 18.55 ms (54 fps) p95 21.74 p99 24.33 max 135.6 | cpu 6.14 gpu 7.26 | draws 3516 prims 8.76M chunks 57 | ram 350 vram 780 MB | whole tick 4.172 ms, engine 192 rpm, motor 191 rpm, 76 in the first crate
+BENCH site of 400 cells      avg 7.58 ms (132 fps) p95 11.96 p99 16.74 max 30.2 | cpu 2.24 gpu 4.77 | draws 1674 prims 2.78M chunks 69 | ram 350 vram 786 MB | true 
+BENCH four storeys           avg 9.28 ms (108 fps) p95 11.88 p99 15.91 max 18.2 | cpu 3.71 gpu 5.42 | draws 2354 prims 3.40M chunks 69 | ram 357 vram 788 MB | 640 parts
+BENCH NVIDIA GeForce RTX 5060 Laptop GPU, AMD Ryzen AI 7 350 w/ Radeon 860M, (1920, 1080), preset 2
+BENCH grassland, first person avg 6.03 ms (166 fps) p95 6.52 p99 7.33 max 8.7 | cpu 2.04 gpu 5.82 | draws 2133 prims 3.53M chunks 57 | ram 239 vram 686 MB 
+BENCH forest, first person   avg 4.18 ms (239 fps) p95 4.46 p99 4.68 max 4.8 | cpu 1.29 gpu 3.98 | draws 1247 prims 1.35M chunks 66 | ram 250 vram 733 MB 
+BENCH river valley           avg 3.89 ms (257 fps) p95 4.17 p99 4.75 max 23.2 | cpu 1.39 gpu 3.63 | draws 1460 prims 1.61M chunks 65 | ram 240 vram 712 MB 
+BENCH small workshop         avg 6.33 ms (158 fps) p95 6.78 p99 7.15 max 7.4 | cpu 1.61 gpu 6.13 | draws 1974 prims 4.30M chunks 68 | ram 249 vram 746 MB 
+BENCH machine, first person  avg 6.95 ms (144 fps) p95 7.49 p99 7.91 max 8.3 | cpu 2.21 gpu 6.74 | draws 2441 prims 4.42M chunks 68 | ram 251 vram 749 MB 
+BENCH altitude 500 m         avg 5.03 ms (199 fps) p95 5.42 p99 7.92 max 9.3 | cpu 1.89 gpu 4.75 | draws 1411 prims 1.37M chunks 68 | ram 236 vram 708 MB 
+BENCH altitude 3000 m        avg 5.01 ms (200 fps) p95 5.91 p99 6.44 max 7.1 | cpu 2.63 gpu 4.68 | draws 2319 prims 1.24M chunks 68 | ram 237 vram 767 MB 
+BENCH altitude 10000 m       avg 4.99 ms (201 fps) p95 5.87 p99 6.86 max 7.3 | cpu 2.71 gpu 4.66 | draws 2472 prims 1.46M chunks 68 | ram 237 vram 767 MB 
+BENCH flight 20 m per frame  avg 3.32 ms (301 fps) p95 5.14 p99 12.75 max 13.5 | cpu 0.54 gpu 2.92 | draws 11 prims 0.01M chunks 0 | ram 197 vram 525 MB 
+BENCH era 3, 100 machines    avg 6.43 ms (156 fps) p95 7.75 p99 9.66 max 20.4 | cpu 2.50 gpu 6.13 | draws 2753 prims 4.12M chunks 57 | ram 256 vram 752 MB | rebuild 3.3 ms, whole tick 0.226 ms, one current step 0.739 ms, 85 parts, motor 142 rpm, lamp 0 W
+BENCH era 3, 500 machines    avg 8.87 ms (113 fps) p95 12.64 p99 15.06 max 91.9 | cpu 4.49 gpu 6.19 | draws 4103 prims 5.57M chunks 57 | ram 306 vram 799 MB | rebuild 15.9 ms, whole tick 1.122 ms, one current step 3.605 ms, 425 parts, motor 142 rpm, lamp 0 W
+BENCH era 3, 1000 machines   avg 15.53 ms (64 fps) p95 23.86 p99 30.19 max 117.0 | cpu 6.96 gpu 6.86 | draws 5803 prims 7.44M chunks 57 | ram 339 vram 867 MB | rebuild 34.4 ms, whole tick 2.471 ms, one current step 8.550 ms, 850 parts, motor 142 rpm, lamp 0 W
+BENCH soak 60 s              avg 13.43 ms (74 fps) p95 21.42 p99 26.73 max 34.3 | cpu 6.44 gpu 6.80 | draws 5768 prims 7.44M chunks 57 | ram 339 vram 867 MB | nodes 13193 objects 19852
+BENCH soak 60 s              avg 12.81 ms (78 fps) p95 20.77 p99 25.91 max 28.9 | cpu 6.23 gpu 6.79 | draws 5768 prims 7.44M chunks 57 | ram 339 vram 867 MB | nodes 13193 objects 19852
+BENCH soak 60 s              avg 14.05 ms (71 fps) p95 23.25 p99 26.02 max 27.4 | cpu 6.93 gpu 7.13 | draws 5768 prims 7.44M chunks 57 | ram 339 vram 867 MB | nodes 13193 objects 19853
+BENCH soak 60 s              avg 15.91 ms (63 fps) p95 27.09 p99 33.85 max 39.0 | cpu 7.94 gpu 7.30 | draws 5768 prims 7.44M chunks 57 | ram 339 vram 867 MB | nodes 13193 objects 19853
+BENCH soak 60 s              avg 13.36 ms (75 fps) p95 21.15 p99 28.39 max 32.7 | cpu 6.58 gpu 6.91 | draws 5768 prims 7.44M chunks 57 | ram 339 vram 867 MB | nodes 13193 objects 19853
+BENCH soak 60 s              avg 13.48 ms (74 fps) p95 21.51 p99 26.51 max 28.1 | cpu 6.63 gpu 7.01 | draws 5768 prims 7.44M chunks 57 | ram 339 vram 867 MB | nodes 13193 objects 19853
+BENCH soak 60 s              avg 12.80 ms (78 fps) p95 20.73 p99 25.72 max 30.3 | cpu 6.31 gpu 6.79 | draws 5768 prims 7.44M chunks 57 | ram 339 vram 867 MB | nodes 13193 objects 19853
+BENCH soak 60 s              avg 13.41 ms (75 fps) p95 21.29 p99 30.89 max 33.2 | cpu 6.67 gpu 7.04 | draws 5768 prims 7.44M chunks 57 | ram 339 vram 867 MB | nodes 13193 objects 19853
+BENCH soak 60 s              avg 20.65 ms (48 fps) p95 38.65 p99 44.06 max 47.8 | cpu 10.36 gpu 7.67 | draws 5768 prims 7.44M chunks 57 | ram 339 vram 867 MB | nodes 13193 objects 19853
+BENCH soak 60 s              avg 15.91 ms (63 fps) p95 26.60 p99 33.78 max 38.6 | cpu 7.92 gpu 7.21 | draws 5768 prims 7.44M chunks 57 | ram 339 vram 867 MB | nodes 13193 objects 19853
