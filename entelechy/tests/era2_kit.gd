@@ -158,8 +158,10 @@ func _ready_for(way: String, runs: int) -> Vector2i:
 	else:
 		await steam_up()
 	if r.has("litres"):
-		while float(s.buildings[cell].get("water", 0.0)) < float(r["litres"]) * runs and failed == 0 \
+		var was: float = -1.0
+		while float(s.buildings[cell].get("water", 0.0)) < float(r["litres"]) * runs and float(s.buildings[cell].get("water", 0.0)) > was \
 				and PlantSim.capacity(s.buildings[cell], "water") - float(s.buildings[cell].get("water", 0.0)) > 9.0:
+			was = float(s.buildings[cell].get("water", 0.0))
 			await pour(cell, 1)
 	return cell
 
@@ -170,8 +172,8 @@ func _hold(id: String, n: int, held: Dictionary) -> void:
 	held[id] = n
 
 
-## Casts a slab, wall or column between two cells of the site.
-func cast(kind: String, ax: int, az: int, bx: int, bz: int) -> void:
+## Casts a slab, wall or column between two cells of the site, or one that a plan has marked there.
+func cast(kind: String, ax: int, az: int, bx: int, bz: int, marked: bool = false) -> void:
 	await tidy()
 	var a: Vector2i = at(ax, az)
 	var b: Vector2i = at(bx, bz)
@@ -192,7 +194,7 @@ func cast(kind: String, ax: int, az: int, bx: int, bz: int) -> void:
 	await go(w.build.model_position(a))
 	hand("measuring_tape")
 	w.interaction.site.kind = kind
-	for c: Vector2i in [a] if piece else [a, b]:
+	for c: Vector2i in [] if marked else [a] if piece else [a, b]:
 		aim(c)
 		w.interaction.primary_press()
 	hand("")
