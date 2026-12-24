@@ -163,12 +163,16 @@ static func tier(s: GameSession) -> int:
 	return TIERS.size() + 1
 
 
+static var _opens: Dictionary = {}
+
+
 ## Stage that unlocks a kind (1 when it is always available).
 static func tier_of(kind: String) -> int:
-	for t in TIERS.size():
-		if (TIERS[t]["unlocks"] as Array).has(kind):
-			return t + 1
-	return 1
+	if _opens.is_empty():
+		for t in range(TIERS.size() - 1, -1, -1): # the first stage that names it counts
+			for id: String in TIERS[t]["unlocks"]:
+				_opens[id] = t + 1
+	return _opens.get(kind, 1)
 
 
 static func unlocked(s: GameSession, kind: String) -> bool:

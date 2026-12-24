@@ -247,6 +247,7 @@ const BRIDGE: Dictionary = {
 }
 
 static var _by_station: Dictionary = {}
+static var _by_item: Dictionary = {}
 
 
 static func _all() -> Dictionary:
@@ -275,11 +276,22 @@ static func at(station: String) -> Array:
 
 
 static func making(item: String) -> Array:
-	return RECIPES.keys().filter(func(id: String) -> bool: return (RECIPES[id]["out"] as Dictionary).has(item))
+	return _index("out").get(item, [])
 
 
 static func using(item: String) -> Array:
-	return RECIPES.keys().filter(func(id: String) -> bool: return (RECIPES[id]["in"] as Dictionary).has(item))
+	return _index("in").get(item, [])
+
+
+## Item -> recipes that have it on that side.
+static func _index(side: String) -> Dictionary:
+	if not _by_item.has(side):
+		var all: Dictionary = {}
+		for id: String in RECIPES:
+			for item: String in RECIPES[id][side]:
+				(all.get_or_add(item, []) as Array).append(id)
+		_by_item[side] = all
+	return _by_item[side]
 
 
 static func by_hand(id: String) -> bool:
