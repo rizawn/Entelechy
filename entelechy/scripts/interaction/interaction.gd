@@ -471,10 +471,10 @@ func _describe_building(cell: Vector2i, kind: String) -> void:
 	prompt = "%s   [X] remove" % use.prompt(cell, kind)
 
 
-## A workbench stands within reach.
-func at_bench() -> bool:
-	return session.buildings.keys().any(func(c: Vector2i) -> bool:
-		return session.buildings[c]["kind"] == "workbench" and _in_reach(build.model_position(c), REACH_FP + 1.0 if rig.first_person else REACH_ENG))
+## The kinds of benches that stand within reach.
+func benches() -> Array:
+	return RecipeDB.BENCHES.filter(func(kind: String) -> bool: return session.buildings.keys().any(func(c: Vector2i) -> bool:
+		return session.buildings[c]["kind"] == kind and _in_reach(build.model_position(c), REACH_FP + 1.0 if rig.first_person else REACH_ENG)))
 
 
 # ------------------------------------------------------------------ highlight

@@ -139,7 +139,7 @@ static func link_problem(buildings: Dictionary, a: Vector2i, b: Vector2i, item: 
 			return "the %s has no place for it" % BuildingDB.display_name(buildings[c]["kind"]).to_lower()
 		if (buildings[c].get("links", []) as Array).size() >= links_max(buildings[c]["kind"]):
 			return "too many ends on one machine"
-	var most: int = BuildingDB.LINK_MAX
+	var most: int = EraFour.DATA_SPAN if item == "data_cable" else BuildingDB.LINK_MAX
 	if EraThree.CABLES.has(item) and item != "insulated_cable":
 		most = mini(EraThree.CABLES[item]["span"], mini(BuildingDB.INFO[buildings[a]["kind"]].get("span", 8), BuildingDB.INFO[buildings[b]["kind"]].get("span", 8)))
 		var poles: bool = BuildingDB.like(buildings[a]["kind"]) == "power_pole" and BuildingDB.like(buildings[b]["kind"]) == "power_pole"

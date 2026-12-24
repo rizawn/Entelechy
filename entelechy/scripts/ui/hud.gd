@@ -203,7 +203,7 @@ func toggle_crafting() -> void:
 	crafting_open = not crafting_open
 	if not crafting_open:
 		_craft_panel.closed()
-	_craft_panel.at_bench = interaction != null and interaction.at_bench()
+	_craft_panel.benches = interaction.benches() if interaction != null else []
 	_craft_panel.visible = crafting_open
 	refresh_inventory()
 	_layout()
@@ -296,7 +296,7 @@ func craft(recipe: String, times: int = 1) -> void:
 	var made: int = 0
 	var r: Dictionary = {}
 	while made < times:
-		r = Crafting.craft(session, recipe, interaction.at_bench())
+		r = Crafting.craft(session, recipe, interaction.benches())
 		if not r["ok"]:
 			break
 		made += 1

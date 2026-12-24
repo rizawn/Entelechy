@@ -8,10 +8,12 @@ const VOLTMETER_OHM: float = 1.0e5
 const ROLLING: int = 1000 # index of what moves on rails
 const SYNC_HZ: float = 2.2 # how close a second alternator has to be to join: as far as a governor lets it wander
 
-enum {JOINT, LOAD, COIL, CAPACITOR, DC_MOTOR, MOTOR, MOTOR3, DYNAMO, ALTERNATOR, ALTERNATOR3, STEAM, BATTERY, CONTACT, TRAFO, TRAFO3, METER, CHARGER, DRAW}
+enum {JOINT, LOAD, COIL, CAPACITOR, DC_MOTOR, MOTOR, MOTOR3, DYNAMO, ALTERNATOR, ALTERNATOR3, STEAM, BATTERY, CONTACT, TRAFO, TRAFO3, METER, CHARGER, DRAW, SENSOR, HOUSING, DRIVE}
 const TYPES: Dictionary = {"joint": JOINT, "load": LOAD, "coil": COIL, "capacitor": CAPACITOR, "dc_motor": DC_MOTOR, "motor": MOTOR, "motor3": MOTOR3, "dynamo": DYNAMO,
-	"alternator": ALTERNATOR, "alternator3": ALTERNATOR3, "steam": STEAM, "battery": BATTERY, "contact": CONTACT, "trafo": TRAFO, "trafo3": TRAFO3, "meter": METER, "charger": CHARGER, "draw": DRAW}
-const SOURCES: Array = [DYNAMO, ALTERNATOR, ALTERNATOR3, STEAM, BATTERY, CHARGER]
+	"alternator": ALTERNATOR, "alternator3": ALTERNATOR3, "steam": STEAM, "battery": BATTERY, "contact": CONTACT, "trafo": TRAFO, "trafo3": TRAFO3, "meter": METER, "charger": CHARGER, "draw": DRAW,
+	"sensor": SENSOR, "housing": HOUSING, "drive": DRIVE} # the last three: see ElPorts
+const SOURCES: Array = [DYNAMO, ALTERNATOR, ALTERNATOR3, STEAM, BATTERY, CHARGER, HOUSING, DRIVE]
+const TWO_SIDED: Array = [CHARGER, HOUSING, DRIVE] # they take from one line and give to another
 const NEEDS_AC: Array = [MOTOR, MOTOR3, TRAFO, TRAFO3, CHARGER]
 const NEEDS_DC: Array = [DC_MOTOR, BATTERY]
 const EMACH: Dictionary = {DC_MOTOR: 0, MOTOR: 1, MOTOR3: 1, DYNAMO: 2, ALTERNATOR: 3, ALTERNATOR3: 3} # emach_kind
@@ -43,6 +45,8 @@ class Part extends RefCounted:
 	var hz: float = 0.0 # an alternator makes
 	var debt: float = 0.0 # joules a motor's shaft took before the wire gave them
 	var line: Vector2 = Vector2.ZERO # torque at rest and its fall per rad/s, for the shaft
+	var posts: Array[ElPost] = [] # signal posts of a housing
+	var ask: float = 0.0 # share of full a motor drive is told to give, below 0 backwards
 
 
 class Wire extends RefCounted:
@@ -84,6 +88,7 @@ var _stale: bool = true
 var _loose: Dictionary = {} # Part of a locomotive -> [Wire of its collector, Wire of its wheels]
 var _was: Dictionary = {} # [cell, index] -> Part before a refresh
 var _runs: int = 0
+var _tied: Dictionary = {} # cell -> posts in use, see tied()
 
 
 func _init(p: PlantSim) -> void:
@@ -108,6 +113,7 @@ func refresh(cells: Array) -> void:
 	on_board.clear()
 	_wires.clear()
 	_loose.clear()
+	_tied.clear()
 	_nodes = 0
 	_alternators = 0
 	_a.clear()
@@ -191,6 +197,8 @@ func _add(c: Vector2i, index: int, kind: String, b: Dictionary) -> Part:
 				_branch(p.node + int(p.el["across"][0]), p.node + int(p.el["across"][1]), VOLTMETER_OHM)
 			for x: Array in p.el.get("series", []):
 				_branch(p.node + int(x[0]), p.node + int(x[1]), CONTACT_OHM)
+		SENSOR, HOUSING, DRIVE:
+			ElPorts.lay(self, p)
 	_alternators += int(p.type in [ALTERNATOR, ALTERNATOR3])
 	parts.append(p)
 	return p
@@ -271,6 +279,23 @@ func touch(p: Part, which: int, to: Part, post: int, ohm: float) -> void:
 	_w[1 + w.first * 8 + 2] = ohm
 
 
+## The posts of a machine that a cable ends on: {post: true}.
+func tied(cell: Vector2i) -> Dictionary:
+	var p: Part = by_cell.get(cell)
+	if p == null:
+		return {}
+	if not _tied.has(cell):
+		var on: Dictionary = {}
+		for w: Wire in _wires:
+			for i in w.cores:
+				if w.a == p:
+					on[_a[w.first + i] - p.node] = true
+				if w.b == p:
+					on[_b[w.first + i] - p.node] = true
+		_tied[cell] = on
+	return _tied[cell]
+
+
 ## Opens or closes one branch.
 func _close(i: int, yes: bool) -> void:
 	_w[1 + i * 8] = _a[i]
@@ -303,14 +328,14 @@ func _settle_contacts() -> void:
 				up[maxi(x, y)] = mini(x, y)
 	var zones: Dictionary = {}
 	for p: Part in parts:
-		var id: int = _top(up, _island(p.node + (2 if p.type == CHARGER else 0)))
+		var id: int = _top(up, _island(p.node + (2 if TWO_SIDED.has(p.type) else 0)))
 		if not zones.has(id):
 			zones[id] = Zone.new()
 		p.zone = zones[id]
 		if SOURCES.has(p.type):
 			p.zone.sources.append(p)
 	for p: Part in parts: # a charger takes from another zone than it gives to
-		p.feed = zones.get(_top(up, _island(p.node)), p.zone) if p.type == CHARGER else p.zone
+		p.feed = zones.get(_top(up, _island(p.node)), p.zone) if TWO_SIDED.has(p.type) else p.zone
 	for z: Zone in zones.values():
 		_judge(z)
 	for p: Part in parts:
@@ -362,6 +387,9 @@ func _judge(z: Zone) -> void:
 ## Which branches of a part are closed now.
 func _lay(p: Part) -> void:
 	var on: bool = not p.left_out and not (p.b.get("tripped", false) and p.type != CONTACT)
+	if p.type >= SENSOR:
+		ElPorts.close(self, p, on)
+		return
 	if p.type != CONTACT:
 		var next: int = p.first + (3 if p.type in [MOTOR3, ALTERNATOR3, TRAFO3] else 2 if p.type == CHARGER else 1)
 		if p.type == METER:
@@ -410,14 +438,18 @@ func island(cell: Vector2i) -> Dictionary:
 	out["ac"] = own.zone.ac
 	out["hz"] = own.zone.hz
 	for p: Part in parts:
+		if TWO_SIDED.has(p.type) and p.feed == own.zone and p.feed != p.zone:
+			out["wanted"] += p.want
+			out["used"] += p.watts
+			out["loads"] += 1
 		if p.zone != own.zone:
 			continue
 		if SOURCES.has(p.type):
 			out["cap"] += p.cap
-			out["given"] += maxf(-p.watts, 0.0) if p.type == BATTERY else p.va if p.type == CHARGER else p.watts
+			out["given"] += maxf(-p.watts, 0.0) if p.type == BATTERY else p.va if TWO_SIDED.has(p.type) else p.watts
 			out["source"] = p.kind if out["source"] == "" or p.type != BATTERY else out["source"]
 			out["sources"] += 1
-		elif p.type in [LOAD, DRAW, DC_MOTOR, MOTOR, MOTOR3]:
+		elif p.type in [LOAD, DRAW, DC_MOTOR, MOTOR, MOTOR3, SENSOR]:
 			out["wanted"] += p.want
 			out["used"] += p.watts
 			out["loads"] += 1

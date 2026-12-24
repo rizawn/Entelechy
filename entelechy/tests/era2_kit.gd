@@ -57,7 +57,7 @@ func stock(cell: Vector2i, id: String, n: int) -> int:
 
 
 func is_big(kind: String) -> bool:
-	return (EraTwo.MACHINES.has(kind) or EraThree.owns(kind)) and BuildingDB.is_station(kind)
+	return (EraTwo.MACHINES.has(kind) or (EraThree.owns(kind) or EraFour.owns(kind))) and BuildingDB.is_station(kind)
 
 
 ## Owned Era II machines are as good as a station of the hand line.

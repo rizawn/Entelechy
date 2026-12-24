@@ -56,6 +56,8 @@ static func read(e: Dictionary, b: Dictionary) -> String:
 			return "sorter set to an unknown item"
 		b["filter"] = e["filter"]
 	var bench: String = Bench.read(e, b)
+	if bench == "":
+		bench = ElIo.read(e, b)
 	return bench if bench != "" else _read_plant(e, b)
 
 
@@ -90,7 +92,7 @@ static func _read_plant(e: Dictionary, b: Dictionary) -> String:
 		b["board"] = Board.read(e["board"], b["kind"])
 		if b["board"] == null:
 			return "invalid board"
-	if e.has("held"):
+	if e.has("held"): # what a gripper has in it
 		if BuildingDB.like(b["kind"]) != "steam_inserter" or typeof(e["held"]) != TYPE_STRING or not ItemDB.is_item(e["held"]):
 			return "invalid item in a gripper"
 		b["held"] = String(e["held"])
@@ -127,6 +129,9 @@ static func write(b: Dictionary, row: Dictionary) -> void:
 			"fit", "tripped", "drop", "reach", "phase", "grip", "coals", "tray", "held", "gears", "vein", "job", "sheet", "scrap"]:
 		if b.has(prop):
 			row[prop] = b[prop].duplicate(true) if b[prop] is Dictionary or b[prop] is Array else b[prop]
+	if row.get("held") is bool:
+		row.erase("held")
+	ElIo.write(b, row)
 	if b.has("board"):
 		row["board"] = Board.copy(b["board"])
 	if b.has("link"):

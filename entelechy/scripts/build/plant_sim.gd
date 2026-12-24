@@ -29,8 +29,9 @@ const CUP: int = 8
 
 var sim: MechSim = null
 var session: GameSession = null
-var current: Circuits = null
+var current: Circuits = Circuits.new(self)
 var trains: Trains = null
+var boards: Electronics = null
 ## Joules a machine has drawn from its store since the last step (shaft work, not yet converted).
 var drawn: Dictionary = {}
 ## Torque that pumps and dynamos ask of their shaft, N*m.
@@ -48,8 +49,8 @@ var heat: WasteHeat = WasteHeat.new(self)
 func _init(s: MechSim) -> void:
 	sim = s
 	session = s.session
-	current = Circuits.new(self)
 	trains = Trains.new(self)
+	boards = Electronics.new(self)
 
 
 func count(entry: String, amount: float) -> void:
@@ -93,6 +94,7 @@ func refresh() -> void:
 	heat.refresh(cells)
 	trains.refresh()
 	current.refresh(cells)
+	boards.refresh(cells)
 	for medium: String in LINES:
 		_nets[medium] = _connect(medium, cells)
 
@@ -232,6 +234,7 @@ func step() -> void:
 	_flow("water")
 	_flow("steam")
 	trains.step()
+	boards.step()
 	current.step()
 	_tap()
 
@@ -418,7 +421,7 @@ func _flow(medium: String) -> void:
 				loads[p[0]] = 9.81 * _stroke(pump) * lift / (TAU * PUMP_EFF) if moved > 0.0 else 0.0
 	for i in groups.size():
 		for c: Vector2i in groups[i]:
-			if BuildingDB.like(session.buildings[c]["kind"]) != "boiler" if medium == "steam" else session.buildings[c]["kind"] == "water_meter":
+			if BuildingDB.like(session.buildings[c]["kind"]) != "boiler" if medium == "steam" else LINES["water"].has(session.buildings[c]["kind"]):
 				seen[c] = {"flow": through[i]}
 
 

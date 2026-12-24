@@ -1,45 +1,36 @@
-# Era IV (v0.6.0) plan and checkpoint
+# Era IV (v0.6.0) checkpoint
 
-The full request is in `DIRECTIVE.md` (246 sections). **No code of Era IV exists.** Section 003 asks for a verified 0.5.0 first; the gates are listed below.
+The full request is in `DIRECTIVE.md` (246 sections).
 
 | | |
 |---|---|
-| Branch | `dev/v0.6.0-electronics`, not made yet. It is cut from the released 0.5.0 |
-| Parent commit | open: the commit of the 0.5.0 release |
-| Stage | 0, baseline and migration |
-| Last verified build and tests | `docs/migration/MIGRATION_CHECKPOINT.md` |
+| Branch | `dev/v0.6.0-electronics` |
+| Parent commit | `25b887b` on `migration/windows-server`: 0.5.0 closed, the move verified |
+| Stage | 1 to 8 written in the core and in the rules; 10, the screens, in work |
 
-## Gates of section 003
+## Where each part is
 
-| Gate | State on 2026-12-25 |
-|---|---|
-| Migration sufficiently verified | see `docs/migration/MIGRATION_CHECKPOINT.md` |
-| 0.4.0 requirements | released as a candidate; its railway was made in 0.5.0 |
-| Electrical solver, terminals, boards, manufacturing | tests pass on this PC |
-| Water and steam regression, older saves | tests pass on this PC |
-| 0.5.0 requirements, exported game verified | see the migration checkpoint |
+| Part | Files | State |
+|---|---|---|
+| Analog solver, events of digital logic, computer E8, copper router | `core/src/{analog,digital,board,computer,route}.c` | written, unit tests pass |
+| Bridge | `native/src/mechanical_bridge.cpp`, kinds 7 to 10 | written, tested |
+| Components, chips, breadboard, circuit boards, designs, faults, proofs | `entelechy/scripts/electronics/` | written, tested |
+| Machines, items, recipes, research | `entelechy/scripts/core/era_four*.gd` | written |
+| Electronics in the world: housings, sensors, controllers, computer, station, data cable | `el_house`, `el_brain`, `el_computer`, `el_station`, `data_net`, `el_ports` | written, tested |
+| Models | `visuals/source/era4_*.forma`, 38 machines, 154 items | baked; not looked at yet, no icons |
+| Screens | `entelechy/scripts/ui/` | in work |
 
-## What the present solver can and cannot do
+## Decisions
 
-Read in `core/src/circuit.c`, 380 lines. Nodal analysis with phasors, sparse elimination, up to 12 288 nodes and 16 384 branches, no allocation, one static work space.
+- The power solver `circuit.c` is not touched. Boards have a solver of their own, one step apart, with the energy between them counted.
+- One netlist: breadboard, drawing and circuit board are three pictures of the same circuit.
+- A processor made of gates would be too slow. The computer runs instructions with a budget; the player builds the parts of a processor from gates first.
+- Programs see ports, memory and the data cable of the game, nothing else. No instruction reaches the PC they run on.
+- No variable capacitor: only a radio would use it, and there is none in this era.
 
-- Every branch is linear, `e` behind `r + jx`. The only thing that is not linear is the current limit of a source: solve, hold or free the branch, solve again, at most 24 rounds. That loop is the place where diodes and transistors can go.
-- It is a steady state. A capacitor is only a reactance. Rectifiers with smoothing, RC timing and oscillators (sections 035, 048, 049) cannot come out of it.
-- Parts have two ends, transformers four. A transistor needs a source that is controlled from a third terminal, which makes the matrix unsymmetrical; `factor` relies on symmetry.
-- One alternating frequency for each island.
+## Still to do
 
-## Proposal for stage 1, to be checked by tests before anything is built on it
-
-1. `circuit.c` stays as it is for power. Its results and saves must not change by one digit.
-2. A second solver, `analog.c`, for boards: small circuits (some hundred nodes), real numbers, in steps of time. Capacitors and coils by backward Euler, diodes and transistors by Newton's method with limited steps, an unsymmetrical matrix. A bounded number of rounds; if it does not settle it says so.
-3. A board meets the network at its terminal strip as a load or a source, one step apart, with the energy between them counted, as motors do it with the shaft today.
-4. `digital.c`: events in a queue with four states (0, 1, unknown, high impedance), a delay for every part, a budget of events for each tick.
-5. The computer runs on instructions with a budget, not on gates, once the player has built the parts out of gates.
-
-Compared by hand in the tests: divider, RC charge at one and five time constants, half wave and bridge with capacitor, zener, transistor as a switch and as an amplifier, NOT gate of transistors.
-
-## Next
-
-The directive of Era V (`docs/plans/era5`) builds on this era; its checkpoint lists what it asks of the design here.
-
-Close the gates. Then stage 1 with `analog.c` and its unit tests, before any item is registered.
+1. Screens, hints and plates, audio, icons, pictures of the models
+2. Audits (sections 169, 182 to 198), affected suites and all suites
+3. Survival play (207 to 216), benchmarks (200 to 206)
+4. Documents (217 to 223, 237 to 239), export, classification

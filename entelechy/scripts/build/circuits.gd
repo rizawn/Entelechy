@@ -138,6 +138,8 @@ func _drive() -> void:
 				var e: float = float(p.el["v"]) * (0.9 + 0.2 * has / full)
 				p.cap = minf(float(p.el["amps"]) * e, has / STEP)
 				_source(p.first, p.el["ohm"], 0.0, e, 0.0, p.cap / e, minf(float(p.el["amps"]) * 0.5, (full - has) / STEP / e))
+			SENSOR, HOUSING, DRIVE:
+				ElPorts.drive(self, p)
 			TRAFO, TRAFO3:
 				var f: float = maxf(p.zone.hz, 5.0) / 50.0
 				for i in (1 if p.type == TRAFO else 3):
@@ -305,6 +307,8 @@ func _read() -> void:
 				p.b["volts"] = absf(p.volts)
 			METER:
 				_read_meter(p)
+			SENSOR, HOUSING, DRIVE:
+				rated = ElPorts.read(self, p)
 		p.b["volts"] = absf(p.volts)
 		_wear(p, rated)
 
@@ -424,10 +428,10 @@ func _wear(p: Part, rated: float) -> void:
 		hot += (x * x - hot) * STEP / 60.0
 	else:
 		hot = maxf(hot - STEP * 0.2, 0.0)
-	if p.el.has("v") and p.type != METER and p.type != CHARGER and not SOURCES.has(p.type) and absf(p.volts) > float(p.el.get("from", p.el["v"])) * OVER:
+	if p.el.has("v") and p.type != METER and p.type != CHARGER and (not SOURCES.has(p.type) or p.type >= SENSOR) and absf(p.volts) > float(p.el.get("from", p.el["v"])) * OVER:
 		hot += 3.0 * STEP
 	p.b["hot"] = hot
-	if hot > BURN and not SOURCES.has(p.type):
+	if hot > BURN and (not SOURCES.has(p.type) or p.type >= SENSOR):
 		p.b["tripped"] = true
 		_stale = true
 		plant.session.dirty = true

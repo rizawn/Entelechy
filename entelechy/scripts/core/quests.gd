@@ -7,7 +7,7 @@ extends RefCounted
 ## Each phase of the bridge ends with a record at the research desk. Eras IV and V are announced, not playable.
 
 ## goal: [id, text, stat or "live", needed amount]
-static var TIERS: Array[Dictionary] = FIRST_TIERS + EraTwo.STAGES + EraThree.STAGES
+static var TIERS: Array[Dictionary] = FIRST_TIERS + EraTwo.STAGES + EraThree.STAGES + EraFour.STAGES
 const FIRST_TIERS: Array[Dictionary] = [
 	{"name": "Primitive workshop", "unlocks": ["workbench", "crank", "shaft", "crusher", "load", "foundation", "post", "wall_log", "fence", "gate", "floor_stone", "ramp_stone"],
 		"why": "Hands and raw materials. A crank turns muscle into rotation.",
@@ -108,20 +108,26 @@ const ERA_ONE: int = 7
 const BRIDGE: int = 13
 ## Last stage of Era II.
 const ERA_TWO: int = 21
+## Last phase of Era III.
+const ERA_THREE: int = 28
+## Where one era ends and the next begins.
+const ENDS: Array = [ERA_ONE, BRIDGE, ERA_TWO, ERA_THREE]
 
 const ERAS: Array[Dictionary] = [
 	{"name": "Era I: Mechanical industry", "text": "Rotation, gears, water power and the first automatic line."},
 	{"name": "Era 1.5: Steambridge", "text": "Fire, water, steam and the first current, built on the shafts you have."},
 	{"name": "Era II: Industrial Revolution", "text": "Concrete, steel, kilowatts and machines that make machines."},
 	{"name": "Era III: Electrical Revolution", "text": "Generators, motors, transformers, relays, batteries and an electric railway, on the steam you have."},
-	{"name": "Era IV: Electronic and digital age", "text": "Planned for v0.6.0. Not in this version."},
+	{"name": "Era IV: Electronic and digital age", "text": "Silicon, transistors, chips, circuit boards, a computer you program yourself and controllers in every machine."},
 ]
 
 
-## "Era I, stage 3 of 7", "Era 1.5, phase A", "Era II, stage 1 of 8" or "Era III, phase A".
+## "Era I, stage 3 of 7", "Era 1.5, phase A", "Era II, stage 1 of 8", "Era III, phase A" or "Era IV, phase A".
 static func place_name(t: int) -> String:
 	if t > TIERS.size():
-		return "Era III complete"
+		return "Era IV complete"
+	if t > ERA_THREE:
+		return "Era IV, phase %s" % "ABCDEFG"[t - ERA_THREE - 1]
 	if t > ERA_TWO:
 		return "Era III, phase %s" % "ABCDEFG"[t - ERA_TWO - 1]
 	if t > BRIDGE:
@@ -200,13 +206,27 @@ static func grant_legacy(s: GameSession) -> void:
 			s.goals[goal_key(t + 1, g[0])] = true
 
 
+## "any:item" counts what was made by hand and by machine; boards and chips count whatever their design.
+static func _counted(s: GameSession, stat: String) -> int:
+	if stat in ["made_board", "made_chip"]:
+		var of: PackedStringArray = ["made:board_d", "crafted:board_d"] if stat == "made_board" else ["made:ic_", "made:chip_d"]
+		var sum: int = 0
+		for key: String in s.stats:
+			if (key.begins_with(of[0]) or key.begins_with(of[1])) and not key in ["made:ic_package", "made:ic_socket"]:
+				sum += int(s.stats[key])
+		return sum
+	if stat.begins_with("any:"):
+		return int(s.stats.get("made:" + stat.substr(4), 0)) + int(s.stats.get("crafted:" + stat.substr(4), 0))
+	return int(s.stats.get(stat, 0))
+
+
 ## [{key, text, have, need, done}] of a stage.
 static func goals_of(s: GameSession, t: int, sim: MechSim) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for g: Array in TIERS[t - 1]["goals"]:
 		var key: String = goal_key(t, g[0])
 		var done: bool = s.goals.has(key)
-		var have: int = int(g[3]) if done else mini(_live(g[0], s, sim) if g[2] == "live" else int(s.stats.get(g[2], 0)), int(g[3]))
+		var have: int = int(g[3]) if done else mini(_live(g[0], s, sim) if g[2] == "live" else _counted(s, g[2]), int(g[3]))
 		out.append({"key": key, "text": g[1], "have": have, "need": int(g[3]), "done": done})
 	return out
 
@@ -240,6 +260,8 @@ static func _live(id: String, s: GameSession, sim: MechSim) -> int:
 		return best
 	if id == "steam":
 		return int(s.buildings.keys().any(func(c: Vector2i) -> bool: return s.buildings[c]["kind"] == "boiler" and PlantSim.pressure(s.buildings[c]) > 0.5))
+	if EraFourGoals.IDS.has(id):
+		return EraFourGoals.have(id, s, sim)
 	if CircuitGoals.IDS.has(id):
 		return CircuitGoals.have(id, s, sim)
 	if id in ["boiler", "accumulate", "tank", "hall"]:

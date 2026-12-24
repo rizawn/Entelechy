@@ -16,6 +16,8 @@ extends RefCounted
 const HAND: String = "hand"
 const SITE: String = "site" # poured in formwork, see Concrete
 const BENCH: String = "workbench"
+const LAB: String = "electronics_workbench"
+const BENCHES: Array = [BENCH, LAB]
 ## The native core: revolutions per standard piece, and the speed below which nothing is worked.
 const REVS: float = 4.0
 const MIN_RPM: float = 5.0
@@ -251,7 +253,7 @@ static var _by_item: Dictionary = {}
 
 
 static func _all() -> Dictionary:
-	var out: Dictionary = BRIDGE.merged(EraTwoRecipes.RECIPES).merged(EraThreeRecipes.all())
+	var out: Dictionary = BRIDGE.merged(EraTwoRecipes.RECIPES).merged(EraThreeRecipes.all()).merged(EraFourRecipes.all())
 	for id: String in out.keys().filter(func(r: String) -> bool: return out[r].has("vein")):
 		var r: Dictionary = out[id]
 		for kind: String in EraTwoRecipes.DIGGERS:
@@ -265,6 +267,12 @@ static func _all() -> Dictionary:
 
 static func has(id: String) -> bool:
 	return RECIPES.has(id)
+
+
+## Recipes were added or taken away: a player's own designs, see Designs.
+static func changed() -> void:
+	_by_station.clear()
+	_by_item.clear()
 
 
 ## Recipe ids of a station, in list order.
@@ -295,7 +303,7 @@ static func _index(side: String) -> Dictionary:
 
 
 static func by_hand(id: String) -> bool:
-	return RECIPES[id]["at"] == HAND or RECIPES[id]["at"] == BENCH
+	return RECIPES[id]["at"] in [HAND, BENCH, LAB]
 
 
 ## The item a recipe is known by: the first one it makes.

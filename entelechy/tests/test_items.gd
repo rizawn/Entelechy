@@ -89,7 +89,7 @@ func test_every_recipe_can_be_laid_out_and_found_again() -> void:
 			check(float(r.get("load", r.get("heat", 0.0))) > 0.0, "%s takes torque or heat" % id)
 			continue
 		var width: int = 2 if r["at"] == RecipeDB.HAND else 3
-		check(Crafting.match_grid(Crafting.layout(id, width), width, width == 3).has(id), "%s matches its own layout" % id)
+		check(Crafting.match_grid(Crafting.layout(id, width), width, RecipeDB.BENCHES if width == 3 else []).has(id), "%s matches its own layout" % id)
 		if r.has("grid"):
 			var count: Dictionary = {}
 			for row: Array in Crafting.pattern(id):
@@ -101,10 +101,10 @@ func test_every_recipe_can_be_laid_out_and_found_again() -> void:
 
 func test_shaped_recipes_need_their_shape() -> void:
 	var g: PackedStringArray = ["", "", "", "", "stone", "", "", "branch", ""]
-	check(Crafting.match_grid(g, 3, true).has("sickle"), "a sickle anywhere in the grid")
+	check(Crafting.match_grid(g, 3, RecipeDB.BENCHES).has("sickle"), "a sickle anywhere in the grid")
 	g = ["", "", "", "", "branch", "", "", "stone", ""]
-	check(not Crafting.match_grid(g, 3, true).has("sickle"), "not upside down")
-	check(not Crafting.match_grid(["planks", "", "", ""], 2, false).has("gear_blank"), "bench recipes need the bench")
+	check(not Crafting.match_grid(g, 3, RecipeDB.BENCHES).has("sickle"), "not upside down")
+	check(not Crafting.match_grid(["planks", "", "", ""], 2, []).has("gear_blank"), "bench recipes need the bench")
 
 
 ## Starts with nothing, uses only recipes, and reaches everything.
@@ -143,7 +143,7 @@ func test_crafting_is_all_or_nothing() -> void:
 	var s: GameSession = GameSession.create_new(1, GameSession.MODE_SURVIVAL)
 	Quests.grant_legacy(s)
 	s.inventory.add("planks", 1)
-	check(String(Crafting.craft(s, "gear_blank", false)["reason"]).contains("workbench"), "bench needed")
+	check(String(Crafting.craft(s, "gear_blank", [])["reason"]).contains("workbench"), "bench needed")
 	check(String(Crafting.craft(s, "gear_blank")["reason"]).contains("Missing"), "one plank is not enough")
 	eq(s.inventory.count("planks"), 1, "nothing taken")
 	check(String(Crafting.craft(s, "planks_by_hand")["reason"]).contains("saw"), "a tool is needed")

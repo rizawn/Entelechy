@@ -195,7 +195,7 @@ const STEAM_AGE: Dictionary = {
 }
 const ALL: Array = [0, 1, 2, 3, "sides"]
 ## Cables and hoses that are hung between two machines: item -> what both ends need, reach in cells.
-static var LINKS: Dictionary = {"water_hose": "water", "steam_hose": "steam"}.merged(EraThree.CABLES.keys().reduce(func(all: Dictionary, id: String) -> Dictionary: return all.merged({id: "wire"}), {}))
+static var LINKS: Dictionary = {"water_hose": "water", "steam_hose": "steam", "data_cable": "data"}.merged(EraThree.CABLES.keys().reduce(func(all: Dictionary, id: String) -> Dictionary: return all.merged({id: "wire"}), {}))
 const LINK_MAX: int = 8
 const SPAN_MAX: int = 40 # between two transmission towers
 ## Joules in one piece of fuel, and how many pieces a firebox holds.
@@ -204,7 +204,7 @@ const FUEL_MAX: int = 20
 const ASH_J: float = 1500000.0
 ## Gears a custom transmission takes -> teeth.
 const DRIVE_GEARS: Dictionary = {"gear_wood": 12, "iron_gear": 16, "gear_large": 24}
-const GROUPS: PackedStringArray = ["Power", "Transmission", "Control", "Processing", "Logistics", "Water", "Steam", "Electric", "Switchgear", "Automation", "Meters", "Railway", "Concrete", "Structure", "Walls", "Roof", "Access"]
+const GROUPS: PackedStringArray = ["Power", "Transmission", "Control", "Processing", "Logistics", "Water", "Steam", "Electric", "Switchgear", "Automation", "Meters", "Electronics", "Railway", "Concrete", "Structure", "Walls", "Roof", "Access"]
 const MOVERS: PackedStringArray = ["hopper", "chute", "conveyor", "conveyor_corner", "inclined_conveyor", "fast_conveyor", "fast_corner", "electric_conveyor", "splitter", "merger", "sorter"]
 const MAX_CHUTES: int = 3
 
@@ -292,7 +292,7 @@ static func digs(kind: String) -> bool:
 
 
 static func _all() -> Dictionary:
-	return EraThree.with_machines(STEAM_AGE.merged(EraTwo.MACHINES))
+	return EraFour.with_machines(EraThree.with_machines(STEAM_AGE.merged(EraTwo.MACHINES)))
 
 
 ## A table by kind, with the entry of an older machine also under the newer ones that are like it.

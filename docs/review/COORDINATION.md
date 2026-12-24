@@ -2,7 +2,7 @@
 
 Written and kept by the principal developer. SENTINEL reviews on its own: code, tests, play, the move to this PC, defects, separate fixes, architecture, up to 0.7.5. It is one reviewer, not a second developer and not a swarm. Directed by the Founder on 2026-12-25.
 
-**State at 05:20 on 2026-12-25:** `docs/review/sentinel/` does not exist yet. No finding has come in.
+**State at 05:05 on 2026-12-25:** `docs/review/sentinel/` does not exist yet. No finding has come in.
 
 ## Who writes where
 

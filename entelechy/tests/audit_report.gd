@@ -132,7 +132,7 @@ func _row(id: String) -> Array:
 
 
 func _era(id: String) -> String:
-	if EraThree.owns(id):
+	if (EraThree.owns(id) or EraFour.owns(id)):
 		return "III"
 	if EraTwoItems.ITEMS.has(id) or EraTwoItems.TOOLS.has(id) or EraTwo.MACHINES.has(id) or EraTwo.STRUCTURES.has(id):
 		return "II"

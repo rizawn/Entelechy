@@ -10,7 +10,7 @@ const GROUPS: PackedStringArray = ["raw", "material", "part", "component", "tool
 const GROUP_NAMES: PackedStringArray = ["Raw", "Materials", "Parts", "Electrical components", "Tools", "Machines", "Construction"]
 
 ## id -> {name, desc, group}. Machines and workshop parts are described in BuildingDB.
-static var ITEMS: Dictionary = BRIDGE_ITEMS.merged(EraTwoItems.ITEMS).merged(EraThreeItems.all())
+static var ITEMS: Dictionary = BRIDGE_ITEMS.merged(EraTwoItems.ITEMS).merged(EraThreeItems.all()).merged(EraFourItems.all())
 const BRIDGE_ITEMS: Dictionary = {
 	"wood": {"name": "Wood", "group": "raw", "desc": "A rough log. The start of nearly everything."},
 	"branch": {"name": "Branch", "group": "raw", "desc": "Springy green wood for handles and pegs."},

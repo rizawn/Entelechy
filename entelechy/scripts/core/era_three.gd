@@ -18,6 +18,7 @@ const CABLES: Dictionary = {
 	"contact_wire": {"cores": 1, "ohm": 0.0005, "amps": 120.0, "volts": 700.0, "span": 12, "bare": true},
 	"railway_cable": {"cores": 2, "ohm": 0.002, "amps": 80.0, "volts": 750.0, "span": 16},
 	"feeder_cable": {"cores": 3, "ohm": 0.001, "amps": 200.0, "volts": 600.0, "span": 12},
+	"sensor_cable": {"cores": 3, "ohm": 0.08, "amps": 2.0, "volts": 60.0, "span": 16},
 }
 
 ## How a part behaves (Circuits.TYPES), its posts, and:
@@ -223,6 +224,8 @@ static func el_of(kind: String) -> Dictionary:
 		_el["electric_locomotive"] = Rails.CARS["electric_locomotive"]["el"]
 		for k: String in EraThreeParts.PARTS:
 			_el[k] = EraThreeParts.PARTS[k]["el"]
+		for k: String in EraFour.MACHINES:
+			_el[k] = EraFour.el_of(k)
 	return _el.get(kind, {})
 
 
@@ -239,6 +242,8 @@ static func ways_of(kind: String, cores: int) -> Array:
 	var posts: Array = el_of(kind)["posts"]
 	if cores == 1:
 		return range(posts.size()).map(func(i: int) -> Array: return [posts[i], [i]])
+	if el_of(kind)["type"] == "housing":
+		return EraFour.ways_of(posts, cores)
 	if el_of(kind).has("ways"):
 		return (el_of(kind)["ways"] as Array).map(func(x: Array) -> Array: return [x[0], (x[1] as Array).slice(0, cores)])
 	if cores == 2 and posts.size() == 3: # any two of three
