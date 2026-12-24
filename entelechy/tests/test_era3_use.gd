@@ -300,3 +300,14 @@ func test_a_machine_just_placed_can_be_looked_at() -> void:
 	_cable(a, b, "overhead_line")
 	sim.plant.current.refresh(s.buildings.keys()) # as in the frame before the next step
 	check(CircuitText.diagnose(sim.plant.current, b, s.buildings[b]) != "", "it says something")
+
+
+## Tables of moving parts, sounds and hooks are made while the classes load, in any order.
+func test_a_newer_machine_moves_like_its_older_kind() -> void:
+	for kind: String in BuildingDB.INFO:
+		for table: Dictionary in [MachineMotion.PARTS, MachineMotion.SPIN, MachineMotion.LEVERS]:
+			check(not table.has(BuildingDB.like(kind)) or table.has(kind), "%s has the parts of %s" % [kind, BuildingDB.like(kind)])
+	var all: Dictionary = BuildingDB.INFO
+	BuildingDB.INFO = {} # as when the asking class was loaded first
+	check(BuildingDB.shared({"steam_inserter": 1}).has("electric_inserter"), "the tables are there when they are asked for")
+	BuildingDB.INFO = all

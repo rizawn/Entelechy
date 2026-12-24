@@ -6,7 +6,7 @@ extends "res://tests/era3_kit.gd"
 # ------------------------------------------------------------------ 6: batteries
 
 func _phase_6() -> void:
-	var need: Dictionary = {"battery_rack": 1, "rotary_converter": 1, "transfer_switch": 1, "line_breaker": 1, "load_shedder": 1, "factory_lamp": 2, "voltmeter": 1}
+	var need: Dictionary = {"battery_rack": 1, "rotary_converter": 1, "transfer_switch": 1, "line_breaker": 2, "load_shedder": 1, "factory_lamp": 2, "voltmeter": 1}
 	await have_ready(need)
 	await tidy(20)
 	let_go(need)
@@ -16,11 +16,13 @@ func _phase_6() -> void:
 	var rack: Vector2i = await build("battery_rack", 12, 5)
 	var conv: Vector2i = await build("rotary_converter", 12, 6)
 	var cut: Vector2i = await build("line_breaker", 11, 5)
+	var fill: Vector2i = await build("line_breaker", 11, 6) # charging takes so much that the lamps on the same line go dim
 	var swap: Vector2i = await build("transfer_switch", 11, 7)
 	var lamps: Array[Vector2i] = [await build("factory_lamp", 13, 7), await build("factory_lamp", 15, 7)]
 	var meter: Vector2i = await build("voltmeter", 15, 5)
 	await wire(t, cut, "reinforced_cable", 1, 0)
-	await wire(cut, conv, "reinforced_cable", 1, 0)
+	await wire(cut, fill, "reinforced_cable", 1, 0)
+	await wire(fill, conv, "reinforced_cable", 1, 0)
 	await wire(conv, rack, "reinforced_cable", 1, 0)
 	await wire(rack, meter, "insulated_cable")
 	await wire(cut, swap, "insulated_cable", 1, 0)
@@ -35,37 +37,50 @@ func _phase_6() -> void:
 		await keep_fire()
 		await machines(60.0)
 		took += 60.0
+	note("while it charges: %.0f V at the alternator, %.0f V at the lamps, transfer switch on source %d, %s" % [volts(at(6, 0)), volts(lamps[0]), 1 if s.buildings[swap].get("in", false) else 2, why(swap)])
 	watch = Callable()
 	check("battery.charged", float(s.buildings[rack].get("charge", 0.0)) > 1.0e6, "%.0f kJ after %.0f s, up to %.0f W, voltmeter %s, %s" % [float(s.buildings[rack].get("charge", 0.0)) / 1000.0, took, most[0], CircuitText.reading(part(meter)), why(conv)])
 	await view(rack, 8.0, 30, 35, "6_battery")
-	var mains: float = watts(lamps[0])
-	var was: float = s.buildings[rack]["charge"]
 	await go(w.build.model_position(cut))
 	hand("")
+	use(fill)
+	await machines(20.0)
+	var mains: float = watts(lamps[0])
+	var was: float = s.buildings[rack]["charge"]
 	use(cut)
 	await machines(60.0)
-	check("battery.takes_over", watts(lamps[0]) > 5.0 and float(s.buildings[rack]["charge"]) < was, "lamp %.0f W from the mains, %.0f W from the rack, %.1f kJ given in 60 s" % [mains, watts(lamps[0]), (was - float(s.buildings[rack]["charge"])) / 1000.0])
+	check("battery.takes_over", not s.buildings[swap].get("in", true) and watts(lamps[0]) > 5.0 and float(s.buildings[rack]["charge"]) < was, "lamp %.0f W from the mains, %.0f W from the rack, %.1f kJ given in 60 s" % [mains, watts(lamps[0]), (was - float(s.buildings[rack]["charge"])) / 1000.0])
 	await shot("6_on_battery")
 	was = s.buildings[rack]["charge"]
 	use(cut)
+	await machines(20.0)
+	var again: float = watts(lamps[0])
+	use(fill)
 	await machines(60.0)
-	check("battery.mains_back", watts(lamps[0]) > 40.0 and float(s.buildings[rack]["charge"]) > was, "lamp %.0f W, %.1f kJ taken up again in 60 s" % [watts(lamps[0]), (float(s.buildings[rack]["charge"]) - was) / 1000.0])
+	use(fill)
+	check("battery.mains_back", again > 40.0 and float(s.buildings[rack]["charge"]) > was, "lamp %.0f W, %.1f kJ taken up again in 60 s" % [again, (float(s.buildings[rack]["charge"]) - was) / 1000.0])
 	# when the engine runs slow the shedder lets the assembler go
 	var bar: Vector2i = at(8, 3)
 	var tool: Vector2i = at(10, 11)
 	var shed: Vector2i = await build("load_shedder", 9, 9)
-	await unwire(bar, tool, "three_core_cable")
+	for c: Vector2i in s.buildings.keys(): # straight from the busbar, or over a pole half way
+		if not Ports.link_between(s.buildings, c, tool, "three_core_cable").is_empty():
+			await unwire(c, tool, "three_core_cable")
 	await wire(bar, shed, "three_core_cable")
 	await wire(shed, tool, "three_core_cable", 1, 0)
 	await until(30.0, func() -> bool: return volts(tool) > 330.0)
-	var high: float = volts(bar)
+	var high: float = volts(at(6, 0))
 	await settle(engine, 2)
+	await go(w.build.model_position(fill)) # and the charger on top of it
+	use(fill)
 	await until(60.0, func() -> bool: return volts(tool) < 1.0)
-	var low: float = volts(bar)
-	check("shedder.drops", volts(tool) < 1.0, "%.0f V, then %.0f V: %s" % [high, low, why(shed)])
+	var low: float = volts(at(6, 0))
+	check("shedder.drops", volts(tool) < 1.0, "%.0f V, then %.0f V: %s; behind it %.0f V, %.0f W, %s" % [high, low, why(shed), volts(tool), watts(tool), why(tool)])
 	await settle(engine, 3)
+	await go(w.build.model_position(fill))
+	use(fill)
 	await until(90.0, func() -> bool: return volts(tool) > 330.0)
-	check("shedder.takes_back", volts(tool) > 330.0, "%.0f V again, %d switchings of the shedder" % [volts(bar), int(s.stats.get("shed", 0))])
+	check("shedder.takes_back", volts(tool) > 330.0, "%.0f V again, %d switchings of the shedder" % [volts(at(6, 0)), int(s.stats.get("shed", 0))])
 	await stage_done(27)
 
 
@@ -87,7 +102,7 @@ func _mine_switch(on: bool) -> void:
 		await go(w.build.model_position(cut))
 		hand("")
 		use(cut)
-	check("mine_line.%s" % ("on" if on else "off"), bool(s.buildings[cut].get("on", true)) == on, "%.0f V at the works" % volts(bar))
+	check("mine_line.%s" % ("on" if on else "off"), bool(s.buildings[cut].get("on", true)) == on, "%.0f V at the works" % volts(_works(6, 0)))
 
 
 # ------------------------------------------------------------------ 7: a station for the country
@@ -185,7 +200,7 @@ func _phase_7() -> void:
 	await _feed_mine(line, 60)
 	await keep_fire()
 	await machines(60.0)
-	var before: Array = [volts(home_bar), part(old).zone.hz, watts(old), watts(line[5])]
+	var before: Array = [volts(old), part(old).zone.hz, watts(old), watts(line[5])]
 	var poles: Array[Vector2i] = await pole_line(station + Vector2i(9, 4), works + Vector2i(11, 9))
 	await wire(bar, poles[0], "overhead_line")
 	site = works
@@ -195,8 +210,8 @@ func _phase_7() -> void:
 	await _feed_mine(line, 60)
 	await keep_fire()
 	await until(400.0, func() -> bool: return most[0] >= 6000.0)
-	check("station.ends_the_bottleneck", volts(home_bar) > before[0] or watts(line[5]) > before[3], "alone %.0f V %.1f Hz, engine set %.0f W, furnace %.0f W; together %.0f V %.1f Hz, %.0f and %.0f W, furnace %.0f W" % [
-		before[0], before[1], before[2], before[3], volts(home_bar), part(old).zone.hz, watts(old), watts(gen), watts(line[5])])
+	check("station.ends_the_bottleneck", volts(old) > before[0] or watts(line[5]) > before[3], "alone %.0f V %.1f Hz, engine set %.0f W, furnace %.0f W; together %.0f V %.1f Hz, %.0f and %.0f W, furnace %.0f W" % [
+		before[0], before[1], before[2], before[3], volts(old), part(old).zone.hz, watts(old), watts(gen), watts(line[5])])
 	check("station.6000_watts", most[0] >= 6000.0, "%.0f W taken at once; steam %s" % [most[0], say(turbine)])
 	watch = Callable()
 	await _railway(works)

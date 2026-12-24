@@ -52,16 +52,30 @@ func tidy(free: int = 16) -> void:
 	await super(free)
 
 
+## While one machine makes room for another the yard does not grow: a crate made in between would take the place.
+func mount(kind: String) -> Vector2i:
+	var was: bool = _growing
+	_growing = true
+	var cell: Vector2i = await super(kind)
+	_growing = was
+	return cell
+
+
 ## A set of things made and held back until they are used.
 func have_ready(items: Dictionary) -> void:
 	for id: String in items:
 		await tidy(10)
 		await make(id, int(items[id]))
 		kept[id] = int(kept.get(id, 0)) + int(items[id])
-	if _asked == 0: # the first list of a phase is the long one: "3a" plays phase 3 from here
-		app.save_game()
-		DirAccess.copy_absolute(ProjectSettings.globalize_path(app.save_path), ProjectSettings.globalize_path("user://era3_phases/ready.json"))
+		if _asked == 0: # the first list of a phase is the long one
+			save_ready()
 	_asked += 1
+
+
+## "3a" plays phase 3 from here.
+func save_ready() -> void:
+	app.save_game()
+	DirAccess.copy_absolute(ProjectSettings.globalize_path(app.save_path), ProjectSettings.globalize_path("user://era3_phases/ready.json"))
 
 
 func let_go(items: Dictionary) -> void:

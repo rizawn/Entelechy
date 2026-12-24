@@ -18,7 +18,11 @@ One line for each defect. How to reproduce it, the cause and the files are in [D
 | D-013 | Arms and belts filled a blast furnace but never lit it | Coke is material and fuel; the check stopped at the full tray | A cold fire comes first, a full tray no longer refuses for the fire | `test_metal_line_works_by_itself` |
 | D-014 | Goal said 60 pieces and counted to 30 | It counts runs | Text | `test_items` |
 | D-015 | 0.4 s standstill at every click in the recipe book | Every slot searched all recipes | Index | `test_items`, `test_view` |
+| D-016 | Script error when an electrical machine was looked at in the moment it was placed | Its circuit had no zone yet | Text waits for the next step | `test_a_machine_just_placed_can_be_looked_at` |
+| D-017 | An open overload relay said "fuse open" | One text for all trips | Its own text | `test_every_diagnosis_can_be_reached` |
+| D-018 | Arms of newer machines without moving parts when classes load in another order | Shared tables copied from a list still empty | List made when first asked for | `test_a_newer_machine_moves_like_its_older_kind` |
+| D-019 | Load shedder switched on and off without end with a motor behind it | It let go within one step of a sag | The line has to stay low for 3 s; takes back at 90 % | `test_load_shedder_lets_a_motor_start` |
 
-**Sum:** 15 found, 14 repaired, 1 open. D-006 to D-009 were repaired in 0.3.6 and 0.3.6.1 and are tested again here; found in 0.4.0: ten, all repaired. Open: D-010, P3, accepted: goods moved from crate to crate count again for one goal.
+**Sum:** 19 found, 18 repaired, 1 open. D-006 to D-009 were repaired in 0.3.6 and 0.3.6.1; found in 0.4.0: eleven, one of them left open; found in 0.5.0: D-016 to D-019, all repaired. Open: D-010, P3, accepted: goods moved from crate to crate count again for one goal.
 
 No repair raised a supply, removed a need for energy, switched off a collision, skipped a check or hid an item.

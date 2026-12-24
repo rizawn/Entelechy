@@ -20,6 +20,8 @@ Defects of the game found while building and auditing 0.4.0, and the ones the au
 | D-015 | Recipe book: opening a page | P2 | closed |
 | D-016 | Electrical machine just placed: inspector | P2 | closed |
 | D-017 | Overload relay: text | P3 | closed |
+| D-018 | Moving parts of newer machines | P3 | closed |
+| D-019 | Load shedder: hunting | P2 | closed |
 | D-010 | Goal "products put into crates" | P3 | open, accepted |
 
 ## D-001 Drain valve hardly drains
@@ -110,6 +112,19 @@ Defects of the game found while building and auditing 0.4.0, and the ones the au
 
 ## D-017 An overload relay calls itself a fuse
 - **Reproduce:** jam a motor behind an overload relay, look at the relay. **Actual:** "FUSE OPEN". **Changed:** `entelechy/scripts/build/circuit_text.gd`: "RELAY OPEN".
+
+## D-018 Newer machines without their moving parts when the classes load in another order
+- **Reproduce:** start the game out of a script (`godot -s`) that names the building tables first, place an electric inserter: a script error at every frame, the arm stands still. A normal start of the game was not affected: there the tables are read in the right order.
+- **Cause:** the tables of moving parts, sounds and cable hooks copy the entries of the older machine while the classes load; the list of machines could still be empty then.
+- **Changed:** `entelechy/scripts/build/building_db.gd`: the list is made when it is first asked for.
+- **Retest:** `test_era3_use :: test_a_newer_machine_moves_like_its_older_kind`, new. The survival play from phase 5 on. Pass.
+
+## D-019 Load shedder switched on and off without end when a motor stood behind it
+- **Found by:** the survival play, phase F: 78 switchings within minutes, the assembler behind the shedder never ran.
+- **Reproduce:** three-phase alternator on an industrial engine, load shedder, electric assembler behind it. Every time the shedder takes the line back, the motor pulls it down to 316 V for about a second, and the shedder lets go at once.
+- **Cause:** it let go in the very step in which the line was below 82 %.
+- **Changed:** `entelechy/scripts/build/circuits.gd` (`hold`), `entelechy/scripts/core/era_three.gd`: the line has to stay low for 3 seconds. It takes the line back at 90 % instead of 95 %: a working engine set gives 91 to 96 %, so it often never came back.
+- **Retest:** `test_era3_control :: test_load_shedder_lets_a_motor_start`, new, and `test_transfer_switch_and_load_shedder`. Survival play phase F.
 
 ## Faults of test scripts, corrected
 Hammer put into a crate before use; a fuel that was also an ingredient burnt; the sand of the foundry made from its own waste without end; a click too many that fed the next run; dictionaries compared by their order; a hose expected to lift water to a pump. In each case the game was right and the script was changed, never a limit of the game.

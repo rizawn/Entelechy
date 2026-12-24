@@ -11,7 +11,7 @@ What the numbers were set by. Values marked "measured" come from tests or from t
 | Motor kits instead of new machines only | nobody should have to tear a hall down |
 | Resistance furnace 4.2 kW | heat is the dearest thing to make from current; coal stays worth something |
 | Rack 6000 kJ | about 50 minutes of 2 kW: covers a boiler that has gone out |
-| Load shedder drops at 82 % | motors of the rest keep two thirds of their torque |
+| Load shedder drops at 82 % after 3 s, takes back at 90 % | motors of the rest keep two thirds of their torque; a motor that starts (1 s at 316 V) is not dropped; an engine set under load gives 91 to 96 % |
 | River turbine about 1 kW | two of them light a yard; they do not replace a station |
 | Train goal 100 pieces over 20 m | half a wagon: one run and a bit |
 

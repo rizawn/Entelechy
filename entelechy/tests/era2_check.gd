@@ -86,7 +86,7 @@ func _find_own() -> void:
 		elif c in [at(SHAFT_AT.x, SHAFT_AT.y), at(FIRE_AT.x, FIRE_AT.y)]:
 			all[s.buildings[c]["kind"]] = 1
 	for id: String in all:
-		if BuildingDB.is_kind(id) and is_big(id) and not BuildingDB.digs(id):
+		if BuildingDB.is_kind(id) and is_big(id) and not BuildingDB.digs(id) and not EraThree.owns(id): # a machine with a motor of its own turns on a cable, not on the shaft place
 			yard[id] = at(FIRE_AT.x, FIRE_AT.y) if BuildingDB.INFO[id].has("fire") else at(SHAFT_AT.x, SHAFT_AT.y)
 
 

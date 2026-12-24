@@ -51,7 +51,7 @@ const FEED_MAX: int = 20
 ##   water, steam  sides with a pipe port (0..3 as above), or ALL for every free side
 ##   litres, joules  water and steam it holds;  wire: it has electric terminals
 ##   fire    it burns fuel;  fit: a tool that has to be built in before it works
-static var INFO: Dictionary = EraThree.with_machines(STEAM_AGE.merged(EraTwo.MACHINES))
+static var INFO: Dictionary = _all()
 const STEAM_AGE: Dictionary = {
 	"crank": {"name": "Hand crank", "group": "Power", "ports": [0], "inertia": 1.0, "friction": 0.2, "source": SOURCE_CRANK,
 		"role": "Power source: your arm. Hold the interact button on it. It slows down under load."},
@@ -291,8 +291,14 @@ static func digs(kind: String) -> bool:
 	return kind == "drill" or (INFO.has(kind) and INFO[kind].has("digs"))
 
 
+static func _all() -> Dictionary:
+	return EraThree.with_machines(STEAM_AGE.merged(EraTwo.MACHINES))
+
+
 ## A table by kind, with the entry of an older machine also under the newer ones that are like it.
 static func shared(table: Dictionary, but: PackedStringArray = []) -> Dictionary:
+	if INFO.is_empty(): # the class that asks was loaded before this one had its tables
+		INFO = _all()
 	var out: Dictionary = table.duplicate()
 	for kind: String in INFO:
 		if not out.has(kind) and table.has(like(kind)) and not but.has(kind):

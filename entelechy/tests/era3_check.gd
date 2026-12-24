@@ -266,9 +266,13 @@ func _line_spot(vein: String, n: int) -> Array:
 func _phase_5() -> void:
 	var works: Vector2i = site
 	var need: Dictionary = {"busbar": 1, "electric_drill": 1, "electric_conveyor": 1, "fast_conveyor": 1, "steel_crate": 2, "electric_inserter": 4, "resistance_furnace": 1, "electric_assembler": 1}
+	await make("industrial_assembler", 2) # one becomes the electric assembler, the yard goes on with the other
+	save_ready()
 	await have_ready(need)
 	await tidy(20)
 	let_go(need)
+	await _mine_switch(true) # while there is current to make it with
+	save_ready()
 	site = _mark("Copper mine")
 	await go(w.build.model_position(at(6, 2)))
 	var spot: Array = _line_spot("copper_ore", 7)
@@ -277,6 +281,8 @@ func _phase_5() -> void:
 	var d: Vector2i = BuildingDB.dir_of(spot[1])
 	var o: Vector2i = spot[0] - site
 	var kinds: Array = [["electric_drill", spot[1]], ["electric_conveyor", spot[1]], ["fast_conveyor", spot[1]], ["steel_crate", 0], ["electric_inserter", spot[1] + 2], ["resistance_furnace", 0], ["electric_inserter", spot[1] + 2], ["steel_crate", 0]]
+	for i in range(1, kinds.size()): # the bank falls towards the lake: stone footings carry the row at the height of the drill
+		await build("foundation", o.x + d.x * i, o.y + d.y * i)
 	var line: Array[Vector2i] = []
 	for i in kinds.size():
 		line.append(await build(kinds[i][0], o.x + d.x * i, o.y + d.y * i, kinds[i][1]))
@@ -308,6 +314,7 @@ func _phase_5() -> void:
 	await view(line[3], 12.0, 30, 35, "5_electric_line")
 	# electrical parts made by the third assembler, fed and emptied by electric arms
 	site = works
+	await _mine_switch(false) # the furnace pulls the whole works down to 35 Hz
 	await cast("concrete_foundation", 10, 11, 11, 12)
 	var tool: Vector2i = await build("electric_assembler", 10, 11)
 	var source: Vector2i = await build("crate", 8, 11)

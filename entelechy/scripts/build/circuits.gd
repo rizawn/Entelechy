@@ -73,8 +73,9 @@ func _picks(p: Part) -> bool:
 		return (was or v >= 0.7) and p.va < 0.7 # its second coil lets go
 	if p.el.has("delay"):
 		var wait: float = float(p.el["delay"]) * (int(b.get("set", 0)) % 5 + 1)
-		b["wait"] = minf(float(b.get("wait", 0.0)) + STEP, wait) if pulls else 0.0
-		return pulls and float(b["wait"]) >= wait - 0.001
+		var falls: float = STEP * wait / float(p.el["hold"]) if was and p.el.has("hold") else wait # a motor starting is no lasting sag
+		b["wait"] = clampf(float(b.get("wait", 0.0)) + (STEP if pulls else -falls), 0.0, wait)
+		return float(b["wait"]) > 0.001 if was and p.el.has("hold") else pulls and float(b["wait"]) >= wait - 0.001
 	return pulls
 
 

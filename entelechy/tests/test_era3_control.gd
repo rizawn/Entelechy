@@ -292,3 +292,15 @@ func test_a_river_turns_an_alternator() -> void:
 	check(absf(sim.rpm_of(h)) > 5.0, "the stream turns it")
 	var v: float = absf(sim._flow[h])
 	check(float(r["peak"]) <= 0.5 * 1000.0 * v * v * v * 40.0, "no more than the water brings")
+
+
+## The first pull of a motor makes the line sag for a moment: that is no reason to let it go again.
+func test_load_shedder_lets_a_motor_start() -> void:
+	_pad(-8, -4, 20, 8)
+	var g: Vector2i = _mains("three_phase_alternator")
+	var shed: Vector2i = _put("load_shedder", 3, 3)
+	var m: Vector2i = _put("electric_assembler", 7, 3)
+	_cable(g, shed, "three_core_cable")
+	_cable(shed, m, "three_core_cable", 1, 0)
+	_go(60.0)
+	check(int(s.stats.get("shed", 0)) == 1 and _watts(m) > 1.0, "taken on once and never let go: %d switchings" % int(s.stats.get("shed", 0)))
