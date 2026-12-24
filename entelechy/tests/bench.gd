@@ -226,8 +226,13 @@ func _era2():
 		w.sim.set_physics_process(false)
 	w.sim.set_physics_process(true)
 	var a = Vector2i(90, 90)
-	await _look(false, Vector3(100, 0, 100), 35, 45, 35.0)
-	var plan = Concrete.outline(w.build, "concrete_foundation", a, a + Vector2i(19, 19), 0, 0)
+	var plan = {"ok": false}
+	for i in 400: # the first place that a player could cast on without levelling
+		a = Vector2i(90 + i % 20 * 10, 90 + i / 20 * 10)
+		await _look(false, Vector3(a.x + 10, 0, a.y + 10), 35, 45, 35.0)
+		plan = Concrete.outline(w.build, "concrete_foundation", a, a + Vector2i(19, 19), 0, 0)
+		if plan["ok"]:
+			break
 	var key = Concrete.mark(s, "concrete_foundation", plan, 0)
 	Concrete.set_formwork(s.sites[key])
 	Concrete.pour(s.sites[key], 700)

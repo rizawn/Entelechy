@@ -18,3 +18,7 @@ Branch `dev/v0.4.0-industrial`, started from 0.3.6.1 (`b2a5481`). The full reque
 
 1. Civil engineering, 2. metallurgy, 3. heat and fluids, 4. power, 5. manufacturing, 6. mining and
 logistics, 7. halls, roads, rail, 8. instruments and presets, 9. audit, 10. documents and release.
+
+## Done, 2026-12-24
+
+Released as a candidate: `docs/reports/V040_RELEASE_REPORT.md`. Put off: railway.

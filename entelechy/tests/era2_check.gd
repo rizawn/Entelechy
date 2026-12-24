@@ -519,5 +519,9 @@ func _phase_9() -> void:
 	await make("steel_ingot", have("steel_ingot") + 3)
 	check("reload.work_goes_on", int(s.stats.get("made:steel_ingot", 0)) > steel, "%d ingots more" % (int(s.stats.get("made:steel_ingot", 0)) - steel))
 	await view(at(4, 5), 12.0, 30, 35, "9_after_loading")
+	var quarry: Vector2i = s.buildings.keys().filter(func(c: Vector2i) -> bool: return s.buildings[c]["kind"] == "quarry_machine")[0]
+	await go(w.build.model_position(quarry) + Vector3(-3, 0, 3))
+	for yaw: int in [120, 210, 300]:
+		await view(quarry, 12.0, yaw, 50, "9_quarry_%d" % yaw)
 	print("ERA2 book of energy and water: ", s.ledger)
 	print("ERA2 done in survival: ", s.stats.keys().filter(func(k: String) -> bool: return k.contains(":")).size())

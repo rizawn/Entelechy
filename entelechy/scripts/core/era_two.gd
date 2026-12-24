@@ -238,7 +238,7 @@ const STAGES: Array[Dictionary] = [
 	{"name": "Mining and transport", "unlocks": ["drill_head", "steam_drill", "industrial_drill", "quarry_machine", "fast_conveyor", "fast_corner", "bulk_inserter", "steel_crate", "silo"],
 		"why": "A blast furnace eats more than two hands can carry.",
 		"goals": [
-			["steam_drill", "Let steam drills bring up 60 pieces", "worked:steam_drill", 30],
+			["steam_drill", "Let steam drills work 30 runs, 2 pieces each", "worked:steam_drill", 30],
 			["big", "Let an industrial drill or a quarry machine work 20 runs", "worked:big_drill", 20],
 			["store", "Let the line put 1000 products into crates by itself", "stored_auto", 1000]]},
 	{"name": "Factory halls", "unlocks": ["steel_floor", "steel_beam", "steel_column", "steel_brace", "steel_stairs", "steel_ramp", "steel_railing", "steel_wall", "steel_window", "steel_roof", "glass_roof", "steel_door", "steel_gate"],
