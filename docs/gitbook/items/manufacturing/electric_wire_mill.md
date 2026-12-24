@@ -47,6 +47,9 @@ Draws copper and steel through a row of dies. Draws copper and steel through a r
 - 1 [Steel wire](../materials/steel_wire.md) → 12 [Rebar ties](../materials/rebar_tie.md) (14.0 N·m, 15.0 runs a minute at 60 rpm)
 - 2 [Copper rod](../materials/copper_rod.md), 1 [Insulating varnish](../materials/varnish.md) → 12 [Magnet wire](../materials/magnet_wire.md) (20.0 N·m, 15.0 runs a minute at 60 rpm)
 - 2 [Copper rod](../materials/copper_rod.md) → 16 [Contact wire](../materials/contact_wire.md) (20.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Copper wire](../materials/copper_wire.md) → 10 [Bonding wire](../materials/bonding_wire.md) (8.0 N·m, 15.0 runs a minute at 60 rpm)
+- 2 [Copper wire](../materials/copper_wire.md), 1 [Tin ingot](../materials/tin_ingot.md) → 32 [Component leads](../materials/component_lead.md) (10.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Clear glass](../materials/electronic_glass.md) → 4 [Glass fibre](../materials/glass_fibre.md) (8.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 

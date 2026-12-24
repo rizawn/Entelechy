@@ -63,3 +63,21 @@
 | [Electric mining drill](electric_drill.md) | 26 | Two heads, four pieces a run. Its front cell has to reach the patch. Goes where no steam pipe would reach. |
 | [Electric ore washer](electric_ore_washer.md) | 26 | Water carries the stone away and leaves the heavy ore. Uses four litres a run. Washes ore. Lead a water pipe to its side. |
 
+## Era IV, Electronic and Digital Age
+
+| Item | Stage | What for |
+|---|---|---|
+| [Wafer saw](wafer_saw.md) | 29 | A thin wheel under running water. Cuts a crystal into round slices. |
+| [Wafer polisher](wafer_polisher.md) | 29 | Rubs wafers until they are mirrors. |
+| [Die saw](die_saw.md) | 29 | Parts a wafer into its single dies. |
+| [Packaging press](packaging_press.md) | 29 | Puts dies on their leads and closes glass or resin around them: diodes, transistors and chips. |
+| [Electronics assembler](electronics_assembler.md) | 30 | The fourth assembler. Fine grippers for what is too small for the others: resistors, capacitors, sockets and whole modules. |
+| [Laminator](laminator.md) | 33 | Presses glass fibre and resin into boards and copper foil onto them. |
+| [Board printer](pcb_printer.md) | 33 | Prints the tracks of a released design onto a copper-clad board and takes away the copper between them. |
+| [Board drill](pcb_drill.md) | 33 | Drills a hole for every leg and through-hole of a design. |
+| [Component placer](component_placer.md) | 33 | Sets every part of a design into its holes, in one run. |
+| [Board tester](board_tester.md) | 33 | A bed of needles. Compares every connection of a soldered board with its design before it is called finished. |
+| [Pattern projector](pattern_projector.md) | 33 | Shrinks the picture on a glass mask and prints it a hundred times onto one wafer. |
+| [Die bonder](die_bonder.md) | 33 | Glues a die onto its frame and sews it to the leads with wire as thin as a hair. |
+| [Wafer tester](chip_tester.md) | 33 | Needles feel every circuit on a wafer and mark the bad ones. What passed gives a third more good dies. |
+

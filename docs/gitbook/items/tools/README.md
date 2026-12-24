@@ -72,3 +72,16 @@
 | [Crimping tool](crimping_tool.md) | 23 | Presses lugs on heavy cable. |
 | [Test meter](multimeter.md) | 22 | Hold it: shows volts between the posts of what you look at, its amperes, and what is wrong with it. |
 
+## Era IV, Electronic and Digital Age
+
+| Item | Stage | What for |
+|---|---|---|
+| [Tweezers](tweezers.md) | 30 | For parts that fingers are too thick for. |
+| [Flush cutter](precision_cutter.md) | 30 | Cuts fine wire and leads right at the board. |
+| [Precision screwdriver](precision_screwdriver.md) | 30 | For instruments, housings and sensors. |
+| [Fine soldering iron](fine_soldering_iron.md) | 31 | A tip like a needle. Solders a board by hand. |
+| [Desoldering pump](desoldering_pump.md) | 31 | Sucks solder away: takes a finished board apart and gives its components back. |
+| [Hand drill](hand_drill.md) | 33 | Drills the holes of a board, one after the other. |
+| [Inspection lens](inspection_lens.md) | 31 | Look at a board or breadboard with it: it tells what is wrong with it. |
+| [Logic probe](logic_probe.md) | 31 | Hold it to a housing or controller: it shows which posts are high, low or open. |
+

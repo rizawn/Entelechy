@@ -18,10 +18,10 @@ A carbon thread in an empty glass.
 
 ## Main uses
 
-- Goes into: [Indicator lamp 24 V](../electrical/indicator_lamp.md), [Indicator lamp 230 V](../electrical/mains_indicator.md), [Factory lamp](../electrical/factory_lamp.md), [Floodlight](../electrical/arc_floodlight.md), [Street lamp](../electrical/street_lamp.md)
+- Goes into: [Indicator lamp 24 V](../electrical/indicator_lamp.md), [Indicator lamp 230 V](../electrical/mains_indicator.md), [Factory lamp](../electrical/factory_lamp.md), [Floodlight](../electrical/arc_floodlight.md), [Street lamp](../electrical/street_lamp.md), [Pattern projector](../manufacturing/pattern_projector.md), [Electronics workbench](../electronics/electronics_workbench.md)
 
 ## Related
 
-[Glass pane](../materials/glass_pane.md), [Charcoal](../materials/charcoal.md), [Copper wire](../materials/copper_wire.md), [Indicator lamp 24 V](../electrical/indicator_lamp.md), [Indicator lamp 230 V](../electrical/mains_indicator.md), [Factory lamp](../electrical/factory_lamp.md), [Floodlight](../electrical/arc_floodlight.md), [Street lamp](../electrical/street_lamp.md)
+[Glass pane](../materials/glass_pane.md), [Charcoal](../materials/charcoal.md), [Copper wire](../materials/copper_wire.md), [Indicator lamp 24 V](../electrical/indicator_lamp.md), [Indicator lamp 230 V](../electrical/mains_indicator.md), [Factory lamp](../electrical/factory_lamp.md), [Floodlight](../electrical/arc_floodlight.md), [Street lamp](../electrical/street_lamp.md), [Pattern projector](../manufacturing/pattern_projector.md), [Electronics workbench](../electronics/electronics_workbench.md)
 
 [All materials and parts](README.md)

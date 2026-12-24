@@ -53,6 +53,8 @@ Rolls hot ingots into plate, sheet, rod, rebar and girders. Heavy work: 35 N·m 
 - 1 [Steel plate](../materials/steel_plate.md), 1 [Insulating varnish](../materials/varnish.md) → 6 [Electrical sheet](../materials/electrical_sheet.md) (42.0 N·m, 7.5 runs a minute at 60 rpm)
 - 1 [Refined copper](../materials/refined_copper.md) → 3 [Copper bar](../materials/copper_bar.md) (22.0 N·m, 15.0 runs a minute at 60 rpm)
 - 1 [Steel ingot](../materials/steel_ingot.md), 2 [Planks](../materials/planks.md), 2 [Gravel](../materials/gravel.md) → 5 [Rail](../railway/rail.md) (45.0 N·m, 7.5 runs a minute at 60 rpm)
+- 1 [Tin ingot](../materials/tin_ingot.md) → 6 [Tin foil](../materials/tin_foil.md) (15.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Copper strip](../materials/copper_strip.md) → 4 [Copper foil](../materials/copper_foil.md) (18.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 

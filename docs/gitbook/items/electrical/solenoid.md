@@ -27,10 +27,10 @@
 
 ## Main uses
 
-- Goes into: [Solenoid valve](../electrical/solenoid_valve.md), [Magnetic steam valve](../electrical/steam_solenoid_valve.md), [Rail signal](../railway/rail_signal.md)
+- Goes into: [Solenoid valve](../electrical/solenoid_valve.md), [Magnetic steam valve](../electrical/steam_solenoid_valve.md), [Rail signal](../railway/rail_signal.md), [Component placer](../manufacturing/component_placer.md), [Die bonder](../manufacturing/die_bonder.md)
 
 ## Related
 
-[Electromagnet](../materials/electromagnet.md), [Steel rod](../materials/steel_rod.md), [Spring](../materials/steel_spring.md), [Solenoid valve](../electrical/solenoid_valve.md), [Magnetic steam valve](../electrical/steam_solenoid_valve.md), [Rail signal](../railway/rail_signal.md)
+[Electromagnet](../materials/electromagnet.md), [Steel rod](../materials/steel_rod.md), [Spring](../materials/steel_spring.md), [Solenoid valve](../electrical/solenoid_valve.md), [Magnetic steam valve](../electrical/steam_solenoid_valve.md), [Rail signal](../railway/rail_signal.md), [Component placer](../manufacturing/component_placer.md), [Die bonder](../manufacturing/die_bonder.md)
 
 [All electrical](README.md)

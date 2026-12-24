@@ -21,10 +21,10 @@ Soft grey earth. Fired it turns to brick.
 
 ## Main uses
 
-- Goes into: [Charcoal kiln](../thermal/charcoal_kiln.md), [Brick kiln](../thermal/brick_kiln.md), [Casting mould](../tools/metal_mould.md), [Fired brick](../materials/fired_brick.md), [Refractory brick](../materials/refractory_brick.md), [Ceramic insulator](../materials/ceramic_insulator.md), [Crucible](../tools/crucible.md), [Foundry sand](../materials/foundry_sand.md), [Raw cement mix](../materials/raw_cement_mix.md)
+- Goes into: [Charcoal kiln](../thermal/charcoal_kiln.md), [Brick kiln](../thermal/brick_kiln.md), [Casting mould](../tools/metal_mould.md), [Fired brick](../materials/fired_brick.md), [Refractory brick](../materials/refractory_brick.md), [Ceramic insulator](../materials/ceramic_insulator.md), [Crucible](../tools/crucible.md), [Foundry sand](../materials/foundry_sand.md), [Raw cement mix](../materials/raw_cement_mix.md), [Acceptor material](../materials/acceptor_material.md), [Ferrite core](../materials/ferrite_core.md)
 
 ## Related
 
-[Charcoal kiln](../thermal/charcoal_kiln.md), [Brick kiln](../thermal/brick_kiln.md), [Casting mould](../tools/metal_mould.md), [Fired brick](../materials/fired_brick.md), [Refractory brick](../materials/refractory_brick.md), [Ceramic insulator](../materials/ceramic_insulator.md), [Crucible](../tools/crucible.md), [Foundry sand](../materials/foundry_sand.md), [Raw cement mix](../materials/raw_cement_mix.md)
+[Charcoal kiln](../thermal/charcoal_kiln.md), [Brick kiln](../thermal/brick_kiln.md), [Casting mould](../tools/metal_mould.md), [Fired brick](../materials/fired_brick.md), [Refractory brick](../materials/refractory_brick.md), [Ceramic insulator](../materials/ceramic_insulator.md), [Crucible](../tools/crucible.md), [Foundry sand](../materials/foundry_sand.md), [Raw cement mix](../materials/raw_cement_mix.md), [Acceptor material](../materials/acceptor_material.md) and 1 more
 
 [All resources](README.md)

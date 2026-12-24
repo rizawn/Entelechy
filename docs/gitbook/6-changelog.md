@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.6.0 The Electronic and Digital Age
+
+- Era IV in seven stages: semiconductors, analog electronics, the laboratory, digital logic, boards and chips, the computer, control everywhere.
+- A second solver in the core for boards: capacitors, coils, diodes, transistors and amplifiers over time, together with logic gates on one board.
+- 39 components and 33 packaged circuits. Every chip is the gates on its page, nothing else.
+- An electronics workbench with breadboard, drawing, circuit boards and a library with 26 circuits. It says in words what is wrong.
+- Laboratory supply, multimeter, oscilloscope, generator, counter, component tester, logic analyzer.
+- Circuit boards of your own: design, copper by hand or by itself, made by hand or by seven machines in a line.
+- Silicon from sand to the die, and chips with patterns: 19 new machines, one of them a fourth assembler.
+- The E8, a computer that runs real instructions: assembler, step by step, registers and memory to look at.
+- Microcontroller, three controllers, ten sensors, motor drive, data cables, hub and monitoring station. A pump that a program starts and stops.
+- The planner counts current, steam, coal and water next to shaft power.
+- Saves move to format 7; the original is kept.
+
 ## 0.5.0 The Electrical Revolution
 
 - Era III in seven stages: direct current, alternating current, distribution, control, electrified industry, stored energy, power for a country.

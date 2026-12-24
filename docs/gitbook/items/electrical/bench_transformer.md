@@ -28,10 +28,10 @@
 
 ## Main uses
 
-- Used by hand, as described above.
+- Goes into: [Laboratory supply](../electronics/lab_supply.md), [Computer supply](../electronics/computer_supply.md), [Electronics workbench](../electronics/electronics_workbench.md)
 
 ## Related
 
-[Laminated core](../materials/laminated_core.md), [Transformer winding](../materials/transformer_coil.md), [Terminal block](../materials/terminal_block.md)
+[Laminated core](../materials/laminated_core.md), [Transformer winding](../materials/transformer_coil.md), [Terminal block](../materials/terminal_block.md), [Laboratory supply](../electronics/lab_supply.md), [Computer supply](../electronics/computer_supply.md), [Electronics workbench](../electronics/electronics_workbench.md)
 
 [All electrical](README.md)

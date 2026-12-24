@@ -18,7 +18,7 @@ For terminals. Every switch box is closed with it.
 
 ## Main uses
 
-- Tool for making: [Switch box](../materials/electrical_enclosure.md), [Test meter](../tools/multimeter.md), [Sealed cell](../electrical/battery_cell.md), [Hand generator](../electrical/hand_generator.md), [Bench motor](../electrical/bench_motor.md), [Buzzer](../electrical/buzzer.md), [Solenoid](../electrical/solenoid.md), [Bench transformer](../electrical/bench_transformer.md), [Relay](../electrical/relay.md), [Industrial relay](../electrical/industrial_relay.md), [Relay for 230 V](../electrical/mains_relay.md), [Latching relay](../electrical/latching_relay.md), [Time relay](../electrical/time_relay.md), [Small contactor](../electrical/small_contactor.md) and 35 more
+- Tool for making: [Switch box](../materials/electrical_enclosure.md), [Test meter](../tools/multimeter.md), [Sealed cell](../electrical/battery_cell.md), [Hand generator](../electrical/hand_generator.md), [Bench motor](../electrical/bench_motor.md), [Buzzer](../electrical/buzzer.md), [Solenoid](../electrical/solenoid.md), [Bench transformer](../electrical/bench_transformer.md), [Relay](../electrical/relay.md), [Industrial relay](../electrical/industrial_relay.md), [Relay for 230 V](../electrical/mains_relay.md), [Latching relay](../electrical/latching_relay.md), [Time relay](../electrical/time_relay.md), [Small contactor](../electrical/small_contactor.md) and 36 more
 
 ## Related
 

@@ -199,3 +199,63 @@
 | [Overhead line](overhead_line.md) | 24 | Three bare wires between poles, for 3300 V. 24 m between line poles, 40 m between towers. |
 | [Armoured cable](armoured_cable.md) | 24 | Lead sheath and steel tape: lies in the ground between two cable pits, up to 24 m and 3300 V. |
 
+## Era IV, Electronic and Digital Age
+
+| Item | Stage | What for |
+|---|---|---|
+| [Washed quartz](washed_quartz.md) | 29 | Silica sand without its dirt. A clear grain of it can also keep time. |
+| [Quartz powder](quartz_powder.md) | 29 | Ground as fine as flour, so that it reacts. The start of silicon and of clear glass. |
+| [Quartz crucible](quartz_crucible.md) | 29 | Holds molten silicon without soiling it. Good for one crystal. |
+| [Industrial silicon](industrial_silicon.md) | 29 | Grey lumps, 98 parts in a hundred silicon. Far too dirty to switch anything. |
+| [Refined silicon](refined_silicon.md) | 29 | Melted once more with limestone, which takes the dirt along. |
+| [Electronic silicon](electronic_silicon.md) | 29 | Less than one foreign atom in a million. |
+| [Silicon crystal](silicon_crystal.md) | 29 | One single crystal as thick as an arm. |
+| [Raw wafer](raw_wafer.md) | 29 | A slice of the crystal, still rough from the saw. |
+| [Polished wafer](polished_wafer.md) | 29 | Smooth to less than a hair's breadth. |
+| [Donor material](donor_material.md) | 29 | Gives silicon spare electrons: N-type. |
+| [Acceptor material](acceptor_material.md) | 29 | Takes electrons out of silicon and leaves holes: P-type. |
+| [Junction wafer](junction_wafer.md) | 29 | P-type on N-type, the whole slice. Every piece of it is a diode. |
+| [Transistor wafer](transistor_wafer.md) | 29 | Three layers, two junctions: hundreds of transistors side by side. |
+| [Oxidised wafer](oxidised_wafer.md) | 33 | A polished wafer under a skin of glass. |
+| [Patterned wafer, logic](patterned_logic_wafer.md) | 33 | The glass is open where gates are to be. |
+| [Patterned wafer, memory](patterned_memory_wafer.md) | 34 | The glass is open in rows and columns, one place for each bit. |
+| [Patterned wafer, processor](patterned_processor_wafer.md) | 34 | The finest pattern of all: registers, arithmetic and control on one die. |
+| [Logic wafer](logic_wafer.md) | 33 | Gates that are not yet told apart from each other. The wiring on top makes the chip. |
+| [Memory wafer](memory_wafer.md) | 34 | Thousands of cells that each remember one bit. |
+| [Processor wafer](processor_wafer.md) | 34 | A few dozen processors on one slice. |
+| [Junction die](junction_die.md) | 29 | One diode without its legs. |
+| [Transistor die](transistor_die.md) | 29 | One transistor without its legs. |
+| [Logic die](logic_die.md) | 33 | 32 gates on a square as wide as a match. |
+| [Memory die](memory_die.md) | 34 | 4096 bits on a piece of silicon as big as a grain of rice. |
+| [Processor die](processor_die.md) | 34 | A whole E8 processor. |
+| [Mounted logic die](mounted_logic_die.md) | 33 | Sewn to its frame. It wants a package around it. |
+| [Mounted memory die](mounted_memory_die.md) | 34 | Sewn to its frame. It wants a package around it. |
+| [Mounted processor die](mounted_processor_die.md) | 34 | Sewn to its frame. It wants a ceramic package: it gets warm. |
+| [Clear glass](electronic_glass.md) | 29 | Quartz glass for housings, masks and screens. Nothing in it conducts. |
+| [Moulding resin](moulding_resin.md) | 29 | Black, hard and dense once it has set. |
+| [Bonding wire](bonding_wire.md) | 29 | Thinner than a hair. Leads from a die to its legs. |
+| [Lead frame](lead_frame.md) | 29 | Legs of thin copper, still joined, that a die is set on. |
+| [Component leads](component_lead.md) | 29 | Tinned wire legs that solder takes to at once. |
+| [Cooling plate](heat_plate.md) | 29 | Copper that carries the heat of a transistor away. |
+| [Chip package](ic_package.md) | 33 | Two halves of resin and a row of legs on each side. |
+| [Ceramic chip package](ceramic_package.md) | 34 | Porcelain with a metal lid, for dies that get warm. |
+| [Chip socket](ic_socket.md) | 34 | Springs that hold the legs of a chip, so that it can be changed. |
+| [Ferrite core](ferrite_core.md) | 30 | Fired iron powder: leads magnetism, but no current. |
+| [Resistor paste](resistor_paste.md) | 30 | Coal dust in varnish. How much coal decides how many ohms. |
+| [Ceramic plate](ceramic_substrate.md) | 30 | Thin white tiles that small circuits are built on. |
+| [Tin foil](tin_foil.md) | 30 | Rolled so thin that it winds up into a capacitor. |
+| [Glass fibre](glass_fibre.md) | 33 | Threads of glass, woven to a cloth. |
+| [Fibreglass board](fibreglass_board.md) | 33 | Glass cloth in resin: stiff, and it does not burn. |
+| [Copper foil](copper_foil.md) | 33 | A tenth of a millimetre. |
+| [Copper-clad board](copper_clad_board.md) | 33 | Copper all over. What is not to be a track is taken away later. |
+| [Track ink](etch_resist.md) | 33 | Covers the copper that has to stay. |
+| [Green coat](solder_mask.md) | 33 | Keeps solder on the pads and damp off the tracks. |
+| [Solder paste](solder_paste.md) | 33 | Solder powder in flux, for the oven. |
+| [Solder wire](solder_wire.md) | 31 | Tin and lead with a core of flux. |
+| [Flux](flux.md) | 31 | Takes the skin off old metal, so that solder wets it. |
+| [Photo lacquer](photo_lacquer.md) | 33 | Hardens where light falls on it. |
+| [Small breadboard](breadboard_small.md) | 30 | 20 columns without rails: room for one or two chips. |
+| [Breadboard](breadboard.md) | 30 | 40 columns and two pairs of rails. |
+| [Large breadboard](breadboard_large.md) | 31 | 63 columns: a counter with its display. |
+| [Laboratory breadboard](breadboard_lab.md) | 31 | 110 columns. Its rails are cut in the middle, for two supplies. |
+

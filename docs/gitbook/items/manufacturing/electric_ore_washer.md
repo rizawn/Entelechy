@@ -44,6 +44,7 @@ Water carries the stone away and leaves the heavy ore. Uses four litres a run. W
 
 - 3 [Crushed iron ore](../materials/crushed_iron_ore.md) → 2 [Iron concentrate](../materials/iron_concentrate.md), 1 [Gravel](../materials/gravel.md) (4 litres of water a run, 10.0 N·m, 7.5 runs a minute at 60 rpm)
 - 3 [Crushed copper ore](../materials/crushed_copper_ore.md) → 2 [Copper concentrate](../materials/copper_concentrate.md), 1 [Gravel](../materials/gravel.md) (4 litres of water a run, 10.0 N·m, 7.5 runs a minute at 60 rpm)
+- 3 [Silica sand](../resources/silica_sand.md) → 2 [Washed quartz](../materials/washed_quartz.md) (4 litres of water a run, 5.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 

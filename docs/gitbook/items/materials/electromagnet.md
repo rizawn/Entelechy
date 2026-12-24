@@ -19,10 +19,10 @@ A coil on a core. Pulls as long as current flows.
 
 ## Main uses
 
-- Goes into: [Buzzer](../electrical/buzzer.md), [Solenoid](../electrical/solenoid.md), [Relay](../electrical/relay.md), [Industrial relay](../electrical/industrial_relay.md), [Relay for 230 V](../electrical/mains_relay.md), [Latching relay](../electrical/latching_relay.md), [Small contactor](../electrical/small_contactor.md), [Panel breaker 10 A](../electrical/panel_breaker.md), [Two-pole breaker](../electrical/line_breaker.md), [Three-pole breaker](../electrical/motor_breaker.md), [Main breaker](../electrical/main_breaker.md), [Energy meter](../electrical/energy_meter.md)
+- Goes into: [Buzzer](../electrical/buzzer.md), [Solenoid](../electrical/solenoid.md), [Relay](../electrical/relay.md), [Industrial relay](../electrical/industrial_relay.md), [Relay for 230 V](../electrical/mains_relay.md), [Latching relay](../electrical/latching_relay.md), [Small contactor](../electrical/small_contactor.md), [Panel breaker 10 A](../electrical/panel_breaker.md), [Two-pole breaker](../electrical/line_breaker.md), [Three-pole breaker](../electrical/motor_breaker.md), [Main breaker](../electrical/main_breaker.md), [Energy meter](../electrical/energy_meter.md), [Signal relay 12 V](../components/signal_relay.md), [Oscilloscope](../electronics/oscilloscope.md) and 1 more
 
 ## Related
 
-[Magnet wire](../materials/magnet_wire.md), [Magnetic core](../materials/magnet_core.md), [Insulating paper](../materials/insulating_paper.md), [Buzzer](../electrical/buzzer.md), [Solenoid](../electrical/solenoid.md), [Relay](../electrical/relay.md), [Industrial relay](../electrical/industrial_relay.md), [Relay for 230 V](../electrical/mains_relay.md), [Latching relay](../electrical/latching_relay.md), [Small contactor](../electrical/small_contactor.md) and 5 more
+[Magnet wire](../materials/magnet_wire.md), [Magnetic core](../materials/magnet_core.md), [Insulating paper](../materials/insulating_paper.md), [Buzzer](../electrical/buzzer.md), [Solenoid](../electrical/solenoid.md), [Relay](../electrical/relay.md), [Industrial relay](../electrical/industrial_relay.md), [Relay for 230 V](../electrical/mains_relay.md), [Latching relay](../electrical/latching_relay.md), [Small contactor](../electrical/small_contactor.md) and 8 more
 
 [All materials and parts](README.md)

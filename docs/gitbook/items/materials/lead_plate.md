@@ -19,10 +19,10 @@ For sealed battery cells and cable sheaths.
 
 ## Main uses
 
-- Goes into: [Armoured cable](../materials/armoured_cable.md), [Sealed cell](../electrical/battery_cell.md)
+- Goes into: [Armoured cable](../materials/armoured_cable.md), [Sealed cell](../electrical/battery_cell.md), [Photoresistor](../components/photoresistor.md)
 
 ## Related
 
-[Lead ingot](../materials/lead_ingot.md), [Armoured cable](../materials/armoured_cable.md), [Sealed cell](../electrical/battery_cell.md)
+[Lead ingot](../materials/lead_ingot.md), [Armoured cable](../materials/armoured_cable.md), [Sealed cell](../electrical/battery_cell.md), [Photoresistor](../components/photoresistor.md)
 
 [All materials and parts](README.md)

@@ -19,10 +19,10 @@ Stacked electrical sheet for everything that works on alternating current.
 
 ## Main uses
 
-- Goes into: [Cage rotor](../materials/cage_rotor.md), [Wound stator](../materials/wound_stator.md), [Three-phase stator](../materials/three_phase_stator.md), [Choke](../electrical/inductor.md), [Bench transformer](../electrical/bench_transformer.md), [Control transformer](../electrical/control_transformer.md), [Lighting transformer](../electrical/lighting_transformer.md), [Step-up transformer](../electrical/step_up_transformer.md), [Step-down transformer](../electrical/step_down_transformer.md), [Pole transformer](../electrical/pole_transformer.md)
+- Goes into: [Cage rotor](../materials/cage_rotor.md), [Wound stator](../materials/wound_stator.md), [Three-phase stator](../materials/three_phase_stator.md), [Choke](../electrical/inductor.md), [Bench transformer](../electrical/bench_transformer.md), [Control transformer](../electrical/control_transformer.md), [Lighting transformer](../electrical/lighting_transformer.md), [Step-up transformer](../electrical/step_up_transformer.md), [Step-down transformer](../electrical/step_down_transformer.md), [Pole transformer](../electrical/pole_transformer.md), [Board transformer](../components/board_transformer.md)
 
 ## Related
 
-[Electrical sheet](../materials/electrical_sheet.md), [Rivets](../materials/rivet.md), [Cage rotor](../materials/cage_rotor.md), [Wound stator](../materials/wound_stator.md), [Three-phase stator](../materials/three_phase_stator.md), [Choke](../electrical/inductor.md), [Bench transformer](../electrical/bench_transformer.md), [Control transformer](../electrical/control_transformer.md), [Lighting transformer](../electrical/lighting_transformer.md), [Step-up transformer](../electrical/step_up_transformer.md) and 2 more
+[Electrical sheet](../materials/electrical_sheet.md), [Rivets](../materials/rivet.md), [Cage rotor](../materials/cage_rotor.md), [Wound stator](../materials/wound_stator.md), [Three-phase stator](../materials/three_phase_stator.md), [Choke](../electrical/inductor.md), [Bench transformer](../electrical/bench_transformer.md), [Control transformer](../electrical/control_transformer.md), [Lighting transformer](../electrical/lighting_transformer.md), [Step-up transformer](../electrical/step_up_transformer.md) and 3 more
 
 [All materials and parts](README.md)

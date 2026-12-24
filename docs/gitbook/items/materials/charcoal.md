@@ -18,11 +18,11 @@ Wood with the water driven out. Burns hotter than it.
 
 ## Main uses
 
-- Goes into: [Brushes](../materials/brush_assembly.md), [Lamp bulb](../materials/lamp_bulb.md)
+- Goes into: [Brushes](../materials/brush_assembly.md), [Lamp bulb](../materials/lamp_bulb.md), [Resistor paste](../materials/resistor_paste.md)
 - Fuel: 360 kJ a piece
 
 ## Related
 
-[Wood](../resources/wood.md), [Brushes](../materials/brush_assembly.md), [Lamp bulb](../materials/lamp_bulb.md)
+[Wood](../resources/wood.md), [Brushes](../materials/brush_assembly.md), [Lamp bulb](../materials/lamp_bulb.md), [Resistor paste](../materials/resistor_paste.md)
 
 [All materials and parts](README.md)

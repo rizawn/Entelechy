@@ -18,7 +18,7 @@ Fits every flange, valve and pipe.
 
 ## Main uses
 
-- Tool for making: [Turbine rotor](../materials/turbine_rotor.md), [Isolation valve](../thermal/isolation_valve.md), [Industrial pump](../fluids/industrial_pump.md), [Steam pump](../fluids/steam_pump.md), [Steam turbine](../power/steam_turbine.md), [Solenoid valve](../electrical/solenoid_valve.md), [Magnetic steam valve](../electrical/steam_solenoid_valve.md), [Forced cooler](../electrical/cooling_tower.md), [Electric pump](../electrical/electric_pump.md), [Industrial electric pump](../electrical/electric_industrial_pump.md), [High-capacity pump](../electrical/high_capacity_pump.md), [Traction substation](../railway/traction_substation.md), [Electric locomotive](../railway/electric_locomotive.md)
+- Tool for making: [Turbine rotor](../materials/turbine_rotor.md), [Isolation valve](../thermal/isolation_valve.md), [Industrial pump](../fluids/industrial_pump.md), [Steam pump](../fluids/steam_pump.md), [Steam turbine](../power/steam_turbine.md), [Solenoid valve](../electrical/solenoid_valve.md), [Magnetic steam valve](../electrical/steam_solenoid_valve.md), [Forced cooler](../electrical/cooling_tower.md), [Electric pump](../electrical/electric_pump.md), [Industrial electric pump](../electrical/electric_industrial_pump.md), [High-capacity pump](../electrical/high_capacity_pump.md), [Traction substation](../railway/traction_substation.md), [Electric locomotive](../railway/electric_locomotive.md), [Electronics assembler](../manufacturing/electronics_assembler.md) and 1 more
 
 ## Related
 

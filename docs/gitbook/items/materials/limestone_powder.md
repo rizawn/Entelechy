@@ -18,10 +18,10 @@ Ground fine. Thickens grease and goes into the raw mix.
 
 ## Main uses
 
-- Goes into: [Grease](../materials/lubricant.md)
+- Goes into: [Grease](../materials/lubricant.md), [Refined silicon](../materials/refined_silicon.md), [Donor material](../materials/donor_material.md), [Moulding resin](../materials/moulding_resin.md)
 
 ## Related
 
-[Crushed limestone](../materials/crushed_limestone.md), [Grease](../materials/lubricant.md)
+[Crushed limestone](../materials/crushed_limestone.md), [Grease](../materials/lubricant.md), [Refined silicon](../materials/refined_silicon.md), [Donor material](../materials/donor_material.md), [Moulding resin](../materials/moulding_resin.md)
 
 [All materials and parts](README.md)

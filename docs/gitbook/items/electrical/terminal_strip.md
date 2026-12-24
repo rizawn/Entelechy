@@ -25,10 +25,10 @@ Four posts to join wires on.
 
 ## Main uses
 
-- Goes into: [Control cabinet](../electrical/control_cabinet.md)
+- Goes into: [Control cabinet](../electrical/control_cabinet.md), [Electronics housing](../electronics/electronics_housing.md)
 
 ## Related
 
-[Terminal block](../materials/terminal_block.md), [Copper wire](../materials/copper_wire.md), [Control cabinet](../electrical/control_cabinet.md)
+[Terminal block](../materials/terminal_block.md), [Copper wire](../materials/copper_wire.md), [Control cabinet](../electrical/control_cabinet.md), [Electronics housing](../electronics/electronics_housing.md)
 
 [All electrical](README.md)

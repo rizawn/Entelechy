@@ -28,10 +28,10 @@
 
 ## Main uses
 
-- Goes into: [Time relay](../electrical/time_relay.md), [Contactor for 24 V](../electrical/control_contactor.md)
+- Goes into: [Time relay](../electrical/time_relay.md), [Contactor for 24 V](../electrical/control_contactor.md), [Relay module](../components/relay_board.md), [Electronics assembler](../manufacturing/electronics_assembler.md)
 
 ## Related
 
-[Electromagnet](../materials/electromagnet.md), [Contact set](../materials/contact_tip.md), [Terminal block](../materials/terminal_block.md), [Time relay](../electrical/time_relay.md), [Contactor for 24 V](../electrical/control_contactor.md)
+[Electromagnet](../materials/electromagnet.md), [Contact set](../materials/contact_tip.md), [Terminal block](../materials/terminal_block.md), [Time relay](../electrical/time_relay.md), [Contactor for 24 V](../electrical/control_contactor.md), [Relay module](../components/relay_board.md), [Electronics assembler](../manufacturing/electronics_assembler.md)
 
 [All electrical](README.md)

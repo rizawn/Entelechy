@@ -25,10 +25,10 @@ Closed while it is pressed.
 
 ## Main uses
 
-- Goes into: [Push buttons](../electrical/push_button_station.md)
+- Goes into: [Push buttons](../electrical/push_button_station.md), [Pulse button](../components/pulse_button.md), [Monitoring station](../electronics/monitoring_station.md)
 
 ## Related
 
-[Contact set](../materials/contact_tip.md), [Spring](../materials/steel_spring.md), [Rubber sheet](../materials/rubber_sheet.md), [Push buttons](../electrical/push_button_station.md)
+[Contact set](../materials/contact_tip.md), [Spring](../materials/steel_spring.md), [Rubber sheet](../materials/rubber_sheet.md), [Push buttons](../electrical/push_button_station.md), [Pulse button](../components/pulse_button.md), [Monitoring station](../electronics/monitoring_station.md)
 
 [All electrical](README.md)

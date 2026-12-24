@@ -19,10 +19,10 @@ Melts faster than whole rock. Washing takes the stone out.
 
 ## Main uses
 
-- Goes into: [Iron concentrate](../materials/iron_concentrate.md), [Cast iron](../materials/cast_iron.md)
+- Goes into: [Iron concentrate](../materials/iron_concentrate.md), [Cast iron](../materials/cast_iron.md), [Ferrite core](../materials/ferrite_core.md), [Thermistor](../components/thermistor.md)
 
 ## Related
 
-[Iron ore](../resources/iron_ore.md), [Iron concentrate](../materials/iron_concentrate.md), [Cast iron](../materials/cast_iron.md)
+[Iron ore](../resources/iron_ore.md), [Iron concentrate](../materials/iron_concentrate.md), [Cast iron](../materials/cast_iron.md), [Ferrite core](../materials/ferrite_core.md), [Thermistor](../components/thermistor.md)
 
 [All materials and parts](README.md)

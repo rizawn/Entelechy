@@ -18,10 +18,10 @@ Rolled thick, for boilers and beds.
 
 ## Main uses
 
-- Goes into: [Wrench](../tools/wrench.md), [Steel shovel](../tools/steel_shovel.md), [Steel hoe](../tools/steel_hoe.md), [Steel axe](../tools/steel_axe.md), [Construction pickaxe](../tools/construction_pickaxe.md), [Carpenter's saw](../tools/carpenter_saw.md), [Connecting rod](../materials/connecting_rod.md), [Cutting tool](../materials/cutting_tool.md), [Industrial furnace](../thermal/industrial_furnace.md), [Industrial boiler](../thermal/industrial_boiler.md), [Steam accumulator](../thermal/steam_accumulator.md), [Heat exchanger](../thermal/heat_exchanger.md), [Industrial tank](../fluids/industrial_tank.md), [Industrial clutch](../power/industrial_clutch.md) and 18 more
+- Goes into: [Wrench](../tools/wrench.md), [Steel shovel](../tools/steel_shovel.md), [Steel hoe](../tools/steel_hoe.md), [Steel axe](../tools/steel_axe.md), [Construction pickaxe](../tools/construction_pickaxe.md), [Carpenter's saw](../tools/carpenter_saw.md), [Connecting rod](../materials/connecting_rod.md), [Cutting tool](../materials/cutting_tool.md), [Industrial furnace](../thermal/industrial_furnace.md), [Industrial boiler](../thermal/industrial_boiler.md), [Steam accumulator](../thermal/steam_accumulator.md), [Heat exchanger](../thermal/heat_exchanger.md), [Industrial tank](../fluids/industrial_tank.md), [Industrial clutch](../power/industrial_clutch.md) and 21 more
 
 ## Related
 
-[Steel ingot](../materials/steel_ingot.md), [Wrench](../tools/wrench.md), [Steel shovel](../tools/steel_shovel.md), [Steel hoe](../tools/steel_hoe.md), [Steel axe](../tools/steel_axe.md), [Construction pickaxe](../tools/construction_pickaxe.md), [Carpenter's saw](../tools/carpenter_saw.md), [Connecting rod](../materials/connecting_rod.md), [Cutting tool](../materials/cutting_tool.md), [Industrial furnace](../thermal/industrial_furnace.md) and 23 more
+[Steel ingot](../materials/steel_ingot.md), [Wrench](../tools/wrench.md), [Steel shovel](../tools/steel_shovel.md), [Steel hoe](../tools/steel_hoe.md), [Steel axe](../tools/steel_axe.md), [Construction pickaxe](../tools/construction_pickaxe.md), [Carpenter's saw](../tools/carpenter_saw.md), [Connecting rod](../materials/connecting_rod.md), [Cutting tool](../materials/cutting_tool.md), [Industrial furnace](../thermal/industrial_furnace.md) and 26 more
 
 [All materials and parts](README.md)

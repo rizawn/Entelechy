@@ -292,3 +292,88 @@ One station, one line, and trains that bring what it feeds.
 
 Opens: River turbine, Turbo alternator, Rail, Rail curve, Rail switch, right, Buffer stop, Railway platform, Rail signal, Railway mast, Rail switch, left, Rail feeder, Traction substation, Contact wire, Railway feeder cable, Railway insulator, Wheelset, Coupler, Traction motor, Current collector, Drum controller, Ore wagon, Electric locomotive
 
+## Stage 29: Semiconductors (Era IV, Electronic and Digital Age)
+
+Sand holds a crystal that conducts only when it is told to.
+
+- Goal: Wash and grind 12 quartz powder
+- Goal: Melt 6 industrial silicon
+- Goal: Saw 8 wafers from a silicon crystal
+- Goal: Make 4 rectifier diodes
+- Goal: Make 4 NPN transistors
+
+Opens: Washed quartz, Quartz powder, Quartz crucible, Industrial silicon, Refined silicon, Electronic silicon, Silicon crystal, Raw wafer, Polished wafer, Donor material, Acceptor material, Junction wafer, Transistor wafer, Junction die, Transistor die, Clear glass, Moulding resin, Bonding wire, Lead frame, Component leads, Cooling plate, Silicon furnace, Crystal grower, Wafer saw, Wafer polisher, Process chamber, Die saw, Packaging press, Signal diode, Rectifier diode, Power diode, Zener diode, Light-emitting diode, Photodiode, NPN transistor, PNP transistor, Power transistor, N-channel MOSFET, P-channel MOSFET, Power MOSFET
+
+## Stage 30: Analog electronics (Era IV, Electronic and Digital Age)
+
+A signal is a voltage that means something. Learn to hold it, to make it bigger and to turn it into a number.
+
+- Goal: Build an electronics workbench
+- Goal: Light a light-emitting diode on a breadboard
+- Goal: Make steady direct current out of the transformer of the bench
+- Goal: Make the signal of the generator three times as big
+- Goal: Turn a voltage that changes into a number with a converter chip
+
+Opens: Electronics workbench, Tweezers, Flush cutter, Precision screwdriver, Small breadboard, Breadboard, Jumper wire, Laboratory supply, Digital multimeter, Oscilloscope, Function generator, Ferrite core, Resistor paste, Ceramic plate, Tin foil, Sensor cable, Electronics assembler, Carbon resistor, Precision resistor, Power resistor, Variable resistor, Potentiometer 10 kilohm, Thermistor, Photoresistor, Ceramic capacitor, Film capacitor, Electrolytic capacitor, Reservoir capacitor, Signal inductor, Power inductor, Board transformer, Voltage regulator, Operational amplifier, Signal relay 12 V, Converter chip, analog to digital, Converter chip, digital to analog, Timer chip, Crystal clock, Adjustable clock, Temperature sensor, Light sensor, Level sensor, Pressure sensor, Speed sensor, Position sensor, Proximity sensor, Current sensor, Voltage sensor, Flow sensor
+
+## Stage 31: The laboratory (Era IV, Electronic and Digital Age)
+
+A prototype is allowed to be wrong. That is what it is for.
+
+- Goal: Let a switch work a lamp through a transistor
+- Goal: Build a circuit that swings by itself
+- Goal: Find what the bench complains about and mend it
+- Goal: Keep a circuit in your library
+
+Opens: Large breadboard, Laboratory breadboard, Frequency counter, Component tester, Logic probe, Inspection lens, Desoldering pump, Solder wire, Flux, Fine soldering iron, Switch row, Lamp row
+
+## Stage 32: Digital logic (Era IV, Electronic and Digital Age)
+
+High or low, nothing between. From there on it is only counting.
+
+- Goal: Build a NOT from transistors
+- Goal: Build a half adder
+- Goal: Build a full adder
+- Goal: Add two numbers of four bits
+- Goal: Keep four bits in a register
+- Goal: Count to nine and show it
+- Goal: Make a chip of your own out of a circuit that works
+
+Opens: Inverter chip, Schmitt inverter chip, AND chip, OR chip, NAND chip, NOR chip, XOR chip, XNOR chip, Three-state buffer chip, Selector chip, Decoder chip, Encoder chip, Display decoder chip, Adder chip, Comparator chip, Latch chip, D flip-flop chip, JK flip-flop chip, Register chip, 4 bits, Register chip, 8 bits, Counter chip, Decade counter chip, Shift register chip, Clock distributor chip, Bus chip, Pulse button, Seven-segment display, Two-figure display, Character display, Logic analyzer
+
+## Stage 33: Boards and chips (Era IV, Electronic and Digital Age)
+
+What works once on the bench can be made a thousand times without a wire.
+
+- Goal: Press 4 copper-clad boards
+- Goal: Release a circuit board of your own for making
+- Goal: Make a board after your design
+- Goal: Let a board work in a housing
+- Goal: Pack 4 logic chips by machine
+
+Opens: Glass fibre, Fibreglass board, Copper foil, Copper-clad board, Track ink, Green coat, Solder paste, Hand drill, Laminator, Board printer, Board drill, Board finisher, Component placer, Soldering oven, Board tester, Electronics housing, Photo lacquer, Circuit mask, Oxidised wafer, Patterned wafer, logic, Logic wafer, Logic die, Mounted logic die, Chip package, Wafer furnace, Pattern projector, Die bonder, Wafer tester, Arithmetic chip, Memory chip, 16 by 4, Driver, four ways, Motor bridge, Relay module
+
+## Stage 34: The computer (Era IV, Electronic and Digital Age)
+
+A machine that does whatever is written down, one step after the other.
+
+- Goal: Build an arithmetic unit that adds and subtracts
+- Goal: Write a number into a memory chip and read it again
+- Goal: Make a processor
+- Goal: Fit a computer with processor and memories and switch it on
+- Goal: Let a program write 10 signs on its screen
+
+Opens: Ceramic chip package, Chip socket, Patterned wafer, memory, Memory wafer, Memory die, Mounted memory die, Patterned wafer, processor, Processor wafer, Processor die, Mounted processor die, Data memory chip, Program memory chip, Processor E8, Motherboard, Computer supply, Computer case, Keyboard, Picture tube, Computer
+
+## Stage 35: Control everywhere (Era IV, Electronic and Digital Age)
+
+A thinking part costs less than a relay now. Put one into every machine.
+
+- Goal: Let a controller read a sensor
+- Goal: Let controllers switch contacts 10 times
+- Goal: Let a controller start and stop a pump by the level of a tank
+- Goal: Send 20 bytes over data cables
+- Goal: Show 3 measurements at a monitoring station
+
+Opens: Microcontroller, Serial interface, Data cable, Data hub, Sensor controller, Pump controller, Industrial controller, Motor drive, Monitoring station
+

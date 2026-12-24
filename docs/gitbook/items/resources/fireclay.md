@@ -21,10 +21,10 @@ Clay that stays firm where others melt. Lines big furnaces.
 
 ## Main uses
 
-- Goes into: [Furnace lining](../materials/furnace_lining.md), [Refractory brick](../materials/refractory_brick.md), [Porcelain insulator](../materials/porcelain.md)
+- Goes into: [Furnace lining](../materials/furnace_lining.md), [Refractory brick](../materials/refractory_brick.md), [Porcelain insulator](../materials/porcelain.md), [Quartz crucible](../materials/quartz_crucible.md)
 
 ## Related
 
-[Furnace lining](../materials/furnace_lining.md), [Refractory brick](../materials/refractory_brick.md), [Porcelain insulator](../materials/porcelain.md)
+[Furnace lining](../materials/furnace_lining.md), [Refractory brick](../materials/refractory_brick.md), [Porcelain insulator](../materials/porcelain.md), [Quartz crucible](../materials/quartz_crucible.md)
 
 [All resources](README.md)

@@ -19,10 +19,10 @@ Keeps current where it belongs.
 
 ## Main uses
 
-- Goes into: [Commutator](../materials/commutator.md), [Terminal block](../materials/terminal_block.md), [Small power pole](../power/power_pole.md), [Manual switch](../power/dc_switch.md), [Pilot fuse](../power/fuse_module.md), [Workshop lamp](../power/electric_lamp.md), [Spirit level](../tools/spirit_level.md), [Utility pole](../power/utility_pole.md), [Disconnect switch](../power/disconnect_switch.md), [Heating wire](../materials/heating_wire.md), [Slip rings](../materials/slip_rings.md), [Resistor 10 ohm](../electrical/resistor_small.md), [Resistor 100 ohm](../electrical/resistor_large.md), [Toggle switch](../electrical/toggle_switch.md) and 3 more
+- Goes into: [Commutator](../materials/commutator.md), [Terminal block](../materials/terminal_block.md), [Small power pole](../power/power_pole.md), [Manual switch](../power/dc_switch.md), [Pilot fuse](../power/fuse_module.md), [Workshop lamp](../power/electric_lamp.md), [Spirit level](../tools/spirit_level.md), [Utility pole](../power/utility_pole.md), [Disconnect switch](../power/disconnect_switch.md), [Heating wire](../materials/heating_wire.md), [Slip rings](../materials/slip_rings.md), [Resistor 10 ohm](../electrical/resistor_small.md), [Resistor 100 ohm](../electrical/resistor_large.md), [Toggle switch](../electrical/toggle_switch.md) and 6 more
 
 ## Related
 
-[Clay](../resources/clay.md), [Sand](../resources/sand.md), [Silica sand](../resources/silica_sand.md), [Commutator](../materials/commutator.md), [Terminal block](../materials/terminal_block.md), [Small power pole](../power/power_pole.md), [Manual switch](../power/dc_switch.md), [Pilot fuse](../power/fuse_module.md), [Workshop lamp](../power/electric_lamp.md), [Spirit level](../tools/spirit_level.md) and 10 more
+[Clay](../resources/clay.md), [Sand](../resources/sand.md), [Silica sand](../resources/silica_sand.md), [Commutator](../materials/commutator.md), [Terminal block](../materials/terminal_block.md), [Small power pole](../power/power_pole.md), [Manual switch](../power/dc_switch.md), [Pilot fuse](../power/fuse_module.md), [Workshop lamp](../power/electric_lamp.md), [Spirit level](../tools/spirit_level.md) and 13 more
 
 [All materials and parts](README.md)

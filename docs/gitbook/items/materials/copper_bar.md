@@ -19,10 +19,10 @@ For busbars and heavy contacts.
 
 ## Main uses
 
-- Goes into: [Contact set](../materials/contact_tip.md), [Cage rotor](../materials/cage_rotor.md), [Transformer winding](../materials/transformer_coil.md), [Feeder cable](../materials/feeder_cable.md), [Soldering iron](../tools/soldering_iron.md), [Small contactor](../electrical/small_contactor.md), [Battery bank](../electrical/battery_bank.md), [Battery rack](../electrical/battery_rack.md), [Busbar](../electrical/busbar.md), [Earth rod](../electrical/grounding_rod.md), [Step-down transformer](../electrical/step_down_transformer.md), [Two-pole switch](../electrical/knife_switch.md), [Three-pole isolator](../electrical/isolator.md), [Main breaker](../electrical/main_breaker.md) and 8 more
+- Goes into: [Contact set](../materials/contact_tip.md), [Cage rotor](../materials/cage_rotor.md), [Transformer winding](../materials/transformer_coil.md), [Feeder cable](../materials/feeder_cable.md), [Soldering iron](../tools/soldering_iron.md), [Small contactor](../electrical/small_contactor.md), [Battery bank](../electrical/battery_bank.md), [Battery rack](../electrical/battery_rack.md), [Busbar](../electrical/busbar.md), [Earth rod](../electrical/grounding_rod.md), [Step-down transformer](../electrical/step_down_transformer.md), [Two-pole switch](../electrical/knife_switch.md), [Three-pole isolator](../electrical/isolator.md), [Main breaker](../electrical/main_breaker.md) and 10 more
 
 ## Related
 
-[Refined copper](../materials/refined_copper.md), [Contact set](../materials/contact_tip.md), [Cage rotor](../materials/cage_rotor.md), [Transformer winding](../materials/transformer_coil.md), [Feeder cable](../materials/feeder_cable.md), [Soldering iron](../tools/soldering_iron.md), [Small contactor](../electrical/small_contactor.md), [Battery bank](../electrical/battery_bank.md), [Battery rack](../electrical/battery_rack.md), [Busbar](../electrical/busbar.md) and 13 more
+[Refined copper](../materials/refined_copper.md), [Contact set](../materials/contact_tip.md), [Cage rotor](../materials/cage_rotor.md), [Transformer winding](../materials/transformer_coil.md), [Feeder cable](../materials/feeder_cable.md), [Soldering iron](../tools/soldering_iron.md), [Small contactor](../electrical/small_contactor.md), [Battery bank](../electrical/battery_bank.md), [Battery rack](../electrical/battery_rack.md), [Busbar](../electrical/busbar.md) and 15 more
 
 [All materials and parts](README.md)

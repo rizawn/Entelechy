@@ -18,10 +18,10 @@ Grains of native copper, soft enough to hammer cold.
 
 ## Main uses
 
-- Goes into: [Copper plate](../materials/copper_plate.md)
+- Goes into: [Copper plate](../materials/copper_plate.md), [Green coat](../materials/solder_mask.md)
 
 ## Related
 
-[Crushed ore](../materials/crushed_ore.md), [Copper plate](../materials/copper_plate.md)
+[Crushed ore](../materials/crushed_ore.md), [Copper plate](../materials/copper_plate.md), [Green coat](../materials/solder_mask.md)
 
 [All materials and parts](README.md)

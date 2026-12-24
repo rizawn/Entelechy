@@ -19,10 +19,10 @@ Copper wire in varnish instead of rubber: twice the turns in the same room.
 
 ## Main uses
 
-- Goes into: [Electromagnet](../materials/electromagnet.md), [Wound stator](../materials/wound_stator.md), [Three-phase stator](../materials/three_phase_stator.md), [Transformer winding](../materials/transformer_coil.md), [Meter movement](../materials/meter_movement.md), [Choke](../electrical/inductor.md), [Relay for 230 V](../electrical/mains_relay.md), [Traction motor](../materials/traction_motor.md)
+- Goes into: [Electromagnet](../materials/electromagnet.md), [Wound stator](../materials/wound_stator.md), [Three-phase stator](../materials/three_phase_stator.md), [Transformer winding](../materials/transformer_coil.md), [Meter movement](../materials/meter_movement.md), [Choke](../electrical/inductor.md), [Relay for 230 V](../electrical/mains_relay.md), [Traction motor](../materials/traction_motor.md), [Signal inductor](../components/signal_inductor.md), [Power inductor](../components/power_inductor.md), [Board transformer](../components/board_transformer.md), [Current sensor](../electronics/current_sensor.md)
 
 ## Related
 
-[Copper wire](../materials/copper_wire.md), [Insulating varnish](../materials/varnish.md), [Copper rod](../materials/copper_rod.md), [Electromagnet](../materials/electromagnet.md), [Wound stator](../materials/wound_stator.md), [Three-phase stator](../materials/three_phase_stator.md), [Transformer winding](../materials/transformer_coil.md), [Meter movement](../materials/meter_movement.md), [Choke](../electrical/inductor.md), [Relay for 230 V](../electrical/mains_relay.md) and 1 more
+[Copper wire](../materials/copper_wire.md), [Insulating varnish](../materials/varnish.md), [Copper rod](../materials/copper_rod.md), [Electromagnet](../materials/electromagnet.md), [Wound stator](../materials/wound_stator.md), [Three-phase stator](../materials/three_phase_stator.md), [Transformer winding](../materials/transformer_coil.md), [Meter movement](../materials/meter_movement.md), [Choke](../electrical/inductor.md), [Relay for 230 V](../electrical/mains_relay.md) and 5 more
 
 [All materials and parts](README.md)

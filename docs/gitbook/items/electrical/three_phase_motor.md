@@ -51,10 +51,10 @@
 
 ## Main uses
 
-- Goes into: [Motor kit, 400 V](../materials/heavy_motor_kit.md), [Industrial electric pump](../electrical/electric_industrial_pump.md), [Traction substation](../railway/traction_substation.md)
+- Goes into: [Motor kit, 400 V](../materials/heavy_motor_kit.md), [Industrial electric pump](../electrical/electric_industrial_pump.md), [Traction substation](../railway/traction_substation.md), [Electronics assembler](../manufacturing/electronics_assembler.md)
 
 ## Related
 
-[Cage rotor](../materials/cage_rotor.md), [Three-phase stator](../materials/three_phase_stator.md), [Machine casing](../materials/machine_casing.md), [Terminal block](../materials/terminal_block.md), [Motor kit, 400 V](../materials/heavy_motor_kit.md), [Industrial electric pump](../electrical/electric_industrial_pump.md), [Traction substation](../railway/traction_substation.md)
+[Cage rotor](../materials/cage_rotor.md), [Three-phase stator](../materials/three_phase_stator.md), [Machine casing](../materials/machine_casing.md), [Terminal block](../materials/terminal_block.md), [Motor kit, 400 V](../materials/heavy_motor_kit.md), [Industrial electric pump](../electrical/electric_industrial_pump.md), [Traction substation](../railway/traction_substation.md), [Electronics assembler](../manufacturing/electronics_assembler.md)
 
 [All electrical](README.md)

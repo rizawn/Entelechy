@@ -174,10 +174,10 @@ static func _pack(raw: PackedByteArray) -> String:
 	var n: int = raw.size()
 	while n > 0 and raw[n - 1] == 0:
 		n -= 1
-	return Marshalls.raw_to_base64(raw.slice(0, n))
+	return Marshalls.raw_to_base64(raw.slice(0, n)) if n > 0 else ""
 
 
 static func _unpack(text: String, size: int) -> PackedByteArray:
-	var raw: PackedByteArray = Marshalls.base64_to_raw(text) if text.length() < 3000 else PackedByteArray()
+	var raw: PackedByteArray = Marshalls.base64_to_raw(text) if text != "" and text.length() < 3000 else PackedByteArray()
 	raw.resize(size)
 	return raw

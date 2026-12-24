@@ -213,6 +213,20 @@ func _drawing() -> void:
 		lab.bench.instruments.refresh()
 		await seconds(0.3)
 		await shot("tool_" + t)
+	# a picture that is held while a probe goes, and a probe that has seen nothing yet
+	var tools: Instruments = lab.bench.instruments
+	tools._hold()
+	lab.bench.probes[0] = null
+	lab.bench.refresh()
+	var dumb: Array = Instruments.NAMES.keys().filter(func(t: String) -> bool:
+		tools.which = t
+		return tools._said() == "")
+	tools._hold()
+	lab.bench.house().traces.clear()
+	dumb.append_array(Instruments.NAMES.keys().filter(func(t: String) -> bool:
+		tools.which = t
+		return tools._said() == ""))
+	check("tools.speak", dumb.is_empty(), str(dumb))
 	lab.bench.instruments.which = "oscilloscope"
 	await press("Breadboard")
 

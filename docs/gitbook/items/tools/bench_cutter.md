@@ -18,7 +18,7 @@ Cuts wire and cable to length.
 
 ## Main uses
 
-- Tool for making: [Terminal block](../materials/terminal_block.md), [Rebar ties](../materials/rebar_tie.md)
+- Tool for making: [Terminal block](../materials/terminal_block.md), [Rebar ties](../materials/rebar_tie.md), [Component leads](../materials/component_lead.md)
 
 ## Related
 

@@ -18,7 +18,7 @@ Heated in the fire. Joins fine wire with tin.
 
 ## Main uses
 
-- Tool for making: [Contact set](../materials/contact_tip.md), [Cage rotor](../materials/cage_rotor.md), [Meter movement](../materials/meter_movement.md)
+- Tool for making: [Contact set](../materials/contact_tip.md), [Cage rotor](../materials/cage_rotor.md), [Meter movement](../materials/meter_movement.md), [Signal diode](../components/signal_diode.md), [Rectifier diode](../components/rectifier_diode.md), [Power diode](../components/power_diode.md), [Zener diode](../components/zener_diode.md), [Light-emitting diode](../components/led.md), [Photodiode](../components/photodiode.md), [NPN transistor](../components/npn_transistor.md), [PNP transistor](../components/pnp_transistor.md), [N-channel MOSFET](../components/nmos_transistor.md), [P-channel MOSFET](../components/pmos_transistor.md), [Power transistor](../components/power_transistor.md) and 1 more
 
 ## Related
 

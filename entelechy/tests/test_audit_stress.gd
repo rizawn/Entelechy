@@ -257,8 +257,8 @@ func test_one_hour_of_factory_work() -> void:
 
 # ---------------------------------------------------------------- the world kept for later checks
 
-const FIXTURE: String = "res://../docs/qa/fixture/qa_world_050.json"
-const OLDER: String = "res://../docs/qa/fixture/qa_world.json" # as 0.4.0 wrote it, format 5
+const FIXTURE: String = "res://../docs/qa/fixture/qa_world_060.json"
+const OLDER: Dictionary = {5: "res://../docs/qa/fixture/qa_world.json", 6: "res://../docs/qa/fixture/qa_world_050.json"} # as 0.4.0 and 0.5.0 wrote them
 
 
 ## Every machine and part there is, a crate with every item, and a factory at work. Built once and kept;
@@ -346,17 +346,25 @@ func test_qa_world_opens_whole_and_works() -> void:
 	check(before > 2000, "%d pieces" % before)
 
 
-## The same world as 0.4.0 left it: it opens, nothing in it is lost, its old dynamos and motors run on
-## the new circuits, and the first save over it keeps the old file beside it.
-func test_a_world_of_the_last_version_moves_on() -> void:
+## The same world as older versions left it: it opens, nothing in it is lost, its machines run on, and the first
+## save over it keeps the old file beside it.
+func test_a_world_of_0_4_0_moves_on() -> void:
+	_moves_on(5)
+
+
+func test_a_world_of_0_5_0_moves_on() -> void:
+	_moves_on(6)
+
+
+func _moves_on(version: int) -> void:
 	var file: String = "user://test_saves/old_world.json"
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(file).get_base_dir())
 	for old: String in DirAccess.get_files_at("user://test_saves"):
 		if old.begins_with("old_world"):
 			DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_saves/" + old))
-	DirAccess.copy_absolute(ProjectSettings.globalize_path(OLDER), ProjectSettings.globalize_path(file))
+	DirAccess.copy_absolute(ProjectSettings.globalize_path(OLDER[version]), ProjectSettings.globalize_path(file))
 	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(file))
-	eq(int(raw["version"]), 5, "written by format 5")
+	eq(int(raw["version"]), version, "written by format %d" % version)
 	var was: Dictionary = JSON.parse_string(raw["payload"]) if raw["payload"] is String else raw["payload"]
 	var r: Dictionary = SaveManager.load_game(file)
 	if not check(r["ok"], "opens: %s" % r.get("error", "")):
@@ -375,6 +383,6 @@ func test_a_world_of_the_last_version_moves_on() -> void:
 	check(sim.plant.current.status == 0, "its circuits are solved")
 	check(SaveManager.save_game(s, file)["ok"], "saved again")
 	eq(int(JSON.parse_string(FileAccess.get_file_as_string(file))["version"]), SaveManager.VERSION, "in the new format")
-	var copies: Array = Array(DirAccess.get_files_at("user://test_saves")).filter(func(f: String) -> bool: return f.begins_with("old_world") and f != "old_world.json" and int(JSON.parse_string(FileAccess.get_file_as_string("user://test_saves/" + f))["version"]) == 5)
+	var copies: Array = Array(DirAccess.get_files_at("user://test_saves")).filter(func(f: String) -> bool: return f.begins_with("old_world") and f != "old_world.json" and int(JSON.parse_string(FileAccess.get_file_as_string("user://test_saves/" + f))["version"]) == version)
 	check(not copies.is_empty(), "the file of the last version is kept: %s" % [copies])
 	check(SaveManager.load_game(file)["ok"], "and opens again")

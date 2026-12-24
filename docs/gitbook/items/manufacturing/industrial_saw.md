@@ -34,6 +34,7 @@ Cuts plate and rebar, and logs with less waste.
 - 1 [Steel plate](../materials/steel_plate.md) → 4 [Cutting tool](../materials/cutting_tool.md), 1 [Steel scrap](../materials/steel_scrap.md) (28.0 N·m, 7.5 runs a minute at 60 rpm)
 - 1 [Steel plate](../materials/steel_plate.md) → 5 [Rebar](../materials/rebar.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
 - 2 [Wood](../resources/wood.md) → 5 [Planks](../materials/planks.md) (26.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Porcelain insulator](../materials/porcelain.md) → 6 [Ceramic plate](../materials/ceramic_substrate.md) (10.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 

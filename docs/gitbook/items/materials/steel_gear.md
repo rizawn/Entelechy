@@ -19,10 +19,10 @@ Cut from solid steel. Standard quality.
 
 ## Main uses
 
-- Goes into: [Adjustable wrench](../tools/adjustable_wrench.md), [Governor](../materials/governor.md), [Water meter](../instrumentation/water_meter.md), [Heavy reduction gears](../power/steel_gears.md), [Steel pulley](../power/steel_pulley.md), [Tachometer](../instrumentation/tachometer.md), [Precision lathe](../manufacturing/precision_lathe.md), [Milling machine](../manufacturing/milling_machine.md), [Drill press](../manufacturing/drill_press.md), [Industrial saw](../manufacturing/industrial_saw.md), [Wire mill](../manufacturing/wire_mill.md), [Winding machine](../manufacturing/winding_machine.md), [Pipe former](../manufacturing/pipe_former.md), [Fastener machine](../manufacturing/fastener_machine.md) and 11 more
+- Goes into: [Adjustable wrench](../tools/adjustable_wrench.md), [Governor](../materials/governor.md), [Water meter](../instrumentation/water_meter.md), [Heavy reduction gears](../power/steel_gears.md), [Steel pulley](../power/steel_pulley.md), [Tachometer](../instrumentation/tachometer.md), [Precision lathe](../manufacturing/precision_lathe.md), [Milling machine](../manufacturing/milling_machine.md), [Drill press](../manufacturing/drill_press.md), [Industrial saw](../manufacturing/industrial_saw.md), [Wire mill](../manufacturing/wire_mill.md), [Winding machine](../manufacturing/winding_machine.md), [Pipe former](../manufacturing/pipe_former.md), [Fastener machine](../manufacturing/fastener_machine.md) and 14 more
 
 ## Related
 
-[Gear casting](../materials/gear_casting.md), [Adjustable wrench](../tools/adjustable_wrench.md), [Governor](../materials/governor.md), [Water meter](../instrumentation/water_meter.md), [Heavy reduction gears](../power/steel_gears.md), [Steel pulley](../power/steel_pulley.md), [Tachometer](../instrumentation/tachometer.md), [Precision lathe](../manufacturing/precision_lathe.md), [Milling machine](../manufacturing/milling_machine.md), [Drill press](../manufacturing/drill_press.md) and 16 more
+[Gear casting](../materials/gear_casting.md), [Adjustable wrench](../tools/adjustable_wrench.md), [Governor](../materials/governor.md), [Water meter](../instrumentation/water_meter.md), [Heavy reduction gears](../power/steel_gears.md), [Steel pulley](../power/steel_pulley.md), [Tachometer](../instrumentation/tachometer.md), [Precision lathe](../manufacturing/precision_lathe.md), [Milling machine](../manufacturing/milling_machine.md), [Drill press](../manufacturing/drill_press.md) and 19 more
 
 [All materials and parts](README.md)

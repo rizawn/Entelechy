@@ -1,6 +1,6 @@
 # Rail
 
-One metre of track. Pieces join by themselves where their ends meet, also up a gentle slope.
+One metre of track. Pieces join by themselves where their ends meet, also up one step of the ground. A train cannot start on two in a row: level them.
 
 | | |
 |---|---|

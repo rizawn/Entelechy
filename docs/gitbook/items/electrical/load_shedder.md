@@ -1,6 +1,6 @@
 # Load shedder
 
-Drops what is behind it when the line sags below 330 V, and takes it back when 380 V have held for a while. [T] sets how long: what matters most comes back first.
+Drops what is behind it when the line stays below 330 V for 3 seconds, and takes it back when 360 V have held for a while. [T] sets how long: what matters most comes back first.
 
 | | |
 |---|---|

@@ -88,8 +88,10 @@ func _hold() -> void:
 	_frozen = page.house().traces.duplicate() if held and page.house() != null else ([] as Array[PackedFloat32Array])
 
 
+## One line for each probe that is clipped on now; a held picture may be older than the probes.
 func _lines() -> Array[PackedFloat32Array]:
-	return _frozen if held else page.house().traces if page.house() != null else ([] as Array[PackedFloat32Array])
+	var all: Array[PackedFloat32Array] = _frozen if held else page.house().traces if page.house() != null else ([] as Array[PackedFloat32Array])
+	return all.slice(0, page.order.size())
 
 
 func show_now() -> void:
@@ -142,6 +144,8 @@ func _said() -> String:
 		return "Clip a probe to the board: press 1 to 8 over a hole. The same key again takes it off."
 	if page.house() == null or not page.alive():
 		return "Nothing is switched on" if which != "digital_multimeter" or _ohms == "" else _ohms
+	if lines.is_empty() and which != "component_tester":
+		return "The probes have seen nothing yet"
 	var out: PackedStringArray = []
 	match which:
 		"oscilloscope":

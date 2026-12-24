@@ -18,10 +18,10 @@ Hold it: shows volts between the posts of what you look at, its amperes, and wha
 
 ## Main uses
 
-- Used by hand, as described above.
+- Goes into: [Digital multimeter](../electronics/digital_multimeter.md)
 
 ## Related
 
-[Meter movement](../materials/meter_movement.md), [Switch box](../materials/electrical_enclosure.md), [Control wire](../materials/control_wire.md)
+[Meter movement](../materials/meter_movement.md), [Switch box](../materials/electrical_enclosure.md), [Control wire](../materials/control_wire.md), [Digital multimeter](../electronics/digital_multimeter.md)
 
 [All tools](README.md)

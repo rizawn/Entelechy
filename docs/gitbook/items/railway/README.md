@@ -6,7 +6,7 @@
 |---|---|---|
 | [Electric locomotive](electric_locomotive.md) | 28 | 6 kW from 600 V over the track; the current goes back through the rails. Drive it yourself or let it run between loading platforms. |
 | [Traction substation](traction_substation.md) | 28 | A motor, a flywheel and a generator on one shaft: up to 12 kW from two wires of a 400 V line, 600 V direct for trains. The flywheel carries a train over its start. The plus goes to the wire over the track, the minus to the rails. |
-| [Rail](rail.md) | 28 | One metre of track. Pieces join by themselves where their ends meet, also up a gentle slope. |
+| [Rail](rail.md) | 28 | One metre of track. Pieces join by themselves where their ends meet, also up one step of the ground. A train cannot start on two in a row: level them. |
 | [Rail curve](rail_curve.md) | 28 | A quarter turn to the right with a radius of 2.5 m. From its other end it turns left. |
 | [Rail switch, right](rail_switch.md) | 28 | Leads straight on or to the right. Click it to set it over; not while a car stands on it. |
 | [Rail switch, left](rail_switch_left.md) | 28 | Leads straight on or to the left. Click it to set it over; not while a car stands on it. |

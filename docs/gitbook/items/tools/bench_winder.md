@@ -19,7 +19,7 @@ Winds wire evenly on a core.
 ## Main uses
 
 - Goes into: [Winding machine](../manufacturing/winding_machine.md)
-- Tool for making: [Copper coil](../materials/coil.md), [Heavy coil](../materials/heavy_coil.md), [Electromagnet](../materials/electromagnet.md), [Wound stator](../materials/wound_stator.md), [Three-phase stator](../materials/three_phase_stator.md), [Transformer winding](../materials/transformer_coil.md), [Choke](../electrical/inductor.md), [Traction motor](../materials/traction_motor.md)
+- Tool for making: [Copper coil](../materials/coil.md), [Heavy coil](../materials/heavy_coil.md), [Electromagnet](../materials/electromagnet.md), [Wound stator](../materials/wound_stator.md), [Three-phase stator](../materials/three_phase_stator.md), [Transformer winding](../materials/transformer_coil.md), [Choke](../electrical/inductor.md), [Traction motor](../materials/traction_motor.md), [Board transformer](../components/board_transformer.md)
 
 ## Related
 

@@ -19,10 +19,10 @@ Glazed and ribbed. Stands 3300 volts in the rain.
 
 ## Main uses
 
-- Goes into: [Line pole](../electrical/distribution_pole.md), [Transmission tower](../electrical/transmission_tower.md), [Cable pit](../electrical/cable_marker.md), [Busbar](../electrical/busbar.md), [Step-up transformer](../electrical/step_up_transformer.md), [Step-down transformer](../electrical/step_down_transformer.md), [Pole transformer](../electrical/pole_transformer.md), [Three-pole isolator](../electrical/isolator.md), [Electric melting furnace](../electrical/electric_arc_furnace.md), [Railway insulator](../materials/railway_insulator.md)
+- Goes into: [Line pole](../electrical/distribution_pole.md), [Transmission tower](../electrical/transmission_tower.md), [Cable pit](../electrical/cable_marker.md), [Busbar](../electrical/busbar.md), [Step-up transformer](../electrical/step_up_transformer.md), [Step-down transformer](../electrical/step_down_transformer.md), [Pole transformer](../electrical/pole_transformer.md), [Three-pole isolator](../electrical/isolator.md), [Electric melting furnace](../electrical/electric_arc_furnace.md), [Railway insulator](../materials/railway_insulator.md), [Ceramic plate](../materials/ceramic_substrate.md)
 
 ## Related
 
-[Fireclay](../resources/fireclay.md), [Silica sand](../resources/silica_sand.md), [Line pole](../electrical/distribution_pole.md), [Transmission tower](../electrical/transmission_tower.md), [Cable pit](../electrical/cable_marker.md), [Busbar](../electrical/busbar.md), [Step-up transformer](../electrical/step_up_transformer.md), [Step-down transformer](../electrical/step_down_transformer.md), [Pole transformer](../electrical/pole_transformer.md), [Three-pole isolator](../electrical/isolator.md) and 2 more
+[Fireclay](../resources/fireclay.md), [Silica sand](../resources/silica_sand.md), [Line pole](../electrical/distribution_pole.md), [Transmission tower](../electrical/transmission_tower.md), [Cable pit](../electrical/cable_marker.md), [Busbar](../electrical/busbar.md), [Step-up transformer](../electrical/step_up_transformer.md), [Step-down transformer](../electrical/step_down_transformer.md), [Pole transformer](../electrical/pole_transformer.md), [Three-pole isolator](../electrical/isolator.md) and 3 more
 
 [All materials and parts](README.md)

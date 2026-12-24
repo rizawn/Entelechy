@@ -18,10 +18,10 @@ Soft and heavy. A big furnace wins a little of it back out of slag.
 
 ## Main uses
 
-- Goes into: [Lead plate](../materials/lead_plate.md)
+- Goes into: [Lead plate](../materials/lead_plate.md), [Solder wire](../materials/solder_wire.md), [Solder paste](../materials/solder_paste.md)
 
 ## Related
 
-[Slag](../materials/slag.md), [Coke](../materials/coke.md), [Lead plate](../materials/lead_plate.md)
+[Slag](../materials/slag.md), [Coke](../materials/coke.md), [Lead plate](../materials/lead_plate.md), [Solder wire](../materials/solder_wire.md), [Solder paste](../materials/solder_paste.md)
 
 [All materials and parts](README.md)

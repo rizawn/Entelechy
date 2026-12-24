@@ -18,10 +18,10 @@ A closed insert for battery cells. Nobody opens it.
 
 ## Main uses
 
-- Goes into: [Sealed cell](../electrical/battery_cell.md)
+- Goes into: [Sealed cell](../electrical/battery_cell.md), [Electrolytic capacitor](../components/electrolytic_capacitor.md), [Reservoir capacitor](../components/reservoir_capacitor.md)
 
 ## Related
 
-[Glass pane](../materials/glass_pane.md), [Insulating paper](../materials/insulating_paper.md), [Industrial seal](../materials/industrial_seal.md), [Sealed cell](../electrical/battery_cell.md)
+[Glass pane](../materials/glass_pane.md), [Insulating paper](../materials/insulating_paper.md), [Industrial seal](../materials/industrial_seal.md), [Sealed cell](../electrical/battery_cell.md), [Electrolytic capacitor](../components/electrolytic_capacitor.md), [Reservoir capacitor](../components/reservoir_capacitor.md)
 
 [All materials and parts](README.md)

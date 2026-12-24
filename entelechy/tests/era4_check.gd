@@ -135,6 +135,13 @@ func _phase_4() -> void:
 	await prove("adder_4", ElExamples.lay("adder_4"))
 	await prove("register", ElExamples.lay("register"))
 	await prove("counter", ElExamples.lay("counter"), func(h: ElHouse) -> String: return "the display shows %d" % ElProof.figure(h.c, 4))
+	v = await sit(desk()) # screw 1 high for a moment: the counter begins at 0
+	for up: int in [ElHouse.UPPER, ElHouse.WATCH]:
+		var all: Array = (v.bench.side.lab()["in"] as Array).duplicate()
+		all[0] = up
+		v.bench.side.set_lab("in", all)
+		await machines(1.0)
+	await rise()
 	var shown: Dictionary = {}
 	for _i in 40:
 		await machines(0.5)

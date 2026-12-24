@@ -18,10 +18,10 @@ Fireclay shapes that keep the heat inside.
 
 ## Main uses
 
-- Goes into: [Blast furnace](../thermal/blast_furnace.md), [Steel furnace](../thermal/steel_furnace.md), [Foundry](../thermal/foundry.md), [Industrial furnace](../thermal/industrial_furnace.md), [Industrial boiler](../thermal/industrial_boiler.md), [Resistance furnace](../electrical/resistance_furnace.md)
+- Goes into: [Blast furnace](../thermal/blast_furnace.md), [Steel furnace](../thermal/steel_furnace.md), [Foundry](../thermal/foundry.md), [Industrial furnace](../thermal/industrial_furnace.md), [Industrial boiler](../thermal/industrial_boiler.md), [Resistance furnace](../electrical/resistance_furnace.md), [Silicon furnace](../thermal/silicon_furnace.md)
 
 ## Related
 
-[Refractory brick](../materials/refractory_brick.md), [Fireclay](../resources/fireclay.md), [Blast furnace](../thermal/blast_furnace.md), [Steel furnace](../thermal/steel_furnace.md), [Foundry](../thermal/foundry.md), [Industrial furnace](../thermal/industrial_furnace.md), [Industrial boiler](../thermal/industrial_boiler.md), [Resistance furnace](../electrical/resistance_furnace.md)
+[Refractory brick](../materials/refractory_brick.md), [Fireclay](../resources/fireclay.md), [Blast furnace](../thermal/blast_furnace.md), [Steel furnace](../thermal/steel_furnace.md), [Foundry](../thermal/foundry.md), [Industrial furnace](../thermal/industrial_furnace.md), [Industrial boiler](../thermal/industrial_boiler.md), [Resistance furnace](../electrical/resistance_furnace.md), [Silicon furnace](../thermal/silicon_furnace.md)
 
 [All materials and parts](README.md)

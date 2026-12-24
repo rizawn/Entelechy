@@ -6,4 +6,4 @@ There are no research points. A stage opens when you have really done what it as
 
 Era 1.5 also has a research workbench. Stand at it with the goals of a phase done and it writes the experiment down with the values measured in your world.
 
-Era II and Era III have eight and seven stages one after another instead of separate branches of research. Each stage carries one subject.
+Era II has eight, Era III and Era IV have seven stages each, one after another instead of separate branches of research. Each stage carries one subject.

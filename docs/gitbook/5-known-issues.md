@@ -5,6 +5,10 @@
 - **Deferred:** dams and pumped storage, because every lake has the same water level. Steam locomotives, passenger cars.
 - **Known limitation:** current is worked out as a steady state: no switching sparks, no harmonics. Alternators on one line count as in phase.
 - **Known limitation:** the game does not model earth faults or electric shock. An earth rod is a building rule for 3300 V.
+- **Known limitation:** electronics leave out noise, change with temperature and the capacitance of junctions. A board that swings faster than the game can follow says so.
+- **Known limitation:** the processor of a computer is not worked out gate by gate. You build its parts from gates as tasks; the machine itself runs instructions.
+- **Not supported:** an operating system, files, colour or sound of a computer, radio, variable capacitors, a network outside of the game.
+- **Basic:** the bench has no undo. Taking a part off gives it back.
 - **Known limitation:** loops of shafts are refused.
 - **Known limitation:** water and steam have no pipe friction and boilers do not explode. A boiler that is too full closes its damper or blows off.
 - **Known limitation:** soil is one kind of material. There are no soil layers, and ground cannot be shaped under buildings.

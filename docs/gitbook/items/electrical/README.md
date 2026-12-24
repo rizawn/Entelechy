@@ -64,7 +64,7 @@
 | [Motor overload relay](overload_relay.md) | 25 | Warms like the motor behind it. Its small contact 95-96 belongs in the coil circuit of the contactor. [T] sets the amperes. |
 | [Emergency stop](emergency_stop.md) | 25 | A red mushroom. One blow opens the control circuit, and it stays open until it is pulled out again. |
 | [Transfer switch](transfer_switch.md) | 27 | Takes the first source while it is alive and the second when it is not. Never both. |
-| [Load shedder](load_shedder.md) | 27 | Drops what is behind it when the line sags below 330 V, and takes it back when 380 V have held for a while. [T] sets how long: what matters most comes back first. |
+| [Load shedder](load_shedder.md) | 27 | Drops what is behind it when the line stays below 330 V for 3 seconds, and takes it back when 360 V have held for a while. [T] sets how long: what matters most comes back first. |
 | [Contactor](contactor.md) | 25 | A magnet closes three heavy contacts. The coil takes 230 V, direct or alternating, and 12 W. |
 | [Contactor for 24 V](control_contactor.md) | 25 | The same with a coil for 24 V, so that the push buttons carry a safe voltage. |
 | [Control cabinet](control_cabinet.md) | 25 | A steel box with a mounting plate for relays, fuses and terminals. Twelve posts lead outside. Click it to wire it. |
