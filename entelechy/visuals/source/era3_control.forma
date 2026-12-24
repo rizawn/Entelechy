@@ -225,7 +225,7 @@ pins = PINS(4,0.12,1.16) !ceramic Static
 %terminal
 post = CZ(0,0,0,0.045,2.60) | add(CZ(0,0,0,0.17,0.06)) !iron_cast Static
 arm = tube([(0,0,2.54),(0.08,0,2.76),(0.26,0,2.84),(0.42,0,2.76)],r=0.02) !iron_cast Static
-shade = cone(0.26,0.07,0.16) | cut(cone(0.245,0.055,0.155) | move(0,0,-0.01)) | move(0.42,0,2.58) !paint_green Static
+shade = cone(0.26,0.07,0.16) | cut(cone(0.245,0.055,0.155) | move(0,0,-0.01)) | move(0.42,0,2.66) !paint_green Static
 bulb = sphere(0.07) | scale(1,1,1.25) | move(0.42,0,2.57) !ceramic Static
 glow = sphere(0.077) | scale(1,1,1.25) | move(0.42,0,2.57) !glow_lamp Glow
 pins = PINS(2,0.10,2.60) !ceramic Static
@@ -241,10 +241,10 @@ bulb = box(0.018,0.45,0.33) | move(0.095,0,0) | rot(0,30,0) | move(0.12,0,4.82) 
 pins = PINS(2,0.12,1.00) | move(0.09,0,0) !ceramic Static
 == street_lamp
 foot = revolve([(0.0,0.0),(0.17,0.0),(0.17,0.08),(0.12,0.12),(0.10,0.40),(0.06,0.50),(0.045,0.60),(0.0,0.60)],segs=32) !iron_cast Static
-post = cone(0.045,0.032,2.70) | move(0,0,0.55) | add(torus(0.05,0.014) | move(0,0,1.60)) | add(torus(0.05,0.014) | move(0,0,3.10)) | add(CY(0,0,2.90,0.014,0.50)) !iron_cast Static
-lantern = [tube([(0.09,0,3.26),(0.15,0,3.62)],r=0.010) | rot(0,0,60*i) for i in range(6)] | add(CZ(0,0,3.24,0.10,0.03)) | add(cone(0.19,0.03,0.16) | move(0,0,3.62)) | add(sphere(0.03) | move(0,0,3.80)) !iron_cast Static
-panes = cone(0.085,0.140,0.35) | move(0,0,3.27) !glass Static
-glow = cone(0.087,0.143,0.35) | move(0,0,3.27) !glow_lamp Glow
+post = cone(0.045,0.032,2.70) | move(0,0,1.90) | add(torus(0.05,0.014) | move(0,0,1.60)) | add(torus(0.05,0.014) | move(0,0,3.10)) | add(CY(0,0,2.90,0.014,0.50)) !iron_cast Static
+lantern = [tube([(0.09,0,3.26),(0.15,0,3.62)],r=0.010) | rot(0,0,60*i) for i in range(6)] | add(CZ(0,0,3.24,0.10,0.03)) | add(cone(0.19,0.03,0.16) | move(0,0,3.70)) | add(sphere(0.03) | move(0,0,3.80)) !iron_cast Static
+panes = cone(0.085,0.140,0.35) | move(0,0,3.445) !glass Static
+glow = cone(0.087,0.143,0.35) | move(0,0,3.445) !glow_lamp Glow
 == ventilation_fan
 %terminal
 base = R(0,0,0,0.56,0.76,0.08) !iron_cast Static
@@ -280,7 +280,7 @@ back = R(0.5,0.455,0.85,1.92,0.04,0.50) !paint_slate Static
 dials = [CY(-0.10+0.30*i,0.430,1.16,0.085,0.03) for i in range(3)] !bronze Static
 faces = [CY(-0.10+0.30*i,0.425,1.16,0.074,0.03) for i in range(3)] !ceramic Static
 needles = [box(0.006,0.008,0.055) | rot(0,-40+20*i,0) | move(-0.10+0.30*i,0.408,1.18) for i in range(3)] !paint_red Static
-lamp = tube([(1.24,0.42,1.30),(1.24,0.36,1.62),(1.06,0.14,1.70)],r=0.014) | add(cone(0.12,0.04,0.12) | move(1.04,0.12,1.60)) !paint_green Static
+lamp = tube([(1.24,0.42,1.30),(1.24,0.36,1.62),(1.06,0.14,1.70)],r=0.014) | add(cone(0.12,0.04,0.12) | move(1.04,0.12,1.66)) !paint_green Static
 strip = box(1.60,0.05,0.016,z0=0.866) | move(0.5,-0.324,0) !timber Static
 screws = [CZ(-0.20+0.20*i,-0.324,0.880,0.014,0.014) for i in range(8)] !bronze Static
 spools = [CX(0.90+0.16*i,0.40,1.06,0.06,0.10) for i in range(2)] !copper Static
@@ -297,7 +297,7 @@ fingers = _fg | add(_fg | mirror(x)) | add(box(0.12,0.06,0.03) | move(0,0,0.535)
 == electric_pump
 %terminal
 %wpipe
-%lampf
+%lamps
 pipe = TU(_wa) !copper Static
 base = R(0,0,0,0.60,0.62,0.08) !iron_cast Static
 pump = CZ(0,0,0.08,0.16,0.36) | bevel(outer_rim,0.02) !bronze Static
@@ -308,7 +308,7 @@ pins = PINS(2,0.12,0.93) !ceramic Static
 == electric_industrial_pump
 %terminal
 %wpipe
-%lampf
+%lampw
 pipe = TU(_wa | scale(1,1.3,1.3) | move(0,0,-0.09)) !copper Static
 base = R(0,0,0,0.92,0.92,0.10) !iron_cast Static
 pump = CY(0,-0.24,0.46,0.26,0.22) | bevel(outer_rim,0.03) | add(TU(CX(0.20,-0.20,0.30,0.10,0.26))) | add(B(0,-0.24,0.10,0.30,0.18,0.20)) !bronze Static
@@ -320,7 +320,7 @@ pins = PINS(3,0.08,0.76) | move(0,0.24,0) !ceramic Static
 == high_capacity_pump
 %terminal
 %wpipe
-%lampf
+%lampw
 pipe = TU(_wa | scale(1,1.6,1.6) | move(0,0,-0.18)) !copper Static
 base = R(0,-0.5,0,0.94,1.94,0.12) !concrete Static
 pump = CY(0,-0.10,0.54,0.38,0.34) | bevel(outer_rim,0.05) | add(TU(CX(0.28,-0.05,0.30,0.15,0.36))) | add(B(0,-0.10,0.12,0.44,0.28,0.24)) !paint_slate Static

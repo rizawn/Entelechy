@@ -30,3 +30,9 @@ post = R(0,0,0,0.30,0.30,0.05) | add(B(0,0,0.04,0.06,0.06,0.66)) !iron_cast Stat
 case = R(0,0,0.66,0.18,0.22,0.24) !paint_slate Static
 lid = box(0.012,0.16,0.18) | bevel(all,0.005) | move(0.094,0,0.78) !sheet Static
 flag = box(0.02,0.05,0.05) | move(0.105,0,0.80) !paint_red Lever
+%% lamps
+lamp_post = CZ(0.27,0.23,0,0.012,0.30) | add(CZ(0.27,0.23,0.28,0.03,0.04)) !iron_cast Static
+status_lamp = CZ(0.27,0.23,0.32,0.026,0.035) | bevel(top_rim,0.01) !lamp Static
+%% lampw
+lamp_post = CZ(0.40,0.38,0,0.012,0.30) | add(CZ(0.40,0.38,0.28,0.03,0.04)) !iron_cast Static
+status_lamp = CZ(0.40,0.38,0.32,0.026,0.035) | bevel(top_rim,0.01) !lamp Static

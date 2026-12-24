@@ -157,7 +157,7 @@ blade = CZ(0,0,0.12,0.0055,0.17) | add(box(0.014,0.004,0.03) | move(0,0,0.295)) 
 == soldering_iron
 grip = revolve([(0.0,0.0),(0.014,0.0),(0.018,0.03),(0.014,0.13),(0.0,0.13)],segs=20) !handle Static
 rod = CZ(0,0,0.13,0.006,0.13) !steel Static
-tip = CZ(0,0,0.25,0.017,0.07) | add(cone(0.017,0.004,0.03) | move(0,0,0.32)) !copper Static
+tip = CZ(0,0,0.25,0.017,0.07) | add(cone(0.017,0.004,0.03) | move(0,0,0.335)) !copper Static
 == crimping_tool
 _j = tube([(0.05,0,0.0),(0.045,0,0.16),(0.014,0,0.26)],r=0.012)
 arms = TU(_j) !paint_slate Static
@@ -190,8 +190,8 @@ screws = SC2(3) !bronze Static
 base = PB(3,2) !timber Static
 body = LX(-0.008,0,0.030,0.020,0.044) !paint_green Static
 stand = S(-0.008,0,0.006,0.030,0.024,0.014) !iron_cast Static
-_f = box(0.003,0.010,0.018) | rot(0,0,30) | move(0,0,0.012)
-fan = [_f | rot(i*90,0,0) for i in range(4)] | add(LX(0,0,0,0.004,0.014)) | move(0.025,0,0.030) !bronze Static
+_f = box(0.0026,0.007,0.018) | rot(0,0,30) | move(0,0,0.0125)
+fan = [_f | rot(i*90,0,0) for i in range(4)] | add(LX(0,0,0,0.005,0.016)) | move(0.025,0,0.030) !bronze Static
 screws = SC2(3) !bronze Static
 %% resi
 base = PB(2,1) !timber Static

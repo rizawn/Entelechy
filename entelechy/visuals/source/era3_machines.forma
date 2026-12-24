@@ -62,7 +62,7 @@ deck = [B(-0.40+0.16*i,0,0.02,0.14,0.94,0.06) for i in range(6)] !timber Static
 beams = TW(B(-1.10,0.30,0.06,2.90,0.12,0.12)) !iron_cast Static
 _lg = cyl(0.05,2.3,segs=20,z0=-2.1)
 piles = TW(_lg | move(-2.46,0.30,0)) | add(TW(_lg | move(-1.74,0.30,0))) !iron_cast Static
-stand = [B(0.20-0.60*i,0,0.08,0.14,0.22,0.34) | add(CX(0.20-0.60*i,0,AX,0.08,0.14)) for i in range(2)] | add(B(-2.1,0,0.14,0.30,0.72,0.10)) !iron_cast Static
+stand = [B(0.20-0.60*i,0,0.08,0.13,0.22,0.38) | add(CX(0.20-0.60*i,0,AX,0.08,0.14)) for i in range(2)] | add(B(-2.1,0,0.14,0.30,0.72,0.10)) !iron_cast Static
 axle = CX(-0.82,0,AX,0.034,2.00) !steel Spin_Main
 gear = CX(-1.76,0,AX,0.17,0.08) | cut([box(0.2,0.02,0.03) | move(-1.76,0,0.17) | rot(i*20,0,0) | move(0,0,AX) for i in range(18)]) !steel Spin_Main
 case = CZ(-2.1,0,0.24,0.24,0.40) | bevel(top_rim,0.03) !paint_slate Static
@@ -74,7 +74,7 @@ runner = [_bl | rot(0,i*90+4,0) for i in range(4)] | add(CY(0,0,0,0.09,0.22)) | 
 
 == dc_motor
 %terminal
-%lampf
+%lamps
 %out
 base = R(-0.06,0,0,0.76,0.56,0.10) !iron_cast Static
 body = CX(-0.04,0,AX,0.23,0.40) | bevel(outer_rim,0.03) !paint_ochre Static
@@ -87,7 +87,7 @@ pins = PINS(2,0.10,0.76) | move(-0.04,0,0) !ceramic Static
 
 == heavy_dc_motor
 %terminal
-%lampf
+%lampw
 %out
 base = R(-0.5,0,0,1.92,0.88,0.12) !iron_cast Static
 body = CX(-0.34,0,AX,0.36,0.72) | bevel(outer_rim,0.04) !paint_ochre Static
@@ -100,7 +100,7 @@ pins = PINS(2,0.13,0.90) | move(-0.34,0,0) !ceramic Static
 
 == induction_motor
 %terminal
-%lampf
+%lamps
 %out
 base = R(-0.06,0,0,0.76,0.56,0.10) !iron_cast Static
 body = CX(-0.06,0,AX,0.20,0.46) !paint_green Static
@@ -114,7 +114,7 @@ condenser_ = CX(-0.06,-0.17,0.72,0.05,0.24) !bronze Static
 
 == three_phase_motor
 %terminal
-%lampf
+%lampw
 %out
 base = R(-0.5,0,0,1.92,0.88,0.12) !iron_cast Static
 body = CX(-0.38,0,AX,0.31,0.84) !paint_slate Static
@@ -127,7 +127,7 @@ pins = PINS(3,0.10,0.94) | move(-0.30,0,0) !ceramic Static
 
 == great_motor
 %terminal
-%lampf
+%lampw
 %out
 base = R(-1.0,0,0,2.92,0.96,0.12) !concrete Static
 rails = TW(B(-0.95,0.36,0.12,2.40,0.12,0.05)) !iron_cast Static
@@ -193,7 +193,7 @@ bars = [B(0,-0.26+0.26*i,0.79,0.66,0.03,0.012) for i in range(3)] !copper Static
 == distribution_pole
 %terminal
 foot = R(0,0,0,0.48,0.48,0.24) !concrete Static
-pole = cone(0.12,0.075,5.40) !timber Static
+pole = cone(0.12,0.075,5.40) | move(0,0,2.70) !timber Static
 arm = B(0.02,0,4.72,0.11,1.50,0.12) | add(TW(box(0.03,0.03,0.72) | rot(50,0,0) | move(0.07,0.28,4.52))) !paint_slate Static
 cups = [_ins | scale(2.6,2.6,4.0) | move(0.02,0.64-0.64*i,4.84) for i in range(3)] !ceramic Static
 steps = [CX(0.13*(1-2*(i%2)),0,1.6+0.30*i,0.012,0.18) for i in range(9)] !steel Static
@@ -220,7 +220,7 @@ slab = R(0,0,0,0.62,0.62,0.10) !concrete Static
 lid = R(0,0,0.10,0.46,0.46,0.03) | cut([box(0.34,0.03,0.02) | move(0,-0.14+0.07*i,0.13) for i in range(5)]) !iron_cast Static
 post = box(0.10,0.10,0.62,z0=0.10) | bevel(vertical,0.01) | move(-0.22,0,0) !concrete Static
 plate = box(0.012,0.09,0.14) | move(-0.166,0,0.58) !paint_ochre Static
-bell = CZ(0.06,0,0.13,0.10,0.16) | add(cone(0.10,0.05,0.10) | move(0.06,0,0.29)) !iron_cast Static
+bell = CZ(0.06,0,0.13,0.10,0.16) | add(cone(0.10,0.05,0.10) | move(0.06,0,0.34)) !iron_cast Static
 pins = [_ins | scale(1.4,1.4,1.6) | move(0.06+0.055*cos(i*120),0.055*sin(i*120),0.38) for i in range(3)] !ceramic Static
 
 == busbar
@@ -269,8 +269,8 @@ _fn = box(0.03,0.13,0.80,z0=0.22) | bevel(all,0.006)
 fins = TW([_fn | move(-0.02+0.094*i,0.365,0) for i in range(12)]) !paint_slate Static
 oil = CX(1.02,0,1.52,0.12,0.44) | add(CZ(0.94,0,1.18,0.025,0.26)) !iron_cast Static
 glass = CX(1.245,0,1.52,0.07,0.015) !glass Static
-_hv = cone(0.055,0.035,0.34) | add([CZ(0,0,0.05+0.07*i,0.070,0.022) for i in range(4)])
-_lv = cone(0.045,0.035,0.12) | add(CZ(0,0,0.04,0.055,0.02))
+_hv = cone(0.055,0.035,0.34) | move(0,0,0.17) | add([CZ(0,0,0.05+0.07*i,0.070,0.022) for i in range(4)])
+_lv = cone(0.045,0.035,0.12) | move(0,0,0.06) | add(CZ(0,0,0.04,0.055,0.02))
 bolts = [CZ(-0.10+0.20*(i%7),0.315-0.63*int(i/7),1.19,0.014,0.016) for i in range(14)] !steel Static
 earth = tube([(1.12,-0.30,0.30),(1.30,-0.32,0.20),(1.34,-0.32,0.02)],r=0.012) !copper Static
 == step_up_transformer
@@ -288,7 +288,7 @@ plate = B(0.5,-0.303,0.62,0.22,0.012,0.18) !paint_ochre Static
 == pole_transformer
 %terminal
 foot = R(-0.16,0,0,0.44,0.44,0.24) !concrete Static
-pole = cone(0.12,0.08,4.40) | move(-0.16,0,0) !timber Static
+pole = cone(0.12,0.08,4.40) | move(-0.16,0,2.20) !timber Static
 arm = B(-0.14,0,3.92,0.10,1.10,0.10) !paint_slate Static
 can = CZ(0.22,0,2.30,0.23,0.72) | bevel(outer_rim,0.03) !paint_slate Static
 fins = [box(0.05,0.012,0.52,z0=2.40) | move(0.245,0,0) | rot(0,0,-105+30*i) | move(0.22,0,0) for i in range(8)] !paint_slate Static
