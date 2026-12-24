@@ -18,6 +18,8 @@ Defects of the game found while building and auditing 0.4.0, and the ones the au
 | D-013 | Blast furnace fed by arms or belts | P1 | closed |
 | D-014 | Goal of the steam drills: text | P3 | closed |
 | D-015 | Recipe book: opening a page | P2 | closed |
+| D-016 | Electrical machine just placed: inspector | P2 | closed |
+| D-017 | Overload relay: text | P3 | closed |
 | D-010 | Goal "products put into crates" | P3 | open, accepted |
 
 ## D-001 Drain valve hardly drains
@@ -98,6 +100,16 @@ Defects of the game found while building and auditing 0.4.0, and the ones the au
 - **Cause:** every slot of the page searched all 506 recipes, and the stage of each.
 - **Changed:** `entelechy/scripts/core/recipe_db.gd`, `quests.gd`: an index made once. Now 12 ms. The first opening of the page after the start still takes about 0.6 s.
 - **Retest:** `test_items`, `test_view`. **Regression:** every suite. Pass.
+
+## D-016 Looking at an electrical machine in the moment it is placed
+- **Reproduce:** place a pole or a contactor while the pointer rests on its cell; found by the survival play of 0.5.0, phases 3 and 4. For up to a tenth of a second the inspector asks for a zone that is not sorted yet.
+- **Expected:** a text. **Actual:** a script error in the log and an empty line; the game went on.
+- **Cause:** a part has no zone until the next step of the circuits.
+- **Changed:** `entelechy/scripts/build/circuit_net.gd`: a new part starts with an empty zone.
+- **Retest:** `test_era3_use :: test_a_machine_just_placed_can_be_looked_at`, new; it fails without the change. Pass.
+
+## D-017 An overload relay calls itself a fuse
+- **Reproduce:** jam a motor behind an overload relay, look at the relay. **Actual:** "FUSE OPEN". **Changed:** `entelechy/scripts/build/circuit_text.gd`: "RELAY OPEN".
 
 ## Faults of test scripts, corrected
 Hammer put into a crate before use; a fuel that was also an ingredient burnt; the sand of the foundry made from its own waste without end; a click too many that fed the next run; dictionaries compared by their order; a hose expected to lift water to a pump. In each case the game was right and the script was changed, never a limit of the game.

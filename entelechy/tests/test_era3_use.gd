@@ -291,3 +291,12 @@ func test_electrical_help_changes_words_only() -> void:
 		heard.append("\n".join(out))
 	Settings.reset_defaults()
 	check(not heard[0].contains("ohm") and heard[1].contains("ohm a core"), "engineering figures only when asked for: %s" % heard[1])
+
+
+func test_a_machine_just_placed_can_be_looked_at() -> void:
+	var a: Vector2i = _put("distribution_pole", 0, 0)
+	_run(0.2)
+	var b: Vector2i = _put("distribution_pole", 6, 0)
+	_cable(a, b, "overhead_line")
+	sim.plant.current.refresh(s.buildings.keys()) # as in the frame before the next step
+	check(CircuitText.diagnose(sim.plant.current, b, s.buildings[b]) != "", "it says something")

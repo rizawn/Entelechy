@@ -10,6 +10,7 @@ func _phase_6() -> void:
 	await have_ready(need)
 	await tidy(20)
 	let_go(need)
+	await _mine_switch(false)
 	var t: Vector2i = at(10, 3)
 	var engine: Vector2i = at(5, 0)
 	var rack: Vector2i = await build("battery_rack", 12, 5)
@@ -66,6 +67,27 @@ func _phase_6() -> void:
 	await until(90.0, func() -> bool: return volts(tool) > 330.0)
 	check("shedder.takes_back", volts(tool) > 330.0, "%.0f V again, %d switchings of the shedder" % [volts(bar), int(s.stats.get("shed", 0))])
 	await stage_done(27)
+
+
+## A breaker at the head of the line to the mine: with the furnace on it the engine alone cannot keep the volts up.
+func _mine_switch(on: bool) -> void:
+	var bar: Vector2i = _works(8, 3)
+	var pole: Array = s.buildings.keys().filter(func(c: Vector2i) -> bool: return s.buildings[c]["kind"] == "distribution_pole" and not Ports.link_between(s.buildings, bar, c, "three_core_cable").is_empty())
+	if not pole.is_empty():
+		await make("motor_breaker", 1)
+		var c: Vector2i = _free_near("motor_breaker", (bar + pole[0]) / 2)
+		await go(w.build.model_position(c))
+		place("motor_breaker", c, 0)
+		mark("Mine line", c)
+		await unwire(bar, pole[0], "three_core_cable")
+		await wire(bar, c, "three_core_cable")
+		await wire(c, pole[0], "three_core_cable", 1, 0)
+	var cut: Vector2i = _mark("Mine line")
+	if bool(s.buildings[cut].get("on", true)) != on:
+		await go(w.build.model_position(cut))
+		hand("")
+		use(cut)
+	check("mine_line.%s" % ("on" if on else "off"), bool(s.buildings[cut].get("on", true)) == on, "%.0f V at the works" % volts(bar))
 
 
 # ------------------------------------------------------------------ 7: a station for the country
@@ -159,11 +181,12 @@ func _phase_7() -> void:
 	var old: Vector2i = works + Vector2i(6, 0)
 	var home_bar: Vector2i = works + Vector2i(8, 3)
 	var line: Array[Vector2i] = _mine_line()
+	await _mine_switch(true)
 	await _feed_mine(line, 60)
 	await keep_fire()
 	await machines(60.0)
 	var before: Array = [volts(home_bar), part(old).zone.hz, watts(old), watts(line[5])]
-	var poles: Array[Vector2i] = await pole_line(station + Vector2i(9, 4), works + Vector2i(14, 13))
+	var poles: Array[Vector2i] = await pole_line(station + Vector2i(9, 4), works + Vector2i(11, 9))
 	await wire(bar, poles[0], "overhead_line")
 	site = works
 	await wire(poles[-1], home_bar, "overhead_line")
@@ -200,7 +223,7 @@ func _feed_mine(line: Array[Vector2i], n: int) -> void:
 
 func _railway(works: Vector2i) -> void:
 	var mine: Vector2i = _mark("Copper mine")
-	var x0: int = mine.x + 1
+	var x0: int = mine.x + 6
 	var x1: int = works.x - 4
 	var row: int = -1
 	for z in range(mine.y + 9, works.y + 12): # the first straight row that is free all along

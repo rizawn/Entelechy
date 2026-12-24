@@ -35,7 +35,6 @@ func site_near(middle: Vector2i, wide: int, deep: int, name_: String) -> void:
 	note("%s at %s" % [name_, site])
 
 
-## A set of things made and held back until they are used.
 ## Slag, gravel and bark fill the yard in time: put a larger crate over a smaller one before there is no room.
 func tidy(free: int = 16) -> void:
 	var room: int = 0
@@ -53,6 +52,7 @@ func tidy(free: int = 16) -> void:
 	await super(free)
 
 
+## A set of things made and held back until they are used.
 func have_ready(items: Dictionary) -> void:
 	for id: String in items:
 		await tidy(10)
@@ -253,11 +253,14 @@ func pole_line(from: Vector2i, to: Vector2i, kind: String = "distribution_pole")
 	return out_
 
 
+## The places where machines take turns stay free.
 func _free_near(kind: String, want: Vector2i) -> Vector2i:
+	var works: Vector2i = _mark("Foundry works")
+	var busy: Array = [works + SHAFT_AT, works + FIRE_AT, works + MOTOR_AT]
 	for ring in 6:
 		for z in range(-ring, ring + 1):
 			for x in range(-ring, ring + 1):
-				if maxi(absi(x), absi(z)) == ring and w.build.where.machine(kind, want + Vector2i(x, z), 0, true)["ok"]:
+				if maxi(absi(x), absi(z)) == ring and busy.all(func(c: Vector2i) -> bool: return c.distance_squared_to(want + Vector2i(x, z)) > 6) and w.build.where.machine(kind, want + Vector2i(x, z), 0, true)["ok"]:
 					return want + Vector2i(x, z)
 	check("free_near.%s" % kind, false, want)
 	return want

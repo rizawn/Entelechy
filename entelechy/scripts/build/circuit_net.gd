@@ -27,7 +27,7 @@ class Part extends RefCounted:
 	var node: int = 0 # its first post
 	var first: int = 0 # its first branch
 	var trafo: int = 0
-	var zone: Zone = null
+	var zone: Zone = Zone.new() # until the next step sorts it in
 	var feed: Zone = null
 	var left_out: bool = false
 	var lame: bool = false # a three-phase motor without its third wire

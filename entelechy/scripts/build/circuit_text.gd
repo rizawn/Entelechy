@@ -21,7 +21,7 @@ static func diagnose(c: Circuits, cell: Vector2i, b: Dictionary) -> String:
 	var el: Dictionary = EraThree.el_of(b["kind"])
 	if b.get("tripped", false):
 		if el.has("amps"):
-			return "%s OPEN: too much current passed. Take a load off, then click to set it again" % ("FUSE" if el.get("drive") == "trip" or b["kind"] == "fuse_module" else "BREAKER")
+			return "%s OPEN: too much current passed. Take a load off, then click to set it again" % ("RELAY" if b["kind"] == "overload_relay" else "FUSE" if el.get("drive") == "trip" or b["kind"] == "fuse_module" else "BREAKER")
 		return "BURNT OUT: click it with a copper coil to wind it again" if not el["type"] in ["load", "draw"] else "BURNT OUT: click it with copper wire to mend it"
 	if not CircuitNet.conducts(b):
 		return "SWITCHED OFF"

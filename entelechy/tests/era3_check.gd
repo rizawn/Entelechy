@@ -98,7 +98,9 @@ func _phase_3() -> void:
 	await build("grounding_rod", 1, 11)
 	await wire(bar, up, "three_core_cable")
 	# the copper mine: a second works of its own
-	await site_near(Vector2i(76, 40), 12, 8, "Copper mine")
+	site = Vector2i(69, 42) # beside the copper patches at (75, 37), looked up on the map
+	await go(Vector3(75, 0, 46))
+	mark("Copper mine", site)
 	var mine: Vector2i = site
 	await cast("reinforced_foundation", 9, 1, 10, 1)
 	var down: Vector2i = await build("step_down_transformer", 9, 1)

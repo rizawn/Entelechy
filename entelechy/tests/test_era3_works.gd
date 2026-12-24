@@ -222,3 +222,63 @@ func test_a_bench_circuit_from_the_mains() -> void:
 	_go(1.0)
 	near(_on(c, 4).watts, little * 2.0, little * 0.2, "half the ohms, twice the watts")
 	_balanced("bench")
+
+
+## Every machine with a motor of its own turns its goods out on current alone.
+func test_every_electric_machine_makes_something() -> void:
+	var lines: PackedStringArray = []
+	for kind: String in EraThree.ELECTRIFIED:
+		if kind in ["electric_drill", "electric_conveyor"]: # a patch, and test_a_motor_drum
+			continue
+		_world(GameSession.create_new(42, GameSession.MODE_CREATIVE))
+		engines = []
+		_pad(-8, -3, 12, 6)
+		var g: Vector2i = _mains("three_phase_alternator")
+		var c: Vector2i = _put(kind, 4, 1)
+		if float(EraThree.el_of(kind)["v"]) > 300.0:
+			_cable(g, c, "three_core_cable")
+		else:
+			var t: Vector2i = _put("lighting_transformer", 0, 2)
+			_cable(g, t, "reinforced_cable")
+			_cable(t, c, "insulated_cable", 1, 0)
+		var id: String = RecipeDB.at(kind)[0]
+		var e: Dictionary = s.crusher_entry(c)
+		e["recipe"] = id
+		for x: String in RecipeDB.RECIPES[id]["in"]:
+			e["in"][x] = int(RecipeDB.RECIPES[id]["in"][x]) * 2
+		s.buildings[c]["water"] = PlantSim.capacity(s.buildings[c], "water")
+		var took: float = 0.0
+		while took < 120.0 and int(s.stats.get("worked:" + kind, 0)) == 0:
+			_go(5.0)
+			took += 5.0
+		lines.append("%s %s %.0f s %.0f rpm" % [kind, id, took, absf(sim.rpm_of(c))])
+		check(int(s.stats.get("worked:" + kind, 0)) > 0, "%s makes %s: %s" % [kind, id, sim.readings(c)])
+		_balanced(kind)
+	print("  BENCH ", "; ".join(lines))
+
+
+## 12 kW is more than one turbine has: the store fills slower.
+func test_the_melting_furnace_wants_a_power_station() -> void:
+	var speed: Array[float] = []
+	for n in [1, 3]:
+		_world(GameSession.create_new(42, GameSession.MODE_CREATIVE))
+		engines = []
+		_pad(-8, -3, 14, 22)
+		var bar: Vector2i = _put("busbar", 3, 4)
+		for i in n:
+			var e: Vector2i = _put("steam_turbine", -4, i * 4)
+			s.buildings[e]["set"] = 2
+			engines.append(e)
+			_cable(_put("turbo_alternator", -3, i * 4), bar, "feeder_cable")
+		var c: Vector2i = _put("electric_arc_furnace", 9, 4)
+		for way in 3: # two wires at a time, so that all three phases carry it
+			_cable(bar, c, "reinforced_cable", way, 0) if way == 0 else null
+		var f: Dictionary = s.crusher_entry(c)
+		f["recipe"] = RecipeDB.at("electric_arc_furnace")[0]
+		for x: String in RecipeDB.RECIPES[f["recipe"]]["in"]:
+			f["in"][x] = int(RecipeDB.RECIPES[f["recipe"]]["in"][x]) * 3
+		_go(120.0)
+		speed.append(float(s.stats.get("worked:electric_arc_furnace", 0)))
+		print("  BENCH melting furnace with %d turbines: %.0f W at %.0f V, %d runs in 120 s" % [n, _watts(c), _part(c).volts, speed[-1]])
+		_balanced("%d turbines" % n)
+	check(speed[1] >= 2.0 and speed[1] > speed[0], "three turbines melt, one does not in this time: %s" % [speed])
