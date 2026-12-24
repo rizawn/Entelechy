@@ -26,6 +26,7 @@ static var HOOKS: Dictionary = BuildingDB.shared({"power_pole": Vector3(0.05, 2.
 	"float_switch": Vector3(0.0, 0.90, 0.0), "pressure_switch": Vector3(0.0, 0.90, 0.0), "temperature_switch": Vector3(0.0, 0.90, 0.0), "speed_switch": Vector3(0.0, 0.90, 0.0), "limit_switch": Vector3(0.0, 0.90, 0.0),
 	"solenoid_valve": Vector3(0.08, 0.50, 0.0), "steam_solenoid_valve": Vector3(0.10, 0.58, 0.0), "signal_lamp": Vector3(0.0, 1.60, 0.0), "alarm_bell": Vector3(0.0, 1.16, 0.0),
 	"factory_lamp": Vector3(0.0, 2.65, 0.0), "arc_floodlight": Vector3(0.09, 1.05, 0.0), "street_lamp": Vector3(0.0, 2.90, 0.0), "ventilation_fan": Vector3(0.0, 1.08, 0.0), "cooling_tower": Vector3(-0.42, 1.23, 0.0),
+	"rail_signal": Vector3(0.05, 1.33, 0.0), "rail_feeder": Vector3(0.0, 1.30, -0.10), "traction_substation": [Vector3(-0.18, 1.60, -0.36), Vector3(0.66, 1.60, -0.36)],
 	"electrical_workstation": Vector3(0.5, 0.90, 0.32), "control_cabinet": Vector3(0.0, 1.66, -0.10), "electric_inserter": Vector3(-0.22, 0.44, -0.18), "electric_pump": Vector3(0.0, 0.98, 0.0),
 	"electric_industrial_pump": Vector3(0.0, 0.81, -0.24), "high_capacity_pump": Vector3(0.0, 1.01, 0.98), "resistance_furnace": Vector3(0.0, 1.15, 0.0), "electric_arc_furnace": Vector3(-1.32, 2.17, 0.5)}
 	.merged(_motor_hooks()))
@@ -38,11 +39,11 @@ const OVERHEAD: Dictionary = {"distribution_pole": [Vector3(0.02, 5.04, -0.64), 
 	"pole_transformer": [Vector3(-0.14, 4.16, -0.46), Vector3(-0.14, 4.16, 0.0), Vector3(-0.14, 4.16, 0.46)]}
 ## lamp -> [colour, energy, range]
 const LAMPS: Dictionary = {"electric_lamp": [Color(1.0, 0.86, 0.62), 2.2, 9.0], "factory_lamp": [Color(1.0, 0.88, 0.68), 3.5, 14.0], "arc_floodlight": [Color(0.95, 0.96, 1.0), 6.0, 30.0],
-	"street_lamp": [Color(1.0, 0.86, 0.62), 3.5, 16.0], "signal_lamp": [Color(1.0, 0.25, 0.12), 0.8, 3.0]}
+	"street_lamp": [Color(1.0, 0.86, 0.62), 3.5, 16.0], "signal_lamp": [Color(1.0, 0.25, 0.12), 0.8, 3.0], "rail_signal": [Color(0.75, 1.0, 0.8), 0.6, 3.0]}
 const HOOK: Vector3 = Vector3(0.0, 0.45, 0.0)
 ## item -> [material, radius, sag per metre]
 const LINES: Dictionary = {"water_hose": ["ent_rubber", 0.03, 0.05], "steam_hose": ["ent_cloth", 0.045, 0.04], "insulated_cable": ["ent_rubber", 0.012, 0.05], "reinforced_cable": ["ent_rubber", 0.026, 0.035],
-	"control_wire": ["ent_paint_red", 0.007, 0.05], "three_core_cable": ["ent_rubber", 0.020, 0.04], "feeder_cable": ["ent_rubber", 0.038, 0.03], "overhead_line": ["ent_copper", 0.014, 0.02]}
+	"control_wire": ["ent_paint_red", 0.007, 0.05], "three_core_cable": ["ent_rubber", 0.020, 0.04], "feeder_cable": ["ent_rubber", 0.038, 0.03], "overhead_line": ["ent_copper", 0.014, 0.02], "contact_wire": ["ent_copper", 0.010, 0.002], "railway_cable": ["ent_rubber", 0.030, 0.03]}
 ## Belts and trays a machine can dock to with a lip.
 const DOCKS: PackedStringArray = ["conveyor", "conveyor_corner", "inclined_conveyor", "splitter", "merger", "sorter", "fast_conveyor", "fast_corner"]
 ## Where vapour leaves a machine, in its own frame.
@@ -87,7 +88,7 @@ func refresh() -> void:
 		var b: Dictionary = all[c]
 		var kind: String = b["kind"]
 		if MachineMotion.PARTS.has(kind) or VENTS.has(kind) or BuildingDB.INFO[kind].has("watts") or BuildingDB.like(kind) in ["hand_water_pump", "fuse_module", "custom_drive", "steam_pump"] \
-				or kind in ["ventilation_fan", "cooling_tower", "rotary_converter"] or EraThree.el_of(kind).get("type", "") == "contact" or b.has("board"):
+				or kind in ["ventilation_fan", "cooling_tower", "rotary_converter", "traction_substation"] or EraThree.el_of(kind).get("type", "") == "contact" or b.has("board"):
 			_live.append(c)
 		for l: Dictionary in b.get("links", []):
 			if all.has(l["to"]):
@@ -161,6 +162,10 @@ static func _motor_hooks() -> Dictionary:
 
 func _tie(c: Vector2i, l: Dictionary) -> void:
 	if l["item"] == "armoured_cable": # it lies in the ground
+		return
+	if l["item"] == "contact_wire":
+		var ends: Array = [c, l["to"]].map(func(x: Vector2i) -> Vector3: return world.sim.plant.trains.rails.over(x) if world.session.buildings[x]["kind"] == "catenary_mast" else hook(x))
+		_hang(ends[0], ends[1], l["item"], l.get("burnt", false))
 		return
 	if l["item"] != "overhead_line":
 		_hang(hook(c, int(l.get("a", 0))), hook(l["to"], int(l.get("b", 0))), l["item"], l.get("burnt", false))
@@ -289,8 +294,10 @@ func _show(c: Vector2i, b: Dictionary, node: Node3D, delta: float) -> void:
 		"energy_meter":
 			var p: CircuitNet.Part = world.sim.plant.current.by_cell.get(c)
 			(parts["Needle"] as Node3D).rotation.y += delta * (minf(p.watts / 200.0, 12.0) if p != null else 0.0)
-		"ventilation_fan", "cooling_tower", "rotary_converter":
+		"ventilation_fan", "cooling_tower", "rotary_converter", "traction_substation":
 			_turn(c, node, delta * 14.0 if Circuits.runs(b) else 0.0)
+		"rail_signal": # the arm drops while it has current
+			(node.get_meta("hinge") as Node3D).rotation.x = move_toward((node.get_meta("hinge") as Node3D).rotation.x, 0.8 if Circuits.runs(b) else 0.0, delta * 2.0)
 		"tachometer":
 			(parts["Needle"] as Node3D).rotation.x = lerpf(1.4, -1.4, minf(absf(world.sim.rpm_of(c)) / 400.0, 1.0))
 		"water_meter":

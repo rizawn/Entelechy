@@ -205,3 +205,66 @@ func test_a_board_from_a_broken_file_is_refused() -> void:
 			{"parts": [{"kind": "relay", "x": 0, "y": 0, "r": 0, "in": "yes"}], "wires": []}]:
 		check(Board.read(bad, "control_cabinet") == null, "refused: %s" % [bad])
 	check(Board.read(good, "crate") == null, "a crate has no board")
+
+
+func test_a_railway_by_hand() -> void:
+	_main()
+	var i: Interaction = app.world.interaction
+	var trains: Trains = app.world.sim.plant.trains
+	for x in range(0, 12):
+		app.world.build.add_part("concrete_foundation", Vector2i(x, 1), 0, 0, app.world.build.base_y(Vector2i(0, 1)))
+		_stand("rail", x, 1)
+	var side: Vector2i = _stand("rail_station", 5, 2, 3)
+	app.world.sim.advance(0.2)
+	_hand({"ore_wagon": 1, "ore": 30})
+	i.use.operate(Vector2i(4, 1), "rail")
+	eq(app.session.trains.size(), 1, "the wagon stands on the rails")
+	eq(app.session.inventory.count("ore_wagon"), 0, "and left the bag")
+	var id: int = app.session.trains[0]["cars"][0]["id"]
+	var at: Vector3 = trains.pose(trains.car_of(id)).origin
+	i.rig.first_person = true
+	i.rig.fp_pos = at + Vector3(0.0, 0.0, 2.5)
+	i.build_kind = ""
+	i.pick(at + Vector3(0.0, 1.6, 2.5), Vector3(0.0, -1.0, -2.5))
+	eq(i.hover.get("car", 0), id, "the pointer finds it")
+	check(i.prompt.contains("uncouple") == false and i.prompt.contains("[X]"), i.prompt)
+	i.take_in_hand("ore")
+	i.rail.click(id)
+	eq(Trains.load_of(trains.car_of(id)), 20, "a handful of ore")
+	_hand({})
+	i.rail.click(id)
+	app.world.sim.advance(0.3)
+	check(absf(app.session.trains[0]["v"]) > 0.2, "a push moves it")
+	i.rail.take(id)
+	eq(app.session.trains.size(), 1, "not while it moves")
+	app.session.trains[0]["brake"] = true
+	for k in 20:
+		app.world.sim.advance(0.1)
+	i.rail.take(id)
+	eq([app.session.trains.size(), app.session.inventory.count("ore_wagon"), app.session.inventory.count("ore")], [0, 1, 20], "off again, with its load")
+	i.plant.configure(side)
+	eq(int(app.session.buildings[side]["set"]), 1, "the platform unloads now")
+	_hand({"electric_locomotive": 1})
+	i.use.operate(Vector2i(4, 1), "rail")
+	id = app.session.trains[0]["cars"][0]["id"]
+	i.rail.click(id)
+	eq(i.rail.riding, id, "in the cab")
+	var t: Dictionary = app.session.trains[0]
+	var key: InputEventAction = InputEventAction.new()
+	key.pressed = true
+	for step: Array in [["move_forward", 1], ["move_forward", 2], ["move_back", 1], ["jump", 0]]:
+		key.action = step[0]
+		check(i.rail.drive(key), step[0])
+		eq(t["notch"], step[1], "%s: notch" % step[0])
+	key.action = "build_rotate"
+	i.rail.drive(key)
+	eq(t["rev"], -1, "the other direction")
+	i.rail.process()
+	check((i.rig.seat as Vector3).distance_to(trains.pose(t["cars"][0]).origin) < 1.0, "the player sits in it")
+	i.rail.tell()
+	check(i.prompt.begins_with("Backward") and String(i.inspector["lines"][0]) != "", i.prompt)
+	key.action = "use"
+	i.rail.drive(key)
+	eq([i.rail.riding, i.rig.seat], [0, null], "out again")
+	i.rail.second(id)
+	check(t["auto"], "and it may run by itself")

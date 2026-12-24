@@ -52,6 +52,7 @@ func setup(game_session: GameSession, builder: BuildManager) -> void:
 	build = builder
 	logistics = Logistics.new(session)
 	plant = PlantSim.new(self)
+	build.under_car = plant.trains.stands_on
 	logistics.arms = Arms.new(logistics, plant)
 	build.buildings_changed.connect(mark_dirty)
 	mark_dirty()
@@ -83,6 +84,7 @@ func _exit_tree() -> void:
 		logistics.arms = null
 	if plant != null:
 		plant.current = null
+		plant.trains = null
 		plant.heat = null
 
 

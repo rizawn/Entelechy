@@ -143,6 +143,9 @@ static func link_problem(buildings: Dictionary, a: Vector2i, b: Vector2i, item: 
 	if EraThree.CABLES.has(item) and item != "insulated_cable":
 		most = mini(EraThree.CABLES[item]["span"], mini(BuildingDB.INFO[buildings[a]["kind"]].get("span", 8), BuildingDB.INFO[buildings[b]["kind"]].get("span", 8)))
 		var poles: bool = BuildingDB.like(buildings[a]["kind"]) == "power_pole" and BuildingDB.like(buildings[b]["kind"]) == "power_pole"
+		if item == "contact_wire":
+			return "contact wire hangs between railway masts and rail feeders" if not [a, b].all(func(c: Vector2i) -> bool: return buildings[c]["kind"] in ["catenary_mast", "rail_feeder"]) \
+				else "%d m apart, at most %d m" % [link_length(a, b), most] if link_length(a, b) > most else ""
 		if EraThree.CABLES[item].has("bare") and not poles and link_length(a, b) > 8:
 			return "bare line hangs between poles; its last 8 m may lead down to a machine"
 	if link_length(a, b) > most:

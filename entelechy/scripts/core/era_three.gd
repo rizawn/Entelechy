@@ -15,6 +15,8 @@ const CABLES: Dictionary = {
 	"three_core_cable": {"cores": 3, "ohm": 0.006, "amps": 40.0, "volts": 500.0, "span": 12},
 	"overhead_line": {"cores": 3, "ohm": 0.004, "amps": 60.0, "volts": 4000.0, "span": 40, "bare": true},
 	"armoured_cable": {"cores": 3, "ohm": 0.004, "amps": 60.0, "volts": 4000.0, "span": 24, "buried": true},
+	"contact_wire": {"cores": 1, "ohm": 0.0005, "amps": 120.0, "volts": 700.0, "span": 12, "bare": true},
+	"railway_cable": {"cores": 2, "ohm": 0.002, "amps": 80.0, "volts": 750.0, "span": 16},
 	"feeder_cable": {"cores": 3, "ohm": 0.001, "amps": 200.0, "volts": 600.0, "span": 12},
 }
 
@@ -84,6 +86,18 @@ const MACHINES: Dictionary = {
 		"role": "A motor and a small dynamo in one housing: 230 V alternating in, 55 V direct out. Fills a battery bank without boiling it."},
 	"rotary_converter": {"name": "Rotary converter", "group": "Electric", "ports": [], "covers": [Vector2i(1, 0)], "base": 1, "el": {"type": "charger", "posts": ["L", "N", "+", "-"], "ways": [["230 V in", [0, 1]], ["138 V out", [2, 3]]], "from": 230.0, "v": 138.0, "w": 4000.0},
 		"role": "4 kW from 230 V alternating to 138 V direct: for battery racks and for trains."},
+	"traction_substation": {"name": "Traction substation", "group": "Railway", "ports": [], "covers": [Vector2i(1, 0)], "base": 2, "el": {"type": "charger", "posts": ["L1", "L2", "+", "-"], "ways": [["400 V in", [0, 1]], ["600 V out", [2, 3]]], "from": 400.0, "v": 600.0, "w": 12000.0, "reserve": 80000.0},
+		"role": "A motor, a flywheel and a generator on one shaft: up to 12 kW from two wires of a 400 V line, 600 V direct for trains. The flywheel carries a train over its start. The plus goes to the wire over the track, the minus to the rails."},
+	# ---- railway
+	"rail": {"name": "Rail", "group": "Railway", "ports": [], "role": "One metre of track. Pieces join by themselves where their ends meet, also up a gentle slope."},
+	"rail_curve": {"name": "Rail curve", "group": "Railway", "ports": [], "covers": [Vector2i(1, 0), Vector2i(1, 1), Vector2i(2, 1), Vector2i(2, 2)], "role": "A quarter turn to the right with a radius of 2.5 m. From its other end it turns left."},
+	"rail_switch": {"name": "Rail switch, right", "group": "Railway", "ports": [], "covers": [Vector2i(1, 0), Vector2i(2, 0), Vector2i(1, 1), Vector2i(2, 1), Vector2i(2, 2)], "role": "Leads straight on or to the right. Click it to set it over; not while a car stands on it."},
+	"rail_switch_left": {"name": "Rail switch, left", "group": "Railway", "ports": [], "covers": [Vector2i(1, 0), Vector2i(2, 0), Vector2i(1, -1), Vector2i(2, -1), Vector2i(2, -2)], "role": "Leads straight on or to the left. Click it to set it over; not while a car stands on it."},
+	"rail_buffer": {"name": "Buffer stop", "group": "Railway", "ports": [], "role": "The end of a track. An automatic train turns back in front of it."},
+	"rail_station": {"name": "Loading platform", "group": "Railway", "ports": [], "role": "Stands beside a rail and faces it. Holds 400 pieces and gives them to the wagon in front of it, or takes them. Arms and belts serve it like a crate."},
+	"rail_signal": {"name": "Rail signal", "group": "Railway", "ports": [], "el": {"type": "load", "posts": ["1", "2"], "v": 24.0, "w": 5.0}, "role": "Faces the rail on the right of the coming train. With 24 V it shows clear; without current it is at danger and automatic trains wait."},
+	"catenary_mast": {"name": "Railway mast", "group": "Railway", "ports": [], "span": 12, "el": {"type": "joint", "posts": ["+"]}, "role": "Faces the rail and holds the contact wire over its middle. Up to 12 m to the next mast, closer in a curve. Where no wire hangs between two masts, a section ends."},
+	"rail_feeder": {"name": "Rail feeder", "group": "Railway", "ports": [], "span": 12, "el": {"type": "joint", "posts": ["+", "-"]}, "role": "Faces the rail. The cable from the substation ends here: contact wire leads its plus up to a mast, a copper bond joins its minus to the rails."},
 	# ---- distribution
 	"distribution_pole": {"like": "power_pole", "name": "Line pole", "group": "Electric", "ports": [], "span": 24, "el": {"type": "joint", "posts": ["1", "2", "3"]}, "role": "A crossarm with three porcelain insulators. Overhead line reaches 24 m to the next one."},
 	"transmission_tower": {"like": "power_pole", "name": "Transmission tower", "group": "Electric", "ports": [], "span": 40, "covers": [Vector2i(1, 0), Vector2i(0, 1), Vector2i(1, 1)], "base": 1, "el": {"type": "joint", "posts": ["1", "2", "3"]}, "role": "Steel lattice. Overhead line reaches 40 m between two towers."},
@@ -206,13 +220,14 @@ static func el_of(kind: String) -> Dictionary:
 				_el[k] = MACHINES[k]["el"]
 		for k: String in ELECTRIFIED:
 			_el[k] = BuildingDB.INFO[k]["el"]
+		_el["electric_locomotive"] = Rails.CARS["electric_locomotive"]["el"]
 		for k: String in EraThreeParts.PARTS:
 			_el[k] = EraThreeParts.PARTS[k]["el"]
 	return _el.get(kind, {})
 
 
 static func name_of(kind: String) -> String:
-	return EraThreeParts.PARTS[kind]["name"] if EraThreeParts.PARTS.has(kind) else BuildingDB.display_name(kind)
+	return ItemDB.item_name(kind)
 
 
 ## Where a cable with so many cores can end on a part: [[name, [posts]]].
@@ -280,7 +295,7 @@ const STAGES: Array[Dictionary] = [
 			["stored", "Keep 1000 kJ in batteries", "live", 1000],
 			["backup", "Let a transfer switch go over to its second source", "transferred", 1],
 			["shed", "Let a load shedder drop its line and take it back", "shed", 2]]},
-	{"name": "Power for a country", "unlocks": ["hydro_turbine", "turbo_alternator", "rail", "rail_curve", "rail_switch", "rail_buffer", "rail_station", "rail_signal", "catenary_mast", "contact_wire", "traction_motor", "ore_wagon", "electric_locomotive"],
+	{"name": "Power for a country", "unlocks": ["hydro_turbine", "turbo_alternator", "rail", "rail_curve", "rail_switch", "rail_buffer", "rail_station", "rail_signal", "catenary_mast", "rail_switch_left", "rail_feeder", "traction_substation", "contact_wire", "railway_cable", "railway_insulator", "wheelset", "coupler", "traction_motor", "current_collector", "drum_controller", "ore_wagon", "electric_locomotive"],
 		"why": "One station, one line, and trains that bring what it feeds.",
 		"goals": [
 			["hydro", "Take 1000 W from river turbines", "live", 1000],

@@ -41,6 +41,8 @@ static func value(plant: PlantSim, c: Vector2i, what: String) -> float:
 			return float(PlantText.degrees(b)) if info.has("fire") else -1.0
 		"speed":
 			return absf(plant.sim.rpm_of(c)) if BuildingDB.turns(b["kind"]) else -1.0
+	if Rails.is_track(b["kind"]):
+		return float(plant.trains.stands_on(c))
 	if BuildingDB.is_crate(b["kind"]):
 		return float(Logistics.crate_total(b) >= int(BuildingDB.CRATES[b["kind"]]))
 	return float(not (b.get("items", []) as Array).is_empty()) if BuildingDB.MOVERS.has(b["kind"]) else -1.0

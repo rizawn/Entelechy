@@ -39,7 +39,7 @@ const WHEEL_SPACING: int = 4
 const WHEEL_MIN_FLOW: float = 0.3
 
 ## What a storage building holds. A bin takes one kind of item only.
-const CRATES: Dictionary = {"crate_small": 60, "crate": 200, "bin": 400, "crate_large": 600, "steel_crate": 1200, "silo": 4000}
+const CRATES: Dictionary = {"crate_small": 60, "crate": 200, "bin": 400, "crate_large": 600, "steel_crate": 1200, "silo": 4000, "rail_station": 400}
 ## How many pieces of each input movers put into a machine before they wait (hands may add more).
 const FEED_MAX: int = 20
 
@@ -204,7 +204,7 @@ const FUEL_MAX: int = 20
 const ASH_J: float = 1500000.0
 ## Gears a custom transmission takes -> teeth.
 const DRIVE_GEARS: Dictionary = {"gear_wood": 12, "iron_gear": 16, "gear_large": 24}
-const GROUPS: PackedStringArray = ["Power", "Transmission", "Control", "Processing", "Logistics", "Water", "Steam", "Electric", "Switchgear", "Automation", "Meters", "Concrete", "Structure", "Walls", "Roof", "Access"]
+const GROUPS: PackedStringArray = ["Power", "Transmission", "Control", "Processing", "Logistics", "Water", "Steam", "Electric", "Switchgear", "Automation", "Meters", "Railway", "Concrete", "Structure", "Walls", "Roof", "Access"]
 const MOVERS: PackedStringArray = ["hopper", "chute", "conveyor", "conveyor_corner", "inclined_conveyor", "fast_conveyor", "fast_corner", "electric_conveyor", "splitter", "merger", "sorter"]
 const MAX_CHUTES: int = 3
 

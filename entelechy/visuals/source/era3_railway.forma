@@ -1,0 +1,163 @@
+# v0.5.0 railway. Track along X, middle of the rails 0.6 m apart, top of the rail 0.16 m above the ground.
+# Curves have a radius of 2.5 m about (-0.5,-2.5); a right-hand branch leads to -Y. Cars look along +X.
+%include era3_common.forma
+AX = 0.5
+&TIE(px) = box(0.15,0.90,0.07,z0=0.03) | bevel(all,0.008) | move(px,0,0)
+&RL(px,ln) = B(px,0,0.10,ln,0.090,0.012) | add(B(px,0,0.11,ln,0.018,0.036)) | add(B(px,0,0.14,ln,0.046,0.020))
+&CLIP(px) = TW(B(px,0.36,0.10,0.05,0.04,0.018)) | add(TW(B(px,0.24,0.10,0.05,0.04,0.018)))
+&ARC(rr) = pipe(rr+0.045,rr-0.045,0.012,segs=160) | move(0,0,0.10) | add(pipe(rr+0.009,rr-0.009,0.036,segs=160) | move(0,0,0.11)) | add(pipe(rr+0.023,rr-0.023,0.020,segs=160) | move(0,0,0.14))
+&QUARTER(ee) = ee | intersect(box(4,4,2) | move(2,2,0)) | move(-0.5,-2.5,0)
+&ROUND(ee,nn) = [ee | move(0,2.5,0) | rot(0,0,-(i+0.5)*90/nn) for i in range(nn)] | move(-0.5,-2.5,0)
+%% round
+bed = QUARTER(pipe(2.98,2.02,0.045,segs=96)) !gravel Static
+rails = QUARTER(ARC(2.8) | add(ARC(2.2))) !steel Static
+%% fork
+_bed = B(1.0,0,0,3.0,0.96,0.045) | add(QUARTER(pipe(2.98,2.02,0.044,segs=96)))
+bed = _bed !gravel Static
+_ties = [TIE(-0.25+0.5*i) for i in range(6)] | add(ROUND(TIE(0),8) | cut(B(1.0,0.2,0,3.0,1.34,0.4)))
+rails = TW(RL(1.0,3.0) | move(0,0.30,0)) | add(QUARTER(ARC(2.8) | add(ARC(2.2)))) !steel Static
+stand = R(0.0,0.44,0,0.20,0.10,0.16) | add(CZ(0.0,0.44,0.16,0.018,0.46)) | add(B(0.0,0.20,0.06,0.03,0.46,0.02)) !iron_cast Static
+target = cyl(0.10,0.014,segs=32,axis=x,at=(0,0,0)) | add(box(0.012,0.05,0.22)) | move(0.0,0.44,0.62) !paint_ochre Lever
+grip = CX(0.10,0.44,0.36,0.014,0.24) | add(CX(0.22,0.44,0.36,0.022,0.06)) !paint_red Lever
+
+== rail
+bed = B(0,0,0,1.0,0.96,0.045) !gravel Static
+ties = TU(TIE(0.25)) !timber Static
+rails = TW(RL(0,1.0) | move(0,0.30,0)) !steel Static
+clips = TU(CLIP(0.25)) !iron_cast Static
+== rail_curve
+%round
+ties = ROUND(TIE(0),8) !timber Static
+clips = ROUND(CLIP(0),8) !iron_cast Static
+== rail_switch
+%fork
+ties = _ties !timber Static
+== rail_switch_left
+_bed = B(1.0,0,0,3.0,0.96,0.045) | add(QUARTER(pipe(2.98,2.02,0.044,segs=96)) | mirror(y))
+bed = _bed !gravel Static
+ties = [TIE(-0.25+0.5*i) for i in range(6)] | add(ROUND(TIE(0),8) | cut(B(1.0,0.2,0,3.0,1.34,0.4)) | mirror(y)) !timber Static
+rails = TW(RL(1.0,3.0) | move(0,0.30,0)) | add(QUARTER(ARC(2.8) | add(ARC(2.2))) | mirror(y)) !steel Static
+stand = R(0.0,-0.44,0,0.20,0.10,0.16) | add(CZ(0.0,-0.44,0.16,0.018,0.46)) | add(B(0.0,-0.20,0.06,0.03,0.46,0.02)) !iron_cast Static
+target = cyl(0.10,0.014,segs=32,axis=x,at=(0,0,0)) | add(box(0.012,0.05,0.22)) | move(0.0,-0.44,0.62) !paint_ochre Lever
+grip = CX(0.10,-0.44,0.36,0.014,0.24) | add(CX(0.22,-0.44,0.36,0.022,0.06)) !paint_red Lever
+== rail_buffer
+bed = B(0,0,0,1.0,0.96,0.045) !gravel Static
+ties = TU(TIE(0.25)) !timber Static
+rails = TW(RL(-0.15,0.70) | move(0,0.30,0)) !steel Static
+posts = TW(B(0.27,0.30,0.05,0.12,0.12,0.60)) | add(TW(box(0.07,0.08,0.62) | rot(0,-42,0) | move(0.12,0.30,0.34))) !iron_cast Static
+beam = R(0.22,0,0.42,0.12,0.96,0.20) !paint_red Static
+pads = TW(CX(0.13,0.30,0.52,0.085,0.06)) !iron_cast Static
+stripes = TW(B(0.158,0.10,0.425,0.004,0.07,0.19)) !ceramic Static
+== rail_station
+deck = B(0,0,0.60,0.94,0.96,0.06) | add([B(-0.36+0.18*i,0,0.66,0.165,0.96,0.03) for i in range(5)]) !timber Static
+legs = Q4(B(0.38,0.40,0,0.10,0.10,0.60)) !timber Static
+braces = TW(box(0.86,0.03,0.07) | rot(0,38,0) | move(0,0.41,0.32)) !iron_cast Static
+_bin = B(-0.08,0,0.69,0.66,0.84,0.52) | cut(B(-0.08,0,0.74,0.60,0.78,0.60))
+bin = _bin !sheet Static
+ribs = [B(-0.08,0,0.74+0.38*i,0.70,0.88,0.05) for i in range(2)] | cut(B(-0.08,0,0.60,0.60,0.78,0.80)) !iron_cast Static
+chute = box(0.42,0.56,0.02) | add(TW(box(0.42,0.02,0.10) | move(0,0.28,0.05))) | rot(0,16,0) | move(0.36,0,0.80) !iron_cast Static
+sign = B(-0.40,0.40,1.20,0.04,0.04,0.50) | add(B(-0.38,0.22,1.44,0.02,0.40,0.24)) !paint_slate Static
+arrow = B(-0.365,0.22,1.52,0.008,0.24,0.05) !paint_ochre Static
+%lampf
+== rail_signal
+%terminal
+foot = R(0,0,0,0.34,0.34,0.14) !concrete Static
+post = CZ(0,0,0.10,0.045,2.45) !iron_cast Static
+ladder = TW(CZ(-0.14,0.10,0.10,0.010,1.80)) | add([CY(-0.14,0,0.35+0.28*i,0.008,0.20) for i in range(6)]) !steel Static
+head = R(0,0,2.05,0.12,0.24,0.46) !paint_slate Static
+arm = box(0.02,0.62,0.12) | add(box(0.022,0.12,0.12) | move(0,0,0)) | move(0.075,-0.36,2.38) !paint_red Lever
+bar = box(0.024,0.07,0.122) | move(0.075,-0.52,2.38) !ceramic Lever
+lens = CX(0.075,0,2.18,0.055,0.04) !glass Static
+glow = CX(0.078,0,2.18,0.058,0.036) !glow_lamp Glow
+box_ = R(-0.02,0,1.00,0.16,0.20,0.26) | move(0.07,0,0) !sheet Static
+pins = PINS(2,0.10,1.26) | move(0.05,0,0) !ceramic Static
+== catenary_mast
+foot = R(-0.10,0,0,0.44,0.44,0.24) !concrete Static
+mast = TW(B(-0.10,0.07,0.20,0.10,0.025,3.70)) | add([box(0.02,0.20,0.03) | rot(44*(1-2*(i%2)),0,0) | move(-0.10,0,0.45+0.24*i) for i in range(14)]) !iron_cast Static
+arm = CX(0.40,0,3.72,0.026,1.10) | add(cyl(0.018,1.12,segs=16,axis=x) | rot(0,17,0) | move(0.40,0,3.54)) !paint_slate Static
+_ri = revolve([(0,0),(0.022,0),(0.022,0.02),(0.048,0.03),(0.022,0.05),(0.048,0.065),(0.022,0.085),(0.048,0.10),(0.022,0.12),(0.022,0.15),(0,0.15)],segs=24)
+insulator = _ri | scale(1,1,1.6) | move(1.0,0,3.40) !ceramic Static
+hanger = CZ(1.0,0,3.30,0.010,0.12) | add(CZ(1.0,0,3.63,0.014,0.10)) | add(B(1.0,0,3.295,0.05,0.06,0.02)) !steel Static
+plate = B(-0.045,0,1.50,0.010,0.16,0.20) !paint_ochre Static
+== rail_feeder
+%terminal
+%stand
+case = R(0,0,0.80,0.24,0.34,0.36) !paint_slate Static
+pins = _ins | scale(2.2,2.2,3.0) | move(0,0.10,1.16) !ceramic Static
+low = _ins | scale(1.2,1.2,1.2) | move(0,-0.10,1.16) !ceramic Static
+sign = box(0.008,0.12,0.03) | add(box(0.008,0.03,0.12)) | move(0.124,0.08,0.99) | add(box(0.008,0.10,0.03) | move(0.124,-0.09,0.99)) !paint_ochre Static
+bond = cyl(0.016,0.72,segs=12,axis=x) | rot(0,-3,0) | move(0.36,-0.08,0.07) | add(CZ(0.02,-0.08,0.05,0.016,0.78)) | add(B(0.71,-0.08,0.09,0.05,0.10,0.03)) !copper Static
+== traction_substation
+%terminal
+bed = R(0.5,0,0,1.92,0.86,0.12) !iron_cast Static
+motor = CX(0.00,0,AX,0.30,0.58) | bevel(outer_rim,0.03) !paint_slate Static
+fins = [B(0.00,0,0.28,0.50,0.014,0.05) | rot(i*18,0,0) | move(0,0,AX) for i in range(20)] !paint_slate Static
+yoke = PX(0.92,0,AX,0.35,0.29,0.48) !paint_ochre Static
+rotor = CX(0.92,0,AX,0.22,0.44) | cut([box(0.6,0.025,0.05) | move(0,0,0.22) | rot(i*30,0,0) | move(0.92,0,AX) for i in range(12)]) | add(CX(0.76,0,AX,0.04,1.20)) !copper Spin_Main
+hub = SPIN(6,B(0.46,0,0.03,0.05,0.03,0.08)) | add(CX(0.46,0,AX,0.06,0.10)) !paint_ochre Spin_Main
+_b = B(0,0,0.12,0.10,0.28,0.32) | add(CX(0,0,AX,0.085,0.10))
+bearings = _b | move(1.30,0,0) !iron_cast Static
+feet = B(0.00,0,0.10,0.44,0.46,0.22) | add(B(0.92,0,0.10,0.36,0.46,0.14)) !iron_cast Static
+frame_ = [B(-0.36+0.86*i,0.36,0.10,0.05,0.05,1.36) for i in range(3)] !iron_cast Static
+panel = R(0.5,0.36,0.98,1.80,0.05,0.52) !stone Static
+dials = [cyl(0.085,0.03,segs=32,axis=y,at=(0.05+0.45*i,0.33,1.30)) for i in range(3)] !bronze Static
+faces = [cyl(0.072,0.034,segs=32,axis=y,at=(0.05+0.45*i,0.329,1.30)) for i in range(3)] !ceramic Static
+knife = [box(0.03,0.12,0.02) | add(box(0.02,0.02,0.16) | move(0,-0.05,0.05)) | move(0.20+0.30*i,0.29,1.06) for i in range(3)] !copper Static
+pins = [_ins | scale(1.6,1.6,1.8) | move(-0.26+0.52*int(i/2)+0.98*int(i/2)*0+0.16*i,0.36,1.50) for i in range(4)] !ceramic Static
+
+# ---------------------------------------------------------------- cars, on their wheels, middle at the origin
+%% axles
+_wh = revolve([(0,-0.030),(0.150,-0.030),(0.155,-0.022),(0.152,0.030),(0.178,0.034),(0.176,0.048),(0.10,0.048),(0.09,0.020),(0.05,0.020),(0.05,0.060),(0,0.060)],segs=40) | rot(90,0,0)
+_ax = _wh | mirror(y) | move(0,0.30,0) | add(_wh | move(0,-0.30,0)) | add(cyl(0.032,0.80,segs=20,axis=y))
+_sp = [box(0.035,0.012,0.08) | move(0,0.330,0.095) | rot(0,120*i,0) for i in range(3)] | add([box(0.035,0.012,0.08) | move(0,-0.330,0.095) | rot(0,120*i,0) for i in range(3)])
+_box = R(0,0,0,0.16,0.10,0.14)
+&BUFF(xx) = TW(CX(xx-0.07,0.30,0.52,0.032,0.16) | add(CX(xx-0.008,0.30,0.52,0.075,0.016))) | add(CX(xx-0.07,0,0.50,0.022,0.14)) | add(torus(0.035,0.012) | rot(90,0,0) | move(xx-0.012,0,0.47))
+== ore_wagon
+%axles
+frame_ = TW(B(0,0.40,0.42,2.30,0.08,0.14)) | add([B(-1.11+0.74*i,0,0.42,0.08,0.80,0.14) for i in range(4)]) !iron_cast Static
+boxes = [_box | move(-0.75+1.5*(i%2),0.40-0.80*int(i/2),0.26) for i in range(4)] !iron_cast Static
+_tub = loft([(0.56,[(-0.95,-0.36),(0.95,-0.36),(0.95,0.36),(-0.95,0.36)]),(1.22,[(-1.16,-0.56),(1.16,-0.56),(1.16,0.56),(-1.16,0.56)])])
+_in = loft([(0.60,[(-0.92,-0.33),(0.92,-0.33),(0.92,0.33),(-0.92,0.33)]),(1.23,[(-1.13,-0.53),(1.13,-0.53),(1.13,0.53),(-1.13,0.53)])])
+tub = _tub | cut(_in) !paint_red Static
+rim = B(0,0,1.18,2.40,1.20,0.05) | cut(B(0,0,1.10,2.24,1.04,0.20)) !iron_cast Static
+ribs = [TW(box(0.05,0.03,0.68) | rot(-17,0,0) | move(-0.66+0.66*i,0.475,0.88)) for i in range(3)] !iron_cast Static
+buffers = TU(BUFF(1.30)) !steel Static
+_h = loft([(0.60,[(-0.92,-0.33),(0.92,-0.33),(0.92,0.33),(-0.92,0.33)]),(1.12,[(-1.09,-0.49),(1.09,-0.49),(1.09,0.49),(-1.09,0.49)]),(1.34,[(-0.60,-0.16),(0.60,-0.14),(0.64,0.15),(-0.58,0.17)])])
+_lp = sphere(0.10)
+heap = _h | add([_lp | scale(1.1+0.3*sin(i*7),0.9+0.2*cos(i*5),0.7) | move(-0.85+0.19*i,0.28*sin(i*2.4),1.16+0.08*cos(i*3.1)) for i in range(10)]) !stone Load
+axle_a = _ax | move(0.75,0,0.315) !steel Axle_A
+spokes_a = _sp | move(0.75,0,0.315) !paint_ochre Axle_A
+axle_b = _ax | move(-0.75,0,0.315) !steel Axle_B
+spokes_b = _sp | move(-0.75,0,0.315) !paint_ochre Axle_B
+== electric_locomotive
+%axles
+%terminal
+frame_ = TW(B(0,0.42,0.40,2.90,0.08,0.18)) | add([B(-1.40+0.70*i,0,0.42,0.08,0.84,0.14) for i in range(5)]) !iron_cast Static
+beams = TU(R(1.46,0,0.38,0.08,1.06,0.28)) !paint_red Static
+boxes = [_box | move(-0.85+1.7*(i%2),0.42-0.84*int(i/2),0.26) for i in range(4)] !iron_cast Static
+springs = [B(-0.85+1.7*(i%2),0.42-0.84*int(i/2),0.395+0.0*i,0.46,0.06,0.02) | add(B(-0.85+1.7*(i%2),0.42-0.84*int(i/2),0.375,0.30,0.06,0.02)) for i in range(4)] !steel Static
+motors = TU(CY(0.52,0,0.36,0.17,0.40) | bevel(outer_rim,0.02)) !paint_slate Static
+floor_ = R(0,0,0.58,2.92,1.08,0.05) !timber Static
+hoods = TU(box(0.86,0.84,0.62,z0=0.63) | bevel(top_rim,0.07) | move(0.98,0,0)) !paint_green Static
+louvres = TU(TW([B(0.70+0.11*i,0.425,0.74,0.05,0.014,0.34) for i in range(6)])) !iron_cast Static
+_cab = box(1.02,1.06,1.62,z0=0.62) | bevel(vertical,0.03)
+_win = B(0,0,1.45,0.72,2.0,0.52) | add(TW(B(0,0.27,1.45,2.0,0.36,0.52)))
+cab = _cab | cut(B(0,0,0.66,0.94,0.98,1.60)) | cut(_win) | cut(TW(B(0,0.5,0.66,0.46,0.4,0.80))) !paint_green Static
+roof = box(1.26,1.20,0.07,z0=2.24) | bevel(top_rim,0.03) !paint_slate Static
+bands = TU(TW(B(0.98,0.421,0.66,0.84,0.012,0.035))) | add(TU(B(1.415,0,0.66,0.012,0.80,0.035))) !paint_ochre Static
+lamps = TU(CX(1.44,0,1.06,0.085,0.10)) !bronze Static
+glass_ = TU(CX(1.49,0,1.06,0.070,0.014)) !glass Static
+stand = CZ(0.22,-0.30,0.63,0.09,0.72) | add(CZ(0.22,-0.30,1.35,0.10,0.03)) !iron_cast Static
+handle_ = B(0.27,-0.30,1.38,0.20,0.025,0.02) | add(CZ(0.35,-0.30,1.38,0.016,0.08)) !bronze Static
+rails_ = [CZ(0.60+0.80*(i%2)-2.0*int(i/4)+0.0,0.50-1.0*(int(i/2)%2),0.63,0.012,0.50) for i in range(8)] | add([CX(1.0-2.0*(i%2),0.50-1.0*int(i/2),1.135,0.012,0.86) for i in range(4)]) !steel Static
+resist = [box(0.012,0.10,0.09) | move(-0.42+0.05*i,0.36,2.375) for i in range(18)] | add([box(0.012,0.10,0.09) | move(-0.42+0.05*i,-0.36,2.375) for i in range(18)]) | add(TW(CX(0,0.36,2.375,0.012,1.0))) !copper Static
+feet = Q4(_ins | scale(1.8,1.8,2.0) | move(0.26,0.18,2.31)) !ceramic Static
+lower = TW(cyl(0.014,0.62,segs=12) | rot(0,-38,0) | move(0.02,0.18,2.66)) | add(TU(CY(0.24,0,2.42,0.018,0.42))) | add(TW(cyl(0.012,0.62,segs=12) | rot(0,38,0) | move(-0.02,0.18,2.66))) !paint_red Static
+upper = TW(cyl(0.012,0.52,segs=12) | rot(0,38,0) | move(0.05,0.18,3.09) | add(cyl(0.012,0.52,segs=12) | rot(0,-38,0) | move(-0.05,0.18,3.09))) | add(TU(CY(0.20,0,2.89,0.014,0.40))) !paint_red Static
+bow = CY(0,0,3.285,0.016,0.70) !copper Static
+horns = TW(cyl(0.013,0.20,segs=12,axis=y) | rot(-38,0,0) | move(0,0.415,3.228)) !copper Static
+buffers = TU(BUFF(1.60)) !steel Static
+axle_a = _ax | move(0.85,0,0.315) !steel Axle_A
+spokes_a = _sp | move(0.85,0,0.315) !paint_ochre Axle_A
+axle_b = _ax | move(-0.85,0,0.315) !steel Axle_B
+spokes_b = _sp | move(-0.85,0,0.315) !paint_ochre Axle_B

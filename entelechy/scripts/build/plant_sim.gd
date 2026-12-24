@@ -30,6 +30,7 @@ const CUP: int = 8
 var sim: MechSim = null
 var session: GameSession = null
 var current: Circuits = null
+var trains: Trains = null
 ## Joules a machine has drawn from its store since the last step (shaft work, not yet converted).
 var drawn: Dictionary = {}
 ## Torque that pumps and dynamos ask of their shaft, N*m.
@@ -48,6 +49,7 @@ func _init(s: MechSim) -> void:
 	sim = s
 	session = s.session
 	current = Circuits.new(self)
+	trains = Trains.new(self)
 
 
 func count(entry: String, amount: float) -> void:
@@ -89,6 +91,7 @@ func refresh() -> void:
 		if session.buildings[c]["kind"] == "tree_tap":
 			_taps.append(c)
 	heat.refresh(cells)
+	trains.refresh()
 	current.refresh(cells)
 	for medium: String in LINES:
 		_nets[medium] = _connect(medium, cells)
@@ -232,6 +235,7 @@ func step() -> void:
 	_burn()
 	_flow("water")
 	_flow("steam")
+	trains.step()
 	current.step()
 	_tap()
 

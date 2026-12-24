@@ -5,6 +5,7 @@ extends RefCounted
 
 const CONTACT_OHM: float = 0.001
 const VOLTMETER_OHM: float = 1.0e5
+const ROLLING: int = 1000 # index of what moves on rails
 const SYNC_HZ: float = 2.2 # how close a second alternator has to be to join: as far as a governor lets it wander
 
 enum {JOINT, LOAD, COIL, CAPACITOR, DC_MOTOR, MOTOR, MOTOR3, DYNAMO, ALTERNATOR, ALTERNATOR3, STEAM, BATTERY, CONTACT, TRAFO, TRAFO3, METER, CHARGER, DRAW}
@@ -48,6 +49,7 @@ class Wire extends RefCounted:
 	var link: Variant = null # the cable's entry in its machine, null inside a board
 	var first: int = 0
 	var cores: int = 0
+	var open: bool = false # a collector that touches nothing
 	var ohm: float = 0.0
 	var rated: float = 0.0
 	var volts: float = 0.0
@@ -79,6 +81,7 @@ var _w: PackedFloat64Array = PackedFloat64Array()
 var _t: PackedFloat64Array = PackedFloat64Array()
 var _r: PackedFloat64Array = PackedFloat64Array()
 var _stale: bool = true
+var _loose: Dictionary = {} # Part of a locomotive -> [Wire of its collector, Wire of its wheels]
 var _was: Dictionary = {} # [cell, index] -> Part before a refresh
 var _runs: int = 0
 
@@ -104,6 +107,7 @@ func refresh(cells: Array) -> void:
 	by_cell.clear()
 	on_board.clear()
 	_wires.clear()
+	_loose.clear()
 	_nodes = 0
 	_alternators = 0
 	_a.clear()
@@ -128,6 +132,7 @@ func refresh(cells: Array) -> void:
 		for l: Dictionary in plant.session.buildings[c].get("links", []):
 			if EraThree.CABLES.has(l["item"]):
 				_add_cable(by_cell[c], by_cell[l["to"]], l)
+	plant.trains.wire(self)
 	_w[0] = _nodes
 	_stale = true
 
@@ -231,6 +236,41 @@ func _add_cable(a: Part, b: Part, l: Dictionary) -> void:
 	_wires.append(w)
 
 
+## A locomotive: its motor, and two wires that end wherever it is.
+func add_rolling(n: int, kind: String, b: Dictionary) -> Part:
+	var p: Part = _add(Vector2i(ROLLING, n), ROLLING, kind, b)
+	_loose[p] = [join(p, 0, p, 0), join(p, 1, p, 1)]
+	for w: Wire in _loose[p]:
+		w.open = true
+	return p
+
+
+## One wire between two posts.
+func join(a: Part, post_a: int, b: Part, post_b: int, ohm: float = 0.01) -> Wire:
+	var w: Wire = Wire.new()
+	w.a = a
+	w.b = b
+	w.first = _a.size()
+	w.cores = 1
+	w.ohm = ohm
+	_branch(a.node + post_a, b.node + post_b, ohm)
+	_wires.append(w)
+	return w
+
+
+## What a locomotive's collector (0) or its wheels (1) touch now, null for nothing.
+func touch(p: Part, which: int, to: Part, post: int, ohm: float) -> void:
+	var w: Wire = _loose[p][which]
+	var node: int = (to.node + post) if to != null else p.node + which
+	if w.open != (to == null) or _b[w.first] != node:
+		w.open = to == null
+		w.b = to if to != null else p
+		_b[w.first] = node
+		_stale = true
+	w.ohm = ohm
+	_w[1 + w.first * 8 + 2] = ohm
+
+
 ## Opens or closes one branch.
 func _close(i: int, yes: bool) -> void:
 	_w[1 + i * 8] = _a[i]
@@ -245,7 +285,7 @@ func _settle_contacts() -> void:
 		p.fault = "NOT EARTHED: drive an earth rod into the ground within 4 m" if p.left_out else ""
 		_lay(p)
 	for w: Wire in _wires:
-		var yes: bool = ((w.a.index >= 0 or w.a.b.get("on", true)) and (w.b.index >= 0 or w.b.b.get("on", true))) if w.link == null else (not (w.link as Dictionary).get("burnt", false) and conducts(w.a.b) and conducts(w.b.b))
+		var yes: bool = (not w.open and (w.a.index >= 0 or w.a.b.get("on", true)) and (w.b.index >= 0 or w.b.b.get("on", true))) if w.link == null else (not (w.link as Dictionary).get("burnt", false) and conducts(w.a.b) and conducts(w.b.b))
 		for i in w.cores:
 			_close(w.first + i, yes)
 	for i in _a.size():

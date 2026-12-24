@@ -327,3 +327,47 @@ sign = TU(box(0.0018,0.012,0.0015,z0=0.0252) | rot(0,0,-20) | move(0.0022,-0.013
 == panel_ammeter
 %pmeter
 sign = TU(box(0.0018,0.012,0.0015,z0=0.0252) | rot(0,0,20) | move(0.0022,-0.013,0)) | add(box(0.006,0.0016,0.0015,z0=0.0252) | move(0,-0.0145,0)) !paint_slate Static
+
+# ---------------------------------------------------------------- railway
+== railway_insulator
+%terminal
+_ri = revolve([(0,0),(0.022,0),(0.022,0.02),(0.048,0.03),(0.022,0.05),(0.048,0.065),(0.022,0.085),(0.048,0.10),(0.022,0.12),(0.022,0.15),(0,0.15)],segs=32)
+body = _ri | move(0,0,0.03) !ceramic Static
+caps = C(0,0,0,0.026,0.034) | add(C(0,0,0.176,0.026,0.026)) !iron_cast Static
+eye = torus(0.018,0.006) | rot(90,0,0) | move(0,0,0.216) !steel Static
+== wheelset
+_wi = revolve([(0,-0.030),(0.150,-0.030),(0.155,-0.022),(0.152,0.030),(0.178,0.034),(0.176,0.048),(0.10,0.048),(0.09,0.020),(0.05,0.020),(0.05,0.060),(0,0.060)],segs=48) | rot(90,0,0)
+wheels = _wi | mirror(y) | move(0,0.30,0) | add(_wi | move(0,-0.30,0)) | move(0,0,0.18) !steel Static
+axle = cyl(0.032,0.80,segs=24,axis=y) | move(0,0,0.18) !iron_cast Static
+== coupler
+plate = R(0,0,0,0.03,0.22,0.20) !iron_cast Static
+bar = LX(0.10,0,0.10,0.020,0.20) !steel Static
+hook = torus(0.045,0.014) | rot(90,0,0) | cut(box(0.10,0.10,0.05) | move(0.04,0,0.05)) | move(0.22,0,0.10) !steel Static
+links = [torus(0.030,0.008) | rot(90*(i%2),0,0) | move(0.22+0.045*i,0,0.050-0.012*i) for i in range(3)] !iron_cast Static
+== traction_motor
+body = LY(0,0,0.17,0.15,0.36) | bevel(outer_rim,0.02) !paint_slate Static
+ribs = [box(0.33,0.02,0.33) | move(0,-0.12+0.08*i,0.17) for i in range(4)] | intersect(LY(0,0,0.17,0.162,0.40)) !paint_slate Static
+nose = R(-0.17,0,0.12,0.10,0.20,0.09) !iron_cast Static
+pinion = gear(14, m=0.009, h=0.06, bore=0.02) | rot(90,0,0) | move(0,0.24,0.17) !steel Static
+shaft = LY(0,0.05,0.17,0.022,0.46) !steel Static
+leads = TU(cyl(0.012,0.12,segs=12) | rot(0,12,0) | move(0.05,-0.10,0.35)) !rubber Static
+== current_collector
+_ft = revolve([(0.0,0.0),(0.030,0.0),(0.030,0.012),(0.020,0.020),(0.030,0.030),(0.020,0.040),(0.024,0.052),(0.0,0.052)],segs=24)
+feet = Q4(_ft | move(0.16,0.12,0)) !ceramic Static
+lower = TW(cyl(0.010,0.36,segs=12) | rot(0,-42,0) | move(0.02,0.12,0.18)) | add(TW(cyl(0.010,0.36,segs=12) | rot(0,42,0) | move(-0.02,0.12,0.18))) | add(TU(LY(0.15,0,0.055,0.012,0.28))) !paint_red Static
+upper = TW(cyl(0.009,0.30,segs=12) | rot(0,38,0) | move(0.04,0.12,0.41) | add(cyl(0.009,0.30,segs=12) | rot(0,-38,0) | move(-0.04,0.12,0.41))) !paint_red Static
+bow = LY(0,0,0.525,0.012,0.44) | add(TW(cyl(0.010,0.10,segs=12,axis=y) | rot(-38,0,0) | move(0,0.25,0.495))) !copper Static
+== drum_controller
+base = R(0,0,0,0.22,0.22,0.03) !iron_cast Static
+case = TW(B(0,0.09,0.03,0.18,0.012,0.30)) | add(B(-0.085,0,0.03,0.012,0.18,0.30)) !paint_slate Static
+drum = C(0,0,0.04,0.055,0.27) !timber Static
+bands = [pipe(0.060,0.050,0.018,segs=32) | cut(box(0.2,0.2,0.1) | move(0.04+0.012*i,0.10,0)) | move(0,0,0.06+0.045*i) for i in range(6)] !copper Static
+top = R(0,0,0.33,0.24,0.24,0.03) !iron_cast Static
+handle_ = B(0.06,0,0.37,0.20,0.022,0.018) | add(C(0.145,0,0.385,0.014,0.05)) !bronze Static
+== contact_wire
+rings_ = RINGS(0.13,5,0.02) !copper Static
+ties_ = [box(0.05,0.012,0.13,z0=0.0) | move(0.13,0,0) | rot(0,0,90*i) for i in range(4)] !cloth Static
+== railway_cable
+loops = [torus(0.105,0.020) | move(0,0,0.020+0.034*i) for i in range(4)] !rubber Static
+cores = [CX(0.150,-0.014+0.028*i,0.10,0.011,0.07) for i in range(2)] !copper Static
+sleeve = CX(0.100,0,0.10,0.030,0.05) !paint_red Static

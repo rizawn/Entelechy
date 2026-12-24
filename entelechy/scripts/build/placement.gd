@@ -64,7 +64,7 @@ func machine(kind: String, cell: Vector2i, rot: int, free: bool = false) -> Dict
 	var y: float = rules.base_y(cell)
 	for c: Vector2i in cells:
 		for step: Vector2i in BuildingDB.DIRS:
-			if session.buildings.has(session.covers.get(c + step, c + step)) and absf(rules.base_y(c + step) - y) > 0.001:
+			if session.buildings.has(session.covers.get(c + step, c + step)) and absf(rules.base_y(c + step) - y) > (Rails.STEP_MAX if Rails.is_track(kind) else 0.001):
 				return _no("Not level with the neighbouring machine")
 	return _stock(kind) if not free else {"ok": true, "reason": ""}
 

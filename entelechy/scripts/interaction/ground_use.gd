@@ -159,3 +159,23 @@ static func problem(build: BuildManager, to: Dictionary) -> String:
 			if s.buildings.has(c) or s.covers.has(c) or build.rules.by_cell.get(c, []).any(func(k: Vector3i) -> bool: return k.z < BuildParts.SLOT_COUNT) or s.site_cells.keys().any(func(k: Vector3i) -> bool: return k.x == c.x and k.y == c.y):
 				return "Something is built here: take it away first"
 	return ""
+
+
+## A tree, rock or bush the player looks at.
+func describe(res: Dictionary, in_reach: bool) -> void:
+	hide()
+	var def: Dictionary = ItemDB.RESOURCES[res["kind"]]
+	var node_src: Dictionary = i.chunks.get_resource(String(res["id"]))
+	i._highlight_resource(node_src.get("node", null) if in_reach else null)
+	i.hover = {"type": "resource", "id": res["id"], "kind": res["kind"]}
+	var title: String = String(def["name"])
+	if int(def["hits"]) <= 0:
+		i.hover = {"type": "decor", "kind": res["kind"]}
+		i.prompt = title
+	elif in_reach:
+		var left: int = int(node_src.get("remaining", def["hits"]))
+		i.prompt = "[Hold LMB] %s %s  (%d of %d left, %d %s each)" % [
+			def["verb"], title, left, int(def["hits"]), int(def["per_hit"]), ItemDB.item_name(String(def["item"])).to_lower()]
+	else:
+		i.hover = {}
+		i.prompt = "%s (too far away)" % title

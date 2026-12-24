@@ -78,6 +78,7 @@ static var SPIN: Dictionary = BuildingDB.shared({
 	"electric_industrial_pump": {"Spin_Side": [1.0, Vector3(0.0, 0.46, 0.0), false, "z"]},
 	"high_capacity_pump": {"Spin_Side": [1.0, Vector3(0.0, 0.54, 0.0), false, "z"]},
 	"rotary_converter": {"Spin_Main": [1.0, AXIS]},
+	"traction_substation": {"Spin_Main": [1.0, AXIS]},
 	"ventilation_fan": {"Spin_Main": [1.0, Vector3(0.0, 0.64, 0.0)]},
 	"cooling_tower": {"Spin_Main": [1.0, Vector3.ZERO, false, "y"]},
 	"torque_limiter": {"Spin_In": [1.0, AXIS, true], "Spin_Out": [1.0, AXIS]},
@@ -127,6 +128,7 @@ static var PARTS: Dictionary = BuildingDB.shared({
 	"arc_floodlight": {"Glow": Vector3(0.24, 4.75, 0.0)},
 	"street_lamp": {"Glow": Vector3(0.0, 3.45, 0.0)},
 	"signal_lamp": {"Glow": Vector3(0.0, 1.72, 0.0)},
+	"rail_signal": {"Glow": Vector3(0.08, 2.18, 0.0)},
 	"resistance_furnace": {"Glow": Vector3(0.20, 0.56, 0.0)},
 	"electric_arc_furnace": {"Glow": Vector3(0.24, 1.06, 0.5)},
 	"voltmeter": DIAL, "ammeter": DIAL, "wattmeter": DIAL, "frequency_meter": DIAL, "power_factor_meter": DIAL,
@@ -157,7 +159,9 @@ static var LEVERS: Dictionary = BuildingDB.shared({"gearbox": [Vector3(0.0, 0.66
 	"push_button_station": [Vector3.ZERO, Vector3.ZERO, "in", false, Vector3(-0.015, 0.0, 0.0)],
 	"selector_station": [Vector3(0.0, 0.91, 0.0), Vector3(1, 0, 0), "in", false, 0.9],
 	"float_switch": FLAG, "pressure_switch": FLAG, "temperature_switch": FLAG, "speed_switch": FLAG, "limit_switch": FLAG,
-	"solenoid_valve": FLAG, "steam_solenoid_valve": FLAG})
+	"solenoid_valve": FLAG, "steam_solenoid_valve": FLAG,
+	"rail_switch": [Vector3(0.0, 0.62, -0.44), Vector3(0, 1, 0), "on", false, PI / 2.0], "rail_switch_left": [Vector3(0.0, 0.62, 0.44), Vector3(0, 1, 0), "on", false, -PI / 2.0],
+	"rail_signal": [Vector3(0.075, 2.38, 0.0), Vector3(1, 0, 0), "in", false, 0.0]})
 const BRIDGE: Array = [Vector3.ZERO, Vector3.ZERO, "in", false, Vector3(-0.035, 0.0, 0.0)]
 const FLAG: Array = [Vector3.ZERO, Vector3.ZERO, "in", false, Vector3(0.0, 0.05, 0.0)]
 

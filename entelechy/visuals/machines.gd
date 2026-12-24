@@ -244,12 +244,19 @@ func fitting(name_: String) -> Mesh:
 	return _merged[name_]
 
 
+## A car of the railway, its axles and its load as parts of their own.
+func car(kind: String) -> Node3D:
+	var root: Node3D = (load("%s/models/%s.glb" % [_base, kind]) as PackedScene).instantiate()
+	_apply_materials(root)
+	return root
+
+
 ## One mesh of an item, or of a whole machine at rest, with its materials: for belts, hands and pictures.
 func item_mesh(id: String) -> Mesh:
 	if not _merged.has(id):
 		var root: Node3D
 		if ItemDB.ITEMS.has(id):
-			root = (load("%s/models/items/%s.glb" % [_base, id]) as PackedScene).instantiate()
+			root = car(id) if Rails.CARS.has(id) else (load("%s/models/items/%s.glb" % [_base, id]) as PackedScene).instantiate()
 			_apply_materials(root)
 		else:
 			root = make(id)

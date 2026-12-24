@@ -95,7 +95,7 @@ func _drive() -> void:
 			p.line = Vector2.ZERO
 		match p.type:
 			DC_MOTOR, MOTOR, MOTOR3, DYNAMO, ALTERNATOR, ALTERNATOR3:
-				p.omega = plant.sim.rpm_of(p.cell) * TAU / 60.0 if p.index < 0 else _spin(p)
+				p.omega = plant.sim.rpm_of(p.cell) * TAU / 60.0 if p.index < 0 else p.omega if p.index >= ROLLING else _spin(p)
 				turning.append(p)
 				plates.append_array([EMACH[p.type], p.el["v"], p.el["w"], float(p.el["rpm"]) * TAU / 60.0, p.el.get("eff", 0.85),
 					p.volts if p.type == DC_MOTOR else absf(p.volts) if p.feed.hz > 2.0 else 0.0, p.feed.hz if p.feed.ac else 0.0, p.omega if p.type == DC_MOTOR else absf(p.omega)])
@@ -116,9 +116,11 @@ func _drive() -> void:
 				p.want = minf(room, p.el["w"])
 				_w[1 + p.first * 8 + 2] = clampf(v * v / maxf(room, 0.001), float(p.el["v"]) * float(p.el["v"]) / float(p.el["w"]), 1.0e8)
 			CHARGER:
-				var room: float = maxf(float(p.el["w"]) * 0.5 - float(p.b.get("heat", 0.0)), 0.0) / STEP
 				var v: float = maxf(absf(p.volts), float(p.el["from"]) * 0.3)
-				p.want = minf(room, p.el["w"])
+				# it takes less from a line that sags, so that it does not pull its own source down
+				var room: float = minf(maxf(float(p.el.get("reserve", float(p.el["w"]) * 0.5)) - float(p.b.get("heat", 0.0)), 0.0) / STEP, p.el["w"]) * clampf((v / float(p.el["from"]) - 0.7) / 0.2, 0.05, 1.0)
+				room = minf(room, lerpf(p.want, room, 0.2) + 5.0)
+				p.want = room
 				_w[1 + p.first * 8 + 2] = clampf(v * v / maxf(room, 0.001), float(p.el["from"]) * float(p.el["from"]) / float(p.el["w"]), 1.0e8)
 				p.cap = minf(float(p.el["w"]) * 0.8, float(p.b.get("heat", 0.0)) / STEP)
 				_source(p.first + 1, 0.02, 0.0, float(p.el["v"]), 0.0, p.cap / float(p.el["v"]), 0.0)
@@ -486,8 +488,11 @@ func _warm(w: Wire, amps: float) -> void:
 ## Joules a motor's shaft took, or a generator's received, since the last step.
 func settle(c: Vector2i, work: float) -> void:
 	var p: Part = by_cell.get(c)
-	if p == null:
-		return
+	if p != null:
+		settle_part(p, work)
+
+
+func settle_part(p: Part, work: float) -> void:
 	if p.type in [DYNAMO, ALTERNATOR, ALTERNATOR3]:
 		plant.count("shaft_to_dynamo", work)
 		p.b["heat"] = float(p.b.get("heat", 0.0)) + work

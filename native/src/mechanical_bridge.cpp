@@ -34,6 +34,8 @@
 //       kind 5 motors and generators (genesis/emachine.h): a = 8 each: kind, volts, watts, rad/s,
 //                      efficiency, volts now, Hz now, rad/s now
 //                      result 7 each: r, x, e, magnetising x, torque at rest, its fall, Hz made
+//       kind 6 train (genesis/train.h): a = mass, m/s, push, fall, grade, hold; b = seconds
+//                      result m/s, m/s before friction, m moved, J of the motors, J of friction
 //   tick_hz() -> int          fixed simulation rate (60)
 //   crush_full() -> int       progress units per piece
 #include <cstddef>
@@ -48,6 +50,7 @@ extern "C" {
 #include "genesis/mechanics.h"
 #include "genesis/network.h"
 #include "genesis/plant.h"
+#include "genesis/train.h"
 }
 
 namespace {
@@ -400,6 +403,19 @@ bool plant_vessels_of_fire(int64_t kind, const double *a, const double *b, doubl
     return true;
 }
 
+bool train_moves(const double *a, double dt, void *out)
+{
+    train t = {a[0], a[1], a[2], a[3], a[4], a[5], 0.0, 0.0, 0.0, 0.0};
+    if (!train_step(&t, dt) || !packed_make(g_f64, out, 5)) {
+        return false;
+    }
+    const double all[5] = {t.v, t.drive, t.moved, t.work, t.heat};
+    for (int64_t i = 0; i < 5; ++i) {
+        *g_api.f64_index(out, i) = all[i];
+    }
+    return true;
+}
+
 void fill_plant(void *out, int64_t kind, const void *a_arr, const void *b_arr)
 {
     const int64_t n = packed_size(g_f64, a_arr), m = packed_size(g_f64, b_arr);
@@ -410,7 +426,8 @@ void fill_plant(void *out, int64_t kind, const void *a_arr, const void *b_arr)
                     : kind == 1 ? n == 4 && (m == 1 || m == 2) && plant_vessels_of_fire(kind, a, b, scale, out)
                     : kind == 2 ? n == 2 && (m == 1 || m == 2) && plant_vessels_of_fire(kind, a, b, scale, out)
                     : kind == 4 ? circuit(a, n, b, m, out)
-                    : kind == 5 && m == 0 && emachines(a, n, out);
+                    : kind == 5 ? m == 0 && emachines(a, n, out)
+                    : kind == 6 && n == 6 && m == 1 && train_moves(a, b[0], out);
     if (!ok) {
         g_f64.ctor(out, nullptr);
     }
