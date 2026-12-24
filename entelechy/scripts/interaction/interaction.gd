@@ -11,6 +11,7 @@ signal felled(pos: Vector3)
 ## The player opened a storage crate, a machine or a workbench.
 signal crate_opened(cell: Vector2i)
 signal machine_opened(cell: Vector2i)
+signal board_opened(cell: Vector2i)
 
 const REACH_FP: float = 4.5
 const REACH_ENG: float = 30.0
@@ -199,7 +200,7 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("configure"):
 		var cell: Variant = hover.get("cell")
 		if session.buildings.has(cell):
-			if BuildingDB.is_station(session.buildings[cell]["kind"]) or session.buildings[cell]["kind"] == "workbench":
+			if not plant.holds_cable(cell) and (BuildingDB.is_station(session.buildings[cell]["kind"]) or session.buildings[cell]["kind"] == "workbench"):
 				machine_opened.emit(cell)
 			else:
 				plant.configure(cell)

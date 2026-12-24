@@ -78,7 +78,7 @@ func make(kind: String) -> Node3D:
 	if not BuildingDB.is_placeable(k):
 		push_error("machines.make: unknown kind '%s'" % kind)
 		return null
-	var ps := load("%s/models/%s.glb" % [_base, FILES.get(k, k)]) as PackedScene
+	var ps := load("%s/models/%s.glb" % [_base, EraThree.ELECTRIFIED[k][0] if EraThree.ELECTRIFIED.has(k) else FILES.get(k, k)]) as PackedScene
 	if ps == null:
 		push_error("machines.make: missing model for '%s'" % k)
 		return null
@@ -109,6 +109,8 @@ func make(kind: String) -> Node3D:
 		pivots.append(pivot)
 		moves.append([pivot, pivot.get_meta("spin_ratio"), pivot.get_meta("spin_in"),
 			{"x": Vector3.RIGHT, "y": Vector3.UP, "z": Vector3.BACK}[pivot.get_meta("spin_axis")]])
+	if EraThree.ELECTRIFIED.has(k):
+		_add_motor(root, EraThree.ELECTRIFIED[k][0])
 	root.set_meta("machine_kind", k)
 	root.set_meta("spin_pivots", pivots)
 	root.set_meta("moves", moves)
@@ -144,6 +146,16 @@ func make(kind: String) -> Node3D:
 	return root
 
 
+## The motor of an electric machine sits where the shaft came in.
+func _add_motor(root: Node3D, base: String) -> void:
+	var side: int = BuildingDB.INFO[base]["ports"][0]
+	var motor := (load("%s/models/fit_motor.glb" % _base) as PackedScene).instantiate() as Node3D
+	motor.name = "Motor"
+	motor.rotation.y = -((side + 2) % 4) * PI * 0.5
+	motor.position = Vector3(BuildingDB.DIRS[side].x, 0.0, BuildingDB.DIRS[side].y) * MachineMotion.MOTOR_OUT + Vector3.UP * (0.295 if BuildingDB.like(base) == "conveyor" else 0.5)
+	root.add_child(motor)
+
+
 ## Shows the controls of a machine as set: clutch and brake lever, gear stick.
 func configure(model: Node3D, b: Dictionary) -> void:
 	if not model.has_meta("hinge"):
@@ -161,7 +173,11 @@ func configure(model: Node3D, b: Dictionary) -> void:
 			hinge.basis = Basis(MachineMotion.LEVERS[kind][1], -0.4 + 0.16 * int(b.get("gear", 0)))
 		_:
 			var l: Array = MachineMotion.LEVERS[kind]
-			hinge.basis = Basis(l[1], 0.0 if b.get(l[2], l[3]) == l[3] else l[4])
+			var rests: bool = b.get(l[2], l[3]) == l[3]
+			if l[4] is Vector3: # it slides
+				hinge.position = l[0] if rests else l[0] + (l[4] as Vector3)
+			else:
+				hinge.basis = Basis(l[1], 0.0 if rests else l[4])
 
 
 ## Absolute pose: angle = output shaft angle, angle_in = input half (radians, signed).

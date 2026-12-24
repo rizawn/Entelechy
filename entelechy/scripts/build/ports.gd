@@ -113,11 +113,13 @@ static func link_length(a: Vector2i, b: Vector2i) -> int:
 
 
 ## [owner, index] of the hose or cable of this kind that already joins two machines, [] for none.
-static func link_between(buildings: Dictionary, a: Vector2i, b: Vector2i, item: String) -> Array:
+## With posts (way_a, way_b) only one that ends on them.
+static func link_between(buildings: Dictionary, a: Vector2i, b: Vector2i, item: String, way_a: int = -1, way_b: int = -1) -> Array:
 	for pair: Array in [[a, b], [b, a]]:
 		var links: Array = buildings[pair[0]].get("links", [])
 		for i in links.size():
-			if links[i]["to"] == pair[1] and links[i]["item"] == item:
+			var ways: Array = [way_a, way_b] if pair[0] == a else [way_b, way_a]
+			if links[i]["to"] == pair[1] and links[i]["item"] == item and (way_a < 0 or [links[i].get("a", 0), links[i].get("b", 0)] == ways):
 				return [pair[0], i]
 	return []
 

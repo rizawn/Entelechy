@@ -1,7 +1,7 @@
 class_name EraThreeParts
 extends RefCounted
 ## Small components of Era III. They are mounted on a board (electrical workstation, control cabinet)
-## and wired post by post. `el` as in EraThree; size in board steps of 2 cm; sign: which symbol is drawn.
+## and wired post by post. `el` as in EraThree; size in board steps; sign: which symbol is drawn.
 
 const PARTS: Dictionary = {
 	"terminal_strip": {"name": "Terminal strip", "size": [5, 1], "sign": "strip", "desc": "Four posts to join wires on.", "el": {"type": "joint", "posts": ["1", "2", "3", "4"]}},

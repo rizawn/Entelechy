@@ -223,7 +223,7 @@ func remove(cell: Vector2i) -> Dictionary:
 		refund[kind] = int(refund.get(kind, 0)) + 1
 		for c: Vector2i in session.buildings: # cables and hoses that end here come back too
 			for l: Dictionary in session.buildings[c].get("links", []):
-				if l["to"] == cell:
+				if l["to"] == cell and not l.get("burnt", false):
 					refund[l["item"]] = int(refund.get(l["item"], 0)) + int(l["n"])
 		if not session.inventory.fits(refund):
 			return {"ok": false, "reason": "Not enough room in your inventory for the refund (%s)" % ItemDB.cost_text(refund)}
@@ -264,6 +264,10 @@ func remove(cell: Vector2i) -> Dictionary:
 func _replace(kind: String, cell: Vector2i) -> void:
 	if not session.is_creative():
 		session.inventory.add(session.buildings[cell]["kind"], 1)
+	replace(kind, cell)
+
+
+func replace(kind: String, cell: Vector2i) -> void:
 	session.buildings[cell]["kind"] = kind
 	session.dirty = true
 	(nodes[cell] as Node).queue_free()
@@ -324,7 +328,7 @@ func configure(cell: Vector2i, prop: String, value: Variant) -> void:
 
 func _spawn(cell: Vector2i) -> void:
 	var b: Dictionary = session.buildings[cell]
-	if b["kind"] == "waterwheel":
+	if BuildingDB.like(b["kind"]) == "waterwheel":
 		for i in [1, 2, 3]:
 			wheel_cells[cell - BuildingDB.dir_of(b["rot"]) * i] = cell
 	var model: Node3D = models.make(b["kind"])

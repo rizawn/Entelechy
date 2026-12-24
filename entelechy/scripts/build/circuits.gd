@@ -195,6 +195,20 @@ func _turn(p: Part, m: PackedFloat64Array, at: int) -> void:
 				_source(p.first, m[at], m[at + 1], e, 0.0, most, 0.0)
 
 
+## A fan, cooler or lamp that has enough current to do its work.
+static func runs(b: Dictionary) -> bool:
+	return not b.get("tripped", false) and float(b.get("volts", 0.0)) > float(EraThree.el_of(b["kind"])["v"]) * 0.7
+
+
+## How much more a winding or cable on this cell carries: a fan beside it blows on it.
+func _blown(c: Vector2i) -> float:
+	for d: Vector2i in BuildingDB.DIRS:
+		var n: Dictionary = plant.session.buildings.get(c + d, {})
+		if n.get("kind", "") == "ventilation_fan" and runs(n):
+			return 1.2
+	return 1.0
+
+
 static func _dead(p: Part) -> bool:
 	return p.left_out or p.b.get("tripped", false)
 
@@ -222,6 +236,11 @@ func _i(branch: int) -> Vector2:
 ## Volts between two posts of a part.
 func between(p: Part, a: int, b: int) -> float:
 	return _v(p.node + a, p.node + b).length() if p.node + maxi(a, b) < _nodes and not _r.is_empty() else 0.0
+
+
+## Volts between any two posts of one circuit.
+func volts_of(p: Part, a: int, q: Part, b: int) -> float:
+	return _v(p.node + a, q.node + b).length() if maxi(p.node + a, q.node + b) < _nodes and not _r.is_empty() else 0.0
 
 
 func _read() -> void:
@@ -374,6 +393,7 @@ func _read_meter(p: Part) -> void:
 	p.amps = a.length()
 	p.watts = absf(v.dot(a))
 	p.va = p.volts * p.amps
+	p.lag = v.angle_to(a)
 	if p.el.get("sums", false):
 		p.b["sum"] = float(p.b.get("sum", 0.0)) + p.watts * STEP
 
@@ -397,6 +417,8 @@ func _wear(p: Part, rated: float) -> void:
 	var hot: float = p.b.get("hot", 0.0)
 	if rated > 0.0:
 		var x: float = p.amps / rated
+		if x > 1.0:
+			x /= _blown(p.cell)
 		hot += (x * x - hot) * STEP / 60.0
 	else:
 		hot = maxf(hot - STEP * 0.2, 0.0)
@@ -438,6 +460,8 @@ func _read_wires() -> void:
 func _warm(w: Wire, amps: float) -> void:
 	var l: Dictionary = w.link
 	var x: float = amps / w.rated
+	if x > 1.0:
+		x /= maxf(_blown(w.a.cell), _blown(w.b.cell))
 	var hot: float = float(l.get("hot", 0.0)) + (x * x - float(l.get("hot", 0.0))) / 20.0
 	var volts: float = maxf(w.a.b.get("volts", 0.0), w.b.b.get("volts", 0.0)) if w.cores > 1 else 0.0
 	if volts > w.volts * 1.1:

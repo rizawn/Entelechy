@@ -22,6 +22,8 @@ var settings_menu: SettingsMenu = null
 var save_path: String = SaveManager.DEFAULT_PATH # file of the world being played, or of the last one
 var map: WorldMap = null
 var bench: BenchView = null
+var board: BoardView = null
+var wave: WaveView = null
 
 var _loading_time: float = 0.0
 var smoke: bool = false
@@ -168,6 +170,21 @@ func _begin_world(s: GameSession) -> void:
 	bench.worked.connect(func(what: String) -> void: world.sound._contact(what, world.rig.stream_point()))
 	ui.add_child(bench)
 	ui.move_child(bench, hud.get_index() + 1)
+	board = BoardView.new(world, session)
+	board.toggled.connect(func(open: bool) -> void:
+		hud.visible = not open
+		world.set_panel_open(open))
+	board.worked.connect(func(what: String) -> void: world.sound._contact(what, world.rig.stream_point()))
+	wave = WaveView.new(world)
+	wave.toggled.connect(func(open: bool) -> void: world.set_panel_open(open))
+	for view: Control in [board, wave]:
+		ui.add_child(view)
+		ui.move_child(view, hud.get_index() + 1)
+	world.interaction.board_opened.connect(func(cell: Vector2i) -> void:
+		if BuildingDB.INFO[session.buildings[cell]["kind"]].has("board"):
+			board.open(cell)
+		else:
+			wave.open(cell))
 	world.toast.connect(hud.show_toast)
 	hud.panel_toggled.connect(world.set_panel_open)
 	world.quests_changed.connect(hud.refresh_inventory)
@@ -187,6 +204,10 @@ func _teardown_world() -> void:
 	if bench != null:
 		bench.queue_free()
 		bench = null
+		board.queue_free()
+		board = null
+		wave.queue_free()
+		wave = null
 	if world != null:
 		world.shutdown()
 		world.queue_free()
@@ -227,7 +248,7 @@ func resume() -> void:
 	state = State.PLAYING
 	pause_menu.visible = false
 	world.set_playing(true)
-	world.set_panel_open(hud.crafting_open or map.visible or bench.visible)
+	world.set_panel_open(hud.crafting_open or map.visible or bench.visible or board.visible or wave.visible)
 
 
 func save_game(from_pause: bool = false) -> bool:

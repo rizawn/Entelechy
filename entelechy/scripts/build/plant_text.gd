@@ -53,6 +53,9 @@ static func diagnose(sim: MechSim, cell: Vector2i) -> String:
 				return "NOT CONNECTED: its back has to touch a kiln, furnace or boiler"
 			if float(b.get("water", 0.0)) < 1.0:
 				return "NEEDS WATER: lead water to its side or pour a bucket in"
+		"cooling_tower":
+			if not _next_to(sim, cell, "condenser"):
+				return "NOT CONNECTED: put it against a condenser"
 		"thermometer":
 			var hot: String = _temperature(sim, cell)
 			return hot if hot != "" else "NOT CONNECTED: put it against a furnace, kiln or boiler"

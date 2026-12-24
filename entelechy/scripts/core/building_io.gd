@@ -5,6 +5,7 @@ extends RefCounted
 ## Added by v0.3.6, each only where the machine has it:
 ##   water L, steam J, heat J, fuel J, burnt J since the last ash, volts, coals {fuel: n}, tray {item: n}
 ##   links [{to: cell, item: hose or cable, n: pieces used, fill: litres in a hose}], fit, tripped
+##   board: components and wires, see Board
 ##   steam inserter: held item, phase, cycle s, drop side, reach;  custom transmission: gears
 
 
@@ -85,6 +86,10 @@ static func _read_plant(e: Dictionary, b: Dictionary) -> String:
 			b[box] = {}
 			for id: String in e[box]:
 				b[box][id] = int(e[box][id])
+	if e.has("board"):
+		b["board"] = Board.read(e["board"], b["kind"])
+		if b["board"] == null:
+			return "invalid board"
 	if e.has("held"):
 		if BuildingDB.like(b["kind"]) != "steam_inserter" or typeof(e["held"]) != TYPE_STRING or not ItemDB.is_item(e["held"]):
 			return "invalid item in a gripper"
@@ -122,6 +127,8 @@ static func write(b: Dictionary, row: Dictionary) -> void:
 			"fit", "tripped", "drop", "reach", "phase", "grip", "coals", "tray", "held", "gears", "vein", "job", "sheet", "scrap"]:
 		if b.has(prop):
 			row[prop] = b[prop].duplicate(true) if b[prop] is Dictionary or b[prop] is Array else b[prop]
+	if b.has("board"):
+		row["board"] = Board.copy(b["board"])
 	if b.has("link"):
 		row["link"] = [(b["link"] as Vector2i).x, (b["link"] as Vector2i).y]
 	if b.has("links"):

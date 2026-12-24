@@ -114,6 +114,22 @@ static func reading(p: CircuitNet.Part) -> String:
 	return ""
 
 
+## Where a meter's needle stands, 0 to 1. Volts and amperes change their range by themselves.
+static func needle(p: CircuitNet.Part) -> float:
+	match String(BuildingDB.INFO[p.kind].get("shows", "")):
+		"V":
+			return p.volts / (500.0 if p.volts < 500.0 else 5000.0)
+		"A":
+			return p.amps / (20.0 if p.amps < 20.0 else 200.0)
+		"W":
+			return p.watts / (3000.0 if p.watts < 3000.0 else 30000.0)
+		"Hz":
+			return p.zone.hz / 100.0 if p.zone != null and p.zone.ac else 0.0
+		"pf":
+			return p.watts / p.va if p.va > 1.0 else 1.0
+	return 0.0
+
+
 static func setting(kind: String, b: Dictionary) -> String:
 	var el: Dictionary = EraThree.el_of(kind)
 	var k: int = int(b.get("set", 0))

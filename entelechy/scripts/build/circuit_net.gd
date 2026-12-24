@@ -34,6 +34,7 @@ class Part extends RefCounted:
 	var amps: float = 0.0
 	var watts: float = 0.0 # what it takes, or gives
 	var va: float = 0.0
+	var lag: float = 0.0 # radians the current runs ahead of the volts, for the waveform
 	var want: float = 0.0
 	var cap: float = 0.0
 	var omega: float = 0.0
@@ -236,7 +237,7 @@ func _settle_contacts() -> void:
 		p.fault = "NOT EARTHED: drive an earth rod into the ground within 4 m" if p.left_out else ""
 		_lay(p)
 	for w: Wire in _wires:
-		var yes: bool = w.link == null or (not (w.link as Dictionary).get("burnt", false) and conducts(w.a.b) and conducts(w.b.b))
+		var yes: bool = ((w.a.index >= 0 or w.a.b.get("on", true)) and (w.b.index >= 0 or w.b.b.get("on", true))) if w.link == null else (not (w.link as Dictionary).get("burnt", false) and conducts(w.a.b) and conducts(w.b.b))
 		for i in w.cores:
 			_close(w.first + i, yes)
 	for i in _a.size():

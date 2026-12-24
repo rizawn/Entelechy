@@ -169,7 +169,7 @@ func _machines() -> void:
 			p.global_position = world.build.model_position(cell) + Vector3.UP * 0.5
 			p.play()
 			_voices[cell] = p
-		var full: float = 9.0 if world.session.buildings[cell]["kind"] == "waterwheel" else 60.0
+		var full: float = 9.0 if BuildingDB.like(world.session.buildings[cell]["kind"]) == "waterwheel" else 60.0
 		_voices[cell].pitch_scale = clampf(want[cell] / full, 0.3, 2.0)
 
 

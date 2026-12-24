@@ -205,7 +205,7 @@ const ASH_J: float = 1500000.0
 ## Gears a custom transmission takes -> teeth.
 const DRIVE_GEARS: Dictionary = {"gear_wood": 12, "iron_gear": 16, "gear_large": 24}
 const GROUPS: PackedStringArray = ["Power", "Transmission", "Control", "Processing", "Logistics", "Water", "Steam", "Electric", "Switchgear", "Automation", "Meters", "Concrete", "Structure", "Walls", "Roof", "Access"]
-const MOVERS: PackedStringArray = ["hopper", "chute", "conveyor", "conveyor_corner", "inclined_conveyor", "fast_conveyor", "fast_corner", "splitter", "merger", "sorter"]
+const MOVERS: PackedStringArray = ["hopper", "chute", "conveyor", "conveyor_corner", "inclined_conveyor", "fast_conveyor", "fast_corner", "electric_conveyor", "splitter", "merger", "sorter"]
 const MAX_CHUTES: int = 3
 
 ## Workshop parts live in their own layer (session.structures) and share a cell with a machine.
@@ -292,10 +292,10 @@ static func digs(kind: String) -> bool:
 
 
 ## A table by kind, with the entry of an older machine also under the newer ones that are like it.
-static func shared(table: Dictionary) -> Dictionary:
+static func shared(table: Dictionary, but: PackedStringArray = []) -> Dictionary:
 	var out: Dictionary = table.duplicate()
 	for kind: String in INFO:
-		if not out.has(kind) and table.has(like(kind)):
+		if not out.has(kind) and table.has(like(kind)) and not but.has(kind):
 			out[kind] = table[like(kind)]
 	return out
 

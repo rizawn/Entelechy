@@ -108,7 +108,7 @@ func _cell_problem(kind: String, cell: Vector2i) -> String:
 
 
 func _special(kind: String, cell: Vector2i, rot: int, cells: Array[Vector2i]) -> String:
-	if BuildingDB.storey_of(cell) > 0 and (kind in ["waterwheel", "tree_tap", "water_intake"] or BuildingDB.digs(kind)):
+	if BuildingDB.storey_of(cell) > 0 and (BuildingDB.like(kind) in ["waterwheel", "tree_tap", "water_intake"] or BuildingDB.digs(kind)):
 		return "This one only works on the ground"
 	if BuildingDB.digs(kind):
 		var vein: String = vein_at(cell)
@@ -116,7 +116,7 @@ func _special(kind: String, cell: Vector2i, rot: int, cells: Array[Vector2i]) ->
 			return "Nothing to drill here. Stand it on an open patch, or on the place of a cleared rock or ore deposit."
 		if not RecipeDB.at(kind).any(func(id: String) -> bool: return RecipeDB.RECIPES[id]["vein"] == vein):
 			return "It cannot dig this. It breaks stone, limestone and gravel."
-	match kind:
+	match BuildingDB.like(kind):
 		"waterwheel":
 			return _wheel_problem(cell, rot)
 		"tree_tap":
@@ -154,7 +154,7 @@ func _wheel_problem(cell: Vector2i, rot: int) -> String:
 		if session.buildings.has(cell - dir * i) or build.wheel_cells.has(cell - dir * i):
 			return "Something is in the way of the wheel"
 	for c: Vector2i in session.buildings:
-		if session.buildings[c]["kind"] == "waterwheel" and maxi(absi(c.x - cell.x), absi(c.y - cell.y)) < BuildingDB.WHEEL_SPACING:
+		if BuildingDB.like(session.buildings[c]["kind"]) == "waterwheel" and maxi(absi(c.x - cell.x), absi(c.y - cell.y)) < BuildingDB.WHEEL_SPACING:
 			return "Too close to another waterwheel (%d m apart at least)" % BuildingDB.WHEEL_SPACING
 	return ""
 

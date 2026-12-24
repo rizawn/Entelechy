@@ -37,7 +37,7 @@ const ITEMS: Dictionary = {
 	"overhead_line": {"name": "Overhead line", "group": "part", "desc": "Three bare wires between poles, for 3300 V. 24 m between line poles, 40 m between towers."},
 	"armoured_cable": {"name": "Armoured cable", "group": "part", "desc": "Lead sheath and steel tape: lies in the ground between two cable pits, up to 24 m and 3300 V."},
 	# ---- tools
-	"pliers": {"name": "Combination pliers", "group": "tool", "desc": "Take one cable off at a time, and mend a burnt one."},
+	"pliers": {"name": "Combination pliers", "group": "tool", "desc": "Take one cable off at a time. A burnt one is lost."},
 	"screwdriver": {"name": "Screwdriver", "group": "tool", "desc": "For terminals. Every switch box is closed with it."},
 	"soldering_iron": {"name": "Soldering iron", "group": "tool", "desc": "Heated in the fire. Joins fine wire with tin."},
 	"crimping_tool": {"name": "Crimping tool", "group": "tool", "desc": "Presses lugs on heavy cable."},
