@@ -2,6 +2,8 @@ extends "res://tests/era2_check.gd"
 ## Helpers of era3_check.gd: cables tied post by post, boards wired at the bench, the engine that keeps
 ## the works in current.
 
+var _growing: bool = false
+var _asked: int = 0
 const MOTOR_AT: Vector2i = Vector2i(3, 4) # of the works: turns the shaft place where the steam engine stood
 
 
@@ -34,11 +36,32 @@ func site_near(middle: Vector2i, wide: int, deep: int, name_: String) -> void:
 
 
 ## A set of things made and held back until they are used.
+## Slag, gravel and bark fill the yard in time: put a larger crate over a smaller one before there is no room.
+func tidy(free: int = 16) -> void:
+	var room: int = 0
+	for c: Vector2i in stores():
+		room += int(BuildingDB.CRATES[s.buildings[c]["kind"]]) - Logistics.crate_total(s.buildings[c])
+	if room < 400 and not _growing:
+		_growing = true
+		var old: Array = stores().filter(func(c: Vector2i) -> bool: return s.buildings[c]["kind"] == "crate")
+		if not old.is_empty():
+			await make("steel_crate", 1)
+			await go(w.build.model_position(old[0]))
+			place("steel_crate", old[0], int(s.buildings[old[0]]["rot"]))
+			check("yard.grows", Logistics.crate_total(s.buildings[old[0]]) == 200, "a steel crate over a crate, %d pieces kept in it" % Logistics.crate_total(s.buildings[old[0]]))
+		_growing = false
+	await super(free)
+
+
 func have_ready(items: Dictionary) -> void:
 	for id: String in items:
 		await tidy(10)
 		await make(id, int(items[id]))
 		kept[id] = int(kept.get(id, 0)) + int(items[id])
+	if _asked == 0: # the first list of a phase is the long one: "3a" plays phase 3 from here
+		app.save_game()
+		DirAccess.copy_absolute(ProjectSettings.globalize_path(app.save_path), ProjectSettings.globalize_path("user://era3_phases/ready.json"))
+	_asked += 1
 
 
 func let_go(items: Dictionary) -> void:
@@ -46,8 +69,16 @@ func let_go(items: Dictionary) -> void:
 		kept[id] = int(kept[id]) - int(items[id])
 
 
-## Ties a cable between two machines: chosen posts with [T], a click at each end.
+## Ties a cable between two machines: chosen posts with [T], a click at each end. Farther apart than the cable may hang: over a pole half way.
 func wire(a: Vector2i, b: Vector2i, item: String, way_a: int = 0, way_b: int = 0) -> void:
+	if item != "overhead_line" and Ports.link_problem(s.buildings, a, b, item).contains(" m apart"):
+		await make("distribution_pole", 1)
+		await go(w.build.model_position((a + b) / 2))
+		var c: Vector2i = _free_near("distribution_pole", (a + b) / 2)
+		place("distribution_pole", c, 0)
+		await wire(a, c, item, way_a, 0)
+		await wire(c, b, item, 0, way_b)
+		return
 	await make(item, Ports.link_length(a, b))
 	await _tie(a, b, item, way_a, way_b)
 	var ok: bool = not Ports.link_between(s.buildings, a, b, item, way_a, way_b).is_empty()
@@ -195,6 +226,7 @@ func recast(kind: String, ax: int, az: int, bx: int, bz: int) -> void:
 	await have_ready(need) # what stands here may be what turns the mixer
 	let_go(need)
 	await clear([[ax, az]])
+	await make("crowbar", 1) # concrete does not come off by hand
 	for z in range(az, bz + 1):
 		for x in range(ax, bx + 1):
 			if s.structures.has(Vector3i(at(x, z).x, at(x, z).y, 0)):

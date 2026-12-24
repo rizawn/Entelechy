@@ -132,3 +132,93 @@ func test_a_magnetic_steam_valve_keeps_the_pressure() -> void:
 	var now: float = s.buildings[to]["steam"]
 	_run(5.0)
 	check(float(s.buildings[to]["steam"]) <= now + 1.0, "shut again")
+
+
+## Towers, a pole transformer, a cable under the ground, the big breaker and both meters in one line.
+func test_a_street_lamp_at_the_end_of_towers_and_a_buried_cable() -> void:
+	_pad(-8, -3, 10, 4)
+	_pad(43, -3, 80, 4)
+	var g: Vector2i = _mains("three_phase_alternator")
+	var cut: Vector2i = _put("main_breaker", 1, 0)
+	var up: Vector2i = _put("step_up_transformer", 5, 0)
+	_put("grounding_rod", 5, 2)
+	var near_: Vector2i = _put("transmission_tower", 8, 0)
+	var far: Vector2i = _put("transmission_tower", 44, 0)
+	var down: Vector2i = _put("cable_marker", 48, 0)
+	var out: Vector2i = _put("cable_marker", 68, 0)
+	var t: Vector2i = _put("pole_transformer", 70, 0)
+	_put("grounding_rod", 70, 2)
+	var light: Vector2i = _put("lighting_transformer", 72, 0)
+	var watt: Vector2i = _put("wattmeter", 74, 0)
+	var sum: Vector2i = _put("energy_meter", 76, 0)
+	var lamp: Vector2i = _put("street_lamp", 78, 0)
+	_cable(g, cut, "feeder_cable")
+	_cable(cut, up, "feeder_cable", 1, 0)
+	_cable(up, near_, "overhead_line", 1, 0)
+	_cable(near_, far, "overhead_line")
+	_cable(far, down, "overhead_line")
+	_cable(down, out, "armoured_cable")
+	_cable(out, t, "armoured_cable")
+	_cable(t, light, "reinforced_cable", 1, 0)
+	_cable(light, watt, "insulated_cable", 1, 0)
+	_cable(watt, sum, "insulated_cable", 1, 0)
+	_cable(sum, lamp, "insulated_cable", 1, 0)
+	_go(20.0)
+	print("  BENCH street lamp 80 m away: %.0f V, %.0f W, wattmeter %s, energy meter %s" % [_part(lamp).volts, _watts(lamp), CircuitText.reading(_part(watt)), CircuitText.reading(_part(sum))])
+	near(_part(lamp).volts, 230.0, 20.0, "volts at the lamp")
+	near(absf(_part(watt).watts), _watts(lamp), _watts(lamp) * 0.05, "the wattmeter shows the lamp")
+	var was: float = float(s.buildings[sum].get("sum", 0.0))
+	var w0: float = _watts(lamp)
+	_go(10.0)
+	near(absf(float(s.buildings[sum]["sum"]) - was), w0 * 10.0, w0 * 1.0, "ten seconds in the energy meter")
+	_balanced("street")
+	s.buildings[cut]["on"] = false
+	_go(1.0)
+	check(_watts(lamp) < 0.01, "the main breaker darkens the street")
+
+
+## By hand or automatic: the selector rings the bell at once, or lets the button and a contactor do it.
+func test_button_selector_contactor_and_bell_on_24_volts() -> void:
+	_pad(-8, -3, 14, 8)
+	var g: Vector2i = _mains("alternator")
+	var t: Vector2i = _put("control_transformer", 1, 0)
+	var sel: Vector2i = _put("selector_station", 3, 0)
+	var push: Vector2i = _put("push_button_station", 5, 0)
+	var k: Vector2i = _put("control_contactor", 5, 2)
+	var bell: Vector2i = _put("alarm_bell", 3, 3)
+	_cable(g, t)
+	for x: Array in [[t, sel, 2, 0], [sel, bell, 1, 0], [sel, push, 2, 0], [push, k, 1, 6], [k, t, 7, 3], [t, k, 2, 8], [k, bell, 9, 0], [bell, t, 1, 3]]:
+		_cable(x[0], x[1], "control_wire", x[2], x[3])
+	_go(20.0)
+	check(_watts(bell) < 0.01, "silent at rest")
+	s.buildings[push]["push"] = 0.6
+	_go(0.4)
+	check(s.buildings[k].get("in", false) and _watts(bell) > 5.0, "the button rings it through the contactor: %.1f W" % _watts(bell))
+	_go(2.0)
+	check(_watts(bell) < 0.01, "and lets go")
+	s.buildings[sel]["on"] = true
+	_go(1.0)
+	check(_watts(bell) > 5.0 and not s.buildings[k].get("in", false), "the selector rings it without")
+	_balanced("bell")
+
+
+## A bench circuit from the mains: small transformer, slider and contactor.
+func test_a_bench_circuit_from_the_mains() -> void:
+	_pad(-8, -3, 8, 4)
+	var g: Vector2i = _mains("alternator")
+	var c: Vector2i = _put("electrical_workstation", 2, 0)
+	_cable(g, c)
+	_board(c, ["bench_transformer", "mains_indicator", "toggle_switch", "small_contactor", "rheostat"],
+		[[-1, 0, 0, 0], [-1, 1, 0, 1], [-1, 0, 1, 0], [-1, 1, 1, 1], [0, 2, 2, 0], [2, 1, 3, 6], [3, 7, 0, 3], [0, 2, 3, 0], [3, 3, 4, 0], [4, 1, 0, 3]])
+	_go(20.0)
+	check(_on(c, 1).watts > 4.0, "the indicator shows the mains")
+	check(_on(c, 4).watts < 0.01, "the contactor is open")
+	s.buildings[c]["board"]["parts"][2]["on"] = true
+	s.buildings[c]["board"]["parts"][4]["set"] = 4
+	_go(1.0)
+	var little: float = _on(c, 4).watts
+	near(little, _on(c, 4).volts ** 2 / 100.0, 0.1, "100 ohm")
+	s.buildings[c]["board"]["parts"][4]["set"] = 3
+	_go(1.0)
+	near(_on(c, 4).watts, little * 2.0, little * 0.2, "half the ohms, twice the watts")
+	_balanced("bench")

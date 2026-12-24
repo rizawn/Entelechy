@@ -11,7 +11,7 @@
 | [Rail switch, right](rail_switch.md) | 28 | Leads straight on or to the right. Click it to set it over; not while a car stands on it. |
 | [Rail switch, left](rail_switch_left.md) | 28 | Leads straight on or to the left. Click it to set it over; not while a car stands on it. |
 | [Buffer stop](rail_buffer.md) | 28 | The end of a track. An automatic train turns back in front of it. |
-| [Loading platform](rail_station.md) | 28 | Stands beside a rail and faces it. Holds 400 pieces and gives them to the wagon in front of it, or takes them. Arms and belts serve it like a crate. |
+| [Railway platform](rail_station.md) | 28 | Stands beside a rail and faces it. Holds 400 pieces and gives them to the wagon in front of it, or takes them. Arms and belts serve it like a crate. |
 | [Rail signal](rail_signal.md) | 28 | Faces the rail on the right of the coming train. With 24 V it shows clear; without current it is at danger and automatic trains wait. |
 | [Railway mast](catenary_mast.md) | 28 | Faces the rail and holds the contact wire over its middle. Up to 12 m to the next mast, closer in a curve. Where no wire hangs between two masts, a section ends. |
 | [Rail feeder](rail_feeder.md) | 28 | Faces the rail. The cable from the substation ends here: contact wire leads its plus up to a mast, a copper bond joins its minus to the rails. |

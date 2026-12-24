@@ -1,4 +1,4 @@
-# Loading platform
+# Railway platform
 
 Stands beside a rail and faces it. Holds 400 pieces and gives them to the wagon in front of it, or takes them. Arms and belts serve it like a crate.
 
@@ -14,7 +14,7 @@ Stands beside a rail and faces it. Holds 400 pieces and gives them to the wagon 
 
 ## Acquisition
 
-- Workbench: 8 [Planks](../materials/planks.md), 4 [Steel sheet](../materials/steel_sheet.md), 4 [Steel bolts](../materials/steel_bolt.md) → 1 [Loading platform](../railway/rail_station.md) (needs a [Stone hammer](../tools/hammer.md) in the bag)
+- Workbench: 8 [Planks](../materials/planks.md), 4 [Steel sheet](../materials/steel_sheet.md), 4 [Steel bolts](../materials/steel_bolt.md) → 1 [Railway platform](../railway/rail_station.md) (needs a [Stone hammer](../tools/hammer.md) in the bag)
 
 ## Machine
 

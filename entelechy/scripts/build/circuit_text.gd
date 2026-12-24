@@ -100,7 +100,7 @@ static func lines(c: Circuits, cell: Vector2i, out: Array[String]) -> void:
 	elif el.has("sets"):
 		out.append("Set to %s" % setting(p.kind, p.b))
 	if BuildingDB.like(p.kind) in ["electric_meter", "small_dynamo", "steam_converter", "fuse_module"] or BuildingDB.group(p.kind) in ["Meters", "Switchgear"] or p.type == CircuitNet.JOINT:
-		out.append("%d sources can give %.0f W, %d loads ask for %.0f W" % [net["sources"], net["cap"], net["loads"], net["wanted"]])
+		out.append("%d source%s can give %.0f W, %d load%s for %.0f W" % [net["sources"], "" if net["sources"] == 1 else "s", net["cap"], net["loads"], " asks" if net["loads"] == 1 else "s ask", net["wanted"]])
 		out.append("Delivered %.0f W, lost on the way %.0f W, still free %.0f W" % [net["used"], maxf(net["given"] - net["used"], 0.0), maxf(net["cap"] - net["given"], 0.0)])
 	if not Settings.electrical_help:
 		for l: Dictionary in p.b.get("links", []):

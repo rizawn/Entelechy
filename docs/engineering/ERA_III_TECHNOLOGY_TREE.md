@@ -290,5 +290,5 @@ One station, one line, and trains that bring what it feeds.
 - Goal: Deliver 6000 W at once
 - Goal: Let an electric train deliver 100 pieces
 
-Opens: River turbine, Turbo alternator, Rail, Rail curve, Rail switch, right, Buffer stop, Loading platform, Rail signal, Railway mast, Rail switch, left, Rail feeder, Traction substation, Contact wire, Railway feeder cable, Railway insulator, Wheelset, Coupler, Traction motor, Current collector, Drum controller, Ore wagon, Electric locomotive
+Opens: River turbine, Turbo alternator, Rail, Rail curve, Rail switch, right, Buffer stop, Railway platform, Rail signal, Railway mast, Rail switch, left, Rail feeder, Traction substation, Contact wire, Railway feeder cable, Railway insulator, Wheelset, Coupler, Traction motor, Current collector, Drum controller, Ore wagon, Electric locomotive
 

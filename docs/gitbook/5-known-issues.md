@@ -1,8 +1,11 @@
 # Known issues
 
 - **Known limitation:** not yet played or listened to by a person. All checks are scripts.
-- **Deferred:** railway. There are no rails, locomotives or wagons. Goods move by belt, arm and hand.
-- **Known limitation:** one power source of current per cable network; loops of shafts are refused.
+- **Basic:** railway signals. They show what the contacts you wire tell them. There is no built-in block system, no timetable, no derailing.
+- **Deferred:** dams and pumped storage, because every lake has the same water level. Steam locomotives, passenger cars.
+- **Known limitation:** current is worked out as a steady state: no switching sparks, no harmonics. Alternators on one line count as in phase.
+- **Known limitation:** the game does not model earth faults or electric shock. An earth rod is a building rule for 3300 V.
+- **Known limitation:** loops of shafts are refused.
 - **Known limitation:** water and steam have no pipe friction and boilers do not explode. A boiler that is too full closes its damper or blows off.
 - **Known limitation:** soil is one kind of material. There are no soil layers, and ground cannot be shaped under buildings.
 - **Known limitation:** concrete does not crack, and weather does not change its curing.

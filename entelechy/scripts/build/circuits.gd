@@ -42,6 +42,7 @@ func _note(p: Part) -> void:
 	var s: GameSession = plant.session
 	if p.el["drive"] == "coil":
 		s.count_stat("relay_switched", 1)
+		plant.sim.switched.emit(p.cell)
 		if p.kind == "load_shedder":
 			s.count_stat("shed", 1)
 		elif p.kind == "transfer_switch" and not p.b["in"]:

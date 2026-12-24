@@ -38,19 +38,9 @@ commit that v0.4.0 is exported from. Nothing of Era III goes into the game tree 
 core and native tests, posts and cables, boards and components, phase A, B, C, D, E, F, G, presentation,
 audit, survival run, book, export.
 
-## State
-
-| Part | State |
-|---|---|
-| `circuit.c`, native tests | written, 32 534 checks pass outside the tree, waits for the branch |
-| everything else | not started |
-
 ## Resume here (2026-12-24)
-- Done: native circuit core, Circuits/CircuitNet/Sensors/CircuitText, all machines, components, items and recipes merged into the registries, stages A to G (Quests 22 to 28), CircuitGoals.
-- Registry check: every new id has a recipe and a stage. Named in stage G but not defined yet: rail, rail_curve, rail_switch, rail_buffer, rail_station, rail_signal, catenary_mast, contact_wire, traction_motor, ore_wagon, electric_locomotive.
-- Next: CircuitUse (choose the post with [T], first free post by default, pliers, test meter, switch, push, reset, mend, motor kit in place); Ports.link_between has to compare the posts a and b; burnt cables give no refund; Blueprints keep set, link posts and board.
-- Then: board (workstation, cabinet) with its view and strict reading in BuildingIo; models and icons for all new ids; views of cables, lamps and meters; fan and forced cooler; railway; audits.
-- Not run since the switch to Circuits: world, foundation, build, streaming, industry, view, factory, flow, bench, plans, era2_heat/civil/works/recipes, scene checks.
-- Era II (main tree): phase 7 of the survival play passes; phase 8 needed the plan's concrete cast on the spot, era2_check.gd and era2_kit.gd changed for it, rerun of 8 and 9 logs to build/era2/8.log and 9.log.
-- Era II phase 8 rerun: 11 passed, 1 failed (plan.built_again). The script let go of the made parts before casting, so tidy() put them in the crates. Order changed in era2_check.gd, not run again yet; phase 9 has to follow a passing phase 8.
-- test_items.gd does not end within 100 s in the v0.5.0 tree (no result yet): find out whether it is slow or hangs.
+
+- Content of all seven phases is in the game: 168 definitions, 85 machines, stages 22 to 28. Native tests, unit suites and audits pass.
+- Survival play `tests/era3_check.gd <folder> <first> <last>`: phases 1 (direct current) and 2 (alternating current) passed. 3 distribution, 4 control, 5 electrified works, 6 storage, 7 power station and railway, 8 plan and state, 9 a new process.
+- Written: engineering notes, guides, tutorials, catalogues, reports of the test benches and of the saves.
+- Still open: play phases 3 to 9, `bench.gd -- era3`, scene checks, `audit_report.gd`, provenance, export 0.5.0 and test of the exe, reports of play, performance, pictures, known issues and release.

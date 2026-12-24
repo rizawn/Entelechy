@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.5.0 The Electrical Revolution
+
+- Era III in seven stages: direct current, alternating current, distribution, control, electrified industry, stored energy, power for a country.
+- One circuit solver in the core for all of it: volts, ohms, amperes, frequency and power factor of every cable. The 48 V parts of earlier versions run on it too.
+- Electrical workstation and control cabinet: mount components on a board and wire them post by post.
+- Generators, alternators, motors for direct current, one and three phases; transformers up to 3300 V; poles, towers, buried cable, busbars.
+- Fuses, breakers, overload relays, relays, contactors, switches for level, pressure, heat, speed and pieces.
+- 17 machines with a motor of their own, motor kits that convert older ones in place, electric furnaces, inserters and conveyors. The third assembler.
+- Batteries, chargers, transfer switch, load shedder. River turbine and turbo alternator.
+- An electric railway: rails, switches, contact wire, substation, locomotive, wagon, platforms, automatic runs, signals.
+- Nine meters, a test meter for the hand, and a setting for how much electrical help the game gives.
+- Saves move to a new format; the original is kept.
+- Sounds for transformers, contactors, bells and trains.
+
 ## 0.4.0 The Industrial Revolution
 
 - Era II in eight stages, 208 new definitions: 62 machines and network parts, 40 construction parts, 106 materials, parts and tools.

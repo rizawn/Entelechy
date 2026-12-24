@@ -9,6 +9,7 @@ extends Node
 
 signal produced(cell: Vector2i, item: String, amount: int)
 signal told(text: String, level: int)
+signal switched(cell: Vector2i) # a coil has moved its contacts
 
 const TICK: float = 1.0 / 60.0
 const MAX_TICKS_PER_FRAME: int = 5

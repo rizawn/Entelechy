@@ -153,7 +153,7 @@ Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit 
 | `rail_switch` | 28 | Workbench | 7 rail, 1 steel rod, 4 steel bolts | 1 rail switch, right | - |
 | `rail_switch_left` | 28 | Workbench | 7 rail, 1 steel rod, 4 steel bolts | 1 rail switch, left | - |
 | `rail_buffer` | 28 | Workbench | 1 rail, 2 steel plate, 2 steel bolts | 1 buffer stop | - |
-| `rail_station` | 28 | Workbench | 8 planks, 4 steel sheet, 4 steel bolts | 1 loading platform | - |
+| `rail_station` | 28 | Workbench | 8 planks, 4 steel sheet, 4 steel bolts | 1 railway platform | - |
 | `rail_signal` | 28 | Workbench | 2 steel tube, 1 solenoid, 1 indicator lamp 24 v, 1 terminal block | 1 rail signal | - |
 | `railway_insulator` | 28 | Workbench | 1 porcelain insulator, 1 steel rod | 2 railway insulator | - |
 | `catenary_mast` | 28 | Workbench | 2 steel plate, 1 steel tube, 1 railway insulator, 2 steel bolts | 1 railway mast | - |

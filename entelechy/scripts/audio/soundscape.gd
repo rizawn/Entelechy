@@ -17,7 +17,8 @@ static var LOOPS: Dictionary = BuildingDB.shared({"gears": "gears_loop", "gearbo
 	"ball_mill": "crusher_loop", "ore_crusher": "crusher_loop", "industrial_drill": "crusher_loop", "quarry_machine": "crusher_loop", "concrete_mixer": "crusher_loop", "concrete_mixer_2": "crusher_loop",
 	"industrial_saw": "saw_loop", "precision_lathe": "saw_loop", "milling_machine": "saw_loop", "drill_press": "saw_loop", "ore_washer": "water_loop", "rolling_mill": "gears_loop", "steel_gears": "gears_loop",
 	"industrial_press": "gears_loop", "industrial_assembler": "gears_loop", "wire_mill": "belt_loop", "pipe_former": "gears_loop", "fastener_machine": "gears_loop", "winding_machine": "belt_loop",
-	"block_machine": "gears_loop", "steam_drill": "chuff_loop", "steam_pump": "chuff_loop"})
+	"block_machine": "gears_loop", "steam_drill": "chuff_loop", "steam_pump": "chuff_loop", "alarm_bell": "bell_loop"})
+const HUMS: Array = [CircuitNet.TRAFO, CircuitNet.TRAFO3, CircuitNet.CHARGER]
 const RIVER_RANGE: float = 30.0
 ## contact -> [sound, variants, volume dB]
 const CONTACTS: Dictionary = {
@@ -34,7 +35,7 @@ var world: WorldView = null
 var _wind: AudioStreamPlayer = null
 var _birds: AudioStreamPlayer = null
 var _stream: AudioStreamPlayer = null
-var _voices: Dictionary = {} # cell -> AudioStreamPlayer3D
+var _voices: Dictionary = {} # cell, or number of a locomotive or wagon -> AudioStreamPlayer3D
 var _clock: float = 0.0
 
 
@@ -47,6 +48,9 @@ func setup(w: WorldView) -> void:
 	w.rig.splashed.connect(func(into: bool) -> void: _flat("splash_%d" % (randi() % 3), -5.0 if into else -12.0))
 	w.rig.stroked.connect(func() -> void: _flat("swim_%d" % (randi() % 3), -10.0))
 	w.hands.impact.connect(_contact)
+	w.sim.switched.connect(func(cell: Vector2i) -> void:
+		if w.build.model_position(cell).distance_to(w.rig.camera.global_position) < MACHINE_RANGE:
+			_at("clunk", w.build.model_position(cell) + Vector3.UP, -8.0))
 	w.interaction.felled.connect(func(pos: Vector3) -> void: _at("tree_fall", pos, 2.0, Viewmodel.HIT_TIME))
 
 
@@ -148,28 +152,42 @@ func _machines() -> void:
 		var away: float = world.build.model_position(cell).distance_to(ear)
 		if away < MACHINE_RANGE:
 			near.append([away, cell, 60.0])
+	for p: CircuitNet.Part in world.sim.plant.current.parts:
+		if p.index < 0 and absf(p.volts) > 5.0 and (HUMS.has(p.type) or p.kind == "alarm_bell"):
+			var away: float = world.build.model_position(p.cell).distance_to(ear)
+			if away < MACHINE_RANGE:
+				near.append([away, p.cell, 60.0])
+	var cars: Dictionary = {} # number -> place of the first car of a rolling train
+	for t: Dictionary in world.session.trains:
+		if absf(float(t["v"])) > 0.05:
+			var id: int = int(t["cars"][0]["id"])
+			cars[id] = world.sim.plant.trains.pose(t["cars"][0]).origin
+			if ear.distance_to(cars[id]) < MACHINE_RANGE:
+				near.append([ear.distance_to(cars[id]), id, absf(float(t["v"])) * 30.0]) # two rail joints a second at 2 m/s
 	near.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	for n: Array in near.slice(0, MACHINE_VOICES):
 		want[n[1]] = n[2]
 	_river(ear)
-	for cell: Vector2i in _voices.keys():
+	for cell: Variant in _voices.keys():
 		if not want.has(cell):
 			_voices[cell].queue_free()
 			_voices.erase(cell)
-	for cell: Vector2i in want:
+	for cell: Variant in want:
+		var kind: String = "" if cell is int else world.session.buildings[cell]["kind"]
 		if not _voices.has(cell):
-			var kind: String = world.session.buildings[cell]["kind"]
 			var p: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
-			p.stream = _looped(LOOPS.get(kind, "fire_loop" if BuildingDB.INFO[kind].has("fire") else "shaft_loop"))
-			p.volume_db = -5.0 if BuildingDB.is_station(kind) else -11.0
+			p.stream = _looped("rail_loop" if kind == "" else LOOPS.get(kind, "fire_loop" if BuildingDB.INFO[kind].has("fire") else "hum_loop" if not BuildingDB.turns(kind) else "shaft_loop"))
+			p.volume_db = -5.0 if kind == "" or BuildingDB.is_station(kind) else -11.0
 			p.bus = &"Machines"
 			p.unit_size = 3.0
 			p.max_distance = MACHINE_RANGE + 4.0
 			add_child(p)
-			p.global_position = world.build.model_position(cell) + Vector3.UP * 0.5
+			p.global_position = cars[cell] if cell is int else world.build.model_position(cell) + Vector3.UP * 0.5
 			p.play()
 			_voices[cell] = p
-		var full: float = 9.0 if BuildingDB.like(world.session.buildings[cell]["kind"]) == "waterwheel" else 60.0
+		if cell is int:
+			_voices[cell].global_position = cars[cell]
+		var full: float = 9.0 if kind != "" and BuildingDB.like(kind) == "waterwheel" else 60.0
 		_voices[cell].pitch_scale = clampf(want[cell] / full, 0.3, 2.0)
 
 

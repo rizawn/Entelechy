@@ -41,10 +41,12 @@ Engine and dynamo on one bed. 320 W at best, from the same steam the two would t
 ### What its panel says, and what to do
 
 - NO STEAM: connect it to a steam line
-- NO CURRENT
+- NO CURRENT: no source reaches it, or the source stands still
 - LIVE
-- OVERLOAD: the voltage drops for everyone
-- TWO SOURCES: only one dynamo may feed a group of cables
+- OVERLOAD: the voltage drops for everyone. Take a load off or add a source
+- LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it
+- WRONG CURRENT: it needs direct or alternating current
+- BURNT OUT: mend it with a click
 
 ## Main uses
 

@@ -52,10 +52,12 @@ Water carries the stone away and leaves the heavy ore. Uses four litres a run. W
 - STOPPED: output full. Collect it or lead it away
 - BLOCKED: what stands ahead cannot take more
 - NEEDS WATER: lead water to its side or pour a bucket in
-- NO CURRENT
+- NO CURRENT: no source reaches it, or the source stands still
 - LIVE
-- OVERLOAD: the voltage drops for everyone
-- TWO SOURCES: only one dynamo may feed a group of cables
+- OVERLOAD: the voltage drops for everyone. Take a load off or add a source
+- LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it
+- WRONG CURRENT: it needs direct or alternating current
+- BURNT OUT: mend it with a click
 
 ## Main uses
 

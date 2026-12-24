@@ -1,6 +1,6 @@
 # Every recipe
 
-Written by `entelechy/tests/audit_report.gd`. Each was run with exactly its materials; hand recipes also with one piece short and with the stage locked. 506 recipes, 506 passed.
+Written by `entelechy/tests/audit_report.gd`. Each was run with exactly its materials; hand recipes also with one piece short and with the stage locked. 696 recipes, 696 passed.
 
 | Recipe | Where | Stage | Result | Test |
 |---|---|---|---|---|
@@ -483,6 +483,196 @@ Written by `entelechy/tests/audit_report.gd`. Each was run with exactly its mate
 | `concrete_beam` | Cast on the spot, with a measuring tape | 15 | PASS | test_era2_civil.gd |
 | `concrete_stairs` | Cast on the spot, with a measuring tape | 15 | PASS | test_era2_civil.gd |
 | `concrete_ramp` | Cast on the spot, with a measuring tape | 15 | PASS | test_era2_civil.gd |
+| `lead_ingot` | Industrial furnace | 22 | PASS | test_era2_recipes.gd |
+| `lead_plate` | Workbench | 22 | PASS | test_audit.gd |
+| `roll_lead` | Rolling mill | 22 | PASS | test_era2_recipes.gd |
+| `varnish` | Workbench | 22 | PASS | test_audit.gd |
+| `insulating_oil` | Workbench | 24 | PASS | test_audit.gd |
+| `magnet_wire` | Workbench | 22 | PASS | test_audit.gd |
+| `draw_magnet_wire` | Wire mill | 22 | PASS | test_era2_recipes.gd |
+| `electrical_sheet` | Workbench | 22 | PASS | test_audit.gd |
+| `roll_electrical_sheet` | Rolling mill | 22 | PASS | test_era2_recipes.gd |
+| `insulating_paper` | Workbench | 22 | PASS | test_audit.gd |
+| `copper_bar` | Workbench | 22 | PASS | test_audit.gd |
+| `roll_copper_bar` | Rolling mill | 22 | PASS | test_era2_recipes.gd |
+| `porcelain` | Brick kiln | 23 | PASS | test_era2_recipes.gd |
+| `kiln_porcelain` | Industrial kiln | 23 | PASS | test_era2_recipes.gd |
+| `heating_wire` | Workbench | 22 | PASS | test_audit.gd |
+| `sealed_electrolyte` | Workbench | 22 | PASS | test_audit.gd |
+| `laminated_core` | Workbench | 22 | PASS | test_audit.gd |
+| `press_core` | Industrial press | 22 | PASS | test_era2_recipes.gd |
+| `contact_tip` | Workbench | 22 | PASS | test_audit.gd |
+| `steel_spring` | Workbench | 22 | PASS | test_audit.gd |
+| `wind_springs` | Fastener machine | 22 | PASS | test_era2_recipes.gd |
+| `electromagnet` | Workbench | 22 | PASS | test_audit.gd |
+| `wind_electromagnet` | Winding machine | 22 | PASS | test_era2_recipes.gd |
+| `slip_rings` | Workbench | 23 | PASS | test_audit.gd |
+| `cage_rotor` | Workbench | 23 | PASS | test_audit.gd |
+| `wound_stator` | Workbench | 22 | PASS | test_audit.gd |
+| `wind_stator` | Winding machine | 22 | PASS | test_era2_recipes.gd |
+| `three_phase_stator` | Workbench | 23 | PASS | test_audit.gd |
+| `wind_three_phase_stator` | Winding machine | 23 | PASS | test_era2_recipes.gd |
+| `transformer_coil` | Workbench | 23 | PASS | test_audit.gd |
+| `wind_transformer_coil` | Winding machine | 23 | PASS | test_era2_recipes.gd |
+| `meter_movement` | Workbench | 22 | PASS | test_audit.gd |
+| `lamp_bulb` | Workbench | 22 | PASS | test_audit.gd |
+| `electrical_enclosure` | Workbench | 22 | PASS | test_audit.gd |
+| `press_enclosure` | Industrial press | 22 | PASS | test_era2_recipes.gd |
+| `motor_kit` | Workbench | 26 | PASS | test_audit.gd |
+| `heavy_motor_kit` | Workbench | 26 | PASS | test_audit.gd |
+| `control_wire` | Workbench | 22 | PASS | test_audit.gd |
+| `three_core_cable` | Workbench | 23 | PASS | test_audit.gd |
+| `feeder_cable` | Workbench | 23 | PASS | test_audit.gd |
+| `overhead_line` | Workbench | 24 | PASS | test_audit.gd |
+| `armoured_cable` | Workbench | 24 | PASS | test_audit.gd |
+| `pliers` | Workbench | 22 | PASS | test_audit.gd |
+| `screwdriver` | Workbench | 22 | PASS | test_audit.gd |
+| `soldering_iron` | Workbench | 22 | PASS | test_audit.gd |
+| `crimping_tool` | Workbench | 23 | PASS | test_audit.gd |
+| `multimeter` | Workbench | 22 | PASS | test_audit.gd |
+| `terminal_strip` | Workbench | 22 | PASS | test_audit.gd |
+| `battery_cell` | Workbench | 22 | PASS | test_audit.gd |
+| `hand_generator` | Workbench | 22 | PASS | test_audit.gd |
+| `bench_motor` | Workbench | 22 | PASS | test_audit.gd |
+| `resistor_small` | Workbench | 22 | PASS | test_audit.gd |
+| `resistor_large` | Workbench | 22 | PASS | test_audit.gd |
+| `rheostat` | Workbench | 22 | PASS | test_audit.gd |
+| `inductor` | Workbench | 23 | PASS | test_audit.gd |
+| `capacitor` | Workbench | 23 | PASS | test_audit.gd |
+| `indicator_lamp` | Workbench | 22 | PASS | test_audit.gd |
+| `mains_indicator` | Workbench | 23 | PASS | test_audit.gd |
+| `buzzer` | Workbench | 25 | PASS | test_audit.gd |
+| `solenoid` | Workbench | 25 | PASS | test_audit.gd |
+| `bench_transformer` | Workbench | 23 | PASS | test_audit.gd |
+| `toggle_switch` | Workbench | 22 | PASS | test_audit.gd |
+| `selector_switch` | Workbench | 25 | PASS | test_audit.gd |
+| `push_button_no` | Workbench | 25 | PASS | test_audit.gd |
+| `push_button_nc` | Workbench | 25 | PASS | test_audit.gd |
+| `relay` | Workbench | 25 | PASS | test_audit.gd |
+| `industrial_relay` | Workbench | 25 | PASS | test_audit.gd |
+| `mains_relay` | Workbench | 25 | PASS | test_audit.gd |
+| `latching_relay` | Workbench | 25 | PASS | test_audit.gd |
+| `time_relay` | Workbench | 25 | PASS | test_audit.gd |
+| `small_contactor` | Workbench | 25 | PASS | test_audit.gd |
+| `cartridge_fuse` | Workbench | 22 | PASS | test_audit.gd |
+| `panel_breaker` | Workbench | 22 | PASS | test_audit.gd |
+| `panel_voltmeter` | Workbench | 22 | PASS | test_audit.gd |
+| `panel_ammeter` | Workbench | 22 | PASS | test_audit.gd |
+| `electrical_workstation` | Workbench | 22 | PASS | test_audit.gd |
+| `dc_generator` | Workbench | 22 | PASS | test_audit.gd |
+| `alternator` | Workbench | 23 | PASS | test_audit.gd |
+| `three_phase_alternator` | Workbench | 23 | PASS | test_audit.gd |
+| `turbo_alternator` | Workbench | 28 | PASS | test_audit.gd |
+| `hydro_turbine` | Workbench | 28 | PASS | test_audit.gd |
+| `dc_motor` | Workbench | 22 | PASS | test_audit.gd |
+| `heavy_dc_motor` | Workbench | 22 | PASS | test_audit.gd |
+| `induction_motor` | Workbench | 23 | PASS | test_audit.gd |
+| `three_phase_motor` | Workbench | 23 | PASS | test_audit.gd |
+| `great_motor` | Workbench | 23 | PASS | test_audit.gd |
+| `battery_bank` | Workbench | 27 | PASS | test_audit.gd |
+| `battery_rack` | Workbench | 27 | PASS | test_audit.gd |
+| `battery_charger` | Workbench | 27 | PASS | test_audit.gd |
+| `rotary_converter` | Workbench | 27 | PASS | test_audit.gd |
+| `distribution_pole` | Workbench | 24 | PASS | test_audit.gd |
+| `transmission_tower` | Workbench | 24 | PASS | test_audit.gd |
+| `cable_marker` | Workbench | 24 | PASS | test_audit.gd |
+| `busbar` | Workbench | 24 | PASS | test_audit.gd |
+| `grounding_rod` | Workbench | 24 | PASS | test_audit.gd |
+| `control_transformer` | Workbench | 24 | PASS | test_audit.gd |
+| `lighting_transformer` | Workbench | 24 | PASS | test_audit.gd |
+| `step_up_transformer` | Workbench | 24 | PASS | test_audit.gd |
+| `step_down_transformer` | Workbench | 24 | PASS | test_audit.gd |
+| `pole_transformer` | Workbench | 24 | PASS | test_audit.gd |
+| `knife_switch` | Workbench | 22 | PASS | test_audit.gd |
+| `isolator` | Workbench | 23 | PASS | test_audit.gd |
+| `fuse_box` | Workbench | 22 | PASS | test_audit.gd |
+| `line_breaker` | Workbench | 22 | PASS | test_audit.gd |
+| `motor_breaker` | Workbench | 23 | PASS | test_audit.gd |
+| `main_breaker` | Workbench | 24 | PASS | test_audit.gd |
+| `overload_relay` | Workbench | 25 | PASS | test_audit.gd |
+| `emergency_stop` | Workbench | 25 | PASS | test_audit.gd |
+| `transfer_switch` | Workbench | 27 | PASS | test_audit.gd |
+| `load_shedder` | Workbench | 27 | PASS | test_audit.gd |
+| `contactor` | Workbench | 25 | PASS | test_audit.gd |
+| `control_contactor` | Workbench | 25 | PASS | test_audit.gd |
+| `control_cabinet` | Workbench | 25 | PASS | test_audit.gd |
+| `push_button_station` | Workbench | 25 | PASS | test_audit.gd |
+| `selector_station` | Workbench | 25 | PASS | test_audit.gd |
+| `float_switch` | Workbench | 25 | PASS | test_audit.gd |
+| `pressure_switch` | Workbench | 25 | PASS | test_audit.gd |
+| `temperature_switch` | Workbench | 25 | PASS | test_audit.gd |
+| `speed_switch` | Workbench | 25 | PASS | test_audit.gd |
+| `limit_switch` | Workbench | 25 | PASS | test_audit.gd |
+| `solenoid_valve` | Workbench | 25 | PASS | test_audit.gd |
+| `steam_solenoid_valve` | Workbench | 25 | PASS | test_audit.gd |
+| `signal_lamp` | Workbench | 25 | PASS | test_audit.gd |
+| `alarm_bell` | Workbench | 25 | PASS | test_audit.gd |
+| `voltmeter` | Workbench | 22 | PASS | test_audit.gd |
+| `ammeter` | Workbench | 22 | PASS | test_audit.gd |
+| `wattmeter` | Workbench | 22 | PASS | test_audit.gd |
+| `frequency_meter` | Workbench | 23 | PASS | test_audit.gd |
+| `power_factor_meter` | Workbench | 23 | PASS | test_audit.gd |
+| `energy_meter` | Workbench | 22 | PASS | test_audit.gd |
+| `waveform_analyzer` | Workbench | 23 | PASS | test_audit.gd |
+| `power_factor_bank` | Workbench | 23 | PASS | test_audit.gd |
+| `factory_lamp` | Workbench | 23 | PASS | test_audit.gd |
+| `arc_floodlight` | Workbench | 24 | PASS | test_audit.gd |
+| `street_lamp` | Workbench | 24 | PASS | test_audit.gd |
+| `ventilation_fan` | Workbench | 23 | PASS | test_audit.gd |
+| `cooling_tower` | Workbench | 26 | PASS | test_audit.gd |
+| `electric_inserter` | Workbench | 26 | PASS | test_audit.gd |
+| `electric_pump` | Workbench | 25 | PASS | test_audit.gd |
+| `electric_industrial_pump` | Workbench | 26 | PASS | test_audit.gd |
+| `high_capacity_pump` | Workbench | 26 | PASS | test_audit.gd |
+| `resistance_furnace` | Workbench | 26 | PASS | test_audit.gd |
+| `electric_arc_furnace` | Workbench | 26 | PASS | test_audit.gd |
+| `rail` | Workbench | 28 | PASS | test_audit.gd |
+| `roll_rails` | Rolling mill | 28 | PASS | test_era2_recipes.gd |
+| `rail_curve` | Workbench | 28 | PASS | test_audit.gd |
+| `rail_switch` | Workbench | 28 | PASS | test_audit.gd |
+| `rail_switch_left` | Workbench | 28 | PASS | test_audit.gd |
+| `rail_buffer` | Workbench | 28 | PASS | test_audit.gd |
+| `rail_station` | Workbench | 28 | PASS | test_audit.gd |
+| `rail_signal` | Workbench | 28 | PASS | test_audit.gd |
+| `railway_insulator` | Workbench | 28 | PASS | test_audit.gd |
+| `catenary_mast` | Workbench | 28 | PASS | test_audit.gd |
+| `contact_wire` | Workbench | 28 | PASS | test_audit.gd |
+| `draw_contact_wire` | Wire mill | 28 | PASS | test_era2_recipes.gd |
+| `railway_cable` | Workbench | 28 | PASS | test_audit.gd |
+| `rail_feeder` | Workbench | 28 | PASS | test_audit.gd |
+| `traction_substation` | Workbench | 28 | PASS | test_audit.gd |
+| `wheelset` | Precision lathe | 28 | PASS | test_era2_recipes.gd |
+| `forge_wheelset` | Workbench | 28 | PASS | test_audit.gd |
+| `coupler` | Workbench | 28 | PASS | test_audit.gd |
+| `traction_motor` | Workbench | 28 | PASS | test_audit.gd |
+| `current_collector` | Workbench | 28 | PASS | test_audit.gd |
+| `drum_controller` | Workbench | 28 | PASS | test_audit.gd |
+| `ore_wagon` | Workbench | 28 | PASS | test_audit.gd |
+| `electric_locomotive` | Workbench | 28 | PASS | test_audit.gd |
+| `make_relay` | Electric assembler | 26 | PASS | test_era2_recipes.gd |
+| `make_contact` | Electric assembler | 26 | PASS | test_era2_recipes.gd |
+| `make_induction_motor` | Electric assembler | 26 | PASS | test_era2_recipes.gd |
+| `make_cage_rotor` | Electric assembler | 26 | PASS | test_era2_recipes.gd |
+| `make_cable` | Electric assembler | 26 | PASS | test_era2_recipes.gd |
+| `make_battery_cell` | Electric assembler | 26 | PASS | test_era2_recipes.gd |
+| `make_enclosure` | Electric assembler | 26 | PASS | test_era2_recipes.gd |
+| `electric_crusher` | Workbench | 26 | PASS | test_audit.gd |
+| `electric_grinder` | Workbench | 26 | PASS | test_audit.gd |
+| `electric_rolling_mill` | Workbench | 26 | PASS | test_audit.gd |
+| `electric_lathe` | Workbench | 26 | PASS | test_audit.gd |
+| `electric_milling_machine` | Workbench | 26 | PASS | test_audit.gd |
+| `electric_drill_press` | Workbench | 26 | PASS | test_audit.gd |
+| `electric_press` | Workbench | 26 | PASS | test_audit.gd |
+| `electric_saw` | Workbench | 26 | PASS | test_audit.gd |
+| `electric_wire_mill` | Workbench | 26 | PASS | test_audit.gd |
+| `electric_coil_winder` | Workbench | 26 | PASS | test_audit.gd |
+| `electric_assembler` | Workbench | 26 | PASS | test_audit.gd |
+| `electric_concrete_mixer` | Workbench | 26 | PASS | test_audit.gd |
+| `electric_pipe_former` | Workbench | 26 | PASS | test_audit.gd |
+| `electric_fastener_machine` | Workbench | 26 | PASS | test_audit.gd |
+| `electric_drill` | Workbench | 26 | PASS | test_audit.gd |
+| `electric_ore_washer` | Workbench | 26 | PASS | test_audit.gd |
+| `electric_conveyor` | Workbench | 26 | PASS | test_audit.gd |
 | `steam_drill_ore` | Steam drill | 20 | PASS | test_audit_parts.gd |
 | `industrial_drill_ore` | Industrial drill | 20 | PASS | test_audit_parts.gd |
 | `steam_drill_stone` | Steam drill | 20 | PASS | test_audit_parts.gd |

@@ -4,15 +4,16 @@
 * [Getting started](1-getting-started.md)
 * [Blueprints](2-blueprints.md)
 * [Performance settings](3-performance-settings.md)
-* [Research](4-research.md)
-* [Known issues](5-known-issues.md)
-* [Changelog](6-changelog.md)
+* [Research](4-research.md)
+* [Known issues](5-known-issues.md)
+* [Changelog](6-changelog.md)
 
 ## Technology eras
 
 * [Era I: the Mechanical Age](eras/1-mechanical-age.md)
 * [Era 1.5: Steambridge](eras/2-steambridge.md)
-* [Era II: the Industrial Revolution](eras/3-industrial-revolution.md)
+* [Era II: the Industrial Revolution](eras/3-industrial-revolution.md)
+* [Era III: the Electrical Revolution](eras/4-electrical-revolution.md)
 * [Technology tree](eras/9-all-stages.md)
 
 ## Engineering guides
@@ -27,26 +28,55 @@
 * [Foundation load classes](guides/08-load-classes.md)
 * [Building in storeys](guides/09-storeys.md)
 * [Thermal engineering](guides/10-thermal.md)
-* [Power generation](guides/11-power.md)
+* [Power generation](guides/11-power.md)
 * [Metallurgy](guides/12-metallurgy.md)
 * [Manufacturing](guides/13-manufacturing.md)
 * [Mining](guides/14-mining.md)
 * [Logistics](guides/15-logistics.md)
 * [Fluid engineering](guides/16-fluids.md)
 * [Infrastructure](guides/17-infrastructure.md)
-* [Transportation](guides/18-transportation.md)
+* [Transportation](guides/18-transportation.md)
 * [Instrumentation](guides/19-instrumentation.md)
+* [Direct current engineering](guides/20-direct-current.md)
+* [Alternating current engineering](guides/21-alternating-current.md)
+* [Electrical materials and components](guides/22-electrical-materials.md)
+* [The electrical workstation](guides/23-electrical-workstation.md)
+* [Generators](guides/24-generators.md)
+* [Motors](guides/25-motors.md)
+* [Transformers](guides/26-transformers.md)
+* [Power distribution](guides/27-distribution.md)
+* [Electrical protection](guides/28-protection.md)
+* [Electromechanical control](guides/29-electromechanical-control.md)
+* [Industrial electrification](guides/30-industrial-electrification.md)
+* [Energy storage](guides/31-energy-storage.md)
+* [Hydroelectric generation](guides/32-hydroelectric.md)
+* [The electric railway](guides/33-electric-railway.md)
+* [Electrical instruments](guides/34-electrical-instrumentation.md)
+* [Electrical troubleshooting](guides/35-electrical-troubleshooting.md)
+* [Electrical glossary](guides/36-electrical-glossary.md)
 
 ## Tutorials
 
-* [The first concrete workshop](tutorials/1-concrete-workshop.md)
-* [The first steel ingot](tutorials/2-first-steel.md)
-* [The industrial boiler](tutorials/3-industrial-boiler.md)
-* [A steam-powered factory](tutorials/4-steam-factory.md)
-* [Precision parts](tutorials/5-precision-parts.md)
-* [An automated line](tutorials/6-automated-line.md)
-* [A mining facility](tutorials/7-mining-facility.md)
-* [The first railway](tutorials/8-first-railway.md)
+* [The first concrete workshop](tutorials/01-concrete-workshop.md)
+* [The first steel ingot](tutorials/02-first-steel.md)
+* [The industrial boiler](tutorials/03-industrial-boiler.md)
+* [A steam-powered factory](tutorials/04-steam-factory.md)
+* [Precision parts](tutorials/05-precision-parts.md)
+* [An automated line](tutorials/06-automated-line.md)
+* [A mining facility](tutorials/07-mining-facility.md)
+* [The first railway](tutorials/08-first-railway.md)
+* [The first direct current circuit](tutorials/09-first-dc-circuit.md)
+* [Series and parallel](tutorials/10-series-and-parallel.md)
+* [Building a generator](tutorials/11-building-a-generator.md)
+* [Assembling a motor and running a machine](tutorials/12-running-a-motor.md)
+* [Making alternating current](tutorials/13-alternating-current.md)
+* [Transformers and a line to a far site](tutorials/14-transformers-and-lines.md)
+* [Protecting a line](tutorials/15-protection.md)
+* [A motor circuit with contactor and button](tutorials/16-relay-control.md)
+* [A pump that runs by itself](tutorials/17-automatic-water-pump.md)
+* [Electrifying a factory](tutorials/18-electrifying-a-factory.md)
+* [A battery bank as backup](tutorials/19-battery-bank.md)
+* [A power station](tutorials/20-power-station.md)
 
 ## Reference
 
@@ -635,7 +665,7 @@
   * [Rail switch, right](items/railway/rail_switch.md)
   * [Rail switch, left](items/railway/rail_switch_left.md)
   * [Buffer stop](items/railway/rail_buffer.md)
-  * [Loading platform](items/railway/rail_station.md)
+  * [Railway platform](items/railway/rail_station.md)
   * [Rail signal](items/railway/rail_signal.md)
   * [Railway mast](items/railway/catenary_mast.md)
   * [Rail feeder](items/railway/rail_feeder.md)

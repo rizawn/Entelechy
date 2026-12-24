@@ -29,7 +29,7 @@ func _run() -> void:
 		DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(dir))
 	for end: String in [".bak", ".tmp"]:
 		DirAccess.remove_absolute(ProjectSettings.globalize_path(app.save_path + end))
-	DirAccess.copy_absolute(ProjectSettings.globalize_path(_from() if first == 1 else _file(first - 1)), ProjectSettings.globalize_path(app.save_path))
+	DirAccess.copy_absolute(ProjectSettings.globalize_path("user://%s_phases/ready.json" % _era() if args.size() > 1 and args[1].ends_with("a") else _from() if first == 1 else _file(first - 1)), ProjectSettings.globalize_path(app.save_path))
 	app.show_menu()
 	await process_frame
 	if not check("load.%d" % first, app.continue_game()):
@@ -54,6 +54,7 @@ func _run() -> void:
 		if i < 9:
 			app.save_game()
 			DirAccess.copy_absolute(ProjectSettings.globalize_path(app.save_path), ProjectSettings.globalize_path(_file(i)))
+			set("_asked", 0)
 		print("ERA phase %d took %.0f s" % [i, (Time.get_ticks_msec() - t0) / 1000.0])
 	check("log.no_errors", AppLog.error_count() == 0, AppLog.error_count())
 	print("CAREER RESULT %d passed, %d failed; %d gathering hits, %.0f s of machine time" % [passed, failed, hits, machine_seconds])

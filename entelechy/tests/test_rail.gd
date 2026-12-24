@@ -355,3 +355,38 @@ func test_a_rail_switch_reports_the_train() -> void:
 	_trains().take(t["cars"][0]["id"])
 	_run(0.5)
 	check(not Sensors.reads(sim.plant, limit, s.buildings[limit], false), "open again")
+
+
+func test_a_block_wired_from_a_limit_switch() -> void:
+	_railway()
+	var light: Vector2i = _put("rail_signal", 23, 1, 3)
+	var limit: Vector2i = _put("limit_switch", 30, 1, 3) # feels a car beyond the signal
+	var small: Vector2i = _put("control_transformer", 26, 3)
+	_cable(_mains("alternator", 22, 5), small)
+	_cable(small, limit, "control_wire", 2, 0)
+	_cable(limit, light, "control_wire", 2, 0) # 11-12 is closed while nothing stands there
+	_cable(small, light, "control_wire", 3, 1)
+	var other: Dictionary = _car("ore_wagon", 30)
+	var t: Dictionary = _car("electric_locomotive", 6)
+	t["auto"] = true
+	_go(20.0)
+	check(not Circuits.runs(s.buildings[light]), "a car in the block: danger")
+	eq(t["v"], 0.0, "it waits")
+	check(_x(t) < 23.0, "before the signal: %.1f" % _x(t))
+	_trains().take(other["cars"][0]["id"])
+	_go(14.0)
+	check(_x(t) > 24.0, "the block is free and it goes on: %.1f" % _x(t))
+
+
+func test_a_hill_costs_work_and_gives_it_back() -> void:
+	_pad(-2, -3, 40, 3)
+	_track(0, 30)
+	var r: Rails = _trains().rails
+	var flat: Callable = r.height
+	r.height = func(c: Vector2i) -> float: return flat.call(c) + 0.1 * clampi(c.x - 10, 0, 10)
+	r.refresh()
+	var t: Dictionary = _car("ore_wagon", 16)
+	t["brake"] = false
+	_go(6.0)
+	check(_x(t) < 14.0, "it rolls down by itself: %.1f" % _x(t))
+	check(float(t["v"]) <= 0.0, "and not up")

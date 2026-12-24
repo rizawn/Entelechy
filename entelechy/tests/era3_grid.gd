@@ -229,7 +229,7 @@ func _railway(works: Vector2i) -> void:
 	var masts: Array[Vector2i] = []
 	for i in ceili((n - 4) / 10.0) + 1:
 		masts.append(await build("catenary_mast", maxi(n - 3 - i * 10, 2), -1, 1))
-	await wire(works + Vector2i(8, 3), sub, "reinforced_cable") if Ports.link_length(works + Vector2i(8, 3), sub) <= 16 else await _by_pole(works + Vector2i(8, 3), sub)
+	await wire(works + Vector2i(8, 3), sub, "reinforced_cable")
 	await wire(sub, feeder, "railway_cable", 1, 0)
 	await wire(feeder, masts[0], "contact_wire")
 	for i in range(1, masts.size()):
@@ -304,15 +304,6 @@ func _railway(works: Vector2i) -> void:
 			await view(at(n / 2, 0), 16.0, 20, 30, "7_railway")
 	watch = Callable()
 	check("rail.hauled", int(s.stats.get("hauled", 0)) >= 100, "%d pieces over %d m in %.0f s, up to %.1f m/s and %.0f W; %s at the works; %s" % [int(s.stats.get("hauled", 0)), to.x - from.x, secs, fastest[0], fastest[1], s.buildings[to].get("items", {}), trains.state(s.trains[0], loco)])
-
-
-func _by_pole(a: Vector2i, b: Vector2i) -> void:
-	await make("distribution_pole", 1)
-	await go(w.build.model_position((a + b) / 2))
-	var c: Vector2i = _free_near("distribution_pole", (a + b) / 2)
-	place("distribution_pole", c, 0)
-	await wire(a, c, "reinforced_cable")
-	await wire(c, b, "reinforced_cable")
 
 
 func _key(action: String) -> void:
