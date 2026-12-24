@@ -297,6 +297,7 @@ static func contents(s: GameSession, cell: Vector2i) -> Dictionary:
 		if not l.get("burnt", false):
 			out[l["item"]] = int(out.get(l["item"], 0)) + int(l["n"])
 	Board.contents(b, out)
+	ElWork.contents(b, out)
 	return out
 
 

@@ -212,7 +212,7 @@ static func _counted(s: GameSession, stat: String) -> int:
 		var of: PackedStringArray = ["made:board_d", "crafted:board_d"] if stat == "made_board" else ["made:ic_", "made:chip_d"]
 		var sum: int = 0
 		for key: String in s.stats:
-			if (key.begins_with(of[0]) or key.begins_with(of[1])) and not key in ["made:ic_package", "made:ic_socket"]:
+			if (key.begins_with(of[0]) or key.begins_with(of[1])) and not key in ["made:ic_package", "made:ic_socket", "made:board_d0", "crafted:board_d0"]:
 				sum += int(s.stats[key])
 		return sum
 	if stat.begins_with("any:"):

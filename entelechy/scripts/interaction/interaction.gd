@@ -203,7 +203,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("configure"):
 		var cell: Variant = hover.get("cell")
 		if session.buildings.has(cell):
-			if not plant.holds_cable(cell) and (BuildingDB.is_station(session.buildings[cell]["kind"]) or session.buildings[cell]["kind"] == "workbench"):
+			if not plant.holds_cable(cell) and ElText.opens(session.buildings[cell]["kind"]) and session.buildings[cell]["kind"] != "computer":
+				board_opened.emit(cell)
+			elif not plant.holds_cable(cell) and (BuildingDB.is_station(session.buildings[cell]["kind"]) or session.buildings[cell]["kind"] == "workbench"):
 				machine_opened.emit(cell)
 			else:
 				plant.configure(cell)

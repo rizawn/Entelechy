@@ -260,6 +260,8 @@ func test_what_is_wrong_is_said() -> void:
 	var r: Rig = Rig.new(d, 9.0, 1.0).run(3.0)
 	check(r.c.parts[0].get("burnt", false), "without a resistor it burns out")
 	check(" ".join(ElFaults.of(r.c)).contains("burnt out"), "and that is said")
+	eq(r.c.status, 0, "the rest of the circuit goes on")
+	near(r.c.tie_seen[0]["a"], 0.0, 1e-3, "and nothing flows through it any more")
 	_says(ElExamples.build([["power_resistor", 0, "+ -"]], "breadboard_small"), 9.0, "all it can", "short circuit")
 	_says(ElExamples.build([["electrolytic_capacitor", 3, "- +"]], "breadboard_small"), 5.0, "minus side", "capacitor turned round")
 	_says(ElExamples.build([["ic_nand", 0, ". 1 2 . . . - . . . . . . +"]], "breadboard_small"), 5.0, "floats", "an open input")

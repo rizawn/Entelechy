@@ -23,13 +23,15 @@ func means(cell: Vector2i, b: Dictionary, id: String) -> String:
 		return ""
 	if id == "pliers" and not ends(cell).is_empty():
 		return "cut"
-	if id == "multimeter":
+	if id in ["multimeter", "digital_multimeter"]:
 		return "test"
 	var el: Dictionary = EraThree.el_of(b["kind"])
 	if b.get("tripped", false) and not (EraThree.OLD.has(b["kind"]) and el.has("amps")):
 		return "reset" if el.has("amps") else "mend"
 	if info.has("board"):
 		return "board"
+	if BuildingDB.group(b["kind"]) == "Electronics" and ElText.tool(cell, b, id) != "":
+		return ElText.tool(cell, b, id)
 	match el.get("drive", ""):
 		"hand":
 			return "switch"
@@ -58,6 +60,14 @@ func prompt(cell: Vector2i, b: Dictionary, what: String) -> String:
 			return "[LMB] Mend the %s%s" % [name_, _price(b["kind"])]
 		"board":
 			return "[LMB] Work on the board"
+		"lab":
+			return "[LMB] %s   [T] switch it %s" % [ElText.does(b), "off" if b.get("on", true) else "on"] if b["kind"] == "computer" else "[LMB] %s" % ElText.does(b)
+		"probe":
+			return ElText.probe(i.sim.plant, cell)
+		"lens":
+			return "[LMB] Look at the board through the lens"
+		"desolder":
+			return "[LMB] Take the board out and apart"
 		"switch":
 			return "[LMB] Switch the %s %s%s" % [name_, "off" if _is_on(b) else "on", "   [T] set (%s)" % CircuitText.setting(b["kind"], b) if CircuitText.settings(b["kind"]) > 0 else ""]
 		"push":
@@ -95,9 +105,19 @@ func operate(cell: Vector2i, b: Dictionary, what: String) -> String:
 				i._toast("Set again. If it opens once more, the fault is still there.", 0)
 			else:
 				i._toast("As good as new", 1)
-		"board", "wave":
+		"board", "wave", "lab":
 			i.board_opened.emit(cell)
 			return ""
+		"probe", "lens":
+			i._toast(ElText.probe(i.sim.plant, cell) if what == "probe" else ElText.lens(i.sim.plant, cell), 0)
+			return ""
+		"desolder":
+			var why: String = ElText.desolder(i.session, b)
+			if why != "":
+				i._toast(why, 2)
+				return ""
+			i.build.configure(cell, "made", null)
+			i._toast("Its components are back in your bag", 1)
 		"switch":
 			i.build.configure(cell, "on", not _is_on(b))
 			i._toast("%s: %s" % [BuildingDB.display_name(b["kind"]), "on" if _is_on(b) else "off"], 0)
@@ -116,6 +136,10 @@ static func _is_on(b: Dictionary) -> bool:
 
 func next_setting(cell: Vector2i) -> bool:
 	var b: Dictionary = i.session.buildings[cell]
+	if b["kind"] == "computer":
+		i.build.configure(cell, "on", not b.get("on", true))
+		i._toast("Computer: %s" % ("on" if b.get("on", true) else "off"), 0)
+		return true
 	var n: int = CircuitText.settings(b["kind"])
 	if n == 0:
 		return false

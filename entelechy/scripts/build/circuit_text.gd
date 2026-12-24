@@ -25,6 +25,8 @@ static func diagnose(c: Circuits, cell: Vector2i, b: Dictionary) -> String:
 		return "BURNT OUT: click it with a copper coil to wind it again" if not el["type"] in ["load", "draw"] else "BURNT OUT: click it with copper wire to mend it"
 	if not CircuitNet.conducts(b):
 		return "SWITCHED OFF"
+	if BuildingDB.group(b["kind"]) == "Electronics" and (p == null or (p.fault == "" and p.zone.fault == "" and not p.left_out)):
+		return ElText.diagnose(c.plant, cell, b)
 	if p == null:
 		return "NOT CONNECTED: tie a cable to it"
 	if p.fault != "":
@@ -72,6 +74,9 @@ static func plate(kind: String) -> Vector2:
 
 ## Lines for the inspector.
 static func lines(c: Circuits, cell: Vector2i, out: Array[String]) -> void:
+	if BuildingDB.group(c.plant.session.buildings[cell]["kind"]) == "Electronics":
+		ElText.lines(c.plant, cell, out)
+		return
 	var p: CircuitNet.Part = c.by_cell.get(cell)
 	if p == null:
 		return
@@ -129,6 +134,8 @@ static func reading(p: CircuitNet.Part) -> String:
 
 ## Where a meter's needle stands, 0 to 1. Volts and amperes change their range by themselves.
 static func needle(p: CircuitNet.Part) -> float:
+	if p.type == CircuitNet.DRIVE: # what it gives of what it can
+		return p.va / float(p.el["w"])
 	match String(BuildingDB.INFO[p.kind].get("shows", "")):
 		"V":
 			return p.volts / (500.0 if p.volts < 500.0 else 5000.0)
@@ -151,6 +158,8 @@ static func setting(kind: String, b: Dictionary) -> String:
 		return "%d rpm" % rpm if rpm > 0 else "full steam"
 	if BuildingDB.INFO.has(kind) and BuildingDB.INFO[kind].has("senses"):
 		return "%.0f%s" % [Sensors.set_point(kind, b), Sensors.SETS[BuildingDB.INFO[kind]["senses"]][2]]
+	if BuildingDB.INFO.has(kind) and BuildingDB.INFO[kind].has("reads"):
+		return "up to %s" % ElSensors.show(BuildingDB.INFO[kind]["reads"], ElSensors.full(kind, b))
 	if el.has("steps"):
 		return "%.0f ohm" % el["steps"][k % (el["steps"] as Array).size()]
 	if el.has("sets"):
@@ -165,4 +174,7 @@ static func settings(kind: String) -> int:
 		return (BuildingDB.INFO[kind]["govern"] as Array).size()
 	if BuildingDB.INFO.has(kind) and BuildingDB.INFO[kind].has("senses"):
 		return (Sensors.SETS[BuildingDB.INFO[kind]["senses"]][0] as Array).size()
+	if BuildingDB.INFO.has(kind) and BuildingDB.INFO[kind].has("reads"):
+		var ends: int = (ElSensors.SCALES[BuildingDB.INFO[kind]["reads"]][1] as Array).size()
+		return ends if ends > 1 else 0
 	return (el.get("steps", el.get("sets", [])) as Array).size() if el.has("steps") or el.has("sets") else 4 if el.has("delay") else 0

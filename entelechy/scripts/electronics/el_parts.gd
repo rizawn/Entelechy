@@ -27,6 +27,8 @@ const INNER: int = 100 # nodes inside a part count from here
 const OHMS: Array = [10.0, 22.0, 47.0, 100.0, 220.0, 330.0, 470.0, 1000.0, 2200.0, 4700.0, 10000.0, 22000.0, 47000.0, 100000.0, 220000.0, 470000.0, 1000000.0]
 const FINE: Array = [100.0, 200.0, 300.0, 499.0, 750.0, 1000.0, 1500.0, 2000.0, 3000.0, 4990.0, 7500.0, 10000.0, 15000.0, 20000.0, 30000.0, 49900.0, 75000.0, 100000.0, 200000.0, 499000.0]
 const TWO: Array = ["1", "2"]
+## What a part is set to when it comes out of the bag: the value that is needed most.
+const USUAL: Dictionary = {"carbon_resistor": 7, "precision_resistor": 5, "power_resistor": 3, "trimmer_resistor": 6, "potentiometer": 5, "ceramic_capacitor": 3, "electrolytic_capacitor": 1, "zener_diode": 1}
 
 const PARTS: Dictionary = {
 	# ---- resistors
@@ -153,7 +155,7 @@ static func figure(v: float, unit: String) -> String:
 	for step: Array in [[1e6, "M"], [1e3, "k"], [1.0, ""], [1e-3, "m"], [1e-6, "µ"], [1e-9, "n"], [1e-12, "p"]]:
 		if size >= step[0] * 0.9995:
 			var x: float = v / float(step[0])
-			return "%s %s%s" % [String.num(x, 0 if absf(x) >= 99.95 else 1 if absf(x) >= 9.995 else 2), step[1], unit]
+			return "%s %s%s" % [String.num(x, 0 if is_equal_approx(x, roundf(x)) or absf(x) >= 99.95 else 1 if absf(x) >= 9.995 else 2), step[1], unit]
 	return "%s p%s" % [String.num(v * 1e12, 3), unit]
 
 

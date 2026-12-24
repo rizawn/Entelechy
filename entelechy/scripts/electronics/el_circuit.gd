@@ -33,6 +33,7 @@ var _first: PackedInt32Array = [] # first element of each part, one more at the 
 var _chip_of: Dictionary = {} # part index -> index among the chips
 var _chips: Array = [] # [part, spec, first gate, first pin]
 var _nodes: int = 0
+var _outer: int = 0 # nodes without those inside parts
 var _elements: int = 0
 var _gates: int = 0
 var _pins: int = 0
@@ -53,6 +54,7 @@ func setup(p: Array, on: Array, extra: Array, nodes: int) -> void:
 	pins = on
 	ties = extra
 	_nodes = nodes
+	_outer = nodes
 	var rows: Array = []
 	var chips: Array = []
 	var ports: Array = []
@@ -177,7 +179,7 @@ func tie(i: int, values: Array) -> void:
 
 func _update() -> void:
 	for i in parts.size():
-		if not LIVE.has(ElParts.of(parts[i]["k"])["as"]) and not parts[i].get("burnt", false):
+		if not LIVE.has(ElParts.of(parts[i]["k"])["as"]) or parts[i].get("burnt", false):
 			continue
 		var m: Array = ElParts.model(parts[i]["k"], parts[i], i, env)
 		for k in mini(m.size(), _first[i + 1] - _first[i]):
@@ -232,8 +234,13 @@ func run(seconds: float, budget: int = 3000, samples: int = 0, probes: PackedInt
 		_after(seconds / steps, r, 6 + n)
 		if status == 3:
 			break
+	var gone: bool = false
 	for i in parts.size():
-		_warm(i, seconds)
+		gone = _warm(i, seconds) or gone
+	if gone: # a burnt part is another kind of element to the solver
+		var last: Array = seen
+		setup(parts, pins, ties, _outer)
+		seen = last
 	return status
 
 
@@ -436,10 +443,10 @@ static func scroll(text: String, code: int, columns: int, rows: int) -> String:
 
 
 ## Too much heat, current or voltage for too long and the part is gone.
-func _warm(i: int, seconds: float) -> void:
+func _warm(i: int, seconds: float) -> bool:
 	var p: Dictionary = parts[i]
 	if p.get("burnt", false):
-		return
+		return false
 	var over: float = strain(i)
 	var hot: float = maxf(float(p.get("hot", 0.0)) + (minf(over, 20.0) - 1.0) * seconds / BURN, 0.0)
 	if hot > 0.0:
@@ -450,6 +457,7 @@ func _warm(i: int, seconds: float) -> void:
 		p["burnt"] = true
 		p.erase("hot")
 		p.erase("in")
+	return hot >= 1.0
 
 
 ## How much is asked of a part, 1 is all it stands.

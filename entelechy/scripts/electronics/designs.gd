@@ -17,6 +17,10 @@ const CHIP_PINS: int = 18 # and the two of its supply
 ## Stages of a board: prefix of its item -> name.
 const STEPS: Dictionary = {"etched_": "Patterned board", "drilled_": "Drilled board", "bare_": "Finished board", "placed_": "Board with parts", "soldered_": "Soldered board", "board_": ""}
 
+## A board out of the book that every world has, so that the board machines have something to make from the first day.
+const PRACTICE: String = "d0"
+
+static var _practice: Dictionary = {}
 static var _open: Dictionary = {} # the designs whose items are registered now
 
 
@@ -28,6 +32,20 @@ static func title(item: String) -> String:
 ## "board_d7" -> "d7"
 static func id_of(item: String) -> String:
 	return item.get_slice("_", item.get_slice_count("_") - 1)
+
+
+## The item whose model and picture an item of the player's own shares, itself for any other.
+static func looks_like(item: String) -> String:
+	if not _open.has(id_of(item)):
+		return item
+	match item.trim_suffix(id_of(item)):
+		"chip_":
+			return "ic_package"
+		"etched_", "drilled_", "bare_":
+			return "copper_clad_board"
+		"placed_", "soldered_", "board_":
+			return "motherboard"
+	return item
 
 
 ## The design a finished board or its item belongs to, {} when it is none.
@@ -212,6 +230,10 @@ static func _reached(rows: PackedStringArray, pins: Dictionary) -> PackedStringA
 static func open(s: GameSession) -> void:
 	for id: String in _open.keys():
 		_unregister(id)
+	if _practice.is_empty():
+		_practice = {"kind": "board", "name": "Practice board", "ok": true, "pcb": Pcb.from_bread(ElExamples.lay("led"))}
+		Pcb.make_all(_practice["pcb"])
+	_register(PRACTICE, _practice)
 	for id: String in s.designs:
 		_register(id, s.designs[id])
 
@@ -239,7 +261,7 @@ static func _register(id: String, d: Dictionary) -> void:
 		var size: int = maxi(1, ceili(Pcb.area(d["pcb"]) / 30.0))
 		for prefix: String in STEPS:
 			ItemDB.ITEMS[prefix + id] = {"name": d["name"] if prefix == "board_" else "%s: %s" % [STEPS[prefix], d["name"]], "group": "component" if prefix == "board_" else "part",
-				"desc": "A tested circuit board of your own. Put it into an electronics housing." if prefix == "board_" else "On its way to becoming \"%s\"." % d["name"]}
+				"desc": ("A lamp, a resistor and copper between them: the first board of every workshop. A housing makes it glow." if id == PRACTICE else "A tested circuit board of your own. Put it into an electronics housing.") if prefix == "board_" else "On its way to becoming \"%s\"." % d["name"]}
 		var parts: Dictionary = Pcb.bill(d["pcb"])
 		var r: Dictionary = RecipeDB.RECIPES
 		r["etched_" + id] = {"in": {"copper_clad_board": size, "etch_resist": 1}, "out": {"etched_" + id: 1}, "at": "pcb_printer", "load": 8.0, "work": 2, "own": true}

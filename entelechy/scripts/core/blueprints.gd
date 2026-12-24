@@ -2,14 +2,15 @@ class_name Blueprints
 extends RefCounted
 ## Plans of factories: what stands where and how it is set, never what it holds.
 ## A plan: {name, w, d, pieces: [{kind, x, z, level, rot, ...settings}]}, x and z from its corner.
-## Settings of a piece: the plain ones in KEEP, recipe, and belt / links as indices of other pieces.
+## Settings of a piece: the plain ones in KEEP, recipe, and belt / links as indices of other pieces. "holds" names the
+## design of a finished circuit board; it is put in when the world has such a design and the bag has a board of it.
 
 const FILE: String = "user://blueprints.json"
 const SIDE_MAX: int = 24
 const PIECES_MAX: int = 200
 const PLANS_MAX: int = 60
 const FILE_MAX: int = 4_000_000
-const KEEP: PackedStringArray = ["on", "gear", "limit", "turn", "filter", "drop", "reach", "gears", "set", "board"]
+const KEEP: PackedStringArray = ["on", "gear", "limit", "turn", "filter", "drop", "reach", "gears", "set", "board", "bread", "text", "tag", "watch"]
 
 
 ## The plan of everything that stands completely between two corners, or {why}.
@@ -34,7 +35,9 @@ static func capture(s: GameSession, a: Vector2i, b: Vector2i, name_: String) -> 
 		var p: Dictionary = {"kind": m["kind"], "x": g.x - lo.x, "z": g.y - lo.y, "level": BuildingDB.storey_of(cell), "rot": int(m["rot"])}
 		for prop: String in KEEP:
 			if m.has(prop):
-				p[prop] = Board.copy(m[prop], true) if prop == "board" else m[prop].duplicate() if m[prop] is Array else m[prop]
+				p[prop] = Board.copy(m[prop], true) if prop == "board" else ElWork.plan(m[prop]) if prop == "bread" else m[prop].duplicate(true) if m[prop] is Array or m[prop] is Dictionary else m[prop]
+		if m.has("made"):
+			p["holds"] = Designs.title(m["made"])
 		if s.crushers.has(cell) and not BuildingDB.digs(m["kind"]):
 			p["recipe"] = s.crushers[cell]["recipe"]
 		at[cell] = pieces.size()
@@ -79,6 +82,7 @@ static func cost(plan: Dictionary) -> Dictionary:
 		for g: String in p.get("gears", []):
 			out[g] = int(out.get(g, 0)) + 1
 		Board.contents(p, out)
+		ElWork.contents(p, out)
 		for l: Array in p.get("links", []):
 			out[l[1]] = int(out.get(l[1], 0)) + Ports.link_length(cell_of(p, Vector2i.ZERO), cell_of(plan["pieces"][l[0]], Vector2i.ZERO))
 	return out
@@ -197,8 +201,14 @@ static func _set_up(build: BuildManager, pieces: Array, p: Dictionary, at: Vecto
 		_pay(s, g, 1)
 	var board: Dictionary = {}
 	Board.contents(p, board)
+	ElWork.contents(p, board)
 	for id: String in board:
 		_pay(s, id, board[id])
+	if p.has("holds"):
+		for id: String in s.designs:
+			if s.designs[id]["name"] == p["holds"] and s.designs[id].get("ok", false) and (s.is_creative() or s.inventory.count("board_" + id) > 0) and ElWork.lay_board(s, s.buildings[cell], "board_" + id) == "":
+				build.configure(cell, "lab", null)
+				break
 	if p.has("belt"):
 		build.configure(cell, "link", cell_of(pieces[p["belt"]], at))
 	if p.has("links"):
@@ -279,6 +289,8 @@ static func _read_settings(e: Dictionary, p: Dictionary, count: int) -> bool:
 	if BuildingIo.read(plain, probe) != "":
 		return false
 	p.merge(probe)
+	if e.get("holds") is String and p["kind"] == "electronics_housing":
+		p["holds"] = Designs.clean(e["holds"])
 	if e.has("recipe"):
 		if typeof(e["recipe"]) != TYPE_STRING or not BuildingDB.is_station(p["kind"]) or not RecipeDB.at(p["kind"]).has(e["recipe"]):
 			return false

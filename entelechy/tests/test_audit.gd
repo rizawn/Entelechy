@@ -56,8 +56,20 @@ func _uses(id: String) -> PackedStringArray:
 		out.append("built into a machine")
 	if EraThreeParts.PARTS.has(id):
 		out.append("mounted on a board")
-	if id == "multimeter":
+	if ElParts.all().has(id) or Chips.has(id):
+		out.append("component on a breadboard")
+	if Bread.BOARDS.has(id) or id == "jumper_wire":
+		out.append("holds and joins components")
+	if EraFourItems.INSTRUMENTS.has(id):
+		out.append("stands on the electronics workbench")
+	if ElComputer.SLOTS.has(id):
+		out.append("in a socket of a computer")
+	if id.begins_with("board_") and not Designs.of(id).is_empty():
+		out.append("in an electronics housing")
+	if id in ["multimeter", "logic_probe"]:
 		out.append("measures")
+	if id == "desoldering_pump":
+		out.append("takes boards apart")
 	if Rails.CARS.has(id):
 		out.append("runs on rails")
 	if BuildingDB.DRIVE_GEARS.has(id):
@@ -183,13 +195,39 @@ func _floor(base: int) -> void:
 			bm.add_part(["foundation", "concrete_foundation", "reinforced_foundation", "heavy_foundation"][base], Vector2i(x, z), 0, 0, 8.0)
 
 
-func test_every_machine_is_placed_saved_and_taken_away_in_four_directions() -> void:
+## In five parts that can run at the same time; the last takes what wants a foundation.
+func test_every_machine_is_placed_saved_and_taken_away_1() -> void:
+	_placed([0], 0)
+
+
+func test_every_machine_is_placed_saved_and_taken_away_2() -> void:
+	_placed([0], 1)
+
+
+func test_every_machine_is_placed_saved_and_taken_away_3() -> void:
+	_placed([0], 2)
+
+
+func test_every_machine_is_placed_saved_and_taken_away_4() -> void:
+	_placed([0], 3)
+
+
+func test_every_machine_is_placed_saved_and_taken_away_5() -> void:
+	_placed([1, 2, 3], -1)
+
+
+## Each kind in all four directions. `quarter`: only every fourth of them, -1 for all.
+func _placed(bases: Array, quarter: int) -> void:
 	var ground_only: PackedStringArray = ["waterwheel", "hydro_turbine", "tree_tap", "water_intake"] # tried at their own places
-	for base in 4:
+	var nth: int = 0
+	for base: int in bases:
 		_survival()
 		_floor(base)
 		for kind: String in BuildingDB.kinds():
 			if int(BuildingDB.INFO[kind].get("base", 0)) != base or ground_only.has(kind) or BuildingDB.digs(kind):
+				continue
+			nth += 1
+			if quarter >= 0 and nth % 4 != quarter:
 				continue
 			var why: String = ""
 			for rot in 4:

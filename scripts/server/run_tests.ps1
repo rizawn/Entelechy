@@ -28,14 +28,18 @@ $out = Join-Path (Get-CacheRoot) ('tests\' + (Get-Date -Format 'yyyyMMdd-HHmmss'
 New-Item -ItemType Directory -Force -Path $out | Out-Null
 Write-Host "suites $($names.Count), at once $Jobs, logs $out"
 
-$queue = New-Object System.Collections.Queue; $names | ForEach-Object { $queue.Enqueue($_) }
+# The long suites go in parts of whole tests, side by side; together the parts are the suite.
+$parts = @{ 'test_audit.gd' = 5; 'test_audit_parts.gd' = 5; 'test_audit_water.gd' = 4; 'test_audit_stress.gd' = 3 }
+$queue = New-Object System.Collections.Queue
+foreach ($n in $names) { if ($parts[$n]) { 1..$parts[$n] | ForEach-Object { $queue.Enqueue("$n $_/$($parts[$n])") } } else { $queue.Enqueue($n) } }
 $running = @(); $done = @(); $clock = [Diagnostics.Stopwatch]::StartNew()
 while ($queue.Count -or $running.Count) {
     while ($queue.Count -and $running.Count -lt $Jobs) {
-        $n = $queue.Dequeue(); $dir = Join-Path $out ($n -replace '\.gd$', '')
+        $n = $queue.Dequeue(); $dir = Join-Path $out ($n -replace '\.gd$', '' -replace '\.gd (\d+)/\d+$', '_$1')
+        $only = $n -replace ' ', ' --part='
         New-Item -ItemType Directory -Force -Path "$dir\Roaming", "$dir\Local" | Out-Null
         $i = New-Object Diagnostics.ProcessStartInfo $exe
-        $i.Arguments = "--headless --path `"$root\entelechy`" --log-file `"$dir\log.txt`" -s res://tests/run_tests.gd -- --filter=$n"
+        $i.Arguments = "--headless --path `"$root\entelechy`" --log-file `"$dir\log.txt`" -s res://tests/run_tests.gd -- --filter=$only"
         $i.UseShellExecute = $false; $i.CreateNoWindow = $true
         $i.EnvironmentVariables['APPDATA'] = "$dir\Roaming"; $i.EnvironmentVariables['LOCALAPPDATA'] = "$dir\Local"
         $running += [pscustomobject]@{ Name = $n; Dir = $dir; P = [Diagnostics.Process]::Start($i); T = [Diagnostics.Stopwatch]::StartNew(); Peak = 0; Hung = $false }

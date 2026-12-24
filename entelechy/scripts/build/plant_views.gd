@@ -43,7 +43,7 @@ const LAMPS: Dictionary = {"electric_lamp": [Color(1.0, 0.86, 0.62), 2.2, 9.0], 
 const HOOK: Vector3 = Vector3(0.0, 0.45, 0.0)
 ## item -> [material, radius, sag per metre]
 const LINES: Dictionary = {"water_hose": ["ent_rubber", 0.03, 0.05], "steam_hose": ["ent_cloth", 0.045, 0.04], "insulated_cable": ["ent_rubber", 0.012, 0.05], "reinforced_cable": ["ent_rubber", 0.026, 0.035],
-	"control_wire": ["ent_paint_red", 0.007, 0.05], "three_core_cable": ["ent_rubber", 0.020, 0.04], "feeder_cable": ["ent_rubber", 0.038, 0.03], "overhead_line": ["ent_copper", 0.014, 0.02], "contact_wire": ["ent_copper", 0.010, 0.002], "railway_cable": ["ent_rubber", 0.030, 0.03]}
+	"sensor_cable": ["ent_rubber", 0.009, 0.05], "data_cable": ["ent_paint_red", 0.008, 0.05], "control_wire": ["ent_paint_red", 0.007, 0.05], "three_core_cable": ["ent_rubber", 0.020, 0.04], "feeder_cable": ["ent_rubber", 0.038, 0.03], "overhead_line": ["ent_copper", 0.014, 0.02], "contact_wire": ["ent_copper", 0.010, 0.002], "railway_cable": ["ent_rubber", 0.030, 0.03]}
 ## Belts and trays a machine can dock to with a lip.
 const DOCKS: PackedStringArray = ["conveyor", "conveyor_corner", "inclined_conveyor", "splitter", "merger", "sorter", "fast_conveyor", "fast_corner"]
 ## Where vapour leaves a machine, in its own frame.
@@ -59,7 +59,7 @@ var _live: Array[Vector2i] = [] # machines with something to show
 var _phase: Dictionary = {} # machines that move without a shaft -> angle
 var _puffs: Dictionary = {} # cell -> GPUParticles3D
 var _lights: Dictionary = {} # cell -> OmniLight3D
-var _boards: Dictionary = {} # cell -> BoardDisplay
+var _boards: Dictionary = {} # cell -> BoardDisplay or LabDisplay
 var _held: Dictionary = {} # inserter -> what its gripper shows
 var _clock: float = 0.0
 
@@ -95,6 +95,14 @@ func refresh() -> void:
 				_tie(c, l)
 		if b.has("board"):
 			_show_board(c, b)
+		if LabDisplay.PLACE.has(kind):
+			if not _boards.has(c):
+				_boards[c] = LabDisplay.new()
+				(world.build.nodes[c] as Node3D).add_child(_boards[c])
+			_boards[c].show_all(b)
+		if ScreenDisplay.PANES.has(kind) and not _boards.has(c):
+			_boards[c] = ScreenDisplay.new(kind)
+			(world.build.nodes[c] as Node3D).add_child(_boards[c])
 		for medium: String in PlantSim.LINES:
 			if BuildingDB.INFO[kind].has(medium) and not (PlantSim.LINES[medium] as Array).has(kind) and not BuildingDB.INFO[kind].has("lift"):
 				for side: Array in BuildingDB.pipe_sides(c, b, medium):
@@ -140,6 +148,8 @@ func _fit(what: String, cell: Vector2i, side: int, owner_: Vector2i) -> void:
 
 func hook(c: Vector2i, way: int = 0) -> Vector3:
 	var kind: String = world.session.buildings[c]["kind"]
+	if BuildingDB.group(kind) == "Electronics":
+		return _out(c, ElText.hook(kind, way))
 	var own: Variant = HOOKS.get(kind, STAND if BuildingDB.group(kind) in ["Switchgear", "Meters", "Automation"] else HOOK)
 	if own is Array:
 		return _out(c, own[mini(way, (own as Array).size() - 1)])
@@ -263,6 +273,10 @@ func _process(delta: float) -> void:
 			continue
 		var away: float = node.position.distance_to(eye)
 		var near: bool = away < RANGE and node.visible
+		if near and look and away < 6.0 and _boards.get(c) is LabDisplay:
+			_boards[c].draw_now(world.session.buildings[c], world.sim.plant.boards.runs.get(c) as ElHouse)
+		if near and look and _boards.get(c) is ScreenDisplay:
+			_boards[c].update(world.sim.plant.boards.runs.get(c))
 		if near and (look or not CALM.has(BuildingDB.like(world.session.buildings[c]["kind"]))):
 			_show(c, world.session.buildings[c], node, delta)
 		if look:
@@ -288,7 +302,7 @@ func _show(c: Vector2i, b: Dictionary, node: Node3D, delta: float) -> void:
 				if world.session.buildings.has(n) and BuildingDB.INFO[world.session.buildings[n]["kind"]].has("fire"):
 					hot = maxi(hot, PlantText.degrees(world.session.buildings[n]))
 			(parts["Needle"] as Node3D).rotation.z = lerpf(2.1, -2.1, hot / 1600.0)
-		"voltmeter", "ammeter", "wattmeter", "frequency_meter", "power_factor_meter":
+		"voltmeter", "ammeter", "wattmeter", "frequency_meter", "power_factor_meter", "motor_drive":
 			var p: CircuitNet.Part = world.sim.plant.current.by_cell.get(c)
 			(parts["Needle"] as Node3D).rotation.x = lerp_angle((parts["Needle"] as Node3D).rotation.x, lerpf(1.4, -1.4, clampf(CircuitText.needle(p), 0.0, 1.0) if p != null else 0.0), minf(delta * 8.0, 1.0))
 		"energy_meter":
@@ -330,7 +344,7 @@ func _show(c: Vector2i, b: Dictionary, node: Node3D, delta: float) -> void:
 		(parts["Glow"] as Node3D).visible = _lit(c, b)
 	if MachineMotion.LEVERS.has(b["kind"]) and EraThree.el_of(b["kind"]).get("type", "") == "contact":
 		BuildManager.models.configure(node, b)
-	if _boards.has(c):
+	if _boards.get(c) is BoardDisplay:
 		(_boards[c] as BoardDisplay).update(b)
 
 
@@ -344,6 +358,8 @@ func _turn(c: Vector2i, node: Node3D, by: float) -> void:
 func _lit(c: Vector2i, b: Dictionary) -> bool:
 	if LAMPS.has(b["kind"]):
 		return not b.get("tripped", false) and float(b.get("volts", 0.0)) > float(EraThree.el_of(b["kind"])["v"]) * 0.25
+	if BuildingDB.group(b["kind"]) == "Electronics":
+		return ElText.lit(world.sim.plant, c, b)
 	return float(world.sim.plant.seen.get(c, {}).get("burn", 0.0)) > 0.0
 
 
@@ -387,7 +403,7 @@ func _works(c: Vector2i, b: Dictionary) -> bool:
 func busy() -> Array[Vector2i]:
 	return _live.filter(func(c: Vector2i) -> bool:
 		var b: Dictionary = world.session.buildings.get(c, {})
-		return VENTS.has(b.get("kind")) and not BuildingDB.turns(b["kind"]) and _works(c, b))
+		return b.has("kind") and (VENTS.has(b["kind"]) or Soundscape.LOOPS.get(b["kind"], "") in ["oven_loop", "fan_loop"]) and not BuildingDB.turns(b["kind"]) and _works(c, b))
 
 
 ## Vapour or smoke for the machines close by that really let some out.
@@ -460,7 +476,7 @@ static func _make_puff(smoke: bool) -> GPUParticles3D:
 ## Fire and lamps light their surroundings, the nearest few only.
 func _glow(c: Vector2i, node: Node3D, near: bool) -> void:
 	var parts: Dictionary = node.get_meta("parts")
-	if not parts.has("Glow"):
+	if not parts.has("Glow") or BuildingDB.group(world.session.buildings[c]["kind"]) == "Electronics": # a pilot lamp lights nothing up
 		return
 	var on: bool = near and _lit(c, world.session.buildings[c])
 	if on and not _lights.has(c) and _lights.size() < LIGHTS:

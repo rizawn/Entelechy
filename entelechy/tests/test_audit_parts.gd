@@ -147,12 +147,33 @@ func test_belts_carry_around_every_corner() -> void:
 
 
 ## Every machine that takes and gives pieces: belt at the front, belt at the back, four directions.
-func test_belts_dock_and_let_go_at_every_machine() -> void:
+## Four parts that can run at the same time.
+func test_belts_dock_and_let_go_at_every_machine_1() -> void:
+	_docked(0)
+
+
+func test_belts_dock_and_let_go_at_every_machine_2() -> void:
+	_docked(1)
+
+
+func test_belts_dock_and_let_go_at_every_machine_3() -> void:
+	_docked(2)
+
+
+func test_belts_dock_and_let_go_at_every_machine_4() -> void:
+	_docked(3)
+
+
+func _docked(quarter: int) -> void:
+	var nth: int = 0
 	for kind: String in BuildingDB.kinds():
 		if not BuildingDB.is_station(kind) or BuildingDB.digs(kind):
 			continue
 		var ways: Array = RecipeDB.at(kind)
 		if ways.is_empty():
+			continue
+		nth += 1
+		if nth % 4 != quarter:
 			continue
 		var why: String = ""
 		for rot in 4:

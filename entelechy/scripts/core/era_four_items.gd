@@ -28,7 +28,7 @@ const ITEMS: Dictionary = {
 	"junction_die": {"name": "Junction die", "group": "part", "desc": "One diode without its legs."},
 	"transistor_die": {"name": "Transistor die", "group": "part", "desc": "One transistor without its legs."},
 	"logic_die": {"name": "Logic die", "group": "part", "desc": "32 gates on a square as wide as a match."},
-	"memory_die": {"name": "Memory die", "group": "part", "desc": "4096 bits."},
+	"memory_die": {"name": "Memory die", "group": "part", "desc": "4096 bits on a piece of silicon as big as a grain of rice."},
 	"processor_die": {"name": "Processor die", "group": "part", "desc": "A whole E8 processor."},
 	"mounted_logic_die": {"name": "Mounted logic die", "group": "part", "desc": "Sewn to its frame. It wants a package around it."},
 	"mounted_memory_die": {"name": "Mounted memory die", "group": "part", "desc": "Sewn to its frame. It wants a package around it."},

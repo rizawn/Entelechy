@@ -89,9 +89,13 @@ static func take_board(s: GameSession, b: Dictionary) -> String:
 		return "There is no board"
 	var why: String = give(s, out)
 	if why == "":
-		for k: String in ["bread", "made", "live", "core", "rel", "bad"]:
-			b.erase(k)
+		empty(b)
 	return why
+
+
+static func empty(b: Dictionary) -> void:
+	for k: String in ["bread", "made", "live", "core", "rel", "bad"]:
+		b.erase(k)
 
 
 ## Takes parts and wires off and leaves the empty breadboard.

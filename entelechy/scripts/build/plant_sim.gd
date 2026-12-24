@@ -318,6 +318,7 @@ func _burn() -> void:
 			var runs: int = 0
 			while float(e["joule"]) >= float(Processing.recipe_of(e)["heat"]) and Processing.can_work(e):
 				e["joule"] = float(e["joule"]) - float(Processing.recipe_of(e)["heat"])
+				Processing.drink(session, e)
 				Processing.finish(e)
 				runs += 1
 			if runs > 0:

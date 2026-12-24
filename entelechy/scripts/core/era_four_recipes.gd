@@ -46,7 +46,7 @@ const RECIPES: Dictionary = {
 	"patterned_processor_wafer": {"in": {"oxidised_wafer": 4, "photo_lacquer": 2, "circuit_mask": 2}, "out": {"patterned_processor_wafer": 4}, "at": "pattern_projector", "load": 5.0, "work": 6},
 	"logic_wafer": {"in": {"patterned_logic_wafer": 2, "donor_material": 1, "acceptor_material": 1}, "out": {"logic_wafer": 2}, "at": "process_chamber", "heat": 60000.0, "litres": 3.0},
 	"memory_wafer": {"in": {"patterned_memory_wafer": 2, "donor_material": 1, "acceptor_material": 1, "copper_foil": 1}, "out": {"memory_wafer": 2}, "at": "process_chamber", "heat": 80000.0, "litres": 4.0},
-	"processor_wafer": {"in": {"patterned_processor_wafer": 2, "donor_material": 2, "acceptor_material": 2, "copper_foil": 1}, "out": {"processor_wafer": 2}, "at": "process_chamber", "heat": 120000.0, "litres": 6.0},
+	"processor_wafer": {"in": {"patterned_processor_wafer": 2, "donor_material": 2, "acceptor_material": 2, "copper_foil": 1}, "out": {"processor_wafer": 2}, "at": "process_chamber", "heat": 100000.0, "litres": 6.0},
 	"logic_die": {"in": {"logic_wafer": 1}, "out": {"logic_die": 9}, "at": "die_saw", "load": 6.0, "work": 2},
 	"memory_die": {"in": {"memory_wafer": 1}, "out": {"memory_die": 6}, "at": "die_saw", "load": 6.0, "work": 2},
 	"processor_die": {"in": {"processor_wafer": 1}, "out": {"processor_die": 3}, "at": "die_saw", "load": 6.0, "work": 2},

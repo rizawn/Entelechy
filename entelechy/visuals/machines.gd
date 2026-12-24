@@ -252,7 +252,8 @@ func car(kind: String) -> Node3D:
 
 
 ## One mesh of an item, or of a whole machine at rest, with its materials: for belts, hands and pictures.
-func item_mesh(id: String) -> Mesh:
+func item_mesh(item: String) -> Mesh:
+	var id: String = Designs.looks_like(item)
 	if not _merged.has(id):
 		var root: Node3D
 		if ItemDB.ITEMS.has(id):

@@ -3,7 +3,6 @@ extends Node
 ## Everything heard in the world, driven by events the game already raises: steps, landings,
 ## tool contacts, felled trees and machines that are really turning.
 
-const DIR: String = "res://audio/%s.ogg"
 const MACHINE_RANGE: float = 28.0
 const MACHINE_VOICES: int = 10
 ## Machines with a voice of their own; every other turning part sounds like a shaft.
@@ -17,7 +16,11 @@ static var LOOPS: Dictionary = BuildingDB.shared({"gears": "gears_loop", "gearbo
 	"ball_mill": "crusher_loop", "ore_crusher": "crusher_loop", "industrial_drill": "crusher_loop", "quarry_machine": "crusher_loop", "concrete_mixer": "crusher_loop", "concrete_mixer_2": "crusher_loop",
 	"industrial_saw": "saw_loop", "precision_lathe": "saw_loop", "milling_machine": "saw_loop", "drill_press": "saw_loop", "ore_washer": "water_loop", "rolling_mill": "gears_loop", "steel_gears": "gears_loop",
 	"industrial_press": "gears_loop", "industrial_assembler": "gears_loop", "wire_mill": "belt_loop", "pipe_former": "gears_loop", "fastener_machine": "gears_loop", "winding_machine": "belt_loop",
-	"block_machine": "gears_loop", "steam_drill": "chuff_loop", "steam_pump": "chuff_loop", "alarm_bell": "bell_loop"})
+	"block_machine": "gears_loop", "steam_drill": "chuff_loop", "steam_pump": "chuff_loop", "alarm_bell": "bell_loop",
+	"wafer_saw": "saw_loop", "die_saw": "saw_loop", "pcb_drill": "saw_loop", "wafer_polisher": "fine_loop", "pcb_printer": "fine_loop", "component_placer": "fine_loop", "board_tester": "fine_loop",
+	"pattern_projector": "fine_loop", "die_bonder": "fine_loop", "chip_tester": "fine_loop", "packaging_press": "gears_loop", "laminator": "gears_loop", "electronics_assembler": "gears_loop",
+	"silicon_furnace": "oven_loop", "crystal_grower": "oven_loop", "process_chamber": "oven_loop", "pcb_finisher": "oven_loop", "reflow_oven": "oven_loop", "wafer_furnace": "oven_loop",
+	"computer": "fan_loop", "monitoring_station": "fan_loop"})
 const HUMS: Array = [CircuitNet.TRAFO, CircuitNet.TRAFO3, CircuitNet.CHARGER]
 const RIVER_RANGE: float = 30.0
 ## contact -> [sound, variants, volume dB]
@@ -27,7 +30,7 @@ const CONTACTS: Dictionary = {
 	"craft": ["tap", 3, -6.0], "operate": ["tap", 3, -5.0], "feed": ["stones", 3, -4.0], "collect": ["stones", 3, -8.0],
 	"coal": ["mine", 3, -5.0], "iron_ore": ["mine", 3, -4.0], "copper_ore": ["mine", 3, -4.0], "clay": ["stones", 3, -5.0], "sand": ["stones", 3, -7.0],
 	"limestone": ["mine", 3, -4.0], "tin_ore": ["mine", 3, -4.0], "gravel_patch": ["stones", 3, -5.0], "silica": ["stones", 3, -7.0], "fireclay": ["stones", 3, -5.0], "dig": ["stones", 3, -5.0],
-	"latex_tree": ["chop", 3, 0.0], "pour": ["pour", 2, -3.0], "fill": ["pour", 2, -5.0],
+	"switch": ["click", 3, -9.0], "latex_tree": ["chop", 3, 0.0], "pour": ["pour", 2, -3.0], "fill": ["pour", 2, -5.0],
 }
 
 var world: WorldView = null
@@ -50,7 +53,8 @@ func setup(w: WorldView) -> void:
 	w.hands.impact.connect(_contact)
 	w.sim.switched.connect(func(cell: Vector2i) -> void:
 		if w.build.model_position(cell).distance_to(w.rig.camera.global_position) < MACHINE_RANGE:
-			_at("clunk", w.build.model_position(cell) + Vector3.UP, -8.0))
+			var small: bool = BuildingDB.group(w.session.buildings[cell]["kind"]) == "Electronics"
+			_at("click_%d" % (randi() % 3) if small else "clunk", w.build.model_position(cell) + Vector3.UP, -10.0 if small else -8.0))
 	w.interaction.felled.connect(func(pos: Vector3) -> void: _at("tree_fall", pos, 2.0, Viewmodel.HIT_TIME))
 
 
@@ -63,15 +67,24 @@ func _loop(file: String) -> AudioStreamPlayer:
 	return p
 
 
+static func _sound(file: String) -> AudioStream:
+	var ogg: String = "res://audio/%s.ogg" % file
+	return load(ogg if ResourceLoader.exists(ogg) else "res://audio/%s.wav" % file)
+
+
 static func _looped(file: String) -> AudioStream:
-	var s: AudioStreamOggVorbis = load(DIR % file)
-	s.loop = true
+	var s: AudioStream = _sound(file)
+	if s is AudioStreamWAV:
+		s.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		s.loop_end = roundi(s.get_length() * s.mix_rate)
+	else:
+		s.loop = true
 	return s
 
 
 func _flat(file: String, db: float) -> void:
 	var p: AudioStreamPlayer = AudioStreamPlayer.new()
-	p.stream = load(DIR % file)
+	p.stream = _sound(file)
 	p.volume_db = db
 	p.bus = &"Effects"
 	p.pitch_scale = randf_range(0.93, 1.07)
@@ -86,7 +99,7 @@ func _at(file: String, pos: Vector3, db: float, delay: float = 0.0) -> void:
 		if not is_inside_tree():
 			return
 	var p: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
-	p.stream = load(DIR % file)
+	p.stream = _sound(file)
 	p.volume_db = db
 	p.unit_size = 6.0
 	p.max_distance = 120.0
