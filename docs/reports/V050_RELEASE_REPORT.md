@@ -1,6 +1,6 @@
 # v0.5.0 Electrical Revolution | release report
 
-@@CLASS@@
+**ERA III — RELEASE CANDIDATE**, 2026-12-25. Every step of the survival scenario was carried out by script, and the exported game passed. Not RELEASE VERIFIED, see the end.
 
 Words used below: *tested* means by script. *Seen* means a picture was looked at. Nothing here was played by a person.
 
@@ -22,9 +22,9 @@ Words used below: *tested* means by script. *Seen* means a picture was looked at
 | 14 | Water after the electrical work | No change in how water flows, all older tests pass. `V050_WATER_REGRESSION_REPORT.md` |
 | 15 | Energy | The book of energy closes in the hour-long factory run; watts balance at every node of random networks. `V050_NATIVE_TEST_REPORT.md` |
 | 16 | Saves | Format 6. Eight worlds of 0.1.0 to 0.4.0 converted, originals kept. `V050_SAVE_MIGRATION_REPORT.md` |
-| 17 | Tests | @@TESTS@@ |
-| 18 | Survival play | @@PLAY@@ |
-| 19 | Exported exe | @@EXE@@ |
+| 17 | Tests | `run_tests.gd` 323 of 323 (31 suites), model check 695 of 695, smoke run 76 of 76, play check 41, founder check 59, native 7 of 7 in Debug and Release. `V050_TEST_REPORT.md` |
+| 18 | Survival play | 88 of 88 steps, seed 42, from an empty world. Played again from the first stone on the second PC: Era I 44 of 44, Era I.5 phases A to H, Era II phases 1 to 9, Era III phases 1 to 9 with 110 checks, none failed. `V050_SURVIVAL_ACCEPTANCE.md` |
+| 19 | Exported exe | `builds/windows/v0.5.0/Entelechy.exe`, 264,464,600 bytes. Driven by real key presses: loads the world of the survival play with 315 machines, 3 boards, batteries and a train, plays two minutes, saves, closes, opens again, equal, works on. `docs/reports/data/v050_exe.txt` |
 | 20 | Performance | On the RTX 5060, High: 1000 machines at 54 to 69 frames a second. On an Intel Iris Xe, Laptop: 1000 electrical machines at 21. `V050_PERFORMANCE_REPORT.md` |
 | 21 | Defects | 21 found up to now, 20 closed, 1 open and accepted (D-010). In this version D-016 to D-021 |
 | 22 | Graphics | Vulkan instead of Direct3D 12 since 2026-12-25, because the Intel driver stopped with the latter (D-021). **On an NVIDIA card this version has only run with Direct3D 12** |

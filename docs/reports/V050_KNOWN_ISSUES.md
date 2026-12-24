@@ -7,9 +7,6 @@
 - A free editor for machines of one's own.
 - Steel ladder, pipe rack, cable support, ventilation opening, conveyor support frame, steam flow meter (asked for in Era II).
 
-**Not finished before the release**
-- The exported game was not yet tested (steps 81 to 88 of the survival acceptance).
-
 **Not proven**
 - No person has played or listened to this version. Pace, difficulty, comfort and sound are unknown. All play is scripted, moves the player instead of walking, and runs machine time faster than real time.
 - 49 of the 95 placeable pieces of Era III and 15 of its 73 other things were used in tests only, not in the survival play. List in `V050_FULL_ITEM_AUDIT.md`.

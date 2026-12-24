@@ -2,7 +2,7 @@
 
 The 88 steps of the directive. Played by script, not by a person. The world is one and the same all the way, seed 42, begun empty: `career_check.gd` (Era I), `bridge_check.gd` (Era 1.5), `era2_check.gd` (Era II), `era3_check.gd` and `era3_grid.gd` (Era III, phases 1 to 9). Every piece is gathered, processed, cast and crafted by the same calls a click makes; nothing is given. The player is moved instead of walking, and machine time runs fast. Each phase is a process of its own that loads the world the one before saved.
 
-@@SUM@@
+**88 of 88 steps done.** Steps 1 to 80 were played again from an empty world on the second PC on 2026-12-25; figures below are from the first run, those of the second differ by a few per cent. Steps 81 to 88 were done with the exported game.
 
 | Step | Result | Evidence |
 |---|---|---|
@@ -38,7 +38,12 @@ The 88 steps of the directive. Played by script, not by a person. The world is o
 | 77 A bottleneck found and resolved | done | phase 7: works and furnace on the engine alone 234 V, 36.1 Hz, furnace 1332 W. With the station 374 V, 49.3 Hz, furnace 3424 W |
 | 78, 79 Electrical blueprint, factory expanded with it | done | phase 8: a control circuit of 4 machines with its wires and the parts on its board, drawn as a plan and built a second time out of the player's own stock. Its contactor works: 234 V on the coil |
 | 80 Save | done | phase 8 |
-@@REST@@
+| 81 to 83 Close the exported game, open it, load the world | done | `exe_check.ps1`: closed by its window, exit code 0, opened again, Continue |
+| 84 Stored electrical energy | done | 1197.8 kJ in batteries before and after |
+| 85 Water and steam | done | 763.2 l of water before and after; steam 1834.7 kJ, then 1829.2 kJ after 0.4 s of play |
+| 86 Manufacturing | done | 315 machines, 186 parts, 95 cables, 3 boards, 94 goals and the bag as they were |
+| 87 Railway | done | locomotive and wagon coupled, in the same place, automatic run on |
+| 88 Production goes on | done | 6 runs of electric and resistance furnace in two minutes before, 6 in the two minutes after |
 
 ## What failed on the way
 

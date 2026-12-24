@@ -15,7 +15,7 @@ All automatic, on one PC (Ryzen AI 7 350, RTX 5060 Laptop, Windows 11, Godot 4.7
 | Every registered id (`docs/qa/FULL_ITEM_FUNCTIONAL_AUDIT.md`) | 576 | 0 |
 | Saves of eight older worlds (`V050_SAVE_MIGRATION_REPORT.md`) | 8 | 0 |
 
-"Last run" matters: phases of the survival play failed before they passed. What failed, and whether the game or the script was at fault, is in `V050_SURVIVAL_ACCEPTANCE.md`. Five defects of the game were found and repaired in this version, D-016 to D-020. Of 20 found in all, 19 are repaired; D-010 is open.
+"Last run" matters: phases of the survival play failed before they passed. What failed, and whether the game or the script was at fault, is in `V050_SURVIVAL_ACCEPTANCE.md`. Six defects of the game were found and repaired in this version, D-016 to D-021. Of 21 found in all, 20 are repaired; D-010 is open.
 
 ## Figures from the runs
 
@@ -40,11 +40,24 @@ A second look on another system, without a window and without a graphics card. I
 
 The core compiled without a change. In the bridge one line had to be replaced in a copy: `native/src/mechanical_bridge.cpp` uses `__declspec(dllexport)`, which GCC does not know. The Linux library and its entry are not in the repository. The scripts that need a window or a graphics card, the survival play and the benchmark were not run there.
 
-## Still to run on Windows
+## The last run, on the second PC
 
-- The benchmark of the electrical works and the long run (`V050_PERFORMANCE_REPORT.md`).
-- Steps 81 to 88 of the survival acceptance, which need the exported game.
-- The last run of all tests before the release build.
+Core i7-1165G7, Iris Xe, Windows 11, Vulkan, 2026-12-25. The library was compiled again there.
+
+| What | Passed | Failed |
+|---|---|---|
+| Native programs, Debug and Release | 7 of 7 each | 0 |
+| `run_tests.gd`, 31 suites side by side | 323 | 0 |
+| `visual_check.gd` | 695 | 0 |
+| `smoke_run.gd`, `play_check.gd`, `founder_check.gd` | 76, 41, 59 | 0 |
+| `career_check.gd`, and loading its world again | 44 and 5 | 0 |
+| `bridge_check.gd` A to H | every phase | 0 |
+| `era2_check.gd` 1 to 9 | every phase; phase 1 at the second try, see T-002 in `docs/review/COORDINATION.md` | 0 |
+| `era3_check.gd` 1 to 9 | 12, 7, 10, 15, 10, 11, 32, 5 and 8 | 0 |
+| `exe_check.ps1` with a world of Era II | 10, two things were not in that world | 0 |
+| `exe_check.ps1` with the world of Era III, phase 9 | 12 | 0 |
+
+Benchmark of the electrical works and the ten-minute run: `V050_PERFORMANCE_REPORT.md`.
 
 ## What these tests cannot show
 
