@@ -125,7 +125,7 @@ func test_cargo_in_and_out() -> void:
 	eq(int(s.buildings[from]["items"]["ore"]), 30, "the rest stays")
 	near(Trains.mass_of(t["cars"][0]), 1800.0, 0.1, "it is heavier now")
 	var n: int = 0
-	while _x(t) + pow(t["v"], 2.0) / 1.92 < 12.4 and n < 200:
+	while _x(t) + pow(t["v"], 2.0) / 3.72 < 12.4 and n < 200:
 		if _x(t) < 11.0 or t["v"] < 0.2:
 			_trains().shove(t["cars"][0]["id"], Vector3(0.0, 0.0, 0.5))
 		_run(0.1)
@@ -228,7 +228,7 @@ func test_the_locomotive_runs_on_current_from_the_wire() -> void:
 	var v: float = t["v"]
 	_go(8.0)
 	eq(t["v"], 0.0, "the brake holds")
-	near(_x(t) - from, v * v / 1.92, 0.4, "after the metres it needs")
+	near(_x(t) - from, v * v / 3.72, 0.4, "after the metres it needs")
 	t["rev"] = -1
 	t["notch"] = 2
 	t["brake"] = false
@@ -390,3 +390,67 @@ func test_a_hill_costs_work_and_gives_it_back() -> void:
 	_go(6.0)
 	check(_x(t) < 14.0, "it rolls down by itself: %.1f" % _x(t))
 	check(float(t["v"]) <= 0.0, "and not up")
+
+
+## The driver of an automatic train on real ground: down a step, and to a wire that ends before the track.
+func test_an_automatic_train_stops_beside_a_step_and_turns_where_the_wire_ends() -> void:
+	for mast: Vector2i in _railway(54)["masts"]:
+		if mast.x > 39:
+			check(bm.remove(mast)["ok"], "no wire over the last metres")
+	var r: Rails = _trains().rails
+	var flat: Callable = r.height
+	r.height = func(c: Vector2i) -> float: return flat.call(c) - 0.25 * float(c.x > 29)
+	var from: Vector2i = _put("rail_station", 8, 1, 3)
+	var to: Vector2i = _put("rail_station", 31, 1, 3)
+	s.buildings[from]["items"] = {"ore": 200}
+	s.buildings[to]["set"] = 1
+	_car("ore_wagon", 5)
+	var t: Dictionary = _car("electric_locomotive", 9)
+	t["cars"].append(s.trains[0]["cars"][0])
+	t["cars"][1]["at"] = r.ahead(t["cars"][0]["at"], -2.9)["at"]
+	s.trains.remove_at(0)
+	sim.mark_dirty()
+	t["auto"] = true
+	var far: float = 0.0
+	var passed: float = 0.0
+	for i in 240:
+		_go(0.5)
+		far = maxf(far, _x(t))
+		if Trains.load_of(t["cars"][1]) == 200:
+			passed = maxf(passed, _x(t, 1))
+	print("BENCH shuttle over a step: %d at the other end, wagon full up to %.1f, locomotive up to %.1f, %s" % [int(s.buildings[to].get("items", {}).get("ore", 0)), passed, far, _trains().state(t, t["cars"][0])])
+	eq(int(s.buildings[to].get("items", {}).get("ore", 0)), 200, "brought")
+	check(passed < 32.0, "it stopped at the platform at once: %.1f" % passed)
+	check(far > 34.5 and far < 40.1, "it turned at the end of the wire: %.1f" % far)
+
+
+## The ground has steps of 25 cm: a full train has to get over one, and two in a row have to be levelled.
+func test_a_loaded_train_climbs_a_step_of_the_ground() -> void:
+	for steps: int in [1, 5]:
+		_world(GameSession.create_new(42, GameSession.MODE_CREATIVE))
+		engines = []
+		_railway()
+		var r: Rails = _trains().rails
+		var flat: Callable = r.height
+		r.height = func(c: Vector2i) -> float: return flat.call(c) + 0.25 * clampi(c.x - 23, 0, steps)
+		_car("ore_wagon", 7)["cars"][0]["items"] = {"copper_ore": 200}
+		_car("electric_locomotive", 12)["rev"] = -1
+		s.trains[1]["brake"] = false
+		s.trains[1]["notch"] = 1
+		_go(10.0)
+		if not eq(s.trains.size(), 1, "coupled"):
+			return
+		var t: Dictionary = s.trains[0]
+		var loco: Dictionary = t["cars"].filter(func(c: Dictionary) -> bool: return c["kind"] == "electric_locomotive")[0]
+		var wagon: Dictionary = t["cars"].filter(func(c: Dictionary) -> bool: return c != loco)[0]
+		t["brake"] = false
+		t["rev"] = -int(t["rev"])
+		var last: String = ""
+		for n in 60:
+			t["notch"] = mini(n / 3 + 1, 4)
+			_go(1.0)
+			if _trains().state(t, loco).begins_with("TOO"):
+				last = _trains().state(t, loco)
+		var x: float = r.point(wagon["at"]).x
+		print("BENCH step x %d: wagon at %.1f, %.2f m/s, %s" % [steps, x, t["v"], last])
+		check(x > 26.0 if steps == 1 else x < 26.0 and last.begins_with("TOO STEEP"), "%d steps: wagon at %.1f, %s" % [steps, x, last])

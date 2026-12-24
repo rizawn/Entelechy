@@ -15,6 +15,6 @@ What the numbers were set by. Values marked "measured" come from tests or from t
 | River turbine about 1 kW | two of them light a yard; they do not replace a station |
 | Train goal 100 pieces over 20 m | half a wagon: one run and a bit |
 
-Measured: induction motor idle 153 rpm with power factor 0.02, loaded 0.77. Electric crusher 40 W idle at 153 rpm. Pumps 22, 80 and 215 l in 20 s. Locomotive 0.64 m/s in notch 1 with 10.6 A, 1.49 m/s in notch 4, 2.0 m/s after 8 s at 16 A. 16 m take 15.8 s and 52.9 kJ empty, 25.8 s and 71.5 kJ with a tonne.
+Measured: induction motor idle 153 rpm with power factor 0.02, loaded 0.77. Electric crusher 40 W idle at 153 rpm. Pumps 22, 80 and 215 l in 20 s. Locomotive 1.58 m/s after 4 s in notch 1, 3.33 m/s in notch 4. 16 m take 8.8 s and 40.3 kJ with an empty wagon, 14.4 s and 45.9 kJ with a tonne. A full wagon goes over a step of 25 cm.
 
 No person has played this era yet, so pace and difficulty are unproven.

@@ -197,13 +197,25 @@ func on_board(c: Vector2i, i: int) -> CircuitNet.Part:
 
 ## Water and coal for the boiler of the generator set.
 func keep_fire() -> void:
-	var b: Vector2i = _works(1, 0)
-	if float(s.buildings[b].get("water", 0.0)) < 45.0:
-		await pour(b, 5)
-	if Logistics.fuel_count(s.buildings[b]) < 8:
-		await gather("coal", 15 + int(kept.get("coal", 0)))
-		await go(w.build.model_position(b))
-		give(b, "coal", 3)
+	for b: Vector2i in [_works(1, 0), _mark("Power station") + Vector2i(1, 0)]:
+		if s.buildings.get(b, {}).get("kind", "") != "industrial_boiler":
+			continue
+		if float(s.buildings[b].get("water", 0.0)) < 45.0:
+			await pour(b, 5)
+		if Logistics.fuel_count(s.buildings[b]) < 14: # a full one lasts five minutes at full load
+			await gather("coal", 15 + int(kept.get("coal", 0)))
+			await go(w.build.model_position(b))
+			give(b, "coal", 3)
+
+
+## Every machine that carries current between the engines and the shaft place.
+func _line_state() -> String:
+	var out_: PackedStringArray = []
+	for name_: String in ["Foundry works", "Power station"]:
+		for c: Vector2i in s.buildings:
+			if (c - _mark(name_)).length() < 14 and _mark(name_) != Vector2i.ZERO and part(c) != null and (part(c).type in [CircuitNet.CONTACT, CircuitNet.ALTERNATOR3, CircuitNet.MOTOR3]):
+				out_.append("%s %s %.0f V %.1f A %.0f rpm [%s]" % [s.buildings[c]["kind"], c, volts(c), amps(c), w.sim.rpm_of(c), why(c)])
+	return "\n    ".join(out_)
 
 
 func _works(x: int, z: int) -> Vector2i:

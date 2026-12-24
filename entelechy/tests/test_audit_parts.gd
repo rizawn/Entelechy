@@ -191,10 +191,16 @@ func test_every_drill_on_every_deposit() -> void:
 		for x in range(-5, 6):
 			for r: Dictionary in cm.gen.chunk_resources(Vector2i(x, z)):
 				(places.get_or_add(r["kind"], []) as Array).append([r["pos"], r["id"]])
+	var jobs: Array = [] # [recipe, machine]
 	for id: String in RecipeDB.RECIPES:
+		if RecipeDB.RECIPES[id].has("vein"):
+			for kind: String in BuildingDB.INFO:
+				if BuildingDB.like(kind) == RecipeDB.RECIPES[id]["at"]: # the electric one too
+					jobs.append([id, kind])
+	for job: Array in jobs:
+		var id: String = job[0]
+		var at: String = job[1]
 		var r: Dictionary = RecipeDB.RECIPES[id]
-		if not r.has("vein"):
-			continue
 		var c: Variant = null
 		for p: Array in places.get(r["vein"], []):
 			cm.load_all_around(p[0])
@@ -202,16 +208,16 @@ func test_every_drill_on_every_deposit() -> void:
 				s.depleted[p[1]] = 0
 				cm.get_chunk(WorldGen.chunk_of(p[0])).resources.erase(p[1])
 			for rot in 4:
-				if c == null and bm.check_place(r["at"], Vector2i(floori(p[0].x), floori(p[0].z)), rot)["ok"]:
-					c = _put(r["at"], floori(p[0].x), floori(p[0].z), rot)
+				if c == null and bm.check_place(at, Vector2i(floori(p[0].x), floori(p[0].z)), rot)["ok"]:
+					c = _put(at, floori(p[0].x), floori(p[0].z), rot)
 			if c != null:
 				break
 		if c == null:
-			note("recipe", id, false, "no place for a %s on %s" % [r["at"], r["vein"]])
+			note("recipe", id, false, "no place for a %s on %s" % [at, r["vein"]])
 			continue
 		var e: Dictionary = s.crusher_entry(c)
 		for _i in 6000:
-			if BuildingDB.INFO[r["at"]].has("watts"):
+			if BuildingDB.INFO[at].has("watts"):
 				s.buildings[c]["steam"] = PlantSim.capacity(s.buildings[c], "steam")
 				sim.advance(MechSim.TICK)
 			else:
@@ -220,7 +226,7 @@ func test_every_drill_on_every_deposit() -> void:
 				break
 		var made: int = int(e["out"].get(RecipeDB.product(id), 0))
 		note("recipe", id, e["recipe"] == id and made > 0 and made % int(r["out"][RecipeDB.product(id)]) == 0, "%s gave %s" % [e["recipe"], e["out"]])
-		note("functional", r["at"], made > 0, "digs nothing on %s" % r["vein"])
+		note("functional", at, made > 0, "digs nothing on %s" % r["vein"])
 		_there_and_back(c)
 		s.crushers.erase(c)
 		bm.remove(c)

@@ -140,6 +140,7 @@ func test_overload_relay_and_emergency_stop_open_a_contactor() -> void:
 		waited += 1.0
 	print("  BENCH overload relay at 2.5 A opens after %.0f s" % waited)
 	check(s.buildings[o].get("tripped", false) and waited >= 1.0, "a jammed motor warms it until it opens")
+	check(CircuitText.diagnose(sim.plant.current, o, s.buildings[o]).begins_with("RELAY OPEN"), "and it says so")
 	_go(1.0)
 	near(_watts(m), 0.0, 0.1, "and the contactor lets go")
 

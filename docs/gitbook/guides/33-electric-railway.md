@@ -6,13 +6,13 @@
 power station → 400 V line → traction substation → rail feeder → contact wire → locomotive → rails → back
 ```
 
-**Track.** Rails join by themselves where their ends meet. Pieces may differ by 30 cm in height, so level the ground first. There are straight rails, quarter curves with a radius of 2.5 m, switches to the left and right, and buffer stops for the ends.
+**Track.** Rails join by themselves where their ends meet. They follow one step of the ground, 25 cm, and a locomotive takes a full wagon over it. It cannot start on two steps in a row, so level those first. There are straight rails, quarter curves with a radius of 2.5 m, switches to the left and right, and buffer stops for the ends.
 
 **Contact wire.** Masts face the rail and hold the wire over its middle, 12 m apart at most. The rail feeder joins the plus of the substation to the wire and its minus to the rails. The rails carry the current back.
 
 **Substation.** 12 kW, 400 V alternating in, 600 V direct out. Its flywheel lends a train the energy for its start.
 
-**Locomotive.** 6 kW, 4 tonnes. Click it to get in.
+**Locomotive.** 6 kW, 2 tonnes, about 3 m/s. Click it to get in.
 
 | Key | Does |
 |---|---|
@@ -28,7 +28,7 @@ The first notches have resistors in front of the motor: they keep the starting c
 
 **Platform.** Stands beside the rail, faces it and holds 400 pieces. It fills the wagon in front of it, or empties it: `[T]` chooses. Arms and belts serve it like a crate.
 
-**Automatic run.** The train goes from platform to platform, waits while its wagons are filled or emptied, turns back at a buffer stop and stops for another train and for a signal at danger.
+**Automatic run.** The train goes from platform to platform, waits while its wagons are filled or emptied, turns back at a buffer stop or where the contact wire ends, and stops for another train and for a signal at danger.
 
 **Signal.** Faces the rail on the right of the coming train. With 24 V it shows clear, without current it is at danger.
 

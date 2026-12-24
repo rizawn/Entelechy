@@ -1,6 +1,6 @@
 # Every registered item
 
-Written by `entelechy/tests/audit_report.gd` from the results of the last run of all suites. 576 ids, 553 pass every test that applies. NA: does not apply.
+Written by `entelechy/tests/audit_report.gd` from the results of the last run of all suites. 576 ids, 576 pass every test that applies. NA: does not apply.
 
 | Id | Era | Got | Recipe | Placed | Clicked | Works | With others | Saved | Status | Evidence |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -36,7 +36,7 @@ Written by `entelechy/tests/audit_report.gd` from the results of the last run of
 | `prepared_fibre_sheet` | 1.5 | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `coal` | I | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_saving_again_and_again_in_the_middle_of_the_work; test_one_hour_of_factory_work; test_lake_to_mill_without_anyone_carrying_water; test_industrial_works_at_the_lake; test_one_boiler_never_gives_more_than_it_makes; test_condensed_water_goes_back_into_the_boiler |
 | `iron_ore` | I | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_one_hour_of_factory_work; test_ore_to_steel_plate; test_electrified_machines_furnace_and_arm_work_on_current; test_kiln_needs_fuel_and_leaves_ash; era3_check (survival) |
-| `copper_ore` | I | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
+| `copper_ore` | I | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_loaded_train_climbs_a_step_of_the_ground; era3_check (survival) |
 | `clay` | I | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_heat_exchanger_boils_with_lost_heat; test_bottlenecks_name_the_cause; test_kiln_needs_fuel_and_leaves_ash; era3_check (survival) |
 | `sand` | I | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_drill_uses_a_patch_up; era3_check (survival) |
 | `latex` | I | PASS | NA | NA | NA | PASS | PASS | PASS | **PASS** | test_when_everything_can_be_had; test_everything_can_be_made_from_the_wild; test_a_tap_fills_one_cup_and_ends_with_the_tree; era3_check (survival) |
@@ -177,7 +177,7 @@ Written by `entelechy/tests/audit_report.gd` from the results of the last run of
 | `pipe_flange` | II | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `steel_frame` | II | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `governor` | II | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
-| `turbine_rotor` | II | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
+| `turbine_rotor` | II | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `drill_head` | II | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `cutting_tool` | II | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `furnace_lining` | II | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
@@ -202,24 +202,24 @@ Written by `entelechy/tests/audit_report.gd` from the results of the last run of
 | `carpenter_saw` | II | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit.gd |
 | `mallet` | II | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit.gd; era3_check (survival) |
 | `wrench` | II | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit.gd; era3_check (survival) |
-| `adjustable_wrench` | II | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit.gd |
+| `adjustable_wrench` | II | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit.gd; era3_check (survival) |
 | `rebar_cutter` | II | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit.gd |
 | `rebar_bender` | II | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit.gd; era3_check (survival) |
 | `construction_bucket` | II | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit.gd; test_tools_of_the_building_site; era3_check (survival) |
 | `wheelbarrow` | II | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit.gd; test_tools_of_the_building_site |
 | `survey_marker` | II | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit.gd; test_tools_of_the_building_site |
 | `crowbar` | II | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit.gd; test_when_everything_can_be_had; test_a_slab_goes_through_every_state_and_survives_saving_in_each; era3_check (survival) |
-| `lead_ingot` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
-| `lead_plate` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
+| `lead_ingot` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
+| `lead_plate` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `varnish` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
-| `insulating_oil` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
+| `insulating_oil` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `magnet_wire` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `electrical_sheet` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `insulating_paper` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `copper_bar` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
-| `porcelain` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
-| `heating_wire` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
-| `sealed_electrolyte` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
+| `porcelain` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
+| `heating_wire` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
+| `sealed_electrolyte` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `laminated_core` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `contact_tip` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `steel_spring` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
@@ -228,56 +228,56 @@ Written by `entelechy/tests/audit_report.gd` from the results of the last run of
 | `cage_rotor` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `wound_stator` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `three_phase_stator` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
-| `transformer_coil` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
+| `transformer_coil` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `meter_movement` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `lamp_bulb` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `electrical_enclosure` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
-| `railway_insulator` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
-| `wheelset` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
-| `coupler` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
-| `traction_motor` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
-| `current_collector` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
-| `drum_controller` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
+| `railway_insulator` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
+| `wheelset` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
+| `coupler` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
+| `traction_motor` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
+| `current_collector` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
+| `drum_controller` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `ore_wagon` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_railway_by_hand; test_a_wagon_rolls_stops_and_couples; test_cargo_in_and_out; test_a_switch_leads_the_other_way; test_trains_survive_a_save_and_bad_ones_are_refused; test_a_loaded_train_draws_more |
 | `electric_locomotive` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_railway_by_hand; test_the_locomotive_runs_on_current_from_the_wire; test_no_wire_no_rail_bond_no_run; test_a_loaded_train_draws_more; test_an_automatic_train_carries_ore; test_a_signal_without_current_stops_the_train |
-| `motor_kit` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
-| `heavy_motor_kit` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
+| `motor_kit` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
+| `heavy_motor_kit` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `control_wire` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_three_phases_drive_and_one_missing_stops_it; test_the_automatic_pump_fills_a_tank_by_itself; test_overload_relay_and_emergency_stop_open_a_contactor; test_solenoid_valve_and_sensors; test_series_batteries_make_96_volts; test_everything_on_a_board_survives_a_save |
-| `three_core_cable` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_three_phases_drive_and_one_missing_stops_it; test_a_long_line_at_3300_volts_loses_far_less; test_overload_relay_and_emergency_stop_open_a_contactor; test_transfer_switch_and_load_shedder; test_electrified_machines_furnace_and_arm_work_on_current; test_electrical_help_changes_words_only |
-| `railway_cable` | III | PASS | PASS | NA | NA | PASS | not run | PASS | **NOT_RUN** | test_audit: recipe, purpose, save |
-| `contact_wire` | III | PASS | PASS | NA | NA | PASS | not run | PASS | **NOT_RUN** | test_audit: recipe, purpose, save |
-| `feeder_cable` | III | PASS | PASS | NA | NA | PASS | not run | PASS | **NOT_RUN** | test_audit: recipe, purpose, save |
-| `overhead_line` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_long_line_at_3300_volts_loses_far_less |
-| `armoured_cable` | III | PASS | PASS | NA | NA | PASS | not run | PASS | **NOT_RUN** | test_audit: recipe, purpose, save |
-| `pliers` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit.gd; test_cables_go_to_the_posts_one_chooses |
+| `three_core_cable` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_three_phases_drive_and_one_missing_stops_it; test_a_long_line_at_3300_volts_loses_far_less; test_overload_relay_and_emergency_stop_open_a_contactor; test_transfer_switch_and_load_shedder; test_electrified_machines_furnace_and_arm_work_on_current; test_load_shedder_lets_a_motor_start |
+| `railway_cable` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
+| `contact_wire` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
+| `feeder_cable` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_street_lamp_at_the_end_of_towers_and_a_buried_cable; test_the_melting_furnace_wants_a_power_station; era3_check (survival) |
+| `overhead_line` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_long_line_at_3300_volts_loses_far_less; test_a_machine_just_placed_can_be_looked_at; test_a_street_lamp_at_the_end_of_towers_and_a_buried_cable; era3_check (survival) |
+| `armoured_cable` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_street_lamp_at_the_end_of_towers_and_a_buried_cable |
+| `pliers` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit.gd; test_cables_go_to_the_posts_one_chooses; era3_check (survival) |
 | `screwdriver` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit.gd; era3_check (survival) |
 | `soldering_iron` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit.gd; era3_check (survival) |
-| `crimping_tool` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit.gd |
+| `crimping_tool` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit.gd; era3_check (survival) |
 | `multimeter` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit.gd; test_cables_go_to_the_posts_one_chooses; era3_check (survival) |
-| `terminal_strip` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
+| `terminal_strip` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `battery_cell` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_relay_holds_itself_until_the_stop_button; test_latching_and_time_relay; test_solenoid_valve_and_sensors; test_ohm_series_and_parallel_on_a_board; test_an_open_circuit_carries_nothing_and_a_short_opens_the_fuse; test_a_motor_turns_the_other_way_with_its_wires_swapped |
 | `hand_generator` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `bench_motor` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_motor_turns_the_other_way_with_its_wires_swapped |
 | `resistor_small` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_ohm_series_and_parallel_on_a_board |
 | `resistor_large` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
-| `rheostat` | III | PASS | PASS | NA | NA | PASS | not run | PASS | **NOT_RUN** | test_audit: recipe, purpose, save |
+| `rheostat` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_bench_circuit_from_the_mains |
 | `inductor` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `capacitor` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
 | `indicator_lamp` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_relay_holds_itself_until_the_stop_button; test_an_open_circuit_carries_nothing_and_a_short_opens_the_fuse; test_a_board_by_hand; era3_check (survival) |
-| `mains_indicator` | III | PASS | PASS | NA | NA | PASS | not run | PASS | **NOT_RUN** | test_audit: recipe, purpose, save |
+| `mains_indicator` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_bench_circuit_from_the_mains |
 | `buzzer` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
 | `solenoid` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
-| `bench_transformer` | III | PASS | PASS | NA | NA | PASS | not run | PASS | **NOT_RUN** | test_audit: recipe, purpose, save |
-| `toggle_switch` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_latching_and_time_relay; test_solenoid_valve_and_sensors; test_an_open_circuit_carries_nothing_and_a_short_opens_the_fuse; test_a_board_by_hand; test_a_magnetic_steam_valve_keeps_the_pressure; era3_check (survival) |
+| `bench_transformer` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_bench_circuit_from_the_mains |
+| `toggle_switch` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_latching_and_time_relay; test_solenoid_valve_and_sensors; test_an_open_circuit_carries_nothing_and_a_short_opens_the_fuse; test_a_board_by_hand; test_a_magnetic_steam_valve_keeps_the_pressure; test_a_bench_circuit_from_the_mains |
 | `selector_switch` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
 | `push_button_no` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_relay_holds_itself_until_the_stop_button; test_latching_and_time_relay |
-| `push_button_nc` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_relay_holds_itself_until_the_stop_button |
-| `relay` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_relay_holds_itself_until_the_stop_button; test_the_automatic_pump_fills_a_tank_by_itself; test_a_plan_carries_boards_and_posts; test_a_board_from_a_broken_file_is_refused |
+| `push_button_nc` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_relay_holds_itself_until_the_stop_button; era3_check (survival) |
+| `relay` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_relay_holds_itself_until_the_stop_button; test_the_automatic_pump_fills_a_tank_by_itself; test_a_plan_carries_boards_and_posts; test_a_board_from_a_broken_file_is_refused; era3_check (survival) |
 | `industrial_relay` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_relay_holds_itself_until_the_stop_button |
-| `mains_relay` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_audit: recipe, purpose, save |
+| `mains_relay` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | era3_check (survival) |
 | `latching_relay` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_latching_and_time_relay; test_everything_on_a_board_survives_a_save |
-| `time_relay` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_latching_and_time_relay; test_everything_on_a_board_survives_a_save |
-| `small_contactor` | III | PASS | PASS | NA | NA | PASS | not run | PASS | **NOT_RUN** | test_audit: recipe, purpose, save |
+| `time_relay` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_latching_and_time_relay; test_everything_on_a_board_survives_a_save; era3_check (survival) |
+| `small_contactor` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_a_bench_circuit_from_the_mains |
 | `cartridge_fuse` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_an_open_circuit_carries_nothing_and_a_short_opens_the_fuse; test_a_plan_carries_boards_and_posts; era3_check (survival) |
 | `panel_breaker` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_everything_on_a_board_survives_a_save |
 | `panel_voltmeter` | III | PASS | PASS | NA | NA | PASS | PASS | PASS | **PASS** | test_ohm_series_and_parallel_on_a_board; era3_check (survival) |
@@ -322,7 +322,7 @@ Written by `entelechy/tests/audit_report.gd` from the results of the last run of
 | `conveyor` | I | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_belts_carry_around_every_corner; test_a_factory_works_on_while_nobody_is_near; test_fast_belt_and_bulk_inserter; test_a_motor_drum_pulls_its_neighbours_along; test_conveyor_corner_is_driven_and_carries |
 | `conveyor_corner` | I | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit.gd; test_belts_carry_around_every_corner; test_a_factory_works_on_while_nobody_is_near; test_conveyor_corner_is_driven_and_carries |
 | `inclined_conveyor` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_belt_climbs_a_storey; era3_check (survival) |
-| `steam_inserter` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd; test_audit.gd; test_a_factory_works_on_while_nobody_is_near; test_one_boiler_never_gives_more_than_it_makes; test_metal_line_works_by_itself; test_an_arm_loses_nothing_when_things_are_taken_away |
+| `steam_inserter` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd; test_audit.gd; test_a_factory_works_on_while_nobody_is_near; test_one_boiler_never_gives_more_than_it_makes; test_metal_line_works_by_itself; test_a_newer_machine_moves_like_its_older_kind |
 | `splitter` | I | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_factory_works_on_while_nobody_is_near; test_splitter_deals_evenly_and_skips_full_sides |
 | `merger` | I | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_factory_works_on_while_nobody_is_near; test_merger_takes_turns_and_sorter_filters |
 | `sorter` | I | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_merger_takes_turns_and_sorter_filters; era3_check (survival) |
@@ -376,7 +376,7 @@ Written by `entelechy/tests/audit_report.gd` from the results of the last run of
 | `fastener_machine` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit.gd; test_blocked_and_interrupted_machines_keep_everything; era3_check (survival) |
 | `industrial_assembler` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit.gd; era3_check (survival) |
 | `steam_drill` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_drills_take_from_the_patch_and_stop; era3_check (survival) |
-| `industrial_drill` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_drills_take_from_the_patch_and_stop |
+| `industrial_drill` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_drills_take_from_the_patch_and_stop; era3_check (survival) |
 | `quarry_machine` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_drills_take_from_the_patch_and_stop; era3_check (survival) |
 | `industrial_boiler` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd; test_audit.gd; test_boiler_states_are_told; era3_check (survival) |
 | `steam_main` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd; test_audit.gd; test_a_factory_works_on_while_nobody_is_near; test_main_carries_more_than_a_pipe; test_isolation_valve_shuts_a_main; test_condenser_wins_water_back |
@@ -394,7 +394,7 @@ Written by `entelechy/tests/audit_report.gd` from the results of the last run of
 | `drain_valve` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd; test_audit.gd; test_drain_valve_empties_a_line |
 | `water_meter` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd; test_audit.gd; test_water_parts_keep_every_litre |
 | `industrial_engine` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd; test_audit.gd; test_heavy_machines_need_their_class; test_plans_mark_concrete_instead_of_conjuring_it; test_condenser_wins_water_back; test_engines_carry_what_their_page_says |
-| `steam_turbine` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd; test_audit.gd; test_engines_carry_what_their_page_says; test_breaker_opens_and_resets; test_electrified_machines_furnace_and_arm_work_on_current |
+| `steam_turbine` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd; test_audit.gd; test_engines_carry_what_their_page_says; test_breaker_opens_and_resets; test_electrified_machines_furnace_and_arm_work_on_current; test_the_melting_furnace_wants_a_power_station |
 | `industrial_motor` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_industrial_current; test_breaker_opens_and_resets; era3_check (survival) |
 | `industrial_dynamo` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_industrial_current; test_breaker_opens_and_resets; era3_check (survival) |
 | `steel_shaft` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_condenser_wins_water_back; test_gears_trade_speed_for_torque; test_clutch_and_limiter; test_newer_part_takes_the_place_of_an_older_one; test_no_machine_feeds_itself |
@@ -418,81 +418,81 @@ Written by `entelechy/tests/audit_report.gd` from the results of the last run of
 | `dc_generator` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_no_machine_feeds_itself; test_generator_motor_and_load_on_120_volts; test_a_thin_cable_loses_more_and_burns_on_overload; test_batteries_store_and_give_back_less_than_they_took; era3_check (survival) |
 | `alternator` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_frequency_follows_the_shaft; test_induction_motor_slips_and_takes_current_that_does_no_work; test_currents_do_not_mix; test_a_second_alternator_joins_only_in_step; test_a_motor_generator_set_makes_direct_from_alternating_current |
 | `three_phase_alternator` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_three_phases_drive_and_one_missing_stops_it; test_a_long_line_at_3300_volts_loses_far_less; test_control_and_lighting_voltage; test_overload_relay_and_emergency_stop_open_a_contactor; test_transfer_switch_and_load_shedder |
-| `turbo_alternator` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_electrified_machines_furnace_and_arm_work_on_current |
-| `hydro_turbine` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_every_machine_is_placed_saved_and_taken_away_in_four_directions; test_wheel_intake_and_tap_at_their_own_places; test_a_river_turns_an_alternator |
+| `turbo_alternator` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_electrified_machines_furnace_and_arm_work_on_current; test_the_melting_furnace_wants_a_power_station; era3_check (survival) |
+| `hydro_turbine` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_every_machine_is_placed_saved_and_taken_away_in_four_directions; test_wheel_intake_and_tap_at_their_own_places; test_a_river_turns_an_alternator; era3_check (survival) |
 | `dc_motor` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_no_machine_feeds_itself; test_generator_motor_and_load_on_120_volts; test_batteries_store_and_give_back_less_than_they_took; test_breaker_opens_and_stays_open_while_the_fault_is_there; test_mending_and_motor_kits |
 | `heavy_dc_motor` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_thin_cable_loses_more_and_burns_on_overload; era3_check (survival) |
-| `induction_motor` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_induction_motor_slips_and_takes_current_that_does_no_work; test_a_motor_generator_set_makes_direct_from_alternating_current; test_electrical_help_changes_words_only |
+| `induction_motor` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_induction_motor_slips_and_takes_current_that_does_no_work; test_a_motor_generator_set_makes_direct_from_alternating_current; test_electrical_help_changes_words_only; era3_check (survival) |
 | `three_phase_motor` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_three_phases_drive_and_one_missing_stops_it; test_a_long_line_at_3300_volts_loses_far_less; test_overload_relay_and_emergency_stop_open_a_contactor; test_electrical_help_changes_words_only; era3_check (survival) |
 | `great_motor` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_transfer_switch_and_load_shedder |
 | `battery_bank` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_motor_generator_set_makes_direct_from_alternating_current; test_batteries_store_and_give_back_less_than_they_took; test_series_batteries_make_96_volts; test_everything_on_a_board_survives_a_save; test_cables_go_to_the_posts_one_chooses |
-| `battery_rack` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_currents_do_not_mix; test_batteries_store_and_give_back_less_than_they_took; test_breaker_opens_and_stays_open_while_the_fault_is_there |
+| `battery_rack` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_currents_do_not_mix; test_batteries_store_and_give_back_less_than_they_took; test_breaker_opens_and_stays_open_while_the_fault_is_there; era3_check (survival) |
 | `battery_charger` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_motor_generator_set_makes_direct_from_alternating_current |
-| `rotary_converter` | III | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd |
-| `traction_substation` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_electrical_help_changes_words_only |
+| `rotary_converter` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; era3_check (survival) |
+| `traction_substation` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_electrical_help_changes_words_only; era3_check (survival) |
 | `rail` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_railway_by_hand; test_pieces_join_where_their_ends_meet; test_every_piece_joins_in_every_direction; test_a_switch_leads_the_other_way; test_machines_are_heard_only_while_they_turn |
 | `rail_curve` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_pieces_join_where_their_ends_meet; test_every_piece_joins_in_every_direction |
 | `rail_switch` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_every_piece_joins_in_every_direction; test_a_switch_leads_the_other_way |
 | `rail_switch_left` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_every_piece_joins_in_every_direction |
-| `rail_buffer` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_every_piece_joins_in_every_direction |
-| `rail_station` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit.gd; test_a_railway_by_hand; test_cargo_in_and_out; test_an_automatic_train_carries_ore |
+| `rail_buffer` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_every_piece_joins_in_every_direction; era3_check (survival) |
+| `rail_station` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit.gd; test_a_railway_by_hand; test_cargo_in_and_out; test_an_automatic_train_carries_ore; test_an_automatic_train_stops_beside_a_step_and_turns_where_the_wire_ends |
 | `rail_signal` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_signal_without_current_stops_the_train; test_a_block_wired_from_a_limit_switch |
-| `catenary_mast` | III | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd |
-| `rail_feeder` | III | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd |
-| `distribution_pole` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_long_line_at_3300_volts_loses_far_less |
-| `transmission_tower` | III | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd |
-| `cable_marker` | III | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd |
+| `catenary_mast` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; era3_check (survival) |
+| `rail_feeder` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; era3_check (survival) |
+| `distribution_pole` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_long_line_at_3300_volts_loses_far_less; test_a_machine_just_placed_can_be_looked_at; era3_check (survival) |
+| `transmission_tower` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_street_lamp_at_the_end_of_towers_and_a_buried_cable |
+| `cable_marker` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_street_lamp_at_the_end_of_towers_and_a_buried_cable |
 | `busbar` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_currents_do_not_mix; test_a_second_alternator_joins_only_in_step; test_no_machine_feeds_itself; test_the_automatic_pump_fills_a_tank_by_itself; test_transfer_switch_and_load_shedder |
-| `grounding_rod` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_long_line_at_3300_volts_loses_far_less |
-| `control_transformer` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_control_and_lighting_voltage; test_the_automatic_pump_fills_a_tank_by_itself; test_a_signal_without_current_stops_the_train; test_a_block_wired_from_a_limit_switch |
+| `grounding_rod` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_long_line_at_3300_volts_loses_far_less; test_a_street_lamp_at_the_end_of_towers_and_a_buried_cable; era3_check (survival) |
+| `control_transformer` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_control_and_lighting_voltage; test_the_automatic_pump_fills_a_tank_by_itself; test_button_selector_contactor_and_bell_on_24_volts; test_a_signal_without_current_stops_the_train; test_a_block_wired_from_a_limit_switch |
 | `lighting_transformer` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_currents_do_not_mix; test_control_and_lighting_voltage; test_overload_relay_and_emergency_stop_open_a_contactor; test_transfer_switch_and_load_shedder; test_electrified_machines_furnace_and_arm_work_on_current |
-| `step_up_transformer` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_long_line_at_3300_volts_loses_far_less |
-| `step_down_transformer` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_long_line_at_3300_volts_loses_far_less |
-| `pole_transformer` | III | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd |
-| `knife_switch` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd |
+| `step_up_transformer` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_long_line_at_3300_volts_loses_far_less; test_a_street_lamp_at_the_end_of_towers_and_a_buried_cable; era3_check (survival) |
+| `step_down_transformer` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_long_line_at_3300_volts_loses_far_less; era3_check (survival) |
+| `pole_transformer` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_street_lamp_at_the_end_of_towers_and_a_buried_cable |
+| `knife_switch` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; era3_check (survival) |
 | `isolator` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_three_phases_drive_and_one_missing_stops_it |
-| `fuse_box` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_mending_and_motor_kits |
+| `fuse_box` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_mending_and_motor_kits; era3_check (survival) |
 | `line_breaker` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_breaker_opens_and_stays_open_while_the_fault_is_there; test_cables_go_to_the_posts_one_chooses; era3_check (survival) |
 | `motor_breaker` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; era3_check (survival) |
-| `main_breaker` | III | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd |
-| `overload_relay` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_overload_relay_and_emergency_stop_open_a_contactor |
-| `emergency_stop` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_overload_relay_and_emergency_stop_open_a_contactor |
-| `transfer_switch` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_transfer_switch_and_load_shedder |
-| `load_shedder` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_transfer_switch_and_load_shedder |
-| `contactor` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_the_automatic_pump_fills_a_tank_by_itself; test_overload_relay_and_emergency_stop_open_a_contactor; test_a_plan_carries_boards_and_posts |
-| `control_contactor` | III | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd |
+| `main_breaker` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_street_lamp_at_the_end_of_towers_and_a_buried_cable; era3_check (survival) |
+| `overload_relay` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_overload_relay_and_emergency_stop_open_a_contactor; era3_check (survival) |
+| `emergency_stop` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_overload_relay_and_emergency_stop_open_a_contactor; era3_check (survival) |
+| `transfer_switch` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_transfer_switch_and_load_shedder; era3_check (survival) |
+| `load_shedder` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_transfer_switch_and_load_shedder; test_load_shedder_lets_a_motor_start; era3_check (survival) |
+| `contactor` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_the_automatic_pump_fills_a_tank_by_itself; test_overload_relay_and_emergency_stop_open_a_contactor; test_a_plan_carries_boards_and_posts; era3_check (survival) |
+| `control_contactor` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_button_selector_contactor_and_bell_on_24_volts |
 | `control_cabinet` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_relay_holds_itself_until_the_stop_button; test_the_automatic_pump_fills_a_tank_by_itself; test_everything_on_a_board_survives_a_save; test_a_plan_carries_boards_and_posts; test_a_board_from_a_broken_file_is_refused |
-| `push_button_station` | III | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd |
-| `selector_station` | III | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd |
-| `float_switch` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_the_automatic_pump_fills_a_tank_by_itself; test_each_switch_works_at_its_point_and_lets_go_below_it |
+| `push_button_station` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_button_selector_contactor_and_bell_on_24_volts |
+| `selector_station` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_button_selector_contactor_and_bell_on_24_volts |
+| `float_switch` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_the_automatic_pump_fills_a_tank_by_itself; test_each_switch_works_at_its_point_and_lets_go_below_it; era3_check (survival) |
 | `pressure_switch` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_solenoid_valve_and_sensors; test_each_switch_works_at_its_point_and_lets_go_below_it |
 | `temperature_switch` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_solenoid_valve_and_sensors; test_each_switch_works_at_its_point_and_lets_go_below_it |
 | `speed_switch` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_each_switch_works_at_its_point_and_lets_go_below_it |
-| `limit_switch` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_solenoid_valve_and_sensors; test_each_switch_works_at_its_point_and_lets_go_below_it; test_a_rail_switch_reports_the_train; test_a_block_wired_from_a_limit_switch |
+| `limit_switch` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_solenoid_valve_and_sensors; test_each_switch_works_at_its_point_and_lets_go_below_it; test_a_rail_switch_reports_the_train; test_a_block_wired_from_a_limit_switch; era3_check (survival) |
 | `solenoid_valve` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd; test_audit.gd; test_solenoid_valve_and_sensors |
 | `steam_solenoid_valve` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd; test_audit.gd; test_a_magnetic_steam_valve_keeps_the_pressure |
 | `signal_lamp` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_control_and_lighting_voltage |
-| `alarm_bell` | III | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd |
-| `voltmeter` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_series_batteries_make_96_volts |
+| `alarm_bell` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_button_selector_contactor_and_bell_on_24_volts |
+| `voltmeter` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_series_batteries_make_96_volts; era3_check (survival) |
 | `ammeter` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; era3_check (survival) |
-| `wattmeter` | III | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd |
+| `wattmeter` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_street_lamp_at_the_end_of_towers_and_a_buried_cable |
 | `frequency_meter` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_frequency_follows_the_shaft; era3_check (survival) |
 | `power_factor_meter` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_induction_motor_slips_and_takes_current_that_does_no_work; era3_check (survival) |
-| `energy_meter` | III | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd |
+| `energy_meter` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_street_lamp_at_the_end_of_towers_and_a_buried_cable |
 | `waveform_analyzer` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_the_analyzer_draws_what_flows |
 | `power_factor_bank` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_induction_motor_slips_and_takes_current_that_does_no_work |
 | `factory_lamp` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_frequency_follows_the_shaft; test_three_phases_drive_and_one_missing_stops_it; test_currents_do_not_mix; test_control_and_lighting_voltage; test_transfer_switch_and_load_shedder |
-| `arc_floodlight` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_second_alternator_joins_only_in_step |
-| `street_lamp` | III | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd |
+| `arc_floodlight` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_second_alternator_joins_only_in_step; era3_check (survival) |
+| `street_lamp` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_street_lamp_at_the_end_of_towers_and_a_buried_cable |
 | `ventilation_fan` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_fan_and_forced_cooler |
 | `cooling_tower` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_forced_cooler_wins_more_water_back |
 | `electrical_workstation` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_latching_and_time_relay; test_solenoid_valve_and_sensors; test_ohm_series_and_parallel_on_a_board; test_an_open_circuit_carries_nothing_and_a_short_opens_the_fuse; test_a_motor_turns_the_other_way_with_its_wires_swapped |
-| `electric_inserter` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_electrified_machines_furnace_and_arm_work_on_current |
-| `electric_pump` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_the_automatic_pump_fills_a_tank_by_itself; test_big_pumps_lift_more_water |
+| `electric_inserter` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_electrified_machines_furnace_and_arm_work_on_current; test_a_newer_machine_moves_like_its_older_kind; era3_check (survival) |
+| `electric_pump` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_the_automatic_pump_fills_a_tank_by_itself; test_big_pumps_lift_more_water; era3_check (survival) |
 | `electric_industrial_pump` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_big_pumps_lift_more_water |
 | `high_capacity_pump` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_big_pumps_lift_more_water |
-| `resistance_furnace` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit.gd; test_electrified_machines_furnace_and_arm_work_on_current |
-| `electric_arc_furnace` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit.gd |
+| `resistance_furnace` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit.gd; test_electrified_machines_furnace_and_arm_work_on_current; era3_check (survival) |
+| `electric_arc_furnace` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit.gd; test_the_melting_furnace_wants_a_power_station |
 | `electric_crusher` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit.gd; test_electrified_machines_furnace_and_arm_work_on_current; test_electrical_help_changes_words_only |
 | `electric_grinder` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit.gd |
 | `electric_rolling_mill` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit.gd |
@@ -503,13 +503,13 @@ Written by `entelechy/tests/audit_report.gd` from the results of the last run of
 | `electric_saw` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit.gd |
 | `electric_wire_mill` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit.gd |
 | `electric_coil_winder` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit.gd |
-| `electric_assembler` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit.gd |
+| `electric_assembler` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit.gd; test_load_shedder_lets_a_motor_start; era3_check (survival) |
 | `electric_concrete_mixer` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit_water.gd; test_audit.gd |
 | `electric_pipe_former` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit.gd |
 | `electric_fastener_machine` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit.gd |
-| `electric_drill` | III | PASS | PASS | not run | not run | PASS | not run | PASS | **NOT_RUN** | test_audit: recipe, purpose, save |
+| `electric_drill` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_every_electric_machine_makes_something; era3_check (survival) |
 | `electric_ore_washer` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_parts.gd; test_audit_water.gd; test_audit.gd |
-| `electric_conveyor` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_motor_drum_pulls_its_neighbours_along |
+| `electric_conveyor` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_a_motor_drum_pulls_its_neighbours_along; test_every_electric_machine_makes_something; era3_check (survival) |
 | `foundation` | I | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_workshop_kit_rules_refunds_and_save; era3_check (survival) |
 | `floor` | I | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd; test_every_part_is_placed_saved_and_taken_away; test_stairs_lead_to_the_next_storey; test_support_is_needed_and_kept; test_belt_climbs_a_storey; era3_check (survival) |
 | `floor_stone` | I | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd |

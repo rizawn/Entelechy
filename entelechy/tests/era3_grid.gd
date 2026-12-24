@@ -167,9 +167,18 @@ func _hydro() -> void:
 func _phase_7() -> void:
 	var works: Vector2i = site
 	await tidy(24)
+	if not s.buildings.values().any(func(b: Dictionary) -> bool: return b["kind"] == "turbo_alternator"): # "7a" goes on after it
+		await _station(works)
+	await _railway(works)
+	site = works
+	await stage_done(28)
+
+
+func _station(works: Vector2i) -> void:
 	await site_near(Vector2i(148, 81), 13, 10, "Power station")
 	var station: Vector2i = site
-	await _hydro()
+	if not s.buildings.values().any(func(b: Dictionary) -> bool: return b["kind"] == "hydro_turbine"): # "7a" goes on after them
+		await _hydro()
 	var need: Dictionary = {"industrial_boiler": 1, "steam_main": 1, "steam_turbine": 1, "turbo_alternator": 1, "busbar": 1, "main_breaker": 1}
 	await have_ready(need)
 	await tidy(20)
@@ -196,27 +205,31 @@ func _phase_7() -> void:
 	var old: Vector2i = works + Vector2i(6, 0)
 	var home_bar: Vector2i = works + Vector2i(8, 3)
 	var line: Array[Vector2i] = _mine_line()
+	var poles: Array[Vector2i] = await pole_line(station + Vector2i(9, 4), works + Vector2i(11, 9)) # wire is drawn while the works have current
+	await wire(bar, poles[0], "overhead_line")
+	await make("overhead_line", Ports.link_length(poles[-1], home_bar))
 	await _mine_switch(true)
 	await _feed_mine(line, 60)
 	await keep_fire()
 	await machines(60.0)
+	note("overloaded: motor %s | contactor %s | overload relay %s" % [say(works + Vector2i(3, 4)), why(works + Vector2i(6, 3)), why(works + Vector2i(5, 3))])
 	var before: Array = [volts(old), part(old).zone.hz, watts(old), watts(line[5])]
-	var poles: Array[Vector2i] = await pole_line(station + Vector2i(9, 4), works + Vector2i(11, 9))
-	await wire(bar, poles[0], "overhead_line")
 	site = works
 	await wire(poles[-1], home_bar, "overhead_line")
 	var most: Array = [0.0]
 	watch = func() -> void: most[0] = maxf(most[0], CircuitGoals.have("central", s, w.sim))
 	await _feed_mine(line, 60)
 	await keep_fire()
-	await until(400.0, func() -> bool: return most[0] >= 6000.0)
+	for _i in 10:
+		if most[0] < 6000.0:
+			await machines(40.0)
+			await keep_fire()
+	await machines(60.0) # and it lasts
 	check("station.ends_the_bottleneck", volts(old) > before[0] or watts(line[5]) > before[3], "alone %.0f V %.1f Hz, engine set %.0f W, furnace %.0f W; together %.0f V %.1f Hz, %.0f and %.0f W, furnace %.0f W" % [
 		before[0], before[1], before[2], before[3], volts(old), part(old).zone.hz, watts(old), watts(gen), watts(line[5])])
 	check("station.6000_watts", most[0] >= 6000.0, "%.0f W taken at once; steam %s" % [most[0], say(turbine)])
 	watch = Callable()
-	await _railway(works)
-	site = works
-	await stage_done(28)
+	await _mine_switch(false) # its furnace would eat the coal of both boilers while the railway is made
 
 
 ## The machines of the copper line, in their order.
@@ -241,17 +254,24 @@ func _railway(works: Vector2i) -> void:
 	var x0: int = mine.x + 6
 	var x1: int = works.x - 4
 	var row: int = -1
-	for z in range(mine.y + 9, works.y + 12): # the first straight row that is free all along
+	var fewest: int = 99
+	for z in range(mine.y + 9, works.y + 12): # the straight row that is free all along and has the fewest steps
 		await go(Vector3((x0 + x1) / 2, 0, z))
 		if range(x0, x1 + 1).all(func(x: int) -> bool: return [0, -1, 1].all(func(d: int) -> bool: return w.build.where.machine("rail", Vector2i(x, z + d), 0, true)["ok"])):
-			row = z
-			break
-	if not check("rail.row", row > 0, "from %d to %d" % [x0, x1]):
+			var steep: int = range(x0, x1).filter(func(x: int) -> bool: return absf(w.build.model_position(Vector2i(x + 1, z)).y - w.build.model_position(Vector2i(x, z)).y) > 0.1).size()
+			if steep < fewest:
+				fewest = steep
+				row = z
+	if not check("rail.row", row > 0, "z %d from %d to %d, %d steps in the ground" % [row, x0, x1, fewest]):
 		return
 	site = Vector2i(x0, row)
 	var n: int = x1 - x0
 	var need: Dictionary = {"rail_buffer": 2, "rail": n - 1, "rail_station": 2, "traction_substation": 1, "rail_feeder": 1, "catenary_mast": ceili(n / 10.0) + 1, "contact_wire": n + 12, "railway_cable": 8, "ore_wagon": 1, "electric_locomotive": 1}
 	await have_ready(need)
+	save_ready()
+	var cars: Dictionary = {"ore_wagon": 1, "electric_locomotive": 1}
+	for id: String in cars:
+		need.erase(id) # the cars wait in the bag until the track is there
 	let_go(need)
 	await go(w.build.model_position(at(0, 0)))
 	place("rail_buffer", at(0, 0), 2)
@@ -259,8 +279,15 @@ func _railway(works: Vector2i) -> void:
 		await go(w.build.model_position(at(x, 0)))
 		place("rail", at(x, 0), 0)
 	place("rail_buffer", at(n, 0), 0)
-	var from: Vector2i = await build("rail_station", 7, 1, 3)
-	var to: Vector2i = await build("rail_station", n - 6, 1, 3)
+	var stops: Array[Vector2i] = []
+	for near_: int in [7, n - 10]: # beside the track where the ground is level with it, the locomotive under the wire
+		var xs: Array = range(4, n - 3).filter(func(x: int) -> bool: return w.build.where.machine("rail_station", at(x, 1), 3, true)["ok"])
+		xs.sort_custom(func(a: int, b: int) -> bool: return absi(a - near_) < absi(b - near_))
+		if not check("rail.stop", not xs.is_empty() and absi(xs[0] - near_) < 8, "level at %s" % [xs]):
+			return
+		stops.append(await build("rail_station", xs[0], 1, 3))
+	var from: Vector2i = stops[0]
+	var to: Vector2i = stops[1]
 	await cast("reinforced_foundation", n - 2, -4, n - 1, -4)
 	var sub: Vector2i = await build("traction_substation", n - 2, -4)
 	var feeder: Vector2i = await build("rail_feeder", n - 1, -1, 1)
@@ -296,6 +323,7 @@ func _railway(works: Vector2i) -> void:
 	for x: Array in [["ore_wagon", 5], ["electric_locomotive", 14]]:
 		await go(w.build.model_position(at(x[1], 0)))
 		give(at(x[1], 0), x[0])
+	let_go(cars)
 	var trains: Trains = w.sim.plant.trains
 	if not check("rail.cars", s.trains.size() == 2, said()):
 		return
@@ -317,6 +345,14 @@ func _railway(works: Vector2i) -> void:
 		_key("jump")
 		await machines(8.0)
 		_key("build_rotate")
+	for _i in 6: # W, notch by notch, until it moves up the grade
+		var tr: Dictionary = trains.train_of(loco["id"])
+		note("locomotive at %.1f m, notch %d, %.2f m/s, %s" % [trains.pose(loco).origin.x - at(0, 0).x, int(tr["notch"]), float(tr["v"]), trains.state(tr, loco)])
+		if s.trains.size() == 1:
+			break
+		if absf(float(tr["v"])) < 0.3:
+			_key("move_forward")
+		await until(10.0, func() -> bool: return s.trains.size() == 1)
 	var t0: float = await until(60.0, func() -> bool: return s.trains.size() == 1)
 	_key("jump")
 	await machines(3.0)
@@ -338,6 +374,8 @@ func _railway(works: Vector2i) -> void:
 		await keep_fire()
 		await machines(30.0)
 		secs += 30.0
+		if secs <= 180.0:
+			note("train at %.1f m, %.1f m/s, notch %d, cargo %d, %s" % [trains.pose(loco).origin.x - at(0, 0).x, float(s.trains[0]["v"]), int(s.trains[0]["notch"]), Trains.load_of(s.trains[0]["cars"].filter(func(c: Dictionary) -> bool: return c != loco)[0]), trains.state(s.trains[0], loco)])
 		if secs == 60.0:
 			await view(at(n / 2, 0), 16.0, 20, 30, "7_railway")
 	watch = Callable()
@@ -423,13 +461,15 @@ func _phase_9() -> void:
 	var rack: Vector2i = at(12, 5)
 	note("stored after loading: %.0f kJ in the rack, %.0f l in the tank, %.0f kJ of steam in the boilers" % [float(s.buildings[rack]["charge"]) / 1000.0, float(s.buildings[at(15, 0)].get("water", 0.0)),
 		s.buildings.values().reduce(func(a: float, b: Dictionary) -> float: return a + float(b.get("steam", 0.0)) / 1000.0, 0.0)])
-	var runs: int = int(s.stats.get("worked:electric", 0))
+	var worked: Callable = func() -> int: return int(s.stats.get("worked:electric", 0)) + int(s.stats.get("worked:electric_furnace", 0))
+	var runs: int = worked.call()
 	var line: Array[Vector2i] = _mine_line()
+	await _mine_switch(true)
 	await _feed_mine(line, 40)
 	await keep_fire()
 	await machines(120.0)
 	check("reload.current_flows", watts(at(6, 0)) > 50.0 and part(at(6, 0)).zone.hz > 40.0, "%.0f W at %.1f Hz" % [watts(at(6, 0)), part(at(6, 0)).zone.hz])
-	check("reload.work_goes_on", int(s.stats.get("worked:electric", 0)) > runs, "%d runs more by machines on current" % (int(s.stats.get("worked:electric", 0)) - runs))
+	check("reload.work_goes_on", worked.call() > runs, "%d runs more by machines on current" % (worked.call() - runs))
 	await view(at(6, 3), 14.0, 30, 35, "9_after_loading")
 	note("book of energy: %s" % s.ledger)
 	note("done in survival: %s" % [s.stats.keys().filter(func(k: String) -> bool: return k.contains(":")).size()])

@@ -22,6 +22,7 @@ Defects of the game found while building and auditing 0.4.0, and the ones the au
 | D-017 | Overload relay: text | P3 | closed |
 | D-018 | Moving parts of newer machines | P3 | closed |
 | D-019 | Load shedder: hunting | P2 | closed |
+| D-020 | Electric train on natural ground | P1 | closed |
 | D-010 | Goal "products put into crates" | P3 | open, accepted |
 
 ## D-001 Drain valve hardly drains
@@ -125,6 +126,14 @@ Defects of the game found while building and auditing 0.4.0, and the ones the au
 - **Cause:** it let go in the very step in which the line was below 82 %.
 - **Changed:** `entelechy/scripts/build/circuits.gd` (`hold`), `entelechy/scripts/core/era_three.gd`: the line has to stay low for 3 seconds. It takes the line back at 90 % instead of 95 %: a working engine set gives 91 to 96 %, so it often never came back.
 - **Retest:** `test_era3_control :: test_load_shedder_lets_a_motor_start`, new, and `test_transfer_switch_and_load_shedder`. Survival play phase F.
+
+## D-020 No train could get over a step of the ground
+- **Found by:** the survival play, phase G: the first railway laid on real ground. The locomotive rocked in a hollow at 14.4 m and never reached its wagon.
+- **Reproduce:** the ground has steps of 25 cm and a rail may be laid over one. A locomotive alone, notch 4, stood still at the first step. All tests before had been on level foundations.
+- **Cause:** 4 tonnes and a gear for 6 m/s. The pull at the current a substation gives was a third of what a step needs. In practice the trains never went faster than 2.3 m/s anyway.
+- **Changed:** `trains.gd`, `rails.gd`: gear for 3 m/s, 2 tonnes. A train that stands on a steeper place says "TOO STEEP: level the ground under the track". Notch 0 opens the motor circuit: before, a motor pushed on for a moment and the way to stop came out longer. `placement.gd`: masts, platforms and signals may stand one step higher or lower than the track, in whichever order they are built; before only the rail could.
+- **Found with it:** an automatic train rolled past the platform behind a step downwards, because the brake (0.9 N/kg) was weaker than the grade, went on to the buffer stop where no wire was left, and stood there for good. The brake has 1.8 N/kg now, and an automatic train turns back where the wire ends.
+- **Retest:** `test_rail :: test_a_loaded_train_climbs_a_step_of_the_ground`, new: a full wagon over one step, five in a row refused with the reason; `test_an_automatic_train_stops_beside_a_step_and_turns_where_the_wire_ends`, new. All of `test_rail`. Survival play phase G.
 
 ## Faults of test scripts, corrected
 Hammer put into a crate before use; a fuel that was also an ingredient burnt; the sand of the foundry made from its own waste without end; a click too many that fed the next run; dictionaries compared by their order; a hose expected to lift water to a pump. In each case the game was right and the script was changed, never a limit of the game.

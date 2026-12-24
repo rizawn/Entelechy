@@ -5,13 +5,13 @@ extends RefCounted
 ## come from the native core (genesis/train.h), the pull of a locomotive from its motor in the circuit.
 
 const STEP: float = PlantSim.STEP
-const GEAR: float = 10.5 # motor rad/s for each m/s: rated speed is 6 m/s
+const GEAR: float = 21.0 # motor rad/s for each m/s: rated speed is 3 m/s, and it climbs a step of the ground
 const ROLL: float = 0.06 # N per kg of rolling resistance
-const BRAKE: float = 0.9 # N per kg
+const BRAKE: float = 1.8 # N per kg: holds a train on a step of the ground
 const PIECE: float = 5.0 # kg of one piece of cargo
 const OHMS: Array[float] = [0.0, 45.0, 20.0, 8.0, 0.05] # resistor in front of the motor at each notch of the controller
 const NOTCHES: int = 4
-const FAST: float = 5.5 # m/s an automatic train runs at
+const FAST: float = 3.0 # m/s an automatic train runs at
 const LOOK: float = 28.0 # and how far it looks ahead
 const HAUL: float = 20.0 # metres that make a delivery
 
@@ -113,7 +113,7 @@ func _run(t: Dictionary) -> void:
 		var p: CircuitNet.Part = part_of(car)
 		if p != null:
 			p.omega = v * int(t["rev"]) * GEAR
-			var one: Vector2 = Vector2(p.line.x * GEAR * int(t["rev"]), p.line.y * GEAR * GEAR)
+			var one: Vector2 = Vector2(p.line.x * GEAR * int(t["rev"]), p.line.y * GEAR * GEAR) if int(t["notch"]) > 0 else Vector2.ZERO # else its circuit is open
 			pull.append([p, one])
 			push += one.x
 			fall += one.y
@@ -190,13 +190,13 @@ func _faces(c: Vector2i, seg: Array) -> bool:
 	return Vector2(b.x - a.x, b.z - a.z).normalized().dot(Vector2(way)) > 0.5
 
 
-## The driver of an automatic train: runs from station to station, turns back at the end of the track, and
+## The driver of an automatic train: runs from station to station, turns back at the end of the track or the wire, and
 ## stops for signals and for whatever stands in front of it.
 func _plan(t: Dictionary, view: Dictionary) -> void:
 	var speed: float = absf(float(t["v"]))
 	t["wait"] = maxf(float(t.get("wait", 0.0)) - STEP, 0.0)
 	var front: float = view["front"]
-	var goal: Array = [float(view["end"]) - front - 0.6, "end", ""]
+	var goal: Array = [minf(float(view["end"]) - front - 0.6, _wire_left(t, int(t["rev"]) if speed < 0.01 else int(signf(t["v"])))), "end", ""]
 	if float(view["train"]) - front - 1.5 < float(goal[0]):
 		goal = [float(view["train"]) - front - 1.5, "train", "WAITING: another train stands ahead"]
 	if float(view["signal"]) - front - 1.0 < float(goal[0]):
@@ -232,6 +232,18 @@ func _plan(t: Dictionary, view: Dictionary) -> void:
 			t["wait_notch"] = 0.0
 	else:
 		_drive(t, 0, false)
+
+
+## Metres until a locomotive would leave the contact wire for good.
+func _wire_left(t: Dictionary, by: int) -> float:
+	var left: float = INF
+	for car: Dictionary in t["cars"]:
+		if part_of(car) != null and car.get("under", false):
+			for d: float in [8.0, 5.0, 3.0, 2.0, 1.2, 0.7, 0.4, 0.2, 0.0]:
+				if not rails.wire_over(rails.point(rails.ahead(car["at"], d * by)["at"])).is_empty():
+					left = minf(left, INF if d == 8.0 else d)
+					break
+	return left
 
 
 static func _drive(t: Dictionary, notch: int, brake: bool) -> void:
@@ -338,11 +350,12 @@ func state(t: Dictionary, car: Dictionary) -> String:
 		return "RUNNING by itself" if t["auto"] else "RUNNING"
 	if int(t["notch"]) == 0 or t["brake"]:
 		return "WAITING" if t["auto"] else "STANDING"
+	var steep: bool = t["cars"].any(func(c: Dictionary) -> bool: return absf(rails.slope(c["at"])) > 0.13) # two steps of the ground in a row
 	for c: Dictionary in t["cars"]:
 		var p: CircuitNet.Part = part_of(c)
 		if p != null:
 			return "NO CURRENT: no wire above it" if not c.get("under", false) else "NO CURRENT: the rails have no feeder" if not c.get("bonded", false) \
-				else "NO CURRENT: the wire is dead" if absf(p.volts) < 20.0 else "TOO HEAVY: it does not get going"
+				else "NO CURRENT: the wire is dead" if absf(p.volts) < 20.0 else "TOO STEEP: level the ground under the track" if steep else "TOO HEAVY: it does not get going"
 	return "STANDING"
 
 

@@ -14,6 +14,6 @@ An electric machine is the machine you know with its own motor. Recipes and prod
 
 **Arms and belts:** the electric inserter is twice as quick as a steam arm. The electric conveyor has a motor in its drum and pulls eight belts along.
 
-**Plan the load.** Add up the rated watts, allow for motors that start together, and compare with the source. In our survival test one crusher, one drill and one resistance furnace were more than an industrial engine of 2400 W could feed: the voltage sagged for all of them. Then either add a source or let a load shedder drop what matters least.
+**Plan the load.** Add up the rated watts, allow for motors that start together, and compare with the source. In our survival test a works with one drill, a belt, two arms and a resistance furnace at the mine was more than an industrial engine of 2400 W could feed: the line sagged from 400 to 234 V and 36 Hz for all of them. Then either add a source or let a load shedder drop what matters least.
 
 **Always worth a look:** the third assembler makes contact tips, springs, relays and meter parts by itself. With an arm on each side it builds the parts of the next power line.

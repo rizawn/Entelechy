@@ -53,6 +53,10 @@ func machines(seconds: float) -> void:
 func shot(name_: String) -> void:
 	if DisplayServer.get_name() == "headless":
 		return
+	if root.size != Vector2i(1280, 720): # somebody moved the window
+		root.mode = Window.MODE_WINDOWED
+		root.size = Vector2i(1280, 720)
+		await frames(10)
 	await frames(3)
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_jpg(out.path_join(name_ + ".jpg"), 0.9)
