@@ -44,7 +44,7 @@ func _run() -> void:
 
 func press(text: String, inside: Node = null) -> bool:
 	for n: Node in (inside if inside != null else app).find_children("*", "Button", true, false):
-		if (n as Button).text == text and (n as Button).is_visible_in_tree() and not (n as Button).disabled and not n.is_queued_for_deletion():
+		if (n as Button).text.to_lower() == text.to_lower() and (n as Button).is_visible_in_tree() and not (n as Button).disabled and not n.is_queued_for_deletion():
 			await click((n as Button).get_global_rect().get_center())
 			return true
 	return false

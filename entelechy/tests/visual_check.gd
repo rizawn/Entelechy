@@ -393,7 +393,7 @@ func _world_asset_checks() -> void:
 			var textured := m.get_surface_count() >= 1
 			for i in m.get_surface_count():
 				textured = textured and m.surface_get_material(i) != null
-			var grounded := bb.position.y < 0.05 and bb.position.y > -1.5 and bb.end.y > 0.25
+			var grounded := bb.position.y < 0.05 and bb.position.y > -1.5 and bb.end.y > minf(0.25, pick.y + 0.02) # low heaps of gravel and tin: the point that is aimed at lies in them
 			_ok("world.%s_mesh_%d" % [kind, v], textured and grounded and bb.grow(0.05).has_point(pick), "aabb %s pick %s" % [bb, pick])
 
 

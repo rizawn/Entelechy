@@ -7,6 +7,7 @@ ent_steel and the group <name>/Spin_Main. `%base`, `%lamp` ... insert the block 
 `[shape for i in range(n)]` joins n copies into one part.
 `%include file` puts another source in its place.
 `&NAME(a,b) = expression` makes a short form for the whole file; later ones may use earlier ones.
+A group must not end with _wheel, _col, _rigid, _loop or the like: Godot reads such an ending as an order and renames the node.
 """
 import json, pathlib, re, subprocess, sys
 

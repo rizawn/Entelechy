@@ -41,8 +41,8 @@ louvres = [box(0.012,0.34,0.03) | rot(0,-25,0) | move(0.366,-0.18,0.56+0.07*i) f
 window_ = box(0.34,0.012,0.24) | move(0.05,-0.405,0.88) !glass Static
 motor_ = MOTOR(0.05,0.26,0.60,0.16,0.50) !paint_slate Static
 girders = TW(box(0.95,0.05,0.12) | rot(0,-6,0) | move(-0.60,0.27,0.66)) !paint_slate Static
-wheel_ = WHEEL(0.44,0.34,8) | move(-1.0,0,0.62) !iron_cast Spin_Wheel
-buckets = BUCKETS(0.42,0.36,8) | move(-1.0,0,0.62) !paint_ochre Spin_Wheel
+wheel_ = WHEEL(0.44,0.34,8) | move(-1.0,0,0.62) !iron_cast Spin_Rotor
+buckets = BUCKETS(0.42,0.36,8) | move(-1.0,0,0.62) !paint_ochre Spin_Rotor
 hub = cyl(0.05,0.70,segs=24,axis=y) | move(-1.0,0,0.62) !steel Static
 belt_ = box(0.80,0.26,0.03) | rot(0,-14,0) | move(-0.10,0.02,1.22) !rubber Static
 frame_ = TW(box(0.84,0.03,0.08) | rot(0,-14,0) | move(-0.10,0.15,1.21)) | move(0,0.02,0) | add(B(-0.10,0.02,1.10,0.10,0.10,0.10)) !iron_cast Static
@@ -93,8 +93,8 @@ glass_ = box(0.012,0.38,0.40) | move(-0.854,-0.84,1.44) | add(box(0.40,0.012,0.4
 tower = MAST(-0.40,0.40,0.60,0.60,1.86) | move(0,0,0.30) !paint_slate Static
 boom_ = TW(box(1.60,0.07,0.16) | rot(0,-20,0) | move(-1.10,0.34,1.20)) !paint_slate Static
 ties_ = TW(tube([(-0.40,0.30,2.24),(-1.70,0.34,1.02)],r=0.020)) !steel Static
-wheel_ = WHEEL(0.66,0.44,8) | move(-1.72,0,0.86) !iron_cast Spin_Wheel
-buckets = BUCKETS(0.65,0.50,10) | move(-1.72,0,0.86) !paint_ochre Spin_Wheel
+wheel_ = WHEEL(0.66,0.44,8) | move(-1.72,0,0.86) !iron_cast Spin_Rotor
+buckets = BUCKETS(0.65,0.50,10) | move(-1.72,0,0.86) !paint_ochre Spin_Rotor
 hub = cyl(0.07,0.90,segs=24,axis=y) | move(-1.72,0,0.86) !steel Static
 motors = TW(CY(-1.50,0.52,0.98,0.15,0.30)) !paint_red Static
 belt_ = box(1.60,0.40,0.04) | rot(0,-6,0) | move(-0.30,0.40,1.16) !rubber Static

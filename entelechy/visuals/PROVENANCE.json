@@ -614,7 +614,7 @@
    "sha256": "e5ac979862f7b3b4a5878309c5a909708917753beed39f8b856c6e4975082a93",
    "source": "source/sitework.forma",
    "source_bytes": 16613,
-   "source_sha256": "e0cfb0c35c2d9578cf30f75fdd31c67c1aaf2120b5cebe3926bfa3a689e8b030",
+   "source_sha256": "83ba654e7a47ab076aefde1f2d8fd968bad6827ee38b17ec177a2ea147edb028",
    "description": "Model \"concrete hopper\", built by source/bake_forma.py"
   },
   {
@@ -650,7 +650,7 @@
    "sha256": "43244affdb7b89403cc651c96819e07da819217d89d3b0e1d43532928ed16a8e",
    "source": "source/sitework.forma",
    "source_bytes": 16613,
-   "source_sha256": "e0cfb0c35c2d9578cf30f75fdd31c67c1aaf2120b5cebe3926bfa3a689e8b030",
+   "source_sha256": "83ba654e7a47ab076aefde1f2d8fd968bad6827ee38b17ec177a2ea147edb028",
    "description": "Model \"concrete pump\", built by source/bake_forma.py"
   },
   {
@@ -1032,10 +1032,10 @@
   {
    "file": "models/earthmover.glb",
    "bytes": 310888,
-   "sha256": "558bc5cdd54657558616744c9ad045426ecc049623844027488bc36275b8e95a",
+   "sha256": "c3824149600e26a2208cfd1b76039806caf0bcbfbfba0866b803406a682edc63",
    "source": "source/sitework.forma",
    "source_bytes": 16613,
-   "source_sha256": "e0cfb0c35c2d9578cf30f75fdd31c67c1aaf2120b5cebe3926bfa3a689e8b030",
+   "source_sha256": "83ba654e7a47ab076aefde1f2d8fd968bad6827ee38b17ec177a2ea147edb028",
    "description": "Model \"earthmover\", built by source/bake_forma.py"
   },
   {
@@ -1050,10 +1050,10 @@
   {
    "file": "models/electric_excavator.glb",
    "bytes": 295020,
-   "sha256": "bd7af4a69b3494fc617d20e5353f01260d664cef6744bd17496fd53bebeaa457",
+   "sha256": "fec7da3f67ed523dedcf007e8619c65d14c3c160beb19bfde1b6f49dc5d3579a",
    "source": "source/sitework.forma",
    "source_bytes": 16613,
-   "source_sha256": "e0cfb0c35c2d9578cf30f75fdd31c67c1aaf2120b5cebe3926bfa3a689e8b030",
+   "source_sha256": "83ba654e7a47ab076aefde1f2d8fd968bad6827ee38b17ec177a2ea147edb028",
    "description": "Model \"electric excavator\", built by source/bake_forma.py"
   },
   {
@@ -1528,7 +1528,7 @@
    "sha256": "9bee9e3b8615f1d75db294d1c9796965f997611497261d693af5677e39332468",
    "source": "source/sitework.forma",
    "source_bytes": 16613,
-   "source_sha256": "e0cfb0c35c2d9578cf30f75fdd31c67c1aaf2120b5cebe3926bfa3a689e8b030",
+   "source_sha256": "83ba654e7a47ab076aefde1f2d8fd968bad6827ee38b17ec177a2ea147edb028",
    "description": "Model \"grading rig\", built by source/bake_forma.py"
   },
   {
@@ -2143,7 +2143,7 @@
    "sha256": "60fef99e7f6fbd5e1b7a90ca00ab3f0e21e08364d3cff7544be01c8e991040f3",
    "source": "source/sitework.forma",
    "source_bytes": 16613,
-   "source_sha256": "e0cfb0c35c2d9578cf30f75fdd31c67c1aaf2120b5cebe3926bfa3a689e8b030",
+   "source_sha256": "83ba654e7a47ab076aefde1f2d8fd968bad6827ee38b17ec177a2ea147edb028",
    "description": "Model \"mixer wagon\", built by source/bake_forma.py"
   },
   {
@@ -2512,7 +2512,7 @@
    "sha256": "ad194a46f3d418e0de1103f293df7a5e04a8f57136524027535f48f5a8836eb1",
    "source": "source/sitework.forma",
    "source_bytes": 16613,
-   "source_sha256": "e0cfb0c35c2d9578cf30f75fdd31c67c1aaf2120b5cebe3926bfa3a689e8b030",
+   "source_sha256": "83ba654e7a47ab076aefde1f2d8fd968bad6827ee38b17ec177a2ea147edb028",
    "description": "Model \"pouring boom\", built by source/bake_forma.py"
   },
   {
@@ -3262,7 +3262,7 @@
    "sha256": "c2c9bf622d711d7d36da7c1a72fbb721b47dac79145e68ba543f6873a81afbc5",
    "source": "source/sitework.forma",
    "source_bytes": 16613,
-   "source_sha256": "e0cfb0c35c2d9578cf30f75fdd31c67c1aaf2120b5cebe3926bfa3a689e8b030",
+   "source_sha256": "83ba654e7a47ab076aefde1f2d8fd968bad6827ee38b17ec177a2ea147edb028",
    "description": "Model \"steam excavator\", built by source/bake_forma.py"
   },
   {
@@ -10257,7 +10257,7 @@
    "sha256": "fca54398885bb0161d439b5b73b853e4209a2e4611143e877aacfcbabf51c05e",
    "source": "source/sitework.forma",
    "source_bytes": 16613,
-   "source_sha256": "e0cfb0c35c2d9578cf30f75fdd31c67c1aaf2120b5cebe3926bfa3a689e8b030",
+   "source_sha256": "83ba654e7a47ab076aefde1f2d8fd968bad6827ee38b17ec177a2ea147edb028",
    "description": "Model \"blasting charge\", built by source/bake_forma.py"
   },
   {
@@ -10851,7 +10851,7 @@
    "sha256": "4612ff941aa7f14039a9b56db4a80baa22fdd463b9723d978f35e2b15a24768b",
    "source": "source/sitework.forma",
    "source_bytes": 16613,
-   "source_sha256": "e0cfb0c35c2d9578cf30f75fdd31c67c1aaf2120b5cebe3926bfa3a689e8b030",
+   "source_sha256": "83ba654e7a47ab076aefde1f2d8fd968bad6827ee38b17ec177a2ea147edb028",
    "description": "Model \"concrete hose\", built by source/bake_forma.py"
   },
   {
@@ -12705,7 +12705,7 @@
    "sha256": "c0f9154459e5f40376c11de03613c40d2b8cb6cc8b36cef96bec08f7cf30881a",
    "source": "source/sitework.forma",
    "source_bytes": 16613,
-   "source_sha256": "e0cfb0c35c2d9578cf30f75fdd31c67c1aaf2120b5cebe3926bfa3a689e8b030",
+   "source_sha256": "83ba654e7a47ab076aefde1f2d8fd968bad6827ee38b17ec177a2ea147edb028",
    "description": "Model \"laser level\", built by source/bake_forma.py"
   },
   {

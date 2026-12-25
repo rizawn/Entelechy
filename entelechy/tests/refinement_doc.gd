@@ -31,7 +31,7 @@ func _drills(log: String) -> void:
 	for kind: String in Drills.TIERS:
 		var m: Array = got.get(kind, ["-", "NOT TESTED", "-"])
 		var info: Dictionary = BuildingDB.INFO[kind]
-		out.append("| %d | %s `%s` | %s | %.0f | %s | %s | %s (%.0f) | %s | %d | %s |" % [Drills.tier(kind), BuildingDB.display_name(kind), kind, Quests.TIERS[Quests.tier_of(kind)]["name"], Drills.rate(kind), m[1], m[0], m[2], Drills.TIERS[kind][4],
+		out.append("| %d | %s `%s` | %s | %.0f | %s | %s | %s (%.0f) | %s | %d | %s |" % [Drills.tier(kind), BuildingDB.display_name(kind), kind, _stage(kind), Drills.rate(kind), m[1], m[0], m[2], Drills.TIERS[kind][4],
 			["surface", "surface, middle", "surface, middle, deep"][Drills.depth(kind) - 1], int(info.get("holds", 0)), "yes" if info.has("unit") else "no"])
 	out.append_array(["", "## Recipes", ""])
 	for kind: String in Drills.TIERS:
@@ -42,6 +42,13 @@ func _drills(log: String) -> void:
 	for kind: String in Drills.TIERS:
 		out.append("- **%s**: %s" % [BuildingDB.display_name(kind), ItemDB.desc(kind)])
 	_write("MINING_DRILLS.md", out)
+
+
+func _stage(kind: String) -> String:
+	for t: Dictionary in Quests.TIERS:
+		if (t["unlocks"] as Array).has(kind):
+			return t["name"]
+	return "from the beginning"
 
 
 func _goods(d: Dictionary) -> String:
