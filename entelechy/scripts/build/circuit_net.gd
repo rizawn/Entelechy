@@ -143,16 +143,22 @@ func refresh(cells: Array) -> void:
 	_stale = true
 
 
+static func kind_type(kind: String) -> int:
+	return TYPES[EraThree.el_of(kind)["type"]]
+
+
 func _add(c: Vector2i, index: int, kind: String, b: Dictionary) -> Part:
 	var p: Part = _was.get([c, index])
 	if p == null or p.kind != kind or not is_same(p.b, b):
 		p = Part.new() # else it goes on where it was: a relay must not drop because somebody builds next door
+		if kind_type(kind) != DC_MOTOR: # nor because a saved world is opened; the way a motor turned is not in this number
+			p.volts = float(b.get("volts", EraThree.el_of(kind).get("v", 0.0) if b.get("in", false) else 0.0)) # boards saved before 0.6.0 do not tell
 	p.cell = c
 	p.index = index
 	p.kind = kind
 	p.b = b
 	p.el = EraThree.el_of(kind)
-	p.type = TYPES[p.el["type"]]
+	p.type = kind_type(kind)
 	p.node = _nodes
 	p.first = _a.size()
 	p.trafo = _t.size() / 7
@@ -366,6 +372,8 @@ func _judge(z: Zone) -> void:
 	for p: Part in z.sources:
 		if p.type in [ALTERNATOR, ALTERNATOR3]:
 			z.ac = true
+			if p.hz == 0.0: # not driven yet, as after loading: its speed tells, or every motor on the line would start from rest
+				p.hz = 50.0 * absf(plant.sim.rpm_of(p.cell)) / float(p.el["rpm"])
 			if p.hz > 5.0 and (z.main == null or float(p.el["w"]) > float(z.main.el["w"])):
 				z.main = p
 		else:

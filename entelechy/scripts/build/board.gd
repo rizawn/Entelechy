@@ -9,7 +9,7 @@ const STRIP: float = 18.6 # row of the strip's posts
 const PARTS_MAX: int = 40
 const WIRES_MAX: int = 120
 ## Setting of a part -> kept in a plan as well?
-const KEPT: Dictionary = {"on": true, "set": true, "in": false, "tripped": false, "charge": false, "hot": false, "sum": false, "wait": false}
+const KEPT: Dictionary = {"on": true, "set": true, "in": false, "tripped": false, "charge": false, "hot": false, "volts": false, "sum": false, "wait": false}
 
 
 static func of(b: Dictionary) -> Dictionary:
@@ -117,7 +117,7 @@ static func read(v: Variant, kind: String) -> Variant:
 			p["set"] = GameSession._int_in(e["set"], 0, 9)
 			if p["set"] == null:
 				return null
-		for prop: Array in [["charge", 1000.0 * float(EraThree.el_of(p["kind"]).get("kj", 0.0))], ["hot", 1.0e6], ["sum", 1.0e15], ["wait", 1000.0]]:
+		for prop: Array in [["charge", 1000.0 * float(EraThree.el_of(p["kind"]).get("kj", 0.0))], ["hot", 1.0e6], ["volts", 20000.0], ["sum", 1.0e15], ["wait", 1000.0]]:
 			if e.has(prop[0]):
 				if not GameSession._number(e[prop[0]], float(prop[1]) * 1.000001) or float(e[prop[0]]) < 0.0:
 					return null

@@ -9,6 +9,7 @@
 - The E8, a computer that runs real instructions: assembler, step by step, registers and memory to look at. Its programs see the game and nothing of the PC.
 - Housings, ten sensors, sensor and motor controller, industrial controller, motor drive, data cable, hub and monitoring station. A program starts and stops a pump by the level in a tank.
 - A fourth assembler, for electronics. The planner counts current, steam, coal and water beside shaft power.
+- Repaired: a contactor or relay that holds itself no longer lets go when a saved world is opened.
 - Saves: format 7. Worlds of all earlier versions are converted and the original file is kept. 0.5.0 cannot open worlds saved by 0.6.0.
 - Put off: operating system and files for the computer, radio, colour and sound of the computer, rails in a plan (blueprint).
 

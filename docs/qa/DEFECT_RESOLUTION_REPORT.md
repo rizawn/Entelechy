@@ -38,7 +38,8 @@ One line for each defect. How to reproduce it, the cause and the files are in [D
 | D-033 | Works with idle motors were called overloaded | Watts on the plates were added up | Counts when the sources give nine tenths of what they can or the voltage breaks down | `test_only_a_real_overload_is_called_one` |
 | D-034 | The meter cut its sentences off | Sentences were drawn as large as readings | Smaller, up to three lines | `test_era4_lab`, `lab_check.gd` |
 | D-035 | Half of the wall of the industrial tank stood in the ground | The model was placed by its middle with the height of its foot | Placed right | `visual_check.gd` |
+| D-037 | What held itself on let go when a saved world was opened | Coils and motors began at 0 V after loading | Volts and frequency are there from the first step | `test_what_holds_itself_still_holds_after_loading` |
 
-**Sum:** 35 found, 34 repaired, 1 open. D-006 to D-009 were repaired in 0.3.6 and 0.3.6.1; found in 0.4.0: eleven, one of them left open; found in 0.5.0: D-016 to D-021, all repaired or, for D-021, avoided. Found in 0.6.0: D-022 to D-033, all repaired; D-027 to D-033 were found while 0.7.0 was drafted. Open: D-010, P3, accepted: goods moved from crate to crate count again for one goal.
+**Sum:** 36 found, 35 repaired, 1 open. D-006 to D-009 were repaired in 0.3.6 and 0.3.6.1; found in 0.4.0: eleven, one of them left open; found in 0.5.0: D-016 to D-021, all repaired or, for D-021, avoided. Found in 0.6.0: D-022 to D-035 and D-037, all repaired; D-027 to D-033 were found while 0.7.0 was drafted, D-037 by the test of the exe. Open: D-010, P3, accepted: goods moved from crate to crate count again for one goal.
 
 No repair raised a supply, removed a need for energy, switched off a collision, skipped a check or hid an item.

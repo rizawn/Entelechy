@@ -40,6 +40,9 @@ a, b, c, d = (world("%s/%d.json" % (sys.argv[1], i)) for i in range(4))
 
 
 def played(name, x, y):
+    if "idle" in sys.argv[2:]:  # said by who starts it, after looking at every machine of the world
+        print("EXE NOT TESTED %s  no machine of this world has material left" % name)
+        return
     more = {k: v - work(x).get(k, 0) for k, v in work(y).items() if v != work(x).get(k, 0)}
     check(name, sum(more.values()) > 0, "%.0f s played, runs more: %s" % (y["play_seconds"] - x["play_seconds"], more))
 

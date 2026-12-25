@@ -29,4 +29,4 @@ The list for players is the entry of 0.6.0 in [CHANGELOG.md](../../CHANGELOG.md)
 
 ## Repaired
 
-D-022 to D-035, see `docs/qa/DEFECT_LEDGER.md`. D-030, D-032 and D-033 were found while 0.7.0 was written: latches made of gate chips forgot what they held as soon as anything was built anywhere, a quiet board burned its lamp without current, and works with idle motors were called overloaded.
+D-022 to D-035 and D-037, see `docs/qa/DEFECT_LEDGER.md`. D-030, D-032 and D-033 were found while 0.7.0 was written: latches made of gate chips forgot what they held as soon as anything was built anywhere, a quiet board burned its lamp without current, and works with idle motors were called overloaded.

@@ -29,7 +29,7 @@ Words used below: *tested* means by script. *Seen* means a picture was looked at
 | 19 | Survival play | 74 of 74 steps, going on from the world 0.5.0 was finished with, seed 42. `V060_SURVIVAL_ACCEPTANCE.md` |
 | 20 | Exported exe | EXE_ROW |
 | 21 | Performance | On an Intel Iris Xe, Laptop: 55 frames a second with 21 machines, 29 with 630. High is not playable there. `V060_PERFORMANCE_REPORT.md` |
-| 22 | Defects | 35 found up to now, 34 closed, 1 open and accepted (D-010). In this version D-022 to D-035 |
+| 22 | Defects | 36 found up to now, 35 closed, 1 open and accepted (D-010). In this version D-022 to D-035 and D-037; D-036 belongs to 0.7.0 |
 | 23 | Player's book | Source in `docs/gitbook`, 768 pages, 15 219 links, none broken. **Not published** |
 | 24 | Pictures | 12 in `docs/releases/v0.6.0`, each looked at. `V060_VISUAL_VALIDATION.md` |
 | 25 | Put off | Files, colour and sound of the computer, radio, rails in a plan. `V060_KNOWN_ISSUES.md` |

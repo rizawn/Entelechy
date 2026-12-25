@@ -64,7 +64,7 @@ The cause was found each time before a phase was played again. The logs of the f
 | Phase 7, third (`p7.txt`), after the stage was done | the line of resistors had no current | script: sensor cable was to be made at an assembler that was cut off from the current at that moment. Played again as part of phase 8 |
 | Phase 8, first (`p8.txt`) | a plan could not be built, no controller was made | script: its yard of crates grew over a machine at work and took its load along; it looked for goods in the machine that arms had already taken to the crates |
 
-Phases 1 to 4 were played before D-026 to D-033 were repaired, phases 5 to 9 after D-026, phases 8 and 9 with everything but D-033, which changes one word on the screen. The later repairs are covered by tests of their own and by the full run of all suites.
+Phases 1 to 4 were played before D-026 to D-033 were repaired, phases 5 to 9 after D-026, phases 8 and 9 with everything but D-033, which changes one word on the screen. D-037, about the first tenth of a second after loading, was repaired after the play. The later repairs are covered by tests of their own and by the full run of all suites.
 
 ## What this does not show
 
