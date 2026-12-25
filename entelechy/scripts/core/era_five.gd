@@ -72,7 +72,7 @@ const STUFFS: Dictionary = {
 }
 
 ## The phase that brings the blueprints of a stage of the book.
-const STAGE_OF: Dictionary = {0: 37, 2: 38, 4: 40, 5: 41, 6: 42}
+const STAGE_OF: Dictionary = {0: 37, 2: 38, 4: 40, 5: 41, 6: 42, 7: 42}
 
 const STAGES: Array[Dictionary] = [
 	{"name": "Materials engineering", "unlocks": ["polymer_processor", "resin_reactor", "curing_chamber", "fibre_loom", "foil_mill", "composite_press", "solder_station",

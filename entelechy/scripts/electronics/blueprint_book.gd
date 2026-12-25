@@ -9,7 +9,7 @@ extends RefCounted
 ##   caps    [[question, setting, most it may be then], ...]
 ##   tests   [[name, "table" or "steps", text, volts of the supply], ...];  "?make=0 " before a name: only then
 
-const TIERS: PackedStringArray = ["", "Fundamental logic", "Combinational logic", "Sequential logic", "Electronic interfaces", "Industrial control", "Factory intelligence"]
+const TIERS: PackedStringArray = ["", "Fundamental logic", "Combinational logic", "Sequential logic", "Electronic interfaces", "Industrial control", "Factory intelligence", "Advanced logic", "Time and order", "Machines and utilities", "Works and railway"]
 
 
 static func all() -> Dictionary:
@@ -21,7 +21,8 @@ static var _all: Dictionary = {}
 
 static func _lists() -> Dictionary:
 	if _all.is_empty():
-		_all = BlueprintsLogic.ALL.merged(BlueprintsControl.ALL)
+		for book: Dictionary in [BlueprintsLogic.ALL, BlueprintsControl.ALL, BlueprintsArithmetic.ALL, BlueprintsTiming.ALL, BlueprintsUtilities.ALL, BlueprintsWorks.ALL]:
+			_all.merge(book)
 	return _all
 
 
