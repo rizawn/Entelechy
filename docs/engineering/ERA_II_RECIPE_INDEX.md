@@ -1,6 +1,6 @@
 # Era II: recipes
 
-Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit by hand. 288 entries.
+Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit by hand. 282 entries.
 
 | Id | Stage | Where | In | Out | Work |
 |---|---|---|---|---|---|
@@ -54,7 +54,6 @@ Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit 
 | `steel_axe` | 16 | Workbench | 2 steel plate, 1 wooden rod | 1 steel axe | - |
 | `construction_pickaxe` | 16 | Workbench | 2 steel rod, 1 steel plate, 1 wooden rod | 1 construction pickaxe | - |
 | `carpenter_saw` | 16 | Workbench | 1 steel plate, 1 timber, 2 rivets | 1 carpenter's saw | - |
-| `saw_planks` | 1 | Workbench | 1 wood | 2 planks | - |
 | `iron_nails` | 14 | Workbench | 1 iron rod | 8 iron nails | - |
 | `formwork_panel` | 15 | Workbench | 2 planks, 2 iron nails | 2 formwork panel | - |
 | `formwork_corner` | 15 | Workbench | 1 timber, 2 iron nails | 2 formwork corner | - |
@@ -218,11 +217,6 @@ Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit 
 | `assemble_pulley` | 19 | Industrial assembler | 1 machined gear, 1 steel rod, 2 reinforced rubber | 1 steel pulley | 40.0 N·m, 12 turns |
 | `assemble_rotor` | 19 | Industrial assembler | 2 heavy coil, 1 steel rod, 1 industrial bearing | 1 industrial rotor | 45.0 N·m, 16 turns |
 | `assemble_panel` | 19 | Industrial assembler | 2 planks, 2 iron nails | 3 formwork panel | 30.0 N·m, 4 turns |
-| `drill_limestone` | 7 | Rock drill | the patch | 2 limestone | 13.0 N·m, 48 turns |
-| `drill_gravel` | 7 | Rock drill | the patch | 2 gravel | 7.0 N·m, 32 turns |
-| `drill_tin` | 7 | Rock drill | the patch | 2 tin ore | 14.0 N·m, 56 turns |
-| `drill_silica` | 7 | Rock drill | the patch | 2 silica sand | 6.0 N·m, 32 turns |
-| `drill_fireclay` | 7 | Rock drill | the patch | 2 fireclay | 8.0 N·m, 32 turns |
 | `clinker` | 14 | Industrial kiln | 4 raw cement mix | 3 clinker | 120 kJ |
 | `kiln_brick` | 14 | Industrial kiln | 6 clay | 6 fired brick | 100 kJ |
 | `kiln_refractory` | 14 | Industrial kiln | 4 fireclay, 1 silica sand | 6 refractory brick | 120 kJ |

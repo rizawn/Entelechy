@@ -19,10 +19,10 @@ Turning half of a big dynamo or motor.
 
 ## Main uses
 
-- Goes into: [Industrial dynamo](../power/industrial_dynamo.md), [Industrial motor](../power/industrial_motor.md)
+- Goes into: [Industrial dynamo](../power/industrial_dynamo.md), [Industrial motor](../power/industrial_motor.md), [Direct current generator](../electrical/dc_generator.md), [Single-phase alternator](../electrical/alternator.md), [Three-phase alternator](../electrical/three_phase_alternator.md), [Turbo alternator](../electrical/turbo_alternator.md), [Direct current motor](../electrical/dc_motor.md), [Heavy direct current motor](../electrical/heavy_dc_motor.md)
 
 ## Related
 
-[Heavy coil](../materials/heavy_coil.md), [Steel rod](../materials/steel_rod.md), [Industrial bearing](../materials/industrial_bearing.md), [Industrial dynamo](../power/industrial_dynamo.md), [Industrial motor](../power/industrial_motor.md)
+[Heavy coil](../materials/heavy_coil.md), [Steel rod](../materials/steel_rod.md), [Industrial bearing](../materials/industrial_bearing.md), [Industrial dynamo](../power/industrial_dynamo.md), [Industrial motor](../power/industrial_motor.md), [Direct current generator](../electrical/dc_generator.md), [Single-phase alternator](../electrical/alternator.md), [Three-phase alternator](../electrical/three_phase_alternator.md), [Turbo alternator](../electrical/turbo_alternator.md), [Direct current motor](../electrical/dc_motor.md) and 1 more
 
 [All materials and parts](README.md)

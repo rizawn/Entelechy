@@ -44,7 +44,7 @@ func check(name_: String, ok: bool, detail: Variant = "") -> bool:
 	super(name_, ok, detail)
 	if failed >= 4: # what follows only repeats the first failure
 		print("CAREER STOP after 4 failures\nBAG ", s.inventory.to_dict())
-		OS.kill(OS.get_process_id())
+		quit(1) # not OS.kill: on Windows that ends with exit code 0
 	return ok
 
 
@@ -232,6 +232,8 @@ func pour(cell: Vector2i, buckets: int) -> void:
 		await go(w.build.model_position(cell))
 		give(cell, "filled_bucket")
 		await machines(5.0) # a funnel holds ten litres and lets them run on
+		if have("half_bucket") == 0: # full, or it took all at once
+			continue
 		give(cell, "half_bucket")
 		await machines(5.0)
 
@@ -309,11 +311,29 @@ func everything() -> Dictionary:
 		for k: String in b.keys():
 			if (b[k] is Dictionary or b[k] is Array) and b[k].is_empty():
 				b.erase(k) # an empty crate is saved without a list
+		b.erase("took") # what it draws at this moment: a reading, not kept
+		b.erase("lit") # the lamps of a panel follow their wires a tenth of a second after loading
+		for k: String in ["rel", "route"]: # no contact closed, no way chosen: a save leaves that out
+			if int(b.get(k, 0)) == 0:
+				b.erase(k)
+		if b.has("board"):
+			b["board"] = Board.copy(b["board"]) # without the readings of its meters
 		for l: Dictionary in b.get("links", []):
 			for reading: String in ["flow", "amps"]: # for the inspector only, not kept
 				l.erase(reading)
-		all[str(c)] = JSON.stringify(b, "", true)
+		all[str(c)] = JSON.stringify(_rounded(b), "", true)
 	return all
+
+
+func _rounded(x: Variant) -> Variant:
+	if x is float:
+		return snappedf(x, 0.0001)
+	if x is Array:
+		return x.map(_rounded)
+	if x is Dictionary:
+		for k: Variant in x:
+			x[k] = _rounded(x[k])
+	return x
 
 
 ## Bench, crank and the machines on the crank's line, from the loaded world.

@@ -1,6 +1,6 @@
 # Era II: the Industrial Revolution
 
-**Status: available**, except the railway, which is **deferred**. Stages 14 to 21.
+**Status: available**, stages 14 to 21. The railway came later, with [Era III](4-electrical-revolution.md).
 
 | Stage | Subject | Read |
 |---|---|---|

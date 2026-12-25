@@ -21,6 +21,16 @@ static func has_inputs(e: Dictionary) -> bool:
 	return true
 
 
+## Pieces a movers may bring before they wait: more when one run takes many.
+static func feed_limit(e: Dictionary, id: String) -> int:
+	return clampi(int(recipe_of(e)["in"].get(id, 0)) * 2, BuildingDB.FEED_MAX, most(e, id))
+
+
+## The largest pile of one thing inside a machine.
+static func most(e: Dictionary, id: String) -> int:
+	return maxi(BUFFER_MAX, int(recipe_of(e)["in"].get(id, 0)))
+
+
 static func has_room(e: Dictionary) -> bool:
 	var out: Dictionary = recipe_of(e)["out"]
 	for id: String in out:
@@ -30,12 +40,20 @@ static func has_room(e: Dictionary) -> bool:
 
 
 static func can_work(e: Dictionary) -> bool:
-	return not e.get("spent", false) and has_inputs(e) and has_room(e) and has_water(e)
+	return not e.get("spent", false) and int(e.get("left", 1)) > 0 and not recipe_of(e).has("lost") and not (e.get("host", {}) as Dictionary).get("halt", false) and not (e.get("host", {}) as Dictionary).get("loose", false) and has_inputs(e) and has_room(e) and has_water(e)
 
 
 ## Litres one run takes out of the machine's own tank are there.
 static func has_water(e: Dictionary) -> bool:
 	return float(recipe_of(e).get("litres", 0.0)) <= float((e.get("host", {}) as Dictionary).get("water", 0.0))
+
+
+## Takes the water of one run out of the machine's tank.
+static func drink(session: GameSession, e: Dictionary) -> void:
+	var litres: float = recipe_of(e).get("litres", 0.0)
+	if litres > 0.0:
+		e["host"]["water"] = maxf(0.0, float(e["host"]["water"]) - litres)
+		session.ledger["used"] = float(session.ledger.get("used", 0.0)) + litres
 
 
 ## Advances one machine by native ticks. `dig` takes one hit out of the patch below a drill. Returns how many runs it finished.
@@ -54,10 +72,7 @@ static func step(session: GameSession, e: Dictionary, rpm: float, ticks: int, di
 		e["done"] = int(e["done"]) - RecipeDB.work(e["recipe"])
 		runs += 1
 		finish(e)
-		var litres: float = recipe_of(e).get("litres", 0.0)
-		if litres > 0.0:
-			e["host"]["water"] = maxf(0.0, float(e["host"]["water"]) - litres)
-			session.ledger["used"] = float(session.ledger.get("used", 0.0)) + litres
+		drink(session, e)
 	return runs
 
 
@@ -68,6 +83,9 @@ static func finish(e: Dictionary) -> void:
 		_change(e["in"], id, -int(r["in"][id]))
 	for id: String in r["out"]:
 		_change(e["out"], id, int(r["out"][id]))
+		e["sum"] = int(e.get("sum", 0)) + int(r["out"][id]) # for whoever counts along, see ElGadgets
+	if e.has("left"):
+		e["left"] = int(e["left"]) - 1
 
 
 static func _change(box: Dictionary, id: String, by: int) -> void:
@@ -80,8 +98,8 @@ static func takes(e: Dictionary, id: String) -> bool:
 	return (recipe_of(e)["in"] as Dictionary).has(id)
 
 
-static func put(e: Dictionary, id: String, amount: int, limit: int = BUFFER_MAX) -> int:
-	var n: int = mini(amount, limit - int(e["in"].get(id, 0))) if takes(e, id) else 0
+static func put(e: Dictionary, id: String, amount: int, limit: int = 0) -> int:
+	var n: int = mini(amount, (limit if limit > 0 else most(e, id)) - int(e["in"].get(id, 0))) if takes(e, id) else 0
 	if n > 0:
 		_change(e["in"], id, n)
 	return maxi(n, 0)
@@ -136,6 +154,14 @@ static func set_recipe(session: GameSession, cell: Vector2i, id: String) -> Dict
 
 ## Why a machine with enough power does not work, "" when it could.
 static func problem(e: Dictionary) -> String:
+	if (e.get("host", {}) as Dictionary).get("loose", false):
+		return "NOT CLAMPED: the clamp beside it is open"
+	if (e.get("host", {}) as Dictionary).get("halt", false):
+		return "HELD: a machine interface keeps it still. Its key can set it to work by hand."
+	if recipe_of(e).has("lost"):
+		return "DESIGN MISSING: nobody knows how to make this board. Read in the file of its design."
+	if int(e.get("left", 1)) <= 0:
+		return "NO ORDER: open it and tell it which board and how many"
 	if e.get("spent", false):
 		return "USED UP: this patch has nothing left. Move the drill to another one."
 	if not has_room(e):

@@ -26,7 +26,7 @@ Heads and threads bolts, nuts, rivets and nails.
 | Output ports | goods at the front |
 | Energy | shaft: every recipe below says its torque; friction 1.0 N·m on top |
 | Buffer | 20 pieces of each material from belts and arms |
-| Replaced in place by | none |
+| Replaced in place by | [Electric fastener machine](../manufacturing/electric_fastener_machine.md) |
 | Automation | belts dock to it by themselves, arms reach it |
 
 ### Recipes
@@ -37,6 +37,7 @@ Heads and threads bolts, nuts, rivets and nails.
 - 1 [Steel rod](../materials/steel_rod.md) → 12 [Rivets](../materials/rivet.md) (18.0 N·m, 15.0 runs a minute at 60 rpm)
 - 1 [Iron rod](../materials/iron_rod.md) → 12 [Iron nails](../materials/iron_nails.md) (14.0 N·m, 15.0 runs a minute at 60 rpm)
 - 1 [Steel rod](../materials/steel_rod.md) → 4 [Anchor bolt](../materials/anchor_bolt.md) (20.0 N·m, 15.0 runs a minute at 60 rpm)
+- 2 [Steel wire](../materials/steel_wire.md) → 6 [Spring](../materials/steel_spring.md) (12.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 
@@ -51,10 +52,10 @@ Heads and threads bolts, nuts, rivets and nails.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric fastener machine](../manufacturing/electric_fastener_machine.md)
 
 ## Related
 
-[Steel machine frame](../materials/steel_frame.md), [Machined gear](../materials/steel_gear.md), [Cutting tool](../materials/cutting_tool.md), [Industrial bearing](../materials/industrial_bearing.md)
+[Steel machine frame](../materials/steel_frame.md), [Machined gear](../materials/steel_gear.md), [Cutting tool](../materials/cutting_tool.md), [Industrial bearing](../materials/industrial_bearing.md), [Electric fastener machine](../manufacturing/electric_fastener_machine.md)
 
 [All manufacturing](README.md)

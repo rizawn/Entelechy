@@ -1,0 +1,251 @@
+﻿ID,Target version,Family category,Name,Inputs / parameters,Outputs / result,Required capability / purpose,Minimum acceptance,Status
+BP-001,0.7.0,Core electronics,NAND Foundation,"A,B",Y,"Transistor-based NAND, supply, load","00,01,10 high;11 low",PLANNED — verify actual repository
+BP-002,0.7.0,Core electronics,Logic Inverter,A,Y,NAND tied inputs,Both inputs invert,PLANNED — verify actual repository
+BP-003,0.7.0,Core electronics,AND Logic Module,"A,B",Y,NAND and inverter,All four combinations,PLANNED — verify actual repository
+BP-004,0.7.0,Core electronics,OR Logic Module,"A,B",Y,NAND inverted inputs,All four combinations,PLANNED — verify actual repository
+BP-005,0.7.0,Core electronics,XOR Logic Module,"A,B",Y,Four NAND network,All four combinations,PLANNED — verify actual repository
+BP-006,0.7.0,Core electronics,Half Adder,"A,B","SUM,CARRY",XOR and AND,Four arithmetic cases,PLANNED — verify actual repository
+BP-007,0.7.0,Core electronics,Full Adder,"A,B,CIN","SUM,COUT",Two half adders and OR,Eight arithmetic cases,PLANNED — verify actual repository
+BP-008,0.7.0,Core electronics,4-bit Comparator,"A[4],B[4]","GT,EQ,LT",Logic gates,"256 pairs, exclusive outputs",PLANNED — verify actual repository
+BP-009,0.7.0,Core electronics,Multiplexer,"A,B,SEL",Y,2:1 selection,Eight combinations,PLANNED — verify actual repository
+BP-010,0.7.0,Core electronics,Binary Decoder,"ADDR[2],ENABLE",Y[4],2:4 selection,One-hot when enabled,PLANNED — verify actual repository
+BP-011,0.7.0,Core electronics,SR Latch,"SET,RESET","Q,QBAR",Feedback state,Set hold reset forbidden state,PLANNED — verify actual repository
+BP-012,0.7.0,Core electronics,D Flip-Flop,"D,CLK,RESET",Q,Clocked logic,"Edge only, reset, power loss",PLANNED — verify actual repository
+BP-013,0.7.0,Core electronics,4-bit Register,"DATA,CLK,EN,RESET",Q[4],Flip-flops,"All values, hold and reset",PLANNED — verify actual repository
+BP-014,0.7.0,Core electronics,Binary Counter,"EVENT,EN,RESET","COUNT,OVERFLOW",Clocked register,"Count, overflow, disabled",PLANNED — verify actual repository
+BP-015,0.7.0,Core electronics,Clock Divider,"CLK,EN,RESET",TICK,Counter,"Correct divide, no clock",PLANNED — verify actual repository
+BP-016,0.7.0,Core electronics,Input Signal Conditioner,RAW,"CLEAN,VALID",Debounce or Schmitt model,Noise rejection and invalid supply,PLANNED — verify actual repository
+BP-017,0.7.0,Core electronics,Regulated Power Supply,POWER_IN,POWER_OUT,Actual rectification/regulation,"Rated load, loss, dropout",PLANNED — verify actual repository
+BP-018,0.7.0,Core electronics,Threshold & Hysteresis,"MEASUREMENT,EN","CONTROL,VALID",Comparator and state,Rising/falling thresholds,PLANNED — verify actual repository
+BP-019,0.7.0,Core electronics,Sensor ADC Interface,"ANALOG,REF","DATA,VALID",ADC,"Range, samples, invalid input",PLANNED — verify actual repository
+BP-020,0.7.0,Core electronics,Relay Driver,"CONTROL,SUPPLY",COIL_DRIVE,Transistor driver,Coil load and power loss,PLANNED — verify actual repository
+BP-021,0.7.0,Core electronics,Motor Direction Controller,"FWD,REV,STOP","DRIVE_F,DRIVE_R","Interlock, reversible motor",Never both outputs,PLANNED — verify actual repository
+BP-022,0.7.0,Core electronics,PWM Motor Controller,"SPEED,EN",DRIVE,Supported averaged PWM,"Zero, full, overload",PLANNED — verify actual repository
+BP-023,0.7.0,Core electronics,Electrical Protection Monitor,"V,I,RESET","TRIP,WARN",Meter and trip request,"Fault, reset, persistent fault",PLANNED — verify actual repository
+BP-024,0.7.0,Core electronics,Automatic Water Controller,"LEVEL,SOURCE,AUTO,STOP",PUMP_REQ,"Hysteresis, sensor, relay","Fill, stop, dry source",PLANNED — verify actual repository
+BP-025,0.7.0,Core electronics,Reservoir Transfer Controller,"SRC_LEVEL,DST_LEVEL,EN",TRANSFER_REQ,"Pump, tank sensors",Empty/full and conservation,PLANNED — verify actual repository
+BP-026,0.7.0,Core electronics,Boiler Supervisor,"LEVEL,TEMP,PRESS,FUEL","FEED_REQ,TRIP",Actual boiler sensors and actuators,Independent protection always active,PLANNED — verify actual repository
+BP-027,0.7.0,Core electronics,Cooling System Controller,"TEMP,LEVEL,EN","PUMP,FAN",Cooling loop,Heat response and low coolant,PLANNED — verify actual repository
+BP-028,0.7.0,Core electronics,Conveyor Jam Detector,"PRESENT,MOTION,EN","JAM,STOP_REQ",Progress sensor and timer,Normal delay vs jam,PLANNED — verify actual repository
+BP-029,0.7.0,Core electronics,Industrial Item Sorter,"ITEM_ID,READY,EN","ROUTE,TRANSFER",Actual item sensor and routing,Blocked and mixed items conserved,PLANNED — verify actual repository
+BP-030,0.7.0,Core electronics,Production Batch Controller,"EVENT,QTY,START,STOP","ENABLE,DONE,COUNT",Actual production events,Multi-output batches and reload,PLANNED — verify actual repository
+BP-031,0.7.5,Advanced electronic control,8-bit Arithmetic Logic Unit,"A[8],B[8],OP","RESULT,FLAGS","Adder, selector, bit logic",Arithmetic/logic and flag boundary cases,PLANNED — verify actual repository
+BP-032,0.7.5,Advanced electronic control,Binary Subtractor,"A,B,BIN","DIFF,BORROW",Arithmetic logic,All one-bit cases and multi-bit borrow,PLANNED — verify actual repository
+BP-033,0.7.5,Advanced electronic control,Priority Encoder,"REQUEST[4],EN","ADDR,VALID",Priority selection,Multiple requests and none,PLANNED — verify actual repository
+BP-034,0.7.5,Advanced electronic control,Digital Magnitude Comparator,"A,B,MODE","GT,EQ,LT",Signed/unsigned comparison rather than BP-008 width variant,Sign boundary and equal cases,PLANNED — verify actual repository
+BP-035,0.7.5,Advanced electronic control,Programmable Logic Array,"INPUTS,CONFIG",OUTPUTS,Bounded configurable AND/OR plane,"Two different functions, invalid configuration",PLANNED — verify actual repository
+BP-036,0.7.5,Advanced electronic control,Shift Register Controller,"SERIAL,CLK,MODE","PARALLEL,SERIAL_OUT",Clocked storage,Shift/load and reset,PLANNED — verify actual repository
+BP-037,0.7.5,Advanced electronic control,Address Decoder,"ADDRESS,EN",CHIP_SELECT,Address range decode distinct from simple BP-010,Overlap rejection and unmapped address,PLANNED — verify actual repository
+BP-038,0.7.5,Advanced electronic control,RAM Interface,"ADDR,DATA,WE,CLK","READ,READY",Actual RAM and bus arbitration,"Read/write, invalid address, contention",PLANNED — verify actual repository
+BP-039,0.7.5,Advanced electronic control,ROM Interface,"ADDR,EN","DATA,VALID",Actual ROM,"Read, out of range, no writes",PLANNED — verify actual repository
+BP-040,0.7.5,Advanced electronic control,Instruction Decoder,OPCODE,"CONTROL,VALID",Actual Era IV ISA,Every legal opcode and illegal instruction,PLANNED — verify actual repository
+BP-041,0.7.5,Advanced electronic control,Programmable Timer,"START,RESET,SETPOINT","DONE,ELAPSED",Bounded timer,"Cancel, retrigger, power loss",PLANNED — verify actual repository
+BP-042,0.7.5,Advanced electronic control,Pulse Generator,"TRIGGER,WIDTH",PULSE,Edge detector and timer,"Single trigger, duration, retrigger policy",PLANNED — verify actual repository
+BP-043,0.7.5,Advanced electronic control,Industrial Sequence Controller,"START,STEP_DONE,STOP","STEP,ENABLE",Finite-state sequence,"Transition, timeout, stop",PLANNED — verify actual repository
+BP-044,0.7.5,Advanced electronic control,Multi-stage Machine Controller,"READY,COMPLETE,FAULT",MACHINE_REQ,Sequence and machine ports,"Ordered stages, missing material",PLANNED — verify actual repository
+BP-045,0.7.5,Advanced electronic control,Machine Operation Scheduler,"TIME,REQUEST,READY",RUN_REQ,Bounded simulation clock,"Due task, missed task, pause",PLANNED — verify actual repository
+BP-046,0.7.5,Advanced electronic control,Priority Control Module,"REQUESTS,PRIORITY,READY",GRANT,Arbitration,Tie and blocked device,PLANNED — verify actual repository
+BP-047,0.7.5,Advanced electronic control,Multi-motor Interlock,"REQUESTS,FEEDBACK,STOP",ENABLES,Mutual exclusion and actual feedback,"Conflicting requests, fault",PLANNED — verify actual repository
+BP-048,0.7.5,Advanced electronic control,Conveyor Speed Synchronizer,"SPEED_A,SPEED_B,TARGET",DRIVE_REQ,Compatible variable speed drive,Speed mismatch and stall,PLANNED — verify actual repository
+BP-049,0.7.5,Advanced electronic control,Motor Stall Detector,"SPEED,TORQUE,RUN","FAULT,TRIP",Motor sensors and timeout,"Startup grace, stall, recovery",PLANNED — verify actual repository
+BP-050,0.7.5,Advanced electronic control,Automatic Motor Starter,"START,STOP,READY",CONTACTOR_REQ,Self-hold and protection feedback,"Stop, overload, reset",PLANNED — verify actual repository
+BP-051,0.7.5,Advanced electronic control,Multi-reservoir Controller,"LEVELS,AVAIL,DEMAND",PUMP_SELECTION,"Multiple tanks, resource-aware arbitration","Three tanks, no water creation",PLANNED — verify actual repository
+BP-052,0.7.5,Advanced electronic control,Automatic Valve Controller,"FLOW_REQ,LEVEL,VALID",VALVE_REQ,Actuated valve,"Closed/open feedback, power loss",PLANNED — verify actual repository
+BP-053,0.7.5,Advanced electronic control,Fluid Flow Monitor,"FLOW,EXPECTED,EN","WARN,VALID",Real flow sensor,"Zero flow, normal flow, disconnected",PLANNED — verify actual repository
+BP-054,0.7.5,Advanced electronic control,Cooling Network Controller,"TEMPS,FLOWS,DEMAND",PUMP_FAN_REQ,Several independent cooling branches,Priority and low coolant,PLANNED — verify actual repository
+BP-055,0.7.5,Advanced electronic control,Condenser Management System,"STEAM,COOLANT,TEMP","COOLING_REQ,RETURN_REQ",Condenser ports and actual return,"Lost cooling, blocked return",PLANNED — verify actual repository
+BP-056,0.7.5,Advanced electronic control,Boiler Feedwater Controller,"LEVEL,FLOW,READY",FEED_REQ,Boiler feedwater actuator,"Low/full, trip, no source",PLANNED — verify actual repository
+BP-057,0.7.5,Advanced electronic control,Fuel Feed Controller,"FUEL_LEVEL,DEMAND,READY",FEED_REQ,Actual fuel inserter/feeder,"No fuel, blocked feed, independent trip",PLANNED — verify actual repository
+BP-058,0.7.5,Advanced electronic control,Generator Demand Controller,"LOAD,GEN_READY",GOVERNOR_REQ,Supported generator setpoint,Load change and source limit,PLANNED — verify actual repository
+BP-059,0.7.5,Advanced electronic control,Battery Charging Supervisor,"SOC,V,I,TEMP_VALID",CHARGE_REQ,Compatible charger,"Full, empty, incompatible source",PLANNED — verify actual repository
+BP-060,0.7.5,Advanced electronic control,Automatic Load Shedding,"AVAILABLE,LOADS,PRIORITIES",DISCONNECT_REQ,Rated contactors,"Overload, staged restoration",PLANNED — verify actual repository
+BP-061,0.7.5,Advanced electronic control,Backup Power Controller,"MAINS_OK,BACKUP_OK",SOURCE_SELECT,Compatible transfer switch,No unintended source paralleling,PLANNED — verify actual repository
+BP-062,0.7.5,Advanced electronic control,Industrial Energy Monitor,"POWER,TIME","ENERGY,ALARM",Actual power integration,"Known energy case, counter rollover",PLANNED — verify actual repository
+BP-063,0.7.5,Advanced electronic control,Smart Storage Controller,"STOCK,CAPACITY,DEMAND","FILL_REQ,RELEASE_REQ",Actual storage interface,"Full, empty, conflicting request",PLANNED — verify actual repository
+BP-064,0.7.5,Advanced electronic control,Automatic Material Request,"STOCK,TARGET,IN_TRANSIT",REQUEST_QTY,Inventory and outstanding orders,No duplicate requests,PLANNED — verify actual repository
+BP-065,0.7.5,Advanced electronic control,Multi-line Production Controller,"DEMAND,READY,FAULT",LINE_ENABLE,Several independent lines,Capacity and blocked output,PLANNED — verify actual repository
+BP-066,0.7.5,Advanced electronic control,Production Queue Manager,"ORDERS,ACK,AVAILABLE",NEXT_JOB,Bounded queue,"Cancel, duplicate ack, reload",PLANNED — verify actual repository
+BP-067,0.7.5,Advanced electronic control,Railway Occupancy Detector,"TRACK_OCCUPANCY,VALID",OCCUPIED,Actual train/track interface,"Occupied, clear, missing sensor",PLANNED — verify actual repository
+BP-068,0.7.5,Advanced electronic control,Railway Signal Controller,"OCCUPANCY,ROUTE,VALID",SIGNAL_REQ,Actual railway interlock,"Conflicting route, fail restrictive",PLANNED — verify actual repository
+BP-069,0.7.5,Advanced electronic control,Cargo Loading Controller,"WAGON_PRESENT,STOCK,CAPACITY","LOAD_REQ,DONE",Actual cargo transfer,"Full wagon, departure, conservation",PLANNED — verify actual repository
+BP-070,0.7.5,Advanced electronic control,Factory Monitoring Hub,"SENSOR_CHANNELS,VALIDITY","STATUS,ALARM",Local monitoring interfaces,"Stale input, invalid channel, bounded history",PLANNED — verify actual repository
+BP-071,0.8.0,PLC and robotics,PLC Digital Input Rack,"FIELD_SIGNALS,SUPPLY",INPUT_IMAGE,PLC backplane and compatible DI,"Sample snapshot, missing supply",PLANNED — verify actual repository
+BP-072,0.8.0,PLC and robotics,PLC Digital Output Rack,"OUTPUT_IMAGE,ENABLE",FIELD_REQUESTS,"PLC DO, output ratings",Safe outputs on fault,PLANNED — verify actual repository
+BP-073,0.8.0,PLC and robotics,PLC Analog Input Rack,ANALOG_CHANNELS,"VALUES,VALID","ADC, input modules",Range and invalid channels,PLANNED — verify actual repository
+BP-074,0.8.0,PLC and robotics,PLC Analog Output Rack,"SETPOINTS,ENABLE",ANALOG_REQUESTS,DAC and driver,Clamp and disconnected output,PLANNED — verify actual repository
+BP-075,0.8.0,PLC and robotics,PLC Start-Stop Station,"START,STOP,FEEDBACK",RUN_REQ,"Ladder contacts, coil","Seal-in, stop priority",PLANNED — verify actual repository
+BP-076,0.8.0,PLC and robotics,PLC Timer Sequencer,"START,STAGE_READY",STEP_OUTPUTS,TON/TOF and sequence,"Correct interval, timeout",PLANNED — verify actual repository
+BP-077,0.8.0,PLC and robotics,PLC High-speed Event Counter,"EVENTS,RESET",COUNT,Latched events and counter module,"Multiple events per scan, overflow",PLANNED — verify actual repository
+BP-078,0.8.0,PLC and robotics,PLC Analog Limit Alarm,"VALUE,VALID,ACK",ALARM,Analog channel and hysteresis,"High/low, invalid reading",PLANNED — verify actual repository
+BP-079,0.8.0,PLC and robotics,PLC Fault Latch and Reset,"FAULT,RESET,READY",INHIBIT,Retentive state,Reset blocked while fault persists,PLANNED — verify actual repository
+BP-080,0.8.0,PLC and robotics,PLC Manual-Auto Selector,"MODE,MANUAL,AUTO,STOP",REQUEST,Explicit authority,"Mode transition, stop priority",PLANNED — verify actual repository
+BP-081,0.8.0,PLC and robotics,PLC Recipe Selector,"PRODUCT,AVAILABLE,READY",RECIPE_REQ,Validated recipe interface,Locked recipe rejected,PLANNED — verify actual repository
+BP-082,0.8.0,PLC and robotics,PLC Machine Handshake,"REQUEST,READY,DONE","START,ACK",Transactional job IDs,Duplicate ack and timeout,PLANNED — verify actual repository
+BP-083,0.8.0,PLC and robotics,PLC Conveyor Zone Control,"ZONE_OCCUPIED,NEXT_READY",ZONE_ENABLE,Zoned conveyor,No accumulation overflow,PLANNED — verify actual repository
+BP-084,0.8.0,PLC and robotics,PLC Conveyor Merge Arbiter,"LANE_REQUESTS,READY",GRANT,Merge capacity and fairness,"Blocked lane, no starvation",PLANNED — verify actual repository
+BP-085,0.8.0,PLC and robotics,PLC Indexed Worktable,"INDEX_REQ,POSITION,LOCKED","MOVE,LOCK",Supported rotary table,No work while moving,PLANNED — verify actual repository
+BP-086,0.8.0,PLC and robotics,PLC Two-stage Assembly Cell,"PART_READY,STAGE_DONE",STAGE_REQ,Assembly transactions,Order and missing parts,PLANNED — verify actual repository
+BP-087,0.8.0,PLC and robotics,PLC Multi-product Changeover,"ORDER,LINE_CLEAR",CHANGE_REQ,Recipe settings and purge policy,No mixed job output,PLANNED — verify actual repository
+BP-088,0.8.0,PLC and robotics,PLC Quality Reject Station,"INSPECTION,ROUTE_READY",REJECT_REQ,Actual inspection result and diverter,Reject path full,PLANNED — verify actual repository
+BP-089,0.8.0,PLC and robotics,PLC Maintenance Counter,"CYCLES,RESET",SERVICE_ALERT,Real machine events,"Threshold, persistence",PLANNED — verify actual repository
+BP-090,0.8.0,PLC and robotics,PLC Water Plant,"LEVEL,FLOW,VALVE_STATUS",PUMP_VALVE_REQ,Multiple valves and pumps,Dry source and blocked flow,PLANNED — verify actual repository
+BP-091,0.8.0,PLC and robotics,PLC Boiler Start Sequence,"LEVEL,TEMP,READY",FEED_START_REQ,Boiler support interfaces,Independent protection maintained,PLANNED — verify actual repository
+BP-092,0.8.0,PLC and robotics,PLC Cooling Duty Rotation,"TEMP,PUMP_STATUS",DUTY_SELECT,Two compatible pumps,"Swap, failed pump, no phantom flow",PLANNED — verify actual repository
+BP-093,0.8.0,PLC and robotics,PLC Power Demand Sequencer,"AVAILABLE,LOAD_REQUESTS",LOAD_ENABLE,Load groups and contactors,Staged starts within budget,PLANNED — verify actual repository
+BP-094,0.8.0,PLC and robotics,PLC HMI Machine Panel,"PLC_TAGS,OPERATOR","COMMAND,STATUS",HMI and permissions,Invalid command and stale display,PLANNED — verify actual repository
+BP-095,0.8.0,PLC and robotics,PLC HMI Alarm Acknowledger,"ALARMS,ACK",ACK_REQUEST,Alarm lifecycle,Acknowledgement not fault clearance,PLANNED — verify actual repository
+BP-096,0.8.0,PLC and robotics,Cartesian Pick-and-Place,"PART_READY,POSE,DEST_READY","MOVE,PICK,PLACE",XYZ axes and gripper,Actual transfer and unreachable target,PLANNED — verify actual repository
+BP-097,0.8.0,PLC and robotics,SCARA Assembly Cell,"PART_POSE,BOARD_POSE,READY",PLACEMENT_JOB,SCARA or equivalent supported kinematics,Correct placement and collision rejection,PLANNED — verify actual repository
+BP-098,0.8.0,PLC and robotics,Four-axis Palletizer,"ITEM,STACK_STATE",STACK_JOB,Robot and physical pallet,Payload and occupied position,PLANNED — verify actual repository
+BP-099,0.8.0,PLC and robotics,Six-axis Orientation Cell,"POSE,PART,DEST",MOVE_JOB,Validated arm orientation and reach,Out-of-reach and joint limit,PLANNED — verify actual repository
+BP-100,0.8.0,PLC and robotics,Gantry Material Transfer,"SOURCE,DEST,REQUEST",MOVE_JOB,Gantry rail and payload,"Blocked zone, missing destination",PLANNED — verify actual repository
+BP-101,0.8.0,PLC and robotics,Gripper Change Station,"TOOL_REQ,ROBOT_SAFE",CHANGE_JOB,Compatible end effectors,"Wrong tool, held item protection",PLANNED — verify actual repository
+BP-102,0.8.0,PLC and robotics,Vacuum Pick Monitor,"GRIP_STATE,LOAD","HOLD,FAULT",Supported vacuum gripper model,Lost grip and payload recovery,PLANNED — verify actual repository
+BP-103,0.8.0,PLC and robotics,Robot Homing Routine,"HOME_SWITCH,POSITION",HOME_MOVE,Joint sensors and limits,"Missing home, no uncontrolled motion",PLANNED — verify actual repository
+BP-104,0.8.0,PLC and robotics,Robot Collision Zone Interlock,"ZONE,ROBOT_REQUESTS",GRANTS,Reserved work envelope,Two robots cannot occupy same reserved zone,PLANNED — verify actual repository
+BP-105,0.8.0,PLC and robotics,Robot Waypoint Sequence,"WAYPOINTS,READY",MOVE_REQ,Bounded waypoint program,"Invalid pose, abort",PLANNED — verify actual repository
+BP-106,0.8.0,PLC and robotics,Robot PCB Placement Program,"BOM,BOARD,FEEDER",PLACE_JOB,Actual PCB assembly job,Each component consumed once,PLANNED — verify actual repository
+BP-107,0.8.0,PLC and robotics,Robot Inspection Cell,"PART,TEST_RESULT",PASS_REJECT,Inspection capability,"Actual tests, missing part",PLANNED — verify actual repository
+BP-108,0.8.0,PLC and robotics,Robot Machine Tending,"MACHINE_READY,PART,DOOR",LOAD_UNLOAD,Machine interface,No load into operating machine,PLANNED — verify actual repository
+BP-109,0.8.0,PLC and robotics,Robot Recovery Routine,"FAULT,HELD_ITEM,RESET",RECOVERY_REQ,Safe recovery and inventory ownership,Power loss while holding item,PLANNED — verify actual repository
+BP-110,0.8.0,PLC and robotics,Integrated PLC-Robot Production Cell,"ORDER,PLC,ROBOT_STATUS",JOB_COORDINATION,PLC handshake and robot assembly,"Produce requested goods, restart and save",PLANNED — verify actual repository
+BP-111,0.8.5,Industrial networks,Fieldbus Sensor Node,"SENSOR_VALUES,ADDR",TELEMETRY,Powered local bus node,Address collision and invalid sample,PLANNED — verify actual repository
+BP-112,0.8.5,Industrial networks,Fieldbus Actuator Node,"COMMAND,ADDR","ACK,REQUEST",Network and actuator interface,Expired/duplicate command,PLANNED — verify actual repository
+BP-113,0.8.5,Industrial networks,Remote IO Rack,"INPUTS,COMMANDS","IO_IMAGE,STATUS",Remote modules and bus,Disconnect safe state,PLANNED — verify actual repository
+BP-114,0.8.5,Industrial networks,Network Heartbeat Monitor,"HEARTBEATS,TIME","ONLINE,STALE",Bounded timeout,Missing and delayed messages,PLANNED — verify actual repository
+BP-115,0.8.5,Industrial networks,Network Address Registry,"NODE_IDS,ADDRS","CONFLICT,MAP",Unique addresses,Duplicate and removal,PLANNED — verify actual repository
+BP-116,0.8.5,Industrial networks,Network Gateway,"SOURCE_TAGS,MAP",DEST_TAGS,Explicit protocol mapping,Type mismatch and missing field,PLANNED — verify actual repository
+BP-117,0.8.5,Industrial networks,Network Rate Limiter,"MESSAGES,BUDGET","FORWARDED,DROPPED",Bounded queue,Flood and fairness,PLANNED — verify actual repository
+BP-118,0.8.5,Industrial networks,Redundant Control Link,"LINK_STATUS,COMMAND",SELECTED_LINK,Two compatible routes,No duplicate actuator request,PLANNED — verify actual repository
+BP-119,0.8.5,Industrial networks,Distributed Command Lease,"REQUEST,OWNER,TIME","GRANT,EXPIRE",Control authority lease,Expiry and reconnect,PLANNED — verify actual repository
+BP-120,0.8.5,Industrial networks,Distributed Job Handshake,"JOB_ID,ACK,DONE",JOB_STATE,Idempotent message transaction,Replay and lost ack,PLANNED — verify actual repository
+BP-121,0.8.5,Industrial networks,SCADA Tag Collector,"TELEMETRY,VALIDITY",TAG_DB,Typed tag registry,Units and stale values,PLANNED — verify actual repository
+BP-122,0.8.5,Industrial networks,SCADA Power Dashboard,"GEN,LOAD,ENERGY","DISPLAY,ALARM",Actual meters,Real energy trend and invalid source,PLANNED — verify actual repository
+BP-123,0.8.5,Industrial networks,SCADA Water Dashboard,"LEVEL,FLOW,PUMP","DISPLAY,ALARM",Actual fluid data,"Dry source, low flow",PLANNED — verify actual repository
+BP-124,0.8.5,Industrial networks,SCADA Steam Dashboard,"TEMP,PRESS,STEAM","DISPLAY,ALARM",Boiler telemetry,Actual pressure or unsupported label,PLANNED — verify actual repository
+BP-125,0.8.5,Industrial networks,SCADA Production Dashboard,"EVENTS,STOCK","RATES,STATUS",Actual production events,"Rate calculation, blocked line",PLANNED — verify actual repository
+BP-126,0.8.5,Industrial networks,SCADA Alarm Manager,"FAULTS,ACK",ALARM_LIST,Bounded event journal,Latched vs active faults,PLANNED — verify actual repository
+BP-127,0.8.5,Industrial networks,SCADA Historian,"TAG_SAMPLES,TIME",HISTORY,Bounded sample store,Retention and save size,PLANNED — verify actual repository
+BP-128,0.8.5,Industrial networks,SCADA Trend Comparison,"TAG_A,TAG_B",TREND,Unit-aware history,Missing data not zero,PLANNED — verify actual repository
+BP-129,0.8.5,Industrial networks,SCADA Remote Setpoint Panel,"OPERATOR,TARGET,VALUE",REQUEST,Authorized tag mapping,"Invalid value, lease denied",PLANNED — verify actual repository
+BP-130,0.8.5,Industrial networks,SCADA Factory Overview,SITE_TAGS,SITE_STATUS,Multiple local PLCs,Offline site clearly identified,PLANNED — verify actual repository
+BP-131,0.8.5,Industrial networks,Warehouse Stock Ledger,"ITEM_TXNS,LOCATIONS","AVAILABLE,RESERVED",Actual inventories,Reservation not double counted,PLANNED — verify actual repository
+BP-132,0.8.5,Industrial networks,Warehouse Order Reservation,"ORDER,AVAILABLE",RESERVATION,Transactional stock,Cancel and partial fulfillment,PLANNED — verify actual repository
+BP-133,0.8.5,Industrial networks,Warehouse Slot Allocator,"ITEM,SLOT_CAPACITY",SLOT_ASSIGN,Rack dimensions and occupancy,No overlapping storage,PLANNED — verify actual repository
+BP-134,0.8.5,Industrial networks,Warehouse Retrieval Scheduler,"REQUESTS,CRANE_READY",PICK_JOB,ASRS movement,Blocked aisle and fairness,PLANNED — verify actual repository
+BP-135,0.8.5,Industrial networks,Warehouse Putaway Controller,"INBOUND,SLOTS",STORE_JOB,Physical transfer,Full rack and wrong type,PLANNED — verify actual repository
+BP-136,0.8.5,Industrial networks,Warehouse Reorder Point,"STOCK,TRANSIT,TARGET",ORDER_REQ,Outstanding demand,No repeated duplicate order,PLANNED — verify actual repository
+BP-137,0.8.5,Industrial networks,Warehouse Consolidation Cell,"ORDERS,ITEMS",PALLET_JOB,Physical bins and pallets,Partial order preserved,PLANNED — verify actual repository
+BP-138,0.8.5,Industrial networks,Warehouse Dispatch Station,"ORDER_READY,VEHICLE",LOAD_JOB,Actual docking and transfer,Vehicle capacity and departure,PLANNED — verify actual repository
+BP-139,0.8.5,Industrial networks,AGV Route Controller,"START,DEST,MAP",PATH,Supported path graph,Unreachable and reroute,PLANNED — verify actual repository
+BP-140,0.8.5,Industrial networks,AGV Intersection Reservation,"ROUTE_REQUESTS,OCCUPANCY",GRANT,Graph locks,"No double occupancy, timeout",PLANNED — verify actual repository
+BP-141,0.8.5,Industrial networks,AGV Docking Controller,"POSE,DOCK_READY",DOCK_REQ,Compatible docking,"Invalid alignment, full dock",PLANNED — verify actual repository
+BP-142,0.8.5,Industrial networks,AGV Battery Dispatch,"SOC,JOB_QUEUE",JOB_OR_CHARGE,Actual vehicle energy,"Low energy, unavailable charger",PLANNED — verify actual repository
+BP-143,0.8.5,Industrial networks,AGV Charging Station,"VEHICLE_PRESENT,SOC",CHARGE_REQ,Compatible battery charger,Energy conservation,PLANNED — verify actual repository
+BP-144,0.8.5,Industrial networks,AGV Fleet Dispatcher,"JOBS,VEHICLE_STATES",ASSIGNMENTS,Bounded fleet scheduler,"No duplicate job, offline vehicle",PLANNED — verify actual repository
+BP-145,0.8.5,Industrial networks,Rail Freight Dispatch,"CARGO,TRAIN_READY,ROUTE",DISPATCH_REQ,Verified rail and signals,"Blocked route, cargo remains physical",PLANNED — verify actual repository
+BP-146,0.8.5,Industrial networks,Rail Unloading Coordination,"WAGON,CAPACITY,ORDER",UNLOAD_REQ,Physical cargo handling,"Full buffer, partial unload",PLANNED — verify actual repository
+BP-147,0.8.5,Industrial networks,Multi-site Material Request,"SITE_STOCK,DEMAND",TRANSFER_ORDER,Actual delivery route,Outstanding orders and no route,PLANNED — verify actual repository
+BP-148,0.8.5,Industrial networks,Multi-site Energy Coordination,"SITE_LOAD,AVAILABLE",LOAD_REQUESTS,Local power controllers,No energy teleportation,PLANNED — verify actual repository
+BP-149,0.8.5,Industrial networks,Production Order Router,"ORDERS,LINE_CAPACITY",LINE_JOB,Distributed scheduler,Failure reassignment without duplication,PLANNED — verify actual repository
+BP-150,0.8.5,Industrial networks,Integrated Distributed Factory,"ORDERS,PLC,WAREHOUSE,AGV",PRODUCTION_DELIVERY,All above integrated,"Disconnected site, recovery and reload",PLANNED — verify actual repository
+BP-151,0.9.0,Mechanical design and advanced manufacturing,Hydraulic Power Unit,"SHAFT_POWER,FLUID,DEMAND","FLOW,PRESSURE",Pump and reservoir,Load limits and conservation,PLANNED — verify actual repository
+BP-152,0.9.0,Mechanical design and advanced manufacturing,Hydraulic Relief Manifold,"PRESSURE,SETPOINT",BYPASS_FLOW,Relief valve and return,"Bounded pressure, energy loss",PLANNED — verify actual repository
+BP-153,0.9.0,Mechanical design and advanced manufacturing,Hydraulic Directional Valve Assembly,"COMMAND,SUPPLY,RETURN",PORT_FLOW,Actuated directional valve,Neutral and reversal,PLANNED — verify actual repository
+BP-154,0.9.0,Mechanical design and advanced manufacturing,Hydraulic Flow Regulator,"FLOW_SET,PRESSURE",FLOW,Supported valve,Saturation and actual load,PLANNED — verify actual repository
+BP-155,0.9.0,Mechanical design and advanced manufacturing,Hydraulic Cylinder Module,"PORT_FLOW,LOAD","STROKE,FORCE",Double acting cylinder,"End stop, force, volume",PLANNED — verify actual repository
+BP-156,0.9.0,Mechanical design and advanced manufacturing,Hydraulic Motor Module,"FLOW,DELTA_P","TORQUE,RPM",Rotary actuator,Stall and efficiency,PLANNED — verify actual repository
+BP-157,0.9.0,Mechanical design and advanced manufacturing,Hydraulic Accumulator Module,"PRESSURE,FLUID",STORED_ENERGY,Bounded accumulator model,Charge/discharge and limit,PLANNED — verify actual repository
+BP-158,0.9.0,Mechanical design and advanced manufacturing,Hydraulic Filter Assembly,"FLUID_FLOW,STATE","FILTERED_FLOW,STATUS",Filter model if supported,Flow restriction and service,PLANNED — verify actual repository
+BP-159,0.9.0,Mechanical design and advanced manufacturing,Hydraulic Pressure Test Bench,"PUMP,LOAD,MEASURE",TEST_RESULT,Actual pressure sensors,Reference load and relief,PLANNED — verify actual repository
+BP-160,0.9.0,Mechanical design and advanced manufacturing,Hydraulic Press Frame,"CYLINDER,WORKPIECE,COMMAND",PRESS_JOB,Rated structural frame,"Insufficient force, no free deformation",PLANNED — verify actual repository
+BP-161,0.9.0,Mechanical design and advanced manufacturing,Hydraulic Lift Platform,"LOAD,COMMAND,POSITION",LIFT_STATE,Cylinder and guide,Travel limit and supported holding,PLANNED — verify actual repository
+BP-162,0.9.0,Mechanical design and advanced manufacturing,Hydraulic Clamping Fixture,"PART,COMMAND,PRESSURE",CLAMP_STATE,Fixture and cylinder,No operation without hold,PLANNED — verify actual repository
+BP-163,0.9.0,Mechanical design and advanced manufacturing,Hydraulic Multi-actuator Cell,"ACTUATOR_REQUESTS,FLOW",GRANTS,Shared pump allocation,Flow budget and priority,PLANNED — verify actual repository
+BP-164,0.9.0,Mechanical design and advanced manufacturing,Hydraulic Cooling Circuit,"TEMP,FLOW",COOLING_REQ,Heat exchange and circulation,Heat removal and fluid balance,PLANNED — verify actual repository
+BP-165,0.9.0,Mechanical design and advanced manufacturing,Pneumatic Compressor Unit,"POWER,AIR_IN","AIR_FLOW,PRESSURE",Compressor model,Energy and pressure limits,PLANNED — verify actual repository
+BP-166,0.9.0,Mechanical design and advanced manufacturing,Compressed Air Storage,"AIR_IN,DEMAND","AIR_OUT,STATE",Finite tank,"Fill, draw, conservation",PLANNED — verify actual repository
+BP-167,0.9.0,Mechanical design and advanced manufacturing,Pneumatic FRL Module,"AIR_IN,SETPOINT",AIR_OUT,Filter/regulator abstraction,Pressure and flow restrictions,PLANNED — verify actual repository
+BP-168,0.9.0,Mechanical design and advanced manufacturing,Pneumatic Directional Valve,"COMMAND,AIR_IN",PORT_FLOW,Actuated valve,Neutral and exhaust,PLANNED — verify actual repository
+BP-169,0.9.0,Mechanical design and advanced manufacturing,Pneumatic Cylinder Module,"AIR_FLOW,LOAD","STROKE,FORCE",Cylinder model,"End stop, exhaust",PLANNED — verify actual repository
+BP-170,0.9.0,Mechanical design and advanced manufacturing,Pneumatic Gripper,"AIR,COMMAND,PART",GRIP_STATE,Gripper and pressure,"Lost pressure, part ownership",PLANNED — verify actual repository
+BP-171,0.9.0,Mechanical design and advanced manufacturing,Pneumatic Ejector Station,"PART_READY,COMMAND",EJECT_JOB,Cylinder and transfer port,Blocked destination,PLANNED — verify actual repository
+BP-172,0.9.0,Mechanical design and advanced manufacturing,Pneumatic Sorting Cell,"ITEM_ID,READY",DIVERTER_REQ,Pneumatic actuator,"Actual routing, conservation",PLANNED — verify actual repository
+BP-173,0.9.0,Mechanical design and advanced manufacturing,Pneumatic Assembly Fixture,"PART,CLAMP,READY",ASSEMBLY_JOB,Cylinder and assembly port,Interlock and no air,PLANNED — verify actual repository
+BP-174,0.9.0,Mechanical design and advanced manufacturing,Pneumatic Leak Monitor,"SUPPLY_FLOW,DEMAND",ALARM,Supported leak model,"Known flow loss, invalid reading",PLANNED — verify actual repository
+BP-175,0.9.0,Mechanical design and advanced manufacturing,Pneumatic Sequential Cell,"STEP,FEEDBACK",VALVE_REQ,PLC and air actuators,Ordered cycle and pressure drop,PLANNED — verify actual repository
+BP-176,0.9.0,Mechanical design and advanced manufacturing,Parametric Spur Gear,"TEETH,MODULE,MATERIAL,BORE",PART_SPEC,Validated gear geometry and mechanical interface,"Compatible mesh, actual ratio",PLANNED — verify actual repository
+BP-177,0.9.0,Mechanical design and advanced manufacturing,Parametric Shaft,"LENGTH,DIAMETER,MATERIAL",PART_SPEC,Rated shaft geometry,Fit and supported torque limit,PLANNED — verify actual repository
+BP-178,0.9.0,Mechanical design and advanced manufacturing,Parametric Coupling,"BORES,RATING",PART_SPEC,Shaft connectors,Compatibility and load,PLANNED — verify actual repository
+BP-179,0.9.0,Mechanical design and advanced manufacturing,Parametric Pulley,"DIAMETER,BORE,PROFILE",PART_SPEC,Belt compatibility,Ratio and belt fit,PLANNED — verify actual repository
+BP-180,0.9.0,Mechanical design and advanced manufacturing,Parametric Belt,"LENGTH,PROFILE,MATERIAL",PART_SPEC,Belt geometry and transmission,"Fit, supported slip",PLANNED — verify actual repository
+BP-181,0.9.0,Mechanical design and advanced manufacturing,Parametric Bearing Housing,"BORE,MOUNT,LOAD_CLASS",PART_SPEC,Bearing interface,Valid mounting and limits,PLANNED — verify actual repository
+BP-182,0.9.0,Mechanical design and advanced manufacturing,Parametric Bracket,"DIMENSIONS,HOLES,MATERIAL",PART_SPEC,Bounded bracket template,Valid holes and material bill,PLANNED — verify actual repository
+BP-183,0.9.0,Mechanical design and advanced manufacturing,Parametric Flange,"DIAMETER,PATTERN,BORE",PART_SPEC,Connection geometry,Compatible bolt pattern,PLANNED — verify actual repository
+BP-184,0.9.0,Mechanical design and advanced manufacturing,Parametric Spacer,"LENGTH,BORE,MATERIAL",PART_SPEC,Machined spacer,Valid dimensions and consumption,PLANNED — verify actual repository
+BP-185,0.9.0,Mechanical design and advanced manufacturing,Parametric Fastener,"LENGTH,THREAD_CLASS,MATERIAL",PART_SPEC,Supported fastener sizes,Fits matching hole/thread,PLANNED — verify actual repository
+BP-186,0.9.0,Mechanical design and advanced manufacturing,Parametric Plate,"WIDTH,HEIGHT,THICKNESS,HOLES",PART_SPEC,Plate template,No holes outside boundary,PLANNED — verify actual repository
+BP-187,0.9.0,Mechanical design and advanced manufacturing,Parametric Frame,"SPAN,PROFILE,MOUNTS",PART_SPEC,Structural module,"Fit, material cost, supported load",PLANNED — verify actual repository
+BP-188,0.9.0,Mechanical design and advanced manufacturing,Parametric Lead Screw,"PITCH,LENGTH,BORE",PART_SPEC,Linear transmission abstraction,Travel per revolution and limits,PLANNED — verify actual repository
+BP-189,0.9.0,Mechanical design and advanced manufacturing,Parametric Linear Guide,"LENGTH,LOAD_CLASS",PART_SPEC,Guided axis,End stops and fit,PLANNED — verify actual repository
+BP-190,0.9.0,Mechanical design and advanced manufacturing,Parametric Gearbox,"RATIOS,GEARS,HOUSING",ASSEMBLY_SPEC,Actual shafts and gear pairs,"Ratio, efficiency, valid mesh",PLANNED — verify actual repository
+BP-191,0.9.0,Mechanical design and advanced manufacturing,CNC Lathe Turning Job,"STOCK,PART_SPEC,TOOL",FINISHED_PART,Validated turning template,"Stock consumed, tool limit",PLANNED — verify actual repository
+BP-192,0.9.0,Mechanical design and advanced manufacturing,CNC Facing Job,"STOCK,FACE_SPEC",FINISHED_PART,Lathe/compatible tool,"Length change, stock bounds",PLANNED — verify actual repository
+BP-193,0.9.0,Mechanical design and advanced manufacturing,CNC Drilling Job,"STOCK,HOLE_PATTERN",FINISHED_PART,Drill operation,Hole position and depth bounds,PLANNED — verify actual repository
+BP-194,0.9.0,Mechanical design and advanced manufacturing,CNC Milling Profile Job,"STOCK,PROFILE",FINISHED_PART,Bounded milling template,"No outside stock, actual material",PLANNED — verify actual repository
+BP-195,0.9.0,Mechanical design and advanced manufacturing,CNC Pocket Job,"STOCK,POCKET",FINISHED_PART,Milling operation,Depth and tool access,PLANNED — verify actual repository
+BP-196,0.9.0,Mechanical design and advanced manufacturing,CNC Slot Job,"STOCK,SLOT",FINISHED_PART,Milling operation,Slot within part,PLANNED — verify actual repository
+BP-197,0.9.0,Mechanical design and advanced manufacturing,CNC Gear Cutting Job,"BLANK,GEAR_SPEC",GEAR,Compatible gear process,Teeth and module match,PLANNED — verify actual repository
+BP-198,0.9.0,Mechanical design and advanced manufacturing,CNC Tool Change Routine,"TOOL_REQ,MACHINE_SAFE",TOOL_STATE,Tool magazine,"Missing tool, spindle stopped",PLANNED — verify actual repository
+BP-199,0.9.0,Mechanical design and advanced manufacturing,CNC Workholding Routine,"PART,FIXTURE,CLAMP",READY,Fixture feedback,No machining unclamped,PLANNED — verify actual repository
+BP-200,0.9.0,Mechanical design and advanced manufacturing,CNC Inspection Routine,"PART,MEASUREMENTS",PASS_REJECT,Supported dimensional data,Tolerance failure,PLANNED — verify actual repository
+BP-201,0.9.0,Mechanical design and advanced manufacturing,Additive Bracket Job,"DESIGN,FEEDSTOCK",PART,Bounded print template,Material and energy use,PLANNED — verify actual repository
+BP-202,0.9.0,Mechanical design and advanced manufacturing,Additive Housing Job,"DESIGN,FEEDSTOCK",HOUSING,Supported enclosure geometry,"Fits components, interrupted print",PLANNED — verify actual repository
+BP-203,0.9.0,Mechanical design and advanced manufacturing,Additive Prototype Jig,"DESIGN,FEEDSTOCK",JIG,Manufacturing fixture template,Dimensional compatibility,PLANNED — verify actual repository
+BP-204,0.9.0,Mechanical design and advanced manufacturing,Custom Motor-Gearbox Unit,"MOTOR,GEARBOX,FRAME",DRIVE_ASSEMBLY,Actual mechanical and electrical ports,Load curve and energy balance,PLANNED — verify actual repository
+BP-205,0.9.0,Mechanical design and advanced manufacturing,Custom Linear Actuator,"MOTOR,SCREW,GUIDE",ACTUATOR,Mechanical conversion,Travel and force limits,PLANNED — verify actual repository
+BP-206,0.9.0,Mechanical design and advanced manufacturing,Custom Hydraulic Press,"FRAME,POWER_UNIT,CYLINDER,PLC",PRESS_MACHINE,Verified press and control modules,Actual supported recipe and force,PLANNED — verify actual repository
+BP-207,0.9.0,Mechanical design and advanced manufacturing,Custom Pneumatic Pick Cell,"FRAME,COMPRESSOR,GRIPPER,PLC",PICK_MACHINE,Pneumatic actuator and ports,Pick/place actual item,PLANNED — verify actual repository
+BP-208,0.9.0,Mechanical design and advanced manufacturing,Custom Precision Conveyor Drive,"MOTOR,GEARBOX,ENCODER",CONVEYOR_MODULE,Compatible belt and drive,"Speed control, actual throughput",PLANNED — verify actual repository
+BP-209,0.9.0,Mechanical design and advanced manufacturing,Custom CNC Machine Cell,"FRAME,AXES,SPINDLE,CONTROLLER",CNC_ASSEMBLY,Validated bounded operations,"Manufacture valid part, reject unsupported job",PLANNED — verify actual repository
+BP-210,0.9.0,Mechanical design and advanced manufacturing,Custom Machine Manufacturing Cell,"PART_ORDERS,CNC,ROBOT,PLC",ASSEMBLED_MACHINE,Supported modular machine recipes,Manufacture and install second machine,PLANNED — verify actual repository
+BP-211,1.0.0,Complete integrated engineering reference systems,Primitive Workshop Module,"WOOD,STONE,PLAYER_POWER",BASIC_PARTS,Existing hand tools and bench,Fresh survival bootstrap,PLANNED — verify actual repository
+BP-212,1.0.0,Complete integrated engineering reference systems,Hand-crank Sawmill Cell,"LOGS,CRANK",PLANKS,Existing shaft/sawmill,Actual output under load,PLANNED — verify actual repository
+BP-213,1.0.0,Complete integrated engineering reference systems,Waterwheel Timber Mill,"RIVER_FLOW,LOGS",PLANKS,Verified waterwheel and sawmill,No still-water power,PLANNED — verify actual repository
+BP-214,1.0.0,Complete integrated engineering reference systems,Mechanical Ore Processing Cell,"ORE,SHAFT_POWER",PROCESSED_ORE,"Crusher, conveyors",Material throughput and stall,PLANNED — verify actual repository
+BP-215,1.0.0,Complete integrated engineering reference systems,Mechanical Transmission Workshop,"METAL,POWER",GEARS_SHAFTS,Existing machine recipes,Build and use produced transmission,PLANNED — verify actual repository
+BP-216,1.0.0,Complete integrated engineering reference systems,Steambridge Water Supply,"SOURCE,PUMP_POWER",WATER_TO_TANK,"Verified intake, pump, pipe",Actual stored water,PLANNED — verify actual repository
+BP-217,1.0.0,Complete integrated engineering reference systems,Compact Steam Workshop,"WATER,FUEL,INPUTS",MACHINE_OUTPUT,"Boiler, engine, shaft",Sustained output and fuel use,PLANNED — verify actual repository
+BP-218,1.0.0,Complete integrated engineering reference systems,Steam-driven Cement Plant,"LIMESTONE,CLAY,WATER,FUEL",CEMENT_CONCRETE,Verified cement recipes,Concrete usable in foundations,PLANNED — verify actual repository
+BP-219,1.0.0,Complete integrated engineering reference systems,Industrial Foundation Site,"MATERIALS,TERRAIN",CURED_FOUNDATION,Existing formwork and curing,No free placement or skipped cure,PLANNED — verify actual repository
+BP-220,1.0.0,Complete integrated engineering reference systems,Steel Production Workshop,"ORE,FUEL,POWER",STEEL_PARTS,Verified metallurgy and rolling,Actual steel chain,PLANNED — verify actual repository
+BP-221,1.0.0,Complete integrated engineering reference systems,Industrial Mining Station,"DEPOSIT,POWER,STORAGE",ORE,Drill and logistics,Finite deposit and storage,PLANNED — verify actual repository
+BP-222,1.0.0,Complete integrated engineering reference systems,Industrial Steam Power Plant,"WATER,FUEL,LOAD",SHAFT_POWER,"Boiler, turbine/engine, condenser",Energy and return flow,PLANNED — verify actual repository
+BP-223,1.0.0,Complete integrated engineering reference systems,DC Workshop Power Network,"SHAFT_POWER,LOAD",DC_POWER,"Generator, cables, protection",Voltage and actual load,PLANNED — verify actual repository
+BP-224,1.0.0,Complete integrated engineering reference systems,AC Industrial Power Station,"STEAM,LOAD",AC_POWER,Alternator and compatible grid,Frequency and energy balance,PLANNED — verify actual repository
+BP-225,1.0.0,Complete integrated engineering reference systems,Transformer Distribution Substation,"AC_IN,LOAD",AC_OUT,Transformers and breakers,"Ratio, loss, isolation",PLANNED — verify actual repository
+BP-226,1.0.0,Complete integrated engineering reference systems,Battery Backup Workshop,"MAINS,BATTERY,LOAD",BACKUP_POWER,Verified charger/transfer,No incompatible parallel sources,PLANNED — verify actual repository
+BP-227,1.0.0,Complete integrated engineering reference systems,River Power Facility,"FLOW,AVAILABLE_HEAD,LOAD",ELECTRIC_POWER,Verified hydro model,No energy beyond river source,PLANNED — verify actual repository
+BP-228,1.0.0,Complete integrated engineering reference systems,Electric Ore Production Line,"ORE,POWER",PROCESSED_ORE,Motor-driven machines,Actual production and demand,PLANNED — verify actual repository
+BP-229,1.0.0,Complete integrated engineering reference systems,Silicon Wafer Factory,"SILICA,POWER,MATERIALS",WAFERS,Verified semiconductor chain,Actual wafer output,PLANNED — verify actual repository
+BP-230,1.0.0,Complete integrated engineering reference systems,Discrete Electronics Factory,"WAFERS,PACKAGING,POWER",TRANSISTORS_DIODES,Verified component recipes,Components work in circuit,PLANNED — verify actual repository
+BP-231,1.0.0,Complete integrated engineering reference systems,PCB Materials Factory,"FEEDSTOCK,COPPER,POWER",SUBSTRATES_FOIL,Materials and coatings,Use actual board materials,PLANNED — verify actual repository
+BP-232,1.0.0,Complete integrated engineering reference systems,Custom PCB Production Module,"VERIFIED_DESIGN,BOM,POWER",PCBS,Existing custom manufacturing,Revision and resource accounting,PLANNED — verify actual repository
+BP-233,1.0.0,Complete integrated engineering reference systems,Digital Logic Teaching Lab,"COMPONENTS,SUPPLY",VERIFIED_DESIGNS,Breadboard and NAND modules,Player can edit and test,PLANNED — verify actual repository
+BP-234,1.0.0,Complete integrated engineering reference systems,Computer Assembly Workshop,"CPU,RAM,ROM,PCB,POWER",WORKING_COMPUTER,Verified architecture,Run actual program,PLANNED — verify actual repository
+BP-235,1.0.0,Complete integrated engineering reference systems,Embedded Sensor Network Lab,"SENSORS,CONTROLLER,POWER",TELEMETRY,Game-local communication,Actual measurement and stale detection,PLANNED — verify actual repository
+BP-236,1.0.0,Complete integrated engineering reference systems,Automatic Water Utility Plant,"SOURCE,DEMAND,POWER",WATER_SERVICE,"Water control boards, PLC",Maintain tank and recover from fault,PLANNED — verify actual repository
+BP-237,1.0.0,Complete integrated engineering reference systems,Integrated Boiler Utility Plant,"FUEL,WATER,DEMAND",STEAM_SERVICE,Boiler supervisor and protection,"Sustained load, trip and recovery",PLANNED — verify actual repository
+BP-238,1.0.0,Complete integrated engineering reference systems,Industrial Cooling Utility,"HEAT_LOAD,COOLANT,POWER",COOLING_SERVICE,Cooling network,Heat and fluid conservation,PLANNED — verify actual repository
+BP-239,1.0.0,Complete integrated engineering reference systems,PLC Assembly Workshop,"ORDERS,PARTS,POWER",ASSEMBLED_GOODS,Verified PLC sequence,Batch and fault recovery,PLANNED — verify actual repository
+BP-240,1.0.0,Complete integrated engineering reference systems,Robotic PCB Assembly Line,"BOARD,BOM,POWER",ASSEMBLED_PCBS,Robot and placement job,Every component consumed once,PLANNED — verify actual repository
+BP-241,1.0.0,Complete integrated engineering reference systems,Robotic Machine Tending Cell,"STOCK,CNC_JOB,POWER",MACHINED_PARTS,Robot and CNC,Actual load/process/unload,PLANNED — verify actual repository
+BP-242,1.0.0,Complete integrated engineering reference systems,Automated Warehouse Module,"INBOUND,ORDERS,POWER",DISPATCHED_GOODS,ASRS and reservation,No duplicate stock,PLANNED — verify actual repository
+BP-243,1.0.0,Complete integrated engineering reference systems,AGV Distribution Depot,"CARGO,ORDERS,POWER",DELIVERIES,AGV routes and chargers,Actual transport and energy,PLANNED — verify actual repository
+BP-244,1.0.0,Complete integrated engineering reference systems,Rail Freight Terminal,"WAGONS,CARGO,ORDERS",TRANSFERRED_CARGO,Verified rail and handling,Physical loading and delivery,PLANNED — verify actual repository
+BP-245,1.0.0,Complete integrated engineering reference systems,SCADA Utility Control Room,"UTILITY_TAGS,OPERATOR","STATUS,REQUESTS",SCADA and actual local controllers,Offline and invalid command handling,PLANNED — verify actual repository
+BP-246,1.0.0,Complete integrated engineering reference systems,Hydraulic Manufacturing Workshop,"PARTS,FLUID,POWER",PRESSED_PARTS,Verified hydraulic press,Actual force and material,PLANNED — verify actual repository
+BP-247,1.0.0,Complete integrated engineering reference systems,Pneumatic Assembly Workshop,"PARTS,AIR,POWER",ASSEMBLED_PARTS,Verified pneumatic cell,Actual air and item use,PLANNED — verify actual repository
+BP-248,1.0.0,Complete integrated engineering reference systems,Precision Parts Factory,"STOCK,PART_DESIGNS,POWER",CUSTOM_PARTS,CNC and inspection,Produce usable parametric parts,PLANNED — verify actual repository
+BP-249,1.0.0,Complete integrated engineering reference systems,Custom Machine Assembly Factory,"PARTS,DESIGN,POWER",MACHINES,Modular machine and robots,Install and operate produced machine,PLANNED — verify actual repository
+BP-250,1.0.0,Complete integrated engineering reference systems,Genesis Integrated Industrial Campus,"RAW_RESOURCES,ENERGY,ORDERS",FACTORY_EXPANSION,All verified eras and logistics,"Fresh-world endgame, save/reload, no free goods",PLANNED — verify actual repository

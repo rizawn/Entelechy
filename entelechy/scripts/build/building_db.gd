@@ -13,10 +13,8 @@ const SOURCE_CRANK: int = 1
 const SOURCE_WHEEL: int = 2
 const SOURCE_STEAM_CRANK: int = 3
 const SOURCE_STEAM_ENGINE: int = 4
-const SOURCE_MOTOR: int = 5
 const SOURCE_INDUSTRIAL_ENGINE: int = 6
 const SOURCE_TURBINE: int = 7
-const SOURCE_INDUSTRIAL_MOTOR: int = 8
 
 ## Machines on upper floors keep one Vector2i per cell: the storey is added to z in steps far
 ## beyond the world's edge, so neighbours, shafts and movers work the same on every floor.
@@ -41,7 +39,7 @@ const WHEEL_SPACING: int = 4
 const WHEEL_MIN_FLOW: float = 0.3
 
 ## What a storage building holds. A bin takes one kind of item only.
-const CRATES: Dictionary = {"crate_small": 60, "crate": 200, "bin": 400, "crate_large": 600, "steel_crate": 1200, "silo": 4000}
+const CRATES: Dictionary = {"crate_small": 60, "crate": 200, "bin": 400, "crate_large": 600, "steel_crate": 1200, "silo": 4000, "rail_station": 400, "component_feeder": 1200, "pallet": 160, "fixture_table": 4, "tool_rack": 8}
 ## How many pieces of each input movers put into a machine before they wait (hands may add more).
 const FEED_MAX: int = 20
 
@@ -53,7 +51,7 @@ const FEED_MAX: int = 20
 ##   water, steam  sides with a pipe port (0..3 as above), or ALL for every free side
 ##   litres, joules  water and steam it holds;  wire: it has electric terminals
 ##   fire    it burns fuel;  fit: a tool that has to be built in before it works
-static var INFO: Dictionary = STEAM_AGE.merged(EraTwo.MACHINES)
+static var INFO: Dictionary = _all()
 const STEAM_AGE: Dictionary = {
 	"crank": {"name": "Hand crank", "group": "Power", "ports": [0], "inertia": 1.0, "friction": 0.2, "source": SOURCE_CRANK,
 		"role": "Power source: your arm. Hold the interact button on it. It slows down under load."},
@@ -65,7 +63,7 @@ const STEAM_AGE: Dictionary = {
 	"steam_engine": {"name": "Small steam engine", "group": "Power", "ports": [0], "inertia": 12.0, "friction": 0.8, "source": SOURCE_STEAM_ENGINE,
 		"covers": [Vector2i(-1, 0)], "steam": ALL, "joules": 16000.0,
 		"role": "Power source: two cylinders and a flywheel. 480 W at best, from a whole boiler's 2400 W."},
-	"small_motor": {"name": "Small motor", "group": "Power", "ports": [0], "inertia": 0.5, "friction": 0.1, "source": SOURCE_MOTOR, "wire": true,
+	"small_motor": {"name": "Small motor", "group": "Power", "ports": [0], "inertia": 0.5, "friction": 0.1, "source": EraThree.LINE, "wire": true,
 		"role": "Turns a shaft from 48 V. 45 W at best, from 60 W of current."},
 	"shaft": {"name": "Shaft", "group": "Transmission", "ports": [0, 2], "inertia": 0.3, "friction": 0.05,
 		"role": "Carries rotation to the next machine in line."},
@@ -197,17 +195,17 @@ const STEAM_AGE: Dictionary = {
 }
 const ALL: Array = [0, 1, 2, 3, "sides"]
 ## Cables and hoses that are hung between two machines: item -> what both ends need, reach in cells.
-const LINKS: Dictionary = {"water_hose": "water", "steam_hose": "steam", "insulated_cable": "wire", "reinforced_cable": "wire"}
+static var LINKS: Dictionary = {"water_hose": "water", "steam_hose": "steam", "data_cable": "data", "hydraulic_hose": "oil", "air_hose": "air"}.merged(EraThree.CABLES.keys().reduce(func(all: Dictionary, id: String) -> Dictionary: return all.merged({id: "wire"}), {}))
 const LINK_MAX: int = 8
-const SPAN_MAX: int = 16 # between two utility poles
+const SPAN_MAX: int = 40 # between two transmission towers
 ## Joules in one piece of fuel, and how many pieces a firebox holds.
 const FUELS: Dictionary = {"coke": 1000000.0, "coal": 900000.0, "charcoal": 360000.0, "wood": 200000.0, "branch": 40000.0}
 const FUEL_MAX: int = 20
 const ASH_J: float = 1500000.0
 ## Gears a custom transmission takes -> teeth.
 const DRIVE_GEARS: Dictionary = {"gear_wood": 12, "iron_gear": 16, "gear_large": 24}
-const GROUPS: PackedStringArray = ["Power", "Transmission", "Control", "Processing", "Logistics", "Water", "Steam", "Electric", "Concrete", "Structure", "Walls", "Roof", "Access"]
-const MOVERS: PackedStringArray = ["hopper", "chute", "conveyor", "conveyor_corner", "inclined_conveyor", "fast_conveyor", "fast_corner", "splitter", "merger", "sorter"]
+const GROUPS: PackedStringArray = ["Power", "Transmission", "Control", "Processing", "Logistics", "Water", "Steam", "Electric", "Switchgear", "Automation", "Meters", "Electronics", "Fluid power", "Own machines", "Railway", "Concrete", "Structure", "Walls", "Roof", "Access"]
+const MOVERS: PackedStringArray = ["hopper", "chute", "conveyor", "conveyor_corner", "inclined_conveyor", "fast_conveyor", "fast_corner", "electric_conveyor", "splitter", "merger", "sorter", "route_gate"]
 const MAX_CHUTES: int = 3
 
 ## Workshop parts live in their own layer (session.structures) and share a cell with a machine.
@@ -293,11 +291,17 @@ static func digs(kind: String) -> bool:
 	return kind == "drill" or (INFO.has(kind) and INFO[kind].has("digs"))
 
 
+static func _all() -> Dictionary:
+	return LateEras.machines(EraFive.with_machines(EraFour.with_machines(EraThree.with_machines(STEAM_AGE.merged(EraTwo.MACHINES)))))
+
+
 ## A table by kind, with the entry of an older machine also under the newer ones that are like it.
-static func shared(table: Dictionary) -> Dictionary:
+static func shared(table: Dictionary, but: PackedStringArray = []) -> Dictionary:
+	if INFO.is_empty(): # the class that asks was loaded before this one had its tables
+		INFO = _all()
 	var out: Dictionary = table.duplicate()
-	for kind: String in EraTwo.MACHINES:
-		if not out.has(kind) and table.has(like(kind)):
+	for kind: String in INFO:
+		if not out.has(kind) and table.has(like(kind)) and not but.has(kind):
 			out[kind] = table[like(kind)]
 	return out
 

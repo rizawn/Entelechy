@@ -11,6 +11,7 @@ signal felled(pos: Vector3)
 ## The player opened a storage crate, a machine or a workbench.
 signal crate_opened(cell: Vector2i)
 signal machine_opened(cell: Vector2i)
+signal board_opened(cell: Vector2i)
 
 const REACH_FP: float = 4.5
 const REACH_ENG: float = 30.0
@@ -49,6 +50,8 @@ var plant: PlantUse = PlantUse.new(self)
 var plans: PlanUse = PlanUse.new(self)
 var site: SiteUse = SiteUse.new(self)
 var ground: GroundUse = GroundUse.new(self)
+var rail: RailUse = RailUse.new(self)
+var store: StoreUse = StoreUse.new(self)
 
 
 func setup(s: GameSession, r: CameraRig, c: ChunkManager, b: BuildManager, m: MechSim, ui_hover: Callable) -> void:
@@ -171,6 +174,8 @@ func rotate_build() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if not enabled or rig.is_switching():
 		return
+	if rail.riding > 0 and rail.drive(event):
+		return
 	if event.is_action_pressed("interact"):
 		if event is InputEventKey:
 			use_hovered()
@@ -199,10 +204,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	elif event.is_action_pressed("configure"):
 		var cell: Variant = hover.get("cell")
 		if session.buildings.has(cell):
-			if BuildingDB.is_station(session.buildings[cell]["kind"]) or session.buildings[cell]["kind"] == "workbench":
+			if not plant.holds_cable(cell) and ElText.opens(session.buildings[cell]["kind"]) and session.buildings[cell]["kind"] != "computer":
+				board_opened.emit(cell)
+			elif not plant.holds_cable(cell) and (BuildingDB.is_station(session.buildings[cell]["kind"]) or session.buildings[cell]["kind"] == "workbench"):
 				machine_opened.emit(cell)
 			else:
 				plant.configure(cell)
+		elif hover.has("car"):
+			rail.second(hover["car"])
 		elif site.active():
 			site.next_kind()
 	elif rig.first_person and event.is_action_pressed("zoom_in"):
@@ -229,6 +238,7 @@ func use_hovered() -> void:
 
 func _process(delta: float) -> void:
 	_gather_cd = maxf(_gather_cd - delta, 0.0)
+	rail.process()
 	if not enabled:
 		return
 	_update_hover()
@@ -290,6 +300,10 @@ func primary_press() -> void:
 		_use_building(hover["cell"], String(hover["kind"]))
 	elif t == "water":
 		plant.fill_bucket()
+	elif t == "car":
+		rail.click(hover["car"])
+	elif t == "vehicle":
+		store.click(hover["vehicle"])
 	elif t == "part" and BuildingDB.STRUCTURES[hover["kind"]].has("opens"):
 		var key: Vector3i = hover["part"]
 		build.toggle_part(key)
@@ -331,6 +345,12 @@ func remove_hovered() -> void:
 		cell = hover["cell"]
 	if hover.get("type") == "site":
 		site.give_up(hover["key"])
+		return
+	if hover.has("car"):
+		rail.take(hover["car"])
+		return
+	if hover.has("vehicle"):
+		store.take(hover["vehicle"])
 		return
 	var part: Variant = hover.get("part")
 	if cell == null and part != null:
@@ -395,6 +415,9 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 	inspector = {}
 	_has_target = false
 	var fp: bool = rig.first_person
+	if rail.riding > 0:
+		rail.tell()
+		return
 	if plans.active():
 		plans.pick(origin, dir)
 		return
@@ -415,7 +438,8 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 			prompt = "[LMB] Fill the bucket"
 			_clear_highlights()
 			return
-	if site.pick(origin, dir, minf(float(bld.get("t", INF)), float(res.get("t", INF)))):
+	var first: float = minf(float(bld.get("t", INF)), float(res.get("t", INF)))
+	if rail.pick(origin, dir, first) or store.pick(origin, dir, first) or site.pick(origin, dir, first):
 		_clear_highlights()
 		ground.hide()
 		return
@@ -437,23 +461,7 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 		return
 	_highlight_building(null)
 	if not res.is_empty():
-		ground.hide()
-		var def: Dictionary = ItemDB.RESOURCES[res["kind"]]
-		var in_reach: bool = _in_reach(res["pos"], REACH_FP if fp else REACH_ENG)
-		var node_src: Dictionary = chunks.get_resource(String(res["id"]))
-		_highlight_resource(node_src.get("node", null) if in_reach else null)
-		hover = {"type": "resource", "id": res["id"], "kind": res["kind"]}
-		var title: String = String(def["name"])
-		if int(def["hits"]) <= 0:
-			hover = {"type": "decor", "kind": res["kind"]}
-			prompt = title
-		elif in_reach:
-			var left: int = int(node_src.get("remaining", def["hits"]))
-			prompt = "[Hold LMB] %s %s  (%d of %d left, %d %s each)" % [
-				def["verb"], title, left, int(def["hits"]), int(def["per_hit"]), ItemDB.item_name(String(def["item"])).to_lower()]
-		else:
-			hover = {}
-			prompt = "%s (too far away)" % title
+		ground.describe(res, _in_reach(res["pos"], REACH_FP if fp else REACH_ENG))
 		return
 	_highlight_resource(null)
 	ground.pick(origin, dir)
@@ -471,12 +479,10 @@ func _describe_building(cell: Vector2i, kind: String) -> void:
 	prompt = "%s   [X] remove" % use.prompt(cell, kind)
 
 
-## A workbench stands within reach.
-func at_bench() -> bool:
-	for cell: Vector2i in session.buildings:
-		if session.buildings[cell]["kind"] == "workbench" and _in_reach(build.model_position(cell), REACH_FP + 1.0 if rig.first_person else REACH_ENG):
-			return true
-	return false
+## The kinds of benches that stand within reach.
+func benches() -> Array:
+	return RecipeDB.BENCHES.filter(func(kind: String) -> bool: return session.buildings.keys().any(func(c: Vector2i) -> bool:
+		return session.buildings[c]["kind"] == kind and _in_reach(build.model_position(c), REACH_FP + 1.0 if rig.first_person else REACH_ENG)))
 
 
 # ------------------------------------------------------------------ highlight
