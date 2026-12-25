@@ -89,3 +89,19 @@
 | [Foil mill](foil_mill.md) | 36 | Six ground rolls behind each other. Copper foil and film of one even thickness, half as much again as a rolling mill makes of a strip. |
 | [Industrial electronics assembler](industrial_electronics_assembler.md) | 39 | Prints, drills, places, solders and tests in one housing. Give it orders: which board, which revision, how many. It takes the parts from belts, arms and component feeders beside it and stops when an order is done. |
 
+## Era VI, Automation
+
+| Item | Stage | What for |
+|---|---|---|
+| [Assembly station](assembly_station.md) | 50 | A bench for robots: whatever a mechanical or an electronics assembler makes, put together by an arm with an assembly tool. It does nothing by itself. |
+
+## Era VII, Precision Engineering
+
+| Item | Stage | What for |
+|---|---|---|
+| [Hydraulic press](hydraulic_press.md) | 57 | Up to 240 kN. A piece lies under it until the ram has gone all the way through; with too little pressure it stops there and nothing is made. |
+| [CNC lathe](cnc_lathe.md) | 60 | Cuts round parts out of a bar, step after step as their job says. Tools go in by hand and wear by what they cut. A worn one gives misfit parts, a blunt one breaks. Pour cutting fluid in: dry tools last a third. |
+| [CNC mill](cnc_mill.md) | 60 | Cuts plates, pockets, holes and gears out of a block. What it cuts comes out as steel scrap. It starts by itself, or on a signal at START when that is wired. |
+| [Polymer printer](polymer_printer.md) | 61 | Lays a part down out of wire, layer on layer. It needs no tools and no clamp, and more time. Half a minute without current and the part comes loose. |
+| [Machine assembly bench](machine_bench.md) | 62 | Puts machines together: stands, and every machine whose plan you have closed. What goes in is what is in the plan. |
+

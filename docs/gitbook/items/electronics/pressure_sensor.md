@@ -8,7 +8,7 @@ A skin of steel that bends. Stands against a boiler or steam line.
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electronics |
 | Required research | Stage 30, Analog electronics |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ A skin of steel that bends. Stands against a boiler or steam line.
 
 - Electronics workbench: 4 [Precision resistor](../components/precision_resistor.md), 1 [Operational amplifier](../components/operational_amplifier.md), 1 [Industrial seal](../materials/industrial_seal.md), 1 [Steel sheet](../materials/steel_sheet.md) → 1 [Pressure sensor](../electronics/pressure_sensor.md) (needs a [Precision screwdriver](../tools/precision_screwdriver.md) in the bag)
 - Electronics assembler: 4 [Precision resistor](../components/precision_resistor.md), 1 [Operational amplifier](../components/operational_amplifier.md), 1 [Industrial seal](../materials/industrial_seal.md), 1 [Steel sheet](../materials/steel_sheet.md) → 1 [Pressure sensor](../electronics/pressure_sensor.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 4 [Precision resistor](../components/precision_resistor.md), 1 [Operational amplifier](../components/operational_amplifier.md), 1 [Industrial seal](../materials/industrial_seal.md), 1 [Steel sheet](../materials/steel_sheet.md) → 1 [Pressure sensor](../electronics/pressure_sensor.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 

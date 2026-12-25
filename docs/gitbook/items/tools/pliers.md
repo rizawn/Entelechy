@@ -18,7 +18,7 @@ Take one cable off at a time. A burnt one is lost.
 
 ## Main uses
 
-- Tool for making: [Heating wire](../materials/heating_wire.md), [Spring](../materials/steel_spring.md)
+- Tool for making: [Heating wire](../materials/heating_wire.md), [Spring](../materials/steel_spring.md), [Filter element](../materials/filter_element.md), [Air hose](../materials/air_hose.md)
 
 ## Related
 

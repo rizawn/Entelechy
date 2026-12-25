@@ -8,7 +8,7 @@ The clock for your finger: OUT rises once for each press, without the chatter of
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electrical components |
 | Required research | Stage 32, Digital logic |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ The clock for your finger: OUT rises once for each press, without the chatter of
 
 - Electronics workbench: 1 [Push button, closing](../electrical/push_button_no.md), 2 [NPN transistor](../components/npn_transistor.md), 2 [Carbon resistor](../components/carbon_resistor.md), 1 [Lead frame](../materials/lead_frame.md) → 1 [Pulse button](../components/pulse_button.md) (needs a [Tweezers](../tools/tweezers.md) in the bag)
 - Electronics assembler: 1 [Push button, closing](../electrical/push_button_no.md), 2 [NPN transistor](../components/npn_transistor.md), 2 [Carbon resistor](../components/carbon_resistor.md), 1 [Lead frame](../materials/lead_frame.md) → 2 [Pulse button](../components/pulse_button.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Push button, closing](../electrical/push_button_no.md), 2 [NPN transistor](../components/npn_transistor.md), 2 [Carbon resistor](../components/carbon_resistor.md), 1 [Lead frame](../materials/lead_frame.md) → 2 [Pulse button](../components/pulse_button.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Component
 

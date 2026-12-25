@@ -86,7 +86,7 @@ func test_every_recipe_can_be_laid_out_and_found_again() -> void:
 			continue
 		check(r["at"] == RecipeDB.HAND or BuildingDB.is_kind(r["at"]), "%s has a station" % id)
 		if not RecipeDB.by_hand(id):
-			check(float(r.get("load", r.get("heat", 0.0))) > 0.0, "%s takes torque or heat" % id)
+			check(float(r.get("load", r.get("heat", r.get("kn", 0.0)))) > 0.0 or r.has("job") or BuildingDB.INFO[r["at"]].get("by_robot", false), "%s takes torque, heat, the force of a press, a job or a robot" % id)
 			continue
 		var width: int = 2 if r["at"] == RecipeDB.HAND else 3
 		check(Crafting.match_grid(Crafting.layout(id, width), width, RecipeDB.BENCHES if width == 3 else []).has(id), "%s matches its own layout" % id)
@@ -130,7 +130,7 @@ func test_everything_can_be_made_from_the_wild() -> void:
 			if known.has_all(["tree_tap", "collection_cup"]) and not known.has("latex"):
 				known["latex"] = true # drips from a tapped tree
 				grew = true
-			for from: Array in [["stone_furnace", "ash"], ["empty_bucket", "half_bucket"], ["empty_bucket", "filled_bucket"], ["copper_strip", "wire_offcut"], ["wooden_shovel", "soil"]]:
+			for from: Array in [["stone_furnace", "ash"], ["empty_bucket", "half_bucket"], ["empty_bucket", "filled_bucket"], ["copper_strip", "wire_offcut"], ["wooden_shovel", "soil"], ["cnc_lathe", "misfit_part"]]:
 				if known.has(from[0]): # left over, filled at the water, cut off at the bench
 					known[from[1]] = true
 		for kind: String in Quests.TIERS[stage - 1]["unlocks"]:

@@ -8,7 +8,7 @@ Three lamps on a pole and a horn, each lit by a signal. To be seen across a hall
 | Era | Era V, Advanced Materials and Circuit Design |
 | Category | Electronics |
 | Required research | Stage 40, Logic systems |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Three lamps on a pole and a horn, each lit by a signal. To be seen across a hall
 
 - Electronics workbench: 1 [Steel tube](../materials/steel_tube.md), 3 [Coloured lens](../materials/coloured_lens.md), 6 [Light-emitting diode](../components/led.md), 1 [Buzzer](../electrical/buzzer.md), 4 [NPN transistor](../components/npn_transistor.md) → 1 [Signal tower](../electronics/signal_tower.md) (needs a [Precision screwdriver](../tools/precision_screwdriver.md) in the bag)
 - Electronics assembler: 1 [Steel tube](../materials/steel_tube.md), 3 [Coloured lens](../materials/coloured_lens.md), 6 [Light-emitting diode](../components/led.md), 1 [Buzzer](../electrical/buzzer.md), 4 [NPN transistor](../components/npn_transistor.md) → 1 [Signal tower](../electronics/signal_tower.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Steel tube](../materials/steel_tube.md), 3 [Coloured lens](../materials/coloured_lens.md), 6 [Light-emitting diode](../components/led.md), 1 [Buzzer](../electrical/buzzer.md), 4 [NPN transistor](../components/npn_transistor.md) → 1 [Signal tower](../electronics/signal_tower.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 

@@ -8,7 +8,7 @@ Tells the volts at the machine behind it.
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electronics |
 | Required research | Stage 30, Analog electronics |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Tells the volts at the machine behind it.
 
 - Electronics workbench: 4 [Precision resistor](../components/precision_resistor.md), 4 [Signal diode](../components/signal_diode.md), 1 [Operational amplifier](../components/operational_amplifier.md), 1 [Terminal block](../materials/terminal_block.md) → 1 [Voltage sensor](../electronics/voltage_sensor.md) (needs a [Precision screwdriver](../tools/precision_screwdriver.md) in the bag)
 - Electronics assembler: 4 [Precision resistor](../components/precision_resistor.md), 4 [Signal diode](../components/signal_diode.md), 1 [Operational amplifier](../components/operational_amplifier.md), 1 [Terminal block](../materials/terminal_block.md) → 1 [Voltage sensor](../electronics/voltage_sensor.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 4 [Precision resistor](../components/precision_resistor.md), 4 [Signal diode](../components/signal_diode.md), 1 [Operational amplifier](../components/operational_amplifier.md), 1 [Terminal block](../materials/terminal_block.md) → 1 [Voltage sensor](../electronics/voltage_sensor.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 

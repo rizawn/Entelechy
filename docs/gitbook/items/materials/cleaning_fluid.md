@@ -18,10 +18,10 @@ Takes flux and finger marks off a board before it is coated.
 
 ## Main uses
 
-- Goes into: [Protective coating](../materials/protective_coating.md), [Solder paste](../materials/solder_paste.md)
+- Goes into: [Protective coating](../materials/protective_coating.md), [Solder paste](../materials/solder_paste.md), [Cutting fluid](../materials/cutting_fluid.md)
 
 ## Related
 
-[Resin feedstock](../materials/resin_precursor.md), [Ash](../materials/ash.md), [Protective coating](../materials/protective_coating.md), [Solder paste](../materials/solder_paste.md)
+[Resin feedstock](../materials/resin_precursor.md), [Ash](../materials/ash.md), [Protective coating](../materials/protective_coating.md), [Solder paste](../materials/solder_paste.md), [Cutting fluid](../materials/cutting_fluid.md)
 
 [All materials and parts](README.md)

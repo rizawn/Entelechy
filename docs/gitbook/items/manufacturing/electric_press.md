@@ -52,6 +52,11 @@ A flywheel and a crank press casings and brackets out of sheet in one stroke. Th
 - 1 [Refined rubber](../materials/refined_rubber.md) → 4 [Sealing gasket](../materials/sealing_gasket.md) (25.0 N·m, 15.0 runs a minute at 60 rpm)
 - 1 [Copper bar](../materials/copper_bar.md) → 3 [Heat sink blank](../materials/heat_sink_blank.md) (40.0 N·m, 15.0 runs a minute at 60 rpm)
 - 1 [Copper strip](../materials/copper_strip.md), 1 [Refined tin](../materials/refined_tin.md) → 24 [Connector pins](../materials/connector_pins.md) (25.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Steel sheet](../materials/steel_sheet.md) → 4 [Mounting rail](../materials/mounting_rail.md) (25.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Steel tube](../materials/steel_tube.md), 2 [Steel sheet](../materials/steel_sheet.md) → 1 [Robot link](../materials/robot_link.md) (40.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Refined rubber](../materials/refined_rubber.md) → 4 [Suction cup](../materials/suction_cup.md) (20.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Bronze ingot](../materials/bronze_ingot.md) → 4 [Silencer](../materials/silencer.md) (60.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Dense ceramic](../materials/dense_ceramic.md), 1 [Coke](../materials/coke.md), 1 [Steel ingot](../materials/steel_ingot.md) → 6 [Carbide insert](../materials/carbide_insert.md) (70.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 

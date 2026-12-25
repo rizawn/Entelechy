@@ -1,5 +1,5 @@
 extends SceneTree
-## Writes the reference pages of docs/gitbook and the catalogues of Era II to V from the registries the game
+## Writes the reference pages of docs/gitbook and the catalogues of Era II to VII from the registries the game
 ## itself reads, so that no page can promise something the game does not have.
 ##   godot --headless --path <game> -s res://tests/gitbook.gd
 
@@ -10,8 +10,9 @@ const FOLDERS: Dictionary = {"resources": "Resources", "materials": "Materials a
 	"components": "Electronic components", "chips": "Integrated circuits", "electronics": "Electronics and computers"}
 const FOUR: Script = preload("res://tests/gitbook_four.gd")
 const FIVE: Script = preload("res://tests/gitbook_five.gd")
+const LATE: Script = preload("res://tests/gitbook_late.gd")
 const DIALS: PackedStringArray = ["tachometer", "thermometer", "steam_gauge", "water_meter", "electric_meter", "current_meter", "measuring_tape", "load"]
-const ERAS: PackedStringArray = ["Era I, Mechanical Age", "Era 1.5, Steambridge", "Era II, Industrial Revolution", "Era III, Electrical Revolution", "Era IV, Electronic and Digital Age", "Era V, Advanced Materials and Circuit Design"]
+const ERAS: PackedStringArray = ["Era I, Mechanical Age", "Era 1.5, Steambridge", "Era II, Industrial Revolution", "Era III, Electrical Revolution", "Era IV, Electronic and Digital Age", "Era V, Advanced Materials and Circuit Design", "Era VI, Automation", "Era VII, Precision Engineering"]
 const SIDES: PackedStringArray = ["front", "right", "back", "left"]
 ## What the panel of a machine says, by what the machine is.
 const STATES: Dictionary = {
@@ -90,6 +91,10 @@ func _new_four(id: String) -> bool:
 
 
 func _era(id: String) -> int:
+	if EraSeven.MACHINES.has(id) or EraSix.MACHINES.has(id) or _stage(id) > Quests.ERA_FIVE and _stage(id) <= Quests.ERA_SIX:
+		return 6
+	if EraEight.MACHINES.has(id) or _stage(id) > Quests.ERA_SIX:
+		return 7
 	if EraFive.owns(id) or _stage(id) > Quests.ERA_FOUR:
 		return 5
 	if _new_four(id):
@@ -306,6 +311,14 @@ func _blueprints() -> void:
 		_write(FIVE.PAGES + FIVE.file_of(id), five.page(id, item))
 	_write(FIVE.PAGES + "README.md", five.index())
 	five.engineering(func(file: String, t: PackedStringArray) -> void: _write(CATALOGUES + file, t))
+	for id: String in PlanBook.all():
+		_write(LATE.PAGES + LATE.file_of(id), LATE.page(id, item))
+	_write(LATE.PAGES + "README.md", LATE.index())
+	_write(LATE.PAGES + "languages.md", LATE.languages())
+	_write(BOOK + "eras/7-automation-age.md", LATE.age("Era VI: the Automation Age", ["One controller learns whatever is written into it, arms and vehicles do the carrying, and one cable tells everybody what everybody knows.",
+		"[Controllers](../guides/72-modular-controllers.md), [Robots](../guides/73-robots.md), [Networks](../guides/74-networks-and-control-rooms.md), [Warehouse and vehicles](../guides/75-warehouse-and-vehicles.md)"], Quests.ERA_FIVE + 1, Quests.ERA_SIX))
+	_write(BOOK + "eras/8-precision-engineering.md", LATE.age("Era VII: Precision Engineering", ["Oil and air, parts made to measure, tools that follow a drawing, machines nobody else has, and in the end whole works set down as one.",
+		"[Oil and air](../guides/76-oil-and-air.md), [Parts and machine tools](../guides/77-parts-and-machine-tools.md), [Machines of your own](../guides/78-machines-of-your-own.md), [Whole works](../guides/79-whole-works.md)"], Quests.ERA_SIX + 1, Quests.TIERS.size()))
 	for id: String in five.audit():
 		print("BLUEPRINT %s %s" % [id, five.audit()[id]])
 
@@ -326,10 +339,10 @@ func _index(folder: String) -> PackedStringArray:
 ## The navigation: hand-written chapters first, then every reference page.
 func _summary() -> void:
 	var t: PackedStringArray = ["# Summary", "", "* [Entelechy](README.md)"]
-	for part: String in ["", "eras", "guides", "tutorials", "blueprints/core"]:
+	for part: String in ["", "eras", "guides", "tutorials", "blueprints/core", "blueprints/plans"]:
 		var dir: String = _path(BOOK + part)
 		if part != "":
-			t.append_array(["", "## " + {"eras": "Technology eras", "guides": "Engineering guides", "tutorials": "Tutorials", "blueprints/core": "Blueprint library"}[part], ""])
+			t.append_array(["", "## " + {"eras": "Technology eras", "guides": "Engineering guides", "tutorials": "Tutorials", "blueprints/core": "Blueprint library", "blueprints/plans": "Plans"}[part], ""])
 		var files: Array = Array(DirAccess.get_files_at(dir)) if DirAccess.dir_exists_absolute(dir) else []
 		files.sort()
 		for f: String in files:
@@ -355,7 +368,7 @@ func _table(file: String, title: String, head: String, ids: Array, row: Callable
 
 
 func _catalogue(era: int) -> void:
-	var no: String = ["", "I", "II", "III", "IV", "V"][era]
+	var no: String = ["", "I", "II", "III", "IV", "V", "VI", "VII"][era]
 	var new: Array = pages.keys().filter(func(id: String) -> bool: return _era(id) == era)
 	var ref: Callable = func(id: String) -> String: return "[%s](../gitbook/items/%s/%s.md) | `%s`" % [ItemDB.item_name(id), pages[id], id, id]
 	var ways: Callable = func(id: String) -> String: return "; ".join(RecipeDB.making(id).map(func(w: String) -> String: return "%s: %s" % [RecipeDB.station_name(w), ItemDB.cost_text(RecipeDB.RECIPES[w]["in"])]))
@@ -370,7 +383,7 @@ func _catalogue(era: int) -> void:
 	_table("ERA_%s_MACHINE_CATALOG.md" % no, "Era %s: machines and network parts" % no, "| Name | Id | Stage | Group | Base class | Inertia kg·m² | Friction N·m | Steam W | Recipes | What for |", new.filter(func(id: String) -> bool: return BuildingDB.INFO.has(id)), func(id: String) -> String:
 		var i: Dictionary = BuildingDB.INFO[id]
 		return "| %s | %d | %s | %d | %s | %s | %s | %d | %s |" % [ref.call(id), _stage(id), i["group"], int(i.get("base", 0)), i.get("inertia", "-"), i.get("friction", "-"), i.get("watts", "-"), RecipeDB.at(id).size(), i["role"]])
-	var recipes: Array = RecipeDB.RECIPES.keys().filter(func(id: String) -> bool: return RecipeDB.stage(id) > [Quests.BRIDGE, Quests.ERA_TWO, Quests.ERA_THREE, Quests.ERA_FOUR][era - 2] and RecipeDB.stage(id) <= [Quests.ERA_TWO, Quests.ERA_THREE, Quests.ERA_FOUR, Quests.TIERS.size()][era - 2] and not RecipeDB.RECIPES[id].get("own", false))
+	var recipes: Array = RecipeDB.RECIPES.keys().filter(func(id: String) -> bool: return RecipeDB.stage(id) > [Quests.BRIDGE, Quests.ERA_TWO, Quests.ERA_THREE, Quests.ERA_FOUR, Quests.ERA_FIVE, Quests.ERA_SIX][era - 2] and RecipeDB.stage(id) <= [Quests.ERA_TWO, Quests.ERA_THREE, Quests.ERA_FOUR, Quests.ERA_FIVE, Quests.ERA_SIX, Quests.TIERS.size()][era - 2] and not RecipeDB.RECIPES[id].get("own", false))
 	_table("ERA_%s_RECIPE_INDEX.md" % no, "Era %s: recipes" % no, "| Id | Stage | Where | In | Out | Work |", recipes, func(id: String) -> String:
 		var r: Dictionary = RecipeDB.RECIPES[id]
 		return "| `%s` | %d | %s | %s | %s | %s |" % [id, RecipeDB.stage(id), RecipeDB.station_name(id), ItemDB.cost_text(r["in"]) if not (r["in"] as Dictionary).is_empty() else "the patch", ItemDB.cost_text(r["out"]),
@@ -382,6 +395,8 @@ func _catalogues() -> void:
 	_catalogue(3)
 	_catalogue(4)
 	_catalogue(5)
+	_catalogue(6)
+	_catalogue(7)
 	var refer: Callable = func(id: String) -> String: return "[%s](../gitbook/items/%s/%s.md) | `%s`" % [ItemDB.item_name(id), pages[id], id, id]
 	FOUR.catalogues(func(file: String, t: PackedStringArray) -> void: _write(CATALOGUES + file, t), _table, pages.keys().filter(func(id: String) -> bool: return _era(id) >= 4), refer, _stage)
 	_table("ERA_III_COMPONENT_CATALOG.md", "Era III: components of a board", "| Name | Id | Stage | What for | Posts | Fields |", EraThreeParts.PARTS.keys(), func(id: String) -> String:
@@ -389,7 +404,7 @@ func _catalogues() -> void:
 	var t: PackedStringArray = ["# Technology tree", "", "Written by `entelechy/tests/gitbook.gd`. Stages open one after another in a survival world; every goal is measured in the world, nothing is bought with points.", ""]
 	for i in Quests.TIERS.size():
 		var q: Dictionary = Quests.TIERS[i]
-		t.append_array(["## Stage %d: %s (%s)" % [i + 1, q["name"], ERAS[0 if i < 7 else 1 if i < Quests.BRIDGE else 2 if i < Quests.ERA_TWO else 3 if i < Quests.ERA_THREE else 4 if i < Quests.ERA_FOUR else 5]], "", String(q.get("why", "")), ""])
+		t.append_array(["## Stage %d: %s (%s)" % [i + 1, q["name"], ERAS[0 if i < 7 else 1 if i < Quests.BRIDGE else 2 if i < Quests.ERA_TWO else 3 if i < Quests.ERA_THREE else 4 if i < Quests.ERA_FOUR else 5 if i < Quests.ERA_FIVE else 6 if i < Quests.ERA_SIX else 7]], "", String(q.get("why", "")), ""])
 		for g: Array in q["goals"]:
 			t.append("- Goal: %s" % g[1])
 		t.append_array(["", "Opens: %s" % ", ".join((q["unlocks"] as Array).map(ItemDB.item_name)), ""])
@@ -397,5 +412,6 @@ func _catalogues() -> void:
 	_write(CATALOGUES + "ERA_III_TECHNOLOGY_TREE.md", t)
 	_write(CATALOGUES + "ERA_IV_TECHNOLOGY_TREE.md", t)
 	_write(CATALOGUES + "ERA_V_TECHNOLOGY_TREE.md", t)
+	_write(CATALOGUES + "ERA_VII_TECHNOLOGY_TREE.md", t)
 	t[2] = "Copy of the tree in the game: the journal shows the same goals."
 	_write(BOOK + "eras/9-all-stages.md", t)

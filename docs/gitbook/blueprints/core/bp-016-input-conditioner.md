@@ -28,7 +28,7 @@ Makes one clean edge out of a contact that chatters, and tells when a level is n
 
 ![Drawing of BP-016](img/bp-016.png)
 
-Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
+Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
 
 ```
 in RAW@1

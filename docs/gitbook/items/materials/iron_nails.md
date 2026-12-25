@@ -19,10 +19,10 @@ For formwork and heavy timber.
 
 ## Main uses
 
-- Goes into: [Concrete float](../tools/concrete_float.md), [Wheelbarrow](../tools/wheelbarrow.md), [Formwork panel](../materials/formwork_panel.md), [Formwork corner](../materials/formwork_corner.md), [Casting frame](../materials/casting_frame.md)
+- Goes into: [Concrete float](../tools/concrete_float.md), [Wheelbarrow](../tools/wheelbarrow.md), [Formwork panel](../materials/formwork_panel.md), [Formwork corner](../materials/formwork_corner.md), [Casting frame](../materials/casting_frame.md), [Pallet](../logistics/pallet.md)
 
 ## Related
 
-[Iron rod](../materials/iron_rod.md), [Concrete float](../tools/concrete_float.md), [Wheelbarrow](../tools/wheelbarrow.md), [Formwork panel](../materials/formwork_panel.md), [Formwork corner](../materials/formwork_corner.md), [Casting frame](../materials/casting_frame.md)
+[Iron rod](../materials/iron_rod.md), [Concrete float](../tools/concrete_float.md), [Wheelbarrow](../tools/wheelbarrow.md), [Formwork panel](../materials/formwork_panel.md), [Formwork corner](../materials/formwork_corner.md), [Casting frame](../materials/casting_frame.md), [Pallet](../logistics/pallet.md)
 
 [All materials and parts](README.md)

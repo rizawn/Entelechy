@@ -32,7 +32,7 @@ Forward or back, never both, and a rest between them.
 
 ![Drawing of BP-021](img/bp-021.png)
 
-Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
+Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
 
 ```
 in FORWARD@1
@@ -121,6 +121,6 @@ Put the board into an electronics housing or a control rack that gets 12 to 60 V
 
 ## Used in
 
-No other official blueprint uses it.
+[BP-061 Backup supply](bp-061-backup-supply.md)
 
 [All blueprints](README.md)

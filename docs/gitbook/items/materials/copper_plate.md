@@ -22,10 +22,10 @@ Hammered flat without any fire.
 
 ## Main uses
 
-- Goes into: [Copper nails](../materials/nails.md), [Bearing](../materials/bearing.md), [Lathe](../manufacturing/lathe.md), [Research desk](../manufacturing/research_workbench.md), [Brick kiln](../thermal/brick_kiln.md), [Heat-proof seal](../materials/metal_seal.md), [Bucket](../tools/empty_bucket.md), [Fill funnel](../fluids/fill_funnel.md), [Water tank](../fluids/water_tank.md), [Collection cup](../materials/collection_cup.md), [Copper strip](../materials/copper_strip.md), [Steam gauge](../instrumentation/steam_gauge.md), [Commutator](../materials/commutator.md), [Brushes](../materials/brush_assembly.md) and 7 more
+- Goes into: [Copper nails](../materials/nails.md), [Bearing](../materials/bearing.md), [Lathe](../manufacturing/lathe.md), [Research desk](../manufacturing/research_workbench.md), [Brick kiln](../thermal/brick_kiln.md), [Heat-proof seal](../materials/metal_seal.md), [Bucket](../tools/empty_bucket.md), [Fill funnel](../fluids/fill_funnel.md), [Water tank](../fluids/water_tank.md), [Collection cup](../materials/collection_cup.md), [Copper strip](../materials/copper_strip.md), [Steam gauge](../instrumentation/steam_gauge.md), [Commutator](../materials/commutator.md), [Brushes](../materials/brush_assembly.md) and 8 more
 
 ## Related
 
-[Copper grit](../materials/copper_grit.md), [Refined copper](../materials/refined_copper.md), [Copper nails](../materials/nails.md), [Bearing](../materials/bearing.md), [Lathe](../manufacturing/lathe.md), [Research desk](../manufacturing/research_workbench.md), [Brick kiln](../thermal/brick_kiln.md), [Heat-proof seal](../materials/metal_seal.md), [Bucket](../tools/empty_bucket.md), [Fill funnel](../fluids/fill_funnel.md) and 13 more
+[Copper grit](../materials/copper_grit.md), [Refined copper](../materials/refined_copper.md), [Copper nails](../materials/nails.md), [Bearing](../materials/bearing.md), [Lathe](../manufacturing/lathe.md), [Research desk](../manufacturing/research_workbench.md), [Brick kiln](../thermal/brick_kiln.md), [Heat-proof seal](../materials/metal_seal.md), [Bucket](../tools/empty_bucket.md), [Fill funnel](../fluids/fill_funnel.md) and 14 more
 
 [All materials and parts](README.md)

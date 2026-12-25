@@ -18,7 +18,7 @@ Sets up formwork.
 
 ## Main uses
 
-- Used by hand, as described above.
+- Tool for making: [Pallet](../logistics/pallet.md)
 
 ## Related
 

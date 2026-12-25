@@ -47,10 +47,10 @@ Its roller lies against a belt, crate or rail. 11-14 closes while something is t
 
 ## Main uses
 
-- Goes into: [Electric inserter](../electrical/electric_inserter.md)
+- Goes into: [Electric inserter](../electrical/electric_inserter.md), [Hydraulic clamp](../power/hydraulic_clamp.md), [Air clamp](../power/air_clamp.md), [Power chuck](../materials/power_chuck.md)
 
 ## Related
 
-[Contact set](../materials/contact_tip.md), [Steel rod](../materials/steel_rod.md), [Spring](../materials/steel_spring.md), [Terminal block](../materials/terminal_block.md), [Electric inserter](../electrical/electric_inserter.md)
+[Contact set](../materials/contact_tip.md), [Steel rod](../materials/steel_rod.md), [Spring](../materials/steel_spring.md), [Terminal block](../materials/terminal_block.md), [Electric inserter](../electrical/electric_inserter.md), [Hydraulic clamp](../power/hydraulic_clamp.md), [Air clamp](../power/air_clamp.md), [Power chuck](../materials/power_chuck.md)
 
 [All electrical](README.md)

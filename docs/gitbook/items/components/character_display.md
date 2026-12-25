@@ -8,7 +8,7 @@ Two lines of sixteen signs. Each time STB rises it takes the sign at D0 to D7; 1
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electrical components |
 | Required research | Stage 32, Digital logic |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Two lines of sixteen signs. Each time STB rises it takes the sign at D0 to D7; 1
 
 - Electronics workbench: 2 [Clear glass](../materials/electronic_glass.md), 16 [Light-emitting diode](../components/led.md), 2 [Register chip, 8 bits](../chips/ic_register_8.md), 2 [Decoder chip](../chips/ic_decoder.md), 2 [Lead frame](../materials/lead_frame.md) → 1 [Character display](../components/character_display.md) (needs a [Tweezers](../tools/tweezers.md) in the bag)
 - Electronics assembler: 2 [Clear glass](../materials/electronic_glass.md), 16 [Light-emitting diode](../components/led.md), 2 [Register chip, 8 bits](../chips/ic_register_8.md), 2 [Decoder chip](../chips/ic_decoder.md), 2 [Lead frame](../materials/lead_frame.md) → 2 [Character display](../components/character_display.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Assembly station: 2 [Clear glass](../materials/electronic_glass.md), 16 [Light-emitting diode](../components/led.md), 2 [Register chip, 8 bits](../chips/ic_register_8.md), 2 [Decoder chip](../chips/ic_decoder.md), 2 [Lead frame](../materials/lead_frame.md) → 2 [Character display](../components/character_display.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Component
 
@@ -46,10 +47,10 @@ q6=DFF(D6,STB)  q7=DFF(D7,STB)  up=ONE()  turn=TFF(up,STB,R)  wipe=BUF(R)
 
 ## Main uses
 
-- Used by hand, as described above.
+- Goes into: [Operator screen](../electronics/hmi_panel.md)
 
 ## Related
 
-[Clear glass](../materials/electronic_glass.md), [Light-emitting diode](../components/led.md), [Register chip, 8 bits](../chips/ic_register_8.md), [Decoder chip](../chips/ic_decoder.md), [Lead frame](../materials/lead_frame.md)
+[Clear glass](../materials/electronic_glass.md), [Light-emitting diode](../components/led.md), [Register chip, 8 bits](../chips/ic_register_8.md), [Decoder chip](../chips/ic_decoder.md), [Lead frame](../materials/lead_frame.md), [Operator screen](../electronics/hmi_panel.md)
 
 [All electronic components](README.md)

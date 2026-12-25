@@ -48,10 +48,10 @@ m3=MUX(x3,D3,LD)  Q0=DFF(m0,C,R)  Q1=DFF(m1,C,R)  Q2=DFF(m2,C,R)  Q3=DFF(m3,C,R)
 
 ## Main uses
 
-- Goes into: [Logic analyzer](../electronics/logic_analyzer.md), [Wafer tester](../manufacturing/chip_tester.md)
+- Goes into: [Logic analyzer](../electronics/logic_analyzer.md), [Wafer tester](../manufacturing/chip_tester.md), [Counter module](../electronics/plc_counter.md), [Stepper drive](../materials/stepper_drive.md), [Large display](../materials/large_display.md)
 
 ## Related
 
-[NPN transistor](../components/npn_transistor.md), [Carbon resistor](../components/carbon_resistor.md), [Ceramic plate](../materials/ceramic_substrate.md), [Lead frame](../materials/lead_frame.md), [Mounted logic die](../materials/mounted_logic_die.md), [Chip package](../materials/ic_package.md), [Logic analyzer](../electronics/logic_analyzer.md), [Wafer tester](../manufacturing/chip_tester.md)
+[NPN transistor](../components/npn_transistor.md), [Carbon resistor](../components/carbon_resistor.md), [Ceramic plate](../materials/ceramic_substrate.md), [Lead frame](../materials/lead_frame.md), [Mounted logic die](../materials/mounted_logic_die.md), [Chip package](../materials/ic_package.md), [Logic analyzer](../electronics/logic_analyzer.md), [Wafer tester](../manufacturing/chip_tester.md), [Counter module](../electronics/plc_counter.md), [Stepper drive](../materials/stepper_drive.md) and 1 more
 
 [All integrated circuits](README.md)

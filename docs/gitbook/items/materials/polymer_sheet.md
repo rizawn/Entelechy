@@ -18,10 +18,10 @@ Flat stock, clear or coloured.
 
 ## Main uses
 
-- Goes into: [Coloured lens](../materials/coloured_lens.md)
+- Goes into: [Coloured lens](../materials/coloured_lens.md), [Module casing](../materials/module_casing.md)
 
 ## Related
 
-[Rigid polymer](../materials/rigid_polymer.md), [Coloured lens](../materials/coloured_lens.md)
+[Rigid polymer](../materials/rigid_polymer.md), [Coloured lens](../materials/coloured_lens.md), [Module casing](../materials/module_casing.md)
 
 [All materials and parts](README.md)

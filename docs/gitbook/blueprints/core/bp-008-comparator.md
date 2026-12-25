@@ -36,7 +36,7 @@ Tells which of two numbers is greater, or that they are equal.
 
 ![Drawing of BP-008](img/bp-008.png)
 
-Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
+Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
 
 ```
 in A0@1
@@ -122,6 +122,6 @@ Put the board into an electronics housing or a control rack that gets 12 to 60 V
 
 ## Used in
 
-[BP-030 Batch control](bp-030-batch-control.md)
+[BP-030 Batch control](bp-030-batch-control.md), [BP-034 Comparator with sign](bp-034-comparator-with-sign.md), [BP-037 Address decoder](bp-037-address-decoder.md), [BP-041 Timer](bp-041-timer.md), [BP-043 Sequence control](bp-043-sequence-control.md), [BP-045 Timetable for a machine](bp-045-timetable-for-a-machine.md), [BP-062 Energy counter](bp-062-energy-counter.md), [BP-064 Material request](bp-064-material-request.md), [BP-065 Several lines](bp-065-several-lines.md), [BP-069 Loading a wagon](bp-069-loading-a-wagon.md)
 
 [All blueprints](README.md)

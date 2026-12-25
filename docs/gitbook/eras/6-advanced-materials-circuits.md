@@ -1,6 +1,6 @@
 # Era V: Advanced Materials and Circuit Design
 
-**Status: available**, stages 36 to 42. It opens when the last stage of Era IV is done.
+**Status: available**, stages 36 to 44. It opens when the last stage of Era IV is done.
 
 Era IV gave you circuits. Era V lets you design them: on a desk instead of a breadboard, tested before a single part is spent, kept as revisions, used inside each other, and made by the dozen by a machine that takes orders.
 
@@ -13,9 +13,11 @@ Era IV gave you circuits. Era V lets you design them: on a desk instead of a bre
 | 40 Logic systems | what remembers and counts | comparator, latch, register, counter, clock divider, input conditioner | [Sequential logic](../guides/61-sequential-logic.md) |
 | 41 Industrial control | machine interface, item reader, control rack | relay driver, a pump by a board, 4 switchings of a machine, a motor, 2 boards at once | [Interfaces](../guides/67-industrial-interfaces.md), [Control](../guides/68-industrial-control.md) |
 | 42 Industrial intelligence | the route gate, boards that build boards | 20 boards by order, a batch, 30 pieces sorted, 5 boards at once | [Electronics factories](../guides/70-electronics-factories.md) |
+| 43 Arithmetic and order | reckoning, waiting, taking turns | subtractor, arithmetic unit, timer, sequence, who goes first | [Sequential logic](../guides/61-sequential-logic.md) |
+| 44 Works under control | a board for each part of a works | several tanks, a governed engine, an arm, load shedding, material request, monitoring hub | [Control](../guides/68-industrial-control.md) |
 
-**The library:** [30 blueprints](../blueprints/core/README.md) come with the game. Nothing asks whether a circuit is one of them: your own drawing opens the same doors as long as it does the same.
+**The library:** [70 blueprints](../blueprints/core/README.md) come with the game. Nothing asks whether a circuit is one of them: your own drawing opens the same doors as long as it does the same.
 
-**Not in this era:** sequence controllers, robots, warehouses that run themselves. Those are planned and not in the game.
+**Not in this era:** sequence controllers, robots, warehouses that run themselves. Those come in [Era VI](7-automation-age.md).
 
 **What the simulation leaves out:** the same as in Era IV. No temperature drift, no noise, no capacitance of junctions, and a trial runs on 10 V unless its test says otherwise.

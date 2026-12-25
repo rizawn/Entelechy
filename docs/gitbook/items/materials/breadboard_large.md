@@ -8,7 +8,7 @@
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electrical components |
 | Required research | Stage 31, The laboratory |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@
 
 - Electronics workbench: 1 [Breadboard](../materials/breadboard.md), 1 [Small breadboard](../materials/breadboard_small.md) → 1 [Large breadboard](../materials/breadboard_large.md) (needs a [Precision screwdriver](../tools/precision_screwdriver.md) in the bag)
 - Electronics assembler: 1 [Breadboard](../materials/breadboard.md), 1 [Small breadboard](../materials/breadboard_small.md) → 2 [Large breadboard](../materials/breadboard_large.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Breadboard](../materials/breadboard.md), 1 [Small breadboard](../materials/breadboard_small.md) → 2 [Large breadboard](../materials/breadboard_large.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Main uses
 

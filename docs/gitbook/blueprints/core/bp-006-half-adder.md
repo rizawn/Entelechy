@@ -28,7 +28,7 @@ Adds two bits.
 
 ![Drawing of BP-006](img/bp-006.png)
 
-Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
+Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
 
 ```
 in A@1
@@ -88,6 +88,6 @@ Put the board into an electronics housing or a control rack that gets 12 to 60 V
 
 ## Used in
 
-[BP-007 Full adder](bp-007-full-adder.md), [BP-014 Counter](bp-014-counter.md), [BP-015 Clock divider](bp-015-clock-divider.md)
+[BP-007 Full adder](bp-007-full-adder.md), [BP-014 Counter](bp-014-counter.md), [BP-015 Clock divider](bp-015-clock-divider.md), [BP-046 Who may go first](bp-046-who-may-go-first.md), [BP-051 One source, three tanks](bp-051-one-source-three-tanks.md), [BP-060 Load shedding](bp-060-load-shedding.md), [BP-062 Energy counter](bp-062-energy-counter.md), [BP-065 Several lines](bp-065-several-lines.md)
 
 [All blueprints](README.md)

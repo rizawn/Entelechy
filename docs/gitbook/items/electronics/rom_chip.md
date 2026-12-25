@@ -18,10 +18,10 @@
 
 ## Main uses
 
-- Used by hand, as described above.
+- Goes into: [Processor board](../materials/core_board.md), [Memory module](../materials/plc_memory.md)
 
 ## Related
 
-[Mounted memory die](../materials/mounted_memory_die.md), [Chip package](../materials/ic_package.md), [Clear glass](../materials/electronic_glass.md)
+[Mounted memory die](../materials/mounted_memory_die.md), [Chip package](../materials/ic_package.md), [Clear glass](../materials/electronic_glass.md), [Processor board](../materials/core_board.md), [Memory module](../materials/plc_memory.md)
 
 [All electronics and computers](README.md)

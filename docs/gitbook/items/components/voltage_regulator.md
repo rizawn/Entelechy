@@ -8,7 +8,7 @@ Holds 5, 9 or 12 V at OUT up to 1.5 A, as long as IN is 2 V higher. What is too 
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electrical components |
 | Required research | Stage 30, Analog electronics |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Holds 5, 9 or 12 V at OUT up to 1.5 A, as long as IN is 2 V higher. What is too 
 
 - Electronics workbench: 4 [Transistor die](../materials/transistor_die.md), 1 [Ceramic plate](../materials/ceramic_substrate.md), 1 [Lead frame](../materials/lead_frame.md), 1 [Bonding wire](../materials/bonding_wire.md), 1 [Cooling plate](../materials/heat_plate.md) → 2 [Voltage regulator](../components/voltage_regulator.md) (needs a [Tweezers](../tools/tweezers.md) in the bag)
 - Electronics assembler: 4 [Transistor die](../materials/transistor_die.md), 1 [Ceramic plate](../materials/ceramic_substrate.md), 1 [Lead frame](../materials/lead_frame.md), 1 [Bonding wire](../materials/bonding_wire.md), 1 [Cooling plate](../materials/heat_plate.md) → 4 [Voltage regulator](../components/voltage_regulator.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Assembly station: 4 [Transistor die](../materials/transistor_die.md), 1 [Ceramic plate](../materials/ceramic_substrate.md), 1 [Lead frame](../materials/lead_frame.md), 1 [Bonding wire](../materials/bonding_wire.md), 1 [Cooling plate](../materials/heat_plate.md) → 4 [Voltage regulator](../components/voltage_regulator.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Component
 

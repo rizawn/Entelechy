@@ -18,10 +18,10 @@ Quartz glass for housings, masks and screens. Nothing in it conducts.
 
 ## Main uses
 
-- Goes into: [Circuit mask](../electronics/circuit_mask.md), [Program memory chip](../electronics/rom_chip.md), [Signal diode](../components/signal_diode.md), [Zener diode](../components/zener_diode.md), [Photodiode](../components/photodiode.md), [Thermistor](../components/thermistor.md), [Photoresistor](../components/photoresistor.md), [Character display](../components/character_display.md), [Glass fibre](../materials/glass_fibre.md), [Inspection lens](../tools/inspection_lens.md), [Oscilloscope](../electronics/oscilloscope.md), [Picture tube](../electronics/screen_tube.md), [Wafer furnace](../thermal/wafer_furnace.md), [Pattern projector](../manufacturing/pattern_projector.md) and 5 more
+- Goes into: [Circuit mask](../electronics/circuit_mask.md), [Program memory chip](../electronics/rom_chip.md), [Signal diode](../components/signal_diode.md), [Zener diode](../components/zener_diode.md), [Photodiode](../components/photodiode.md), [Thermistor](../components/thermistor.md), [Photoresistor](../components/photoresistor.md), [Character display](../components/character_display.md), [Glass fibre](../materials/glass_fibre.md), [Inspection lens](../tools/inspection_lens.md), [Oscilloscope](../electronics/oscilloscope.md), [Picture tube](../electronics/screen_tube.md), [Wafer furnace](../thermal/wafer_furnace.md), [Pattern projector](../manufacturing/pattern_projector.md) and 9 more
 
 ## Related
 
-[Quartz powder](../materials/quartz_powder.md), [Ash](../materials/ash.md), [Circuit mask](../electronics/circuit_mask.md), [Program memory chip](../electronics/rom_chip.md), [Signal diode](../components/signal_diode.md), [Zener diode](../components/zener_diode.md), [Photodiode](../components/photodiode.md), [Thermistor](../components/thermistor.md), [Photoresistor](../components/photoresistor.md), [Character display](../components/character_display.md) and 11 more
+[Quartz powder](../materials/quartz_powder.md), [Ash](../materials/ash.md), [Circuit mask](../electronics/circuit_mask.md), [Program memory chip](../electronics/rom_chip.md), [Signal diode](../components/signal_diode.md), [Zener diode](../components/zener_diode.md), [Photodiode](../components/photodiode.md), [Thermistor](../components/thermistor.md), [Photoresistor](../components/photoresistor.md), [Character display](../components/character_display.md) and 15 more
 
 [All materials and parts](README.md)

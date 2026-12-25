@@ -49,10 +49,10 @@ A magnet closes three heavy contacts. The coil takes 230 V, direct or alternatin
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Motor of a machine](../materials/drive_kit.md)
 
 ## Related
 
-[Relay for 230 V](../electrical/mains_relay.md), [Contact set](../materials/contact_tip.md), [Copper bar](../materials/copper_bar.md), [Switch box](../materials/electrical_enclosure.md)
+[Relay for 230 V](../electrical/mains_relay.md), [Contact set](../materials/contact_tip.md), [Copper bar](../materials/copper_bar.md), [Switch box](../materials/electrical_enclosure.md), [Motor of a machine](../materials/drive_kit.md)
 
 [All electrical](README.md)

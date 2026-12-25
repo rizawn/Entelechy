@@ -53,4 +53,39 @@
 | [Operator panel](operator_panel.md) | 40 | Four keys and four lamps for a board. Each key either stays or springs back. |
 | [Signal tower](signal_tower.md) | 40 | Three lamps on a pole and a horn, each lit by a signal. To be seen across a hall. |
 | [Signal terminal](signal_terminal.md) | 39 | Eight screws that join what is led to them. Splits a bus cable into its lines and brings lines together. For signals, not for power. |
+| [Governor drive](governor_drive.md) | 43 | Stands against a steam engine or turbine and sets its governor. SPEED takes 1 to 9 V: none to all of the speed the engine is made for. STEAM is high while the engine has some to work with. Without a clear signal it closes the steam. |
+
+## Era VI, Automation
+
+| Item | Stage | What for |
+|---|---|---|
+| [Controller processor](plc_cpu.md) | 45 | The head of a modular controller. Put its modules in a row to its right, side by side and turned the same way: that row is the backplane. Runs a program of rungs ten times a second. |
+| [Controller supply](plc_supply.md) | 45 | Makes 10 V for a whole row of modules and for the sensors at them out of 230 V. Stands left of the processor or anywhere in the row. |
+| [Input module](plc_inputs.md) | 45 | Eight inputs that are on or off: above 6 V is on, below is off. |
+| [Output module](plc_outputs.md) | 45 | Eight outputs of 10 V for signals: interfaces, gates, lamps, robots. For load take relays. |
+| [Relay output module](plc_relays.md) | 45 | Four contacts of 10 A that belong to no voltage: for the coils of contactors, valves and small motors. |
+| [Analog input module](plc_analog_in.md) | 45 | Four readings of 1 to 9 V in thousandths. Knows a cut wire from an empty tank. |
+| [Analog output module](plc_analog_out.md) | 45 | Four voltages that a program sets: 0 to 10 V for motor drives, 1 to 9 V for governor drives and axes. |
+| [Counter module](plc_counter.md) | 45 | Four counters that count by themselves, five a second, whatever the program is doing meanwhile. After 65535 comes 0. |
+| [Rack link](plc_link.md) | 45 | Ends a row. Lead a data cable to a second one, and the row goes on behind that: inputs at the other end of a hall. |
+| [Operator screen](hmi_panel.md) | 47 | Shows what the program of a controller wants shown: readings, lamps, alarms, keys and set points. In the row of its controller, or anywhere at its data cable. |
+| [Servo axis](linear_axis.md) | 48 | A carriage on a screw, four metres long, with a servo motor that knows where it is. Goes where TARGET says, 1 V one end, 9 V the other. Takes up to 60 kg at the near end and hands on at the far one. |
+| [Stepper axis](stepper_axis.md) | 48 | The cheap one: it only counts its steps. With more than 15 kg it loses some, stands elsewhere than it says and has to go home again. |
+| [Indexing table](indexing_table.md) | 48 | A round table with four places. MOVE turns it, LOCK holds it. While it is locked it takes a piece from behind and hands one on in front. |
+| [Cartesian robot](cartesian_robot.md) | 49 | Three straight axes. Reaches 2.6 m ahead and 1.6 m to each side, from above, up to 10 kg. The robot to begin with. |
+| [SCARA robot](scara_robot.md) | 50 | Two flat joints and a quick hand. The fastest for small parts: 2.1 m around, from above, up to 6 kg. |
+| [Four-axis robot](palletizer_robot.md) | 50 | Strong and simple, its tool always points down. 80 kg, 3 m around: for pallets, crates and whole machines. |
+| [Six-axis robot](sixaxis_robot.md) | 50 | Reaches in from every side, so it can also load a machine through its door. 2.4 m around, up to 20 kg. |
+| [Gantry robot](gantry_robot.md) | 50 | A bridge on two feet, five metres apart. Everything below it is free, and it lifts 120 kg. |
+| [Inspection robot](inspection_robot.md) | 51 | A light arm with a camera. Lifts nothing worth the name, looks at everything within 1.7 m. |
+| [Zone marker](zone_marker.md) | 49 | Names a piece of room by a number. Robots whose programs claim that number take turns. BUSY is high while one is in it. |
+| [Load sensor](load_sensor.md) | 47 | Feels how heavy what lies in the crate, on the pallet or on the belt behind it is. |
+| [Fieldbus node](bus_node.md) | 52 | Four inputs and four outputs at the end of a data cable, far from any controller. When nobody speaks to it any more it switches its outputs off by itself. |
+| [Network port](plc_port.md) | 52 | A module that gives a controller a second address on another cable. The two cables stay apart: only what the program carries over goes through. |
+| [Control station](control_station.md) | 53 | A desk with a computer that runs the same programs as a controller, has two screens and forgets nothing. It has no modules: it sees and does everything over the data cable. |
+| [Wall display](wall_display.md) | 53 | Three metres of screen for a whole hall. Shows what the program of a controller or control station wants shown. |
+| [Stacker crane](stacker_crane.md) | 54 | Stands at the head of its aisle and carries up to 40 pieces from one place to another. A controller gives it jobs by number, so none is done twice. |
+| [Vehicle charger](agv_charger.md) | 55 | Put it beside a stop. A vehicle that stands there without an order is charged. |
+| [Vehicle control](agv_control.md) | 55 | Put it beside a lane: it speaks to every vehicle on the lanes joined to it. A controller tells it which vehicle goes to which stop. |
+| [Freight port](freight_port.md) | 56 | Put it beside a loading platform. Tells a controller what the train there carries and what lies on the platform, and holds the train until it may leave. |
 

@@ -31,7 +31,7 @@ A number of two bits raises one of four outputs. While ENABLE is low all are low
 
 ![Drawing of BP-010](img/bp-010.png)
 
-Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
+Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
 
 ```
 in A0@1

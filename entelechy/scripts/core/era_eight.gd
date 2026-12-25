@@ -108,7 +108,7 @@ const MOVES: Dictionary = {"hydraulic_press": Vector3(0.0, -0.30, 0.0), "hydraul
 	"air_gripper": Vector3(0.72, 0.0, 0.0), "air_clamp": Vector3(0.08, 0.0, 0.0)}
 
 ## Which phase brings which part of the plans.
-const STAGE_OF: Dictionary = {15: 57, 16: 59, 17: 60, 18: 62}
+const STAGE_OF: Dictionary = {15: 57, 16: 59, 17: 60, 18: 62, 19: 64}
 const STAGES: Array[Dictionary] = [
 	{"name": "Oil under pressure", "unlocks": ["hydraulic_oil", "hydraulic_hose", "honed_tube", "piston_rod", "hydraulic_cylinder", "gear_pump", "valve_spool", "valve_block", "filter_element", "gas_bladder", "press_frame", "press_die", "clamp_arm",
 			"hydraulic_unit", "relief_manifold", "oil_valve", "flow_regulator", "oil_junction", "oil_filter", "oil_cooler", "oil_accumulator", "hydraulic_press", "hydraulic_lift", "hydraulic_clamp", "hydraulic_motor", "pressure_transmitter", "flow_transmitter",
@@ -165,4 +165,11 @@ const STAGES: Array[Dictionary] = [
 			["cell", "Prove a cell that makes machines", "verified:BP-210", 1],
 			["three", "Have 3 machines of your own at work", "machine_mounted", 3],
 			["made", "Make 100 pieces with machines of your own", "own_machine_made", 100]]},
+	{"name": "Genesis", "unlocks": [],
+		"why": "Everything there is has been built once. Now whole works are drawn, tried and set down as one, and the next ore field is far away.",
+		"goals": [
+			["plan", "Build a whole works from a plan (your bag: Plans)", "plan_built", 1],
+			["own", "Write a works of your own at the design desk, try it, and close it as a revision", "plan:site", 1],
+			["campus", "Prove the Genesis campus", "verified:BP-250", 1],
+			["made", "Make 1000 pieces with machines of your own", "own_machine_made", 1000]]},
 ]

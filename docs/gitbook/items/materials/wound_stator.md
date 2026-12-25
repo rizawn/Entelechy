@@ -19,10 +19,10 @@ One winding in a laminated ring.
 
 ## Main uses
 
-- Goes into: [Direct current generator](../electrical/dc_generator.md), [Single-phase alternator](../electrical/alternator.md), [Direct current motor](../electrical/dc_motor.md), [Heavy direct current motor](../electrical/heavy_dc_motor.md), [Induction motor](../electrical/induction_motor.md), [Ventilation fan](../electrical/ventilation_fan.md)
+- Goes into: [Direct current generator](../electrical/dc_generator.md), [Single-phase alternator](../electrical/alternator.md), [Direct current motor](../electrical/dc_motor.md), [Heavy direct current motor](../electrical/heavy_dc_motor.md), [Induction motor](../electrical/induction_motor.md), [Ventilation fan](../electrical/ventilation_fan.md), [Servo motor](../materials/servo_motor.md)
 
 ## Related
 
-[Laminated core](../materials/laminated_core.md), [Magnet wire](../materials/magnet_wire.md), [Insulating paper](../materials/insulating_paper.md), [Direct current generator](../electrical/dc_generator.md), [Single-phase alternator](../electrical/alternator.md), [Direct current motor](../electrical/dc_motor.md), [Heavy direct current motor](../electrical/heavy_dc_motor.md), [Induction motor](../electrical/induction_motor.md), [Ventilation fan](../electrical/ventilation_fan.md)
+[Laminated core](../materials/laminated_core.md), [Magnet wire](../materials/magnet_wire.md), [Insulating paper](../materials/insulating_paper.md), [Direct current generator](../electrical/dc_generator.md), [Single-phase alternator](../electrical/alternator.md), [Direct current motor](../electrical/dc_motor.md), [Heavy direct current motor](../electrical/heavy_dc_motor.md), [Induction motor](../electrical/induction_motor.md), [Ventilation fan](../electrical/ventilation_fan.md), [Servo motor](../materials/servo_motor.md)
 
 [All materials and parts](README.md)

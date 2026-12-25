@@ -19,10 +19,10 @@ Copper all over. What is not to be a track is taken away later.
 
 ## Main uses
 
-- Goes into: [Motherboard](../electronics/motherboard.md), [Sensor controller](../electronics/sensor_controller.md), [Pump controller](../electronics/motor_controller.md), [Industrial controller](../electronics/industrial_controller.md)
+- Goes into: [Motherboard](../electronics/motherboard.md), [Sensor controller](../electronics/sensor_controller.md), [Pump controller](../electronics/motor_controller.md), [Industrial controller](../electronics/industrial_controller.md), [Input board](../materials/input_board.md), [Output board](../materials/output_board.md), [Converter board](../materials/converter_board.md), [Servo drive](../materials/servo_drive.md), [Stepper drive](../materials/stepper_drive.md), [Network board](../materials/network_board.md)
 
 ## Related
 
-[Fibreglass board](../materials/fibreglass_board.md), [Copper foil](../materials/copper_foil.md), [Fine copper foil](../materials/fine_copper_foil.md), [Motherboard](../electronics/motherboard.md), [Sensor controller](../electronics/sensor_controller.md), [Pump controller](../electronics/motor_controller.md), [Industrial controller](../electronics/industrial_controller.md)
+[Fibreglass board](../materials/fibreglass_board.md), [Copper foil](../materials/copper_foil.md), [Fine copper foil](../materials/fine_copper_foil.md), [Motherboard](../electronics/motherboard.md), [Sensor controller](../electronics/sensor_controller.md), [Pump controller](../electronics/motor_controller.md), [Industrial controller](../electronics/industrial_controller.md), [Input board](../materials/input_board.md), [Output board](../materials/output_board.md), [Converter board](../materials/converter_board.md) and 3 more
 
 [All materials and parts](README.md)

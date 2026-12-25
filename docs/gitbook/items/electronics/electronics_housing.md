@@ -8,7 +8,7 @@ Takes a finished board or a breadboard out of the laboratory. 12 to 60 V at L an
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electronics |
 | Required research | Stage 33, Boards and chips |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Takes a finished board or a breadboard out of the laboratory. 12 to 60 V at L an
 
 - Electronics workbench: 1 [Switch box](../materials/electrical_enclosure.md), 4 [Terminal strip](../electrical/terminal_strip.md), 4 [Rectifier diode](../components/rectifier_diode.md), 1 [Voltage regulator](../components/voltage_regulator.md), 1 [Reservoir capacitor](../components/reservoir_capacitor.md) → 1 [Electronics housing](../electronics/electronics_housing.md) (needs a [Precision screwdriver](../tools/precision_screwdriver.md) in the bag)
 - Electronics assembler: 1 [Switch box](../materials/electrical_enclosure.md), 4 [Terminal strip](../electrical/terminal_strip.md), 4 [Rectifier diode](../components/rectifier_diode.md), 1 [Voltage regulator](../components/voltage_regulator.md), 1 [Reservoir capacitor](../components/reservoir_capacitor.md) → 1 [Electronics housing](../electronics/electronics_housing.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Switch box](../materials/electrical_enclosure.md), 4 [Terminal strip](../electrical/terminal_strip.md), 4 [Rectifier diode](../components/rectifier_diode.md), 1 [Voltage regulator](../components/voltage_regulator.md), 1 [Reservoir capacitor](../components/reservoir_capacitor.md) → 1 [Electronics housing](../electronics/electronics_housing.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 

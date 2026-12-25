@@ -8,7 +8,7 @@ Eight red lamps with their resistors built in, for eight bits at a look.
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electrical components |
 | Required research | Stage 31, The laboratory |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Eight red lamps with their resistors built in, for eight bits at a look.
 
 - Electronics workbench: 8 [Light-emitting diode](../components/led.md), 8 [Carbon resistor](../components/carbon_resistor.md), 1 [Lead frame](../materials/lead_frame.md), 1 [Moulding resin](../materials/moulding_resin.md) → 1 [Lamp row](../components/led_array.md) (needs a [Tweezers](../tools/tweezers.md) in the bag)
 - Electronics assembler: 8 [Light-emitting diode](../components/led.md), 8 [Carbon resistor](../components/carbon_resistor.md), 1 [Lead frame](../materials/lead_frame.md), 1 [Moulding resin](../materials/moulding_resin.md) → 2 [Lamp row](../components/led_array.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Assembly station: 8 [Light-emitting diode](../components/led.md), 8 [Carbon resistor](../components/carbon_resistor.md), 1 [Lead frame](../materials/lead_frame.md), 1 [Moulding resin](../materials/moulding_resin.md) → 2 [Lamp row](../components/led_array.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Component
 
@@ -35,10 +36,10 @@ Eight red lamps with their resistors built in, for eight bits at a look.
 
 ## Main uses
 
-- Goes into: [Logic analyzer](../electronics/logic_analyzer.md), [Board tester](../manufacturing/board_tester.md)
+- Goes into: [Logic analyzer](../electronics/logic_analyzer.md), [Board tester](../manufacturing/board_tester.md), [Camera](../tools/camera_tool.md), [Large display](../materials/large_display.md)
 
 ## Related
 
-[Light-emitting diode](../components/led.md), [Carbon resistor](../components/carbon_resistor.md), [Lead frame](../materials/lead_frame.md), [Moulding resin](../materials/moulding_resin.md), [Logic analyzer](../electronics/logic_analyzer.md), [Board tester](../manufacturing/board_tester.md)
+[Light-emitting diode](../components/led.md), [Carbon resistor](../components/carbon_resistor.md), [Lead frame](../materials/lead_frame.md), [Moulding resin](../materials/moulding_resin.md), [Logic analyzer](../electronics/logic_analyzer.md), [Board tester](../manufacturing/board_tester.md), [Camera](../tools/camera_tool.md), [Large display](../materials/large_display.md)
 
 [All electronic components](README.md)

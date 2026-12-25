@@ -18,10 +18,10 @@ Even to a hundredth of a millimetre, so that thin tracks come out whole.
 
 ## Main uses
 
-- Goes into: [Copper-clad paper board](../materials/clad_paper_board.md), [Copper-clad board](../materials/copper_clad_board.md), [Copper-clad reinforced board](../materials/clad_reinforced_board.md), [Copper-clad heat-proof board](../materials/clad_heat_board.md), [Copper-clad metal core board](../materials/clad_metal_board.md)
+- Goes into: [Copper-clad paper board](../materials/clad_paper_board.md), [Copper-clad board](../materials/copper_clad_board.md), [Copper-clad reinforced board](../materials/clad_reinforced_board.md), [Copper-clad heat-proof board](../materials/clad_heat_board.md), [Copper-clad metal core board](../materials/clad_metal_board.md), [Touch glass](../materials/touch_glass.md)
 
 ## Related
 
-[Copper strip](../materials/copper_strip.md), [Copper-clad paper board](../materials/clad_paper_board.md), [Copper-clad board](../materials/copper_clad_board.md), [Copper-clad reinforced board](../materials/clad_reinforced_board.md), [Copper-clad heat-proof board](../materials/clad_heat_board.md), [Copper-clad metal core board](../materials/clad_metal_board.md)
+[Copper strip](../materials/copper_strip.md), [Copper-clad paper board](../materials/clad_paper_board.md), [Copper-clad board](../materials/copper_clad_board.md), [Copper-clad reinforced board](../materials/clad_reinforced_board.md), [Copper-clad heat-proof board](../materials/clad_heat_board.md), [Copper-clad metal core board](../materials/clad_metal_board.md), [Touch glass](../materials/touch_glass.md)
 
 [All materials and parts](README.md)

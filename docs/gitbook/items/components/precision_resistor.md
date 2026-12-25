@@ -8,7 +8,7 @@ Metal film, as exact as it says. For dividers in front of a converter and for th
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electrical components |
 | Required research | Stage 30, Analog electronics |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Metal film, as exact as it says. For dividers in front of a converter and for th
 
 - Electronics workbench: 1 [Resistor paste](../materials/resistor_paste.md), 1 [Ceramic plate](../materials/ceramic_substrate.md), 4 [Component leads](../materials/component_lead.md), 1 [Tin foil](../materials/tin_foil.md) → 4 [Precision resistor](../components/precision_resistor.md) (needs a [Flush cutter](../tools/precision_cutter.md) in the bag)
 - Electronics assembler: 1 [Resistor paste](../materials/resistor_paste.md), 1 [Ceramic plate](../materials/ceramic_substrate.md), 4 [Component leads](../materials/component_lead.md), 1 [Tin foil](../materials/tin_foil.md) → 8 [Precision resistor](../components/precision_resistor.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Resistor paste](../materials/resistor_paste.md), 1 [Ceramic plate](../materials/ceramic_substrate.md), 4 [Component leads](../materials/component_lead.md), 1 [Tin foil](../materials/tin_foil.md) → 8 [Precision resistor](../components/precision_resistor.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Component
 
@@ -40,10 +41,10 @@ Metal film, as exact as it says. For dividers in front of a converter and for th
 
 ## Main uses
 
-- Goes into: [Digital multimeter](../electronics/digital_multimeter.md), [Component tester](../electronics/component_tester.md), [Temperature sensor](../electronics/temperature_sensor.md), [Light sensor](../electronics/light_sensor.md), [Pressure sensor](../electronics/pressure_sensor.md), [Voltage sensor](../electronics/voltage_sensor.md)
+- Goes into: [Digital multimeter](../electronics/digital_multimeter.md), [Component tester](../electronics/component_tester.md), [Temperature sensor](../electronics/temperature_sensor.md), [Light sensor](../electronics/light_sensor.md), [Pressure sensor](../electronics/pressure_sensor.md), [Voltage sensor](../electronics/voltage_sensor.md), [Converter board](../materials/converter_board.md)
 
 ## Related
 
-[Resistor paste](../materials/resistor_paste.md), [Ceramic plate](../materials/ceramic_substrate.md), [Component leads](../materials/component_lead.md), [Tin foil](../materials/tin_foil.md), [Digital multimeter](../electronics/digital_multimeter.md), [Component tester](../electronics/component_tester.md), [Temperature sensor](../electronics/temperature_sensor.md), [Light sensor](../electronics/light_sensor.md), [Pressure sensor](../electronics/pressure_sensor.md), [Voltage sensor](../electronics/voltage_sensor.md)
+[Resistor paste](../materials/resistor_paste.md), [Ceramic plate](../materials/ceramic_substrate.md), [Component leads](../materials/component_lead.md), [Tin foil](../materials/tin_foil.md), [Digital multimeter](../electronics/digital_multimeter.md), [Component tester](../electronics/component_tester.md), [Temperature sensor](../electronics/temperature_sensor.md), [Light sensor](../electronics/light_sensor.md), [Pressure sensor](../electronics/pressure_sensor.md), [Voltage sensor](../electronics/voltage_sensor.md) and 1 more
 
 [All electronic components](README.md)

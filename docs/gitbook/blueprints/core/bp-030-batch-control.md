@@ -38,7 +38,7 @@ Lets a machine make so many pieces and then stops it.
 
 ![Drawing of BP-030](img/bp-030.png)
 
-Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
+Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
 
 ```
 in EVENT@1

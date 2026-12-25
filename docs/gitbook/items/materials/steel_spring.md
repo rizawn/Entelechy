@@ -19,10 +19,10 @@ Pulls a contact back when its magnet lets go.
 
 ## Main uses
 
-- Goes into: [Contact set](../materials/contact_tip.md), [Meter movement](../materials/meter_movement.md), [Buzzer](../electrical/buzzer.md), [Solenoid](../electrical/solenoid.md), [Toggle switch](../electrical/toggle_switch.md), [Selector](../electrical/selector_switch.md), [Push button, closing](../electrical/push_button_no.md), [Push button, opening](../electrical/push_button_nc.md), [Latching relay](../electrical/latching_relay.md), [Time relay](../electrical/time_relay.md), [Panel breaker 10 A](../electrical/panel_breaker.md), [Pressure switch](../electrical/pressure_switch.md), [Speed switch](../electrical/speed_switch.md), [Limit switch](../electrical/limit_switch.md) and 15 more
+- Goes into: [Contact set](../materials/contact_tip.md), [Meter movement](../materials/meter_movement.md), [Buzzer](../electrical/buzzer.md), [Solenoid](../electrical/solenoid.md), [Toggle switch](../electrical/toggle_switch.md), [Selector](../electrical/selector_switch.md), [Push button, closing](../electrical/push_button_no.md), [Push button, opening](../electrical/push_button_nc.md), [Latching relay](../electrical/latching_relay.md), [Time relay](../electrical/time_relay.md), [Panel breaker 10 A](../electrical/panel_breaker.md), [Pressure switch](../electrical/pressure_switch.md), [Speed switch](../electrical/speed_switch.md), [Limit switch](../electrical/limit_switch.md) and 22 more
 
 ## Related
 
-[Steel wire](../materials/steel_wire.md), [Contact set](../materials/contact_tip.md), [Meter movement](../materials/meter_movement.md), [Buzzer](../electrical/buzzer.md), [Solenoid](../electrical/solenoid.md), [Toggle switch](../electrical/toggle_switch.md), [Selector](../electrical/selector_switch.md), [Push button, closing](../electrical/push_button_no.md), [Push button, opening](../electrical/push_button_nc.md), [Latching relay](../electrical/latching_relay.md) and 20 more
+[Steel wire](../materials/steel_wire.md), [Contact set](../materials/contact_tip.md), [Meter movement](../materials/meter_movement.md), [Buzzer](../electrical/buzzer.md), [Solenoid](../electrical/solenoid.md), [Toggle switch](../electrical/toggle_switch.md), [Selector](../electrical/selector_switch.md), [Push button, closing](../electrical/push_button_no.md), [Push button, opening](../electrical/push_button_nc.md), [Latching relay](../electrical/latching_relay.md) and 27 more
 
 [All materials and parts](README.md)

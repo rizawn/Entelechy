@@ -19,10 +19,10 @@ Three wires in one sheath for 400 V, 40 A.
 
 ## Main uses
 
-- Used by hand, as described above.
+- Goes into: [Cable harness](../materials/cable_harness.md)
 
 ## Related
 
-[Copper wire](../materials/copper_wire.md), [Rubber sheet](../materials/rubber_sheet.md), [Insulating paper](../materials/insulating_paper.md)
+[Copper wire](../materials/copper_wire.md), [Rubber sheet](../materials/rubber_sheet.md), [Insulating paper](../materials/insulating_paper.md), [Cable harness](../materials/cable_harness.md)
 
 [All materials and parts](README.md)

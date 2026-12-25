@@ -44,6 +44,7 @@ Drills flanges and mounting plates. Drills flanges and plates wherever a cable r
 
 - 1 [Steel plate](../materials/steel_plate.md) → 2 [Pipe flange](../materials/pipe_flange.md), 1 [Steel scrap](../materials/steel_scrap.md) (26.0 N·m, 7.5 runs a minute at 60 rpm)
 - 1 [Steel plate](../materials/steel_plate.md) → 3 [Mounting plate](../materials/mounting_plate.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- 1 [Steel plate](../materials/steel_plate.md) → 1 [Machine plate](../materials/machine_plate.md) (45.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 

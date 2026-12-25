@@ -33,7 +33,7 @@ Watches volts and amperes of a machine and asks for a stop when they stay wrong.
 
 ![Drawing of BP-023](img/bp-023.png)
 
-Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
+Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
 
 ```
 in VOLTAGE@1

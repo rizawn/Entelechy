@@ -8,7 +8,7 @@ A small controller for four sensors at posts 1 to 4 with a data cable to tell ot
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electronics |
 | Required research | Stage 35, Control everywhere |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ A small controller for four sensors at posts 1 to 4 with a data cable to tell ot
 
 - Electronics workbench: 1 [Microcontroller](../chips/microcontroller.md), 1 [Serial interface](../components/serial_interface.md), 1 [Copper-clad board](../materials/copper_clad_board.md), 1 [Electronics housing](../electronics/electronics_housing.md) → 1 [Sensor controller](../electronics/sensor_controller.md) (needs a [Fine soldering iron](../tools/fine_soldering_iron.md) in the bag)
 - Electronics assembler: 1 [Microcontroller](../chips/microcontroller.md), 1 [Serial interface](../components/serial_interface.md), 1 [Copper-clad board](../materials/copper_clad_board.md), 1 [Electronics housing](../electronics/electronics_housing.md) → 1 [Sensor controller](../electronics/sensor_controller.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Microcontroller](../chips/microcontroller.md), 1 [Serial interface](../components/serial_interface.md), 1 [Copper-clad board](../materials/copper_clad_board.md), 1 [Electronics housing](../electronics/electronics_housing.md) → 1 [Sensor controller](../electronics/sensor_controller.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 

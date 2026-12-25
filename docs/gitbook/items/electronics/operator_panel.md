@@ -8,7 +8,7 @@ Four keys and four lamps for a board. Each key either stays or springs back.
 | Era | Era V, Advanced Materials and Circuit Design |
 | Category | Electronics |
 | Required research | Stage 40, Logic systems |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Four keys and four lamps for a board. Each key either stays or springs back.
 
 - Electronics workbench: 1 [Polymer casing](../materials/polymer_casing.md), 4 [Panel key](../materials/panel_key.md), 4 [Coloured lens](../materials/coloured_lens.md), 4 [Light-emitting diode](../components/led.md), 1 [Edge connector](../materials/edge_connector.md) → 1 [Operator panel](../electronics/operator_panel.md) (needs a [Precision screwdriver](../tools/precision_screwdriver.md) in the bag)
 - Electronics assembler: 1 [Polymer casing](../materials/polymer_casing.md), 4 [Panel key](../materials/panel_key.md), 4 [Coloured lens](../materials/coloured_lens.md), 4 [Light-emitting diode](../components/led.md), 1 [Edge connector](../materials/edge_connector.md) → 1 [Operator panel](../electronics/operator_panel.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Polymer casing](../materials/polymer_casing.md), 4 [Panel key](../materials/panel_key.md), 4 [Coloured lens](../materials/coloured_lens.md), 4 [Light-emitting diode](../components/led.md), 1 [Edge connector](../materials/edge_connector.md) → 1 [Operator panel](../electronics/operator_panel.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 

@@ -19,10 +19,10 @@ Thin varnished steel. A field that changes heats it far less than solid iron.
 
 ## Main uses
 
-- Goes into: [Laminated core](../materials/laminated_core.md)
+- Goes into: [Laminated core](../materials/laminated_core.md), [Stepper motor](../materials/stepper_motor.md)
 
 ## Related
 
-[Steel sheet](../materials/steel_sheet.md), [Insulating varnish](../materials/varnish.md), [Steel plate](../materials/steel_plate.md), [Laminated core](../materials/laminated_core.md)
+[Steel sheet](../materials/steel_sheet.md), [Insulating varnish](../materials/varnish.md), [Steel plate](../materials/steel_plate.md), [Laminated core](../materials/laminated_core.md), [Stepper motor](../materials/stepper_motor.md)
 
 [All materials and parts](README.md)

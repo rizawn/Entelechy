@@ -18,10 +18,10 @@ Two swinging balls that close the steam when an engine runs away.
 
 ## Main uses
 
-- Goes into: [Industrial steam engine](../power/industrial_engine.md), [Steam turbine](../power/steam_turbine.md)
+- Goes into: [Industrial steam engine](../power/industrial_engine.md), [Steam turbine](../power/steam_turbine.md), [Governor drive](../electronics/governor_drive.md)
 
 ## Related
 
-[Machined gear](../materials/steel_gear.md), [Bronze fitting](../materials/bronze_fitting.md), [Steel rod](../materials/steel_rod.md), [Industrial steam engine](../power/industrial_engine.md), [Steam turbine](../power/steam_turbine.md)
+[Machined gear](../materials/steel_gear.md), [Bronze fitting](../materials/bronze_fitting.md), [Steel rod](../materials/steel_rod.md), [Industrial steam engine](../power/industrial_engine.md), [Steam turbine](../power/steam_turbine.md), [Governor drive](../electronics/governor_drive.md)
 
 [All materials and parts](README.md)

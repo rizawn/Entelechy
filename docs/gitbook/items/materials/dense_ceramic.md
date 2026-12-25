@@ -18,10 +18,10 @@ Insulates like glass and leads heat nearly as well as metal.
 
 ## Main uses
 
-- Goes into: [Ceramic plate](../materials/ceramic_substrate.md), [Heat-proof board](../materials/heat_substrate.md)
+- Goes into: [Ceramic plate](../materials/ceramic_substrate.md), [Heat-proof board](../materials/heat_substrate.md), [Carbide insert](../materials/carbide_insert.md), [Measuring station](../power/measuring_station.md)
 
 ## Related
 
-[Ceramic powder](../materials/ceramic_powder.md), [Ceramic plate](../materials/ceramic_substrate.md), [Heat-proof board](../materials/heat_substrate.md)
+[Ceramic powder](../materials/ceramic_powder.md), [Ceramic plate](../materials/ceramic_substrate.md), [Heat-proof board](../materials/heat_substrate.md), [Carbide insert](../materials/carbide_insert.md), [Measuring station](../power/measuring_station.md)
 
 [All materials and parts](README.md)

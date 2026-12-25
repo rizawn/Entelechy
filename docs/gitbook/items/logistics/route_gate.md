@@ -8,7 +8,7 @@ Holds one piece until it is told where to: ROUTE 1 left, 2 ahead, 3 right, 0 sta
 | Era | Era V, Advanced Materials and Circuit Design |
 | Category | Logistics |
 | Required research | Stage 42, Industrial intelligence |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Holds one piece until it is told where to: ROUTE 1 left, 2 ahead, 3 right, 0 sta
 
 - Electronics workbench: 3 [Steel sheet](../materials/steel_sheet.md), 2 [Solenoid](../electrical/solenoid.md), 3 [Photodiode](../components/photodiode.md), 1 [Sealed casing](../materials/sealed_casing.md) → 1 [Route gate](../logistics/route_gate.md) (needs a [Precision screwdriver](../tools/precision_screwdriver.md) in the bag)
 - Electronics assembler: 3 [Steel sheet](../materials/steel_sheet.md), 2 [Solenoid](../electrical/solenoid.md), 3 [Photodiode](../components/photodiode.md), 1 [Sealed casing](../materials/sealed_casing.md) → 1 [Route gate](../logistics/route_gate.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 3 [Steel sheet](../materials/steel_sheet.md), 2 [Solenoid](../electrical/solenoid.md), 3 [Photodiode](../components/photodiode.md), 1 [Sealed casing](../materials/sealed_casing.md) → 1 [Route gate](../logistics/route_gate.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 

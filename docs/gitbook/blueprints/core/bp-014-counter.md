@@ -33,7 +33,7 @@ Counts how often CLOCK rises while ENABLE is high. After its highest number come
 
 ![Drawing of BP-014](img/bp-014.png)
 
-Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
+Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
 
 ```
 in CLOCK@1
@@ -101,6 +101,6 @@ Put the board into an electronics housing or a control rack that gets 12 to 60 V
 
 ## Used in
 
-[BP-015 Clock divider](bp-015-clock-divider.md), [BP-030 Batch control](bp-030-batch-control.md)
+[BP-015 Clock divider](bp-015-clock-divider.md), [BP-030 Batch control](bp-030-batch-control.md), [BP-041 Timer](bp-041-timer.md), [BP-043 Sequence control](bp-043-sequence-control.md), [BP-045 Timetable for a machine](bp-045-timetable-for-a-machine.md), [BP-046 Who may go first](bp-046-who-may-go-first.md), [BP-051 One source, three tanks](bp-051-one-source-three-tanks.md), [BP-060 Load shedding](bp-060-load-shedding.md), [BP-062 Energy counter](bp-062-energy-counter.md), [BP-064 Material request](bp-064-material-request.md), [BP-066 Queue of orders](bp-066-queue-of-orders.md), [BP-069 Loading a wagon](bp-069-loading-a-wagon.md)
 
 [All blueprints](README.md)

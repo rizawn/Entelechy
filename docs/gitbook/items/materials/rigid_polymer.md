@@ -18,10 +18,10 @@ Stiff and tough. For casings and connectors.
 
 ## Main uses
 
-- Goes into: [Polymer sheet](../materials/polymer_sheet.md), [Polymer casing](../materials/polymer_casing.md), [Panel key](../materials/panel_key.md)
+- Goes into: [Polymer sheet](../materials/polymer_sheet.md), [Polymer casing](../materials/polymer_casing.md), [Panel key](../materials/panel_key.md), [Backplane connector](../materials/backplane_connector.md), [Polymer stock](../materials/polymer_stock.md), [Printing wire](../materials/print_wire.md)
 
 ## Related
 
-[Polymer pellets](../materials/polymer_pellets.md), [Limestone powder](../materials/limestone_powder.md), [Polymer sheet](../materials/polymer_sheet.md), [Polymer casing](../materials/polymer_casing.md), [Panel key](../materials/panel_key.md)
+[Polymer pellets](../materials/polymer_pellets.md), [Limestone powder](../materials/limestone_powder.md), [Polymer sheet](../materials/polymer_sheet.md), [Polymer casing](../materials/polymer_casing.md), [Panel key](../materials/panel_key.md), [Backplane connector](../materials/backplane_connector.md), [Polymer stock](../materials/polymer_stock.md), [Printing wire](../materials/print_wire.md)
 
 [All materials and parts](README.md)

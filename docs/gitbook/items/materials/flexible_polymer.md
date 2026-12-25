@@ -18,10 +18,10 @@ Bends a thousand times without a crack. For cable jackets.
 
 ## Main uses
 
-- Goes into: [Cable jacket](../materials/cable_jacket.md)
+- Goes into: [Cable jacket](../materials/cable_jacket.md), [Air hose](../materials/air_hose.md)
 
 ## Related
 
-[Polymer pellets](../materials/polymer_pellets.md), [Rubber gel](../materials/rubber_gel.md), [Cable jacket](../materials/cable_jacket.md)
+[Polymer pellets](../materials/polymer_pellets.md), [Rubber gel](../materials/rubber_gel.md), [Cable jacket](../materials/cable_jacket.md), [Air hose](../materials/air_hose.md)
 
 [All materials and parts](README.md)

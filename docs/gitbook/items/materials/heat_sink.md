@@ -19,10 +19,10 @@ Fins that give heat to the air.
 
 ## Main uses
 
-- Goes into: [Electronics enclosure](../materials/electronics_enclosure.md), [Cooled power transistor](../materials/cooled_transistor.md), [Cooled power MOSFET](../materials/cooled_mosfet.md), [Cooled voltage regulator](../materials/cooled_regulator.md)
+- Goes into: [Electronics enclosure](../materials/electronics_enclosure.md), [Cooled power transistor](../materials/cooled_transistor.md), [Cooled power MOSFET](../materials/cooled_mosfet.md), [Cooled voltage regulator](../materials/cooled_regulator.md), [Servo drive](../materials/servo_drive.md), [Vehicle charger](../electronics/agv_charger.md)
 
 ## Related
 
-[Heat sink blank](../materials/heat_sink_blank.md), [Electronics enclosure](../materials/electronics_enclosure.md), [Cooled power transistor](../materials/cooled_transistor.md), [Cooled power MOSFET](../materials/cooled_mosfet.md), [Cooled voltage regulator](../materials/cooled_regulator.md)
+[Heat sink blank](../materials/heat_sink_blank.md), [Electronics enclosure](../materials/electronics_enclosure.md), [Cooled power transistor](../materials/cooled_transistor.md), [Cooled power MOSFET](../materials/cooled_mosfet.md), [Cooled voltage regulator](../materials/cooled_regulator.md), [Servo drive](../materials/servo_drive.md), [Vehicle charger](../electronics/agv_charger.md)
 
 [All materials and parts](README.md)

@@ -18,10 +18,10 @@ What the polymer processor makes of tar and charcoal before it becomes anything 
 
 ## Main uses
 
-- Goes into: [Polymer pellets](../materials/polymer_pellets.md)
+- Goes into: [Polymer pellets](../materials/polymer_pellets.md), [Hydraulic oil](../materials/hydraulic_oil.md)
 
 ## Related
 
-[Coal tar](../materials/coal_tar.md), [Charcoal](../materials/charcoal.md), [Polymer pellets](../materials/polymer_pellets.md)
+[Coal tar](../materials/coal_tar.md), [Charcoal](../materials/charcoal.md), [Polymer pellets](../materials/polymer_pellets.md), [Hydraulic oil](../materials/hydraulic_oil.md)
 
 [All materials and parts](README.md)

@@ -18,10 +18,10 @@ Two layers of copper, for the largest boards.
 
 ## Main uses
 
-- Goes into: [Backplane](../materials/backplane.md)
+- Goes into: [Backplane](../materials/backplane.md), [Processor board](../materials/core_board.md)
 
 ## Related
 
-[Reinforced board](../materials/reinforced_substrate.md), [Fine copper foil](../materials/fine_copper_foil.md), [Backplane](../materials/backplane.md)
+[Reinforced board](../materials/reinforced_substrate.md), [Fine copper foil](../materials/fine_copper_foil.md), [Backplane](../materials/backplane.md), [Processor board](../materials/core_board.md)
 
 [All materials and parts](README.md)

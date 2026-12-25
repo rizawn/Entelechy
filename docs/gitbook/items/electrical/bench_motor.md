@@ -29,10 +29,10 @@
 
 ## Main uses
 
-- Goes into: [Waveform analyzer](../electrical/waveform_analyzer.md)
+- Goes into: [Waveform analyzer](../electrical/waveform_analyzer.md), [Vacuum gripper](../tools/vacuum_gripper.md)
 
 ## Related
 
-[Copper coil](../materials/coil.md), [Permanent magnet](../materials/permanent_magnet.md), [Commutator](../materials/commutator.md), [Brushes](../materials/brush_assembly.md), [Waveform analyzer](../electrical/waveform_analyzer.md)
+[Copper coil](../materials/coil.md), [Permanent magnet](../materials/permanent_magnet.md), [Commutator](../materials/commutator.md), [Brushes](../materials/brush_assembly.md), [Waveform analyzer](../electrical/waveform_analyzer.md), [Vacuum gripper](../tools/vacuum_gripper.md)
 
 [All electrical](README.md)

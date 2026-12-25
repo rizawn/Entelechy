@@ -8,7 +8,7 @@
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electrical components |
 | Required research | Stage 30, Analog electronics |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@
 
 - Electronics workbench: 1 [Ceramic plate](../materials/ceramic_substrate.md), 1 [Tin foil](../materials/tin_foil.md), 8 [Component leads](../materials/component_lead.md) → 8 [Ceramic capacitor](../components/ceramic_capacitor.md) (needs a [Flush cutter](../tools/precision_cutter.md) in the bag)
 - Electronics assembler: 1 [Ceramic plate](../materials/ceramic_substrate.md), 1 [Tin foil](../materials/tin_foil.md), 8 [Component leads](../materials/component_lead.md) → 12 [Ceramic capacitor](../components/ceramic_capacitor.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Ceramic plate](../materials/ceramic_substrate.md), 1 [Tin foil](../materials/tin_foil.md), 8 [Component leads](../materials/component_lead.md) → 12 [Ceramic capacitor](../components/ceramic_capacitor.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Component
 

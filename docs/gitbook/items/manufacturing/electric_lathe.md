@@ -46,6 +46,12 @@ Turns spindles, bushings and valves to a hair. Turns without the shaking of a lo
 - 1 [Bronze ingot](../materials/bronze_ingot.md) → 1 [Valve body](../materials/valve_body.md) (20.0 N·m, 5.0 runs a minute at 60 rpm)
 - 1 [Bronze ingot](../materials/bronze_ingot.md) → 3 [Bronze bushing](../materials/bronze_bushing.md) (18.0 N·m, 7.5 runs a minute at 60 rpm)
 - 2 [Steel ingot](../materials/steel_ingot.md), 1 [Steel rod](../materials/steel_rod.md), 2 [Industrial bearing](../materials/industrial_bearing.md) → 1 [Wheelset](../materials/wheelset.md) (30.0 N·m, 7.5 runs a minute at 60 rpm)
+- 2 [Steel rod](../materials/steel_rod.md), 2 [Bearing](../materials/bearing.md) → 1 [Ball screw](../materials/ball_screw.md) (40.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Steel tube](../materials/steel_tube.md) → 1 [Honed tube](../materials/honed_tube.md) (60.0 N·m, 15.0 runs a minute at 60 rpm)
+- 2 [Steel rod](../materials/steel_rod.md) → 1 [Piston rod](../materials/piston_rod.md) (55.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Steel rod](../materials/steel_rod.md) → 2 [Valve spool](../materials/valve_spool.md) (55.0 N·m, 15.0 runs a minute at 60 rpm)
+- 2 [Steel rod](../materials/steel_rod.md), 1 [Carbide insert](../materials/carbide_insert.md) → 1 [Twist drill set](../tools/twist_drill.md) (60.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Steel ingot](../materials/steel_ingot.md), 1 [Spring](../materials/steel_spring.md) → 1 [Tool holder](../materials/tool_holder.md) (60.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 

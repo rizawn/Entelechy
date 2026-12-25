@@ -8,7 +8,7 @@ A clock you turn, 0.5 to 200 Hz.
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electrical components |
 | Required research | Stage 30, Analog electronics |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ A clock you turn, 0.5 to 200 Hz.
 
 - Electronics workbench: 1 [Timer chip](../chips/ic_timer.md), 1 [Potentiometer 10 kilohm](../components/potentiometer.md), 1 [Film capacitor](../components/film_capacitor.md), 1 [Lead frame](../materials/lead_frame.md) → 1 [Adjustable clock](../chips/clock_module.md) (needs a [Tweezers](../tools/tweezers.md) in the bag)
 - Electronics assembler: 1 [Timer chip](../chips/ic_timer.md), 1 [Potentiometer 10 kilohm](../components/potentiometer.md), 1 [Film capacitor](../components/film_capacitor.md), 1 [Lead frame](../materials/lead_frame.md) → 2 [Adjustable clock](../chips/clock_module.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Timer chip](../chips/ic_timer.md), 1 [Potentiometer 10 kilohm](../components/potentiometer.md), 1 [Film capacitor](../components/film_capacitor.md), 1 [Lead frame](../materials/lead_frame.md) → 2 [Adjustable clock](../chips/clock_module.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Component
 
@@ -48,10 +49,10 @@ OUT=BUF(osc)
 
 ## Main uses
 
-- Used by hand, as described above.
+- Goes into: [Processor board](../materials/core_board.md)
 
 ## Related
 
-[Timer chip](../chips/ic_timer.md), [Potentiometer 10 kilohm](../components/potentiometer.md), [Film capacitor](../components/film_capacitor.md), [Lead frame](../materials/lead_frame.md)
+[Timer chip](../chips/ic_timer.md), [Potentiometer 10 kilohm](../components/potentiometer.md), [Film capacitor](../components/film_capacitor.md), [Lead frame](../materials/lead_frame.md), [Processor board](../materials/core_board.md)
 
 [All integrated circuits](README.md)

@@ -202,3 +202,17 @@ func test_unlocked_with_its_machines() -> void:
 	check(not PlanBook.unlocked(young, "BP-224"), "no power station either")
 	check(PlanBook.unlocked(s, "BP-250"), "a creative world has them all")
 	Designs.open(s)
+
+
+## Many wires between few parts need room between the parts, and the largest board there is can be laid too.
+func test_crowded_boards_find_a_way() -> void:
+	var pcb: Dictionary = SheetFlat.to_pcb(SheetFlat.of(Modules.sheet_of("BP-064", 0, BlueprintBook.values("BP-064", {}))))
+	check(Pcb.make_all(pcb), "BP-064 finds a board")
+	eq(Pcb.check(pcb).size(), 0, "and the board is right")
+	pcb["stuff"] = "strong"
+	pcb["w"] = 200
+	pcb["h"] = 140
+	pcb["place"] = (pcb["parts"] as Array).map(func(_p: Dictionary) -> Array: return [])
+	pcb["tracks"] = []
+	pcb["vias"] = []
+	check(Pcb.arrange(pcb, 4) and Pcb.route(pcb) == 0, "the largest reinforced board can be laid")

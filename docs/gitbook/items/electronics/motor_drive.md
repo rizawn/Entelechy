@@ -8,7 +8,7 @@
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electronics |
 | Required research | Stage 35, Control everywhere |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@
 
 - Electronics workbench: 4 [Power MOSFET](../components/power_mosfet.md), 4 [Power diode](../components/power_diode.md), 1 [Power inductor](../components/power_inductor.md), 2 [Reservoir capacitor](../components/reservoir_capacitor.md), 1 [Switch box](../materials/electrical_enclosure.md) → 1 [Motor drive](../electronics/motor_drive.md) (needs a [Fine soldering iron](../tools/fine_soldering_iron.md) in the bag)
 - Electronics assembler: 4 [Power MOSFET](../components/power_mosfet.md), 4 [Power diode](../components/power_diode.md), 1 [Power inductor](../components/power_inductor.md), 2 [Reservoir capacitor](../components/reservoir_capacitor.md), 1 [Switch box](../materials/electrical_enclosure.md) → 1 [Motor drive](../electronics/motor_drive.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 4 [Power MOSFET](../components/power_mosfet.md), 4 [Power diode](../components/power_diode.md), 1 [Power inductor](../components/power_inductor.md), 2 [Reservoir capacitor](../components/reservoir_capacitor.md), 1 [Switch box](../materials/electrical_enclosure.md) → 1 [Motor drive](../electronics/motor_drive.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 

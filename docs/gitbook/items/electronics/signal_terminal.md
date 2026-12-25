@@ -8,7 +8,7 @@ Eight screws that join what is led to them. Splits a bus cable into its lines an
 | Era | Era V, Advanced Materials and Circuit Design |
 | Category | Electronics |
 | Required research | Stage 39, Board engineering |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Eight screws that join what is led to them. Splits a bus cable into its lines an
 
 - Electronics workbench: 1 [Polymer casing](../materials/polymer_casing.md), 1 [Cured resin](../materials/cured_resin.md), 12 [Connector pins](../materials/connector_pins.md) → 2 [Signal terminal](../electronics/signal_terminal.md) (needs a [Precision screwdriver](../tools/precision_screwdriver.md) in the bag)
 - Electronics assembler: 1 [Polymer casing](../materials/polymer_casing.md), 1 [Cured resin](../materials/cured_resin.md), 12 [Connector pins](../materials/connector_pins.md) → 2 [Signal terminal](../electronics/signal_terminal.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Polymer casing](../materials/polymer_casing.md), 1 [Cured resin](../materials/cured_resin.md), 12 [Connector pins](../materials/connector_pins.md) → 2 [Signal terminal](../electronics/signal_terminal.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 

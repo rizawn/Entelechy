@@ -15,6 +15,7 @@ const PART_MAX: int = 100
 const PART_MOST: int = 160 # on a reinforced board
 const TRACK_MAX: int = 6000
 const TRIES: int = 40
+const LANES: Array = [1, 4]
 
 
 ## Pads of a part at its own origin, before it is turned: [Vector2i] in the order of its pins.
@@ -225,7 +226,7 @@ static func _net_name(d: Dictionary, net: int) -> String:
 # ---------------------------------------------------------------- help for whoever wants it
 
 ## Puts every part that has no place yet somewhere free, chips first, near what they are tied to. False when the board is too small.
-static func arrange(d: Dictionary) -> bool:
+static func arrange(d: Dictionary, lane: int = 1) -> bool:
 	var order: Array = range((d["parts"] as Array).size()).filter(func(i: int) -> bool: return (d["place"][i] as Array).is_empty())
 	order.sort_custom(func(a: int, b: int) -> bool:
 		var x: int = ElParts.pins(d["parts"][a]["k"]).size()
@@ -259,7 +260,7 @@ static func arrange(d: Dictionary) -> bool:
 					var far: float = Vector2(b.get_center()).distance_to(goal)
 					if far >= least or not Rect2i(1, 1, d["w"] - 2, d["h"] - 2).encloses(b):
 						continue
-					var room: Rect2i = b.grow(1) # a lane for copper between two parts
+					var room: Rect2i = b.grow(lane) # for copper between two parts
 					if boxes.all(func(o: Rect2i) -> bool: return not o.intersects(room)):
 						least = far
 						best = [x, y, r]
@@ -312,14 +313,15 @@ static func route(d: Dictionary) -> int:
 ## Smallest board on which everything finds room and a way. The design is changed; false when there is none.
 static func make_all(d: Dictionary) -> bool:
 	d["layers"] = mini(int(d["layers"]), int(stuff_of(d)["layers"]))
-	for s: Array in SIZES.slice(0, int(stuff_of(d)["size"])):
-		d["w"] = s[0]
-		d["h"] = s[1]
-		d["place"] = (d["parts"] as Array).map(func(_p: Dictionary) -> Array: return [])
-		d["tracks"] = []
-		d["vias"] = []
-		if arrange(d) and route(d) == 0:
-			return true
+	for lane: int in LANES: # parts stand close together on a large board too, so many wires need them further apart
+		for s: Array in SIZES.slice(0, int(stuff_of(d)["size"])):
+			d["w"] = s[0]
+			d["h"] = s[1]
+			d["place"] = (d["parts"] as Array).map(func(_p: Dictionary) -> Array: return [])
+			d["tracks"] = []
+			d["vias"] = []
+			if arrange(d, lane) and route(d) == 0:
+				return true
 	return false
 
 

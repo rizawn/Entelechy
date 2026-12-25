@@ -8,7 +8,7 @@ A megohm in the dark, 1 kilohm in daylight.
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electrical components |
 | Required research | Stage 30, Analog electronics |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ A megohm in the dark, 1 kilohm in daylight.
 
 - Electronics workbench: 1 [Lead plate](../materials/lead_plate.md), 4 [Component leads](../materials/component_lead.md), 1 [Clear glass](../materials/electronic_glass.md) → 2 [Photoresistor](../components/photoresistor.md) (needs a [Tweezers](../tools/tweezers.md) in the bag)
 - Electronics assembler: 1 [Lead plate](../materials/lead_plate.md), 4 [Component leads](../materials/component_lead.md), 1 [Clear glass](../materials/electronic_glass.md) → 4 [Photoresistor](../components/photoresistor.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Lead plate](../materials/lead_plate.md), 4 [Component leads](../materials/component_lead.md), 1 [Clear glass](../materials/electronic_glass.md) → 4 [Photoresistor](../components/photoresistor.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Component
 

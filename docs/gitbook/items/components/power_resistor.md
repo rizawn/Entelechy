@@ -8,7 +8,7 @@ Wire in a ceramic block, 10 W. Where a carbon resistor would burn.
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electrical components |
 | Required research | Stage 30, Analog electronics |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Wire in a ceramic block, 10 W. Where a carbon resistor would burn.
 
 - Electronics workbench: 1 [Heating wire](../materials/heating_wire.md), 1 [Ceramic insulator](../materials/ceramic_insulator.md), 2 [Component leads](../materials/component_lead.md) → 2 [Power resistor](../components/power_resistor.md) (needs a [Flush cutter](../tools/precision_cutter.md) in the bag)
 - Electronics assembler: 1 [Heating wire](../materials/heating_wire.md), 1 [Ceramic insulator](../materials/ceramic_insulator.md), 2 [Component leads](../materials/component_lead.md) → 4 [Power resistor](../components/power_resistor.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Heating wire](../materials/heating_wire.md), 1 [Ceramic insulator](../materials/ceramic_insulator.md), 2 [Component leads](../materials/component_lead.md) → 4 [Power resistor](../components/power_resistor.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Component
 

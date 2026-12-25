@@ -45,6 +45,7 @@ Shrinks the picture on a glass mask and prints it a hundred times onto one wafer
 - 4 [Oxidised wafer](../materials/oxidised_wafer.md), 1 [Photo lacquer](../materials/photo_lacquer.md), 1 [Circuit mask](../electronics/circuit_mask.md) → 4 [Patterned wafer, logic](../materials/patterned_logic_wafer.md) (5.0 N·m, 7.5 runs a minute at 60 rpm)
 - 4 [Oxidised wafer](../materials/oxidised_wafer.md), 2 [Photo lacquer](../materials/photo_lacquer.md), 1 [Circuit mask](../electronics/circuit_mask.md) → 4 [Patterned wafer, memory](../materials/patterned_memory_wafer.md) (5.0 N·m, 5.0 runs a minute at 60 rpm)
 - 4 [Oxidised wafer](../materials/oxidised_wafer.md), 2 [Photo lacquer](../materials/photo_lacquer.md), 2 [Circuit mask](../electronics/circuit_mask.md) → 4 [Patterned wafer, processor](../materials/patterned_processor_wafer.md) (5.0 N·m, 2.5 runs a minute at 60 rpm)
+- 1 [Clear glass](../materials/electronic_glass.md), 1 [Circuit mask](../electronics/circuit_mask.md) → 4 [Encoder disc](../materials/encoder_disc.md) (10.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 

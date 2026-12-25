@@ -8,7 +8,7 @@ Case, screen and keys. It computes nothing until a processor and memories are pu
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electronics |
 | Required research | Stage 34, The computer |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Case, screen and keys. It computes nothing until a processor and memories are pu
 
 - Electronics workbench: 1 [Computer case](../electronics/computer_case.md), 1 [Motherboard](../electronics/motherboard.md), 1 [Computer supply](../electronics/computer_supply.md), 1 [Keyboard](../electronics/keyboard.md), 1 [Picture tube](../electronics/screen_tube.md) → 1 [Computer](../electronics/computer.md) (needs a [Precision screwdriver](../tools/precision_screwdriver.md) in the bag)
 - Electronics assembler: 1 [Computer case](../electronics/computer_case.md), 1 [Motherboard](../electronics/motherboard.md), 1 [Computer supply](../electronics/computer_supply.md), 1 [Keyboard](../electronics/keyboard.md), 1 [Picture tube](../electronics/screen_tube.md) → 1 [Computer](../electronics/computer.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Computer case](../electronics/computer_case.md), 1 [Motherboard](../electronics/motherboard.md), 1 [Computer supply](../electronics/computer_supply.md), 1 [Keyboard](../electronics/keyboard.md), 1 [Picture tube](../electronics/screen_tube.md) → 1 [Computer](../electronics/computer.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 

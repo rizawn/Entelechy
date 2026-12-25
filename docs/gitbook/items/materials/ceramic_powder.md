@@ -18,10 +18,10 @@ Clay and quartz, ground together. Fills polymer and resin, or is fired.
 
 ## Main uses
 
-- Goes into: [Insulating polymer](../materials/insulation_polymer.md), [Encapsulating resin](../materials/encapsulation_resin.md), [Dense ceramic](../materials/dense_ceramic.md), [Thermal pad](../materials/thermal_pad.md)
+- Goes into: [Insulating polymer](../materials/insulation_polymer.md), [Encapsulating resin](../materials/encapsulation_resin.md), [Dense ceramic](../materials/dense_ceramic.md), [Thermal pad](../materials/thermal_pad.md), [Measuring probe](../materials/measuring_probe.md)
 
 ## Related
 
-[Clay](../resources/clay.md), [Quartz powder](../materials/quartz_powder.md), [Insulating polymer](../materials/insulation_polymer.md), [Encapsulating resin](../materials/encapsulation_resin.md), [Dense ceramic](../materials/dense_ceramic.md), [Thermal pad](../materials/thermal_pad.md)
+[Clay](../resources/clay.md), [Quartz powder](../materials/quartz_powder.md), [Insulating polymer](../materials/insulation_polymer.md), [Encapsulating resin](../materials/encapsulation_resin.md), [Dense ceramic](../materials/dense_ceramic.md), [Thermal pad](../materials/thermal_pad.md), [Measuring probe](../materials/measuring_probe.md)
 
 [All materials and parts](README.md)

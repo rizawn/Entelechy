@@ -8,7 +8,7 @@
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electrical components |
 | Required research | Stage 30, Analog electronics |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@
 
 - Electronics workbench: 1 [Crushed iron ore](../materials/crushed_iron_ore.md), 4 [Component leads](../materials/component_lead.md), 1 [Clear glass](../materials/electronic_glass.md) → 2 [Thermistor](../components/thermistor.md) (needs a [Tweezers](../tools/tweezers.md) in the bag)
 - Electronics assembler: 1 [Crushed iron ore](../materials/crushed_iron_ore.md), 4 [Component leads](../materials/component_lead.md), 1 [Clear glass](../materials/electronic_glass.md) → 4 [Thermistor](../components/thermistor.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Crushed iron ore](../materials/crushed_iron_ore.md), 4 [Component leads](../materials/component_lead.md), 1 [Clear glass](../materials/electronic_glass.md) → 4 [Thermistor](../components/thermistor.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Component
 
@@ -37,10 +38,10 @@
 
 ## Main uses
 
-- Goes into: [Soldering oven](../thermal/reflow_oven.md), [Wafer furnace](../thermal/wafer_furnace.md), [Temperature sensor](../electronics/temperature_sensor.md), [Resin reactor](../thermal/resin_reactor.md), [Curing chamber](../thermal/curing_chamber.md), [Solder works](../thermal/solder_station.md)
+- Goes into: [Soldering oven](../thermal/reflow_oven.md), [Wafer furnace](../thermal/wafer_furnace.md), [Temperature sensor](../electronics/temperature_sensor.md), [Resin reactor](../thermal/resin_reactor.md), [Curing chamber](../thermal/curing_chamber.md), [Solder works](../thermal/solder_station.md), [Print head](../materials/print_head.md), [Heated plate](../materials/heated_plate.md)
 
 ## Related
 
-[Crushed iron ore](../materials/crushed_iron_ore.md), [Component leads](../materials/component_lead.md), [Clear glass](../materials/electronic_glass.md), [Soldering oven](../thermal/reflow_oven.md), [Wafer furnace](../thermal/wafer_furnace.md), [Temperature sensor](../electronics/temperature_sensor.md), [Resin reactor](../thermal/resin_reactor.md), [Curing chamber](../thermal/curing_chamber.md), [Solder works](../thermal/solder_station.md)
+[Crushed iron ore](../materials/crushed_iron_ore.md), [Component leads](../materials/component_lead.md), [Clear glass](../materials/electronic_glass.md), [Soldering oven](../thermal/reflow_oven.md), [Wafer furnace](../thermal/wafer_furnace.md), [Temperature sensor](../electronics/temperature_sensor.md), [Resin reactor](../thermal/resin_reactor.md), [Curing chamber](../thermal/curing_chamber.md), [Solder works](../thermal/solder_station.md), [Print head](../materials/print_head.md) and 1 more
 
 [All electronic components](README.md)

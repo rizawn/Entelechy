@@ -8,7 +8,7 @@ Stands against a machine or belt. ENABLE and STOP decide whether it may work; RU
 | Era | Era V, Advanced Materials and Circuit Design |
 | Category | Electronics |
 | Required research | Stage 41, Industrial control |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Stands against a machine or belt. ENABLE and STOP decide whether it may work; RU
 
 - Electronics workbench: 1 [Sealed casing](../materials/sealed_casing.md), 1 [Edge connector](../materials/edge_connector.md), 4 [NPN transistor](../components/npn_transistor.md), 2 [Photodiode](../components/photodiode.md), 5 [Light-emitting diode](../components/led.md) → 1 [Machine interface](../electronics/machine_interface.md) (needs a [Precision screwdriver](../tools/precision_screwdriver.md) in the bag)
 - Electronics assembler: 1 [Sealed casing](../materials/sealed_casing.md), 1 [Edge connector](../materials/edge_connector.md), 4 [NPN transistor](../components/npn_transistor.md), 2 [Photodiode](../components/photodiode.md), 5 [Light-emitting diode](../components/led.md) → 1 [Machine interface](../electronics/machine_interface.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Sealed casing](../materials/sealed_casing.md), 1 [Edge connector](../materials/edge_connector.md), 4 [NPN transistor](../components/npn_transistor.md), 2 [Photodiode](../components/photodiode.md), 5 [Light-emitting diode](../components/led.md) → 1 [Machine interface](../electronics/machine_interface.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 

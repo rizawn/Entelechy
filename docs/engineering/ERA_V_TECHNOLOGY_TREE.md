@@ -460,3 +460,258 @@ Boards that build boards. The works look after themselves, and you look after th
 
 Opens: Route gate
 
+## Stage 43: Arithmetic and order (Era V, Advanced Materials and Circuit Design)
+
+A works that can reckon, wait and take turns needs nobody to stand beside it.
+
+- Goal: Prove a subtractor
+- Goal: Prove an arithmetic unit
+- Goal: Prove a timer
+- Goal: Prove a sequence control
+- Goal: Prove who may go first
+
+Opens: Governor drive
+
+## Stage 44: Works under control (Era V, Advanced Materials and Circuit Design)
+
+Water, steam, current, stock and trains: each looked after by a board of its own.
+
+- Goal: Prove a control for several tanks
+- Goal: Let a board hold the speed of a steam engine for a minute
+- Goal: Let a board hold and release an arm 4 times
+- Goal: Prove a control that sheds loads
+- Goal: Prove a material request
+- Goal: Prove a monitoring hub
+
+Opens: 
+
+## Stage 45: Modular controllers (Era VI, Automation)
+
+A board for each task was yesterday. From now on one controller learns whatever is written into it.
+
+- Goal: Build a controller processor
+- Goal: Build an input module
+- Goal: Build an output or relay module
+- Goal: Give a row 10 V and let a program go round 100 times
+
+Opens: Controller processor, Controller supply, Input module, Output module, Relay output module, Analog input module, Analog output module, Counter module, Rack link, Mounting rail, Module casing, Backplane connector, Processor board, Input board, Output board, Converter board, Memory module, Light coupler
+
+## Stage 46: Programs of rungs (Era VI, Automation)
+
+Contacts, coils, timers and counters, drawn as every electrician reads them, changed without a soldering iron.
+
+- Goal: Load a program into a controller
+- Goal: Prove a start and stop station
+- Goal: Prove a counter of fast events
+- Goal: Prove a timer sequence
+- Goal: Prove a water works
+
+Opens: 
+
+## Stage 47: The operator (Era VI, Automation)
+
+Who runs a hall wants to see it, and to be told when something is wrong.
+
+- Goal: Build an operator screen
+- Goal: Use the keys of a screen 5 times
+- Goal: Prove alarms that have to be seen
+- Goal: Prove a panel for a machine
+
+Opens: Operator screen, Touch glass, Load sensor, Load cell
+
+## Stage 48: Motion (Era VI, Automation)
+
+A motor that turns is power. A motor that stops where it should is motion.
+
+- Goal: Make 4 servo motors
+- Goal: Build a servo axis or an indexing table
+- Goal: Let an axis find its home and reach 10 targets
+- Goal: Prove an indexed table
+
+Opens: Servo motor, Stepper motor, Position encoder, Encoder disc, Motor brake, Ball screw, Linear rail, Servo drive, Stepper drive, Reduction gear, Servo axis, Stepper axis, Indexing table
+
+## Stage 49: The first arm (Era VI, Automation)
+
+It takes one piece and puts it down somewhere else. All that follows is made of this.
+
+- Goal: Build a Cartesian robot
+- Goal: Load a program into a robot
+- Goal: Let robots carry 20 pieces
+- Goal: Prove how two robots share a room
+- Goal: Prove a homing routine
+
+Opens: Robot foot, Robot link, Robot joint, Heavy joint, Cable harness, Robot controller, Tool flange, Gripper jaw, Suction cup, Teach pendant, Cartesian robot, Electric gripper, Fixture table, Pallet, Zone marker
+
+## Stage 50: Arms for every task (Era VI, Automation)
+
+One is quick, one is strong, one reaches around corners. Choose by the work.
+
+- Goal: Have robots of two kinds
+- Goal: Let a robot change its tool
+- Goal: Let a robot put 5 things together at an assembly station
+- Goal: Prove a SCARA assembly cell
+- Goal: Prove how a robot tends a machine
+
+Opens: SCARA robot, Six-axis robot, Four-axis robot, Gantry robot, Gantry beam, Heavy gripper, Vacuum gripper, Assembly tool, Tool rack, Assembly station
+
+## Stage 51: The cell that runs itself (Era VI, Automation)
+
+Controller and robots, each knowing its part and asking the other. Nobody has to stand beside it.
+
+- Goal: Let a robot look at 10 pieces
+- Goal: Prove an inspection cell
+- Goal: Prove a recovery routine
+- Goal: Prove a cell of controller and robot
+- Goal: Let robots carry 200 pieces
+
+Opens: Inspection robot, Camera
+
+## Stage 52: One cable for all (Era VI, Automation)
+
+A wire for every signal fills a hall with wire. One cable carries them all, if everybody waits for their turn.
+
+- Goal: Build 2 fieldbus nodes
+- Goal: Prove a fieldbus sensor node
+- Goal: Prove a heartbeat watch
+- Goal: Prove a gateway between two cables
+- Goal: Prove how a job is done only once
+
+Opens: Fieldbus node, Network port, Network board
+
+## Stage 53: The control room (Era VI, Automation)
+
+Everything that is known somewhere is known here. From this chair one sees the whole works.
+
+- Goal: Build a control station
+- Goal: Build a wall display
+- Goal: Prove a station that hears every alarm
+- Goal: Prove the whole works at a glance
+
+Opens: Control station, Wall display, Large display
+
+## Stage 54: The warehouse (Era VI, Automation)
+
+What lies in a heap is lost. What lies in a rack has a number.
+
+- Goal: Build a stacker crane
+- Goal: Build 12 storage racks
+- Goal: Let a crane carry 200 pieces
+- Goal: Prove a stock book
+- Goal: Prove how the next free place is found
+
+Opens: Storage rack, Crane rail, Stacker crane, Rack beam, Crane mast, Telescopic fork
+
+## Stage 55: Vehicles without drivers (Era VI, Automation)
+
+A belt always goes the same way. A vehicle goes where it is needed.
+
+- Goal: Put 2 vehicles on their lanes
+- Goal: Let vehicles bring 100 pieces
+- Goal: Prove how vehicles share the work
+- Goal: Prove how they go and charge in time
+- Goal: Let vehicles drive a kilometre
+
+Opens: Vehicle lane, Vehicle stop, Vehicle charger, Vehicle control, Guided vehicle, Guide wire, Drive wheel, Vehicle battery, Lane reader
+
+## Stage 56: One works from many (Era VI, Automation)
+
+Halls, warehouse, vehicles and railway: from now on they ask each other.
+
+- Goal: Build a freight port at a platform
+- Goal: Prove how trains are loaded by order
+- Goal: Prove how one site asks another
+- Goal: Prove two works that are one
+
+Opens: Freight port
+
+## Stage 57: Oil under pressure (Era VII, Precision Engineering)
+
+A hand can push a pump that lifts a lorry. Oil does not give way: what goes in on one side comes out on the other, slower and stronger.
+
+- Goal: Build a hydraulic unit
+- Goal: Pour 6 cans of hydraulic oil
+- Goal: Prove a hydraulic power unit
+- Goal: Prove a hydraulic press
+- Goal: Press 20 panels
+
+Opens: Hydraulic oil, Hydraulic hose, Honed tube, Piston rod, Hydraulic cylinder, Gear pump, Valve spool, Valve block, Filter element, Gas bladder, Press frame, Press die, Clamp arm, Hydraulic unit, Relief manifold, Directional valve, Flow regulator, Oil junction, Oil filter, Oil cooler, Oil accumulator, Hydraulic press, Hydraulic lift, Hydraulic clamp, Hydraulic motor, Pressure transmitter, Flow transmitter, Pressed panel, Pressed shell, Bearing set, Coined contact
+
+## Stage 58: Air that works (Era VII, Precision Engineering)
+
+Where oil is strong, air is quick, clean and cheap to lose. It pushes, sorts, grips and lets go.
+
+- Goal: Build an air compressor
+- Goal: Build an air tank
+- Goal: Prove an air compressor
+- Goal: Prove a pneumatic pick unit
+- Goal: Prove how a leak is found
+
+Opens: Air hose, Compressor head, Air cylinder, Air jaws, Silencer, Air compressor, Air tank, Air service unit, Air junction, Air valve, Air pusher, Air gate, Air pick unit, Air clamp
+
+## Stage 59: Made to measure (Era VII, Precision Engineering)
+
+A drawing with numbers on it is a promise. Whoever writes one can say beforehand what will break and what will not fit.
+
+- Goal: Prove a gear of your measures
+- Goal: Prove a shaft of your measures
+- Goal: Prove 6 plans of parts
+- Goal: Prove a bearing housing
+
+Opens: Frame rail, Machine plate
+
+## Stage 60: Tools that follow a drawing (Era VII, Precision Engineering)
+
+The lathe turns, the cutter moves, and a list of numbers tells both where. The hundredth part is the same as the first, as long as somebody looks at the tool.
+
+- Goal: Build a CNC lathe
+- Goal: Build a CNC mill
+- Goal: Prove a turning job
+- Goal: Prove a tool change
+- Goal: Make 30 parts on machine tools
+
+Opens: Steel stock, Bronze stock, Cutting fluid, Carbide insert, Turning tool, Twist drill set, End mill set, Gear cutter set, Tool holder, Tool magazine, Main spindle, Machine bed, Feed axis, Power chuck, Misfit part, CNC lathe, CNC mill
+
+## Stage 61: Printed and measured (Era VII, Precision Engineering)
+
+Some shapes cannot be cut. And whatever was made, by whichever way: nobody knows whether it is right until it is measured.
+
+- Goal: Build a polymer printer
+- Goal: Prove a printed housing
+- Goal: Prove an inspection routine
+- Goal: Measure 50 parts
+
+Opens: Polymer stock, Printing wire, Print head, Heated plate, Measuring probe, Polymer printer, Measuring station
+
+## Stage 62: Machines of your own (Era VII, Precision Engineering)
+
+Nobody sells the machine that is needed here. Motor, screw, frame and a controller: from today on it is drawn, tried on paper and built.
+
+- Goal: Build a machine assembly bench
+- Goal: Prove a motor-gearbox unit
+- Goal: Prove a linear actuator
+- Goal: Put a machine of your own on a stand
+
+Opens: Motor of a machine, Machine assembly bench, Machine stand
+
+## Stage 63: The precision factory (Era VII, Precision Engineering)
+
+Oil, air, drawings, tools and machines nobody else has. They make parts for each other now.
+
+- Goal: Prove a CNC machine cell
+- Goal: Prove a cell that makes machines
+- Goal: Have 3 machines of your own at work
+- Goal: Make 100 pieces with machines of your own
+
+Opens: 
+
+## Stage 64: Genesis (Era VII, Precision Engineering)
+
+Everything there is has been built once. Now whole works are drawn, tried and set down as one, and the next ore field is far away.
+
+- Goal: Build a whole works from a plan (your bag: Plans)
+- Goal: Write a works of your own at the design desk, try it, and close it as a revision
+- Goal: Prove the Genesis campus
+- Goal: Make 1000 pieces with machines of your own
+
+Opens: 
+

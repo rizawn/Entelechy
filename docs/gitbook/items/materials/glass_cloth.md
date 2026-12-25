@@ -18,10 +18,10 @@ Threads of glass, woven close.
 
 ## Main uses
 
-- Goes into: [Reinforced insulation](../materials/reinforced_insulation.md), [Fibreglass board](../materials/fibreglass_board.md), [Reinforced board](../materials/reinforced_substrate.md), [Heat-proof board](../materials/heat_substrate.md)
+- Goes into: [Reinforced insulation](../materials/reinforced_insulation.md), [Fibreglass board](../materials/fibreglass_board.md), [Reinforced board](../materials/reinforced_substrate.md), [Heat-proof board](../materials/heat_substrate.md), [Filter element](../materials/filter_element.md)
 
 ## Related
 
-[Glass fibre](../materials/glass_fibre.md), [Reinforced insulation](../materials/reinforced_insulation.md), [Fibreglass board](../materials/fibreglass_board.md), [Reinforced board](../materials/reinforced_substrate.md), [Heat-proof board](../materials/heat_substrate.md)
+[Glass fibre](../materials/glass_fibre.md), [Reinforced insulation](../materials/reinforced_insulation.md), [Fibreglass board](../materials/fibreglass_board.md), [Reinforced board](../materials/reinforced_substrate.md), [Heat-proof board](../materials/heat_substrate.md), [Filter element](../materials/filter_element.md)
 
 [All materials and parts](README.md)

@@ -8,7 +8,7 @@ Runs in greased bronze. Twelve times less drag than a wooden shaft.
 | Era | Era II, Industrial Revolution |
 | Category | Transmission |
 | Required research | Stage 18, Industrial power |
-| Workstation | Workbench, Industrial assembler |
+| Workstation | Workbench, Industrial assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Runs in greased bronze. Twelve times less drag than a wooden shaft.
 
 - Workbench: 1 [Steel rod](../materials/steel_rod.md), 1 [Industrial bearing](../materials/industrial_bearing.md) → 2 [Steel shaft](../power/steel_shaft.md)
 - Industrial assembler: 1 [Steel rod](../materials/steel_rod.md), 1 [Industrial bearing](../materials/industrial_bearing.md) → 2 [Steel shaft](../power/steel_shaft.md) (40.0 N·m, 7.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Steel rod](../materials/steel_rod.md), 1 [Industrial bearing](../materials/industrial_bearing.md) → 2 [Steel shaft](../power/steel_shaft.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Machine
 
@@ -39,10 +40,10 @@ Runs in greased bronze. Twelve times less drag than a wooden shaft.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Hydraulic motor](../power/hydraulic_motor.md)
 
 ## Related
 
-[Steel rod](../materials/steel_rod.md), [Industrial bearing](../materials/industrial_bearing.md)
+[Steel rod](../materials/steel_rod.md), [Industrial bearing](../materials/industrial_bearing.md), [Hydraulic motor](../power/hydraulic_motor.md)
 
 [All power](README.md)

@@ -8,7 +8,7 @@ Seven strokes a to g with resistors built in. A display decoder drives it.
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electrical components |
 | Required research | Stage 32, Digital logic |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Seven strokes a to g with resistors built in. A display decoder drives it.
 
 - Electronics workbench: 7 [Light-emitting diode](../components/led.md), 7 [Carbon resistor](../components/carbon_resistor.md), 1 [Lead frame](../materials/lead_frame.md), 1 [Moulding resin](../materials/moulding_resin.md) → 1 [Seven-segment display](../components/seven_segment.md) (needs a [Tweezers](../tools/tweezers.md) in the bag)
 - Electronics assembler: 7 [Light-emitting diode](../components/led.md), 7 [Carbon resistor](../components/carbon_resistor.md), 1 [Lead frame](../materials/lead_frame.md), 1 [Moulding resin](../materials/moulding_resin.md) → 2 [Seven-segment display](../components/seven_segment.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Assembly station: 7 [Light-emitting diode](../components/led.md), 7 [Carbon resistor](../components/carbon_resistor.md), 1 [Lead frame](../materials/lead_frame.md), 1 [Moulding resin](../materials/moulding_resin.md) → 2 [Seven-segment display](../components/seven_segment.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Component
 

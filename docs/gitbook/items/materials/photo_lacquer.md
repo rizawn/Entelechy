@@ -8,7 +8,7 @@ Hardens where light falls on it.
 | Era | Era IV, Electronic and Digital Age |
 | Category | Materials |
 | Required research | Stage 33, Boards and chips |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Hardens where light falls on it.
 
 - Electronics workbench: 1 [Insulating varnish](../materials/varnish.md), 1 [Raw latex](../resources/latex.md) → 4 [Photo lacquer](../materials/photo_lacquer.md)
 - Electronics assembler: 1 [Insulating varnish](../materials/varnish.md), 1 [Raw latex](../resources/latex.md) → 8 [Photo lacquer](../materials/photo_lacquer.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Insulating varnish](../materials/varnish.md), 1 [Raw latex](../resources/latex.md) → 8 [Photo lacquer](../materials/photo_lacquer.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Main uses
 

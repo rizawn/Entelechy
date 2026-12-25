@@ -38,7 +38,7 @@ Feeding has to start below the level where it stops.
 
 ![Drawing of BP-026](img/bp-026.png)
 
-Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
+Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
 
 ```
 in WATER_LEVEL@1

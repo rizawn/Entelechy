@@ -40,3 +40,15 @@
 | [Component feeder](component_feeder.md) | 39 | 120 drawers. Hands components to the machine beside it by itself, whatever it lacks. Fill it by hand, belt or arm. |
 | [Route gate](route_gate.md) | 42 | Holds one piece until it is told where to: ROUTE 1 left, 2 ahead, 3 right, 0 stay. READY 1 to 3 tell which way has room. |
 
+## Era VI, Automation
+
+| Item | Stage | What for |
+|---|---|---|
+| [Fixture table](fixture_table.md) | 49 | Holds four pieces where an arm finds them. |
+| [Pallet](pallet.md) | 49 | 160 pieces, stacked. Belts, arms and robots put things on it and take them off. |
+| [Tool rack](tool_rack.md) | 50 | Eight places for the tools of a robot. It takes one and leaves the other by itself. |
+| [Storage rack](storage_rack.md) | 54 | Three shelves, one kind of thing on each, up to 100 pieces. No belt reaches it: a stacker crane does, or your hands. |
+| [Crane rail](crane_rail.md) | 54 | One metre of the aisle. Lay it straight ahead of a stacker crane, up to 24 metres, with racks or crates along both sides. |
+| [Vehicle lane](agv_lane.md) | 55 | One metre of floor with a wire in it that vehicles follow. Lanes join wherever they touch. One can walk over them. |
+| [Vehicle stop](agv_stop.md) | 55 | A lane with a number. Here a vehicle takes from what stands beside it, puts into it, or charges. [T] gives it the next free number. |
+

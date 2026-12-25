@@ -18,10 +18,10 @@ Between piston and crank.
 
 ## Main uses
 
-- Goes into: [Industrial pump](../fluids/industrial_pump.md), [Industrial steam engine](../power/industrial_engine.md), [Industrial press](../manufacturing/industrial_press.md)
+- Goes into: [Industrial pump](../fluids/industrial_pump.md), [Industrial steam engine](../power/industrial_engine.md), [Industrial press](../manufacturing/industrial_press.md), [Compressor head](../materials/compressor_head.md)
 
 ## Related
 
-[Steel plate](../materials/steel_plate.md), [Bronze bushing](../materials/bronze_bushing.md), [Industrial pump](../fluids/industrial_pump.md), [Industrial steam engine](../power/industrial_engine.md), [Industrial press](../manufacturing/industrial_press.md)
+[Steel plate](../materials/steel_plate.md), [Bronze bushing](../materials/bronze_bushing.md), [Industrial pump](../fluids/industrial_pump.md), [Industrial steam engine](../power/industrial_engine.md), [Industrial press](../manufacturing/industrial_press.md), [Compressor head](../materials/compressor_head.md)
 
 [All materials and parts](README.md)

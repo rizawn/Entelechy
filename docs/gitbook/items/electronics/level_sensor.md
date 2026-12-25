@@ -8,7 +8,7 @@ A float on an arm. Stands against a tank, boiler, crate or silo and tells how fu
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electronics |
 | Required research | Stage 30, Analog electronics |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ A float on an arm. Stands against a tank, boiler, crate or silo and tells how fu
 
 - Electronics workbench: 1 [Potentiometer 10 kilohm](../components/potentiometer.md), 1 [Steel rod](../materials/steel_rod.md), 1 [Copper tube](../materials/copper_tube.md), 1 [Terminal block](../materials/terminal_block.md) → 1 [Level sensor](../electronics/level_sensor.md) (needs a [Precision screwdriver](../tools/precision_screwdriver.md) in the bag)
 - Electronics assembler: 1 [Potentiometer 10 kilohm](../components/potentiometer.md), 1 [Steel rod](../materials/steel_rod.md), 1 [Copper tube](../materials/copper_tube.md), 1 [Terminal block](../materials/terminal_block.md) → 1 [Level sensor](../electronics/level_sensor.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Potentiometer 10 kilohm](../components/potentiometer.md), 1 [Steel rod](../materials/steel_rod.md), 1 [Copper tube](../materials/copper_tube.md), 1 [Terminal block](../materials/terminal_block.md) → 1 [Level sensor](../electronics/level_sensor.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 

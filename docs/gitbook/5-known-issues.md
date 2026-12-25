@@ -11,6 +11,11 @@
 - **Known limitation:** the page Logic finds a short circuit for a table, not surely the shortest, and only up to a certain number of inputs.
 - **Known limitation:** a hundred controllers that all compute at once take more time than a small PC has. They fall behind and say so; at rest they cost nearly nothing.
 - **Basic:** a pump that is switched off runs on for ten to twenty seconds by its flywheel.
+- **Known limitation:** a whole works is tried on level, empty ground with a power station of its own. What it does beside your other machines, on your current, is seen when it stands there.
+- **Known limitation:** trying the campus, BP-250, takes two minutes or more for each test. Turn to another page and the trial stops.
+- **Known limitation:** laying out a crowded board by itself takes up to half a minute, and the game waits for it.
+- **Known limitation:** a works takes trees and rocks for obstacles. Clear its ground first.
+- **Not in this release:** Industrial Challenge scenarios and a world with a chosen starting age. There are Survival and Creative.
 - **Not tested:** everything since 0.7.0 is built and checked piece by piece without a window. Nobody has played it, and the long tests were not run.
 - **Known limitation:** an arm takes as many pieces as it can lift, up to the number its program names. It feels walls and machines in the way of its tool, not in the way of its elbow.
 - **Known limitation:** a program of a controller is checked against its tests on a bench. A machine that behaves otherwise than the test says is not found by it.

@@ -40,10 +40,10 @@ Inside: 22 gates.
 
 ## Main uses
 
-- Used by hand, as described above.
+- Goes into: [Converter board](../materials/converter_board.md), [Camera](../tools/camera_tool.md)
 
 ## Related
 
-[NPN transistor](../components/npn_transistor.md), [Carbon resistor](../components/carbon_resistor.md), [Ceramic plate](../materials/ceramic_substrate.md), [Lead frame](../materials/lead_frame.md), [Mounted logic die](../materials/mounted_logic_die.md), [Chip package](../materials/ic_package.md)
+[NPN transistor](../components/npn_transistor.md), [Carbon resistor](../components/carbon_resistor.md), [Ceramic plate](../materials/ceramic_substrate.md), [Lead frame](../materials/lead_frame.md), [Mounted logic die](../materials/mounted_logic_die.md), [Chip package](../materials/ic_package.md), [Converter board](../materials/converter_board.md), [Camera](../tools/camera_tool.md)
 
 [All integrated circuits](README.md)

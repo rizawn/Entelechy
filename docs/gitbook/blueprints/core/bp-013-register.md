@@ -36,7 +36,7 @@ Keeps a number. Takes DATA_IN over when CLOCK rises while ENABLE is high.
 
 ![Drawing of BP-013](img/bp-013.png)
 
-Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
+Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
 
 ```
 in DATA_IN0@1
@@ -105,6 +105,6 @@ Put the board into an electronics housing or a control rack that gets 12 to 60 V
 
 ## Used in
 
-[BP-019 Sensor to number](bp-019-sensor-to-number.md)
+[BP-019 Sensor to number](bp-019-sensor-to-number.md), [BP-070 Monitoring hub](bp-070-monitoring-hub.md)
 
 [All blueprints](README.md)

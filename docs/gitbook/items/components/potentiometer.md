@@ -8,7 +8,7 @@ Its wiper W takes any share of the voltage between 1 and 2.
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electrical components |
 | Required research | Stage 30, Analog electronics |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Its wiper W takes any share of the voltage between 1 and 2.
 
 - Electronics workbench: 1 [Resistor paste](../materials/resistor_paste.md), 1 [Ceramic plate](../materials/ceramic_substrate.md), 1 [Steel rod](../materials/steel_rod.md), 1 [Lead frame](../materials/lead_frame.md) → 2 [Potentiometer 10 kilohm](../components/potentiometer.md) (needs a [Tweezers](../tools/tweezers.md) in the bag)
 - Electronics assembler: 1 [Resistor paste](../materials/resistor_paste.md), 1 [Ceramic plate](../materials/ceramic_substrate.md), 1 [Steel rod](../materials/steel_rod.md), 1 [Lead frame](../materials/lead_frame.md) → 4 [Potentiometer 10 kilohm](../components/potentiometer.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Resistor paste](../materials/resistor_paste.md), 1 [Ceramic plate](../materials/ceramic_substrate.md), 1 [Steel rod](../materials/steel_rod.md), 1 [Lead frame](../materials/lead_frame.md) → 4 [Potentiometer 10 kilohm](../components/potentiometer.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Component
 

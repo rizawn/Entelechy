@@ -18,10 +18,10 @@ Coal tar thickened with lime. Bearings run on it.
 
 ## Main uses
 
-- Goes into: [Industrial bearing](../materials/industrial_bearing.md), [Heavy reduction gears](../power/steel_gears.md), [Industrial gearbox](../power/industrial_gearbox.md)
+- Goes into: [Industrial bearing](../materials/industrial_bearing.md), [Heavy reduction gears](../power/steel_gears.md), [Industrial gearbox](../power/industrial_gearbox.md), [Reduction gear](../materials/reduction_gear.md), [Hydraulic oil](../materials/hydraulic_oil.md), [Cutting fluid](../materials/cutting_fluid.md)
 
 ## Related
 
-[Coal tar](../materials/coal_tar.md), [Limestone powder](../materials/limestone_powder.md), [Industrial bearing](../materials/industrial_bearing.md), [Heavy reduction gears](../power/steel_gears.md), [Industrial gearbox](../power/industrial_gearbox.md)
+[Coal tar](../materials/coal_tar.md), [Limestone powder](../materials/limestone_powder.md), [Industrial bearing](../materials/industrial_bearing.md), [Heavy reduction gears](../power/steel_gears.md), [Industrial gearbox](../power/industrial_gearbox.md), [Reduction gear](../materials/reduction_gear.md), [Hydraulic oil](../materials/hydraulic_oil.md), [Cutting fluid](../materials/cutting_fluid.md)
 
 [All materials and parts](README.md)

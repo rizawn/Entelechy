@@ -30,7 +30,7 @@ Turns the voltage of a sensor into a number of four bits, a few times a second.
 
 ![Drawing of BP-019](img/bp-019.png)
 
-Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
+Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
 
 ```
 in SENSOR@1

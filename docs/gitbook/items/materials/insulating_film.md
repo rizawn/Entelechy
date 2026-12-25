@@ -18,10 +18,10 @@ Thinner than paper and good for 1000 V.
 
 ## Main uses
 
-- Goes into: [Metal core board](../materials/metal_substrate.md), [Film capacitor](../components/film_capacitor.md), [Bus cable](../materials/bus_cable.md)
+- Goes into: [Metal core board](../materials/metal_substrate.md), [Film capacitor](../components/film_capacitor.md), [Bus cable](../materials/bus_cable.md), [Touch glass](../materials/touch_glass.md), [Load cell](../materials/load_cell.md), [Large display](../materials/large_display.md)
 
 ## Related
 
-[Insulating polymer](../materials/insulation_polymer.md), [Metal core board](../materials/metal_substrate.md), [Film capacitor](../components/film_capacitor.md), [Bus cable](../materials/bus_cable.md)
+[Insulating polymer](../materials/insulation_polymer.md), [Metal core board](../materials/metal_substrate.md), [Film capacitor](../components/film_capacitor.md), [Bus cable](../materials/bus_cable.md), [Touch glass](../materials/touch_glass.md), [Load cell](../materials/load_cell.md), [Large display](../materials/large_display.md)
 
 [All materials and parts](README.md)

@@ -8,7 +8,7 @@ A ring around the cable of the machine behind it. Tells the amperes.
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electronics |
 | Required research | Stage 30, Analog electronics |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ A ring around the cable of the machine behind it. Tells the amperes.
 
 - Electronics workbench: 2 [Ferrite core](../materials/ferrite_core.md), 1 [Magnet wire](../materials/magnet_wire.md), 1 [Operational amplifier](../components/operational_amplifier.md), 1 [Terminal block](../materials/terminal_block.md) → 1 [Current sensor](../electronics/current_sensor.md) (needs a [Precision screwdriver](../tools/precision_screwdriver.md) in the bag)
 - Electronics assembler: 2 [Ferrite core](../materials/ferrite_core.md), 1 [Magnet wire](../materials/magnet_wire.md), 1 [Operational amplifier](../components/operational_amplifier.md), 1 [Terminal block](../materials/terminal_block.md) → 1 [Current sensor](../electronics/current_sensor.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 2 [Ferrite core](../materials/ferrite_core.md), 1 [Magnet wire](../materials/magnet_wire.md), 1 [Operational amplifier](../components/operational_amplifier.md), 1 [Terminal block](../materials/terminal_block.md) → 1 [Current sensor](../electronics/current_sensor.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 

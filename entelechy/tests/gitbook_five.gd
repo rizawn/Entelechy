@@ -70,7 +70,7 @@ func page(id: String, item: Callable) -> PackedStringArray:
 			t.append("| %s (`%s`) | %s | %s |" % [p[3], name, _setting(id, name, p[0]), ", ".join(range(p[1], p[2] + 1).map(func(x: int) -> String: return _setting(id, name, x))) if p.size() > 4 else "%d to %d" % [p[1], p[2]]])
 		for r: Array in e.get("rule", []):
 			t.append_array(["", "%s." % r[1]])
-	t.append_array(["", "## Schematic", "", "![Drawing of %s](img/%s.png)" % [id, id.to_lower()], "", "Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):", "", "```"])
+	t.append_array(["", "## Schematic", "", "![Drawing of %s](img/%s.png)" % [id, id.to_lower()] if FileAccess.file_exists(PAGES + "img/%s.png" % id.to_lower()) else "No picture of it was taken yet.", "", "Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):", "", "```"])
 	t.append_array(SheetText.write(f["sheet"]).strip_edges().split("\n"))
 	t.append_array(["```", "", "## Dependencies", "", "Built with: %s." % ", ".join(Array(f["uses"]).map(_link)) if not (f["uses"] as Array).is_empty() else "Built of components alone, no other blueprint is inside.",
 		"", "## Component list", "", "%s, %d nets, with the usual settings and everything inside counted." % ["1 component" if (f["flat"]["parts"] as Array).size() == 1 else "%d components" % (f["flat"]["parts"] as Array).size(), f["nets"]], "", "| Component | Pieces |", "|---|---|"])

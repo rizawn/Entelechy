@@ -85,3 +85,22 @@
 | [Inspection lens](inspection_lens.md) | 31 | Look at a board or breadboard with it: it tells what is wrong with it. |
 | [Logic probe](logic_probe.md) | 31 | Hold it to a housing or controller: it shows which posts are high, low or open. |
 
+## Era VI, Automation
+
+| Item | Stage | What for |
+|---|---|---|
+| [Electric gripper](electric_gripper.md) | 49 | Tool of a robot. Holds one piece of up to 15 kg, also without current. |
+| [Heavy gripper](heavy_gripper.md) | 50 | Tool of a robot. Four pieces at once or one of up to 120 kg. |
+| [Vacuum gripper](vacuum_gripper.md) | 50 | Tool of a robot. Four light pieces at once, up to 10 kg. Two seconds without current and it lets go. |
+| [Camera](camera_tool.md) | 51 | Tool of a robot. Tells whether a piece is what it should be. |
+| [Assembly tool](assembly_tool.md) | 50 | Tool of a robot. Screws, presses and solders at an assembly station. |
+
+## Era VII, Precision Engineering
+
+| Item | Stage | What for |
+|---|---|---|
+| [Turning tool](turning_tool.md) | 60 | For a CNC lathe: faces, turns and bores. |
+| [Twist drill set](twist_drill.md) | 60 | 3 to 40 mm. For a CNC lathe or mill. |
+| [End mill set](end_mill.md) | 60 | 4 to 20 mm. For a CNC mill: profiles, pockets and slots. |
+| [Gear cutter set](gear_cutter.md) | 60 | One cutter for each module from 1 to 6. For a CNC mill. |
+

@@ -19,11 +19,11 @@ Coal baked without air. Hot enough for a blast furnace.
 
 ## Main uses
 
-- Goes into: [Cast iron](../materials/cast_iron.md), [Steel ingot](../materials/steel_ingot.md), [Lead ingot](../materials/lead_ingot.md), [Industrial silicon](../materials/industrial_silicon.md)
+- Goes into: [Cast iron](../materials/cast_iron.md), [Steel ingot](../materials/steel_ingot.md), [Lead ingot](../materials/lead_ingot.md), [Industrial silicon](../materials/industrial_silicon.md), [Carbide insert](../materials/carbide_insert.md)
 - Fuel: 1000 kJ a piece
 
 ## Related
 
-[Coal](../resources/coal.md), [Cast iron](../materials/cast_iron.md), [Steel ingot](../materials/steel_ingot.md), [Lead ingot](../materials/lead_ingot.md), [Industrial silicon](../materials/industrial_silicon.md)
+[Coal](../resources/coal.md), [Cast iron](../materials/cast_iron.md), [Steel ingot](../materials/steel_ingot.md), [Lead ingot](../materials/lead_ingot.md), [Industrial silicon](../materials/industrial_silicon.md), [Carbide insert](../materials/carbide_insert.md)
 
 [All materials and parts](README.md)

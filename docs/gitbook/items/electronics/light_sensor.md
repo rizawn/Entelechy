@@ -8,7 +8,7 @@ Measures the light where it stands.
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electronics |
 | Required research | Stage 30, Analog electronics |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Measures the light where it stands.
 
 - Electronics workbench: 1 [Photoresistor](../components/photoresistor.md), 1 [Precision resistor](../components/precision_resistor.md), 1 [Clear glass](../materials/electronic_glass.md), 1 [Steel sheet](../materials/steel_sheet.md) → 1 [Light sensor](../electronics/light_sensor.md) (needs a [Precision screwdriver](../tools/precision_screwdriver.md) in the bag)
 - Electronics assembler: 1 [Photoresistor](../components/photoresistor.md), 1 [Precision resistor](../components/precision_resistor.md), 1 [Clear glass](../materials/electronic_glass.md), 1 [Steel sheet](../materials/steel_sheet.md) → 1 [Light sensor](../electronics/light_sensor.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Photoresistor](../components/photoresistor.md), 1 [Precision resistor](../components/precision_resistor.md), 1 [Clear glass](../materials/electronic_glass.md), 1 [Steel sheet](../materials/steel_sheet.md) → 1 [Light sensor](../electronics/light_sensor.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 

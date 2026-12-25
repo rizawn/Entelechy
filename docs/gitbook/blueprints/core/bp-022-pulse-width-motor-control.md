@@ -29,7 +29,7 @@ Switches a motor on and off many times a second. The share of the time it is on 
 
 ![Drawing of BP-022](img/bp-022.png)
 
-Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
+Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
 
 ```
 in SPEED@1

@@ -30,10 +30,10 @@
 
 ## Main uses
 
-- Goes into: [Battery bank](../electrical/battery_bank.md), [Battery rack](../electrical/battery_rack.md)
+- Goes into: [Battery bank](../electrical/battery_bank.md), [Battery rack](../electrical/battery_rack.md), [Vehicle battery](../materials/vehicle_battery.md)
 
 ## Related
 
-[Lead plate](../materials/lead_plate.md), [Sealed electrolyte](../materials/sealed_electrolyte.md), [Terminal block](../materials/terminal_block.md), [Battery bank](../electrical/battery_bank.md), [Battery rack](../electrical/battery_rack.md)
+[Lead plate](../materials/lead_plate.md), [Sealed electrolyte](../materials/sealed_electrolyte.md), [Terminal block](../materials/terminal_block.md), [Battery bank](../electrical/battery_bank.md), [Battery rack](../electrical/battery_rack.md), [Vehicle battery](../materials/vehicle_battery.md)
 
 [All electrical](README.md)

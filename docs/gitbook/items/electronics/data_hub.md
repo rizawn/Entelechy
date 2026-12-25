@@ -8,7 +8,7 @@ Joins up to 16 data cables and makes every message fresh again: a cable run is g
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electronics |
 | Required research | Stage 35, Control everywhere |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Joins up to 16 data cables and makes every message fresh again: a cable run is g
 
 - Electronics workbench: 2 [Serial interface](../components/serial_interface.md), 4 [Three-state buffer chip](../chips/ic_buffer.md), 1 [Switch box](../materials/electrical_enclosure.md) → 1 [Data hub](../electronics/data_hub.md) (needs a [Precision screwdriver](../tools/precision_screwdriver.md) in the bag)
 - Electronics assembler: 2 [Serial interface](../components/serial_interface.md), 4 [Three-state buffer chip](../chips/ic_buffer.md), 1 [Switch box](../materials/electrical_enclosure.md) → 1 [Data hub](../electronics/data_hub.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 2 [Serial interface](../components/serial_interface.md), 4 [Three-state buffer chip](../chips/ic_buffer.md), 1 [Switch box](../materials/electrical_enclosure.md) → 1 [Data hub](../electronics/data_hub.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 

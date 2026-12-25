@@ -16,8 +16,8 @@
 extern "C" {
 #endif
 
-#define RTE_W 160
-#define RTE_H 120
+#define RTE_W 200
+#define RTE_H 140
 #define RTE_MAX_PADS 2048
 #define RTE_MAX_NETS 512
 #define RTE_MAX_RUNS 16384

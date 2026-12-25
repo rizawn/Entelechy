@@ -8,7 +8,7 @@ Looks at the piece on a belt or in a route gate behind it. Choose three things: 
 | Era | Era V, Advanced Materials and Circuit Design |
 | Category | Electronics |
 | Required research | Stage 41, Industrial control |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Looks at the piece on a belt or in a route gate behind it. Choose three things: 
 
 - Electronics workbench: 1 [Sealed casing](../materials/sealed_casing.md), 4 [Photodiode](../components/photodiode.md), 4 [Light-emitting diode](../components/led.md), 1 [Comparator chip](../chips/ic_comparator.md), 1 [Clear glass](../materials/electronic_glass.md) → 1 [Item reader](../electronics/item_reader.md) (needs a [Precision screwdriver](../tools/precision_screwdriver.md) in the bag)
 - Electronics assembler: 1 [Sealed casing](../materials/sealed_casing.md), 4 [Photodiode](../components/photodiode.md), 4 [Light-emitting diode](../components/led.md), 1 [Comparator chip](../chips/ic_comparator.md), 1 [Clear glass](../materials/electronic_glass.md) → 1 [Item reader](../electronics/item_reader.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Sealed casing](../materials/sealed_casing.md), 4 [Photodiode](../components/photodiode.md), 4 [Light-emitting diode](../components/led.md), 1 [Comparator chip](../chips/ic_comparator.md), 1 [Clear glass](../materials/electronic_glass.md) → 1 [Item reader](../electronics/item_reader.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 

@@ -18,10 +18,10 @@ Dense and black. Goes around chips in place of moulding resin, and more of it at
 
 ## Main uses
 
-- Goes into: [Chip package](../materials/ic_package.md), [Low-drop diode](../materials/schottky_diode.md), [Surge diode](../materials/surge_diode.md)
+- Goes into: [Chip package](../materials/ic_package.md), [Low-drop diode](../materials/schottky_diode.md), [Surge diode](../materials/surge_diode.md), [Light coupler](../materials/isolator_chip.md)
 
 ## Related
 
-[Industrial resin](../materials/industrial_resin.md), [Ceramic powder](../materials/ceramic_powder.md), [Chip package](../materials/ic_package.md), [Low-drop diode](../materials/schottky_diode.md), [Surge diode](../materials/surge_diode.md)
+[Industrial resin](../materials/industrial_resin.md), [Ceramic powder](../materials/ceramic_powder.md), [Chip package](../materials/ic_package.md), [Low-drop diode](../materials/schottky_diode.md), [Surge diode](../materials/surge_diode.md), [Light coupler](../materials/isolator_chip.md)
 
 [All materials and parts](README.md)

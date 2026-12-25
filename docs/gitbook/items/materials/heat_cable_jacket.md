@@ -18,10 +18,10 @@ For cable that leads past ovens and into machines.
 
 ## Main uses
 
-- Goes into: [Feeder cable](../materials/feeder_cable.md)
+- Goes into: [Feeder cable](../materials/feeder_cable.md), [Cable harness](../materials/cable_harness.md)
 
 ## Related
 
-[Heat-proof polymer](../materials/heat_polymer.md), [Reinforced insulation](../materials/reinforced_insulation.md), [Feeder cable](../materials/feeder_cable.md)
+[Heat-proof polymer](../materials/heat_polymer.md), [Reinforced insulation](../materials/reinforced_insulation.md), [Feeder cable](../materials/feeder_cable.md), [Cable harness](../materials/cable_harness.md)
 
 [All materials and parts](README.md)

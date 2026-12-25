@@ -2,7 +2,7 @@
 
 **Status: available**, from stage 37.
 
-[All thirty with their drawings, parts and tests.](../blueprints/core/README.md)
+[All seventy with their drawings, parts and tests.](../blueprints/core/README.md)
 
 ![A blueprint in the library](../img5/desk_bp-024.png)
 

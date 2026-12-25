@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.0.0 Genesis (built, not played, not reviewed)
+
+- 40 whole works, BP-211 to BP-250, from a workbench with a kiln to a campus with a train, vehicles, a crane, robots and controllers. They use nothing that was not there before.
+- A works is a text: what stands where, how it is set, what joins it, and tests that run the whole of it in a world of its own. Any of them can be copied and changed, and you can write your own.
+- They stand in the bag under Plans and at the design desk, as soon as their machines are unlocked.
+- Plans are built in rounds: a click builds what your bag pays for, the next one goes on in the same place. Nothing is paid twice.
+- A plan also sets the machines that work after a design of yours: board machines, machine tools, assembly benches and gauges. Tools, oil, vehicles and a memory module are put in with it.
+- One more stage at the end of the journal: Genesis.
+- Mended: a world with a direct current switch tied the other way round could not be opened again.
+- Mended: a wire at ON of an oil pump or a compressor did nothing, and READY of both did not come. END of a hydraulic press never came.
+- Mended: five crowded circuits (BP-035, 037, 054, 062, 064) found no board by themselves, and the largest reinforced board could never be laid by itself.
+- Mended: some of the first seventy circuits failed at the ends of their settings.
+
 ## 0.9.5 Industrial Ecosystem (built, not played, not reviewed)
 
 - No new machines. All ages were set to work together, and what did not fit was mended.

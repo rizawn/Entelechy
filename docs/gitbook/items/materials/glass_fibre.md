@@ -19,10 +19,10 @@ Threads of glass, woven to a cloth.
 
 ## Main uses
 
-- Goes into: [Fibreglass board](../materials/fibreglass_board.md), [Heat-proof polymer](../materials/heat_polymer.md), [Glass cloth](../materials/glass_cloth.md)
+- Goes into: [Fibreglass board](../materials/fibreglass_board.md), [Heat-proof polymer](../materials/heat_polymer.md), [Glass cloth](../materials/glass_cloth.md), [Air hose](../materials/air_hose.md)
 
 ## Related
 
-[Clear glass](../materials/electronic_glass.md), [Fibreglass board](../materials/fibreglass_board.md), [Heat-proof polymer](../materials/heat_polymer.md), [Glass cloth](../materials/glass_cloth.md)
+[Clear glass](../materials/electronic_glass.md), [Fibreglass board](../materials/fibreglass_board.md), [Heat-proof polymer](../materials/heat_polymer.md), [Glass cloth](../materials/glass_cloth.md), [Air hose](../materials/air_hose.md)
 
 [All materials and parts](README.md)

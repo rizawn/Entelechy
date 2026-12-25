@@ -21,10 +21,10 @@ Sawn boards.
 
 ## Main uses
 
-- Goes into: [Plank floor](../construction/floor.md), [Wall](../construction/wall.md), [Half wall](../construction/half_wall.md), [Window](../construction/window.md), [Doorway](../construction/doorway.md), [Door](../construction/door.md), [Railing](../construction/railing.md), [Roof](../construction/roof.md), [Stairs](../construction/stairs.md), [Ramp](../construction/ramp.md), [Gable wall](../construction/gable_wall.md), [Gear blank](../materials/gear_blank.md), [Paddle](../materials/paddle.md), [Small crate](../logistics/crate_small.md) and 24 more
+- Goes into: [Plank floor](../construction/floor.md), [Wall](../construction/wall.md), [Half wall](../construction/half_wall.md), [Window](../construction/window.md), [Doorway](../construction/doorway.md), [Door](../construction/door.md), [Railing](../construction/railing.md), [Roof](../construction/roof.md), [Stairs](../construction/stairs.md), [Ramp](../construction/ramp.md), [Gable wall](../construction/gable_wall.md), [Gear blank](../materials/gear_blank.md), [Paddle](../materials/paddle.md), [Small crate](../logistics/crate_small.md) and 25 more
 
 ## Related
 
-[Wood](../resources/wood.md), [Plank floor](../construction/floor.md), [Wall](../construction/wall.md), [Half wall](../construction/half_wall.md), [Window](../construction/window.md), [Doorway](../construction/doorway.md), [Door](../construction/door.md), [Railing](../construction/railing.md), [Roof](../construction/roof.md), [Stairs](../construction/stairs.md) and 29 more
+[Wood](../resources/wood.md), [Plank floor](../construction/floor.md), [Wall](../construction/wall.md), [Half wall](../construction/half_wall.md), [Window](../construction/window.md), [Doorway](../construction/doorway.md), [Door](../construction/door.md), [Railing](../construction/railing.md), [Roof](../construction/roof.md), [Stairs](../construction/stairs.md) and 30 more
 
 [All materials and parts](README.md)

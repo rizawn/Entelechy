@@ -28,7 +28,7 @@ Takes D over at the moment CLOCK rises and keeps it until the next time. RESET c
 
 ![Drawing of BP-012](img/bp-012.png)
 
-Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
+Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
 
 ```
 in D@1
@@ -91,6 +91,6 @@ Put the board into an electronics housing or a control rack that gets 12 to 60 V
 
 ## Used in
 
-[BP-013 Register](bp-013-register.md), [BP-014 Counter](bp-014-counter.md), [BP-015 Clock divider](bp-015-clock-divider.md)
+[BP-013 Register](bp-013-register.md), [BP-014 Counter](bp-014-counter.md), [BP-015 Clock divider](bp-015-clock-divider.md), [BP-036 Shift register](bp-036-shift-register.md), [BP-046 Who may go first](bp-046-who-may-go-first.md), [BP-051 One source, three tanks](bp-051-one-source-three-tanks.md), [BP-060 Load shedding](bp-060-load-shedding.md), [BP-062 Energy counter](bp-062-energy-counter.md), [BP-070 Monitoring hub](bp-070-monitoring-hub.md)
 
 [All blueprints](README.md)

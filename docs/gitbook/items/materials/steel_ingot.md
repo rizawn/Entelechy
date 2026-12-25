@@ -20,10 +20,10 @@ Iron with just enough carbon.
 
 ## Main uses
 
-- Goes into: [Drill head](../materials/drill_head.md), [Steel plate](../materials/steel_plate.md), [Steel rod](../materials/steel_rod.md), [Steel girder](../materials/i_beam.md), [Rebar](../materials/rebar.md), [Precision gear](../materials/precision_gear.md), [Rail](../railway/rail.md), [Wheelset](../materials/wheelset.md)
+- Goes into: [Drill head](../materials/drill_head.md), [Steel plate](../materials/steel_plate.md), [Steel rod](../materials/steel_rod.md), [Steel girder](../materials/i_beam.md), [Rebar](../materials/rebar.md), [Precision gear](../materials/precision_gear.md), [Rail](../railway/rail.md), [Wheelset](../materials/wheelset.md), [Reduction gear](../materials/reduction_gear.md), [Crane rail](../logistics/crane_rail.md), [Steel stock](../materials/steel_stock.md), [Carbide insert](../materials/carbide_insert.md), [Tool holder](../materials/tool_holder.md), [Frame rail](../materials/frame_rail.md)
 
 ## Related
 
-[Cast iron](../materials/cast_iron.md), [Crushed limestone](../materials/crushed_limestone.md), [Refined iron](../materials/refined_iron.md), [Coke](../materials/coke.md), [Steel scrap](../materials/steel_scrap.md), [Drill head](../materials/drill_head.md), [Steel plate](../materials/steel_plate.md), [Steel rod](../materials/steel_rod.md), [Steel girder](../materials/i_beam.md), [Rebar](../materials/rebar.md) and 3 more
+[Cast iron](../materials/cast_iron.md), [Crushed limestone](../materials/crushed_limestone.md), [Refined iron](../materials/refined_iron.md), [Coke](../materials/coke.md), [Steel scrap](../materials/steel_scrap.md), [Drill head](../materials/drill_head.md), [Steel plate](../materials/steel_plate.md), [Steel rod](../materials/steel_rod.md), [Steel girder](../materials/i_beam.md), [Rebar](../materials/rebar.md) and 9 more
 
 [All materials and parts](README.md)

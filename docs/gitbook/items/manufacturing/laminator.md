@@ -44,6 +44,8 @@ Presses glass fibre and resin into boards and copper foil onto them.
 
 - 2 [Glass fibre](../materials/glass_fibre.md), 1 [Moulding resin](../materials/moulding_resin.md) → 2 [Fibreglass board](../materials/fibreglass_board.md) (20.0 N·m, 15.0 runs a minute at 60 rpm)
 - 1 [Fibreglass board](../materials/fibreglass_board.md), 2 [Copper foil](../materials/copper_foil.md) → 1 [Copper-clad board](../materials/copper_clad_board.md) (24.0 N·m, 15.0 runs a minute at 60 rpm)
+- 2 [Clear glass](../materials/electronic_glass.md), 1 [Insulating film](../materials/insulating_film.md), 1 [Fine copper foil](../materials/fine_copper_foil.md) → 1 [Touch glass](../materials/touch_glass.md) (20.0 N·m, 15.0 runs a minute at 60 rpm)
+- 4 [Clear glass](../materials/electronic_glass.md), 6 [Lamp row](../components/led_array.md), 2 [Insulating film](../materials/insulating_film.md), 4 [Counter chip](../chips/ic_counter.md) → 1 [Large display](../materials/large_display.md) (25.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 

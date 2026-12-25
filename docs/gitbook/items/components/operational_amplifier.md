@@ -8,7 +8,7 @@ Makes the difference between IN+ and IN- a hundred thousand times bigger. Two re
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electrical components |
 | Required research | Stage 30, Analog electronics |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Makes the difference between IN+ and IN- a hundred thousand times bigger. Two re
 
 - Electronics workbench: 8 [Transistor die](../materials/transistor_die.md), 1 [Ceramic plate](../materials/ceramic_substrate.md), 1 [Lead frame](../materials/lead_frame.md), 1 [Bonding wire](../materials/bonding_wire.md), 1 [Moulding resin](../materials/moulding_resin.md) → 2 [Operational amplifier](../components/operational_amplifier.md) (needs a [Tweezers](../tools/tweezers.md) in the bag)
 - Electronics assembler: 8 [Transistor die](../materials/transistor_die.md), 1 [Ceramic plate](../materials/ceramic_substrate.md), 1 [Lead frame](../materials/lead_frame.md), 1 [Bonding wire](../materials/bonding_wire.md), 1 [Moulding resin](../materials/moulding_resin.md) → 4 [Operational amplifier](../components/operational_amplifier.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Assembly station: 8 [Transistor die](../materials/transistor_die.md), 1 [Ceramic plate](../materials/ceramic_substrate.md), 1 [Lead frame](../materials/lead_frame.md), 1 [Bonding wire](../materials/bonding_wire.md), 1 [Moulding resin](../materials/moulding_resin.md) → 4 [Operational amplifier](../components/operational_amplifier.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Component
 
@@ -41,10 +42,10 @@ Makes the difference between IN+ and IN- a hundred thousand times bigger. Two re
 
 ## Main uses
 
-- Goes into: [Digital multimeter](../electronics/digital_multimeter.md), [Oscilloscope](../electronics/oscilloscope.md), [Function generator](../electronics/function_generator.md), [Component tester](../electronics/component_tester.md), [Pattern projector](../manufacturing/pattern_projector.md), [Temperature sensor](../electronics/temperature_sensor.md), [Pressure sensor](../electronics/pressure_sensor.md), [Speed sensor](../electronics/speed_sensor.md), [Current sensor](../electronics/current_sensor.md), [Voltage sensor](../electronics/voltage_sensor.md), [Flow sensor](../electronics/flow_sensor.md)
+- Goes into: [Digital multimeter](../electronics/digital_multimeter.md), [Oscilloscope](../electronics/oscilloscope.md), [Function generator](../electronics/function_generator.md), [Component tester](../electronics/component_tester.md), [Pattern projector](../manufacturing/pattern_projector.md), [Temperature sensor](../electronics/temperature_sensor.md), [Pressure sensor](../electronics/pressure_sensor.md), [Speed sensor](../electronics/speed_sensor.md), [Current sensor](../electronics/current_sensor.md), [Voltage sensor](../electronics/voltage_sensor.md), [Flow sensor](../electronics/flow_sensor.md), [Governor drive](../electronics/governor_drive.md), [Converter board](../materials/converter_board.md), [Load sensor](../electronics/load_sensor.md) and 3 more
 
 ## Related
 
-[Transistor die](../materials/transistor_die.md), [Ceramic plate](../materials/ceramic_substrate.md), [Lead frame](../materials/lead_frame.md), [Bonding wire](../materials/bonding_wire.md), [Moulding resin](../materials/moulding_resin.md), [Digital multimeter](../electronics/digital_multimeter.md), [Oscilloscope](../electronics/oscilloscope.md), [Function generator](../electronics/function_generator.md), [Component tester](../electronics/component_tester.md), [Pattern projector](../manufacturing/pattern_projector.md) and 6 more
+[Transistor die](../materials/transistor_die.md), [Ceramic plate](../materials/ceramic_substrate.md), [Lead frame](../materials/lead_frame.md), [Bonding wire](../materials/bonding_wire.md), [Moulding resin](../materials/moulding_resin.md), [Digital multimeter](../electronics/digital_multimeter.md), [Oscilloscope](../electronics/oscilloscope.md), [Function generator](../electronics/function_generator.md), [Component tester](../electronics/component_tester.md), [Pattern projector](../manufacturing/pattern_projector.md) and 12 more
 
 [All electronic components](README.md)

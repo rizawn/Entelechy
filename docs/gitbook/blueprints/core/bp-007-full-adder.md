@@ -30,7 +30,7 @@ Adds two numbers and the carry from the place before.
 
 ![Drawing of BP-007](img/bp-007.png)
 
-Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
+Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
 
 ```
 in A@1
@@ -96,6 +96,6 @@ Put the board into an electronics housing or a control rack that gets 12 to 60 V
 
 ## Used in
 
-No other official blueprint uses it.
+[BP-031 Arithmetic unit, 8 bits](bp-031-arithmetic-unit-8-bits.md), [BP-064 Material request](bp-064-material-request.md)
 
 [All blueprints](README.md)

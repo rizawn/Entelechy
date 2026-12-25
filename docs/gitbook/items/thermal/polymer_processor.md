@@ -49,6 +49,8 @@ A closed vessel and a heated screw. Makes polymer out of tar and coal, and gives
 - 2 [Refined rubber](../materials/refined_rubber.md), 1 [Insulating polymer](../materials/insulation_polymer.md) → 3 [Electrical rubber](../materials/electrical_rubber.md) (20 kJ of fire, 3.6 runs a minute in a hot fire)
 - 1 [Flexible polymer](../materials/flexible_polymer.md) → 4 [Cable jacket](../materials/cable_jacket.md) (1 litres of water a run, 10 kJ of fire, 7.2 runs a minute in a hot fire)
 - 1 [Heat-proof polymer](../materials/heat_polymer.md), 1 [Reinforced insulation](../materials/reinforced_insulation.md) → 6 [Heat-proof cable jacket](../materials/heat_cable_jacket.md) (1 litres of water a run, 15 kJ of fire, 4.8 runs a minute in a hot fire)
+- 2 [Rigid polymer](../materials/rigid_polymer.md) → 3 [Polymer stock](../materials/polymer_stock.md) (30.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Rigid polymer](../materials/rigid_polymer.md) → 6 [Printing wire](../materials/print_wire.md) (25.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 

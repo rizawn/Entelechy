@@ -40,10 +40,10 @@ Backwards it lets through as much current as light falls on it, 1 milliampere in
 
 ## Main uses
 
-- Goes into: [Flow sensor](../electronics/flow_sensor.md), [Machine interface](../electronics/machine_interface.md), [Item reader](../electronics/item_reader.md), [Route gate](../logistics/route_gate.md)
+- Goes into: [Flow sensor](../electronics/flow_sensor.md), [Machine interface](../electronics/machine_interface.md), [Item reader](../electronics/item_reader.md), [Route gate](../logistics/route_gate.md), [Light coupler](../materials/isolator_chip.md), [Position encoder](../materials/position_encoder.md), [Camera](../tools/camera_tool.md), [Assembly station](../manufacturing/assembly_station.md), [Tool rack](../logistics/tool_rack.md), [Zone marker](../electronics/zone_marker.md), [Vehicle stop](../logistics/agv_stop.md), [Lane reader](../materials/lane_reader.md), [Freight port](../electronics/freight_port.md), [Flow transmitter](../power/flow_transmitter.md)
 
 ## Related
 
-[Junction die](../materials/junction_die.md), [Clear glass](../materials/electronic_glass.md), [Lead frame](../materials/lead_frame.md), [Flow sensor](../electronics/flow_sensor.md), [Machine interface](../electronics/machine_interface.md), [Item reader](../electronics/item_reader.md), [Route gate](../logistics/route_gate.md)
+[Junction die](../materials/junction_die.md), [Clear glass](../materials/electronic_glass.md), [Lead frame](../materials/lead_frame.md), [Flow sensor](../electronics/flow_sensor.md), [Machine interface](../electronics/machine_interface.md), [Item reader](../electronics/item_reader.md), [Route gate](../logistics/route_gate.md), [Light coupler](../materials/isolator_chip.md), [Position encoder](../materials/position_encoder.md), [Camera](../tools/camera_tool.md) and 7 more
 
 [All electronic components](README.md)

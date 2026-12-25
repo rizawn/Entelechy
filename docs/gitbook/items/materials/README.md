@@ -318,3 +318,96 @@
 | [Surge diode](surge_diode.md) | 37 | Backwards it opens at 15 or 24 V and swallows what a coil throws back: 10 W. |
 | [Board fuse](board_fuse.md) | 37 | A thin wire of a tenth of an ohm. Burns through a little above 1 A, before anything dearer does. |
 
+## Era VI, Automation
+
+| Item | Stage | What for |
+|---|---|---|
+| [Mounting rail](mounting_rail.md) | 45 | A folded steel strip that modules snap onto. |
+| [Module casing](module_casing.md) | 45 | The slim box every module of a controller lives in. |
+| [Backplane connector](backplane_connector.md) | 45 | Joins a module to the next one in the row: supply and signals. |
+| [Processor board](core_board.md) | 45 | Processor, memory and clock of a modular controller on a reinforced board. |
+| [Input board](input_board.md) | 45 | Eight inputs, each kept apart from the next by light. |
+| [Output board](output_board.md) | 45 | Eight drivers with a fuse each. |
+| [Converter board](converter_board.md) | 45 | Turns voltages into numbers and numbers into voltages. |
+| [Light coupler](isolator_chip.md) | 45 | A lamp and an eye in one case. What happens on one side never reaches the other but as light. |
+| [Memory module](plc_memory.md) | 45 | Click a controller with it in the bag: what its program marks with "keep" then outlasts a loss of current. |
+| [Touch glass](touch_glass.md) | 47 | A screen that feels a finger. |
+| [Load cell](load_cell.md) | 47 | A steel bar that bends by a hair, and wire on it that feels the hair. |
+| [Servo motor](servo_motor.md) | 48 | A motor with an encoder on its shaft: it goes where it is told and knows when it is there. |
+| [Stepper motor](stepper_motor.md) | 48 | Turns by one tooth for each pulse, as long as it is strong enough. |
+| [Encoder disc](encoder_disc.md) | 48 | Glass with a thousand lines on it. |
+| [Position encoder](position_encoder.md) | 48 | Counts the lines of a disc and knows the way it turned. |
+| [Motor brake](motor_brake.md) | 48 | Springs hold the shaft, current lets it go. So nothing drops when the current fails. |
+| [Ball screw](ball_screw.md) | 48 | A screw whose nut rolls on balls. Turns into way without play. |
+| [Linear rail](linear_rail.md) | 48 | A ground rail and the carriage on it. |
+| [Servo drive](servo_drive.md) | 48 | Compares where a motor is with where it should be, a hundred times a second. |
+| [Stepper drive](stepper_drive.md) | 48 | Sends a stepper motor one pulse after the other. |
+| [Reduction gear](reduction_gear.md) | 48 | A hundred turns in, one turn out, and no play between. |
+| [Robot foot](robot_foot.md) | 49 | A heavy casting that stays where it is, whatever the arm does. |
+| [Robot link](robot_link.md) | 49 | A hollow casting between two joints, light and stiff. |
+| [Robot joint](robot_joint.md) | 49 | Servo motor, reduction gear, brake and bearing in one. |
+| [Heavy joint](heavy_joint.md) | 49 | The same for the shoulder of a big arm. |
+| [Cable harness](cable_harness.md) | 49 | Cables that bend a million times. |
+| [Robot controller](robot_controller.md) | 49 | Works out what every joint has to do so that the tool goes where it should. |
+| [Tool flange](tool_flange.md) | 49 | Where the tool is clamped on. Every robot and every tool has the same. |
+| [Gripper jaw](gripper_jaw.md) | 49 | Steel fingers with rubber on them. |
+| [Suction cup](suction_cup.md) | 49 | Rubber that clings to anything flat. |
+| [Teach pendant](teach_pendant.md) | 49 | The box in the hand of whoever shows an arm its way. |
+| [Gantry beam](gantry_beam.md) | 50 | A welded box girder that hardly bends. |
+| [Network board](network_board.md) | 52 | Listens until the cable is quiet, then speaks. Knows its own address and nobody else's. |
+| [Large display](large_display.md) | 53 | A pane of thousands of small lamps, one metre wide. |
+| [Rack beam](rack_beam.md) | 54 | Rolled steel with slots that hook into each other. Holds a shelf without a single bolt. |
+| [Crane mast](crane_mast.md) | 54 | A tall frame with rails on both sides that a carriage climbs. |
+| [Telescopic fork](telescopic_fork.md) | 54 | Slides out to the left or to the right, under what it is to lift. |
+| [Guide wire](guide_wire.md) | 55 | Lies in a slot in the floor and hums so softly that only a vehicle hears it. |
+| [Drive wheel](drive_wheel.md) | 55 | Wheel, gear and motor in one, and it can be steered. |
+| [Vehicle battery](vehicle_battery.md) | 55 | 900 kJ in a tray that slides out. Good for a kilometre and more. |
+| [Lane reader](lane_reader.md) | 55 | Two coils that hear on which side the wire is, and an eye for what stands in the way. |
+| [Guided vehicle](guided_vehicle.md) | 55 | Follows the wire in the floor and carries up to 40 pieces. Click a lane to put it there. It gets a number, and vehicle control tells it where to go. |
+
+## Era VII, Precision Engineering
+
+| Item | Stage | What for |
+|---|---|---|
+| [Hydraulic oil](hydraulic_oil.md) | 57 | Ten litres in a can. Does not foam, does not rust anything and hardly gives way when it is pressed. Pour it into a hydraulic unit. |
+| [Hydraulic hose](hydraulic_hose.md) | 57 | Rubber with two layers of steel wire. Hang it between two oil ports, up to 8 m. |
+| [Honed tube](honed_tube.md) | 57 | Ground inside until a seal can slide in it for years. |
+| [Piston rod](piston_rod.md) | 57 | Round, hard and shiny. Comes out clean every time. |
+| [Hydraulic cylinder](hydraulic_cylinder.md) | 57 | Oil on one side pushes it out, oil on the other side pulls it in. |
+| [Gear pump](gear_pump.md) | 57 | Two gears that carry oil round in the gaps between their teeth. |
+| [Valve spool](valve_spool.md) | 57 | A rod with grooves that opens one way and closes another when it is shifted. |
+| [Valve block](valve_block.md) | 57 | A block of steel full of holes that meet in the right places. |
+| [Filter element](filter_element.md) | 57 | Folded glass cloth. Holds back what would scratch a pump. Put a new one in when it is full. |
+| [Gas bladder](gas_bladder.md) | 57 | Rubber with gas in it. Oil squeezes it together and is pushed back later. |
+| [Press frame](press_frame.md) | 57 | Four columns and two plates. Whatever the cylinder pushes, this has to hold. |
+| [Press die](press_die.md) | 57 | Upper and lower half of a shape. |
+| [Clamp arm](clamp_arm.md) | 57 | Turns the short way of a rod into a firm grip. |
+| [Air hose](air_hose.md) | 58 | Light blue and easy to bend. Hang it between two air ports, up to 8 m. |
+| [Compressor head](compressor_head.md) | 58 | Two pistons with valves of thin steel. Gets hot at work. |
+| [Air cylinder](air_cylinder.md) | 58 | Quick, light and never quite stiff, for air can be squeezed. |
+| [Air jaws](air_jaws.md) | 58 | Two fingers that close under pressure and let go without it. |
+| [Silencer](silencer.md) | 58 | Porous bronze. What was a bang becomes a hiss. |
+| [Pressed panel](pressed_panel.md) | 57 | Sheet with beads pressed into it: twice as stiff, not a gram heavier. |
+| [Pressed shell](pressed_shell.md) | 57 | Half a housing out of one plate, without a seam. |
+| [Bearing set](bearing_set.md) | 57 | Bearings pressed onto their shaft. They come off again only with the same force. A spindle for tools runs in two of them. |
+| [Coined contact](coined_contact.md) | 57 | Copper pressed so hard that it takes every line of the die. |
+| [Steel stock](steel_stock.md) | 60 | 100 cm3 of clean steel, for machine tools. A job says how much of it a piece needs. |
+| [Bronze stock](bronze_stock.md) | 60 | 100 cm3 of bronze. Easy to cut and it slides well on steel. |
+| [Polymer stock](polymer_stock.md) | 61 | 100 cm3 of hard polymer. |
+| [Cutting fluid](cutting_fluid.md) | 60 | Milky oil and water. Cools the edge and washes the chips away. |
+| [Carbide insert](carbide_insert.md) | 60 | A small hard triangle. When an edge is blunt it is turned round. |
+| [Tool holder](tool_holder.md) | 60 | Holds a tool so that it sits in the same place every time. |
+| [Tool magazine](tool_magazine.md) | 60 | Places for eight tools and an arm that changes them. |
+| [Main spindle](main_spindle.md) | 60 | Runs true to a hundredth of a millimetre with a motor of its own. |
+| [Machine bed](machine_bed.md) | 60 | Heavy cast iron. What does not move does not chatter. |
+| [Feed axis](feed_axis.md) | 60 | Guide, screw and servo in one piece. |
+| [Power chuck](power_chuck.md) | 60 | Three jaws that a cylinder closes, with a switch that tells whether they did. |
+| [Measuring probe](measuring_probe.md) | 61 | A ruby on a thin stem. Feels a hundredth of a millimetre. |
+| [Misfit part](misfit_part.md) | 60 | Nearly right, and good for nothing: a measuring station keeps it out of your works. Its machine had a worn tool or was interrupted. |
+| [Printing wire](print_wire.md) | 61 | 10 cm3 of polymer drawn to an even wire. |
+| [Print head](print_head.md) | 61 | Melts wire and lays it down four tenths of a millimetre wide. |
+| [Heated plate](heated_plate.md) | 61 | Holds the first layer, so that all others have something to stand on. |
+| [Frame rail](frame_rail.md) | 59 | Steel profile with a slot along each side. Everything can be bolted to it anywhere. |
+| [Machine plate](machine_plate.md) | 59 | A flat plate with holes in a grid. |
+| [Motor of a machine](drive_kit.md) | 62 | A motor with a flange of the usual size and its starter, for a machine of your own. |
+

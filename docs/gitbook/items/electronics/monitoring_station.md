@@ -8,7 +8,7 @@ Shows and records what controllers send it over the data cable, and sends them o
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electronics |
 | Required research | Stage 35, Control everywhere |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Shows and records what controllers send it over the data cable, and sends them o
 
 - Electronics workbench: 1 [Computer case](../electronics/computer_case.md), 1 [Microcontroller](../chips/microcontroller.md), 1 [Serial interface](../components/serial_interface.md), 2 [Picture tube](../electronics/screen_tube.md), 1 [Computer supply](../electronics/computer_supply.md), 4 [Push button, closing](../electrical/push_button_no.md) → 1 [Monitoring station](../electronics/monitoring_station.md) (needs a [Precision screwdriver](../tools/precision_screwdriver.md) in the bag)
 - Electronics assembler: 1 [Computer case](../electronics/computer_case.md), 1 [Microcontroller](../chips/microcontroller.md), 1 [Serial interface](../components/serial_interface.md), 2 [Picture tube](../electronics/screen_tube.md), 1 [Computer supply](../electronics/computer_supply.md), 4 [Push button, closing](../electrical/push_button_no.md) → 1 [Monitoring station](../electronics/monitoring_station.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Computer case](../electronics/computer_case.md), 1 [Microcontroller](../chips/microcontroller.md), 1 [Serial interface](../components/serial_interface.md), 2 [Picture tube](../electronics/screen_tube.md), 1 [Computer supply](../electronics/computer_supply.md), 4 [Push button, closing](../electrical/push_button_no.md) → 1 [Monitoring station](../electronics/monitoring_station.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 

@@ -30,7 +30,7 @@ Makes a slow clock out of a fast one: half, a quarter, an eighth ... of its pace
 
 ![Drawing of BP-015](img/bp-015.png)
 
-Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
+Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
 
 ```
 in CLOCK_IN@1

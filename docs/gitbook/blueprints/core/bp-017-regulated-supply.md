@@ -26,7 +26,7 @@ Makes a steady voltage out of a higher one, up to one and a half amperes.
 
 ![Drawing of BP-017](img/bp-017.png)
 
-Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
+Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
 
 ```
 out OUTPUT@1

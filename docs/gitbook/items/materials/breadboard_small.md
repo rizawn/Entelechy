@@ -8,7 +8,7 @@
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electrical components |
 | Required research | Stage 30, Analog electronics |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@
 
 - Electronics workbench: 1 [Moulding resin](../materials/moulding_resin.md), 4 [Spring](../materials/steel_spring.md) → 1 [Small breadboard](../materials/breadboard_small.md) (needs a [Tweezers](../tools/tweezers.md) in the bag)
 - Electronics assembler: 1 [Moulding resin](../materials/moulding_resin.md), 4 [Spring](../materials/steel_spring.md) → 2 [Small breadboard](../materials/breadboard_small.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Moulding resin](../materials/moulding_resin.md), 4 [Spring](../materials/steel_spring.md) → 2 [Small breadboard](../materials/breadboard_small.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Main uses
 

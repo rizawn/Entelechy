@@ -29,7 +29,7 @@ Passes A on while SELECT is low and B while it is high.
 
 ![Drawing of BP-009](img/bp-009.png)
 
-Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
+Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
 
 ```
 in A@1
@@ -95,6 +95,6 @@ Put the board into an electronics housing or a control rack that gets 12 to 60 V
 
 ## Used in
 
-[BP-013 Register](bp-013-register.md)
+[BP-013 Register](bp-013-register.md), [BP-031 Arithmetic unit, 8 bits](bp-031-arithmetic-unit-8-bits.md), [BP-060 Load shedding](bp-060-load-shedding.md), [BP-066 Queue of orders](bp-066-queue-of-orders.md), [BP-070 Monitoring hub](bp-070-monitoring-hub.md)
 
 [All blueprints](README.md)

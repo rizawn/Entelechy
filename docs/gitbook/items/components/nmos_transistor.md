@@ -41,10 +41,10 @@ Volts at G, against S, open the way from D to S. The gate takes no current once 
 
 ## Main uses
 
-- Used by hand, as described above.
+- Goes into: [Output board](../materials/output_board.md), [Stepper drive](../materials/stepper_drive.md)
 
 ## Related
 
-[Transistor die](../materials/transistor_die.md), [Lead frame](../materials/lead_frame.md), [Bonding wire](../materials/bonding_wire.md), [Moulding resin](../materials/moulding_resin.md), [Quartz powder](../materials/quartz_powder.md)
+[Transistor die](../materials/transistor_die.md), [Lead frame](../materials/lead_frame.md), [Bonding wire](../materials/bonding_wire.md), [Moulding resin](../materials/moulding_resin.md), [Quartz powder](../materials/quartz_powder.md), [Output board](../materials/output_board.md), [Stepper drive](../materials/stepper_drive.md)
 
 [All electronic components](README.md)

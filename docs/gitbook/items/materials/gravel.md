@@ -30,10 +30,10 @@ Crushed stone for bedding and paving.
 
 ## Main uses
 
-- Goes into: [Paving](../construction/floor_stone.md), [Gravel ramp](../construction/ramp_stone.md), [Stone wall](../construction/wall_stone.md), [Wet concrete](../materials/wet_concrete.md), [Gravel road](../construction/gravel_road.md), [Dry concrete mix](../materials/dry_concrete_mix.md), [Rail](../railway/rail.md)
+- Goes into: [Paving](../construction/floor_stone.md), [Gravel ramp](../construction/ramp_stone.md), [Stone wall](../construction/wall_stone.md), [Wet concrete](../materials/wet_concrete.md), [Gravel road](../construction/gravel_road.md), [Dry concrete mix](../materials/dry_concrete_mix.md), [Rail](../railway/rail.md), [Vehicle lane](../logistics/agv_lane.md)
 
 ## Related
 
-[Stone](../resources/stone.md), [Crushed ore](../materials/crushed_ore.md), [Slag](../materials/slag.md), [Burnt moulding sand](../materials/foundry_waste.md), [Crushed iron ore](../materials/crushed_iron_ore.md), [Crushed copper ore](../materials/crushed_copper_ore.md), [Coke](../materials/coke.md), [Paving](../construction/floor_stone.md), [Gravel ramp](../construction/ramp_stone.md), [Stone wall](../construction/wall_stone.md) and 4 more
+[Stone](../resources/stone.md), [Crushed ore](../materials/crushed_ore.md), [Slag](../materials/slag.md), [Burnt moulding sand](../materials/foundry_waste.md), [Crushed iron ore](../materials/crushed_iron_ore.md), [Crushed copper ore](../materials/crushed_copper_ore.md), [Coke](../materials/coke.md), [Paving](../construction/floor_stone.md), [Gravel ramp](../construction/ramp_stone.md), [Stone wall](../construction/wall_stone.md) and 5 more
 
 [All materials and parts](README.md)

@@ -35,7 +35,7 @@ Sends each piece where its kind belongs, when there is room.
 
 ![Drawing of BP-029](img/bp-029.png)
 
-Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
+Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
 
 ```
 in ITEM_VALID@1

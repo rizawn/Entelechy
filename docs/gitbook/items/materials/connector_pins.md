@@ -18,10 +18,10 @@ Tinned springs that a board is pushed into.
 
 ## Main uses
 
-- Goes into: [Edge connector](../materials/edge_connector.md), [Signal terminal](../electronics/signal_terminal.md)
+- Goes into: [Edge connector](../materials/edge_connector.md), [Signal terminal](../electronics/signal_terminal.md), [Backplane connector](../materials/backplane_connector.md)
 
 ## Related
 
-[Copper strip](../materials/copper_strip.md), [Refined tin](../materials/refined_tin.md), [Edge connector](../materials/edge_connector.md), [Signal terminal](../electronics/signal_terminal.md)
+[Copper strip](../materials/copper_strip.md), [Refined tin](../materials/refined_tin.md), [Edge connector](../materials/edge_connector.md), [Signal terminal](../electronics/signal_terminal.md), [Backplane connector](../materials/backplane_connector.md)
 
 [All materials and parts](README.md)

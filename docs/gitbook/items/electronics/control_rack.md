@@ -8,7 +8,7 @@ Four boards on one backplane. Line 1 to 12 joins the same screw of every board; 
 | Era | Era V, Advanced Materials and Circuit Design |
 | Category | Electronics |
 | Required research | Stage 41, Industrial control |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Four boards on one backplane. Line 1 to 12 joins the same screw of every board; 
 
 - Electronics workbench: 2 [Electronics enclosure](../materials/electronics_enclosure.md), 1 [Backplane](../materials/backplane.md), 1 [Electronics housing](../electronics/electronics_housing.md), 1 [Cooled voltage regulator](../materials/cooled_regulator.md) → 1 [Control rack](../electronics/control_rack.md) (needs a [Precision screwdriver](../tools/precision_screwdriver.md) in the bag)
 - Electronics assembler: 2 [Electronics enclosure](../materials/electronics_enclosure.md), 1 [Backplane](../materials/backplane.md), 1 [Electronics housing](../electronics/electronics_housing.md), 1 [Cooled voltage regulator](../materials/cooled_regulator.md) → 1 [Control rack](../electronics/control_rack.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 2 [Electronics enclosure](../materials/electronics_enclosure.md), 1 [Backplane](../materials/backplane.md), 1 [Electronics housing](../electronics/electronics_housing.md), 1 [Cooled voltage regulator](../materials/cooled_regulator.md) → 1 [Control rack](../electronics/control_rack.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 

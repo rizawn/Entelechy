@@ -18,7 +18,7 @@ Cuts fine wire and leads right at the board.
 
 ## Main uses
 
-- Tool for making: [Carbon resistor](../components/carbon_resistor.md), [Precision resistor](../components/precision_resistor.md), [Power resistor](../components/power_resistor.md), [Ceramic capacitor](../components/ceramic_capacitor.md), [Film capacitor](../components/film_capacitor.md), [Electrolytic capacitor](../components/electrolytic_capacitor.md), [Signal inductor](../components/signal_inductor.md), [Power inductor](../components/power_inductor.md), [Jumper wire](../components/jumper_wire.md), [Sensor cable](../electronics/sensor_cable.md), [Data cable](../electronics/data_cable.md), [Insulating sleeve](../materials/insulating_sleeve.md), [Coloured lens](../materials/coloured_lens.md), [Bus cable](../materials/bus_cable.md)
+- Tool for making: [Carbon resistor](../components/carbon_resistor.md), [Precision resistor](../components/precision_resistor.md), [Power resistor](../components/power_resistor.md), [Ceramic capacitor](../components/ceramic_capacitor.md), [Film capacitor](../components/film_capacitor.md), [Electrolytic capacitor](../components/electrolytic_capacitor.md), [Signal inductor](../components/signal_inductor.md), [Power inductor](../components/power_inductor.md), [Jumper wire](../components/jumper_wire.md), [Sensor cable](../electronics/sensor_cable.md), [Data cable](../electronics/data_cable.md), [Insulating sleeve](../materials/insulating_sleeve.md), [Coloured lens](../materials/coloured_lens.md), [Bus cable](../materials/bus_cable.md) and 3 more
 
 ## Related
 

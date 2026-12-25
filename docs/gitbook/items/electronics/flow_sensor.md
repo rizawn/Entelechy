@@ -8,7 +8,7 @@ Stands against a pump or water pipe and tells how much passes.
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electronics |
 | Required research | Stage 30, Analog electronics |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Stands against a pump or water pipe and tells how much passes.
 
 - Electronics workbench: 1 [Water meter](../instrumentation/water_meter.md), 1 [Photodiode](../components/photodiode.md), 1 [Light-emitting diode](../components/led.md), 1 [Operational amplifier](../components/operational_amplifier.md) → 1 [Flow sensor](../electronics/flow_sensor.md) (needs a [Precision screwdriver](../tools/precision_screwdriver.md) in the bag)
 - Electronics assembler: 1 [Water meter](../instrumentation/water_meter.md), 1 [Photodiode](../components/photodiode.md), 1 [Light-emitting diode](../components/led.md), 1 [Operational amplifier](../components/operational_amplifier.md) → 1 [Flow sensor](../electronics/flow_sensor.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Water meter](../instrumentation/water_meter.md), 1 [Photodiode](../components/photodiode.md), 1 [Light-emitting diode](../components/led.md), 1 [Operational amplifier](../components/operational_amplifier.md) → 1 [Flow sensor](../electronics/flow_sensor.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 

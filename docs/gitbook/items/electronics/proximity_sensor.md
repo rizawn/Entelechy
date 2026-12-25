@@ -8,7 +8,7 @@ Feels a piece on a belt or a car on a rail without touching it.
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electronics |
 | Required research | Stage 30, Analog electronics |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Feels a piece on a belt or a car on a rail without touching it.
 
 - Electronics workbench: 1 [Signal inductor](../components/signal_inductor.md), 2 [NPN transistor](../components/npn_transistor.md), 2 [Film capacitor](../components/film_capacitor.md), 1 [Copper tube](../materials/copper_tube.md) → 1 [Proximity sensor](../electronics/proximity_sensor.md) (needs a [Precision screwdriver](../tools/precision_screwdriver.md) in the bag)
 - Electronics assembler: 1 [Signal inductor](../components/signal_inductor.md), 2 [NPN transistor](../components/npn_transistor.md), 2 [Film capacitor](../components/film_capacitor.md), 1 [Copper tube](../materials/copper_tube.md) → 1 [Proximity sensor](../electronics/proximity_sensor.md) (24.0 N·m, 2.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Signal inductor](../components/signal_inductor.md), 2 [NPN transistor](../components/npn_transistor.md), 2 [Film capacitor](../components/film_capacitor.md), 1 [Copper tube](../materials/copper_tube.md) → 1 [Proximity sensor](../electronics/proximity_sensor.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ## Machine
 
@@ -58,10 +59,10 @@ Feels a piece on a belt or a car on a rail without touching it.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Air pusher](../power/air_pusher.md), [Air gate](../power/air_gate.md), [Air pick unit](../power/air_gripper.md)
 
 ## Related
 
-[Signal inductor](../components/signal_inductor.md), [NPN transistor](../components/npn_transistor.md), [Film capacitor](../components/film_capacitor.md), [Copper tube](../materials/copper_tube.md)
+[Signal inductor](../components/signal_inductor.md), [NPN transistor](../components/npn_transistor.md), [Film capacitor](../components/film_capacitor.md), [Copper tube](../materials/copper_tube.md), [Air pusher](../power/air_pusher.md), [Air gate](../power/air_gate.md), [Air pick unit](../power/air_gripper.md)
 
 [All electronics and computers](README.md)

@@ -1,10 +1,10 @@
 # Era V: machines and network parts
 
-Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit by hand. 17 entries.
+Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit by hand. 18 entries.
 
 | Name | Id | Stage | Group | Base class | Inertia kg·m² | Friction N·m | Steam W | Recipes | What for |
 |---|---|---|---|---|---|---|---|---|---|
-| [Polymer processor](../gitbook/items/thermal/polymer_processor.md) | `polymer_processor` | 36 | Processing | 0 | - | - | - | 9 | A closed vessel and a heated screw. Makes polymer out of tar and coal, and gives it the kind that is asked for: soft, stiff, insulating or heat-proof. |
+| [Polymer processor](../gitbook/items/thermal/polymer_processor.md) | `polymer_processor` | 36 | Processing | 0 | - | - | - | 11 | A closed vessel and a heated screw. Makes polymer out of tar and coal, and gives it the kind that is asked for: soft, stiff, insulating or heat-proof. |
 | [Resin reactor](../gitbook/items/thermal/resin_reactor.md) | `resin_reactor` | 36 | Processing | 0 | - | - | - | 8 | A closed kettle with a stirrer. Resin for boards, for coats and for what goes around a chip. |
 | [Curing chamber](../gitbook/items/thermal/curing_chamber.md) | `curing_chamber` | 36 | Processing | 0 | - | - | - | 4 | Even warmth for hours. Resin and polymer come out of it hard and in shape. |
 | [Fibre loom](../gitbook/items/manufacturing/fibre_loom.md) | `fibre_loom` | 36 | Processing | 0 | 3.0 | 0.8 | - | 2 | Draws threads out of clear glass and weaves them into cloth. |
@@ -21,3 +21,4 @@ Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit 
 | [Operator panel](../gitbook/items/electronics/operator_panel.md) | `operator_panel` | 40 | Electronics | 0 | - | - | - | 0 | Four keys and four lamps for a board. Each key either stays or springs back. |
 | [Signal tower](../gitbook/items/electronics/signal_tower.md) | `signal_tower` | 40 | Electronics | 0 | - | - | - | 0 | Three lamps on a pole and a horn, each lit by a signal. To be seen across a hall. |
 | [Signal terminal](../gitbook/items/electronics/signal_terminal.md) | `signal_terminal` | 39 | Electronics | 0 | - | - | - | 0 | Eight screws that join what is led to them. Splits a bus cable into its lines and brings lines together. For signals, not for power. |
+| [Governor drive](../gitbook/items/electronics/governor_drive.md) | `governor_drive` | 43 | Electronics | 0 | - | - | - | 0 | Stands against a steam engine or turbine and sets its governor. SPEED takes 1 to 9 V: none to all of the speed the engine is made for. STEAM is high while the engine has some to work with. Without a clear signal it closes the steam. |

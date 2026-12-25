@@ -8,7 +8,7 @@ A clock that a quartz keeps to a thousandth.
 | Era | Era IV, Electronic and Digital Age |
 | Category | Electrical components |
 | Required research | Stage 30, Analog electronics |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ A clock that a quartz keeps to a thousandth.
 
 - Electronics workbench: 1 [Washed quartz](../materials/washed_quartz.md), 2 [NPN transistor](../components/npn_transistor.md), 1 [Lead frame](../materials/lead_frame.md), 1 [Steel sheet](../materials/steel_sheet.md) → 1 [Crystal clock](../chips/crystal_clock.md) (needs a [Tweezers](../tools/tweezers.md) in the bag)
 - Electronics assembler: 1 [Washed quartz](../materials/washed_quartz.md), 2 [NPN transistor](../components/npn_transistor.md), 1 [Lead frame](../materials/lead_frame.md), 1 [Steel sheet](../materials/steel_sheet.md) → 2 [Crystal clock](../chips/crystal_clock.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Washed quartz](../materials/washed_quartz.md), 2 [NPN transistor](../components/npn_transistor.md), 1 [Lead frame](../materials/lead_frame.md), 1 [Steel sheet](../materials/steel_sheet.md) → 2 [Crystal clock](../chips/crystal_clock.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Component
 

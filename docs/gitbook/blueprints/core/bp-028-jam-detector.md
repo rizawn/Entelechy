@@ -31,7 +31,7 @@ A piece that lies still on a running belt with room ahead for too long is a jam.
 
 ![Drawing of BP-028](img/bp-028.png)
 
-Taken from the design desk, with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
+Drawn with the usual settings. The same circuit in the words of the desk (part, then what each pin is joined to):
 
 ```
 in ITEM_PRESENT@1

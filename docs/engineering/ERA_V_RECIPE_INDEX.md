@@ -1,6 +1,6 @@
 # Era V: recipes
 
-Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit by hand. 103 entries.
+Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit by hand. 105 entries.
 
 | Id | Stage | Where | In | Out | Work |
 |---|---|---|---|---|---|
@@ -84,6 +84,7 @@ Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit 
 | `route_gate` | 42 | Electronics workbench | 3 steel sheet, 2 solenoid, 3 photodiode, 1 sealed casing | 1 route gate | - |
 | `operator_panel` | 40 | Electronics workbench | 1 polymer casing, 4 panel key, 4 coloured lens, 4 light-emitting diode, 1 edge connector | 1 operator panel | - |
 | `signal_tower` | 40 | Electronics workbench | 1 steel tube, 3 coloured lens, 6 light-emitting diode, 1 buzzer, 4 npn transistor | 1 signal tower | - |
+| `governor_drive` | 43 | Electronics workbench | 1 sealed casing, 1 governor, 1 solenoid, 2 npn transistor, 1 operational amplifier, 1 edge connector | 1 governor drive | - |
 | `signal_terminal` | 39 | Electronics workbench | 1 polymer casing, 1 cured resin, 12 connector pins | 2 signal terminal | - |
 | `assemble_insulating_sleeve` | 36 | Electronics assembler | 1 cable jacket | 12 insulating sleeve | 24.0 N·m, 8 turns |
 | `assemble_edge_connector` | 38 | Electronics assembler | 12 connector pins, 1 cured resin | 4 edge connector | 24.0 N·m, 8 turns |
@@ -106,4 +107,5 @@ Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit 
 | `assemble_route_gate` | 42 | Electronics assembler | 3 steel sheet, 2 solenoid, 3 photodiode, 1 sealed casing | 1 route gate | 24.0 N·m, 24 turns |
 | `assemble_operator_panel` | 40 | Electronics assembler | 1 polymer casing, 4 panel key, 4 coloured lens, 4 light-emitting diode, 1 edge connector | 1 operator panel | 24.0 N·m, 24 turns |
 | `assemble_signal_tower` | 40 | Electronics assembler | 1 steel tube, 3 coloured lens, 6 light-emitting diode, 1 buzzer, 4 npn transistor | 1 signal tower | 24.0 N·m, 24 turns |
+| `assemble_governor_drive` | 43 | Electronics assembler | 1 sealed casing, 1 governor, 1 solenoid, 2 npn transistor, 1 operational amplifier, 1 edge connector | 1 governor drive | 24.0 N·m, 24 turns |
 | `assemble_signal_terminal` | 39 | Electronics assembler | 1 polymer casing, 1 cured resin, 12 connector pins | 2 signal terminal | 24.0 N·m, 24 turns |

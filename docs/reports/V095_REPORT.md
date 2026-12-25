@@ -25,7 +25,8 @@ Built, not played, not reviewed. No new machines, parts or blueprints. Counts of
 |---|---|
 | BP-071 to BP-210, usual settings | 140 of 140, BP-210 after its test was corrected |
 | BP-071 to BP-210, each setting at its smallest and largest | 421 combinations; 57 failed at first and were corrected, all of those run again and good |
-| BP-001 to BP-070, every value of every setting | see the table at the end |
+| BP-001 to BP-070, every value of every setting (run after this version was closed, corrected on `release/v1.0.0-genesis`) | 4490 tests passed and 25 failed at first, all of them in BP-049, 052, 058, 061 and 062. Corrected: BP-049 61 of 61, BP-052 32 of 32, BP-058 45 of 45, BP-061 28 of 28. BP-062: its range was cut; 49 settings run again and good, the rest not run again |
+| `test_audit` | 2 of 12 tests failed at first, corrected and good on `release/v1.0.0-genesis` |
 | Every goal of 63 stages can be reached with what is unlocked by then | good |
 | Nonsense in plans of all sorts | refused in words, within 8 s for a sort |
 | Hand, belt, arm and lathe in one line; current cut every third turn; saved at each turn | nothing lost, nothing doubled, one part comes out right in the end |
