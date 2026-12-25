@@ -44,6 +44,11 @@ func refresh() -> String:
 			slot.tooltip_text = "%s from %s" % [ItemDB.cost_text(RecipeDB.RECIPES[id]["out"]), ItemDB.cost_text(RecipeDB.RECIPES[id]["in"])]
 			slot.hit.connect(func(_x: ItemSlot, _e: InputEventMouseButton) -> void: choose(id))
 			flow.add_child(slot)
+	if not Starters.at(kind).is_empty():
+		var start: Button = InventoryPanel.small_button("Templates", func() -> void: panel.templates_asked.emit())
+		start.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		start.tooltip_text = "Programs to begin with"
+		add_child(start)
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	add_child(row)

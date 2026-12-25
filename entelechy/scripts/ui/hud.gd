@@ -162,6 +162,9 @@ func _build_crafting() -> void:
 	_blockers.append(_craft_panel)
 	_craft_panel.craft_requested.connect(craft)
 	_craft_panel.close_requested.connect(close_panels)
+	_craft_panel.templates_asked.connect(func() -> void:
+		close_panels()
+		interaction.board_opened.emit(_craft_panel.machine))
 	_craft_panel.said.connect(func(text: String) -> void: show_toast(text, 2))
 	add_child(_craft_panel)
 	_carry_icon = Icons.rect("wood", 46)

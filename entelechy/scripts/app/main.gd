@@ -189,7 +189,7 @@ func _begin_world(s: GameSession) -> void:
 	world.interaction.board_opened.connect(func(cell: Vector2i) -> void:
 		if BuildingDB.INFO[session.buildings[cell]["kind"]].has("board"):
 			board.open(cell)
-		elif ElText.opens(session.buildings[cell]["kind"]):
+		elif ElText.opens(session.buildings[cell]["kind"]) or not Starters.at(session.buildings[cell]["kind"]).is_empty():
 			lab.open(cell)
 		else:
 			wave.open(cell))

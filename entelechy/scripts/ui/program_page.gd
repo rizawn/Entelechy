@@ -14,6 +14,7 @@ var it: ElProgram = null
 var _pick: OptionButton = OptionButton.new()
 var _code: CodeEdit = CodeEdit.new()
 var _said: Label = UiKit.label("", 13)
+var _line: Label = UiKit.label("", 12, UiKit.DIM)
 var _screen: Label = UiKit.label("", 14, Color("a6e8a0"))
 var _glass: PanelContainer = PanelContainer.new()
 var _regs: Label = UiKit.label("", 13)
@@ -58,7 +59,9 @@ func _init(p: PlantSim, s: GameSession) -> void:
 	_code.add_theme_font_size_override("font_size", 14)
 	_code.highlight_current_line = true
 	_code.syntax_highlighter = _colours()
+	_code.caret_changed.connect(func() -> void: _line.text = LineHelp.say("asm", _code.get_line(_code.get_caret_line())))
 	a.add_child(_code)
+	a.add_child(BenchView._wrapped(_line))
 	a.add_child(BenchView._wrapped(_said))
 	_said.custom_minimum_size.y = 38.0
 	var right: PanelContainer = PanelContainer.new()
@@ -209,6 +212,13 @@ func _take_program(n: int) -> void:
 		_code.text = ProgramBook.ALL[id]["text"] if ProgramBook.ALL.has(id) else session.designs[id]["text"]
 		_said.text = ProgramBook.ALL[id]["about"] if ProgramBook.ALL.has(id) else ""
 	_pick.select(0)
+
+
+## Takes a text over into the editor without loading it.
+func take(text: String) -> void:
+	_code.text = text
+	_said.text = "Not loaded yet: this is only written here."
+	_said.add_theme_color_override("font_color", UiKit.TEXT)
 
 
 func load_it() -> void:

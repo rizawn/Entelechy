@@ -342,6 +342,10 @@ func _official(what: String, given: PackedStringArray) -> void:
 	if ProgramBook.ALL.has(what):
 		_give_program(ProgramBook.ALL[what]["text"])
 		return
+	var kind: String = pieces[names[_program]]["kind"]
+	if Starters.all().has(what) and Starters.at(kind).has(what):
+		_give_program(Starters.text(what, kind, Starters.values(what, kind, _given(given))))
+		return
 	var id: String = what.get_slice(":", 0)
 	if not PlanBook.has(id):
 		_program = ""

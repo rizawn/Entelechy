@@ -80,7 +80,7 @@ const MACHINES: Dictionary = {
 	"machine_bench": {"name": "Machine assembly bench", "group": "Processing", "ports": [], "covers": [Vector2i(0, 1)], "inertia": 1.0, "friction": 0.4, "source": EraThree.LINE, "el": {"type": "motor", "posts": ["L", "N"], "v": 400.0, "w": 1500.0, "rpm": 120.0, "eff": 0.85},
 		"role": "Puts machines together: stands, and every machine whose plan you have closed. What goes in is what is in the plan."},
 	"machine_stand": {"name": "Machine stand", "group": "Own machines", "ports": [0], "inertia": 0.5, "friction": 0.1, "source": EraThree.LINE, "shop": true, "stand": true, "el": {"type": "housing", "posts": STAND_POSTS, "v": 400.0, "w": 12000.0, "links": 14},
-		"role": "Bears a machine of your own. Material comes from behind, what is made leaves to the front and what is bad to the right. Signals go to IN1 to IN4 and come from OUT1 to OUT4. Without a wire at IN1 it is told to run."},
+		"role": "Bears a machine of your own. Material comes from behind, what is made leaves to the front and what is bad to the right. Signals go to IN1 to IN4 and come from OUT1 to OUT4. Without a wire at IN1 it is told to run. [T] shows programs to begin with."},
 }
 
 

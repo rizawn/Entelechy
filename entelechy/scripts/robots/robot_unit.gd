@@ -110,7 +110,10 @@ func fed() -> bool:
 
 func step(_dt: float) -> void:
 	var p: CircuitNet.Part = plant.current.by_cell.get(cell)
-	core.step(fed() and not b.get("paused", false) or fed() and core.moving())
+	var from: int = core.s["at"]
+	core.step(fed() and (not b.get("paused", false) or core.one or core.moving()))
+	if core.one and (int(core.s["at"]) != from or core.s["fault"] != ""):
+		core.one = false
 	if p != null:
 		for i in p.posts.size():
 			var gives: bool = i >= RobotText.POSTS and fed()

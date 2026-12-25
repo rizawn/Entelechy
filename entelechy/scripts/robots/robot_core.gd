@@ -24,6 +24,7 @@ var prog: RobotText = null
 var core: PlcCore = null
 var cell: Object = null
 var s: Dictionary = {}
+var one: bool = false # only the line it is at, then it stands
 
 var _was: bool = false # RESET a step ago
 
@@ -131,7 +132,7 @@ func step(power: bool) -> void:
 		_keep()
 		return
 	for _i in AT_ONCE:
-		if not _do(prog.ops[s["at"]]) or s["fault"] != "":
+		if not _do(prog.ops[s["at"]]) or s["fault"] != "" or one:
 			break
 	_keep()
 

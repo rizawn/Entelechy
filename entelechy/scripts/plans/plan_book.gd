@@ -62,8 +62,12 @@ static func _row(out: PackedStringArray, row: String, v: Dictionary) -> void:
 
 ## Its tests for these settings: [{n, x}].
 static func tests(id: String, v: Dictionary) -> Array:
+	return tests_of(of(id), v)
+
+
+static func tests_of(e: Dictionary, v: Dictionary) -> Array:
 	var out: Array = []
-	for t: Array in of(id).get("tests", []):
+	for t: Array in e.get("tests", []):
 		var name: String = t[0]
 		var goes: bool = true
 		while name.begins_with("?"):

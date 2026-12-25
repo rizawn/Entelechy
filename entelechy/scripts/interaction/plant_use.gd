@@ -211,6 +211,8 @@ func configure(cell: Vector2i) -> void:
 	elif BuildingDB.like(b["kind"]) == "steam_inserter" and int(b.get("phase", Arms.WAIT)) == Arms.WAIT:
 		i.build.configure(cell, "reach", 1 if int(b.get("reach", 2)) == 2 else 2)
 		i._toast("The arm takes from %d cell%s ahead" % [b["reach"], "s" if b["reach"] == 2 else ""], 0)
+	elif not Starters.at(b["kind"]).is_empty(): # a signal, a gate, a stand: nothing to set, but programs that lead it
+		i.board_opened.emit(cell)
 
 
 func holds_cable(cell: Vector2i) -> bool:

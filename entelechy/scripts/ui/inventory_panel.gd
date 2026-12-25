@@ -10,6 +10,7 @@ extends PanelContainer
 signal close_requested
 signal craft_requested(recipe: String, times: int)
 signal said(text: String)
+signal templates_asked
 
 const TABS: PackedStringArray = ["Inventory", "Recipes", "Storage", "Machine", "Factory", "Planner", "Plans", "Works", "Journal"]
 

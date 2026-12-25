@@ -16,7 +16,7 @@ const MACHINES: Dictionary = {
 	"heavy_conveyor": {"like": "conveyor", "name": "Heavy conveyor", "group": "Logistics", "ports": [1, 3], "inertia": 1.6, "friction": 1.6, "role": "Steel plates on two chains, for the largest drills: 1200 pieces a minute from 60 turns of its shaft."},
 }
 
-const OPENS: Dictionary = {"Control everywhere": ["rapid_conveyor", "rapid_corner"], "Arms for every task": ["precision_conveyor"], "The precision factory": ["heavy_conveyor"]}
+const OPENS: Dictionary = {"Materials engineering": ["rapid_conveyor", "rapid_corner"], "Arms for every task": ["precision_conveyor"], "The precision factory": ["heavy_conveyor"]}
 
 const RECIPES: Dictionary = {
 	"rapid_conveyor": {"in": {"steel_sheet": 1, "industrial_bearing": 1, "polymer_sheet": 1}, "out": {"rapid_conveyor": 2}, "at": "workbench"},

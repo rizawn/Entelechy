@@ -6719,6 +6719,11 @@
    "sha256": "eb0ff645e025f8f3b24e09b1cd6667e62a47d34c5576dc3557f30309849d795d"
   },
   {
+   "file": "icons/heavy_conveyor.png",
+   "bytes": 17675,
+   "sha256": "38d2b103bea53b0ac50f9417a772d360af360ec9bca05222cc0a32c0f0322a0d"
+  },
+  {
    "file": "icons/heavy_dc_motor.png",
    "bytes": 16319,
    "sha256": "66f88e5f1e7d278aaa34543d94c253b2502ee67cbff28f0a0b056dcf34400d83"
@@ -8134,6 +8139,11 @@
    "sha256": "a8b15a158946527ec3414252474b0b5fad388c2bb0ce6f2289e7c5ffebf4d01f"
   },
   {
+   "file": "icons/precision_conveyor.png",
+   "bytes": 17945,
+   "sha256": "58c17c0534fe133bf9d7967d0af5c5a821ba252c5626b6905f54791075d2322e"
+  },
+  {
    "file": "icons/precision_cutter.png",
    "bytes": 9960,
    "sha256": "e4025466f5e9e2ea646c8a25d2c544fb2e1a01f28eed498d170ab95ff5d6b716"
@@ -8367,6 +8377,16 @@
    "file": "icons/ramp_stone.png",
    "bytes": 28732,
    "sha256": "24a6ae4c5f4297286bb9b0939ba9bbc3425c649568477ef75071cc8246f98262"
+  },
+  {
+   "file": "icons/rapid_conveyor.png",
+   "bytes": 18262,
+   "sha256": "76620840ca1fd7ff4ee9a9c973ed046c93a62d536b3ca6bc6c3826e54ade9caa"
+  },
+  {
+   "file": "icons/rapid_corner.png",
+   "bytes": 13869,
+   "sha256": "180f26ff81618616231aed8f8a0371c2fa1cf3d105f1b3e37677bf269b9bafc5"
   },
   {
    "file": "icons/raw_cement_mix.png",

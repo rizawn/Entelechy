@@ -101,6 +101,64 @@ func test_a_robot_carries_and_is_saved() -> void:
 	check(int(Logistics.contents(s, r).get("electric_gripper", 0)) == 1 and int(Logistics.contents(s, r).get("copper_plate", 0)) == 1, "taken down it gives back tool and piece")
 
 
+## LEFT, RIGHT and FRONT are the robot's own: turned, it takes them along.
+func test_the_first_programs_in_every_direction() -> void:
+	_pad(-6, -6, 6, 6)
+	for rot in 4:
+		var r: Vector2i = _put("cartesian_robot", 0, 0, rot)
+		var at: Callable = func(ahead: int, right: int) -> Vector2i: return BuildingDB.turned(Vector2i(ahead, right), rot)
+		var box: Dictionary = {}
+		for x: Array in [["RIGHT", 1, 1], ["LEFT", 1, -1], ["FRONT", 2, 0]]:
+			box[x[0]] = _put("crate", at.call(x[1], x[2]).x, at.call(x[1], x[2]).y)
+			s.buildings[box[x[0]]]["items"] = {}
+		s.buildings[r]["links"] = [{"to": _put("wall_terminal", at.call(-3, 0).x, at.call(-3, 0).y), "item": "insulated_cable", "n": 3, "fill": 0.0}]
+		bm.buildings_changed.emit()
+		sim.refresh()
+		var u: RobotUnit = sim.plant.boards.runs[r]
+		u.core.s["tool"] = "electric_gripper"
+		for id: String in ["ST-R1", "ST-R2"]:
+			var from: String = "RIGHT" if id == "ST-R1" else "LEFT"
+			s.buildings[box["RIGHT"]]["items"] = {"copper_plate": 2}
+			s.buildings[box["LEFT"]]["items"] = {"copper_plate": 2}
+			s.buildings[box["FRONT"]]["items"] = {}
+			s.buildings[r]["paused"] = true
+			_live([r], 4.0)
+			eq(u.deploy(Starters.text(id, "cartesian_robot", Starters.values(id, "cartesian_robot", null))), "", "%s is taken" % id)
+			eq(StarterCheck.lacks(sim.plant, r, "robot", s.buildings[r]["text"]), PackedStringArray(), "nothing is missing for it")
+			s.buildings[r].erase("paused")
+			_live([r], 60.0)
+			eq(int(s.buildings[box["FRONT"]]["items"].get("copper_plate", 0)), 2, "%s turned %d: %s" % [id, rot, u.state()])
+			eq(int(s.buildings[box[from]]["items"].get("copper_plate", 0)), 0, "%s takes from %s" % [id, from])
+			eq(int(s.buildings[box["LEFT" if from == "RIGHT" else "RIGHT"]]["items"].get("copper_plate", 0)), 2, "and from nowhere else")
+		for c: Vector2i in box.values() + [r, at.call(-3, 0)]:
+			bm.remove(c)
+
+
+func test_twenty_stay_twenty_and_it_knows_whose_turn_it_is() -> void:
+	_pad(-6, -6, 6, 6)
+	var r: Vector2i = _put("cartesian_robot", 0, 0)
+	var box: Array = [_put("crate", 1, -1), _put("crate", 1, 1), _put("crate", 2, 0)]
+	s.buildings[box[2]]["items"] = {"copper_plate": 20}
+	s.buildings[r]["links"] = [{"to": _put("wall_terminal", -3, 0), "item": "insulated_cable", "n": 3, "fill": 0.0}]
+	bm.buildings_changed.emit()
+	sim.refresh()
+	var u: RobotUnit = sim.plant.boards.runs[r]
+	u.core.s["tool"] = "electric_gripper"
+	eq(u.deploy(Starters.text("ST-R3", "cartesian_robot", Starters.values("ST-R3", "cartesian_robot", null))), "", "it is taken")
+	var n: Callable = func(k: int) -> int: return int((s.buildings[box[k]]["items"] as Dictionary).get("copper_plate", 0))
+	for round_ in 40:
+		_live([r], 10.0)
+		eq(n.call(0) + n.call(1) + n.call(2) + (int(u.core.s["many"]) if u.core.s["held"] != "" else 0), 20, "twenty are twenty")
+		check(absi(n.call(0) - n.call(1)) <= 1, "in turn: %d and %d" % [n.call(0), n.call(1)])
+		if round_ == 7:
+			var side: int = u.core.core.get_("SIDE")
+			_reload()
+			sim.refresh()
+			u = sim.plant.boards.runs[r]
+			eq(u.core.core.get_("SIDE"), side, "after loading it knows whose turn it is")
+	eq([n.call(0), n.call(1), n.call(2)], [10, 10, 0], "ten on each side: %s" % u.state())
+
+
 func _again() -> GameSession:
 	var r: Dictionary = GameSession.from_payload(JSON.parse_string(JSON.stringify(s.to_payload())))
 	check(r.get("ok", false), str(r.get("reason", "")))

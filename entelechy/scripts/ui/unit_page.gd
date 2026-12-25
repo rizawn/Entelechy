@@ -11,6 +11,7 @@ var _code: CodeEdit = CodeEdit.new()
 var _scroll: ScrollContainer = ScrollContainer.new()
 var _ladder: LadderView = LadderView.new()
 var _said: Label = UiKit.label("", 13)
+var _help: Label = UiKit.label("", 12, UiKit.DIM)
 var _live: Label = UiKit.label("", 14)
 var _values: Label = UiKit.label("", 13)
 var _head: HFlowContainer = HFlowContainer.new()
@@ -32,7 +33,9 @@ func _init(w: WorldView, s: GameSession) -> void:
 	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.add_child(_ladder)
 	middle.add_child(_scroll)
+	middle.add_child(BenchView._wrapped(_help))
 	middle.add_child(BenchView._wrapped(_said))
+	_code.caret_changed.connect(func() -> void: _help.text = LineHelp.say(sort(), _code.get_line(_code.get_caret_line())))
 	_said.custom_minimum_size.y = 36.0
 	_ladder.picked.connect(func(line: int) -> void:
 		_as_ladder = false
@@ -103,6 +106,11 @@ func refresh() -> void:
 		_head.add_child(InventoryPanel.small_button("On after a fault", func() -> void:
 			run().core.reset()
 			done("")))
+		_head.add_child(InventoryPanel.small_button("One line", func() -> void:
+			b()["paused"] = true
+			run().core.s["go"] = true
+			run().core.one = true
+			done("")))
 		_head.add_child(InventoryPanel.small_button("From the beginning", func() -> void:
 			run().core.restart()
 			done("")))
@@ -149,6 +157,7 @@ func hold(yes: bool) -> void:
 	else:
 		b().erase("paused")
 		if is_robot():
+			run().core.one = false
 			run().core.s["go"] = true
 	done("")
 

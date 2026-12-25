@@ -215,3 +215,38 @@ func test_recipes_have_a_beginning() -> void:
 			if have.has(id):
 				check(have[id] <= have[kind], "%s needs %s, unlocked in time" % [kind, id])
 			check(RecipeDB.RECIPES.values().any(func(r: Dictionary) -> bool: return (r["out"] as Dictionary).has(id)), "%s: %s can be made" % [kind, id])
+
+
+## A template on a real controller leads a real drill over a real cable.
+func test_a_controller_leads_a_drill_by_a_template() -> void:
+	var d: Vector2i = _on_field()
+	eq(bm.place("plc_drill", d, 0)["reason"], "", "it stands")
+	var cpu: Vector2i = _put("plc_cpu", d.x + 3, d.y)
+	var sup: Vector2i = _put("plc_supply", d.x + 3, d.y - 1)
+	s.buildings[cpu]["links"] = [{"to": d, "item": "data_cable", "n": 3, "fill": 0.0}]
+	bm.buildings_changed.emit()
+	sim.refresh()
+	var u: PlcUnit = sim.plant.boards.runs[cpu]
+	var text: String = Starters.text("ST-D1", "plc_cpu", Starters.values("ST-D1", "plc_cpu", {"at": 77}))
+	check(not StarterCheck.lacks(sim.plant, cpu, "plc", text).is_empty(), "a wrong address is told: %s" % "; ".join(StarterCheck.lacks(sim.plant, cpu, "plc", text)))
+	text = Starters.text("ST-D1", "plc_cpu", Starters.values("ST-D1", "plc_cpu", {"at": int(s.buildings[d]["node"])}))
+	eq(StarterCheck.lacks(sim.plant, cpu, "plc", text), PackedStringArray(), "with the right one nothing is missing")
+	eq(u.deploy(text), "", "it is taken")
+	_led([sup, d], 3.0)
+	var core: Object = (sim.plant.boards.runs[d] as DrillUnit)
+	eq(int(core.tag("ENABLE")), 0, "nothing starts by itself")
+	u.core.put("DIG", 1)
+	_led([sup, d], 3.0)
+	eq(int(core.tag("ENABLE")), 1, "the switch reaches the drill: %s" % u.state())
+	s.buildings[cpu]["links"] = []
+	bm.buildings_changed.emit()
+	sim.refresh()
+	_led([sup, d], 5.0)
+	eq(u.core.get_("SILENT"), 1, "a cut cable is an alarm")
+
+
+func _led(cells: Array, seconds: float) -> void:
+	for _i in roundi(seconds * 10.0):
+		for c: Vector2i in cells:
+			s.buildings[c]["heat"] = 300.0
+		_run(0.1)

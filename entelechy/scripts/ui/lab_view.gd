@@ -26,6 +26,7 @@ var plans: PlansPage = null
 var unit: UnitPage = null
 var screen: PanelPage = null
 var equip: EquipPage = null
+var starters: StartersPage = null
 
 var _tabs: HBoxContainer = HBoxContainer.new()
 var _title: Label = UiKit.label("", 17, UiKit.ACCENT)
@@ -93,13 +94,18 @@ func _init(w: WorldView, s: GameSession) -> void:
 	unit = UnitPage.new(world, session)
 	screen = PanelPage.new(world, session)
 	equip = EquipPage.new(world, session)
+	starters = StartersPage.new(world.sim.plant, session)
+	starters.taken.connect(func(text: String) -> void:
+		var to: String = "Program" if starters.lang() == "asm" else "Control"
+		show_page(to)
+		_pages[to].take(text))
 	plans.taken.connect(func(text: String) -> void:
 		show_page("Control")
 		unit.take(text))
 	plans.placed.connect(func(plan: Dictionary) -> void:
 		close()
 		world.interaction.plans.start(plan))
-	_pages = {"Equipment": equip, "Circuit": bench, "Blueprints": designs, "Circuit drawings": sheet, "Tests": tests, "Logic": logic, "Circuit boards": boards, "Library": library, "Program": program, "Measurements": station, "Plans": plans, "Control": unit, "Screen": screen, "Settings": device}
+	_pages = {"Templates": starters, "Equipment": equip, "Circuit": bench, "Blueprints": designs, "Circuit drawings": sheet, "Tests": tests, "Logic": logic, "Circuit boards": boards, "Library": library, "Program": program, "Measurements": station, "Plans": plans, "Control": unit, "Screen": screen, "Settings": device}
 	for name: String in _pages:
 		_pages[name].worked.connect(func(sound: String) -> void: worked.emit(sound))
 		_pages[name].visible = false
@@ -125,6 +131,17 @@ func _b() -> Dictionary:
 
 ## Which pages this machine has.
 func pages_of(kind: String) -> Array:
+	return _pages_of(kind) + (["Templates"] if not Starters.at(_starts(kind)).is_empty() else [])
+
+
+## Whose programs to begin with it shows: those of the processor on its board, or its own.
+func _starts(kind: String) -> String:
+	return "microcontroller" if BuildingDB.INFO[kind].has("bench") and _controller() >= 0 else kind
+
+
+func _pages_of(kind: String) -> Array:
+	if kind == "rail_signal" or BuildingDB.INFO[kind].has("shop"): # these have nothing else to show here
+		return []
 	if kind == "monitoring_station":
 		return ["Measurements"]
 	if kind == "control_station":
@@ -227,6 +244,8 @@ func show_page(name: String) -> void:
 			screen.open(cell)
 		"Equipment":
 			equip.open(cell)
+		"Templates":
+			starters.open(cell, _starts(_b()["kind"]))
 		"Plans":
 			plans.only = "" if _b()["kind"] == "design_desk" else "robot" if BuildingDB.INFO[_b()["kind"]].has("robot") else "plc"
 			plans.open(plans.chosen if plans.fits(plans.sort()) else "")

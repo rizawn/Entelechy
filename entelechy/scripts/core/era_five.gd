@@ -45,7 +45,7 @@ const MACHINES: Dictionary = {
 	"item_reader": {"name": "Item reader", "group": "Electronics", "ports": [], "gadget": "reader", "el": {"type": "gadget", "posts": ["+", "-", "VALID", "CLASS0", "CLASS1", "MOVE", "SPACE"], "gives": [2, 3, 4, 5, 6], "v": 10.0, "w": 0.3, "ohm": 330.0, "links": 10},
 		"role": "Looks at the piece on a belt or in a route gate behind it. Choose three things: CLASS tells as a number which of them it is, 0 for anything else. MOVE is high while the belt runs, SPACE while there is room ahead."},
 	"route_gate": {"name": "Route gate", "group": "Logistics", "ports": [], "gadget": "gate", "el": {"type": "gadget", "posts": ["+", "-", "ROUTE0", "ROUTE1", "READY1", "READY2", "READY3"], "gives": [4, 5, 6], "v": 10.0, "w": 1.0, "ohm": 100.0, "links": 10},
-		"role": "Holds one piece until it is told where to: ROUTE 1 left, 2 ahead, 3 right, 0 stay. READY 1 to 3 tell which way has room."},
+		"role": "Holds one piece until it is told where to: ROUTE 1 left, 2 ahead, 3 right, 0 stay. READY 1 to 3 tell which way has room. [T] shows programs to begin with."},
 	"operator_panel": {"name": "Operator panel", "group": "Electronics", "ports": [], "gadget": "panel", "el": {"type": "gadget", "posts": ["+", "-", "KEY1", "KEY2", "KEY3", "KEY4", "LAMP1", "LAMP2", "LAMP3", "LAMP4"], "gives": [2, 3, 4, 5], "v": 10.0, "w": 0.5, "ohm": 200.0, "links": 12},
 		"role": "Four keys and four lamps for a board. Each key either stays or springs back."},
 	"signal_tower": {"name": "Signal tower", "group": "Electronics", "ports": [], "gadget": "tower", "el": {"type": "gadget", "posts": ["+", "-", "GREEN", "YELLOW", "RED", "HORN"], "gives": [], "v": 10.0, "w": 0.3, "ohm": 330.0, "links": 8},
