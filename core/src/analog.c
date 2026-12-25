@@ -7,6 +7,7 @@
 #define VT 0.02585   /* thermal volts at 27 C */
 #define LEAK 1e-12   /* siemens from every node to its reference, so that a loose node has an answer */
 #define ROUNDS 48
+#define BLUR 1e-2    /* volts: a node that is less certain than this has no answer yet */
 /* Farad between base and emitter. Two transistors that turn each other over leave their old answer all at once;
    with a charge at the base there is always a next one near by when the step is short enough. More than a real
    small transistor has, so that this takes some steps of a tenth of a microsecond and not of a nanosecond. */
@@ -29,6 +30,8 @@ static int g_dirty; /* something may stand outside of those places */
 static double g_try[ANA_MAX_NODES], g_blur[ANA_MAX_NODES];
 /* Which rail an amplifier leans on (-1, 0, 1), and how a source, regulator or its like is held. */
 static int8_t g_zone[ANA_MAX_PARTS];
+static int g_first;     /* the first round of a search */
+static double g_crutch; /* siemens added to every node while a way to an answer is looked for */
 
 static const int8_t PINS[ANA_KINDS] = {2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 5, 3, 4};
 
@@ -389,7 +392,7 @@ static void assemble(const ana_state *s, const double *v, double dt)
             A(i, g_to[m]) = 0.0;
             A(g_to[m], i) = 0.0;
         }
-        A(i, i) = LEAK;
+        A(i, i) = LEAK + g_crutch;
         g_b[i] = 0.0;
     }
     for (int32_t k = 0; k < g_parts; ++k) {
@@ -410,7 +413,8 @@ static void assemble(const ana_state *s, const double *v, double dt)
         case ANA_SOURCE:
             y = 1.0 / q[1];
             i = (u - emf(q, &s[k], dt)) * y;
-            if (q[2] > 0.0 && i < -q[2]) {
+            /* the first guess knows nothing of the load: it is made without the limit */
+            if (q[2] > 0.0 && i < -q[2] && !g_first) {
                 /* A trace of slope, so that a big supply into a small load is not sent past all bounds. */
                 between(a, b, 1e-9 + 1e-8 * q[2], -q[2], u);
             } else {
@@ -577,7 +581,28 @@ static int eliminate(void)
     return 1;
 }
 
-ana_status ana_solve(const ana_state *s, double *v, double dt) { return ana_try(s, v, dt, ROUNDS); }
+/* When the direct way runs astray every node is tied to its reference, first firmly and then ever more
+   loosely, each answer being where the next search begins. The last one has no tie left. */
+ana_status ana_solve(const ana_state *s, double *v, double dt)
+{
+    static double near[ANA_MAX_NODES];
+    ana_status a = ana_try(s, v, dt, ROUNDS);
+    if (a != ANA_UNSETTLED) {
+        return a;
+    }
+    memcpy(near, v, sizeof(double) * (size_t)g_nodes);
+    for (g_crutch = 1.0; g_crutch > 1e-11; g_crutch *= 0.1) {
+        if (ana_try(s, near, dt, ROUNDS) != ANA_OK && g_crutch < 1e-3) {
+            break;
+        }
+    }
+    g_crutch = 0.0;
+    a = ana_try(s, near, dt, ROUNDS);
+    if (a == ANA_OK) {
+        memcpy(v, near, sizeof(double) * (size_t)g_nodes);
+    }
+    return a;
+}
 
 ana_status ana_try(const ana_state *s, double *v, double dt, int32_t rounds)
 {
@@ -593,19 +618,21 @@ ana_status ana_try(const ana_state *s, double *v, double dt, int32_t rounds)
         g_zone[k] = 0;
     }
     for (int round = 0; round < rounds; ++round) {
+        g_first = round == 0 && !linear;
         assemble(s, g_try, dt);
         if (!eliminate()) {
             break;
         }
         double far = 0.0;
         const double part = round < 24 ? 1.0 : 0.5; /* shorter strides when it hops about */
+        const double most = linear ? INFINITY : ldexp(1e3, round); /* and none past all bounds at the beginning */
         for (int32_t k = 0; k < g_count; ++k) {
             const int32_t i = g_node[k];
             const double d = g_b[k] - g_try[i];
-            far = fmax(far, fabs(d) / (1e-6 + 1e-6 * fabs(g_b[k]) + g_blur[k]));
-            g_try[i] += part * d;
+            far = fmax(far, fabs(d) / (1e-6 + 1e-6 * fabs(g_b[k]) + fmin(g_blur[k], BLUR)));
+            g_try[i] += part * fmax(-most, fmin(d, most));
         }
-        if (far <= 1.0 || (linear && round == 0)) {
+        if ((far <= 1.0 && !g_first) || (linear && round == 0)) {
             memcpy(v, g_try, sizeof(double) * (size_t)g_nodes);
             return ANA_OK;
         }

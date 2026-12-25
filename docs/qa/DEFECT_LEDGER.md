@@ -30,6 +30,7 @@ Defects of the game found while building and auditing 0.4.0, and the ones the au
 | D-024 | Empty computer or controller: error at every save | P3 | closed before 0.6.0 |
 | D-025 | One large net made electronics slow | P2 | closed before 0.6.0 |
 | D-026 | A new board design was forgotten after the next save | P1 | closed before 0.6.0 |
+| D-027 | Some transistor circuits got impossible volts | P1 | closed before 0.6.0 |
 
 ## D-001 Drain valve hardly drains
 - **Reproduce:** full industrial tank, pipe, drain valve, open it.
@@ -183,6 +184,13 @@ Defects of the game found while building and auditing 0.4.0, and the ones the au
 - **Cause:** before a save replaces the older file it reads that file to see whether it is good for a backup. Reading a file registers the designs in it, and the older file does not know the newest one.
 - **Changed:** `entelechy/scripts/core/save_manager.gd`, `scripts/electronics/designs.gd`: after a save the designs of the open world are registered again (`Designs.hold`). What stood in the save was right all the time.
 - **Retest:** `test_era4_logic :: test_saving_keeps_the_open_world` fails without the change and passes with it. Survival phases 5 to 9.
+
+## D-027 Some transistor circuits got impossible volts
+- **Found by:** the first trial of a NAND gate made of four MOSFETs behind a board supply: with one load it worked, with another the solver gave up or answered with minus 120 million volts.
+- **Expected:** output within 0.4 V of a rail for every load a transistor can drive. **Actual:** 59 of 120 combinations of supply, inputs and load were wrong.
+- **Cause:** two things in `core/src/analog.c`. A supply with a current limit was taken to be at its limit in the very first guess, when every node still stands at 0 V, and the guess ran off to 90 million volts. And the allowance for nodes that hang on almost nothing grew with the size of the guess until the wrong answer was within it.
+- **Changed:** the first guess is made without the limit, early strides are bounded, a node that is less certain than 0.01 V counts as unanswered, and when the direct search fails a second one begins with every node tied to its reference and loosens the ties step by step.
+- **Retest:** `test_analog :: test_gate_of_mosfets`, 120 combinations, 0 wrong. All native tests pass in Debug and Release. Side by side with the old library 200 components on one net take 10 ms instead of 53 ms; other figures are within the scatter of the measurement.
 
 ## Faults of test scripts, corrected
 Hammer put into a crate before use; a fuel that was also an ingredient burnt; the sand of the foundry made from its own waste without end; a click too many that fed the next run; dictionaries compared by their order; a hose expected to lift water to a pump. In each case the game was right and the script was changed, never a limit of the game. The benchmark of the electrical works read its lamps right after sixty steps of the current without the shafts, when the alternators had run empty, and reported 0 W; in play they had 50 W the whole time (2026-12-25). Phase E of Era 1.5 gave a small motor one log to show that it is too weak for the saw. Since 0.5.0 a motor that already turns cuts that one log by its swing, and stalls at the second; the script now gives five (2026-12-25). Phase A of Era III asked for 200 pieces in a crate after a larger one was put over it; making the larger one had taken nine out of it. The script now compares before and after (2026-12-25).
