@@ -1,0 +1,23 @@
+# Era V: machines and network parts
+
+Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit by hand. 17 entries.
+
+| Name | Id | Stage | Group | Base class | Inertia kg·m² | Friction N·m | Steam W | Recipes | What for |
+|---|---|---|---|---|---|---|---|---|---|
+| [Polymer processor](../gitbook/items/thermal/polymer_processor.md) | `polymer_processor` | 36 | Processing | 0 | - | - | - | 9 | A closed vessel and a heated screw. Makes polymer out of tar and coal, and gives it the kind that is asked for: soft, stiff, insulating or heat-proof. |
+| [Resin reactor](../gitbook/items/thermal/resin_reactor.md) | `resin_reactor` | 36 | Processing | 0 | - | - | - | 8 | A closed kettle with a stirrer. Resin for boards, for coats and for what goes around a chip. |
+| [Curing chamber](../gitbook/items/thermal/curing_chamber.md) | `curing_chamber` | 36 | Processing | 0 | - | - | - | 4 | Even warmth for hours. Resin and polymer come out of it hard and in shape. |
+| [Fibre loom](../gitbook/items/manufacturing/fibre_loom.md) | `fibre_loom` | 36 | Processing | 0 | 3.0 | 0.8 | - | 2 | Draws threads out of clear glass and weaves them into cloth. |
+| [Foil mill](../gitbook/items/manufacturing/foil_mill.md) | `foil_mill` | 36 | Processing | 1 | 6.0 | 1.2 | - | 3 | Six ground rolls behind each other. Copper foil and film of one even thickness, half as much again as a rolling mill makes of a strip. |
+| [Composite press](../gitbook/items/thermal/composite_press.md) | `composite_press` | 36 | Processing | 1 | - | - | - | 12 | Hot plates that press cloth, resin and copper into one board. Each kind of board stands something the others do not. |
+| [Solder works](../gitbook/items/thermal/solder_station.md) | `solder_station` | 36 | Processing | 0 | - | - | - | 5 | Cleans tin, alloys it and makes wire and paste of it, without lead. |
+| [Industrial electronics assembler](../gitbook/items/manufacturing/industrial_electronics_assembler.md) | `industrial_electronics_assembler` | 39 | Processing | 1 | 4.0 | 1.0 | - | 1 | Prints, drills, places, solders and tests in one housing. Give it orders: which board, which revision, how many. It takes the parts from belts, arms and component feeders beside it and stops when an order is done. |
+| [Component feeder](../gitbook/items/logistics/component_feeder.md) | `component_feeder` | 39 | Logistics | 0 | - | - | - | 0 | 120 drawers. Hands components to the machine beside it by itself, whatever it lacks. Fill it by hand, belt or arm. |
+| [Design desk](../gitbook/items/electronics/design_desk.md) | `design_desk` | 37 | Electronics | 0 | - | - | - | 0 | Draw circuits, test them, keep them as modules and lay out boards. Paper costs nothing: components are only needed for what is built. |
+| [Control rack](../gitbook/items/electronics/control_rack.md) | `control_rack` | 41 | Electronics | 0 | - | - | - | 0 | Four boards on one backplane. Line 1 to 12 joins the same screw of every board; any screw can be led to another line or to none. The relay modules of all boards share K1 to K4 in order. |
+| [Machine interface](../gitbook/items/electronics/machine_interface.md) | `machine_interface` | 41 | Electronics | 0 | - | - | - | 0 | Stands against a machine or belt. ENABLE and STOP decide whether it may work; RUN, FAULT, INPUT, SPACE and DONE tell how it does. A key on it: automatic, by hand or off. |
+| [Item reader](../gitbook/items/electronics/item_reader.md) | `item_reader` | 41 | Electronics | 0 | - | - | - | 0 | Looks at the piece on a belt or in a route gate behind it. Choose three things: CLASS tells as a number which of them it is, 0 for anything else. MOVE is high while the belt runs, SPACE while there is room ahead. |
+| [Route gate](../gitbook/items/logistics/route_gate.md) | `route_gate` | 42 | Logistics | 0 | - | - | - | 0 | Holds one piece until it is told where to: ROUTE 1 left, 2 ahead, 3 right, 0 stay. READY 1 to 3 tell which way has room. |
+| [Operator panel](../gitbook/items/electronics/operator_panel.md) | `operator_panel` | 40 | Electronics | 0 | - | - | - | 0 | Four keys and four lamps for a board. Each key either stays or springs back. |
+| [Signal tower](../gitbook/items/electronics/signal_tower.md) | `signal_tower` | 40 | Electronics | 0 | - | - | - | 0 | Three lamps on a pole and a horn, each lit by a signal. To be seen across a hall. |
+| [Signal terminal](../gitbook/items/electronics/signal_terminal.md) | `signal_terminal` | 39 | Electronics | 0 | - | - | - | 0 | Eight screws that join what is led to them. Splits a bus cable into its lines and brings lines together. For signals, not for power. |

@@ -34,3 +34,24 @@
 | [Radiator](radiator.md) | 17 | Gives heat to the air. Put it against a condenser. |
 | [Heat exchanger](heat_exchanger.md) | 17 | Put its back against a kiln or furnace: the heat that would be lost boils water into steam. The two never mix. |
 
+## Era IV, Electronic and Digital Age
+
+| Item | Stage | What for |
+|---|---|---|
+| [Silicon furnace](silicon_furnace.md) | 29 | An arc between two carbon rods. Turns quartz powder and coke into silicon, and melts it again until it is clean. |
+| [Crystal grower](crystal_grower.md) | 29 | Pulls one single crystal out of molten silicon, a hair at a time. Its walls want cooling water. |
+| [Process chamber](process_chamber.md) | 29 | A closed glowing tube. Lets a trace of donor or acceptor material creep into a wafer: that makes its junctions. |
+| [Board finisher](pcb_finisher.md) | 33 | Bakes a green coat onto a board that leaves only the pads bare. |
+| [Soldering oven](reflow_oven.md) | 33 | Melts the solder of a whole board at once. |
+| [Wafer furnace](wafer_furnace.md) | 33 | Grows a skin of glass on a polished wafer. Only where that skin is opened later does anything reach the silicon. |
+
+## Era V, Advanced Materials and Circuit Design
+
+| Item | Stage | What for |
+|---|---|---|
+| [Polymer processor](polymer_processor.md) | 36 | A closed vessel and a heated screw. Makes polymer out of tar and coal, and gives it the kind that is asked for: soft, stiff, insulating or heat-proof. |
+| [Resin reactor](resin_reactor.md) | 36 | A closed kettle with a stirrer. Resin for boards, for coats and for what goes around a chip. |
+| [Curing chamber](curing_chamber.md) | 36 | Even warmth for hours. Resin and polymer come out of it hard and in shape. |
+| [Composite press](composite_press.md) | 36 | Hot plates that press cloth, resin and copper into one board. Each kind of board stands something the others do not. |
+| [Solder works](solder_station.md) | 36 | Cleans tin, alloys it and makes wire and paste of it, without lead. |
+

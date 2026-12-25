@@ -32,7 +32,9 @@ func refresh() -> String:
 	var kind: String = s.buildings[panel.machine]["kind"]
 	var e: Dictionary = s.crusher_entry(panel.machine)
 	var r: Dictionary = Processing.recipe_of(e)
-	if not r.has("vein"):
+	if Orders.takes(kind):
+		add_child(OrderBox.new(panel))
+	elif not r.has("vein"):
 		add_child(UiKit.label("Recipe", 14, UiKit.ACCENT))
 		var flow: HFlowContainer = HFlowContainer.new()
 		add_child(flow)

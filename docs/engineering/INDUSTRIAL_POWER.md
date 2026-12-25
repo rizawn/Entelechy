@@ -13,4 +13,4 @@ Sources are curves in `core/src/network.c`: torque over speed, bounded by the st
 - Steam is used by the work that is done, so an engine without a load takes almost none. The governor on the industrial engine is the part that shows this; there is no separate model of it.
 - A torque limiter slips above 120 N·m, a clutch carries 1000 N·m, a pulley belt 600 N·m.
 - Dynamo: at most 2400 W, 48 V at 120 rpm. Measured: 658 W given, 648 W used, 47.3 V through reinforced cable; breaker opened above 40 A.
-- One dynamo per group of cables. A second one is refused with "TWO SOURCES".
+- Since 0.5.0 several direct current sources may share a group of cables. See [DC_SIMULATION](DC_SIMULATION.md).

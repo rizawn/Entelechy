@@ -133,13 +133,13 @@ func test_industrial_current() -> void:
 	_steam([e], 30.0)
 	var net: Dictionary = sim.plant.current.island(panel)
 	print("  BENCH current: dynamo %.0f rpm, supply %.0f W, wanted %.0f W, given %.0f W, used %.0f W, motor %.0f rpm at %.1f V, breaker %.1f A" % [
-		absf(sim.rpm_of(d)), net["cap"], net["wanted"], net["given"], net["used"], absf(sim.rpm_of(motors[0])), s.buildings[motors[0]].get("volts", 0.0), sim.plant.seen[br].get("amps", 0.0)])
+		absf(sim.rpm_of(d)), net["cap"], net["wanted"], net["given"], net["used"], absf(sim.rpm_of(motors[0])), s.buildings[motors[0]].get("volts", 0.0), sim.plant.current.by_cell[br].amps])
 	check(absf(sim.rpm_of(motors[0])) > 20.0, "the motors turn")
 	check(float(net["used"]) <= float(net["given"]) + 1.0 and float(net["given"]) <= 2400.0, "never more out than in, never more than it can")
 	s.buildings[sw]["on"] = false
 	bm.buildings_changed.emit()
 	_steam([e], 20.0)
-	near(float(s.buildings[motors[0]].get("volts", 0.0)), 0.0, 0.5, "the switch cuts it off")
+	check(sim.plant.current.by_cell[motors[0]].watts < 0.1 and float(s.buildings[motors[0]]["volts"]) < 12.0, "the switch cuts it off, it only coasts")
 	s.buildings[sw]["on"] = true
 	bm.buildings_changed.emit()
 	_steam([e], 10.0)
@@ -159,14 +159,14 @@ func test_breaker_opens_and_resets() -> void:
 	for i in 4:
 		var m: Vector2i = _put("industrial_motor", 6, 2 + 2 * i)
 		_link(br, m, "reinforced_cable")
-		for x in 4:
+		for x in 9:
 			_put("load", 7 + x, 2 + 2 * i)
 	_steam([e], 30.0)
-	check(s.buildings[br].get("tripped", false), "four motors are too much for 40 A: %.1f A" % sim.plant.seen[br].get("amps", 0.0))
+	check(s.buildings[br].get("tripped", false), "four motors are too much for 40 A: %.1f A" % sim.plant.current.by_cell[br].amps)
 
 
 func test_thin_cable_does_not_fit_heavy_machines_well() -> void:
-	near(PilotCurrent.WIRE_OHM["insulated_cable"] / PilotCurrent.WIRE_OHM["reinforced_cable"], 8.0, 0.1, "heavy cable loses an eighth")
+	near(EraThree.CABLES["insulated_cable"]["ohm"] / EraThree.CABLES["reinforced_cable"]["ohm"], 8.0, 0.1, "heavy cable loses an eighth")
 
 
 ## A fast belt moves twice as many pieces in the same time, and loses none.

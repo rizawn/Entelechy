@@ -26,7 +26,7 @@ Turns spindles, bushings and valves to a hair.
 | Output ports | goods at the front |
 | Energy | shaft: every recipe below says its torque; friction 1.0 N·m on top |
 | Buffer | 20 pieces of each material from belts and arms |
-| Replaced in place by | none |
+| Replaced in place by | [Electric lathe](../manufacturing/electric_lathe.md) |
 | Automation | belts dock to it by themselves, arms reach it |
 
 ### Recipes
@@ -34,6 +34,7 @@ Turns spindles, bushings and valves to a hair.
 - 1 [Steel rod](../materials/steel_rod.md) → 1 [Machine spindle](../materials/spindle.md), 1 [Steel scrap](../materials/steel_scrap.md) (30.0 N·m, 3.8 runs a minute at 60 rpm)
 - 1 [Bronze ingot](../materials/bronze_ingot.md) → 1 [Valve body](../materials/valve_body.md) (20.0 N·m, 5.0 runs a minute at 60 rpm)
 - 1 [Bronze ingot](../materials/bronze_ingot.md) → 3 [Bronze bushing](../materials/bronze_bushing.md) (18.0 N·m, 7.5 runs a minute at 60 rpm)
+- 2 [Steel ingot](../materials/steel_ingot.md), 1 [Steel rod](../materials/steel_rod.md), 2 [Industrial bearing](../materials/industrial_bearing.md) → 1 [Wheelset](../materials/wheelset.md) (30.0 N·m, 7.5 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 
@@ -48,10 +49,10 @@ Turns spindles, bushings and valves to a hair.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric lathe](../manufacturing/electric_lathe.md)
 
 ## Related
 
-[Steel machine frame](../materials/steel_frame.md), [Cast iron](../materials/cast_iron.md), [Machined gear](../materials/steel_gear.md), [Industrial bearing](../materials/industrial_bearing.md), [Cutting tool](../materials/cutting_tool.md)
+[Steel machine frame](../materials/steel_frame.md), [Cast iron](../materials/cast_iron.md), [Machined gear](../materials/steel_gear.md), [Industrial bearing](../materials/industrial_bearing.md), [Cutting tool](../materials/cutting_tool.md), [Electric lathe](../manufacturing/electric_lathe.md)
 
 [All manufacturing](README.md)

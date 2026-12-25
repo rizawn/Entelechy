@@ -598,6 +598,34 @@ static void bench(void)
     }
 }
 
+/* An electric motor: a straight line that the caller sets, in either direction. */
+static void test_line_source(void)
+{
+    reset();
+    source(MECH_SOURCE_LINE, 1.0);
+    CHECK(mech_net_build(&net, nd, nn, ed, ne) == MECH_NET_OK);
+    for (int way = -1; way <= 1; way += 2) {
+        src[0] = way * 60.0;
+        net.line_k[0] = 2.0;
+        load[0] = 20.0;
+        CHECK(mech_net_step(&net, src, load, 3600) == MECH_NET_OK);
+        NEAR(net.out[0].omega, way * 20.0, 1e-6); /* 60 - 2 w = 20 */
+        NEAR(net.out[0].source_torque, way * 20.0, 1e-6);
+    }
+    load[0] = 61.0;
+    CHECK(mech_net_step(&net, src, load, 600) == MECH_NET_OK);
+    CHECK(net.out[0].omega == 0.0 && net.out[0].stalled == 1);
+    net.line_k[0] = -1.0;
+    CHECK(mech_net_step(&net, src, load, 1) == MECH_NET_ERR_INPUT);
+    double stall, free, best[2];
+    for (int i = 0; i < 2; ++i) {
+        mech_source_curve(MECH_SOURCE_RIVER, i ? -2.0 : 1.0, &stall, &free, &best[i]);
+        NEAR(free, i ? 16.8 : 8.4, 1e-9);
+    }
+    NEAR(best[0], 400.0, 1e-6); /* 0.4 of 1/2 * 1000 * 2 m2 * 1 m/s ^3 */
+    NEAR(best[1], 3200.0, 1e-6);
+}
+
 int main(int argc, char **argv)
 {
     if (argc > 1 && strcmp(argv[1], "--bench") == 0) {
@@ -621,6 +649,7 @@ int main(int argc, char **argv)
     test_released_network_only_loses_energy();
     test_sources_add();
     test_sources_conserve();
+    test_line_source();
     printf("SUMMARY: %u checks, %u failed\n", g_checks, g_failed);
     return g_failed == 0 ? 0 : 1;
 }

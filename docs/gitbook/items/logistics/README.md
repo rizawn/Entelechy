@@ -33,3 +33,10 @@
 | [Steel crate](steel_crate.md) | 20 | Holds 1200 items. |
 | [Silo](silo.md) | 20 | Holds 4000 pieces of one single item: ore, coal, cement, sand. |
 
+## Era V, Advanced Materials and Circuit Design
+
+| Item | Stage | What for |
+|---|---|---|
+| [Component feeder](component_feeder.md) | 39 | 120 drawers. Hands components to the machine beside it by itself, whatever it lacks. Fill it by hand, belt or arm. |
+| [Route gate](route_gate.md) | 42 | Holds one piece until it is told where to: ROUTE 1 left, 2 ahead, 3 right, 0 stay. READY 1 to 3 tell which way has room. |
+

@@ -35,6 +35,7 @@ Melts washed iron, copper, tin and bronze four at a time. Needs a reinforced fou
 - 4 [Copper concentrate](../materials/copper_concentrate.md) → 4 [Refined copper](../materials/refined_copper.md), 1 [Slag](../materials/slag.md) (150 kJ of fire, 3.8 runs a minute in a hot fire)
 - 6 [Tin ore](../resources/tin_ore.md) → 4 [Tin ingot](../materials/tin_ingot.md), 2 [Slag](../materials/slag.md) (120 kJ of fire, 4.8 runs a minute in a hot fire)
 - 6 [Refined copper](../materials/refined_copper.md), 2 [Tin ingot](../materials/tin_ingot.md) → 8 [Bronze ingot](../materials/bronze_ingot.md) (140 kJ of fire, 4.1 runs a minute in a hot fire)
+- 8 [Slag](../materials/slag.md), 1 [Coke](../materials/coke.md) → 1 [Lead ingot](../materials/lead_ingot.md), 6 [Gravel](../materials/gravel.md) (120 kJ of fire, 4.8 runs a minute in a hot fire)
 
 ### What its panel says, and what to do
 
@@ -48,10 +49,10 @@ Melts washed iron, copper, tin and bronze four at a time. Needs a reinforced fou
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric melting furnace](../electrical/electric_arc_furnace.md)
 
 ## Related
 
-[Furnace lining](../materials/furnace_lining.md), [Fired brick](../materials/fired_brick.md), [Steel plate](../materials/steel_plate.md), [Insulation panel](../materials/insulation_panel.md), [Rivets](../materials/rivet.md)
+[Furnace lining](../materials/furnace_lining.md), [Fired brick](../materials/fired_brick.md), [Steel plate](../materials/steel_plate.md), [Insulation panel](../materials/insulation_panel.md), [Rivets](../materials/rivet.md), [Electric melting furnace](../electrical/electric_arc_furnace.md)
 
 [All thermal](README.md)

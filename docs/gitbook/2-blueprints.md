@@ -1,6 +1,6 @@
-# Blueprints
+# Plans of works
 
-**Status: available.** Plans open in stage 13, before Era II.
+**Status: available.** Drawings of circuits are something else: see [The blueprint library](guides/64-blueprint-library.md). Plans open in stage 13, before Era II.
 
 1. Make a blueprint sheet and take it in the hand.
 2. Click two corners. Everything between them is drawn: machines, their direction, recipes, hoses and cables, building parts.
@@ -8,5 +8,7 @@
 4. A plan costs exactly what its pieces cost. The page lists what is missing.
 
 Cast concrete is not conjured up: the plan marks the sites, and you form, pour and cure them yourself.
+
+**Boards in a plan.** A plan remembers the settings of devices, their wires, and which board of yours belongs into a housing. When a board of that name is in your bag, it is put in as the plan is built. Otherwise the housing stays empty, and you put one in later.
 
 Plans are kept in one file for all worlds. They are data and are checked when they are read; nothing in them is ever run.

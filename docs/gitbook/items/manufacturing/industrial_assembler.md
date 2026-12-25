@@ -26,7 +26,7 @@ Puts three kinds of parts together: bearings, frames, shafts, belts, cages and r
 | Output ports | goods at the front |
 | Energy | shaft: every recipe below says its torque; friction 2.0 N·m on top |
 | Buffer | 20 pieces of each material from belts and arms |
-| Replaced in place by | none |
+| Replaced in place by | [Electric assembler](../manufacturing/electric_assembler.md) |
 | Automation | belts dock to it by themselves, arms reach it |
 
 ### Recipes
@@ -54,10 +54,10 @@ Puts three kinds of parts together: bearings, frames, shafts, belts, cages and r
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric assembler](../manufacturing/electric_assembler.md)
 
 ## Related
 
-[Steel machine frame](../materials/steel_frame.md), [Machine spindle](../materials/spindle.md), [Precision gear](../materials/precision_gear.md), [Industrial bearing](../materials/industrial_bearing.md), [Machine casing](../materials/machine_casing.md)
+[Steel machine frame](../materials/steel_frame.md), [Machine spindle](../materials/spindle.md), [Precision gear](../materials/precision_gear.md), [Industrial bearing](../materials/industrial_bearing.md), [Machine casing](../materials/machine_casing.md), [Electric assembler](../manufacturing/electric_assembler.md)
 
 [All manufacturing](README.md)

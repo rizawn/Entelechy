@@ -1,0 +1,53 @@
+# tests/bench_electronics.gd, 2026-12-25, Core i7-1165G7, Iris Xe, Vulkan, on the mains, nothing else running
+## -- solver, headless
+BENCH 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz, headless
+BENCH one net, blinkers x1                  10 components,    8 nodes,   11 elements,    0 gates: laid out in 0.6 ms, step 0.215 ms, load 0.2 %, 33 solutions a step, at most 0 % not reached
+BENCH one net, blinkers x5                  50 components,   32 nodes,   51 elements,    0 gates: laid out in 0.5 ms, step 1.214 ms, load 1.2 %, 45 solutions a step, at most 0 % not reached
+BENCH one net, blinkers x10                100 components,   62 nodes,  101 elements,    0 gates: laid out in 1.6 ms, step 4.074 ms, load 4.1 %, 85 solutions a step, at most 0 % not reached
+BENCH one net, blinkers x20                200 components,  122 nodes,  201 elements,    0 gates: laid out in 1.6 ms, step 8.493 ms, load 8.5 %, 111 solutions a step, at most 0 % not reached
+BENCH one net, amplifiers x10               60 components,   42 nodes,   61 elements,    0 gates: laid out in 0.6 ms, step 0.579 ms, load 0.6 %, 2 solutions a step, at most 0 % not reached
+BENCH one net, amplifiers x20              120 components,   82 nodes,  121 elements,    0 gates: laid out in 0.9 ms, step 1.174 ms, load 1.2 %, 2 solutions a step, at most 0 % not reached
+BENCH one net, amplifiers x40              240 components,  162 nodes,  241 elements,    0 gates: laid out in 1.7 ms, step 2.227 ms, load 2.2 %, 2 solutions a step, at most 0 % not reached
+BENCH boards, blinkers                     100 components on 10 boards: step of all 1.949 ms, load 1.9 %
+BENCH boards, blinkers                     500 components on 50 boards: step of all 11.049 ms, load 11.0 %
+BENCH boards, blinkers                    1000 components on 100 boards: step of all 19.869 ms, load 19.9 %
+BENCH logic, counters with figures x1        5 components,   17 nodes,    9 elements,   50 gates: laid out in 0.2 ms, step 0.128 ms, load 0.1 %, 2 solutions a step, at most 0 % not reached
+BENCH logic, counters with figures x4       20 components,   62 nodes,   33 elements,  200 gates: laid out in 0.6 ms, step 0.258 ms, load 0.3 %, 2 solutions a step, at most 0 % not reached
+BENCH logic, counters with figures x8       40 components,  122 nodes,   65 elements,  400 gates: laid out in 1.2 ms, step 0.582 ms, load 0.6 %, 2 solutions a step, at most 0 % not reached
+BENCH logic, counters with figures x16      80 components,  242 nodes,  129 elements,  800 gates: laid out in 2.9 ms, step 1.086 ms, load 1.1 %, 2 solutions a step, at most 0 % not reached
+BENCH logic, running lights x4              20 components,   74 nodes,   37 elements,   92 gates: laid out in 0.5 ms, step 0.285 ms, load 0.3 %, 3 solutions a step, at most 0 % not reached
+BENCH logic, running lights x16             80 components,  290 nodes,  145 elements,  368 gates: laid out in 1.9 ms, step 1.040 ms, load 1.0 %, 3 solutions a step, at most 0 % not reached
+BENCH boards, counters with figures        100 components on 20 boards: step of all 1.695 ms, load 1.7 %
+BENCH boards, counters with figures        250 components on 50 boards: step of all 5.993 ms, load 6.0 %
+BENCH   1 programs that never wait: step of all 0.019 ms, load 0.0 %, 29.5 million instructions a second
+BENCH   8 programs that never wait: step of all 0.170 ms, load 0.2 %, 26.1 million instructions a second
+BENCH  32 programs that never wait: step of all 0.653 ms, load 0.7 %, 27.2 million instructions a second
+BENCH 100 programs that never wait: step of all 2.512 ms, load 2.5 %, 22.1 million instructions a second
+## -- era4 5 (Laptop)
+BENCH Intel(R) Iris(R) Xe Graphics, 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz, (1370, 749), preset 5
+BENCH era 4, 21 machines     avg 18.07 ms (55 fps) p95 22.30 p99 31.83 max 46.2 | cpu 2.45 gpu 17.33 | draws 853 prims 0.80M chunks 37 | ram 181 vram 232 MB | whole tick 0.266 ms, one step of all boards 0.332 ms, 5 boards and programs, computer on "19
+BENCH era 4, 105 machines    avg 19.76 ms (51 fps) p95 25.56 p99 33.45 max 128.9 | cpu 2.76 gpu 18.63 | draws 1195 prims 0.90M chunks 37 | ram 194 vram 238 MB | whole tick 1.216 ms, one step of all boards 1.725 ms, 25 boards and programs, computer on "19
+BENCH era 4, 315 machines    avg 22.67 ms (44 fps) p95 34.80 p99 46.17 max 178.5 | cpu 3.85 gpu 20.48 | draws 1830 prims 1.19M chunks 37 | ram 222 vram 258 MB | whole tick 3.622 ms, one step of all boards 5.410 ms, 75 boards and programs, computer on "19
+BENCH era 4, 630 machines    avg 34.55 ms (29 fps) p95 51.89 p99 75.58 max 444.1 | cpu 5.48 gpu 22.56 | draws 2865 prims 1.72M chunks 37 | ram 264 vram 284 MB | whole tick 7.171 ms, one step of all boards 10.752 ms, 150 boards and programs, computer on "19
+## -- era4 2 (High)
+BENCH Intel(R) Iris(R) Xe Graphics, 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz, (1370, 749), preset 2
+BENCH era 4, 21 machines     avg 62.78 ms (16 fps) p95 72.53 p99 84.04 max 182.5 | cpu 6.45 gpu 62.16 | draws 2276 prims 2.89M chunks 57 | ram 228 vram 389 MB | whole tick 0.469 ms, one step of all boards 0.505 ms, 5 boards and programs, computer on "19
+BENCH era 4, 105 machines    avg 61.10 ms (16 fps) p95 74.02 p99 81.07 max 148.9 | cpu 6.97 gpu 60.35 | draws 2996 prims 3.16M chunks 57 | ram 240 vram 395 MB | whole tick 1.296 ms, one step of all boards 1.692 ms, 25 boards and programs, computer on "19
+BENCH era 4, 315 machines    avg 65.63 ms (15 fps) p95 85.03 p99 107.44 max 179.3 | cpu 8.76 gpu 64.31 | draws 4017 prims 3.87M chunks 57 | ram 270 vram 417 MB | whole tick 3.716 ms, one step of all boards 5.154 ms, 75 boards and programs, computer on "19
+BENCH era 4, 630 machines    avg 85.43 ms (12 fps) p95 115.72 p99 157.09 max 481.4 | cpu 10.77 gpu 78.68 | draws 5480 prims 4.95M chunks 57 | ram 315 vram 444 MB | whole tick 7.101 ms, one step of all boards 10.612 ms, 150 boards and programs, computer on "19
+## -- era4 5 600 (Laptop, ten minutes)
+BENCH Intel(R) Iris(R) Xe Graphics, 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz, (1370, 749), preset 5
+BENCH era 4, 21 machines     avg 18.04 ms (55 fps) p95 21.43 p99 37.67 max 44.9 | cpu 2.52 gpu 17.29 | draws 854 prims 0.80M chunks 37 | ram 181 vram 232 MB | whole tick 0.276 ms, one step of all boards 0.332 ms, 5 boards and programs, computer on "19
+BENCH era 4, 105 machines    avg 19.75 ms (51 fps) p95 25.32 p99 33.30 max 134.3 | cpu 2.88 gpu 18.62 | draws 1194 prims 0.90M chunks 37 | ram 194 vram 238 MB | whole tick 1.228 ms, one step of all boards 1.721 ms, 25 boards and programs, computer on "19
+BENCH era 4, 315 machines    avg 22.65 ms (44 fps) p95 35.05 p99 43.68 max 178.0 | cpu 3.84 gpu 20.41 | draws 1828 prims 1.19M chunks 37 | ram 222 vram 258 MB | whole tick 3.612 ms, one step of all boards 5.431 ms, 75 boards and programs, computer on "19
+BENCH era 4, 630 machines    avg 38.01 ms (26 fps) p95 66.69 p99 111.82 max 456.3 | cpu 5.56 gpu 22.82 | draws 2866 prims 1.72M chunks 37 | ram 264 vram 284 MB | whole tick 8.609 ms, one step of all boards 10.970 ms, 150 boards and programs, computer on "19
+BENCH soak 60 s              avg 39.10 ms (26 fps) p95 67.92 p99 141.87 max 208.5 | cpu 5.45 gpu 23.02 | draws 2867 prims 1.72M chunks 37 | ram 265 vram 284 MB | nodes 8836 objects 15732
+BENCH soak 120 s             avg 33.61 ms (30 fps) p95 52.19 p99 60.46 max 77.2 | cpu 5.55 gpu 22.94 | draws 2867 prims 1.72M chunks 37 | ram 265 vram 284 MB | nodes 8836 objects 15732
+BENCH soak 180 s             avg 33.46 ms (30 fps) p95 52.14 p99 65.16 max 77.6 | cpu 5.55 gpu 22.83 | draws 2867 prims 1.72M chunks 37 | ram 265 vram 284 MB | nodes 8836 objects 15732
+BENCH soak 240 s             avg 36.66 ms (27 fps) p95 62.22 p99 79.15 max 83.2 | cpu 5.44 gpu 23.01 | draws 2867 prims 1.72M chunks 37 | ram 265 vram 284 MB | nodes 8836 objects 15732
+BENCH soak 300 s             avg 34.44 ms (29 fps) p95 52.99 p99 75.61 max 91.9 | cpu 5.51 gpu 22.97 | draws 2867 prims 1.72M chunks 37 | ram 265 vram 284 MB | nodes 8836 objects 15732
+BENCH soak 360 s             avg 32.95 ms (30 fps) p95 52.11 p99 65.22 max 87.5 | cpu 5.48 gpu 22.73 | draws 2867 prims 1.72M chunks 37 | ram 265 vram 284 MB | nodes 8836 objects 15732
+BENCH soak 420 s             avg 33.16 ms (30 fps) p95 53.48 p99 62.80 max 72.0 | cpu 5.53 gpu 22.63 | draws 2867 prims 1.72M chunks 37 | ram 265 vram 284 MB | nodes 8836 objects 15732
+BENCH soak 480 s             avg 37.80 ms (26 fps) p95 63.60 p99 81.30 max 87.8 | cpu 5.42 gpu 22.73 | draws 2867 prims 1.72M chunks 37 | ram 265 vram 284 MB | nodes 8836 objects 15732
+BENCH soak 540 s             avg 37.46 ms (27 fps) p95 57.86 p99 69.42 max 79.1 | cpu 5.35 gpu 23.26 | draws 2867 prims 1.72M chunks 37 | ram 265 vram 284 MB | nodes 8836 objects 15732
+BENCH soak 600 s             avg 34.74 ms (29 fps) p95 56.92 p99 69.74 max 74.9 | cpu 5.41 gpu 22.73 | draws 2867 prims 1.72M chunks 37 | ram 265 vram 284 MB | nodes 8836 objects 15732
