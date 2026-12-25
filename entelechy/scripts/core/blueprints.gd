@@ -253,7 +253,7 @@ static func fits(kind: String, id: String) -> bool:
 		return ElComputer.SLOTS.has(id)
 	if kind in ["cnc_lathe", "cnc_mill"]:
 		return id == "cutting_fluid" or CncText.TOOLS.has(id) and id != ("end_mill" if kind == "cnc_lathe" else "turning_tool")
-	return id == "hydraulic_oil" and info.has("oil_l") or id == "guided_vehicle" and kind == "agv_stop"
+	return id == "plc_memory" and kind == "plc_cpu" or id == "hydraulic_oil" and info.has("oil_l") or id == "guided_vehicle" and kind == "agv_stop"
 
 
 static func _fitted(m: Dictionary) -> Array:
@@ -261,6 +261,8 @@ static func _fitted(m: Dictionary) -> Array:
 		return [BuildingDB.INFO[m["kind"]]["fit"]]
 	if m.get("robot", {}).get("tool", "") != "":
 		return [m["robot"]["tool"]]
+	if m.get("memory", false) and m["kind"] == "plc_cpu":
+		return ["plc_memory"]
 	if m.has("slots"):
 		var chips: Array = []
 		for id: String in m["slots"]:
@@ -280,6 +282,8 @@ static func _fit(s: GameSession, cell: Vector2i, id: String) -> void:
 		b["cool"] = ToolUnit.CAN
 	elif id == "hydraulic_oil":
 		b["oil"] = minf(float(b.get("oil", 0.0)) + FluidNet.CAN_L, float(BuildingDB.INFO[b["kind"]]["oil_l"]))
+	elif id == "plc_memory":
+		b["memory"] = true
 	elif id == "guided_vehicle":
 		FleetUnit.put(s, cell)
 	elif ElComputer.SLOTS.has(id):
@@ -300,9 +304,15 @@ static func _named(s: GameSession, name_: String, lay: Callable) -> bool:
 ## Sets a board machine to the released design of this name. One that works by the order gets an order for so many.
 static func _give_order(s: GameSession, cell: Vector2i, name_: String, many: int) -> void:
 	var kind: String = s.buildings[cell]["kind"]
+	if kind == "measuring_station":
+		for id: String in s.designs:
+			if s.designs[id]["name"] == name_ and ItemDB.is_item("part_" + id):
+				s.buildings[cell]["filter"] = "part_" + id
+				return
+		return
 	for id: String in s.designs:
-		if s.designs[id]["name"] == name_ and s.designs[id].get("ok", false):
-			var recipe: String = step_for(kind) + id
+		if s.designs[id]["name"] == name_ and (s.designs[id].get("ok", false) or s.designs[id].get("kind", "") == "plan"):
+			var recipe: String = ("machine_" if kind == "machine_bench" else "part_" if JobBook.AT.values().has(kind) else step_for(kind)) + id
 			if not RecipeDB.at(kind).has(recipe) or not Quests.unlocked_recipe(s, recipe):
 				continue
 			if Orders.takes(kind):
@@ -315,6 +325,11 @@ static func _give_order(s: GameSession, cell: Vector2i, name_: String, many: int
 ## What a machine makes of a board design: "etched_", "make_" ..., "" for none.
 static func step_for(kind: String) -> String:
 	return "make_" if Orders.takes(kind) else str(Designs.MAKERS.find_key(kind)) if Designs.MAKERS.values().has(kind) else ""
+
+
+## Whether a machine can be set to a design at all: boards, jobs of a machine tool, machines of one's own.
+static func by_design(kind: String) -> bool:
+	return step_for(kind) != "" or kind in ["machine_bench", "measuring_station"] or JobBook.AT.values().has(kind)
 
 
 static func _pay(s: GameSession, item: String, n: int) -> void:
@@ -392,7 +407,7 @@ static func _read_settings(e: Dictionary, p: Dictionary, count: int) -> bool:
 		p["holds"] = Designs.clean(e["holds"])
 	if e.has("makes"):
 		var m: Variant = e["makes"]
-		if step_for(p["kind"]) == "" or not m is Array or (m as Array).size() != 2 or not m[0] is String or GameSession._int_in(m[1], 1, Orders.MOST) == null:
+		if not by_design(p["kind"]) or not m is Array or (m as Array).size() != 2 or not m[0] is String or GameSession._int_in(m[1], 1, Orders.MOST) == null:
 			return false
 		p["makes"] = [Designs.clean(m[0]), int(m[1])]
 	if e.has("rack"):

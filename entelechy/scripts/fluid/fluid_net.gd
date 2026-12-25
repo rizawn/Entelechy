@@ -236,7 +236,7 @@ func _orders(x: Dictionary, c: Vector2i) -> void:
 		var heat: float = float(b.get("heat", 0.0))
 		if (el["posts"] as Array).has("ON"):
 			var post: int = (el["posts"] as Array).find("ON")
-			var told: bool = not plant.current.tied(c).has(post) or p != null and ElGadgets.at(p, post) > ElGadgets.HIGH
+			var told: bool = not plant.current.tied(c).has(post) or p != null and post - 4 < p.posts.size() and p.posts[post - 4].volts > EraFour.GIVES * 0.5 # a housing counts its screws after L N + -
 			var on: bool = told and heat > HOUSE_LEAST and x["short"] == 0.0
 			core.tell(n, float(on))
 			core.tell(n + ".SPEED", clampf(heat / maxf(float(el["w"]) * 0.1, 1.0), 0.0, 1.0) * 1000.0)
@@ -262,9 +262,9 @@ func _answers(x: Dictionary, c: Vector2i, hold: Dictionary) -> void:
 	if el.get("type", "") == "housing" and core.things[n]["k"] in ["pump", "compressor"]:
 		if x["short"] == 0.0 and core.rows[core.things[n]["row"]][11] > 0.0:
 			b["heat"] = maxf(float(b.get("heat", 0.0)) - float(core.read_(n + ".KW")) * 100.0, 0.0)
-		if p != null:
-			p.gives.resize(1)
-			p.gives[0] = EraFour.GIVES if b.get("on", false) and int(core.read_(n + ".STUCK")) == 0 else 0.0
+		for i in p.posts.size() if p != null else 0: # ON listens, READY speaks
+			p.posts[i].net_e = EraFour.GIVES if i == 1 and b.get("on", false) and int(core.read_(n + ".STUCK")) == 0 else 0.0
+			p.posts[i].net_r = ElBrain.OUT_OHM if i == 1 else ElBrain.IN_OHM
 	elif el.get("type", "") == "gadget" and not (el["gives"] as Array).is_empty():
 		var on: bool = ElGadgets.supplied(p)
 		if el["posts"][2] == "OUT":
@@ -274,7 +274,7 @@ func _answers(x: Dictionary, c: Vector2i, hold: Dictionary) -> void:
 		elif el["posts"][2] == "TIGHT":
 			ElGadgets._give(p, on, [int(core.read_(n + ".TIGHT")) == 1])
 		else:
-			ElGadgets._give(p, on, [int(core.read_(n + ".HOME")) == 1, int(core.read_(n + ".END")) == 1])
+			ElGadgets._give(p, on, [int(core.read_(n + ".HOME")) == 1, (core.things[n + "G"].has("made") if info.has("tray_of") else int(core.read_(n + ".END")) == 1)]) # a press is at its end when it is through the piece
 	if info.get("clamps", false) and int(core.read_(n + ".TIGHT")) == 0:
 		var next: Vector2i = BuildingDB.ahead_of(c, b)
 		next = plant.session.covers.get(next, next)

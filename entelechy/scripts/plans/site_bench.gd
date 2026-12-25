@@ -128,8 +128,14 @@ func _world() -> void:
 	sim.refresh()
 
 
-## A finished board of an official circuit lies ready.
+## A finished board of an official circuit lies ready; a job or a machine is a closed plan.
 func _board(id: String, v: Dictionary) -> void:
+	if PlanBook.has(id):
+		if s.designs.values().any(func(x: Dictionary) -> bool: return x["name"] == PlanBook.of(id)["name"] and not (x.get("revs", []) as Array).is_empty()):
+			return
+		var d: Dictionary = s.designs[Plans.from_official(s, id, v)]
+		Plans.freeze(s, s.designs.find_key(d), Plans.examine(d["sort"], d["text"], d["tests"]))
+		return
 	for d: String in s.designs:
 		if s.designs[d]["name"] == BlueprintBook.of(id)["name"] and s.designs[d].get("ok", false):
 			return
@@ -217,6 +223,8 @@ func _token(w: String) -> String:
 		return ""
 	if w == "save":
 		return _save()
+	if w.contains("->"):
+		return _carry(cell_of(w.get_slice("->", 0)), cell_of(w.get_slice("->", 1).get_slice("=", 0)), w.get_slice("=", 1))
 	if w.contains("?"):
 		return _ask(w.get_slice("?", 0), w.get_slice("?", 1))
 	var key: bool = w.ends_with("^")
@@ -245,10 +253,33 @@ func _save() -> String:
 	return ""
 
 
+## The item of a job or a machine of the book, "@BP-208" in a test. Anything else is an item already.
+func _item(x: String) -> String:
+	if not x.begins_with("@") or not PlanBook.has(x.substr(1)):
+		return x
+	for d: String in s.designs:
+		if s.designs[d]["name"] == PlanBook.of(x.substr(1))["name"]:
+			return ("machine_" if s.designs[d].get("sort", "") == "machine" else "part_") + d
+	return x
+
+
+## Hands take one thing out of a crate and give it to a machine, where it goes in as a click would do it.
+func _carry(from: Variant, to: Variant, id: String) -> String:
+	id = _item(id)
+	if from == null or to == null or not BuildingDB.is_crate(s.buildings[from]["kind"]) or int(Logistics.crate_items(s.buildings[from]).get(id, 0)) < 1:
+		return "there is no %s to carry" % id
+	var u: Object = sim.plant.boards.runs.get(to)
+	var said: Variant = u.serve(id) if u is ShopUnit else _put(to, id)
+	if said != "":
+		return "it does not take %s: %s" % [id, said]
+	Processing._change(Logistics.crate_items(s.buildings[from]), id, -1)
+	return ""
+
+
 func _put(c: Vector2i, goods: String) -> String:
 	var b: Dictionary = s.buildings[c]
 	for x: String in goods.split("+"):
-		var id: String = x.get_slice("*", 0)
+		var id: String = _item(x.get_slice("*", 0))
 		var n: int = x.get_slice("*", 1).to_int() if x.contains("*") else 1
 		if not ItemDB.is_item(id):
 			return "there is no %s" % id
@@ -319,6 +350,10 @@ func _change(c: Vector2i, prop: String, v: String, key: bool) -> String:
 			if bad != "":
 				return bad
 			sim.plant.trains.put(v, c)
+		"train": # cars in a row, coupled, that run by themselves
+			var bad: String = _train(v.split("+"), c)
+			if bad != "":
+				return bad
 		_:
 			var u: Object = sim.plant.boards.runs.get(c)
 			if u is PlcUnit and u.core.prog.tags.has(prop):
@@ -335,6 +370,28 @@ func _change(c: Vector2i, prop: String, v: String, key: bool) -> String:
 				for _i in 12:
 					sim._tick()
 				u.core.put(prop, 0) if u is PlcUnit else null
+	return ""
+
+
+func _train(kinds: PackedStringArray, c: Vector2i) -> String:
+	var all: Trains = sim.plant.trains
+	var t: Dictionary = {}
+	for kind: String in kinds:
+		var at: Vector2i = c
+		if not t.is_empty():
+			at = all.rails.ahead((t["cars"] as Array)[-1]["at"], -4.5)["at"][0]
+		var bad: String = all.put_problem(kind, at)
+		if bad != "":
+			return "%s: %s" % [kind, bad]
+		var one: Dictionary = all.put(kind, at)
+		if t.is_empty():
+			t = one
+			continue
+		t["cars"].append(one["cars"][0])
+		t["cars"][-1]["at"] = all.rails.ahead(t["cars"][-2]["at"], -2.9)["at"]
+		s.trains.erase(one)
+	t["auto"] = true
+	sim.mark_dirty()
 	return ""
 
 
@@ -392,7 +449,7 @@ func _ask(name_: String, want: String) -> String:
 		var c: Variant = cell_of(name_)
 		if c == null:
 			return "nothing here is called %s" % name_
-		var id: String = x.get_slice("*", 0)
+		var id: String = _item(x.get_slice("*", 0))
 		if x != "0" and id != "any" and not ItemDB.is_item(id):
 			return "there is no %s" % id
 		if x == "0" or id == "any":

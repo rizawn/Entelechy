@@ -1109,4 +1109,580 @@ const ALL: Dictionary = {
 			""",
 		"tests": [["A wish is done by a real pump", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 ROOM.WISH=600 ROOM.SEND^ wait=3 ROOM.ANSWER?2 wait=200 LOCAL.N_LEVEL?>580 LOCAL.N_LEVEL?<640 TANK.water?>110"], ["Outside the limits, or run from beside it", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 ROOM.WISH={most+50} ROOM.SEND^ wait=3 ROOM.ANSWER?3 LOCAL.N_TARGET?300 LOCAL.BESIDE=1 ROOM.WISH=600 ROOM.SEND^ wait=3 ROOM.ANSWER?4 LOCAL.N_TARGET?300"],
 			["The tank does not answer", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 CUT.on=0 wait=5 ROOM.WISH=500 ROOM.SEND^ wait=5 ROOM.ANSWER?1 CUT.on=1 wait=10 ROOM.ANSWER?2 LOCAL.N_TARGET?500"]]},
+	"BP-246": {"name": "Hydraulic manufacturing workshop", "tier": 19, "family": "hydraulics", "sort": "site", "with": ["hydraulic_press", "hydraulic_unit", "oil_valve", "relief_manifold", "plc_cpu", "machine_interface"], "purpose": "One pump and two presses: the first makes panels out of sheets, the second presses four of them into two enclosures.",
+		"use": ["Enclosures for every control cabinet", "Any two press jobs one after the other"], "limits": "One press at a time, or the pump would serve neither. A press goes down only when something lies ready and never harder than the relief lets it. When it does not get through the piece within its time it goes up, says so and waits for ACK.",
+		"params": {"late": [25, 15, 90, "Longest stroke, seconds"]},
+		"text": """
+			put crate SHEETS 0 2
+			put hopper - 1 2 east
+			put hydraulic_press PRESS1 2 2 east recipe=pressed_panel
+			put machine_interface GATE1 2 1 north
+			put hopper - 3 2 east
+			put hydraulic_press PRESS2 4 2 east recipe=press_electrical_enclosure
+			put machine_interface GATE2 4 1 north
+			put component_feeder TERMINALS 4 4
+			put hopper - 5 2 east
+			put crate ENCLOSURES 6 2
+			put hydraulic_unit UNIT 0 5
+			fit UNIT hydraulic_oil hydraulic_oil hydraulic_oil hydraulic_oil hydraulic_oil hydraulic_oil
+			put relief_manifold RELIEF 1 5
+			put oil_junction PRESSURE 2 5
+			put oil_junction RETURN 3 5
+			put oil_valve VALVE1 5 5
+			put oil_valve VALVE2 6 5
+			put pressure_transmitter BAR 1 6
+			cable hydraulic_hose UNIT "P" RELIEF "P"
+			cable hydraulic_hose RELIEF "P" PRESSURE "1"
+			cable hydraulic_hose UNIT "TANK" RELIEF "T"
+			cable hydraulic_hose RELIEF "T" RETURN "1"
+			cable hydraulic_hose PRESSURE "2" BAR "P"
+			cable hydraulic_hose PRESSURE "3" VALVE1 "P"
+			cable hydraulic_hose PRESSURE "4" VALVE2 "P"
+			cable hydraulic_hose RETURN "3" VALVE1 "T"
+			cable hydraulic_hose RETURN "4" VALVE2 "T"
+			cable hydraulic_hose VALVE1 "A" PRESS1 "A"
+			cable hydraulic_hose VALVE1 "B" PRESS1 "B"
+			cable hydraulic_hose VALVE2 "A" PRESS2 "A"
+			cable hydraulic_hose VALVE2 "B" PRESS2 "B"
+			put plc_supply SUPPLY 1 8 north
+			put plc_cpu CPU 2 8 north
+			put plc_inputs INPUTS 3 8 north
+			put plc_analog_in READINGS 4 8 north
+			put plc_outputs OUTPUTS 5 8 north
+			put hmi_panel PANEL 6 8 north
+			program CPU
+			in HOME1 1.1
+			in END1 1.2
+			in PART1 1.3
+			in HOME2 1.4
+			in END2 1.5
+			in PART2 1.6
+			in BAR 2.1 analog
+			out DOWN1 3.1
+			out UP1 3.2
+			out DOWN2 3.3
+			out UP2 3.4
+			out PUMP 3.5
+			out LET 3.6
+			switch ON "On"
+			bit GO1
+			bit GO2
+			bit LEFT1
+			bit LEFT2
+			bit WEAK
+			num MADE
+			GO2 set if ON & HOME1 & HOME2 & !GO1 & (PART2 | LEFT2) & !WEAK
+			GO1 set if ON & HOME1 & HOME2 & !GO2 & (PART1 | LEFT1) & !WEAK
+			READY1 on 1s if GO1
+			READY2 on 1s if GO2
+			DOWN1 = GO1 & READY1
+			DOWN2 = GO2 & READY2
+			LATE1 on {late}s if DOWN1
+			LATE2 on {late}s if DOWN2
+			LEFT1 set if DOWN1
+			LEFT1 reset if END1
+			LEFT2 set if DOWN2
+			LEFT2 reset if END2
+			GO1 reset if END1 | LATE1 | !ON
+			GO2 reset if END2 | LATE2 | !ON
+			UP1 = !GO1 & !HOME1
+			UP2 = !GO2 & !HOME2
+			WEAK set if LATE1 | LATE2
+			WEAK reset if ACK
+			PUMP = GO1 | GO2 | UP1 | UP2
+			LET = ON
+			MADE = MADE + 1 if rise(END2)
+			alarm TOO_WEAK if WEAK "A press does not get through its piece"
+			show MADE "Strokes of the second press"
+			show BAR "Pressure"
+			done
+			cable sensor_cable PRESS1 "+, - and HOME" INPUTS "+, - and 1"
+			cable control_wire PRESS1 "END" INPUTS "2"
+			cable sensor_cable GATE1 "+, - and INPUT" INPUTS "+, - and 3"
+			cable sensor_cable PRESS2 "+, - and HOME" INPUTS "+, - and 4"
+			cable control_wire PRESS2 "END" INPUTS "5"
+			cable sensor_cable GATE2 "+, - and INPUT" INPUTS "+, - and 6"
+			cable sensor_cable BAR READINGS "+, - and 1"
+			cable sensor_cable VALVE1 "+, - and A" OUTPUTS "+, - and 1"
+			cable control_wire VALVE1 "B" OUTPUTS "2"
+			cable sensor_cable VALVE2 "+, - and A" OUTPUTS "+, - and 3"
+			cable control_wire VALVE2 "B" OUTPUTS "4"
+			cable sensor_cable UNIT "sensor at ON" OUTPUTS "+, - and 5"
+			cable control_wire OUTPUTS "6" GATE1 "ENABLE"
+			cable control_wire GATE1 "ENABLE" GATE2 "ENABLE"
+			put busbar BUS 8 5
+			put lighting_transformer SMALL 8 7
+			cable reinforced_cable BUS "L1-L2" UNIT "supply L N"
+			cable reinforced_cable BUS "L2-L3" SMALL "400 V"
+			cable insulated_cable SMALL "230 V" SUPPLY "supply L N"
+			trial
+			site POWER BP-224 0 10 units=2
+			cable feeder_cable POWER:BUS BUS
+			""",
+		"tests": [["Sheets become enclosures", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 wait=200 CPU.ON=1 SHEETS=steel_sheet*8 TERMINALS=terminal_block*2 wait=450 ENCLOSURES?electrical_enclosure*4 SHEETS?0 TERMINALS?0 CPU.WEAK?0"],
+			["Too weak: nothing is made, then it goes on", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 RELIEF.set=2 wait=200 CPU.ON=1 SHEETS=steel_sheet*4 TERMINALS=terminal_block*1 wait=100 CPU.WEAK?1 ENCLOSURES?0 RELIEF.set=0 CPU.ACK^ wait=200 ENCLOSURES?electrical_enclosure*2 CPU.WEAK?0"],
+			["Saved in the stroke", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 wait=200 CPU.ON=1 SHEETS=steel_sheet*4 TERMINALS=terminal_block*1 wait=6 save wait=150 ENCLOSURES?electrical_enclosure*2 SHEETS?0"]]},
+	"BP-247": {"name": "Pneumatic assembly workshop", "tier": 19, "family": "pneumatics", "sort": "site", "with": ["air_compressor", "air_tank", "air_clamp", "air_pusher", "air_valve", "electric_drill_press", "electric_assembler", "plc_cpu"], "purpose": "Air holds a plate while it is drilled and shoves the pieces on to the bench where frames are put together.",
+		"use": ["Frames for machines", "Light work that has to be held"], "limits": "The drill turns only while the clamp is tight. The compressor runs when the tank wants it, not all day; without air everything stands and nothing is spoiled.",
+		"params": {"low": [50, 40, 60, "Compressor starts below, percent of 10 bar"]},
+		"text": """
+			fill concrete_foundation 5 3 6 4
+			fill foundation 0 2 4 4
+			fill foundation 5 2 6 2
+			fill foundation 7 2 8 4
+			put crate PLATES 0 3
+			put hopper - 1 3 east
+			put electric_drill_press DRILL 2 3 east recipe=drill_plate
+			put air_clamp CLAMP 2 2 south
+			put machine_interface GATE1 2 4 south
+			put hopper BETWEEN 3 3 east
+			put machine_interface GATE2 3 2 north
+			put air_pusher PUSHER 4 3 east
+			put electric_assembler BENCH 5 3 east recipe=assemble_frame
+			put component_feeder PARTS 5 2
+			put hopper - 7 3 east
+			put crate FRAMES 8 3
+			put air_compressor COMPRESSOR 0 6
+			put air_tank TANK 1 6
+			put air_service_unit SERVICE 2 6
+			put air_junction LINE 3 6
+			put air_valve HOLD 4 6
+			put air_valve SHOVE 5 6
+			put pressure_transmitter BAR 1 7
+			cable air_hose COMPRESSOR "P" TANK "P"
+			cable air_hose TANK "P" BAR "P"
+			cable air_hose TANK "P" SERVICE "IN"
+			cable air_hose SERVICE "OUT" LINE "1"
+			cable air_hose LINE "2" HOLD "P"
+			cable air_hose LINE "3" SHOVE "P"
+			cable air_hose HOLD "A" CLAMP "A"
+			cable air_hose HOLD "B" CLAMP "B"
+			cable air_hose SHOVE "A" PUSHER "A"
+			cable air_hose SHOVE "B" PUSHER "B"
+			put plc_supply SUPPLY 1 9 north
+			put plc_cpu CPU 2 9 north
+			put plc_inputs INPUTS 3 9 north
+			put plc_analog_in READINGS 4 9 north
+			put plc_outputs OUTPUTS 5 9 north
+			put hmi_panel PANEL 6 9 north
+			program CPU
+			in TIGHT 1.1
+			in THERE 1.2
+			in RUNS 1.3
+			in HOME 1.4
+			in END 1.5
+			in WAITS 1.6
+			in BAR 2.1 analog
+			out PUMP 3.1
+			out HOLD 3.2
+			out DRILL 3.3
+			out SHOVE 3.4
+			switch ON "On"
+			num STROKES
+			PUMP set if ON & BAR < {low}%
+			PUMP reset if BAR > 75% | !ON
+			REST on 2s if !THERE & !RUNS
+			HOLD = ON & !REST
+			DRILL = ON & TIGHT
+			num EMPTY_ONES
+			EMPTY_ONES = EMPTY_ONES + 1 if rise(END)
+			EMPTY_ONES = 0 if WAITS | RUNS
+			STUCK on 8s if SHOVE
+			SHOVE set if ON & EMPTY_ONES < 8 & HOME & BAR > 35%
+			SHOVE reset if END | STUCK | !ON
+			STROKES = STROKES + 1 if rise(END)
+			LATE on 60s if HOLD & !TIGHT
+			alarm NO_GRIP if LATE "The clamp does not get tight: is there air?"
+			show STROKES "Pieces shoved"
+			show BAR "Air"
+			done
+			cable sensor_cable CLAMP "+, - and TIGHT" INPUTS "+, - and 1"
+			cable sensor_cable GATE1 "+, - and INPUT" INPUTS "+, - and 2"
+			cable control_wire GATE1 "RUN" INPUTS "3"
+			cable sensor_cable PUSHER "+, - and HOME" INPUTS "+, - and 4"
+			cable control_wire PUSHER "END" INPUTS "5"
+			cable sensor_cable GATE2 "+, - and INPUT" INPUTS "+, - and 6"
+			cable control_wire GATE1 "+" GATE2 "ENABLE"
+			cable sensor_cable BAR READINGS "+, - and 1"
+			cable sensor_cable COMPRESSOR "sensor at ON" OUTPUTS "+, - and 1"
+			cable sensor_cable HOLD "+, - and A" OUTPUTS "+, - and 2"
+			cable control_wire OUTPUTS "3" GATE1 "ENABLE"
+			cable sensor_cable SHOVE "+, - and A" OUTPUTS "+, - and 4"
+			put busbar BUS 8 6
+			put lighting_transformer SMALL 8 8
+			cable reinforced_cable BUS "L1-L2" COMPRESSOR "supply L N"
+			cable three_core_cable BUS BENCH
+			cable reinforced_cable BUS "L2-L3" SMALL "400 V"
+			cable insulated_cable SMALL "230 V" SUPPLY "supply L N"
+			cable insulated_cable SMALL "230 V" DRILL
+			trial
+			site POWER BP-224 0 11 units=2
+			cable feeder_cable POWER:BUS BUS
+			""",
+		"tests": [["Drilled, shoved, put together", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 wait=200 CPU.ON=1 PLATES=steel_plate*2 PARTS=i_beam*8+steel_bolt*8 wait=450 FRAMES?steel_frame*4 PLATES?0 CPU.NO_GRIP?0"],
+			["No air, no work", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 wait=200 PLATES=steel_plate*2 PARTS=i_beam*4+steel_bolt*4 wait=60 FRAMES?0 CPU.ON=1 wait=400 FRAMES?steel_frame*2"]]},
+	"BP-248": {"name": "Precision parts factory", "tier": 19, "family": "tools", "sort": "site", "with": ["cnc_lathe", "cnc_mill", "measuring_station", "turning_tool", "gear_cutter", "steel_stock"], "purpose": "A lathe for shafts of your measures and a mill for gears, each with a station behind it that lets only good parts through.",
+		"use": ["Shafts and gears for machines of your own"], "limits": "The tools wear with what they cut. When misfit parts turn up in a waste box it is time for a new one; it goes in by hand. The shaft has the measures you set here and is a part of its own.",
+		"params": {"d": [30, 8, 100, "Diameter of the shaft, mm"], "length": [100, 20, 500, "Its length, mm"]}, "rule": [["length<d*12+1", "So thin and long it would bend under the tool"]],
+		"text": """
+			put crate STOCK1 0 0
+			put hopper - 1 0 east
+			put cnc_lathe LATHE 2 0 east
+			fit LATHE turning_tool cutting_fluid
+			make LATHE BP-191 d={d} length={length}
+			put hopper - 3 0 east
+			put measuring_station GAUGE1 4 0 east
+			make GAUGE1 BP-191 d={d} length={length}
+			put crate SHAFTS 5 0
+			put crate WASTE1 4 1
+			put crate STOCK2 0 4
+			put hopper - 1 4 east
+			put cnc_mill MILL 2 4 east recipe=cnc_precision_gear
+			fit MILL end_mill twist_drill gear_cutter cutting_fluid
+			put hopper - 3 4 east
+			put measuring_station GAUGE2 4 4 east filter=precision_gear
+			put crate GEARS 5 4
+			put crate WASTE2 4 5
+			put crate TOOLS 0 2
+			put busbar BUS 7 3
+			put lighting_transformer SMALL 7 5
+			cable reinforced_cable BUS "L1-L2" LATHE "supply L N"
+			cable reinforced_cable BUS "L2-L3" MILL "supply L N"
+			cable reinforced_cable BUS "L3-L1" SMALL "400 V"
+			cable insulated_cable SMALL "230 V" GAUGE1 "supply L N"
+			cable insulated_cable SMALL "230 V" GAUGE2 "supply L N"
+			trial
+			site POWER BP-224 0 7 units=2
+			cable feeder_cable POWER:BUS BUS
+			""",
+		"tests": [["Shafts of your measures, and gears", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 wait=200 STOCK1=steel_stock*40 STOCK2=steel_stock*3 wait=300 SHAFTS?>@BP-191*0 WASTE1?misfit_part*0 GEARS?>precision_gear*0 WASTE2?0 STOCK1?<steel_stock*40"],
+			["The current goes in the cut", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 wait=200 STOCK2=steel_stock*1 wait=8 POWER:BREAKER.on=0 wait=5 POWER:BREAKER.on=1 wait=5 MILL.RESET=1 STOCK2=steel_stock*1 wait=200 WASTE2?misfit_part*1 GEARS?precision_gear*1"]]},
+	"BP-249": {"name": "Custom machine assembly factory", "tier": 19, "family": "machines", "sort": "site", "with": ["machine_bench", "machine_stand", "cnc_mill", "selector_station", "component_feeder"], "purpose": "Two benches: one makes stands, one makes the machine you designed. Beside them stands a finished stand, where the machine is put on and shown to work.",
+		"use": ["Building machines of your own in numbers", "Trying one before it goes to its place"], "limits": "The bench is set to the conveyor drive that counts, BP-208. Close another plan of yours and choose it at the bench: the feeders then want other parts. The machine is carried to the stand by hand.",
+		"params": {"many": [5, 1, 20, "Things at a time"]},
+		"text": """
+			put crate STOCK 0 1
+			put hopper - 1 1 east
+			put cnc_mill MILL 2 1 east recipe=cnc_machine_plate
+			fit MILL end_mill twist_drill cutting_fluid
+			put hopper - 3 1 east
+			put machine_bench STANDS 4 1 east recipe=machine_stand
+			put component_feeder PARTS1 4 0
+			put hopper - 5 1 east
+			put crate DONE 6 1
+			put hopper - 7 1 west
+			put machine_bench BENCH 8 1 west
+			make BENCH BP-208 many={many}
+			put component_feeder PARTS2 9 1
+			put component_feeder PARTS3 8 2
+			put crate GOODS 6 5
+			put hopper - 7 5 east
+			put machine_stand STAND 8 5 east
+			put crate COUNTED 9 5
+			put crate WASTE 8 6
+			put selector_station GO 8 4 on=off
+			cable control_wire STAND "+" GO "11"
+			cable control_wire GO "14" STAND "IN1"
+			put busbar BUS 5 6
+			cable reinforced_cable BUS "L1-L2" MILL "supply L N"
+			cable reinforced_cable BUS "L2-L3" STANDS
+			cable reinforced_cable BUS "L3-L1" BENCH
+			cable reinforced_cable BUS "L2-L3" STAND "supply L N"
+			trial
+			site POWER BP-224 0 8 units=2
+			cable feeder_cable POWER:BUS BUS
+			""",
+		"tests": [["A machine is made, put up, and counts", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 wait=200 PARTS2=frame_rail*4+machine_plate*1+steel_bolt*8+drive_kit*1+precision_gear*4+conveyor*2 PARTS3=plc_cpu*1+plc_supply*1+plc_inputs*1+plc_counter*1+plc_outputs*1+plc_analog_out*1 wait=150 DONE?@BP-208 PARTS2?0 PARTS3?0 DONE->STAND=@BP-208 DONE?0 GOODS=copper_plate*{many*2+2} wait=3 GO.on=1 wait={many*3+40} COUNTED?copper_plate*{many} GO.on=0 wait=2 save GO.on=1 wait={many*3+40} COUNTED?copper_plate*{many*2}"],
+			["A stand out of stock and parts", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 wait=200 STOCK=steel_stock*8 PARTS1=frame_rail*8+electrical_enclosure*1+coined_contact*8+steel_bolt*16 wait=400 DONE?machine_stand*1 STOCK?0 PARTS1?0"],
+			["A part is missing: no machine", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 wait=200 PARTS2=frame_rail*4+machine_plate*1+steel_bolt*8+precision_gear*4+conveyor*2 PARTS3=plc_cpu*1+plc_supply*1+plc_inputs*1+plc_counter*1+plc_outputs*1+plc_analog_out*1 wait=100 DONE?0 PARTS2=drive_kit*1 wait=100 DONE?@BP-208"]]},
+	"BP-242": {"name": "Automated warehouse module", "tier": 19, "family": "warehouse", "sort": "site", "with": ["stacker_crane", "crane_rail", "storage_rack", "plc_cpu", "plc_memory"], "purpose": "What falls in at the entrance is put away by itself, what is ordered comes to the exit, and nothing is promised twice.",
+		"use": ["Between the works that make plates and those that use them"], "limits": "Two kinds can be ordered here, the racks take any. An order is taken only when all of it is there; one at a time. Orders go before putting away. The racks hold thirty shelves of a hundred.",
+		"text": """
+			fill concrete_foundation 1 3 7 3
+			put stacker_crane CRANE 1 3 east node=8
+			fill crane_rail 2 3 7 3 east
+			put crate ENTRANCE 2 2
+			put crate EXIT 2 4
+			put storage_rack RACK1 3 2
+			fill storage_rack 4 2 7 2
+			put storage_rack RACK2 3 4
+			fill storage_rack 4 4 7 4
+			put crate INCOMING 2 0
+			put hopper - 2 1 south
+			put hopper - 2 5 south
+			put crate OUTGOING 2 6
+			put plc_supply SUPPLY 4 6 north
+			put plc_cpu CLERK 5 6 north node=1
+			fit CLERK plc_memory
+			put hmi_panel PANEL 6 6 north
+			program CLERK
+			node CRANE 8
+			item IRON iron_plate
+			item COPPER copper_plate
+			set KIND 1..2 = 1 "1 iron plates, 2 copper plates"
+			set AMOUNT 1..200 = 20 "How many"
+			key ORDER "Order them"
+			keep num OPEN
+			keep num WHAT
+			keep num JOB
+			keep num STORED
+			keep num SENT
+			keep num STEP
+			keep num WAS
+			keep num MODE
+			keep num ITEM
+			num PLACE
+			keep num FROM
+			keep num TO
+			keep num MANY
+			keep num TELL
+			bit NEW
+			bit SHORT
+			bit OVER
+			bit KNOWN
+			NEW set if rise(ORDER) & OPEN == 0
+			WHAT = IRON if rise(ORDER) & OPEN == 0 & KIND == 1
+			WHAT = COPPER if rise(ORDER) & OPEN == 0 & KIND == 2
+			SHORT reset if rise(ORDER)
+			WAITED on 1500ms if STEP == WAS & !WAITED
+			WAS = STEP
+			num LOOK
+			num OF_KIND
+			LOOK = 1
+			LOOK = CRANE.N_WHERE if WAS == 1
+			OF_KIND = WHAT
+			OF_KIND = ITEM if WAS == 1
+			CRANE.N_LOOK = LOOK
+			CRANE.N_OF = OF_KIND
+			ASKED on 1500ms if NEW & WAS == 0
+			KNOWN = ASKED & valid(CRANE)
+			OPEN = AMOUNT if KNOWN & CRANE.N_HAS >= AMOUNT
+			SHORT set if KNOWN & CRANE.N_HAS < AMOUNT
+			NEW reset if KNOWN
+			STEP = 2 if WAS == 0 & WAITED & valid(CRANE) & !NEW & OPEN > 0 & CRANE.N_WHERE > 0
+			MODE = 2 if WAS == 0 & STEP == 2
+			FROM = CRANE.N_WHERE if WAS == 0 & STEP == 2
+			TO = 4 if WAS == 0 & STEP == 2
+			MANY = min(OPEN, 40) if WAS == 0 & STEP == 2
+			STEP = 1 if WAS == 0 & WAITED & valid(CRANE) & !NEW & OPEN == 0 & CRANE.N_COUNT > 0
+			ITEM = CRANE.N_ITEM if WAS == 0 & STEP == 1
+			PLACE = CRANE.N_FREE
+			PLACE = CRANE.N_WHERE if CRANE.N_WHERE > 0 & CRANE.N_ROOM > 0
+			MODE = 1 if WAS == 1
+			FROM = 1 if WAS == 1
+			TO = PLACE if WAS == 1
+			MANY = 40 if WAS == 1
+			STEP = 2 if WAS == 1 & WAITED & valid(CRANE) & PLACE > 0
+			STEP = 0 if WAS == 1 & WAITED & PLACE == 0
+			JOB = CRANE.N_DONE + 1 if WAS == 2 & WAITED & valid(CRANE)
+			TELL = JOB if WAS == 2 & WAITED & valid(CRANE)
+			STEP = 3 if WAS == 2 & WAITED & valid(CRANE)
+			OVER = WAS == 3 & valid(CRANE) & CRANE.N_DONE == JOB
+			OPEN = max(OPEN - CRANE.N_MOVED, 0) if OVER & MODE == 2
+			SENT = SENT + CRANE.N_MOVED if OVER & MODE == 2
+			STORED = STORED + CRANE.N_MOVED if OVER & MODE == 1
+			STEP = 0 if OVER
+			CRANE.N_FROM = FROM
+			CRANE.N_TO = TO
+			CRANE.N_MANY = MANY
+			CRANE.N_JOB = TELL
+			show OPEN "Still to fetch"
+			show STORED "Put away"
+			show SENT "Sent out"
+			alarm TOO_FEW if SHORT "There are not so many in the racks"
+			STANDS on 10s if WAS == 1 & PLACE == 0
+			alarm FULL if STANDS "The racks have no place for it"
+			alarm BLIND if !valid(CRANE) "The crane does not answer"
+			done
+			cable data_cable CLERK CRANE
+			put busbar BUS 9 4
+			put lighting_transformer SMALL 9 6
+			cable reinforced_cable BUS "L1-L2" CRANE "supply L N"
+			cable reinforced_cable BUS "L2-L3" SMALL "400 V"
+			cable insulated_cable SMALL "230 V" SUPPLY "supply L N"
+			trial
+			site POWER BP-224 0 8
+			cable feeder_cable POWER:BUS BUS
+			""",
+		"tests": [["Put away, ordered, sent", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 INCOMING=iron_plate*50+copper_plate*30 wait=150 INCOMING?0 ENTRANCE?0 CLERK.STORED?80 CLERK.AMOUNT=45 CLERK.ORDER^ wait=120 OUTGOING?iron_plate*45 CLERK.OPEN?0 CLERK.KIND=2 CLERK.AMOUNT=10 CLERK.ORDER^ wait=60 OUTGOING?copper_plate*10 OUTGOING?iron_plate*45"],
+			["More than there is: nothing is sent", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 RACK1=iron_plate*20 CLERK.AMOUNT=40 CLERK.ORDER^ wait=30 CLERK.SHORT?1 OUTGOING?0 RACK1?iron_plate*20 CLERK.AMOUNT=20 CLERK.ORDER^ wait=60 OUTGOING?iron_plate*20 CLERK.SHORT?0"],
+			["The current goes while it carries", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 RACK2=iron_plate*60 CLERK.AMOUNT=60 CLERK.ORDER^ wait=9 POWER:BREAKER.on=0 wait=20 save POWER:BREAKER.on=1 wait=150 OUTGOING?iron_plate*60 RACK2?0 EXIT?0"]]},
+	"BP-243": {"name": "AGV distribution depot", "tier": 19, "family": "vehicles", "sort": "site", "with": ["agv_control", "agv_lane", "agv_stop", "agv_charger", "guided_vehicle", "plc_cpu", "plc_memory"], "purpose": "Two vehicles fetch what two workshops call for out of one depot. Each call gets one vehicle, and a vehicle that rests is charged.",
+		"use": ["Workshops across a yard", "Where no belt may lie"], "limits": "Each vehicle keeps to its own lane, so none waits for the other; the lane goes round the stop at the first workshop, for no vehicle drives over a stop that is not its own. It brings what lies in the depot, the first kind by its name; what a workshop has no room for comes home again. Six calls can wait.",
+		"params": {"lot": [12, 1, 40, "Pieces for one call"], "least": [200, 100, 400, "Battery that is enough for a trip, thousandths"]},
+		"text": """
+			put agv_stop HOME1 0 2 stop=1
+			fit HOME1 guided_vehicle
+			fill agv_lane 1 2 5 2
+			put agv_stop A1 6 2 stop=3
+			fill agv_lane 5 1 7 1
+			fill agv_lane 7 2 9 2
+			put agv_stop B1 10 2 stop=5
+			put agv_stop HOME2 0 4 stop=2
+			fit HOME2 guided_vehicle
+			fill agv_lane 1 4 5 4
+			put agv_stop A2 6 4 stop=4
+			fill agv_lane 5 5 7 5
+			fill agv_lane 7 4 9 4
+			put agv_stop B2 10 4 stop=6
+			put crate DEPOT 0 3
+			put crate SHOP_A 6 3
+			put crate SHOP_B 10 3
+			put agv_charger CHARGER1 0 1
+			put agv_charger CHARGER2 0 5
+			put agv_control FLEET 3 3 node=9
+			put plc_supply SUPPLY 5 6 north
+			put plc_cpu OFFICE 6 6 north node=1
+			fit OFFICE plc_memory
+			put hmi_panel PANEL 7 6 north
+			program OFFICE
+			node AGV 9
+			key CALL_A "Bring some to A"
+			key CALL_B "Bring some to B"
+			keep list CALLS 6
+			keep num S1
+			keep num S2
+			keep num V1
+			keep num V2
+			keep num SERVED
+			num ACT1
+			num ACT2
+			keep num NO1
+			keep num NO2
+			keep num CMD1
+			keep num CMD2
+			keep num G1
+			keep num G2
+			keep num D1
+			keep num D2
+			bit R1
+			bit R2
+			bit NOTHING
+			WAITED on 700ms if !WAITED
+			CALLS add 1 if rise(CALL_A)
+			CALLS add 2 if rise(CALL_B)
+			R1 = valid(AGV) & AGV.N_DONE1 == NO1 & CMD1 == NO1 & WAITED
+			R2 = valid(AGV) & AGV.N_DONE2 == NO2 & CMD2 == NO2 & WAITED
+			ACT1 = 0
+			ACT1 = 1 if R1 & S1 == 0 & CALLS[1] > 0 & AGV.N_BATT1 >= {least}
+			V1 = CALLS[1] if ACT1 == 1
+			CALLS drop if ACT1 == 1
+			ACT1 = 2 if R1 & S1 == 1 & AGV.N_LOAD1 > 0
+			ACT1 = 4 if R1 & S1 == 1 & AGV.N_LOAD1 == 0
+			ACT1 = 3 if R1 & S1 == 2
+			ACT1 = 4 if R1 & S1 == 3
+			NOTHING set if ACT1 == 4 & S1 == 1
+			S1 = ACT1 mod 4 if ACT1 > 0
+			G1 = 1 if ACT1 == 1 | ACT1 == 3
+			G1 = V1 * 2 + 1 if ACT1 == 2
+			D1 = ACT1 mod 3 if ACT1 >= 1 & ACT1 <= 3
+			NO1 = AGV.N_DONE1 + 1 if ACT1 >= 1 & ACT1 <= 3
+			SERVED = SERVED + 1 if ACT1 == 3
+			ACT2 = 0
+			ACT2 = 1 if R2 & S2 == 0 & CALLS[1] > 0 & AGV.N_BATT2 >= {least}
+			V2 = CALLS[1] if ACT2 == 1
+			CALLS drop if ACT2 == 1
+			ACT2 = 2 if R2 & S2 == 1 & AGV.N_LOAD2 > 0
+			ACT2 = 4 if R2 & S2 == 1 & AGV.N_LOAD2 == 0
+			ACT2 = 3 if R2 & S2 == 2
+			ACT2 = 4 if R2 & S2 == 3
+			NOTHING set if ACT2 == 4 & S2 == 1
+			S2 = ACT2 mod 4 if ACT2 > 0
+			G2 = 2 if ACT2 == 1 | ACT2 == 3
+			G2 = V2 * 2 + 2 if ACT2 == 2
+			D2 = ACT2 mod 3 if ACT2 >= 1 & ACT2 <= 3
+			NO2 = AGV.N_DONE2 + 1 if ACT2 >= 1 & ACT2 <= 3
+			SERVED = SERVED + 1 if ACT2 == 3
+			NOTHING reset if rise(CALL_A) | rise(CALL_B)
+			SOON1 on 600ms if CMD1 != NO1
+			SOON2 on 600ms if CMD2 != NO2
+			CMD1 = NO1 if SOON1
+			CMD2 = NO2 if SOON2
+			AGV.N_GO1 = G1
+			AGV.N_GO2 = G2
+			AGV.N_DO1 = D1
+			AGV.N_DO2 = D2
+			AGV.N_MANY1 = {lot}
+			AGV.N_MANY2 = {lot}
+			AGV.N_CMD1 = CMD1
+			AGV.N_CMD2 = CMD2
+			show SERVED "Calls answered"
+			show AGV.N_BATT1 "Battery of the first"
+			show AGV.N_BATT2 "Battery of the second"
+			alarm EMPTY_DEPOT if NOTHING "Nothing lies in the depot"
+			alarm FLAT if AGV.N_FAULT1 == 3 | AGV.N_FAULT2 == 3 "A battery is empty"
+			done
+			cable data_cable OFFICE FLEET
+			put busbar BUS 3 6
+			put lighting_transformer SMALL 3 8
+			cable reinforced_cable BUS "L1-L2" CHARGER1
+			cable reinforced_cable BUS "L2-L3" CHARGER2
+			cable reinforced_cable BUS "L3-L1" SMALL "400 V"
+			cable insulated_cable SMALL "230 V" FLEET "supply L N"
+			cable insulated_cable SMALL "230 V" SUPPLY "supply L N"
+			trial
+			site POWER BP-224 0 10 units=2
+			put busbar BETWEEN 9 9
+			cable feeder_cable POWER:BUS BETWEEN
+			cable feeder_cable BETWEEN BUS
+			""",
+		"tests": [["Two calls, two vehicles", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 wait=230 DEPOT=iron_plate*{lot*3} OFFICE.CALL_A^ OFFICE.CALL_B^ wait=60 SHOP_A?iron_plate*{lot} SHOP_B?iron_plate*{lot} DEPOT?iron_plate*{lot} OFFICE.SERVED?2 OFFICE.CALL_B^ wait=60 SHOP_B?iron_plate*{lot*2} DEPOT?0 OFFICE.S1?0"],
+			["An empty depot", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 wait=230 OFFICE.CALL_A^ wait=30 OFFICE.NOTHING?1 SHOP_A?0 DEPOT=iron_plate*{lot} OFFICE.CALL_A^ wait=60 SHOP_A?iron_plate*{lot} OFFICE.NOTHING?0"],
+			["The current goes on the way", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 wait=230 DEPOT=iron_plate*{lot} OFFICE.CALL_B^ wait=9 POWER:BREAKER.on=0 wait=10 save POWER:BREAKER.on=1 wait=90 SHOP_B?iron_plate*{lot} DEPOT?0"]]},
+	"BP-244": {"name": "Rail freight terminal", "tier": 19, "family": "railway", "sort": "site", "with": ["rail_station", "freight_port", "electric_locomotive", "ore_wagon", "traction_substation", "catenary_mast", "plc_cpu"], "purpose": "Forty metres of electric railway with a platform at each end: the train leaves when it is worth it and goes back when it is empty.",
+		"use": ["Ore from the mine to the furnaces", "The first kilometre of a longer line"], "limits": "Put a locomotive and a wagon on the rails and set the train to run by itself: they are no part of the plan. For a longer line lay rails and masts between the platforms; the wire has to follow.",
+		"params": {"least": [50, 5, 200, "Pieces that are worth a trip"], "long": [60, 10, 900, "Seconds it waits at most"]},
+		"text": """
+			put rail_buffer - 0 4 west
+			fill rail 1 4 8 4
+			put rail TRACK 9 4
+			fill rail 10 4 39 4
+			put rail_buffer - 40 4 east
+			put crate ORE 8 7
+			put hopper - 8 6 north
+			put rail_station LOADING 8 5 north
+			put freight_port PORT1 9 5 node=10
+			put rail_station UNLOADING 32 5 north set=1
+			put freight_port PORT2 33 5 node=10
+			put hopper - 32 6 south
+			put crate STORE 32 7
+			put plc_supply SUPPLY1 11 7 north
+			put plc_cpu SENDER 12 7 north node=1
+			put hmi_panel - 13 7 north
+			program SENDER BP-145:OFFICE least={least} long={long}
+			put plc_supply SUPPLY2 26 7 north
+			put plc_cpu RECEIVER 27 7 north node=1
+			put hmi_panel - 28 7 north
+			program RECEIVER BP-146:OFFICE
+			cable data_cable SENDER PORT1
+			cable sensor_cable SUPPLY1 PORT1
+			cable data_cable RECEIVER PORT2
+			cable sensor_cable SUPPLY2 PORT2
+			fill heavy_foundation 18 1 19 1
+			put traction_substation SUB 18 1
+			put rail_feeder FEEDER 20 3 south
+			put catenary_mast M1 3 3 south
+			put catenary_mast M2 9 3 south
+			put catenary_mast M3 15 3 south
+			put catenary_mast M4 21 3 south
+			put catenary_mast M5 27 3 south
+			put catenary_mast M6 33 3 south
+			put catenary_mast M7 39 3 south
+			chain contact_wire M1 M2 M3 M4 M5 M6 M7
+			cable contact_wire FEEDER M4
+			cable railway_cable SUB "600 V out" FEEDER
+			put busbar BUS 19 7
+			put lighting_transformer SMALL1 14 9
+			put lighting_transformer SMALL2 24 9
+			cable reinforced_cable BUS "L1-L2" SUB "400 V in"
+			cable reinforced_cable BUS "L2-L3" SMALL1 "400 V"
+			cable reinforced_cable BUS "L3-L1" SMALL2 "400 V"
+			cable insulated_cable SMALL1 "230 V" SUPPLY1 "supply L N"
+			cable insulated_cable SMALL2 "230 V" SUPPLY2 "supply L N"
+			trial
+			site POWER BP-224 0 11 units=2
+			cable feeder_cable POWER:BUS BUS
+			""",
+		"tests": [["The ore gets to the other end", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 ORE=ore*120 wait=250 TRACK.train=electric_locomotive+ore_wagon wait=400 STORE?ore*120 ORE?0 LOADING?0 SENDER.SENT?>0"],
+			["Not worth a trip yet", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 ORE=ore*{least-1} wait=250 TRACK.train=electric_locomotive+ore_wagon wait={long/3} PORT1.TRAIN?1 STORE?0 ORE=ore*30 wait=300 STORE?>ore*{least-2}"]]},
 }

@@ -16,6 +16,7 @@ extends RefCounted
 ##   fit ARM electric_gripper            a tool, oil, a vehicle: put in when it is built
 ##   circuit PUMPS BP-033 low=2          a finished board of this circuit
 ##   make PRINTER BP-033 low=2           a board machine is set to the board of this circuit
+##   make LATHE BP-191 d=40              a machine tool is set to this job, a machine bench to this machine
 ##   order LINE 5 BP-033 low=2           five of them for a machine that works by the order
 ##   site POWER BP-224 0 12 boilers=2    another works of the book inside this one; its parts are called POWER:NAME
 ##   trial                               what follows stands only while the plan is tried: the power house, tank or
@@ -160,6 +161,14 @@ func _row(w: PackedStringArray) -> void:
 			var a: int = _named(w, 1)
 			var i: int = 3 if w[0] == "order" else 2
 			if a < 0:
+				return
+			if i == 2 and w.size() > i and PlanBook.has(w[i]):
+				var job: String = PlanBook.of(w[i])["sort"]
+				if Blueprints.step_for(pieces[a]["kind"]) != "" or not Blueprints.by_design(pieces[a]["kind"]) or job != ("machine" if pieces[a]["kind"] == "machine_bench" else "job"):
+					_bad("the %s does not make %s" % [BuildingDB.display_name(pieces[a]["kind"]).to_lower(), w[i]])
+					return
+				circuits[a] = [w[i], PlanBook.values(w[i], _given(w.slice(3)))]
+				pieces[a]["makes"] = [PlanBook.of(w[i])["name"], 1]
 				return
 			if w.size() <= i or not BlueprintBook.has(w[i]) or Blueprints.step_for(pieces[a]["kind"]) == "" or i == 3 and (w[2].to_int() < 1 or w[2].to_int() > Orders.MOST):
 				_bad("a board is asked for: make PRINTER BP-033, or: order LINE 5 BP-033")
