@@ -31,6 +31,7 @@ Defects of the game found while building and auditing 0.4.0, and the ones the au
 | D-025 | One large net made electronics slow | P2 | closed before 0.6.0 |
 | D-026 | A new board design was forgotten after the next save | P1 | closed before 0.6.0 |
 | D-027 | Some transistor circuits got impossible volts | P1 | closed before 0.6.0 |
+| D-028 | A latch of two gates never came to rest after switching on | P2 | closed before 0.6.0 |
 
 ## D-001 Drain valve hardly drains
 - **Reproduce:** full industrial tank, pipe, drain valve, open it.
@@ -191,6 +192,13 @@ Defects of the game found while building and auditing 0.4.0, and the ones the au
 - **Cause:** two things in `core/src/analog.c`. A supply with a current limit was taken to be at its limit in the very first guess, when every node still stands at 0 V, and the guess ran off to 90 million volts. And the allowance for nodes that hang on almost nothing grew with the size of the guess until the wrong answer was within it.
 - **Changed:** the first guess is made without the limit, early strides are bounded, a node that is less certain than 0.01 V counts as unanswered, and when the direct search fails a second one begins with every node tied to its reference and loosens the ties step by step.
 - **Retest:** `test_analog :: test_gate_of_mosfets`, 120 combinations, 0 wrong. All native tests pass in Debug and Release. Side by side with the old library 200 components on one net take 10 ms instead of 53 ms; other figures are within the scatter of the measurement.
+
+## D-028 A latch of two gates never came to rest after switching on
+- **Found by:** the rule check of drawings of 0.7.0: two NAND gates that hold each other, switched on without a set or a reset.
+- **Expected:** one of the two sides wins, as with real chips. **Actual:** both gates stayed "neither high nor low", or changed places for ever and used up the time a board has.
+- **Cause:** inputs were unknown in the first moment and kept each other unknown; and all gates answered at exactly the same time.
+- **Changed:** `core/src/board.c`: an input that is unclear at the moment its chip gets current counts as low once; after twelve answers within one moment gates answer one after the other. A floating input still shows as neither.
+- **Retest:** `test_board :: test_latch_at_power_on`, all native tests in Debug and Release, `test_era4_circuits`, `test_era4_logic`, `test_era4_world`.
 
 ## Faults of test scripts, corrected
 Hammer put into a crate before use; a fuel that was also an ingredient burnt; the sand of the foundry made from its own waste without end; a click too many that fed the next run; dictionaries compared by their order; a hose expected to lift water to a pump. In each case the game was right and the script was changed, never a limit of the game. The benchmark of the electrical works read its lamps right after sixty steps of the current without the shafts, when the alternators had run empty, and reported 0 W; in play they had 50 W the whole time (2026-12-25). Phase E of Era 1.5 gave a small motor one log to show that it is too weak for the saw. Since 0.5.0 a motor that already turns cuts that one log by its swing, and stalls at the second; the script now gives five (2026-12-25). Phase A of Era III asked for 200 pieces in a crate after a larger one was put over it; making the larger one had taken nine out of it. The script now compares before and after (2026-12-25).
