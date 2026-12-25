@@ -82,7 +82,7 @@ func listed() -> Array:
 		var ways: Array = RecipeDB.making(id)
 		match filter:
 			1:
-				return ways.any(func(r: String) -> bool: return Crafting.check(s, r, panel.at_bench)["ok"])
+				return ways.any(func(r: String) -> bool: return Crafting.check(s, r, panel.benches)["ok"])
 			2:
 				return ways.is_empty() or ways.any(func(r: String) -> bool: return Quests.unlocked_recipe(s, r))
 		return true)
@@ -193,7 +193,7 @@ static func needs(s: GameSession, id: String) -> Control:
 
 ## Craft 1, 5 or as many as possible; when it cannot be made the reason stands there instead.
 static func craft_buttons(p: InventoryPanel, id: String) -> Control:
-	var c: Dictionary = Crafting.check(p.session, id, p.at_bench)
+	var c: Dictionary = Crafting.check(p.session, id, p.benches)
 	if not c["ok"]:
 		var l: Label = UiKit.label(c["reason"], 12, UiKit.WARN)
 		l.autowrap_mode = TextServer.AUTOWRAP_WORD

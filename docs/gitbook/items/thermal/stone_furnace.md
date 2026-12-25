@@ -37,6 +37,7 @@ Refines copper and iron ore. Needs fuel and one crucible built in. Slag is left 
 - 2 [Tin ore](../resources/tin_ore.md) → 1 [Tin ingot](../materials/tin_ingot.md), 1 [Slag](../materials/slag.md) (40 kJ of fire, 3.6 runs a minute in a hot fire)
 - 3 [Refined copper](../materials/refined_copper.md), 1 [Tin ingot](../materials/tin_ingot.md) → 4 [Bronze ingot](../materials/bronze_ingot.md) (60 kJ of fire, 2.4 runs a minute in a hot fire)
 - 3 [Silica sand](../resources/silica_sand.md), 1 [Ash](../materials/ash.md), 1 [Crushed limestone](../materials/crushed_limestone.md) → 3 [Glass pane](../materials/glass_pane.md) (70 kJ of fire, 2.1 runs a minute in a hot fire)
+- 2 [Quartz powder](../materials/quartz_powder.md), 1 [Ash](../materials/ash.md) → 2 [Clear glass](../materials/electronic_glass.md) (60 kJ of fire, 2.4 runs a minute in a hot fire)
 
 ### What its panel says, and what to do
 

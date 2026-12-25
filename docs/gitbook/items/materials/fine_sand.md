@@ -18,10 +18,10 @@ Sifted sand for mortar.
 
 ## Main uses
 
-- Goes into: [Mortar](../materials/mortar.md)
+- Goes into: [Mortar](../materials/mortar.md), [Insulating oil](../materials/insulating_oil.md), [Cartridge fuse 5 A](../electrical/cartridge_fuse.md), [Polished wafer](../materials/polished_wafer.md)
 
 ## Related
 
-[Sand](../resources/sand.md), [Mortar](../materials/mortar.md)
+[Sand](../resources/sand.md), [Mortar](../materials/mortar.md), [Insulating oil](../materials/insulating_oil.md), [Cartridge fuse 5 A](../electrical/cartridge_fuse.md), [Polished wafer](../materials/polished_wafer.md)
 
 [All materials and parts](README.md)

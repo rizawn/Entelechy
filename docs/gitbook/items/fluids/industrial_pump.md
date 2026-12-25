@@ -39,10 +39,10 @@ Three litres a turn, up to 25 m high, from the back to the front.
 
 ## Main uses
 
-- Goes into: [Steam pump](../fluids/steam_pump.md), [Industrial concrete mixer](../manufacturing/concrete_mixer_2.md)
+- Goes into: [Steam pump](../fluids/steam_pump.md), [Industrial concrete mixer](../manufacturing/concrete_mixer_2.md), [Industrial electric pump](../electrical/electric_industrial_pump.md), [High-capacity pump](../electrical/high_capacity_pump.md)
 
 ## Related
 
-[Cylinder casting](../materials/cylinder_casting.md), [Industrial piston](../materials/industrial_piston.md), [Connecting rod](../materials/connecting_rod.md), [Industrial seal](../materials/industrial_seal.md), [Industrial bearing](../materials/industrial_bearing.md), [Steam pump](../fluids/steam_pump.md), [Industrial concrete mixer](../manufacturing/concrete_mixer_2.md)
+[Cylinder casting](../materials/cylinder_casting.md), [Industrial piston](../materials/industrial_piston.md), [Connecting rod](../materials/connecting_rod.md), [Industrial seal](../materials/industrial_seal.md), [Industrial bearing](../materials/industrial_bearing.md), [Steam pump](../fluids/steam_pump.md), [Industrial concrete mixer](../manufacturing/concrete_mixer_2.md), [Industrial electric pump](../electrical/electric_industrial_pump.md), [High-capacity pump](../electrical/high_capacity_pump.md)
 
 [All fluids](README.md)

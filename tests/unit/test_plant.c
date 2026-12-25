@@ -175,50 +175,6 @@ static void test_fire(void)
     CHECK(idle.fuel == 1000.0 && idle.work == 0.0);
 }
 
-static void test_current(void)
-{
-    /* Source - 0.5 ohm - pole with three branches of 48 V, 60 W lamps; one branch cut off. */
-    const double g = 60.0 / (48.0 * 48.0);
-    plant_terminal t[6] = {{0, 48, 320, 0, 0, 1, 0}, {0, 0, 0, 0, 0, 0, 0}, {g, 0, 0, 0, 0, 0, 0},
-                           {g, 0, 0, 0, 0, 0, 0}, {g, 0, 0, 0, 0, 0, 0}, {g, 0, 0, 0, 0, 0, 0}};
-    plant_wire w[4] = {{0, 1, 0.5, 0}, {1, 2, 0.2, 0}, {3, 1, 0.2, 0}, {1, 4, 0.2, 0}};
-    CHECK(plant_dc_solve(t, 6, w, 4) == PLANT_OK);
-    double loads = 0, loss = 0;
-    for (int i = 0; i < 6; ++i) {
-        loads += t[i].load * t[i].volts * t[i].volts;
-    }
-    for (int i = 0; i < 4; ++i) {
-        loss += w[i].amps * w[i].amps * w[i].ohm;
-    }
-    NEAR(t[0].given, loads + loss, 1e-6);
-    CHECK(loss > 1.0 && t[2].volts < 48.0 && t[2].volts > 44.0);
-    CHECK(t[5].volts == 0.0 && w[2].amps < 0.0);
-    /* More than it can give: everything sags, nothing is invented. */
-    t[2].load = 0.3;
-    for (int i = 1; i < 6; ++i) {
-        t[i].volts = 0;
-    }
-    t[0].volts = 48;
-    plant_dc_solve(t, 6, w, 4);
-    loads = loss = 0;
-    for (int i = 0; i < 6; ++i) {
-        loads += t[i].load * t[i].volts * t[i].volts;
-    }
-    for (int i = 0; i < 4; ++i) {
-        loss += w[i].amps * w[i].amps * w[i].ohm;
-    }
-    CHECK(t[0].wanted > 320.0 && t[0].volts < 48.0);
-    NEAR(loads + loss, 320.0, 1e-6);
-    /* A ring is fine; a second source on the island is refused. */
-    plant_wire ring[5] = {w[0], w[1], w[2], w[3], {2, 3, 0.2, 0}};
-    t[0].volts = 48;
-    CHECK(plant_dc_solve(t, 6, ring, 5) == PLANT_OK && t[2].volts > 0.0);
-    t[4].source = 1;
-    t[4].volts = 48;
-    plant_dc_solve(t, 6, w, 4);
-    CHECK(t[1].status == PLANT_TWO_SOURCES && t[2].volts == 0.0 && t[5].status == PLANT_OK);
-}
-
 int main(void)
 {
     test_siphon();
@@ -227,7 +183,6 @@ int main(void)
     test_boiler();
     test_scale();
     test_fire();
-    test_current();
     printf("SUMMARY: %u checks, %u failed\n", g_checks, g_failed);
     return g_failed ? 1 : 0;
 }

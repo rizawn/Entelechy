@@ -19,10 +19,10 @@ Turned round and straight.
 
 ## Main uses
 
-- Goes into: [Copper axe](../tools/copper_axe.md), [Copper pickaxe](../tools/copper_pickaxe.md), [Conveyor](../logistics/conveyor.md), [Conveyor corner](../logistics/conveyor_corner.md), [Bucket](../tools/empty_bucket.md), [Tree tap](../fluids/tree_tap.md), [Wire stripper](../tools/bench_stripper.md), [Coil winder](../tools/bench_winder.md), [Insulation jig](../tools/bench_insulation_jig.md), [Water intake](../fluids/water_intake.md), [Pegs](../materials/peg.md), [Shaft](../power/shaft.md), [Mallet](../tools/mallet.md), [Iron shovel](../tools/iron_shovel.md) and 7 more
+- Goes into: [Copper axe](../tools/copper_axe.md), [Copper pickaxe](../tools/copper_pickaxe.md), [Conveyor](../logistics/conveyor.md), [Conveyor corner](../logistics/conveyor_corner.md), [Bucket](../tools/empty_bucket.md), [Tree tap](../fluids/tree_tap.md), [Wire stripper](../tools/bench_stripper.md), [Coil winder](../tools/bench_winder.md), [Insulation jig](../tools/bench_insulation_jig.md), [Water intake](../fluids/water_intake.md), [Pegs](../materials/peg.md), [Shaft](../power/shaft.md), [Mallet](../tools/mallet.md), [Iron shovel](../tools/iron_shovel.md) and 12 more
 
 ## Related
 
-[Timber](../materials/timber.md), [Copper axe](../tools/copper_axe.md), [Copper pickaxe](../tools/copper_pickaxe.md), [Conveyor](../logistics/conveyor.md), [Conveyor corner](../logistics/conveyor_corner.md), [Bucket](../tools/empty_bucket.md), [Tree tap](../fluids/tree_tap.md), [Wire stripper](../tools/bench_stripper.md), [Coil winder](../tools/bench_winder.md), [Insulation jig](../tools/bench_insulation_jig.md) and 12 more
+[Timber](../materials/timber.md), [Copper axe](../tools/copper_axe.md), [Copper pickaxe](../tools/copper_pickaxe.md), [Conveyor](../logistics/conveyor.md), [Conveyor corner](../logistics/conveyor_corner.md), [Bucket](../tools/empty_bucket.md), [Tree tap](../fluids/tree_tap.md), [Wire stripper](../tools/bench_stripper.md), [Coil winder](../tools/bench_winder.md), [Insulation jig](../tools/bench_insulation_jig.md) and 17 more
 
 [All materials and parts](README.md)

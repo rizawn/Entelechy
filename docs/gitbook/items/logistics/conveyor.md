@@ -27,7 +27,7 @@ Carries items ahead while a shaft from the side turns it. Conveyors in a row sha
 | Output ports | goods at the front |
 | Energy | passes the shaft on, friction 1.5 N·m |
 | Buffer | none |
-| Replaced in place by | [Industrial conveyor](../logistics/fast_conveyor.md) |
+| Replaced in place by | [Industrial conveyor](../logistics/fast_conveyor.md), [Electric conveyor](../electrical/electric_conveyor.md) |
 | Automation | part of a line |
 
 ### What its panel says, and what to do

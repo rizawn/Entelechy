@@ -18,10 +18,10 @@ Union for pipes and valves.
 
 ## Main uses
 
-- Goes into: [Governor](../materials/governor.md)
+- Goes into: [Governor](../materials/governor.md), [Electric pump](../electrical/electric_pump.md)
 
 ## Related
 
-[Bronze ingot](../materials/bronze_ingot.md), [Foundry sand](../materials/foundry_sand.md), [Governor](../materials/governor.md)
+[Bronze ingot](../materials/bronze_ingot.md), [Foundry sand](../materials/foundry_sand.md), [Governor](../materials/governor.md), [Electric pump](../electrical/electric_pump.md)
 
 [All materials and parts](README.md)

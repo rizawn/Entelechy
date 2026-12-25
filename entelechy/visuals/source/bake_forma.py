@@ -30,11 +30,14 @@ MATS = {
     "firebrick": "(0.80,0.68,0.48), metallic=0, roughness=0.95", "tin_ore": "(0.16,0.14,0.15), metallic=0.2, roughness=0.6",
     "silica": "(0.88,0.86,0.80), metallic=0, roughness=0.9", "soil": "(0.24,0.17,0.11), metallic=0, roughness=1",
     "glass": "(0.70,0.85,0.88), metallic=0, roughness=0.08", "paint_slate": "(0.30,0.37,0.44), metallic=0.1, roughness=0.6",
-    "paint_red": "(0.55,0.14,0.09), metallic=0.1, roughness=0.6", "sheet": "(0.55,0.58,0.60), metallic=0.8, roughness=0.5",
+    "glow_green": "(0.35,1.0,0.45), metallic=0, roughness=1", "glow_yellow": "(1.0,0.78,0.20), metallic=0, roughness=1",
+    "glow_red": "(1.0,0.20,0.12), metallic=0, roughness=1", "paint_red": "(0.55,0.14,0.09), metallic=0.1, roughness=0.6", "sheet": "(0.55,0.58,0.60), metallic=0.8, roughness=0.5",
 }
 src, out, only = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]).resolve(), sys.argv[3:]
 blocks, models, cur, short = {}, {}, None, {}
-text = re.sub(r"(?m)^%include (\S+)$", lambda m: (src.parent / m[1]).read_text(encoding="utf8"), src.read_text(encoding="utf8"))
+text = src.read_text(encoding="utf8")
+while re.search(r"(?m)^%include ", text):
+    text = re.sub(r"(?m)^%include (\S+)$", lambda m: (src.parent / m[1]).read_text(encoding="utf8"), text)
 for line in text.splitlines():
     if line.startswith("== "):
         cur = models.setdefault(line[3:].strip(), [])
@@ -76,14 +79,18 @@ def repeat(line):
         parts = [re.sub(r"\((\d+)%(\d+)\)", lambda m: str(int(m[1]) % int(m[2])), re.sub(r"\bi\b", str(k), line[a + 1:end.start()]))
                  for k in range(int(end[1]))]
         parts = [re.sub(r"int\((\d+)/(\d+)\)", lambda m: str(int(m[1]) // int(m[2])), p) for p in parts]
+        parts = [re.sub(r"\((\d+)%(\d+)\)", lambda m: str(int(m[1]) % int(m[2])), p) for p in parts]
         line = line[:a] + parts[0] + "".join(f" | add({p})" for p in parts[1:]) + line[end.end():]
     return line
 
 
+def flat(lines):
+    """Puts every %block in its place, blocks inside blocks as well."""
+    return [x for l in lines for x in (flat(blocks[l[1:].strip()]) if l.startswith("%") else [l])]
+
+
 def code(name):
-    lines = ['units("m")', "AX = 0.5"]
-    for l in models[name]:
-        lines += blocks[l[1:].strip()] if l.startswith("%") else [l]
+    lines = ['units("m")', "AX = 0.5"] + flat(models[name])
     return "\n".join(re.sub(r"!(\w+) (\w+)$", lambda m: '| smooth(35) | mat("ent_%s", color=%s) | group("%s/%s")' % (
         m[1], MATS[m[1]], name.capitalize(), m[2]), repeat(expand(l))) for l in lines)
 

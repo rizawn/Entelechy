@@ -204,6 +204,18 @@ func test_schema_violations_with_a_valid_checksum() -> void:
 		SaveManager.delete_all(PATH)
 
 
+func test_a_world_that_counted_everything_opens_again() -> void:
+	var s: GameSession = GameSession.create_new(5, GameSession.MODE_SURVIVAL)
+	for id: String in ItemDB.ITEMS: # what a long game leaves behind, and boards of one's own beside it
+		for how: String in ["made:", "crafted:", "placed:", "gathered:"]:
+			s.count_stat(how + id, 3)
+	check(s.stats.size() > 1000, "%d counters" % s.stats.size())
+	var r: Dictionary = GameSession.from_payload(JSON.parse_string(JSON.stringify(s.to_payload())))
+	eq(r["error"], "", "it opens")
+	if r["session"] != null:
+		eq(r["session"].stats.size(), s.stats.size(), "with all of them")
+
+
 func test_non_finite_numbers_are_refused_by_the_validator() -> void:
 	for field: String in ["yaw", "play_seconds"]:
 		var p: Dictionary = JSON.parse_string(JSON.stringify(_payload()))

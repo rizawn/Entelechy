@@ -26,7 +26,7 @@ A drum of iron balls. Grinds limestone and clay into raw mix, and clinker into c
 | Output ports | goods at the front |
 | Energy | shaft: every recipe below says its torque; friction 1.2 N·m on top |
 | Buffer | 20 pieces of each material from belts and arms |
-| Replaced in place by | none |
+| Replaced in place by | [Electric ball mill](../manufacturing/electric_grinder.md) |
 | Automation | belts dock to it by themselves, arms reach it |
 
 ### Recipes
@@ -35,6 +35,12 @@ A drum of iron balls. Grinds limestone and clay into raw mix, and clinker into c
 - 2 [Clinker](../materials/clinker.md) → 2 [Cement powder](../materials/cement.md) (22.0 N·m, 7.5 runs a minute at 60 rpm)
 - 1 [Clinker](../materials/clinker.md), 2 [Slag](../materials/slag.md) → 2 [Cement powder](../materials/cement.md) (22.0 N·m, 5.0 runs a minute at 60 rpm)
 - 1 [Crushed limestone](../materials/crushed_limestone.md) → 1 [Limestone powder](../materials/limestone_powder.md) (16.0 N·m, 15.0 runs a minute at 60 rpm)
+- 2 [Washed quartz](../materials/washed_quartz.md) → 2 [Quartz powder](../materials/quartz_powder.md) (14.0 N·m, 15.0 runs a minute at 60 rpm)
+- 2 [Ash](../materials/ash.md), 1 [Limestone powder](../materials/limestone_powder.md) → 2 [Donor material](../materials/donor_material.md) (8.0 N·m, 15.0 runs a minute at 60 rpm)
+- 2 [Clay](../resources/clay.md), 1 [Ash](../materials/ash.md) → 2 [Acceptor material](../materials/acceptor_material.md) (8.0 N·m, 15.0 runs a minute at 60 rpm)
+- 2 [Coal tar](../materials/coal_tar.md), 1 [Insulating varnish](../materials/varnish.md), 2 [Limestone powder](../materials/limestone_powder.md) → 8 [Moulding resin](../materials/moulding_resin.md) (8.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Charcoal](../materials/charcoal.md), 1 [Insulating varnish](../materials/varnish.md) → 6 [Resistor paste](../materials/resistor_paste.md) (6.0 N·m, 15.0 runs a minute at 60 rpm)
+- 2 [Clay](../resources/clay.md), 1 [Quartz powder](../materials/quartz_powder.md) → 4 [Ceramic powder](../materials/ceramic_powder.md) (12.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 
@@ -49,10 +55,10 @@ A drum of iron balls. Grinds limestone and clay into raw mix, and clinker into c
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric ball mill](../manufacturing/electric_grinder.md)
 
 ## Related
 
-[Machine frame](../materials/frame.md), [Iron plate](../materials/iron_plate.md), [Iron gear](../materials/iron_gear.md), [Bearing](../materials/bearing.md), [Fastener pack](../materials/iron_fastener_pack.md)
+[Machine frame](../materials/frame.md), [Iron plate](../materials/iron_plate.md), [Iron gear](../materials/iron_gear.md), [Bearing](../materials/bearing.md), [Fastener pack](../materials/iron_fastener_pack.md), [Electric ball mill](../manufacturing/electric_grinder.md)
 
 [All manufacturing](README.md)

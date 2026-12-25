@@ -66,6 +66,7 @@ const SCHEMA: Dictionary = {
 	"volume_interface": ["audio", 0.0, 1.0],
 	"show_fps": ["ui", null, null],
 	"show_goals": ["ui", null, null],
+	"electrical_help": ["ui", null, null],
 	"ui_scale": ["ui", UI_SCALE_MIN, UI_SCALE_MAX],
 }
 ## Window sizes for windowed mode; the first entry keeps whatever size the window has.
@@ -104,6 +105,8 @@ static var volume_effects: float = 1.0
 static var volume_interface: float = 0.5
 static var show_fps: bool = false
 static var show_goals: bool = true
+## Advice on cables and short readings; off: every figure of the circuit and no advice. The current is the same.
+static var electrical_help: bool = true
 static var ui_scale: float = 1.0
 
 static var _defaults: Dictionary = {}

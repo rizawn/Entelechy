@@ -19,10 +19,10 @@ Copper and tin. Slides on steel without seizing.
 
 ## Main uses
 
-- Goes into: [Valve body](../materials/valve_body.md), [Bronze bushing](../materials/bronze_bushing.md), [Bronze fitting](../materials/bronze_fitting.md)
+- Goes into: [Valve body](../materials/valve_body.md), [Bronze bushing](../materials/bronze_bushing.md), [Bronze fitting](../materials/bronze_fitting.md), [Alarm bell](../electrical/alarm_bell.md)
 
 ## Related
 
-[Refined copper](../materials/refined_copper.md), [Tin ingot](../materials/tin_ingot.md), [Valve body](../materials/valve_body.md), [Bronze bushing](../materials/bronze_bushing.md), [Bronze fitting](../materials/bronze_fitting.md)
+[Refined copper](../materials/refined_copper.md), [Tin ingot](../materials/tin_ingot.md), [Valve body](../materials/valve_body.md), [Bronze bushing](../materials/bronze_bushing.md), [Bronze fitting](../materials/bronze_fitting.md), [Alarm bell](../electrical/alarm_bell.md)
 
 [All materials and parts](README.md)

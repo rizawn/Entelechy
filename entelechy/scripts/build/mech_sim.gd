@@ -9,6 +9,7 @@ extends Node
 
 signal produced(cell: Vector2i, item: String, amount: int)
 signal told(text: String, level: int)
+signal switched(cell: Vector2i) # a coil has moved its contacts
 
 const TICK: float = 1.0 / 60.0
 const MAX_TICKS_PER_FRAME: int = 5
@@ -52,6 +53,7 @@ func setup(game_session: GameSession, builder: BuildManager) -> void:
 	build = builder
 	logistics = Logistics.new(session)
 	plant = PlantSim.new(self)
+	build.under_car = plant.trains.stands_on
 	logistics.arms = Arms.new(logistics, plant)
 	build.buildings_changed.connect(mark_dirty)
 	mark_dirty()
@@ -83,6 +85,7 @@ func _exit_tree() -> void:
 		logistics.arms = null
 	if plant != null:
 		plant.current = null
+		plant.trains = null
 		plant.heat = null
 
 
@@ -131,12 +134,14 @@ func _tick() -> void:
 	_process_machines()
 	for cell: Vector2i in _plant_driven:
 		var s: int = (net.node_of[cell] as Vector2i).x * OUT
-		plant.drawn[cell] = float(plant.drawn.get(cell, 0.0)) + absf(_out[s + 4] * _out[s]) * TICK
+		plant.drawn[cell] = float(plant.drawn.get(cell, 0.0)) + maxf(_out[s + 4] * _out[s], 0.0) * TICK
 	for cell: Vector2i in plant.loads: # what a dynamo's shaft really received
 		if BuildingDB.like(session.buildings[cell]["kind"]) == "small_dynamo":
 			plant.drawn[cell] = float(plant.drawn.get(cell, 0.0)) + absf(float(plant.loads[cell]) * _out[(net.node_of[cell] as Vector2i).x * OUT]) * TICK
 	if ticks_run % PlantSim.TICKS == 3:
 		plant.step()
+	else:
+		plant.boards.tick()
 	if ticks_run % Logistics.TICKS == 0:
 		logistics.step(func(cell: Vector2i) -> float: return absf(rpm_of(cell)))
 		_sample_history()
@@ -156,7 +161,7 @@ func _rebuild() -> void:
 	net_count = _meta[1] if _core_ok else 0
 	_out = PackedFloat64Array()
 	_out.resize(net.cell_of_node.size() * OUT)
-	_inputs.resize(net.cell_of_node.size() * 2)
+	_inputs.resize(net.cell_of_node.size() * 3)
 	_flow.clear()
 	_drivers.clear()
 	_plant_driven.clear()
@@ -174,9 +179,9 @@ func _rebuild() -> void:
 		var cell: Vector2i = net.cell_of_node[i]
 		if int(net.nodes[i * 6 + 3]) != BuildingDB.SOURCE_NONE and _core_ok:
 			(_drivers.get_or_add(_meta[2 + 2 * i], []) as Array).append(i)
-			if int(net.nodes[i * 6 + 3]) >= BuildingDB.SOURCE_STEAM_CRANK:
+			if int(net.nodes[i * 6 + 3]) >= BuildingDB.SOURCE_STEAM_CRANK and int(net.nodes[i * 6 + 3]) != EraThree.RIVER:
 				_plant_driven.append(cell)
-		if session.buildings[cell]["kind"] == "waterwheel":
+		if BuildingDB.like(session.buildings[cell]["kind"]) == "waterwheel":
 			_flow[cell] = wheel_flow(build.chunks.gen, cell, int(session.buildings[cell]["rot"]))
 	for cell: Vector2i in _driven.keys():
 		if not session.buildings.has(cell):
@@ -212,13 +217,19 @@ func _gather_inputs() -> void:
 	_inputs.fill(0.0)
 	for cell: Vector2i in _driven:
 		if net.node_of.has(cell):
-			_inputs[(net.node_of[cell] as Vector2i).x * 2] = 1.0
+			_inputs[(net.node_of[cell] as Vector2i).x * 3] = 1.0
 	for cell: Vector2i in _plant_driven:
-		_inputs[(net.node_of[cell] as Vector2i).x * 2] = plant.input_of(cell)
+		var at: int = (net.node_of[cell] as Vector2i).x * 3
+		if int(BuildingDB.INFO[session.buildings[cell]["kind"]]["source"]) == EraThree.LINE:
+			var line: Vector2 = plant.current.line_of(cell)
+			_inputs[at] = line.x
+			_inputs[at + 2] = line.y
+		else:
+			_inputs[at] = plant.input_of(cell)
 	for cell: Vector2i in _flow:
-		_inputs[(net.node_of[cell] as Vector2i).x * 2] = _flow[cell]
+		_inputs[(net.node_of[cell] as Vector2i).x * 3] = _flow[cell]
 	for cell: Vector2i in _loaded:
-		_inputs[(net.node_of[cell] as Vector2i).y * 2 + 1] = load_of(cell)
+		_inputs[(net.node_of[cell] as Vector2i).y * 3 + 1] = load_of(cell)
 
 
 ## Resisting torque a machine asks for right now, N*m.
@@ -279,15 +290,22 @@ func speed_of_steam(cell: Vector2i) -> float:
 func finished(cell: Vector2i, runs: int) -> void:
 	var kind: String = session.buildings[cell]["kind"]
 	var out: Dictionary = Processing.recipe_of(session.crushers[cell])["out"]
-	var by: Array = source_kinds(cell).map(func(k: String) -> String: return BuildingDB.like(k))
+	var by: Array = source_kinds(cell).map(func(k: String) -> String: return "small_motor" if int(BuildingDB.INFO[k]["source"]) == EraThree.LINE else BuildingDB.like(k))
 	session.count_stat("worked:" + kind, runs)
-	if kind in ["industrial_drill", "quarry_machine"]:
+	if kind in ["industrial_drill", "quarry_machine", "electric_drill"]:
 		session.count_stat("worked:big_drill", runs)
+	if EraThree.ELECTRIFIED.has(kind):
+		session.count_stat("worked:electric", runs)
+	elif kind in ["resistance_furnace", "electric_arc_furnace"]:
+		session.count_stat("worked:electric_furnace", runs)
 	stats.finished(cell, runs)
+	if session.crushers[cell].has("left"):
+		Orders.finished(session, session.crushers[cell], runs)
 	for id: String in out:
 		var made: int = runs * int(out[id])
 		session.count_stat("made:" + id, made)
-		if kind in ["assembler", "steam_assembler", "industrial_assembler"]:
+		Designs.counted(session, id, made)
+		if kind in ["assembler", "steam_assembler", "industrial_assembler", "electric_assembler"]:
 			session.count_stat("assembled:" + id, made)
 		for how: Array in [["waterwheel", "made_by_water"], ["steam_crank", "made_by_steam"], ["steam_engine", "made_by_steam"], ["small_motor", "made_by_current"]]:
 			if by.has(how[0]):
@@ -427,7 +445,7 @@ func readings(cell: Vector2i) -> Dictionary:
 	}
 	var best: float = -1.0
 	for s: int in (_drivers.get(r["network"], []) if _core_ok else []):
-		var curve: PackedFloat64Array = SimBridge.source_curve(int(net.nodes[s * 6 + 3]), _inputs[s * 2])
+		var curve: PackedFloat64Array = _curve(s)
 		var power: float = absf(_out[s * OUT + 4] * _out[s * OUT])
 		var all: Dictionary = r["source"]
 		var rank: float = INF if net.cell_of_node[s] == cell else curve[2]
@@ -435,11 +453,20 @@ func readings(cell: Vector2i) -> Dictionary:
 			best = rank
 			r["source"] = {"kind": session.buildings[net.cell_of_node[s]]["kind"], "torque": absf(_out[s * OUT + 4]),
 				"demand": _out[s * OUT + 3], "own": power, "stall": curve[0], "peak": all.get("peak", 0.0), "power": all.get("power", 0.0),
-				"input": _inputs[s * 2], "count": all.get("count", 0)}
+				"input": _inputs[s * 3], "count": all.get("count", 0)}
 		r["source"]["peak"] += curve[2]
 		r["source"]["power"] += power
 		r["source"]["count"] += 1
 	return r
+
+
+## Greatest torque, speed without load and greatest power of the source at a node now.
+func _curve(s: int) -> PackedFloat64Array:
+	if int(net.nodes[s * 6 + 3]) != EraThree.LINE:
+		return SimBridge.source_curve(int(net.nodes[s * 6 + 3]), _inputs[s * 3])
+	var most: float = absf(_inputs[s * 3])
+	var free: float = most / maxf(_inputs[s * 3 + 2], 1.0e-9) if most > 0.0 else 0.0
+	return PackedFloat64Array([most, free, most * free * 0.25])
 
 
 ## One line saying what a machine is doing and, when it is not working, exactly why.

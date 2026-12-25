@@ -19,10 +19,10 @@ Cast shell that keeps oil in and hands out.
 
 ## Main uses
 
-- Goes into: [Industrial stator](../materials/industrial_stator.md), [Steam turbine](../power/steam_turbine.md), [Heavy reduction gears](../power/steel_gears.md), [Industrial gearbox](../power/industrial_gearbox.md), [Industrial assembler](../manufacturing/industrial_assembler.md), [Industrial drill](../mining/industrial_drill.md)
+- Goes into: [Industrial stator](../materials/industrial_stator.md), [Steam turbine](../power/steam_turbine.md), [Heavy reduction gears](../power/steel_gears.md), [Industrial gearbox](../power/industrial_gearbox.md), [Industrial assembler](../manufacturing/industrial_assembler.md), [Industrial drill](../mining/industrial_drill.md), [Direct current generator](../electrical/dc_generator.md), [Single-phase alternator](../electrical/alternator.md), [Three-phase motor](../electrical/three_phase_motor.md), [Great three-phase motor](../electrical/great_motor.md)
 
 ## Related
 
-[Steel sheet](../materials/steel_sheet.md), [Cast iron](../materials/cast_iron.md), [Foundry sand](../materials/foundry_sand.md), [Industrial stator](../materials/industrial_stator.md), [Steam turbine](../power/steam_turbine.md), [Heavy reduction gears](../power/steel_gears.md), [Industrial gearbox](../power/industrial_gearbox.md), [Industrial assembler](../manufacturing/industrial_assembler.md), [Industrial drill](../mining/industrial_drill.md)
+[Steel sheet](../materials/steel_sheet.md), [Cast iron](../materials/cast_iron.md), [Foundry sand](../materials/foundry_sand.md), [Industrial stator](../materials/industrial_stator.md), [Steam turbine](../power/steam_turbine.md), [Heavy reduction gears](../power/steel_gears.md), [Industrial gearbox](../power/industrial_gearbox.md), [Industrial assembler](../manufacturing/industrial_assembler.md), [Industrial drill](../mining/industrial_drill.md), [Direct current generator](../electrical/dc_generator.md) and 3 more
 
 [All materials and parts](README.md)

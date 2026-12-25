@@ -26,7 +26,7 @@ An arm that takes one item two cells ahead and puts it beside or behind itself. 
 | Output ports | as input, both ways |
 | Energy | steam, 250 W while it works |
 | Buffer | 2 kJ of steam |
-| Replaced in place by | [Bulk inserter](../logistics/bulk_inserter.md) |
+| Replaced in place by | [Bulk inserter](../logistics/bulk_inserter.md), [Electric inserter](../electrical/electric_inserter.md) |
 | Automation | part of a line |
 
 ### What its panel says, and what to do
@@ -35,10 +35,10 @@ An arm that takes one item two cells ahead and puts it beside or behind itself. 
 
 ## Main uses
 
-- Goes into: [Bulk inserter](../logistics/bulk_inserter.md)
+- Goes into: [Bulk inserter](../logistics/bulk_inserter.md), [Electric inserter](../electrical/electric_inserter.md)
 
 ## Related
 
-[Machine frame](../materials/frame.md), [Iron gear](../materials/iron_gear.md), [Cylinder](../materials/metal_cylinder.md), [Piston](../materials/piston_assembly.md), [Steam valve](../thermal/steam_valve.md), [Iron rod](../materials/iron_rod.md), [Coupling](../materials/coupling.md), [Bulk inserter](../logistics/bulk_inserter.md)
+[Machine frame](../materials/frame.md), [Iron gear](../materials/iron_gear.md), [Cylinder](../materials/metal_cylinder.md), [Piston](../materials/piston_assembly.md), [Steam valve](../thermal/steam_valve.md), [Iron rod](../materials/iron_rod.md), [Coupling](../materials/coupling.md), [Bulk inserter](../logistics/bulk_inserter.md), [Electric inserter](../electrical/electric_inserter.md)
 
 [All logistics](README.md)

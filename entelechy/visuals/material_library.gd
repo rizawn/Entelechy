@@ -11,7 +11,7 @@ const NAMES: PackedStringArray = [
 	"ent_paint_green", "ent_bronze", "ent_rubber", "ent_stone", "ent_lamp",
 	"ent_handle", "ent_cloth", "ent_copper", "ent_bark", "ent_rope", "ent_gravel", "ent_shingle",
 	"ent_leaf", "ent_leather",
-	"ent_coal", "ent_brick", "ent_clay", "ent_sand", "ent_iron_ore", "ent_copper_ore", "ent_ceramic", "ent_ember", "ent_glow_lamp", "ent_water",
+	"ent_coal", "ent_brick", "ent_clay", "ent_sand", "ent_iron_ore", "ent_copper_ore", "ent_ceramic", "ent_ember", "ent_glow_lamp", "ent_glow_green", "ent_glow_yellow", "ent_glow_red", "ent_water",
 	"ent_concrete", "ent_limestone", "ent_firebrick", "ent_tin_ore", "ent_silica", "ent_soil", "ent_glass", "ent_paint_slate", "ent_paint_red", "ent_sheet",
 ]
 
@@ -43,6 +43,9 @@ const SPECS: Dictionary = {
 	"ent_ceramic": ["", Color(0.50, 0.485, 0.44), 0.0, 0.25, 1.0, 0.0],
 	"ent_ember": ["", Color(1.0, 0.36, 0.08), 0.0, 1.0, 1.0, 0.0],
 	"ent_glow_lamp": ["", Color(1.0, 0.86, 0.6), 0.0, 1.0, 1.0, 0.0],
+	"ent_glow_green": ["", Color(0.35, 1.0, 0.45), 0.0, 1.0, 1.0, 0.0],
+	"ent_glow_yellow": ["", Color(1.0, 0.78, 0.2), 0.0, 1.0, 1.0, 0.0],
+	"ent_glow_red": ["", Color(1.0, 0.2, 0.12), 0.0, 1.0, 1.0, 0.0],
 	"ent_water": ["", Color(0.20, 0.42, 0.50, 0.78), 0.1, 0.08, 1.0, 0.0],
 	"ent_concrete": ["stone", Color(0.86, 0.92, 1.0), 0.0, 1.0, 0.7, 0.25],
 	"ent_limestone": ["stone", Color(1.25, 1.28, 1.22), 0.0, 1.0, 1.6, 1.2],
@@ -92,7 +95,7 @@ static func build(mat_name: String) -> StandardMaterial3D:
 		m.emission_enabled = true
 		m.emission = Color(0, 0, 0)
 		m.emission_energy_multiplier = 0.0
-	elif mat_name in ["ent_ember", "ent_glow_lamp"]:
+	elif mat_name == "ent_ember" or mat_name.begins_with("ent_glow_"):
 		m.emission_enabled = true
 		m.emission = s[1]
 		m.emission_energy_multiplier = 3.0

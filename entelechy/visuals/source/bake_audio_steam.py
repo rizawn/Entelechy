@@ -40,3 +40,18 @@ for _ in range(150):
 save("fire_loop", fire / fire.std() * 0.13 + crackle * 0.8, 0.5)
 hum = sum(a * np.sin(2 * np.pi * f * x + p) for f, a, p in [(100, 1, 0), (200, 0.5, 1), (300, 0.3, 2), (700, 0.12, 0.5), (1100, 0.05, 1.4)])
 save("hum_loop", hum * (1 + 0.1 * np.sin(2 * np.pi * 2 * x)) + band(noise(1.0), 1500, 4000) * 0.3, 0.35)
+
+# Electric: a bell with its hammer, a contactor that falls in, wheels over two rail joints a second.
+bell = np.zeros(SR)
+for k in range(10):
+    s = modes(0.5, [(1480, 1, 0.09), (2210, 0.7, 0.07), (3950, 0.35, 0.04), (5700, 0.15, 0.02)])
+    bell[(np.arange(len(s)) + k * SR // 10) % SR] += s
+save("bell_loop", bell, 0.45)
+clunk = modes(0.25, [(170, 1, 0.03), (420, 0.8, 0.02), (1900, 0.4, 0.006)])
+save("clunk", clunk + at(0.25, (0, burst(0.1, 900, 5000, 0.0005, 0.006) * 0.8), (0.018, burst(0.1, 700, 4000, 0.0005, 0.005) * 0.4)), 0.5)
+roll = band(noise(1.0), 60, 700)
+rail = roll / roll.std() * 0.08
+for when in (0.1, 0.22, 0.6, 0.72):
+    s = modes(0.2, [(210, 1, 0.03), (640, 0.5, 0.02), (1500, 0.2, 0.01)]) + burst(0.2, 400, 2500, 0.001, 0.01) * 0.4
+    rail[(np.arange(len(s)) + int(when * SR)) % SR] += s * 0.7
+save("rail_loop", rail, 0.45)

@@ -3,7 +3,6 @@ extends Node
 ## Everything heard in the world, driven by events the game already raises: steps, landings,
 ## tool contacts, felled trees and machines that are really turning.
 
-const DIR: String = "res://audio/%s.ogg"
 const MACHINE_RANGE: float = 28.0
 const MACHINE_VOICES: int = 10
 ## Machines with a voice of their own; every other turning part sounds like a shaft.
@@ -17,7 +16,17 @@ static var LOOPS: Dictionary = BuildingDB.shared({"gears": "gears_loop", "gearbo
 	"ball_mill": "crusher_loop", "ore_crusher": "crusher_loop", "industrial_drill": "crusher_loop", "quarry_machine": "crusher_loop", "concrete_mixer": "crusher_loop", "concrete_mixer_2": "crusher_loop",
 	"industrial_saw": "saw_loop", "precision_lathe": "saw_loop", "milling_machine": "saw_loop", "drill_press": "saw_loop", "ore_washer": "water_loop", "rolling_mill": "gears_loop", "steel_gears": "gears_loop",
 	"industrial_press": "gears_loop", "industrial_assembler": "gears_loop", "wire_mill": "belt_loop", "pipe_former": "gears_loop", "fastener_machine": "gears_loop", "winding_machine": "belt_loop",
-	"block_machine": "gears_loop", "steam_drill": "chuff_loop", "steam_pump": "chuff_loop"})
+	"block_machine": "gears_loop", "steam_drill": "chuff_loop", "steam_pump": "chuff_loop", "alarm_bell": "bell_loop",
+	"wafer_saw": "saw_loop", "die_saw": "saw_loop", "pcb_drill": "saw_loop", "wafer_polisher": "fine_loop", "pcb_printer": "fine_loop", "component_placer": "fine_loop", "board_tester": "fine_loop",
+	"pattern_projector": "fine_loop", "die_bonder": "fine_loop", "chip_tester": "fine_loop", "packaging_press": "gears_loop", "laminator": "gears_loop", "electronics_assembler": "gears_loop",
+	"silicon_furnace": "oven_loop", "crystal_grower": "oven_loop", "process_chamber": "oven_loop", "pcb_finisher": "oven_loop", "reflow_oven": "oven_loop", "wafer_furnace": "oven_loop",
+	"computer": "fan_loop", "monitoring_station": "fan_loop",
+	"polymer_processor": "kettle_loop", "resin_reactor": "kettle_loop", "curing_chamber": "oven_loop", "composite_press": "oven_loop", "solder_station": "oven_loop",
+	"fibre_loom": "loom_loop", "foil_mill": "gears_loop", "industrial_electronics_assembler": "fine_loop", "signal_tower": "horn_loop"})
+## Voices of machines without a shaft that are heard while they work.
+const STILL: PackedStringArray = ["oven_loop", "fan_loop", "kettle_loop"]
+const HORN: int = 8 # the fourth signal of a tower
+const HUMS: Array = [CircuitNet.TRAFO, CircuitNet.TRAFO3, CircuitNet.CHARGER]
 const RIVER_RANGE: float = 30.0
 ## contact -> [sound, variants, volume dB]
 const CONTACTS: Dictionary = {
@@ -26,7 +35,7 @@ const CONTACTS: Dictionary = {
 	"craft": ["tap", 3, -6.0], "operate": ["tap", 3, -5.0], "feed": ["stones", 3, -4.0], "collect": ["stones", 3, -8.0],
 	"coal": ["mine", 3, -5.0], "iron_ore": ["mine", 3, -4.0], "copper_ore": ["mine", 3, -4.0], "clay": ["stones", 3, -5.0], "sand": ["stones", 3, -7.0],
 	"limestone": ["mine", 3, -4.0], "tin_ore": ["mine", 3, -4.0], "gravel_patch": ["stones", 3, -5.0], "silica": ["stones", 3, -7.0], "fireclay": ["stones", 3, -5.0], "dig": ["stones", 3, -5.0],
-	"latex_tree": ["chop", 3, 0.0], "pour": ["pour", 2, -3.0], "fill": ["pour", 2, -5.0],
+	"switch": ["click", 3, -9.0], "latex_tree": ["chop", 3, 0.0], "pour": ["pour", 2, -3.0], "fill": ["pour", 2, -5.0],
 }
 
 var world: WorldView = null
@@ -34,7 +43,7 @@ var world: WorldView = null
 var _wind: AudioStreamPlayer = null
 var _birds: AudioStreamPlayer = null
 var _stream: AudioStreamPlayer = null
-var _voices: Dictionary = {} # cell -> AudioStreamPlayer3D
+var _voices: Dictionary = {} # cell, or number of a locomotive or wagon -> AudioStreamPlayer3D
 var _clock: float = 0.0
 
 
@@ -47,6 +56,10 @@ func setup(w: WorldView) -> void:
 	w.rig.splashed.connect(func(into: bool) -> void: _flat("splash_%d" % (randi() % 3), -5.0 if into else -12.0))
 	w.rig.stroked.connect(func() -> void: _flat("swim_%d" % (randi() % 3), -10.0))
 	w.hands.impact.connect(_contact)
+	w.sim.switched.connect(func(cell: Vector2i) -> void:
+		if w.build.model_position(cell).distance_to(w.rig.camera.global_position) < MACHINE_RANGE:
+			var small: bool = BuildingDB.group(w.session.buildings[cell]["kind"]) == "Electronics"
+			_at("click_%d" % (randi() % 3) if small else "clunk", w.build.model_position(cell) + Vector3.UP, -10.0 if small else -8.0))
 	w.interaction.felled.connect(func(pos: Vector3) -> void: _at("tree_fall", pos, 2.0, Viewmodel.HIT_TIME))
 
 
@@ -59,15 +72,24 @@ func _loop(file: String) -> AudioStreamPlayer:
 	return p
 
 
+static func _sound(file: String) -> AudioStream:
+	var ogg: String = "res://audio/%s.ogg" % file
+	return load(ogg if ResourceLoader.exists(ogg) else "res://audio/%s.wav" % file)
+
+
 static func _looped(file: String) -> AudioStream:
-	var s: AudioStreamOggVorbis = load(DIR % file)
-	s.loop = true
+	var s: AudioStream = _sound(file)
+	if s is AudioStreamWAV:
+		s.loop_mode = AudioStreamWAV.LOOP_FORWARD
+		s.loop_end = roundi(s.get_length() * s.mix_rate)
+	else:
+		s.loop = true
 	return s
 
 
 func _flat(file: String, db: float) -> void:
 	var p: AudioStreamPlayer = AudioStreamPlayer.new()
-	p.stream = load(DIR % file)
+	p.stream = _sound(file)
 	p.volume_db = db
 	p.bus = &"Effects"
 	p.pitch_scale = randf_range(0.93, 1.07)
@@ -82,7 +104,7 @@ func _at(file: String, pos: Vector3, db: float, delay: float = 0.0) -> void:
 		if not is_inside_tree():
 			return
 	var p: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
-	p.stream = load(DIR % file)
+	p.stream = _sound(file)
 	p.volume_db = db
 	p.unit_size = 6.0
 	p.max_distance = 120.0
@@ -148,28 +170,42 @@ func _machines() -> void:
 		var away: float = world.build.model_position(cell).distance_to(ear)
 		if away < MACHINE_RANGE:
 			near.append([away, cell, 60.0])
+	for p: CircuitNet.Part in world.sim.plant.current.parts:
+		if p.index < 0 and absf(p.volts) > 5.0 and (HUMS.has(p.type) or p.kind == "alarm_bell" or p.kind == "signal_tower" and int(world.session.buildings.get(p.cell, {}).get("lit", 0)) & HORN):
+			var away: float = world.build.model_position(p.cell).distance_to(ear)
+			if away < MACHINE_RANGE:
+				near.append([away, p.cell, 60.0])
+	var cars: Dictionary = {} # number -> place of the first car of a rolling train
+	for t: Dictionary in world.session.trains:
+		if absf(float(t["v"])) > 0.05:
+			var id: int = int(t["cars"][0]["id"])
+			cars[id] = world.sim.plant.trains.pose(t["cars"][0]).origin
+			if ear.distance_to(cars[id]) < MACHINE_RANGE:
+				near.append([ear.distance_to(cars[id]), id, absf(float(t["v"])) * 30.0]) # two rail joints a second at 2 m/s
 	near.sort_custom(func(a: Array, b: Array) -> bool: return a[0] < b[0])
 	for n: Array in near.slice(0, MACHINE_VOICES):
 		want[n[1]] = n[2]
 	_river(ear)
-	for cell: Vector2i in _voices.keys():
+	for cell: Variant in _voices.keys():
 		if not want.has(cell):
 			_voices[cell].queue_free()
 			_voices.erase(cell)
-	for cell: Vector2i in want:
+	for cell: Variant in want:
+		var kind: String = "" if cell is int else world.session.buildings[cell]["kind"]
 		if not _voices.has(cell):
-			var kind: String = world.session.buildings[cell]["kind"]
 			var p: AudioStreamPlayer3D = AudioStreamPlayer3D.new()
-			p.stream = _looped(LOOPS.get(kind, "fire_loop" if BuildingDB.INFO[kind].has("fire") else "shaft_loop"))
-			p.volume_db = -5.0 if BuildingDB.is_station(kind) else -11.0
+			p.stream = _looped("rail_loop" if kind == "" else LOOPS.get(kind, "fire_loop" if BuildingDB.INFO[kind].has("fire") else "hum_loop" if not BuildingDB.turns(kind) else "shaft_loop"))
+			p.volume_db = -5.0 if kind == "" or BuildingDB.is_station(kind) else -11.0
 			p.bus = &"Machines"
 			p.unit_size = 3.0
 			p.max_distance = MACHINE_RANGE + 4.0
 			add_child(p)
-			p.global_position = world.build.model_position(cell) + Vector3.UP * 0.5
+			p.global_position = cars[cell] if cell is int else world.build.model_position(cell) + Vector3.UP * 0.5
 			p.play()
 			_voices[cell] = p
-		var full: float = 9.0 if world.session.buildings[cell]["kind"] == "waterwheel" else 60.0
+		if cell is int:
+			_voices[cell].global_position = cars[cell]
+		var full: float = 9.0 if kind != "" and BuildingDB.like(kind) == "waterwheel" else 60.0
 		_voices[cell].pitch_scale = clampf(want[cell] / full, 0.3, 2.0)
 
 

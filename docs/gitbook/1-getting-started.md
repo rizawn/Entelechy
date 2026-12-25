@@ -17,6 +17,7 @@
 | E | use the machine or workbench in front of you |
 | T | open a machine: recipe, contents, output |
 | B, R, Page up, Page down, Z, X | build, turn, storey up, storey down, take back, remove |
+| T, with a cable in the hand | choose the pair of posts the end goes to |
 | G or middle mouse | take what you look at into the hand to build more |
 | I or Tab, J, M | bag and crafting, journal, map |
 | N | show only one kind of line: shafts, water, steam, current |
