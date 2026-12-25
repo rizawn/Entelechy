@@ -221,7 +221,7 @@ const ALL: Dictionary = {
 		"tests": [["From stone to concrete", "TANK1.water=150 TANK2.water=150 TANK3.water=200 COAL1=coal*20 COAL2=coal*20 COAL3=coal*20 LIMESTONE=limestone*12 RAW=clay*8 CEMENT=sand*20+gravel*30 wait=700 CONCRETE?>wet_concrete*20"],
 			["Without clay", "TANK1.water=150 TANK2.water=150 COAL1=coal*20 COAL2=coal*20 COAL3=coal*20 LIMESTONE=limestone*12 wait=200 CLINKER?0 RAW?>crushed_limestone*2 RAW=clay*8 wait=300 CEMENT?>cement*3"],
 			["Saved", "TANK1.water=150 TANK2.water=150 TANK3.water=200 COAL1=coal*20 COAL2=coal*20 COAL3=coal*20 LIMESTONE=limestone*12 RAW=clay*8 CEMENT=sand*20+gravel*30 wait=250 save wait=450 CONCRETE?>wet_concrete*10"]]},
-	"BP-219": {"name": "Industrial foundation site", "tier": 19, "family": "production", "sort": "site", "with": ["concrete_mixer", "conveyor", "boiler", "steam_crank"], "purpose": "Mixes concrete and lets a belt pour it into the formwork: six cells of foundation without a single bucket.",
+	"BP-219": {"name": "Industrial foundation site", "tier": 19, "family": "production", "sort": "site", "with": ["concrete_mixer", "conveyor", "boiler", "steam_engine"], "purpose": "Mixes concrete and lets a belt pour it into the formwork: six cells of foundation without a single bucket.",
 		"use": ["The bed for the first big engine", "Longer beds: draw the field wider and move the belt on"], "limits": "The place of the slab is marked when the plan is built. Formwork, cages, smoothing and stripping stay the work of your hands, and curing takes its time.",
 		"text": """
 			put crate COAL 0 0
@@ -495,7 +495,7 @@ const ALL: Dictionary = {
 			""",
 		"tests": [["The mains go, the work goes on", "BOILER=coal*20 BOILER.water=120 BANK1.charge=30 BANK2.charge=30 wait=200 LAMP1.volts?>44 BANK1.charge?>30 MAINS.on=0 IRON=refined_iron*6 wait=120 LAMP1.volts?>42 RODS?>iron_rod*9"],
 			["Cells alone", "BANK1.charge=20 BANK2.charge=20 IRON=refined_iron*6 wait=150 RODS?>iron_rod*9 BANK1.charge?<20"], ["Empty cells, no mains", "IRON=refined_iron*6 wait=60 RODS?0 LAMP1.watts?0 BOILER=coal*20 BOILER.water=120 wait=300 RODS?>iron_rod*9"], ["Saved", "BANK1.charge=20 BANK2.charge=20 IRON=refined_iron*6 wait=30 save wait=120 RODS?>iron_rod*9"]]},
-	"BP-227": {"name": "River power facility", "tier": 19, "family": "energy", "sort": "site", "with": ["hydro_turbine", "steel_gears", "dc_generator", "battery_rack"], "purpose": "A propeller in the stream, gears and a generator: current by day and night for nothing but the river.",
+	"BP-227": {"name": "River power facility", "tier": 19, "family": "energy", "sort": "site", "with": ["hydro_turbine", "gears", "dc_generator", "battery_rack"], "purpose": "A propeller in the stream, gears and a generator: current by day and night for nothing but the river.",
 		"use": ["Light and tools for the first houses at the river", "Fills a battery while nobody works"], "limits": "It has no more than the river gives at this place. Look at the wattmeter, not at the plate of the generator.",
 		"text": """
 			ground river
@@ -551,7 +551,7 @@ const ALL: Dictionary = {
 			""",
 		"tests": [["Ore in, clean ore out", "POWER:TANK1.water=190 POWER:COAL1=coal*20 POWER:BOILER1.water=120 TANK.water=200 wait=200 ORE=iron_ore*24 wait=120 CLEAN?>iron_concentrate*11"],
 			["The current goes, and the world is saved", "POWER:TANK1.water=190 POWER:COAL1=coal*20 POWER:BOILER1.water=120 TANK.water=200 wait=200 ORE=iron_ore*24 wait=40 POWER:BREAKER.on=0 wait=20 save POWER:BREAKER.on=1 wait=130 CLEAN?>iron_concentrate*11 ORE?0"]]},
-	"BP-229": {"name": "Silicon wafer factory", "tier": 19, "family": "electronics", "sort": "site", "with": ["silicon_furnace", "crystal_grower", "wafer_saw", "wafer_polisher"], "purpose": "Quartz powder and coke go in on the left, polished wafers come out on the right.",
+	"BP-229": {"name": "Silicon wafer factory", "tier": 19, "family": "works", "sort": "site", "with": ["silicon_furnace", "crystal_grower", "wafer_saw", "wafer_polisher"], "purpose": "Quartz powder and coke go in on the left, polished wafers come out on the right.",
 		"use": ["Behind BP-228 and a mill that grinds quartz", "Before a works for diodes and transistors"], "limits": "Two arcs of 8.5 kilowatts: it wants the whole of a big power station and runs slower on a small one. Every crystal costs a quartz crucible and forty litres of water.",
 		"text": """
 			fill concrete_foundation 0 0 15 2
@@ -596,7 +596,7 @@ const ALL: Dictionary = {
 			""",
 		"tests": [["From quartz to wafers", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 POWER:TANK3.water=190 POWER:COAL3=coal*40 POWER:BOILER3.water=120 TANK.water=200 LIME=limestone_powder*4 CRUCIBLES=quartz_crucible*2 SAND=fine_sand*8 wait=200 RAW=quartz_powder*15+coke*10 wait=700 WAFERS?>polished_wafer*7 BOOK.current_used?>1000"],
 			["The current goes while it melts", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 POWER:TANK3.water=190 POWER:COAL3=coal*40 POWER:BOILER3.water=120 TANK.water=200 LIME=limestone_powder*4 CRUCIBLES=quartz_crucible*2 SAND=fine_sand*8 wait=200 RAW=quartz_powder*15+coke*10 wait=150 POWER:BREAKER.on=0 wait=20 save POWER:BREAKER.on=1 wait=650 WAFERS?>polished_wafer*7"]]},
-	"BP-230": {"name": "Discrete electronics factory", "tier": 19, "family": "electronics", "sort": "site", "with": ["process_chamber", "die_saw", "packaging_press", "component_feeder"], "purpose": "Two lines side by side: rectifier diodes on the one, NPN transistors on the other, both from polished wafers.",
+	"BP-230": {"name": "Discrete electronics factory", "tier": 19, "family": "works", "sort": "site", "with": ["process_chamber", "die_saw", "packaging_press", "component_feeder"], "purpose": "Two lines side by side: rectifier diodes on the one, NPN transistors on the other, both from polished wafers.",
 		"use": ["Parts for power supplies and switches", "Set the presses to another diode or transistor"], "limits": "Fill the drawers with doping material, leads, frames, wire and resin. Each line has its own transformer.",
 		"text": """
 			fill foundation 0 0 8 4
@@ -639,7 +639,7 @@ const ALL: Dictionary = {
 			""",
 		"tests": [["Diodes and transistors", "POWER:TANK1.water=190 POWER:COAL1=coal*20 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*20 POWER:BOILER2.water=120 TANK.water=200 WAFERS1=polished_wafer*2 WAFERS2=polished_wafer*2 DOPE1=donor_material*1+acceptor_material*1 DOPE2=donor_material*2+acceptor_material*1 PARTS1=component_lead*16+moulding_resin*4 PARTS2=lead_frame*3+bonding_wire*3+moulding_resin*3 wait=500 DIODES?rectifier_diode*24 TRANSISTORS?npn_transistor*18"],
 			["The current goes in the middle", "POWER:TANK1.water=190 POWER:COAL1=coal*20 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*20 POWER:BOILER2.water=120 TANK.water=200 WAFERS1=polished_wafer*2 WAFERS2=polished_wafer*2 DOPE1=donor_material*1+acceptor_material*1 DOPE2=donor_material*2+acceptor_material*1 PARTS1=component_lead*16+moulding_resin*4 PARTS2=lead_frame*3+bonding_wire*3+moulding_resin*3 wait=300 POWER:BREAKER.on=0 wait=20 save POWER:BREAKER.on=1 wait=350 DIODES?rectifier_diode*24 TRANSISTORS?npn_transistor*18"]]},
-	"BP-231": {"name": "PCB materials factory", "tier": 19, "family": "electronics", "sort": "site", "with": ["fibre_loom", "resin_reactor", "composite_press", "foil_mill"], "purpose": "Glass becomes cloth, tar and varnish become resin, copper strip becomes foil, and two hot presses make copper-clad boards of them.",
+	"BP-231": {"name": "PCB materials factory", "tier": 19, "family": "works", "sort": "site", "with": ["fibre_loom", "resin_reactor", "composite_press", "foil_mill"], "purpose": "Glass becomes cloth, tar and varnish become resin, copper strip becomes foil, and two hot presses make copper-clad boards of them.",
 		"use": ["In front of a works for printed boards"], "limits": "The cloth and the resin come faster than the presses use them. It stops when one of its four materials runs out and goes on by itself.",
 		"text": """
 			fill foundation 0 2 5 6
@@ -690,7 +690,7 @@ const ALL: Dictionary = {
 			""",
 		"tests": [["Eight boards out of raw things", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 POWER:TANK3.water=190 POWER:COAL3=coal*40 POWER:BOILER3.water=120 TANK.water=200 wait=200 GLASS=electronic_glass*2 TAR=coal_tar*2+varnish*2 QUARTZ=quartz_powder*4 COPPER=copper_strip*2 wait=500 BOARDS?copper_clad_board*8"],
 			["The copper comes late", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 POWER:TANK3.water=190 POWER:COAL3=coal*40 POWER:BOILER3.water=120 TANK.water=200 wait=200 GLASS=electronic_glass*2 TAR=coal_tar*2+varnish*2 QUARTZ=quartz_powder*4 wait=300 BOARDS?0 COPPER=copper_strip*1 wait=200 BOARDS?copper_clad_board*4"], ["Saved", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 POWER:TANK3.water=190 POWER:COAL3=coal*40 POWER:BOILER3.water=120 TANK.water=200 wait=200 GLASS=electronic_glass*2 TAR=coal_tar*2+varnish*2 QUARTZ=quartz_powder*4 COPPER=copper_strip*2 wait=120 save wait=380 BOARDS?copper_clad_board*8"]]},
-	"BP-232": {"name": "Custom PCB production module", "tier": 19, "family": "electronics", "sort": "site", "with": ["pcb_printer", "pcb_drill", "pcb_finisher", "component_placer", "reflow_oven", "board_tester"], "purpose": "Six machines in a row make one released board design, from the bare board to the tested one.",
+	"BP-232": {"name": "Custom PCB production module", "tier": 19, "family": "works", "sort": "site", "with": ["pcb_printer", "pcb_drill", "pcb_finisher", "component_placer", "reflow_oven", "board_tester"], "purpose": "Six machines in a row make one released board design, from the bare board to the tested one.",
 		"use": ["Any board of your own: write its circuit behind make", "Boards for controls, ten and more of one kind"], "limits": "All six machines must be set to the same design. After a new revision set them again: half-made boards of the old one stay what they are. The design has to be released first.",
 		"text": """
 			put component_feeder BLANKS 0 1
@@ -730,7 +730,7 @@ const ALL: Dictionary = {
 			cable feeder_cable POWER:BUS BUS
 			""",
 		"tests": [["Every board and every part is counted", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 BLANKS=copper_clad_board*6+etch_resist*6 COAT=solder_mask*6 PARTS=solder_paste*6+ic_nand*8 wait=500 BOARDS?any*4 BLANKS?copper_clad_board*0 PARTS?ic_nand*0 PLACER?solder_paste*2"], ["No chips, no boards", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 BLANKS=copper_clad_board*2+etch_resist*2 COAT=solder_mask*2 PARTS=solder_paste*2 wait=400 BOARDS?0 PARTS=ic_nand*4 wait=150 BOARDS?any*2"]]},
-	"BP-233": {"name": "Digital logic teaching lab", "tier": 19, "family": "electronics", "sort": "site", "with": ["electronics_housing", "selector_station", "voltmeter", "design_desk", "electronics_workbench"], "purpose": "A half adder and a memory of one bit with switches and meters, a desk to draw on, and an empty housing for what you try yourself.",
+	"BP-233": {"name": "Digital logic teaching lab", "tier": 19, "family": "works", "sort": "site", "with": ["electronics_housing", "selector_station", "voltmeter", "design_desk", "electronics_workbench"], "purpose": "A half adder and a memory of one bit with switches and meters, a desk to draw on, and an empty housing for what you try yourself.",
 		"use": ["Learning what a gate does", "Trying a circuit before a board is made of it"], "limits": "A switch up is high, down is low, ten volts on the meter are a one. Take a board out, put a breadboard in and wire your own. Four cells carry it when the mains are gone.",
 		"text": """
 			put electronics_workbench BENCH 0 0
@@ -895,7 +895,7 @@ const ALL: Dictionary = {
 		"tests": [["From cold to steam", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 TANK.water=200 COAL=coal*40 wait=150 CPU.UP?0 ENGINE.rpm?0 START.on=1 wait=400 ENGINE.rpm?>50 CPU.ON_LINE?1 BOILER.water?>50 COAL?<coal*40"],
 			["Too little water, then enough", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 TANK.water=200 COAL=coal*40 wait=150 START.on=1 wait=300 CPU.ON_LINE?1 TANK.water=0 BOILER.water=15 wait=2 CPU.DRY?1 CPU.FUEL?0 TANK.water=200 wait=60 CPU.DRY?0 BOILER.water?>50 wait=100 ENGINE.rpm?>50"],
 			["Stopped by hand and started again", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 TANK.water=200 COAL=coal*40 wait=150 START.on=1 wait=300 STOP.on=1 START.on=0 wait=60 ENGINE.rpm?<20 CPU.STEAM?0 STOP.on=0 START.on=1 wait=100 ENGINE.rpm?>50"]]},
-	"BP-234": {"name": "Computer assembly workshop", "tier": 19, "family": "electronics", "sort": "site", "with": ["electronics_assembler", "component_feeder", "computer", "processor_chip"], "purpose": "Motherboards on one side, power supplies on the other, whole computers in the middle, and one beside them that shows what they can do.",
+	"BP-234": {"name": "Computer assembly workshop", "tier": 19, "family": "works", "sort": "site", "with": ["electronics_assembler", "component_feeder", "computer", "processor_chip"], "purpose": "Motherboards on one side, power supplies on the other, whole computers in the middle, and one beside them that shows what they can do.",
 		"use": ["Computers for control rooms and desks"], "limits": "Chips are not put in here: a computer leaves with empty sockets. The one on the test stand has its own and adds two numbers when the current comes on.",
 		"text": """
 			put component_feeder BOARD_PARTS 0 0
@@ -1689,7 +1689,7 @@ const ALL: Dictionary = {
 			""",
 		"tests": [["The ore gets to the other end", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 ORE=ore*120 wait=250 TRACK.train=electric_locomotive+ore_wagon wait=400 STORE?ore*120 ORE?0 LOADING?0 SENDER.SENT?>0"],
 			["Not worth a trip yet", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 ORE=ore*{least-1} wait=250 TRACK.train=electric_locomotive+ore_wagon wait={long/3} PORT1.TRAIN?1 STORE?0 ORE=ore*30 wait=300 STORE?>ore*{least-2}"]]},
-	"BP-239": {"name": "PLC assembly workshop", "tier": 19, "family": "controllers", "sort": "site", "with": ["electric_assembler", "machine_interface", "plc_cpu", "plc_counter", "plc_memory", "component_feeder"], "purpose": "Two assemblers in a row make bearings and then shafts, exactly as many as were ordered at the panel.",
+	"BP-239": {"name": "PLC assembly workshop", "tier": 19, "family": "control", "sort": "site", "with": ["electric_assembler", "machine_interface", "plc_cpu", "plc_counter", "plc_memory", "component_feeder"], "purpose": "Two assemblers in a row make bearings and then shafts, exactly as many as were ordered at the panel.",
 		"use": ["Shafts for the next machines", "Any two steps where one feeds the other"], "limits": "Shafts come in twos, so an odd number gives one more. When parts run out the workshop waits and says which bench waits; when they come it goes on where it was, also after a loss of current.",
 		"params": {"wait": [15, 5, 120, "Seconds without work until it calls"]},
 		"text": """

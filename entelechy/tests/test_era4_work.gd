@@ -166,16 +166,12 @@ func test_a_blueprint_builds_electronics_again() -> void:
 ## All screens in one frame, without a window: every page opens on every machine that has it.
 func test_every_machine_says_something() -> void:
 	_desk()
-	for x_ in range(0, 90, 3): # level ground
-		for z_ in range(3, 7):
-			for n in 3:
-				s.terrain[Vector2i(x_ + n, z_)] = 8.0
-	var x: int = 3
+	var many: int = 0 # rows of fifteen on the level ground where a world begins
 	for kind: String in BuildingDB.INFO:
-		if BuildingDB.group(kind) != "Electronics" or kind == "electronics_workbench":
+		if BuildingDB.group(kind) != "Electronics" or kind == "electronics_workbench" or EraSix.MACHINES.has(kind) or EraSeven.MACHINES.has(kind) or EraEight.MACHINES.has(kind): # later ones have worlds of their own to be tried in
 			continue
-		_own(kind, x, 4)
-		x += 3
+		_own(kind, -21 + 3 * (many % 15), 5 + 4 * (many / 15))
+		many += 1
 	_run(0.3)
 	for c: Vector2i in s.buildings:
 		var kind: String = s.buildings[c]["kind"]

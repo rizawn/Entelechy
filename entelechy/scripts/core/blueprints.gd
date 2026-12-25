@@ -87,23 +87,43 @@ static func cost(plan: Dictionary) -> Dictionary:
 	for p: Dictionary in plan["pieces"]:
 		if p.get("cast", false):
 			continue # its concrete is made there, not carried in
-		out[p["kind"]] = int(out.get(p["kind"], 0)) + 1
-		for g: String in p.get("gears", []):
-			out[g] = int(out.get(g, 0)) + 1
-		for g: String in p.get("fit", []):
-			out[g] = int(out.get(g, 0)) + 1
-		Board.contents(p, out)
-		ElWork.contents(p, out)
+		if not p.get("stands", false):
+			_own_cost(p, out)
 		for l: Array in p.get("links", []):
 			out[l[1]] = int(out.get(l[1], 0)) + Ports.link_length(cell_of(p, Vector2i.ZERO), cell_of(plan["pieces"][l[0]], Vector2i.ZERO))
 	return out
 
 
+static func _own_cost(p: Dictionary, out: Dictionary) -> Dictionary:
+	for g: String in [p["kind"]] + Array(p.get("gears", [])) + Array(p.get("fit", [])):
+		out[g] = int(out.get(g, 0)) + 1
+	Board.contents(p, out)
+	ElWork.contents(p, out)
+	return out
+
+
+## The plan at this corner with what is there already marked as standing, and without the cables that hang already.
+## So a works too big for one bag is built in several rounds.
+static func rest(s: GameSession, plan: Dictionary, at: Vector2i) -> Dictionary:
+	var out: Array = []
+	for p: Dictionary in plan["pieces"]:
+		var cell: Vector2i = cell_of(p, at)
+		var is_: Dictionary = s.structures.get(BuildParts.key_of(p["kind"], cell, p["rot"], p["level"]), {}) if BuildingDB.is_structure(p["kind"]) else s.buildings.get(cell, {})
+		if is_.get("kind") == p["kind"] and (BuildingDB.is_structure(p["kind"]) or is_["rot"] == p["rot"]):
+			p = p.merged({"stands": true}, true)
+			if p.has("links"):
+				p["links"] = (p["links"] as Array).filter(func(l: Array) -> bool:
+					var to: Vector2i = cell_of(plan["pieces"][l[0]], at)
+					return not (is_.get("links", []) as Array).any(func(h: Dictionary) -> bool: return h["to"] == to and h["item"] == l[1] and int(h.get("a", 0)) == l[2] and int(h.get("b", 0)) == l[3]))
+		out.append(p)
+	return plan.merged({"pieces": out}, true)
+
+
 ## Tries the plan at a corner without building anything: {ok, reason, order: [piece numbers in the
-## order that works], y: {piece number: height}}.
+## order that works], y: {piece number: height}, stands: [piece numbers that need no building any more]}.
 static func trial(build: BuildManager, plan: Dictionary, at: Vector2i) -> Dictionary:
 	var s: GameSession = build.session
-	var pieces: Array = plan["pieces"]
+	var pieces: Array = rest(s, plan, at)["pieces"]
 	var left: Array = range(pieces.size()).filter(func(n: int) -> bool: return not pieces[n].get("cast", false))
 	var order: Array = []
 	var heights: Dictionary = {}
@@ -115,9 +135,8 @@ static func trial(build: BuildManager, plan: Dictionary, at: Vector2i) -> Dictio
 			var p: Dictionary = pieces[n]
 			var cell: Vector2i = cell_of(p, at)
 			var part: bool = BuildingDB.is_structure(p["kind"])
-			var stands: Dictionary = s.structures.get(BuildParts.key_of(p["kind"], cell, p["rot"], p["level"]), {}) if part else {}
-			if stands.get("kind") == p["kind"]: # cast before, or built by hand
-				heights[n] = float(stands["y"])
+			if p.get("stands", false): # cast before, built by hand, or in an earlier round
+				heights[n] = float(s.structures[BuildParts.key_of(p["kind"], cell, p["rot"], p["level"])]["y"]) if part else build.base_y(cell)
 				left.erase(n)
 				moved = true
 				continue
@@ -149,7 +168,7 @@ static func trial(build: BuildManager, plan: Dictionary, at: Vector2i) -> Dictio
 		else:
 			s.buildings.erase(cell)
 	s.index_covers()
-	return {"ok": reason == "", "reason": reason, "order": order, "y": heights}
+	return {"ok": reason == "", "reason": reason, "order": order, "y": heights, "stands": range(pieces.size()).filter(func(n: int) -> bool: return pieces[n].get("stands", false))}
 
 
 static func _link_problem(s: GameSession, pieces: Array, at: Vector2i) -> String:
@@ -164,14 +183,16 @@ static func _link_problem(s: GameSession, pieces: Array, at: Vector2i) -> String
 	return ""
 
 
-## Builds all of it or nothing, paid from the bag. {ok, reason, built: [cell or part key, kind]}
-static func build_all(build: BuildManager, plan: Dictionary, at: Vector2i) -> Dictionary:
+## Builds all of it or nothing, paid from the bag. With `part` as much of it as the bag pays for, the rest another time.
+## {ok, reason, built: [cell or part key, kind], waits: so many pieces and cables are still to come}
+static func build_all(build: BuildManager, plan: Dictionary, at: Vector2i, part: bool = false) -> Dictionary:
 	var s: GameSession = build.session
+	plan = rest(s, plan, at)
 	for p: Dictionary in plan["pieces"]:
 		if not Quests.unlocked(s, p["kind"]):
 			return {"ok": false, "reason": "%s comes later" % BuildingDB.display_name(p["kind"])}
 	var need: Dictionary = missing(s, plan)
-	if not need.is_empty():
+	if not need.is_empty() and not part:
 		return {"ok": false, "reason": "Missing %s" % ItemDB.cost_text(need)}
 	var t: Dictionary = trial(build, plan, at)
 	if not s.is_creative(): # concrete is not carried around: it is marked, cast, and the rest built on it
@@ -181,12 +202,23 @@ static func build_all(build: BuildManager, plan: Dictionary, at: Vector2i) -> Di
 	if not t["ok"]:
 		return t
 	var built: Array = []
+	var waits: int = 0
+	var bare: Dictionary = {} # cells whose floor is still to come: nothing may stand there before it
 	var storey: int = build.level
 	for n: int in t["order"]:
 		var p: Dictionary = plan["pieces"][n]
 		var cell: Vector2i = cell_of(p, at)
+		var on: Array = [cell] if BuildingDB.is_structure(p["kind"]) else BuildingDB.cells_of(cell, p)
+		if not need.is_empty() and (not _pays(s, _own_cost(p, {})) or on.any(func(c: Vector2i) -> bool: return bare.has([BuildingDB.ground(c), p["level"]]))):
+			waits += 1
+			if BuildingDB.is_structure(p["kind"]):
+				bare[[cell, p["level"]]] = true
+			continue
 		build.level = p["level"]
 		var r: Dictionary = build.place(p["kind"], cell, p["rot"])
+		if not r["ok"] and waits > 0: # it stands on something that is still to come
+			waits += 1
+			continue
 		if not r["ok"]: # cannot happen after the trial; give everything back all the same
 			while not built.is_empty():
 				var back: Array = built.pop_back()
@@ -195,16 +227,46 @@ static func build_all(build: BuildManager, plan: Dictionary, at: Vector2i) -> Di
 			build.level = storey
 			return r
 		built.append([BuildParts.key_of(p["kind"], cell, p["rot"], p["level"]) if BuildingDB.is_structure(p["kind"]) else cell, p["kind"]])
-	build.level = storey
-	for p: Dictionary in plan["pieces"]:
 		if not BuildingDB.is_structure(p["kind"]):
-			_set_up(build, plan["pieces"], p, at)
-	Concrete.from_plan(build, plan, at, true)
+			_set_up(build, p, at)
+	build.level = storey
+	var laid: int = 0
+	for p: Dictionary in plan["pieces"]:
+		if not BuildingDB.is_structure(p["kind"]) and s.buildings.has(cell_of(p, at)):
+			var hang: Array = _join(build, plan["pieces"], p, at)
+			laid += hang[0]
+			waits += hang[1]
+	if built.is_empty() and laid == 0 and not (plan["pieces"] as Array).is_empty():
+		return {"ok": false, "reason": "Missing %s" % ItemDB.cost_text(need) if not need.is_empty() else "It stands here already"}
+	if waits == 0:
+		Concrete.from_plan(build, plan, at, true)
 	s.dirty = true
-	return {"ok": true, "reason": "", "built": built}
+	return {"ok": true, "reason": "", "built": built, "waits": waits}
 
 
-static func _set_up(build: BuildManager, pieces: Array, p: Dictionary, at: Vector2i) -> void:
+static func _pays(s: GameSession, need: Dictionary) -> bool:
+	return s.is_creative() or need.keys().all(func(id: String) -> bool: return s.inventory.count(id) >= int(need[id]))
+
+
+## Belt and cables of one machine to whatever of the plan stands already: [so many hung, so many still to come].
+static func _join(build: BuildManager, pieces: Array, p: Dictionary, at: Vector2i) -> Array:
+	var s: GameSession = build.session
+	var cell: Vector2i = cell_of(p, at)
+	if p.has("belt") and s.buildings.has(cell_of(pieces[p["belt"]], at)) and not s.buildings[cell].has("link"):
+		build.configure(cell, "link", cell_of(pieces[p["belt"]], at))
+	var new: Array = []
+	for l: Array in p.get("links", []):
+		var to: Vector2i = cell_of(pieces[l[0]], at)
+		var n: int = Ports.link_length(cell, to)
+		if s.buildings.has(to) and _pays(s, {l[1]: n}):
+			_pay(s, l[1], n)
+			new.append(PlantUse._new_link(to, l[1], n, l[2], l[3]))
+	if not new.is_empty():
+		build.configure(cell, "links", (s.buildings[cell].get("links", []) as Array) + new)
+	return [new.size(), (p.get("links", []) as Array).size() - new.size()]
+
+
+static func _set_up(build: BuildManager, p: Dictionary, at: Vector2i) -> void:
 	var s: GameSession = build.session
 	var cell: Vector2i = cell_of(p, at)
 	for prop: String in KEEP:
@@ -230,13 +292,6 @@ static func _set_up(build: BuildManager, pieces: Array, p: Dictionary, at: Vecto
 		if not (rack[i] as Array).is_empty() and _named(s, rack[i][0], func(item: String) -> String: return ElRack.put(s, s.buildings[cell], i, item)):
 			s.buildings[cell]["rack"][i]["to"] = (rack[i][1] as Array).duplicate()
 			build.configure(cell, "lab", null)
-	if p.has("belt"):
-		build.configure(cell, "link", cell_of(pieces[p["belt"]], at))
-	if p.has("links"):
-		build.configure(cell, "links", (p["links"] as Array).map(func(l: Array) -> Dictionary:
-			var to: Vector2i = cell_of(pieces[l[0]], at)
-			_pay(s, l[1], Ports.link_length(cell, to))
-			return PlantUse._new_link(to, l[1], Ports.link_length(cell, to), l[2], l[3])))
 	if p.has("recipe") and Quests.unlocked_recipe(s, p["recipe"]):
 		Processing.set_recipe(s, cell, p["recipe"])
 	if p.has("makes"):
