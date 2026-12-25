@@ -22,6 +22,9 @@
 |---|---|---|
 | [Inclined conveyor](inclined_conveyor.md) | 8 | Carries items up one storey over three cells. The shaft turns it at the low end. |
 | [Steam inserter](steam_inserter.md) | 13 | An arm that takes one item two cells ahead and puts it beside or behind itself. Click it to turn the drop side. |
+| [Concrete hopper](concrete_hopper.md) | 15 | Holds 60 wet concrete and lets it run into formwork up to 3 m away, by its own weight. A belt, an arm or a hand fills it. |
+| [Concrete pump](concrete_pump.md) | 26 | Presses wet concrete through a hose to a pouring boom, 4 pieces a second. Only concrete: water runs through it without use. |
+| [Pouring boom](pouring_boom.md) | 26 | The far end of a concrete hose. Pours into formwork up to 8 m around it, the pour that was begun first. |
 
 ## Era II, Industrial Revolution
 
@@ -38,7 +41,9 @@
 | Item | Stage | What for |
 |---|---|---|
 | [Component feeder](component_feeder.md) | 39 | 120 drawers. Hands components to the machine beside it by itself, whatever it lacks. Fill it by hand, belt or arm. |
-| [Route gate](route_gate.md) | 42 | Holds one piece until it is told where to: ROUTE 1 left, 2 ahead, 3 right, 0 stay. READY 1 to 3 tell which way has room. |
+| [Route gate](route_gate.md) | 42 | Holds one piece until it is told where to: ROUTE 1 left, 2 ahead, 3 right, 0 stay. READY 1 to 3 tell which way has room. [T] shows programs to begin with. |
+| [Rapid conveyor](rapid_conveyor.md) | 36 | A smooth plastic belt on ball bearings: 720 pieces a minute from 60 turns of its shaft. |
+| [Rapid corner](rapid_corner.md) | 36 | Leads a rapid, precision or heavy conveyor around a corner as fast as they are. |
 
 ## Era VI, Automation
 
@@ -51,4 +56,11 @@
 | [Crane rail](crane_rail.md) | 54 | One metre of the aisle. Lay it straight ahead of a stacker crane, up to 24 metres, with racks or crates along both sides. |
 | [Vehicle lane](agv_lane.md) | 55 | One metre of floor with a wire in it that vehicles follow. Lanes join wherever they touch. One can walk over them. |
 | [Vehicle stop](agv_stop.md) | 55 | A lane with a number. Here a vehicle takes from what stands beside it, puts into it, or charges. [T] gives it the next free number. |
+| [Precision conveyor](precision_conveyor.md) | 50 | Driven by gears instead of slipping rollers: 960 pieces a minute from 60 turns of its shaft. |
+
+## Era VII, Precision Engineering
+
+| Item | Stage | What for |
+|---|---|---|
+| [Heavy conveyor](heavy_conveyor.md) | 63 | Steel plates on two chains, for the largest drills: 1200 pieces a minute from 60 turns of its shaft. |
 

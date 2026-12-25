@@ -43,7 +43,7 @@ Stands against a machine or belt. ENABLE and STOP decide whether it may work; RU
 
 ### What its panel says, and what to do
 
-- NO CURRENT: no source reaches it, or the source stands still
+- WAITING FOR POWER: no source reaches it, or the source stands still
 - LIVE
 - OVERLOAD: the voltage drops for everyone. Take a load off or add a source
 - LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it
@@ -52,10 +52,10 @@ Stands against a machine or belt. ENABLE and STOP decide whether it may work; RU
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Smart drill](../mining/smart_drill.md)
 
 ## Related
 
-[Sealed casing](../materials/sealed_casing.md), [Edge connector](../materials/edge_connector.md), [NPN transistor](../components/npn_transistor.md), [Photodiode](../components/photodiode.md), [Light-emitting diode](../components/led.md)
+[Sealed casing](../materials/sealed_casing.md), [Edge connector](../materials/edge_connector.md), [NPN transistor](../components/npn_transistor.md), [Photodiode](../components/photodiode.md), [Light-emitting diode](../components/led.md), [Smart drill](../mining/smart_drill.md)
 
 [All electronics and computers](README.md)

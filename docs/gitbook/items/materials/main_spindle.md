@@ -20,10 +20,10 @@ Runs true to a hundredth of a millimetre with a motor of its own.
 
 ## Main uses
 
-- Goes into: [CNC lathe](../manufacturing/cnc_lathe.md), [CNC mill](../manufacturing/cnc_mill.md)
+- Goes into: [CNC lathe](../manufacturing/cnc_lathe.md), [CNC mill](../manufacturing/cnc_mill.md), [CNC mining rig](../mining/cnc_rig.md)
 
 ## Related
 
-[Machine spindle](../materials/spindle.md), [Bearing set](../materials/bearing_set.md), [Servo motor](../materials/servo_motor.md), [Encoder disc](../materials/encoder_disc.md), [CNC lathe](../manufacturing/cnc_lathe.md), [CNC mill](../manufacturing/cnc_mill.md)
+[Machine spindle](../materials/spindle.md), [Bearing set](../materials/bearing_set.md), [Servo motor](../materials/servo_motor.md), [Encoder disc](../materials/encoder_disc.md), [CNC lathe](../manufacturing/cnc_lathe.md), [CNC mill](../manufacturing/cnc_mill.md), [CNC mining rig](../mining/cnc_rig.md)
 
 [All materials and parts](README.md)

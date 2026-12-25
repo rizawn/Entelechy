@@ -1,6 +1,6 @@
 # Electric mining drill
 
-Two heads, four pieces a run. Its front cell has to reach the patch. Goes where no steam pipe would reach.
+Two heads on a line shaft, down to the intermediate layer. Its front cell has to stand on the ore. Goes where no steam pipe would reach.
 
 | | |
 |---|---|
@@ -36,33 +36,33 @@ Two heads, four pieces a run. Its front cell has to reach the patch. Goes where 
 | Posts | U, V, W |
 | Current | alternating, three phases |
 | Rated voltage | 400.0 V |
-| Rated power | 1600.0 W |
-| Rated speed | 150.0 rpm |
+| Rated power | 2400.0 W |
+| Rated speed | 240.0 rpm |
 | Efficiency | 87 % |
 
 ### Recipes
 
 - from the patch → 2 [Ore](../resources/ore.md) (60.0 N·m, 5.0 runs a minute at 60 rpm)
 - from the patch → 2 [Stone](../resources/stone.md) (52.0 N·m, 7.5 runs a minute at 60 rpm)
-- from the patch → 4 [Coal](../resources/coal.md) (44.0 N·m, 3.0 runs a minute at 60 rpm)
-- from the patch → 4 [Iron ore](../resources/iron_ore.md) (60.0 N·m, 2.1 runs a minute at 60 rpm)
-- from the patch → 4 [Copper ore](../resources/copper_ore.md) (56.0 N·m, 2.1 runs a minute at 60 rpm)
-- from the patch → 4 [Clay](../resources/clay.md) (28.0 N·m, 3.8 runs a minute at 60 rpm)
-- from the patch → 4 [Sand](../resources/sand.md) (24.0 N·m, 3.8 runs a minute at 60 rpm)
-- from the patch → 4 [Limestone](../resources/limestone.md) (52.0 N·m, 2.5 runs a minute at 60 rpm)
-- from the patch → 4 [Gravel](../materials/gravel.md) (28.0 N·m, 3.8 runs a minute at 60 rpm)
-- from the patch → 4 [Tin ore](../resources/tin_ore.md) (56.0 N·m, 2.1 runs a minute at 60 rpm)
-- from the patch → 4 [Silica sand](../resources/silica_sand.md) (24.0 N·m, 3.8 runs a minute at 60 rpm)
-- from the patch → 4 [Fireclay](../resources/fireclay.md) (32.0 N·m, 3.8 runs a minute at 60 rpm)
+- from the patch → 4 [Coal](../resources/coal.md) (44.0 N·m, 7.5 runs a minute at 60 rpm)
+- from the patch → 4 [Iron ore](../resources/iron_ore.md) (60.0 N·m, 7.5 runs a minute at 60 rpm)
+- from the patch → 4 [Copper ore](../resources/copper_ore.md) (56.0 N·m, 7.5 runs a minute at 60 rpm)
+- from the patch → 4 [Clay](../resources/clay.md) (28.0 N·m, 7.5 runs a minute at 60 rpm)
+- from the patch → 4 [Sand](../resources/sand.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- from the patch → 4 [Limestone](../resources/limestone.md) (52.0 N·m, 7.5 runs a minute at 60 rpm)
+- from the patch → 4 [Gravel](../materials/gravel.md) (28.0 N·m, 7.5 runs a minute at 60 rpm)
+- from the patch → 4 [Tin ore](../resources/tin_ore.md) (56.0 N·m, 7.5 runs a minute at 60 rpm)
+- from the patch → 4 [Silica sand](../resources/silica_sand.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- from the patch → 4 [Fireclay](../resources/fireclay.md) (32.0 N·m, 7.5 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 
-- RUNNING
-- WAITING: a material is missing, it says which
-- STOPPED: output full. Collect it or lead it away
-- BLOCKED: what stands ahead cannot take more
+- PROCESSING
+- WAITING FOR INPUT: a material is missing, it says which
+- OUTPUT BLOCKED: full. Collect it or lead it away
+- OUTPUT BLOCKED: what stands ahead cannot take more
 - USED UP: this patch has nothing left. Move the drill
-- NO CURRENT: no source reaches it, or the source stands still
+- WAITING FOR POWER: no source reaches it, or the source stands still
 - LIVE
 - OVERLOAD: the voltage drops for everyone. Take a load off or add a source
 - LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it

@@ -26,7 +26,7 @@ Leads a conveyor around a corner. The belt that feeds it also drives it and the 
 | Output ports | goods at the front |
 | Energy | none |
 | Buffer | none |
-| Replaced in place by | [Industrial corner](../logistics/fast_corner.md) |
+| Replaced in place by | [Industrial corner](../logistics/fast_corner.md), [Rapid corner](../logistics/rapid_corner.md) |
 | Automation | part of a line |
 
 ### What its panel says, and what to do

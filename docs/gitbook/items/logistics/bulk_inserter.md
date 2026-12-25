@@ -31,7 +31,7 @@ A steam inserter that takes three pieces at a time.
 
 ### What its panel says, and what to do
 
-- NO STEAM: connect it to a steam line
+- WAITING FOR FLUID: no steam. Connect it to a steam line
 
 ## Main uses
 

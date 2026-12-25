@@ -259,13 +259,14 @@ A bench for robots: whatever a mechanical or an electronics assembler makes, put
 - 6 [Frame rail](../materials/frame_rail.md), 1 [Print head](../materials/print_head.md), 1 [Heated plate](../materials/heated_plate.md), 3 [Stepper motor](../materials/stepper_motor.md), 3 [Stepper drive](../materials/stepper_drive.md), 1 [Processor board](../materials/core_board.md) → 1 [Polymer printer](../manufacturing/polymer_printer.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 - 1 [Motor kit, 230 V](../materials/motor_kit.md), 1 [Pipe flange](../materials/pipe_flange.md), 1 [Contactor](../electrical/contactor.md) → 1 [Motor of a machine](../materials/drive_kit.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
 - 6 [Frame rail](../materials/frame_rail.md), 3 [Machine plate](../materials/machine_plate.md), 12 [Steel bolts](../materials/steel_bolt.md), 1 [Crane mast](../materials/crane_mast.md) → 1 [Machine assembly bench](../manufacturing/machine_bench.md) (0.0 N·m, 5.0 runs a minute at 60 rpm)
+- 1 [Steel sheet](../materials/steel_sheet.md), 1 [Industrial bearing](../materials/industrial_bearing.md), 1 [Polymer sheet](../materials/polymer_sheet.md) → 3 [Rapid conveyor](../logistics/rapid_conveyor.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 
-- RUNNING
-- WAITING: a material is missing, it says which
-- STOPPED: output full. Collect it or lead it away
-- BLOCKED: what stands ahead cannot take more
+- PROCESSING
+- WAITING FOR INPUT: a material is missing, it says which
+- OUTPUT BLOCKED: full. Collect it or lead it away
+- OUTPUT BLOCKED: what stands ahead cannot take more
 
 ## Main uses
 

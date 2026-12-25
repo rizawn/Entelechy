@@ -1,6 +1,6 @@
 # Industrial drill
 
-Two heads, four pieces a run. Its front cell has to reach the patch.
+Two heads on a line shaft, down to the intermediate layer. Its front cell has to stand on the ore.
 
 | | |
 |---|---|
@@ -33,26 +33,26 @@ Two heads, four pieces a run. Its front cell has to reach the patch.
 
 - from the patch → 2 [Ore](../resources/ore.md) (60.0 N·m, 5.0 runs a minute at 60 rpm)
 - from the patch → 2 [Stone](../resources/stone.md) (52.0 N·m, 7.5 runs a minute at 60 rpm)
-- from the patch → 4 [Coal](../resources/coal.md) (44.0 N·m, 3.0 runs a minute at 60 rpm)
-- from the patch → 4 [Iron ore](../resources/iron_ore.md) (60.0 N·m, 2.1 runs a minute at 60 rpm)
-- from the patch → 4 [Copper ore](../resources/copper_ore.md) (56.0 N·m, 2.1 runs a minute at 60 rpm)
-- from the patch → 4 [Clay](../resources/clay.md) (28.0 N·m, 3.8 runs a minute at 60 rpm)
-- from the patch → 4 [Sand](../resources/sand.md) (24.0 N·m, 3.8 runs a minute at 60 rpm)
-- from the patch → 4 [Limestone](../resources/limestone.md) (52.0 N·m, 2.5 runs a minute at 60 rpm)
-- from the patch → 4 [Gravel](../materials/gravel.md) (28.0 N·m, 3.8 runs a minute at 60 rpm)
-- from the patch → 4 [Tin ore](../resources/tin_ore.md) (56.0 N·m, 2.1 runs a minute at 60 rpm)
-- from the patch → 4 [Silica sand](../resources/silica_sand.md) (24.0 N·m, 3.8 runs a minute at 60 rpm)
-- from the patch → 4 [Fireclay](../resources/fireclay.md) (32.0 N·m, 3.8 runs a minute at 60 rpm)
+- from the patch → 4 [Coal](../resources/coal.md) (44.0 N·m, 7.5 runs a minute at 60 rpm)
+- from the patch → 4 [Iron ore](../resources/iron_ore.md) (60.0 N·m, 7.5 runs a minute at 60 rpm)
+- from the patch → 4 [Copper ore](../resources/copper_ore.md) (56.0 N·m, 7.5 runs a minute at 60 rpm)
+- from the patch → 4 [Clay](../resources/clay.md) (28.0 N·m, 7.5 runs a minute at 60 rpm)
+- from the patch → 4 [Sand](../resources/sand.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- from the patch → 4 [Limestone](../resources/limestone.md) (52.0 N·m, 7.5 runs a minute at 60 rpm)
+- from the patch → 4 [Gravel](../materials/gravel.md) (28.0 N·m, 7.5 runs a minute at 60 rpm)
+- from the patch → 4 [Tin ore](../resources/tin_ore.md) (56.0 N·m, 7.5 runs a minute at 60 rpm)
+- from the patch → 4 [Silica sand](../resources/silica_sand.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- from the patch → 4 [Fireclay](../resources/fireclay.md) (32.0 N·m, 7.5 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 
-- RUNNING
-- WAITING: a material is missing, it says which
-- STOPPED: output full. Collect it or lead it away
-- BLOCKED: what stands ahead cannot take more
-- NO POWER: no source reaches it
-- TOO SLOW: under 5 rpm
-- STALLED: the load needs more torque than the source gives
+- PROCESSING
+- WAITING FOR INPUT: a material is missing, it says which
+- OUTPUT BLOCKED: full. Collect it or lead it away
+- OUTPUT BLOCKED: what stands ahead cannot take more
+- WAITING FOR POWER: no source reaches it
+- INSUFFICIENT TORQUE: too slow, under 5 rpm
+- INSUFFICIENT TORQUE: the load needs more torque than the source gives
 - HELD: a brake is applied
 - USED UP: this patch has nothing left. Move the drill
 

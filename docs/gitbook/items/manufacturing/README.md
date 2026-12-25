@@ -19,6 +19,8 @@
 |---|---|---|
 | [Research desk](research_workbench.md) | 8 | Write down what your machines have proved. That opens the next phase. |
 | [Steam assembler](steam_assembler.md) | 13 | Puts two materials together with steam: cable, coils, fasteners and more. Slow but steady. |
+| [Steam excavator](steam_excavator.md) | 20 | Takes the ground behind it down to its own level, 9 by 9 cells, and never deeper. Earth goes on in front; what finds no room is tipped away. |
+| [Electric excavator](electric_excavator.md) | 25 | A chain of buckets on direct current, 120 V. Levels 15 by 15 cells behind it, up to 15 m deep into a slope. |
 
 ## Era II, Industrial Revolution
 
@@ -60,7 +62,7 @@
 | [Electric concrete mixer](electric_concrete_mixer.md) | 26 | Double batches, 240 litres of its own water. Feed it by belt and let a belt carry the concrete to the site. Double batches on a building site that has no steam. |
 | [Electric pipe former](electric_pipe_former.md) | 26 | Rolls plate into tube and closes the seam. Rolls plate into tube. |
 | [Electric fastener machine](electric_fastener_machine.md) | 26 | Heads and threads bolts, nuts, rivets and nails. Bolts, nuts and washers without end. |
-| [Electric mining drill](electric_drill.md) | 26 | Two heads, four pieces a run. Its front cell has to reach the patch. Goes where no steam pipe would reach. |
+| [Electric mining drill](electric_drill.md) | 26 | Two heads on a line shaft, down to the intermediate layer. Its front cell has to stand on the ore. Goes where no steam pipe would reach. |
 | [Electric ore washer](electric_ore_washer.md) | 26 | Water carries the stone away and leaves the heavy ore. Uses four litres a run. Washes ore. Lead a water pipe to its side. |
 
 ## Era IV, Electronic and Digital Age
@@ -94,6 +96,7 @@
 | Item | Stage | What for |
 |---|---|---|
 | [Assembly station](assembly_station.md) | 50 | A bench for robots: whatever a mechanical or an electronics assembler makes, put together by an arm with an assembly tool. It does nothing by itself. |
+| [Grading rig](grading_rig.md) | 47 | Cuts and fills: earth from the high places of 21 by 21 cells goes into the low ones. A controller sets level and speed over the data cable. |
 
 ## Era VII, Precision Engineering
 
@@ -104,4 +107,5 @@
 | [CNC mill](cnc_mill.md) | 60 | Cuts plates, pockets, holes and gears out of a block. What it cuts comes out as steel scrap. It starts by itself, or on a signal at START when that is wired. |
 | [Polymer printer](polymer_printer.md) | 61 | Lays a part down out of wire, layer on layer. It needs no tools and no clamp, and more time. Half a minute without current and the part comes loose. |
 | [Machine assembly bench](machine_bench.md) | 62 | Puts machines together: stands, and every machine whose plan you have closed. What goes in is what is in the plan. |
+| [Earthmover](earthmover.md) | 63 | Moves a hill: 600 cubic metres a minute, 31 by 31 cells, up to 60 m deep. Cuts, fills, and stops when all is level. |
 

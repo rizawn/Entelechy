@@ -117,16 +117,17 @@ Puts three kinds of parts together: bearings, frames, shafts, belts, cages and r
 - 6 [Frame rail](../materials/frame_rail.md), 1 [Print head](../materials/print_head.md), 1 [Heated plate](../materials/heated_plate.md), 3 [Stepper motor](../materials/stepper_motor.md), 3 [Stepper drive](../materials/stepper_drive.md), 1 [Processor board](../materials/core_board.md) → 1 [Polymer printer](../manufacturing/polymer_printer.md) (45.0 N·m, 2.5 runs a minute at 60 rpm)
 - 1 [Motor kit, 230 V](../materials/motor_kit.md), 1 [Pipe flange](../materials/pipe_flange.md), 1 [Contactor](../electrical/contactor.md) → 1 [Motor of a machine](../materials/drive_kit.md) (45.0 N·m, 2.5 runs a minute at 60 rpm)
 - 6 [Frame rail](../materials/frame_rail.md), 3 [Machine plate](../materials/machine_plate.md), 12 [Steel bolts](../materials/steel_bolt.md), 1 [Crane mast](../materials/crane_mast.md) → 1 [Machine assembly bench](../manufacturing/machine_bench.md) (45.0 N·m, 2.5 runs a minute at 60 rpm)
+- 1 [Steel sheet](../materials/steel_sheet.md), 1 [Industrial bearing](../materials/industrial_bearing.md), 1 [Polymer sheet](../materials/polymer_sheet.md) → 3 [Rapid conveyor](../logistics/rapid_conveyor.md) (40.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 
-- RUNNING
-- WAITING: a material is missing, it says which
-- STOPPED: output full. Collect it or lead it away
-- BLOCKED: what stands ahead cannot take more
-- NO POWER: no source reaches it
-- TOO SLOW: under 5 rpm
-- STALLED: the load needs more torque than the source gives
+- PROCESSING
+- WAITING FOR INPUT: a material is missing, it says which
+- OUTPUT BLOCKED: full. Collect it or lead it away
+- OUTPUT BLOCKED: what stands ahead cannot take more
+- WAITING FOR POWER: no source reaches it
+- INSUFFICIENT TORQUE: too slow, under 5 rpm
+- INSUFFICIENT TORQUE: the load needs more torque than the source gives
 - HELD: a brake is applied
 
 ## Main uses

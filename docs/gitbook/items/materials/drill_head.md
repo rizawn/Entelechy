@@ -18,10 +18,10 @@ Steel teeth for rock.
 
 ## Main uses
 
-- Goes into: [Steam drill](../mining/steam_drill.md), [Industrial drill](../mining/industrial_drill.md), [Quarry machine](../mining/quarry_machine.md), [Board drill](../manufacturing/pcb_drill.md)
+- Goes into: [Steam drill](../mining/steam_drill.md), [Industrial drill](../mining/industrial_drill.md), [Quarry machine](../mining/quarry_machine.md), [Board drill](../manufacturing/pcb_drill.md), [Reinforced steam drill](../mining/reinforced_drill.md), [Direct current drill](../mining/dc_drill.md), [Geared electric drill](../mining/geared_drill.md), [Precision drill](../mining/precision_drill.md), [Smart drill](../mining/smart_drill.md), [Controlled drill](../mining/plc_drill.md), [Multi-head drill](../mining/multi_drill.md), [Hydraulic deep drill](../mining/hydraulic_drill.md)
 
 ## Related
 
-[Steel ingot](../materials/steel_ingot.md), [Steel rod](../materials/steel_rod.md), [Cutting tool](../materials/cutting_tool.md), [Steam drill](../mining/steam_drill.md), [Industrial drill](../mining/industrial_drill.md), [Quarry machine](../mining/quarry_machine.md), [Board drill](../manufacturing/pcb_drill.md)
+[Steel ingot](../materials/steel_ingot.md), [Steel rod](../materials/steel_rod.md), [Cutting tool](../materials/cutting_tool.md), [Steam drill](../mining/steam_drill.md), [Industrial drill](../mining/industrial_drill.md), [Quarry machine](../mining/quarry_machine.md), [Board drill](../manufacturing/pcb_drill.md), [Reinforced steam drill](../mining/reinforced_drill.md), [Direct current drill](../mining/dc_drill.md), [Geared electric drill](../mining/geared_drill.md) and 5 more
 
 [All materials and parts](README.md)

@@ -43,7 +43,7 @@ Measures the light where it stands.
 
 ### What its panel says, and what to do
 
-- NO CURRENT: no source reaches it, or the source stands still
+- WAITING FOR POWER: no source reaches it, or the source stands still
 - LIVE
 - OVERLOAD: the voltage drops for everyone. Take a load off or add a source
 - LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it
@@ -59,10 +59,10 @@ Measures the light where it stands.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Laser level](../tools/laser_level.md)
 
 ## Related
 
-[Photoresistor](../components/photoresistor.md), [Precision resistor](../components/precision_resistor.md), [Clear glass](../materials/electronic_glass.md), [Steel sheet](../materials/steel_sheet.md)
+[Photoresistor](../components/photoresistor.md), [Precision resistor](../components/precision_resistor.md), [Clear glass](../materials/electronic_glass.md), [Steel sheet](../materials/steel_sheet.md), [Laser level](../tools/laser_level.md)
 
 [All electronics and computers](README.md)

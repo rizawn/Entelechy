@@ -1,6 +1,6 @@
 # Route gate
 
-Holds one piece until it is told where to: ROUTE 1 left, 2 ahead, 3 right, 0 stay. READY 1 to 3 tell which way has room.
+Holds one piece until it is told where to: ROUTE 1 left, 2 ahead, 3 right, 0 stay. READY 1 to 3 tell which way has room. [T] shows programs to begin with.
 
 | | |
 |---|---|
@@ -43,7 +43,7 @@ Holds one piece until it is told where to: ROUTE 1 left, 2 ahead, 3 right, 0 sta
 
 ### What its panel says, and what to do
 
-- NO CURRENT: no source reaches it, or the source stands still
+- WAITING FOR POWER: no source reaches it, or the source stands still
 - LIVE
 - OVERLOAD: the voltage drops for everyone. Take a load off or add a source
 - LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it

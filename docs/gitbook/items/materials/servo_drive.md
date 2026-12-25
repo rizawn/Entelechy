@@ -20,10 +20,10 @@ Compares where a motor is with where it should be, a hundred times a second.
 
 ## Main uses
 
-- Goes into: [Servo axis](../electronics/linear_axis.md), [Indexing table](../electronics/indexing_table.md), [Robot controller](../materials/robot_controller.md), [Stacker crane](../electronics/stacker_crane.md), [Guided vehicle](../materials/guided_vehicle.md), [CNC lathe](../manufacturing/cnc_lathe.md), [CNC mill](../manufacturing/cnc_mill.md)
+- Goes into: [Servo axis](../electronics/linear_axis.md), [Indexing table](../electronics/indexing_table.md), [Robot controller](../materials/robot_controller.md), [Stacker crane](../electronics/stacker_crane.md), [Guided vehicle](../materials/guided_vehicle.md), [CNC lathe](../manufacturing/cnc_lathe.md), [CNC mill](../manufacturing/cnc_mill.md), [CNC mining rig](../mining/cnc_rig.md), [Extraction station](../mining/extraction_station.md), [Earthmover](../manufacturing/earthmover.md)
 
 ## Related
 
-[Copper-clad board](../materials/copper_clad_board.md), [Power MOSFET](../components/power_mosfet.md), [Microcontroller](../chips/microcontroller.md), [Heat sink](../materials/heat_sink.md), [Polymer casing](../materials/polymer_casing.md), [Servo axis](../electronics/linear_axis.md), [Indexing table](../electronics/indexing_table.md), [Robot controller](../materials/robot_controller.md), [Stacker crane](../electronics/stacker_crane.md), [Guided vehicle](../materials/guided_vehicle.md) and 2 more
+[Copper-clad board](../materials/copper_clad_board.md), [Power MOSFET](../components/power_mosfet.md), [Microcontroller](../chips/microcontroller.md), [Heat sink](../materials/heat_sink.md), [Polymer casing](../materials/polymer_casing.md), [Servo axis](../electronics/linear_axis.md), [Indexing table](../electronics/indexing_table.md), [Robot controller](../materials/robot_controller.md), [Stacker crane](../electronics/stacker_crane.md), [Guided vehicle](../materials/guided_vehicle.md) and 5 more
 
 [All materials and parts](README.md)

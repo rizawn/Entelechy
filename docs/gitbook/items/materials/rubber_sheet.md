@@ -18,10 +18,10 @@ Seals cold water and insulates wire.
 
 ## Main uses
 
-- Goes into: [Insulated cable](../materials/insulated_cable.md), [Copper coil](../materials/coil.md), [Water hose](../materials/water_hose.md), [Priming bulb](../tools/priming_bulb.md), [Measuring tape](../instrumentation/measuring_tape.md), [Reinforced rubber](../materials/reinforced_rubber.md), [Heavy coil](../materials/heavy_coil.md), [Control wire](../materials/control_wire.md), [Three-core cable](../materials/three_core_cable.md), [Combination pliers](../tools/pliers.md), [Crimping tool](../tools/crimping_tool.md), [Push button, closing](../electrical/push_button_no.md), [Jumper wire](../components/jumper_wire.md), [Sensor cable](../electronics/sensor_cable.md) and 4 more
+- Goes into: [Insulated cable](../materials/insulated_cable.md), [Copper coil](../materials/coil.md), [Water hose](../materials/water_hose.md), [Priming bulb](../tools/priming_bulb.md), [Measuring tape](../instrumentation/measuring_tape.md), [Reinforced rubber](../materials/reinforced_rubber.md), [Heavy coil](../materials/heavy_coil.md), [Control wire](../materials/control_wire.md), [Three-core cable](../materials/three_core_cable.md), [Combination pliers](../tools/pliers.md), [Crimping tool](../tools/crimping_tool.md), [Push button, closing](../electrical/push_button_no.md), [Jumper wire](../components/jumper_wire.md), [Sensor cable](../electronics/sensor_cable.md) and 5 more
 
 ## Related
 
-[Rubber gel](../materials/rubber_gel.md), [Insulated cable](../materials/insulated_cable.md), [Copper coil](../materials/coil.md), [Water hose](../materials/water_hose.md), [Priming bulb](../tools/priming_bulb.md), [Measuring tape](../instrumentation/measuring_tape.md), [Reinforced rubber](../materials/reinforced_rubber.md), [Heavy coil](../materials/heavy_coil.md), [Control wire](../materials/control_wire.md), [Three-core cable](../materials/three_core_cable.md) and 9 more
+[Rubber gel](../materials/rubber_gel.md), [Insulated cable](../materials/insulated_cable.md), [Copper coil](../materials/coil.md), [Water hose](../materials/water_hose.md), [Priming bulb](../tools/priming_bulb.md), [Measuring tape](../instrumentation/measuring_tape.md), [Reinforced rubber](../materials/reinforced_rubber.md), [Heavy coil](../materials/heavy_coil.md), [Control wire](../materials/control_wire.md), [Three-core cable](../materials/three_core_cable.md) and 10 more
 
 [All materials and parts](README.md)

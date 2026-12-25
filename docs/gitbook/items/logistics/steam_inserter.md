@@ -31,7 +31,7 @@ An arm that takes one item two cells ahead and puts it beside or behind itself. 
 
 ### What its panel says, and what to do
 
-- NO STEAM: connect it to a steam line
+- WAITING FOR FLUID: no steam. Connect it to a steam line
 
 ## Main uses
 

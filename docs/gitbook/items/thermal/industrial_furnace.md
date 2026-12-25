@@ -42,10 +42,10 @@ Melts washed iron, copper, tin and bronze four at a time. Needs a reinforced fou
 - NO FUEL
 - HEATING UP
 - DAMPER CLOSED
-- RUNNING
-- WAITING: a material is missing, it says which
-- STOPPED: output full. Collect it or lead it away
-- BLOCKED: what stands ahead cannot take more
+- PROCESSING
+- WAITING FOR INPUT: a material is missing, it says which
+- OUTPUT BLOCKED: full. Collect it or lead it away
+- OUTPUT BLOCKED: what stands ahead cannot take more
 
 ## Main uses
 

@@ -43,7 +43,7 @@ Gives 0 to 10 V for the pressure in its line: 0 to 250 bar in oil, 0 to 10 bar i
 
 ### What its panel says, and what to do
 
-- NO CURRENT: no source reaches it, or the source stands still
+- WAITING FOR POWER: no source reaches it, or the source stands still
 - LIVE
 - OVERLOAD: the voltage drops for everyone. Take a load off or add a source
 - LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it

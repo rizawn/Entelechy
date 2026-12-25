@@ -18,10 +18,10 @@ A small hard triangle. When an edge is blunt it is turned round.
 
 ## Main uses
 
-- Goes into: [Turning tool](../tools/turning_tool.md), [Twist drill set](../tools/twist_drill.md), [End mill set](../tools/end_mill.md), [Gear cutter set](../tools/gear_cutter.md)
+- Goes into: [Turning tool](../tools/turning_tool.md), [Twist drill set](../tools/twist_drill.md), [End mill set](../tools/end_mill.md), [Gear cutter set](../tools/gear_cutter.md), [Rock crown](../tools/rock_crown.md)
 
 ## Related
 
-[Dense ceramic](../materials/dense_ceramic.md), [Coke](../materials/coke.md), [Steel ingot](../materials/steel_ingot.md), [Turning tool](../tools/turning_tool.md), [Twist drill set](../tools/twist_drill.md), [End mill set](../tools/end_mill.md), [Gear cutter set](../tools/gear_cutter.md)
+[Dense ceramic](../materials/dense_ceramic.md), [Coke](../materials/coke.md), [Steel ingot](../materials/steel_ingot.md), [Turning tool](../tools/turning_tool.md), [Twist drill set](../tools/twist_drill.md), [End mill set](../tools/end_mill.md), [Gear cutter set](../tools/gear_cutter.md), [Rock crown](../tools/rock_crown.md)
 
 [All materials and parts](README.md)

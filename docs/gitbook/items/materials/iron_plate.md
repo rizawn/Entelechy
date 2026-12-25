@@ -21,10 +21,10 @@ For boilers, cylinders and presses.
 
 ## Main uses
 
-- Goes into: [Iron gear](../materials/iron_gear.md), [Metal tube](../materials/metal_tube.md), [Piston](../materials/piston_assembly.md), [Bench vice](../tools/bench_vice.md), [Wire die](../tools/wire_draw_die.md), [Bench press](../tools/bench_press.md), [Small boiler](../thermal/boiler.md), [Steam buffer](../thermal/steam_buffer.md), [Magnetic core](../materials/magnet_core.md), [Generator stator](../materials/generator_stator.md), [Steam assembler](../manufacturing/steam_assembler.md), [Assembler upgrade kit](../materials/assembler_upgrade_kit.md), [Iron shovel](../tools/iron_shovel.md), [Iron hoe](../tools/iron_hoe.md) and 12 more
+- Goes into: [Iron gear](../materials/iron_gear.md), [Metal tube](../materials/metal_tube.md), [Piston](../materials/piston_assembly.md), [Bench vice](../tools/bench_vice.md), [Wire die](../tools/wire_draw_die.md), [Bench press](../tools/bench_press.md), [Small boiler](../thermal/boiler.md), [Steam buffer](../thermal/steam_buffer.md), [Magnetic core](../materials/magnet_core.md), [Generator stator](../materials/generator_stator.md), [Steam assembler](../manufacturing/steam_assembler.md), [Assembler upgrade kit](../materials/assembler_upgrade_kit.md), [Iron shovel](../tools/iron_shovel.md), [Iron hoe](../tools/iron_hoe.md) and 13 more
 
 ## Related
 
-[Refined iron](../materials/refined_iron.md), [Iron gear](../materials/iron_gear.md), [Metal tube](../materials/metal_tube.md), [Piston](../materials/piston_assembly.md), [Bench vice](../tools/bench_vice.md), [Wire die](../tools/wire_draw_die.md), [Bench press](../tools/bench_press.md), [Small boiler](../thermal/boiler.md), [Steam buffer](../thermal/steam_buffer.md), [Magnetic core](../materials/magnet_core.md) and 17 more
+[Refined iron](../materials/refined_iron.md), [Iron gear](../materials/iron_gear.md), [Metal tube](../materials/metal_tube.md), [Piston](../materials/piston_assembly.md), [Bench vice](../tools/bench_vice.md), [Wire die](../tools/wire_draw_die.md), [Bench press](../tools/bench_press.md), [Small boiler](../thermal/boiler.md), [Steam buffer](../thermal/steam_buffer.md), [Magnetic core](../materials/magnet_core.md) and 18 more
 
 [All materials and parts](README.md)

@@ -18,10 +18,10 @@ Steam pushes it back and forth.
 
 ## Main uses
 
-- Goes into: [Hand water pump](../fluids/hand_water_pump.md), [Steam crank](../power/steam_crank.md), [Small steam engine](../power/steam_engine.md), [Steam inserter](../logistics/steam_inserter.md)
+- Goes into: [Hand water pump](../fluids/hand_water_pump.md), [Steam crank](../power/steam_crank.md), [Small steam engine](../power/steam_engine.md), [Steam inserter](../logistics/steam_inserter.md), [Steam piston drill](../mining/steam_piston_drill.md)
 
 ## Related
 
-[Iron plate](../materials/iron_plate.md), [Iron rod](../materials/iron_rod.md), [Heat-proof seal](../materials/metal_seal.md), [Hand water pump](../fluids/hand_water_pump.md), [Steam crank](../power/steam_crank.md), [Small steam engine](../power/steam_engine.md), [Steam inserter](../logistics/steam_inserter.md)
+[Iron plate](../materials/iron_plate.md), [Iron rod](../materials/iron_rod.md), [Heat-proof seal](../materials/metal_seal.md), [Hand water pump](../fluids/hand_water_pump.md), [Steam crank](../power/steam_crank.md), [Small steam engine](../power/steam_engine.md), [Steam inserter](../logistics/steam_inserter.md), [Steam piston drill](../mining/steam_piston_drill.md)
 
 [All materials and parts](README.md)

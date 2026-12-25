@@ -34,6 +34,7 @@
 | [Wire stripper](bench_stripper.md) | 10 | Bares the ends of a cable. |
 | [Coil winder](bench_winder.md) | 10 | Winds wire evenly on a core. |
 | [Insulation jig](bench_insulation_jig.md) | 10 | Guides a wire into its rubber sleeve. |
+| [Industrial blasting charge](blasting_charge.md) | 11 | Takes a hill down to a level, up to 8 by 8 cells at once and never deeper. Mark two corners; nothing that is built comes to harm. |
 
 ## Era II, Industrial Revolution
 
@@ -84,6 +85,7 @@
 | [Hand drill](hand_drill.md) | 33 | Drills the holes of a board, one after the other. |
 | [Inspection lens](inspection_lens.md) | 31 | Look at a board or breadboard with it: it tells what is wrong with it. |
 | [Logic probe](logic_probe.md) | 31 | Hold it to a housing or controller: it shows which posts are high, low or open. |
+| [Laser level](laser_level.md) | 35 | Takes a height from 60 m away for hoe and charge, and paints the ground around: red stands above it, blue lies below. |
 
 ## Era VI, Automation
 
@@ -103,4 +105,5 @@
 | [Twist drill set](twist_drill.md) | 60 | 3 to 40 mm. For a CNC lathe or mill. |
 | [End mill set](end_mill.md) | 60 | 4 to 20 mm. For a CNC mill: profiles, pockets and slots. |
 | [Gear cutter set](gear_cutter.md) | 60 | One cutter for each module from 1 to 6. For a CNC mill. |
+| [Rock crown](rock_crown.md) | 60 | Six carbide teeth on a steel ring. A CNC mining rig brings up twenty thousand pieces with one. |
 

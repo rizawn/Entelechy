@@ -43,7 +43,7 @@ Feels how heavy what lies in the crate, on the pallet or on the belt behind it i
 
 ### What its panel says, and what to do
 
-- NO CURRENT: no source reaches it, or the source stands still
+- WAITING FOR POWER: no source reaches it, or the source stands still
 - LIVE
 - OVERLOAD: the voltage drops for everyone. Take a load off or add a source
 - LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it
@@ -59,10 +59,10 @@ Feels how heavy what lies in the crate, on the pallet or on the belt behind it i
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Controlled drill](../mining/plc_drill.md)
 
 ## Related
 
-[Load cell](../materials/load_cell.md), [Operational amplifier](../components/operational_amplifier.md), [Sealed casing](../materials/sealed_casing.md)
+[Load cell](../materials/load_cell.md), [Operational amplifier](../components/operational_amplifier.md), [Sealed casing](../materials/sealed_casing.md), [Controlled drill](../mining/plc_drill.md)
 
 [All electronics and computers](README.md)

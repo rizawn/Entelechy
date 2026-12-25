@@ -39,10 +39,10 @@ Ore, coke and limestone go in, cast iron and slag come out. Burns coke or charco
 - NO FUEL
 - HEATING UP
 - DAMPER CLOSED
-- RUNNING
-- WAITING: a material is missing, it says which
-- STOPPED: output full. Collect it or lead it away
-- BLOCKED: what stands ahead cannot take more
+- PROCESSING
+- WAITING FOR INPUT: a material is missing, it says which
+- OUTPUT BLOCKED: full. Collect it or lead it away
+- OUTPUT BLOCKED: what stands ahead cannot take more
 
 ## Main uses
 

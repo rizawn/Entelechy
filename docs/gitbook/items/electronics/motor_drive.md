@@ -43,7 +43,7 @@
 
 ### What its panel says, and what to do
 
-- NO CURRENT: no source reaches it, or the source stands still
+- WAITING FOR POWER: no source reaches it, or the source stands still
 - LIVE
 - OVERLOAD: the voltage drops for everyone. Take a load off or add a source
 - LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it
@@ -52,10 +52,10 @@
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Smart drill](../mining/smart_drill.md), [Controlled drill](../mining/plc_drill.md), [Grading rig](../manufacturing/grading_rig.md)
 
 ## Related
 
-[Power MOSFET](../components/power_mosfet.md), [Power diode](../components/power_diode.md), [Power inductor](../components/power_inductor.md), [Reservoir capacitor](../components/reservoir_capacitor.md), [Switch box](../materials/electrical_enclosure.md)
+[Power MOSFET](../components/power_mosfet.md), [Power diode](../components/power_diode.md), [Power inductor](../components/power_inductor.md), [Reservoir capacitor](../components/reservoir_capacitor.md), [Switch box](../materials/electrical_enclosure.md), [Smart drill](../mining/smart_drill.md), [Controlled drill](../mining/plc_drill.md), [Grading rig](../manufacturing/grading_rig.md)
 
 [All electronics and computers](README.md)

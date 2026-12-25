@@ -18,10 +18,10 @@ Carries 200 pieces. Put it on a rail, couple it by running another car against i
 
 ## Main uses
 
-- Used by hand, as described above.
+- Goes into: [Mixer wagon](../materials/mixer_wagon.md)
 
 ## Related
 
-[Steel machine frame](../materials/steel_frame.md), [Wheelset](../materials/wheelset.md), [Coupler](../materials/coupler.md), [Steel sheet](../materials/steel_sheet.md)
+[Steel machine frame](../materials/steel_frame.md), [Wheelset](../materials/wheelset.md), [Coupler](../materials/coupler.md), [Steel sheet](../materials/steel_sheet.md), [Mixer wagon](../materials/mixer_wagon.md)
 
 [All materials and parts](README.md)

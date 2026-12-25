@@ -18,10 +18,10 @@ The chamber a piston runs in.
 
 ## Main uses
 
-- Goes into: [Hand water pump](../fluids/hand_water_pump.md), [Steam buffer](../thermal/steam_buffer.md), [Steam crank](../power/steam_crank.md), [Small steam engine](../power/steam_engine.md), [Steam inserter](../logistics/steam_inserter.md)
+- Goes into: [Hand water pump](../fluids/hand_water_pump.md), [Steam buffer](../thermal/steam_buffer.md), [Steam crank](../power/steam_crank.md), [Small steam engine](../power/steam_engine.md), [Steam inserter](../logistics/steam_inserter.md), [Steam piston drill](../mining/steam_piston_drill.md), [Industrial blasting charge](../tools/blasting_charge.md)
 
 ## Related
 
-[Metal tube](../materials/metal_tube.md), [Iron rod](../materials/iron_rod.md), [Heat-proof seal](../materials/metal_seal.md), [Hand water pump](../fluids/hand_water_pump.md), [Steam buffer](../thermal/steam_buffer.md), [Steam crank](../power/steam_crank.md), [Small steam engine](../power/steam_engine.md), [Steam inserter](../logistics/steam_inserter.md)
+[Metal tube](../materials/metal_tube.md), [Iron rod](../materials/iron_rod.md), [Heat-proof seal](../materials/metal_seal.md), [Hand water pump](../fluids/hand_water_pump.md), [Steam buffer](../thermal/steam_buffer.md), [Steam crank](../power/steam_crank.md), [Small steam engine](../power/steam_engine.md), [Steam inserter](../logistics/steam_inserter.md), [Steam piston drill](../mining/steam_piston_drill.md), [Industrial blasting charge](../tools/blasting_charge.md)
 
 [All materials and parts](README.md)

@@ -19,10 +19,10 @@ For pistons, cranks and fasteners.
 
 ## Main uses
 
-- Goes into: [Iron gear](../materials/iron_gear.md), [Fastener pack](../materials/iron_fastener_pack.md), [Cylinder](../materials/metal_cylinder.md), [Piston](../materials/piston_assembly.md), [Crankshaft](../materials/crankshaft_assembly.md), [Metal shears](../tools/manual_shears.md), [Bench vice](../tools/bench_vice.md), [Hand roller](../tools/bench_roller.md), [Bench press](../tools/bench_press.md), [Wire stripper](../tools/bench_stripper.md), [Siphon shutoff](../fluids/siphon_valve.md), [Water valve](../fluids/water_valve.md), [Hand water pump](../fluids/hand_water_pump.md), [Steam valve](../thermal/steam_valve.md) and 16 more
+- Goes into: [Iron gear](../materials/iron_gear.md), [Fastener pack](../materials/iron_fastener_pack.md), [Cylinder](../materials/metal_cylinder.md), [Piston](../materials/piston_assembly.md), [Crankshaft](../materials/crankshaft_assembly.md), [Metal shears](../tools/manual_shears.md), [Bench vice](../tools/bench_vice.md), [Hand roller](../tools/bench_roller.md), [Bench press](../tools/bench_press.md), [Wire stripper](../tools/bench_stripper.md), [Siphon shutoff](../fluids/siphon_valve.md), [Water valve](../fluids/water_valve.md), [Hand water pump](../fluids/hand_water_pump.md), [Steam valve](../thermal/steam_valve.md) and 17 more
 
 ## Related
 
-[Refined iron](../materials/refined_iron.md), [Iron gear](../materials/iron_gear.md), [Fastener pack](../materials/iron_fastener_pack.md), [Cylinder](../materials/metal_cylinder.md), [Piston](../materials/piston_assembly.md), [Crankshaft](../materials/crankshaft_assembly.md), [Metal shears](../tools/manual_shears.md), [Bench vice](../tools/bench_vice.md), [Hand roller](../tools/bench_roller.md), [Bench press](../tools/bench_press.md) and 21 more
+[Refined iron](../materials/refined_iron.md), [Iron gear](../materials/iron_gear.md), [Fastener pack](../materials/iron_fastener_pack.md), [Cylinder](../materials/metal_cylinder.md), [Piston](../materials/piston_assembly.md), [Crankshaft](../materials/crankshaft_assembly.md), [Metal shears](../tools/manual_shears.md), [Bench vice](../tools/bench_vice.md), [Hand roller](../tools/bench_roller.md), [Bench press](../tools/bench_press.md) and 22 more
 
 [All materials and parts](README.md)

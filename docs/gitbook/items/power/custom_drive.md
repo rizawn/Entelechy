@@ -31,9 +31,9 @@ An open frame. Fit the gears you choose: their teeth set the ratio.
 
 ### What its panel says, and what to do
 
-- NO POWER: no source reaches it
-- TOO SLOW: under 5 rpm
-- STALLED: the load needs more torque than the source gives
+- WAITING FOR POWER: no source reaches it
+- INSUFFICIENT TORQUE: too slow, under 5 rpm
+- INSUFFICIENT TORQUE: the load needs more torque than the source gives
 - HELD: a brake is applied
 
 ## Main uses

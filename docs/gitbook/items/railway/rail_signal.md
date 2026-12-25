@@ -1,6 +1,6 @@
 # Rail signal
 
-Faces the rail on the right of the coming train. With 24 V it shows clear; without current it is at danger and automatic trains wait.
+Faces the rail on the right of the coming train. With 24 V it shows clear; without current it is at danger and automatic trains wait. [T] shows programs to begin with.
 
 | | |
 |---|---|
@@ -40,7 +40,7 @@ Faces the rail on the right of the coming train. With 24 V it shows clear; witho
 
 ### What its panel says, and what to do
 
-- NO CURRENT: no source reaches it, or the source stands still
+- WAITING FOR POWER: no source reaches it, or the source stands still
 - LIVE
 - OVERLOAD: the voltage drops for everyone. Take a load off or add a source
 - LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it

@@ -1,6 +1,6 @@
 # Steam drill
 
-Drills an open patch with steam alone, no shaft needed. Shows what the patch still holds.
+A steel bit that turns by steam alone, no shaft needed. Takes hard ore from the surface.
 
 | | |
 |---|---|
@@ -33,24 +33,24 @@ Drills an open patch with steam alone, no shaft needed. Shows what the patch sti
 
 - from the patch → 1 [Ore](../resources/ore.md) (12 turns a run, steam 600 W)
 - from the patch → 1 [Stone](../resources/stone.md) (8 turns a run, steam 600 W)
-- from the patch → 2 [Coal](../resources/coal.md) (20 turns a run, steam 600 W)
-- from the patch → 2 [Iron ore](../resources/iron_ore.md) (28 turns a run, steam 600 W)
-- from the patch → 2 [Copper ore](../resources/copper_ore.md) (28 turns a run, steam 600 W)
-- from the patch → 2 [Clay](../resources/clay.md) (16 turns a run, steam 600 W)
-- from the patch → 2 [Sand](../resources/sand.md) (16 turns a run, steam 600 W)
-- from the patch → 2 [Limestone](../resources/limestone.md) (24 turns a run, steam 600 W)
-- from the patch → 2 [Gravel](../materials/gravel.md) (16 turns a run, steam 600 W)
-- from the patch → 2 [Tin ore](../resources/tin_ore.md) (28 turns a run, steam 600 W)
-- from the patch → 2 [Silica sand](../resources/silica_sand.md) (16 turns a run, steam 600 W)
-- from the patch → 2 [Fireclay](../resources/fireclay.md) (16 turns a run, steam 600 W)
+- from the patch → 4 [Coal](../resources/coal.md) (12 turns a run, steam 600 W)
+- from the patch → 4 [Iron ore](../resources/iron_ore.md) (12 turns a run, steam 600 W)
+- from the patch → 4 [Copper ore](../resources/copper_ore.md) (12 turns a run, steam 600 W)
+- from the patch → 4 [Clay](../resources/clay.md) (12 turns a run, steam 600 W)
+- from the patch → 4 [Sand](../resources/sand.md) (12 turns a run, steam 600 W)
+- from the patch → 4 [Limestone](../resources/limestone.md) (12 turns a run, steam 600 W)
+- from the patch → 4 [Gravel](../materials/gravel.md) (12 turns a run, steam 600 W)
+- from the patch → 4 [Tin ore](../resources/tin_ore.md) (12 turns a run, steam 600 W)
+- from the patch → 4 [Silica sand](../resources/silica_sand.md) (12 turns a run, steam 600 W)
+- from the patch → 4 [Fireclay](../resources/fireclay.md) (12 turns a run, steam 600 W)
 
 ### What its panel says, and what to do
 
-- RUNNING
-- WAITING: a material is missing, it says which
-- STOPPED: output full. Collect it or lead it away
-- BLOCKED: what stands ahead cannot take more
-- NO STEAM: connect it to a steam line
+- PROCESSING
+- WAITING FOR INPUT: a material is missing, it says which
+- OUTPUT BLOCKED: full. Collect it or lead it away
+- OUTPUT BLOCKED: what stands ahead cannot take more
+- WAITING FOR FLUID: no steam. Connect it to a steam line
 - USED UP: this patch has nothing left. Move the drill
 
 ## Main uses

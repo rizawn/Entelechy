@@ -31,7 +31,7 @@ Power source: two cylinders and a flywheel. 480 W at best, from a whole boiler's
 
 ### What its panel says, and what to do
 
-- NO STEAM: connect it to a steam line
+- WAITING FOR FLUID: no steam. Connect it to a steam line
 
 ## Main uses
 

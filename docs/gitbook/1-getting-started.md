@@ -7,6 +7,7 @@
 3. Make a crank, a shaft and a crusher. Put them in a row so that the shaft ends meet, hold the left button on the crank, and it turns.
 4. Look at a machine: the panel says what it does, what it is waiting for and how fast it turns.
 5. The journal, **J**, shows the goals of your stage. A finished stage opens the next recipes.
+6. Then let machines dig: [Mining](guides/14-mining.md) leads to the first line that runs by itself.
 
 ## Keys
 
@@ -20,7 +21,9 @@
 | T, with a cable in the hand | choose the pair of posts the end goes to |
 | G or middle mouse | take what you look at into the hand to build more |
 | I or Tab, J, M | bag and crafting, journal, map |
-| N | show only one kind of line: shafts, water, steam, current |
+| H | set the machine you look at like the one you took last |
+| N, Shift+N | overlays: lines, ore, the way of goods, state of machines, bottlenecks |
+| K | in a laboratory: make a test fixture of a machine |
 | V | first person or engineering camera |
 | F5 | save |
 

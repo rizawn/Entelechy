@@ -42,7 +42,7 @@
 
 ### What its panel says, and what to do
 
-- NO CURRENT: no source reaches it, or the source stands still
+- WAITING FOR POWER: no source reaches it, or the source stands still
 - LIVE
 - OVERLOAD: the voltage drops for everyone. Take a load off or add a source
 - LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it
@@ -51,10 +51,10 @@
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Direct current drill](../mining/dc_drill.md)
 
 ## Related
 
-[Industrial rotor](../materials/industrial_rotor.md), [Wound stator](../materials/wound_stator.md), [Commutator](../materials/commutator.md), [Brushes](../materials/brush_assembly.md), [Mounting plate](../materials/mounting_plate.md)
+[Industrial rotor](../materials/industrial_rotor.md), [Wound stator](../materials/wound_stator.md), [Commutator](../materials/commutator.md), [Brushes](../materials/brush_assembly.md), [Mounting plate](../materials/mounting_plate.md), [Direct current drill](../mining/dc_drill.md)
 
 [All electrical](README.md)

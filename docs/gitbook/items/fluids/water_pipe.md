@@ -35,10 +35,10 @@ Leads cold water. Steam parts do not fit it.
 
 ## Main uses
 
-- Goes into: [Water junction](../fluids/fluid_junction.md), [Water valve](../fluids/water_valve.md), [Concrete mixer](../manufacturing/concrete_mixer.md), [Ore washer](../manufacturing/ore_washer.md), [Check valve](../fluids/check_valve.md), [Drain valve](../fluids/drain_valve.md), [Water meter](../instrumentation/water_meter.md)
+- Goes into: [Water junction](../fluids/fluid_junction.md), [Water valve](../fluids/water_valve.md), [Concrete mixer](../manufacturing/concrete_mixer.md), [Ore washer](../manufacturing/ore_washer.md), [Check valve](../fluids/check_valve.md), [Drain valve](../fluids/drain_valve.md), [Water meter](../instrumentation/water_meter.md), [Pouring boom](../logistics/pouring_boom.md)
 
 ## Related
 
-[Metal tube](../materials/metal_tube.md), [Water junction](../fluids/fluid_junction.md), [Water valve](../fluids/water_valve.md), [Concrete mixer](../manufacturing/concrete_mixer.md), [Ore washer](../manufacturing/ore_washer.md), [Check valve](../fluids/check_valve.md), [Drain valve](../fluids/drain_valve.md), [Water meter](../instrumentation/water_meter.md)
+[Metal tube](../materials/metal_tube.md), [Water junction](../fluids/fluid_junction.md), [Water valve](../fluids/water_valve.md), [Concrete mixer](../manufacturing/concrete_mixer.md), [Ore washer](../manufacturing/ore_washer.md), [Check valve](../fluids/check_valve.md), [Drain valve](../fluids/drain_valve.md), [Water meter](../instrumentation/water_meter.md), [Pouring boom](../logistics/pouring_boom.md)
 
 [All fluids](README.md)

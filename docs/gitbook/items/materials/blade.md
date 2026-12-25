@@ -18,10 +18,10 @@ Copper edge, ground sharp.
 
 ## Main uses
 
-- Goes into: [Copper axe](../tools/copper_axe.md), [Copper pickaxe](../tools/copper_pickaxe.md), [Rock drill](../mining/drill.md), [Lathe](../manufacturing/lathe.md), [Metal shears](../tools/manual_shears.md), [Wire die](../tools/wire_draw_die.md), [Wire cutter](../tools/bench_cutter.md), [Wire stripper](../tools/bench_stripper.md), [Rebar cutter](../tools/rebar_cutter.md)
+- Goes into: [Copper axe](../tools/copper_axe.md), [Copper pickaxe](../tools/copper_pickaxe.md), [Shaft drill](../mining/drill.md), [Lathe](../manufacturing/lathe.md), [Metal shears](../tools/manual_shears.md), [Wire die](../tools/wire_draw_die.md), [Wire cutter](../tools/bench_cutter.md), [Wire stripper](../tools/bench_stripper.md), [Rebar cutter](../tools/rebar_cutter.md), [Steam piston drill](../mining/steam_piston_drill.md)
 
 ## Related
 
-[Copper plate](../materials/copper_plate.md), [Copper axe](../tools/copper_axe.md), [Copper pickaxe](../tools/copper_pickaxe.md), [Rock drill](../mining/drill.md), [Lathe](../manufacturing/lathe.md), [Metal shears](../tools/manual_shears.md), [Wire die](../tools/wire_draw_die.md), [Wire cutter](../tools/bench_cutter.md), [Wire stripper](../tools/bench_stripper.md), [Rebar cutter](../tools/rebar_cutter.md)
+[Copper plate](../materials/copper_plate.md), [Copper axe](../tools/copper_axe.md), [Copper pickaxe](../tools/copper_pickaxe.md), [Shaft drill](../mining/drill.md), [Lathe](../manufacturing/lathe.md), [Metal shears](../tools/manual_shears.md), [Wire die](../tools/wire_draw_die.md), [Wire cutter](../tools/bench_cutter.md), [Wire stripper](../tools/bench_stripper.md), [Rebar cutter](../tools/rebar_cutter.md) and 1 more
 
 [All materials and parts](README.md)

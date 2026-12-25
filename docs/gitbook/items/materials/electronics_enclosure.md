@@ -20,10 +20,10 @@ Sealed, with a heat sink through its wall.
 
 ## Main uses
 
-- Goes into: [Control rack](../electronics/control_rack.md), [Robot controller](../materials/robot_controller.md)
+- Goes into: [Control rack](../electronics/control_rack.md), [Robot controller](../materials/robot_controller.md), [Smart drill](../mining/smart_drill.md), [CNC mining rig](../mining/cnc_rig.md)
 
 ## Related
 
-[Sealed casing](../materials/sealed_casing.md), [Heat sink](../materials/heat_sink.md), [Thermal pad](../materials/thermal_pad.md), [Control rack](../electronics/control_rack.md), [Robot controller](../materials/robot_controller.md)
+[Sealed casing](../materials/sealed_casing.md), [Heat sink](../materials/heat_sink.md), [Thermal pad](../materials/thermal_pad.md), [Control rack](../electronics/control_rack.md), [Robot controller](../materials/robot_controller.md), [Smart drill](../mining/smart_drill.md), [CNC mining rig](../mining/cnc_rig.md)
 
 [All materials and parts](README.md)

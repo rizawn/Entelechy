@@ -20,10 +20,10 @@ Eight inputs, each kept apart from the next by light.
 
 ## Main uses
 
-- Goes into: [Input module](../electronics/plc_inputs.md), [Counter module](../electronics/plc_counter.md), [Fieldbus node](../electronics/bus_node.md)
+- Goes into: [Input module](../electronics/plc_inputs.md), [Counter module](../electronics/plc_counter.md), [Fieldbus node](../electronics/bus_node.md), [Controlled drill](../mining/plc_drill.md), [Multi-head drill](../mining/multi_drill.md), [Grading rig](../manufacturing/grading_rig.md)
 
 ## Related
 
-[Copper-clad board](../materials/copper_clad_board.md), [Light coupler](../materials/isolator_chip.md), [Schmitt inverter chip](../chips/ic_schmitt.md), [Solder paste](../materials/solder_paste.md), [Input module](../electronics/plc_inputs.md), [Counter module](../electronics/plc_counter.md), [Fieldbus node](../electronics/bus_node.md)
+[Copper-clad board](../materials/copper_clad_board.md), [Light coupler](../materials/isolator_chip.md), [Schmitt inverter chip](../chips/ic_schmitt.md), [Solder paste](../materials/solder_paste.md), [Input module](../electronics/plc_inputs.md), [Counter module](../electronics/plc_counter.md), [Fieldbus node](../electronics/bus_node.md), [Controlled drill](../mining/plc_drill.md), [Multi-head drill](../mining/multi_drill.md), [Grading rig](../manufacturing/grading_rig.md)
 
 [All materials and parts](README.md)

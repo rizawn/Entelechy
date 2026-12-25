@@ -20,10 +20,10 @@ A blank with pegs for teeth.
 
 ## Main uses
 
-- Goes into: [Gearbox](../power/gearbox.md), [Shaft junction](../power/junction.md), [Splitter](../logistics/splitter.md), [Sorter](../logistics/sorter.md), [Sifter](../manufacturing/sifter.md), [Trip hammer](../manufacturing/trip_hammer.md), [Rock drill](../mining/drill.md), [Lathe](../manufacturing/lathe.md), [Reduction gears](../power/gears_large.md)
+- Goes into: [Gearbox](../power/gearbox.md), [Shaft junction](../power/junction.md), [Splitter](../logistics/splitter.md), [Sorter](../logistics/sorter.md), [Sifter](../manufacturing/sifter.md), [Trip hammer](../manufacturing/trip_hammer.md), [Shaft drill](../mining/drill.md), [Lathe](../manufacturing/lathe.md), [Reduction gears](../power/gears_large.md)
 
 ## Related
 
-[Gear blank](../materials/gear_blank.md), [Pegs](../materials/peg.md), [Gearbox](../power/gearbox.md), [Shaft junction](../power/junction.md), [Splitter](../logistics/splitter.md), [Sorter](../logistics/sorter.md), [Sifter](../manufacturing/sifter.md), [Trip hammer](../manufacturing/trip_hammer.md), [Rock drill](../mining/drill.md), [Lathe](../manufacturing/lathe.md) and 1 more
+[Gear blank](../materials/gear_blank.md), [Pegs](../materials/peg.md), [Gearbox](../power/gearbox.md), [Shaft junction](../power/junction.md), [Splitter](../logistics/splitter.md), [Sorter](../logistics/sorter.md), [Sifter](../manufacturing/sifter.md), [Trip hammer](../manufacturing/trip_hammer.md), [Shaft drill](../mining/drill.md), [Lathe](../manufacturing/lathe.md) and 1 more
 
 [All materials and parts](README.md)

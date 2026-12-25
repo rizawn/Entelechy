@@ -43,7 +43,7 @@ Counts the teeth that pass by. Stands against a turning machine.
 
 ### What its panel says, and what to do
 
-- NO CURRENT: no source reaches it, or the source stands still
+- WAITING FOR POWER: no source reaches it, or the source stands still
 - LIVE
 - OVERLOAD: the voltage drops for everyone. Take a load off or add a source
 - LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it
@@ -59,10 +59,10 @@ Counts the teeth that pass by. Stands against a turning machine.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Precision drill](../mining/precision_drill.md)
 
 ## Related
 
-[Permanent magnet](../materials/permanent_magnet.md), [Signal inductor](../components/signal_inductor.md), [Signal diode](../components/signal_diode.md), [Operational amplifier](../components/operational_amplifier.md)
+[Permanent magnet](../materials/permanent_magnet.md), [Signal inductor](../components/signal_inductor.md), [Signal diode](../components/signal_diode.md), [Operational amplifier](../components/operational_amplifier.md), [Precision drill](../mining/precision_drill.md)
 
 [All electronics and computers](README.md)

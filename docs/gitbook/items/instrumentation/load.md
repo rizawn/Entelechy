@@ -31,9 +31,9 @@ Adds a steady 4 N·m of resistance, for testing a line.
 
 ### What its panel says, and what to do
 
-- NO POWER: no source reaches it
-- TOO SLOW: under 5 rpm
-- STALLED: the load needs more torque than the source gives
+- WAITING FOR POWER: no source reaches it
+- INSUFFICIENT TORQUE: too slow, under 5 rpm
+- INSUFFICIENT TORQUE: the load needs more torque than the source gives
 - HELD: a brake is applied
 
 ## Main uses

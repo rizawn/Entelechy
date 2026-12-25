@@ -20,10 +20,10 @@ Rubber with two layers of steel wire. Hang it between two oil ports, up to 8 m.
 
 ## Main uses
 
-- Used by hand, as described above.
+- Goes into: [Hydraulic deep drill](../mining/hydraulic_drill.md)
 
 ## Related
 
-[Reinforced rubber](../materials/reinforced_rubber.md), [Steel wire](../materials/steel_wire.md), [Bronze fitting](../materials/bronze_fitting.md)
+[Reinforced rubber](../materials/reinforced_rubber.md), [Steel wire](../materials/steel_wire.md), [Bronze fitting](../materials/bronze_fitting.md), [Hydraulic deep drill](../mining/hydraulic_drill.md)
 
 [All materials and parts](README.md)

@@ -37,10 +37,10 @@ Turns a shaft with oil: slow, strong, and it may stand still under load for as l
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Hydraulic deep drill](../mining/hydraulic_drill.md)
 
 ## Related
 
-[Gear pump](../materials/gear_pump.md), [Steel shaft](../power/steel_shaft.md), [Steel plate](../materials/steel_plate.md)
+[Gear pump](../materials/gear_pump.md), [Steel shaft](../power/steel_shaft.md), [Steel plate](../materials/steel_plate.md), [Hydraulic deep drill](../mining/hydraulic_drill.md)
 
 [All power](README.md)

@@ -1,6 +1,6 @@
 # Quarry machine
 
-Breaks stone, limestone and gravel, six pieces a run. Not for ore.
+Breaks stone, limestone and gravel, much at a time. Not for ore.
 
 | | |
 |---|---|
@@ -32,18 +32,18 @@ Breaks stone, limestone and gravel, six pieces a run. Not for ore.
 ### Recipes
 
 - from the patch → 3 [Stone](../resources/stone.md) (52.0 N·m, 7.5 runs a minute at 60 rpm)
-- from the patch → 6 [Limestone](../resources/limestone.md) (52.0 N·m, 2.5 runs a minute at 60 rpm)
-- from the patch → 6 [Gravel](../materials/gravel.md) (28.0 N·m, 3.8 runs a minute at 60 rpm)
+- from the patch → 8 [Limestone](../resources/limestone.md) (52.0 N·m, 5.0 runs a minute at 60 rpm)
+- from the patch → 8 [Gravel](../materials/gravel.md) (28.0 N·m, 5.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 
-- RUNNING
-- WAITING: a material is missing, it says which
-- STOPPED: output full. Collect it or lead it away
-- BLOCKED: what stands ahead cannot take more
-- NO POWER: no source reaches it
-- TOO SLOW: under 5 rpm
-- STALLED: the load needs more torque than the source gives
+- PROCESSING
+- WAITING FOR INPUT: a material is missing, it says which
+- OUTPUT BLOCKED: full. Collect it or lead it away
+- OUTPUT BLOCKED: what stands ahead cannot take more
+- WAITING FOR POWER: no source reaches it
+- INSUFFICIENT TORQUE: too slow, under 5 rpm
+- INSUFFICIENT TORQUE: the load needs more torque than the source gives
 - HELD: a brake is applied
 - USED UP: this patch has nothing left. Move the drill
 

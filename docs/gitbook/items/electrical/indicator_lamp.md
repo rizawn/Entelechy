@@ -27,10 +27,10 @@
 
 ## Main uses
 
-- Goes into: [Signal lamp](../electrical/signal_lamp.md), [Rail signal](../railway/rail_signal.md)
+- Goes into: [Signal lamp](../electrical/signal_lamp.md), [Rail signal](../railway/rail_signal.md), [Laser level](../tools/laser_level.md)
 
 ## Related
 
-[Lamp bulb](../materials/lamp_bulb.md), [Terminal block](../materials/terminal_block.md), [Signal lamp](../electrical/signal_lamp.md), [Rail signal](../railway/rail_signal.md)
+[Lamp bulb](../materials/lamp_bulb.md), [Terminal block](../materials/terminal_block.md), [Signal lamp](../electrical/signal_lamp.md), [Rail signal](../railway/rail_signal.md), [Laser level](../tools/laser_level.md)
 
 [All electrical](README.md)

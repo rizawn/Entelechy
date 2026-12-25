@@ -40,11 +40,11 @@ Puts two materials together with steam: cable, coils, fasteners and more. Slow b
 
 ### What its panel says, and what to do
 
-- RUNNING
-- WAITING: a material is missing, it says which
-- STOPPED: output full. Collect it or lead it away
-- BLOCKED: what stands ahead cannot take more
-- NO STEAM: connect it to a steam line
+- PROCESSING
+- WAITING FOR INPUT: a material is missing, it says which
+- OUTPUT BLOCKED: full. Collect it or lead it away
+- OUTPUT BLOCKED: what stands ahead cannot take more
+- WAITING FOR FLUID: no steam. Connect it to a steam line
 
 ## Main uses
 

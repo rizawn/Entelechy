@@ -18,10 +18,10 @@ Tin with a little copper in it. Holds better than tin and lead.
 
 ## Main uses
 
-- Goes into: [Solder wire](../materials/solder_wire.md), [Solder paste](../materials/solder_paste.md)
+- Goes into: [Solder wire](../materials/solder_wire.md), [Solder paste](../materials/solder_paste.md), [Rock crown](../tools/rock_crown.md)
 
 ## Related
 
-[Refined tin](../materials/refined_tin.md), [Copper grit](../materials/copper_grit.md), [Solder wire](../materials/solder_wire.md), [Solder paste](../materials/solder_paste.md)
+[Refined tin](../materials/refined_tin.md), [Copper grit](../materials/copper_grit.md), [Solder wire](../materials/solder_wire.md), [Solder paste](../materials/solder_paste.md), [Rock crown](../tools/rock_crown.md)
 
 [All materials and parts](README.md)

@@ -87,5 +87,5 @@
 | [Air pick unit](air_gripper.md) | 58 | Jaws on a sliding arm. Air in G closes them on a piece behind, the arm carries it to the front, and without air they let go, wherever that is. |
 | [Air clamp](air_clamp.md) | 58 | Holds light work on the machine in front of it. That machine then works only while the clamp is tight. |
 | [Measuring station](measuring_station.md) | 61 | Feels every piece that comes from behind for two seconds. Good ones go on to the front, others to the right. Click it with a part to say which one is good. |
-| [Machine stand](machine_stand.md) | 62 | Bears a machine of your own. Material comes from behind, what is made leaves to the front and what is bad to the right. Signals go to IN1 to IN4 and come from OUT1 to OUT4. Without a wire at IN1 it is told to run. |
+| [Machine stand](machine_stand.md) | 62 | Bears a machine of your own. Material comes from behind, what is made leaves to the front and what is bad to the right. Signals go to IN1 to IN4 and come from OUT1 to OUT4. Without a wire at IN1 it is told to run. [T] shows programs to begin with. |
 

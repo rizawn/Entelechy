@@ -20,10 +20,10 @@ Eight drivers with a fuse each.
 
 ## Main uses
 
-- Goes into: [Output module](../electronics/plc_outputs.md), [Relay output module](../electronics/plc_relays.md), [Fieldbus node](../electronics/bus_node.md)
+- Goes into: [Output module](../electronics/plc_outputs.md), [Relay output module](../electronics/plc_relays.md), [Fieldbus node](../electronics/bus_node.md), [Controlled drill](../mining/plc_drill.md), [Multi-head drill](../mining/multi_drill.md), [Grading rig](../manufacturing/grading_rig.md)
 
 ## Related
 
-[Copper-clad board](../materials/copper_clad_board.md), [Light coupler](../materials/isolator_chip.md), [N-channel MOSFET](../components/nmos_transistor.md), [Board fuse](../materials/board_fuse.md), [Solder paste](../materials/solder_paste.md), [Output module](../electronics/plc_outputs.md), [Relay output module](../electronics/plc_relays.md), [Fieldbus node](../electronics/bus_node.md)
+[Copper-clad board](../materials/copper_clad_board.md), [Light coupler](../materials/isolator_chip.md), [N-channel MOSFET](../components/nmos_transistor.md), [Board fuse](../materials/board_fuse.md), [Solder paste](../materials/solder_paste.md), [Output module](../electronics/plc_outputs.md), [Relay output module](../electronics/plc_relays.md), [Fieldbus node](../electronics/bus_node.md), [Controlled drill](../mining/plc_drill.md), [Multi-head drill](../mining/multi_drill.md) and 1 more
 
 [All materials and parts](README.md)

@@ -31,7 +31,7 @@ Lets steam out by itself when the line reaches its limit.
 
 ### What its panel says, and what to do
 
-- NO STEAM: connect it to a steam line
+- WAITING FOR FLUID: no steam. Connect it to a steam line
 
 ## Main uses
 

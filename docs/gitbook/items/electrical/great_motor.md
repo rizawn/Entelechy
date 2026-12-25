@@ -42,7 +42,7 @@
 
 ### What its panel says, and what to do
 
-- NO CURRENT: no source reaches it, or the source stands still
+- WAITING FOR POWER: no source reaches it, or the source stands still
 - LIVE
 - OVERLOAD: the voltage drops for everyone. Take a load off or add a source
 - LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it
@@ -51,10 +51,10 @@
 
 ## Main uses
 
-- Goes into: [High-capacity pump](../electrical/high_capacity_pump.md)
+- Goes into: [High-capacity pump](../electrical/high_capacity_pump.md), [Multi-head drill](../mining/multi_drill.md), [Earthmover](../manufacturing/earthmover.md)
 
 ## Related
 
-[Cage rotor](../materials/cage_rotor.md), [Three-phase stator](../materials/three_phase_stator.md), [Machine casing](../materials/machine_casing.md), [Steel machine frame](../materials/steel_frame.md), [High-capacity pump](../electrical/high_capacity_pump.md)
+[Cage rotor](../materials/cage_rotor.md), [Three-phase stator](../materials/three_phase_stator.md), [Machine casing](../materials/machine_casing.md), [Steel machine frame](../materials/steel_frame.md), [High-capacity pump](../electrical/high_capacity_pump.md), [Multi-head drill](../mining/multi_drill.md), [Earthmover](../manufacturing/earthmover.md)
 
 [All electrical](README.md)

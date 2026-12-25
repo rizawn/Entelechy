@@ -36,22 +36,22 @@ Double batches, 240 litres of its own water. Feed it by belt and let a belt carr
 
 ### What its panel says, and what to do
 
-- RUNNING
-- WAITING: a material is missing, it says which
-- STOPPED: output full. Collect it or lead it away
-- BLOCKED: what stands ahead cannot take more
-- NO POWER: no source reaches it
-- TOO SLOW: under 5 rpm
-- STALLED: the load needs more torque than the source gives
+- PROCESSING
+- WAITING FOR INPUT: a material is missing, it says which
+- OUTPUT BLOCKED: full. Collect it or lead it away
+- OUTPUT BLOCKED: what stands ahead cannot take more
+- WAITING FOR POWER: no source reaches it
+- INSUFFICIENT TORQUE: too slow, under 5 rpm
+- INSUFFICIENT TORQUE: the load needs more torque than the source gives
 - HELD: a brake is applied
 - NEEDS WATER: lead water to its side or pour a bucket in
 
 ## Main uses
 
-- Goes into: [Electric concrete mixer](../manufacturing/electric_concrete_mixer.md)
+- Goes into: [Electric concrete mixer](../manufacturing/electric_concrete_mixer.md), [Mixer wagon](../materials/mixer_wagon.md)
 
 ## Related
 
-[Steel machine frame](../materials/steel_frame.md), [Steel plate](../materials/steel_plate.md), [Machined gear](../materials/steel_gear.md), [Industrial bearing](../materials/industrial_bearing.md), [Industrial pump](../fluids/industrial_pump.md), [Electric concrete mixer](../manufacturing/electric_concrete_mixer.md)
+[Steel machine frame](../materials/steel_frame.md), [Steel plate](../materials/steel_plate.md), [Machined gear](../materials/steel_gear.md), [Industrial bearing](../materials/industrial_bearing.md), [Industrial pump](../fluids/industrial_pump.md), [Electric concrete mixer](../manufacturing/electric_concrete_mixer.md), [Mixer wagon](../materials/mixer_wagon.md)
 
 [All manufacturing](README.md)

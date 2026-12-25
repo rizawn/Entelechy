@@ -18,10 +18,10 @@ A hundred turns in, one turn out, and no play between.
 
 ## Main uses
 
-- Goes into: [Indexing table](../electronics/indexing_table.md), [Robot joint](../materials/robot_joint.md), [Heavy joint](../materials/heavy_joint.md), [Stacker crane](../electronics/stacker_crane.md), [Drive wheel](../materials/drive_wheel.md)
+- Goes into: [Indexing table](../electronics/indexing_table.md), [Robot joint](../materials/robot_joint.md), [Heavy joint](../materials/heavy_joint.md), [Stacker crane](../electronics/stacker_crane.md), [Drive wheel](../materials/drive_wheel.md), [Multi-head drill](../mining/multi_drill.md)
 
 ## Related
 
-[Precision gear](../materials/precision_gear.md), [Steel ingot](../materials/steel_ingot.md), [Grease](../materials/lubricant.md), [Indexing table](../electronics/indexing_table.md), [Robot joint](../materials/robot_joint.md), [Heavy joint](../materials/heavy_joint.md), [Stacker crane](../electronics/stacker_crane.md), [Drive wheel](../materials/drive_wheel.md)
+[Precision gear](../materials/precision_gear.md), [Steel ingot](../materials/steel_ingot.md), [Grease](../materials/lubricant.md), [Indexing table](../electronics/indexing_table.md), [Robot joint](../materials/robot_joint.md), [Heavy joint](../materials/heavy_joint.md), [Stacker crane](../electronics/stacker_crane.md), [Drive wheel](../materials/drive_wheel.md), [Multi-head drill](../mining/multi_drill.md)
 
 [All materials and parts](README.md)

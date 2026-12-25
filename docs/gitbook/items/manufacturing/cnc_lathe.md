@@ -45,14 +45,15 @@ Cuts round parts out of a bar, step after step as their job says. Tools go in by
 - 1 [Steel stock](../materials/steel_stock.md) → 1 [Piston rod](../materials/piston_rod.md)
 - 4 [Steel stock](../materials/steel_stock.md) → 1 [Machine spindle](../materials/spindle.md)
 - 1 [Bronze stock](../materials/bronze_stock.md) → 1 [Bronze bushing](../materials/bronze_bushing.md)
+- 2 [Steel stock](../materials/steel_stock.md) → 1 [Crown body](../materials/crown_body.md)
 
 ### What its panel says, and what to do
 
-- RUNNING
-- WAITING: a material is missing, it says which
-- STOPPED: output full. Collect it or lead it away
-- BLOCKED: what stands ahead cannot take more
-- NO CURRENT: no source reaches it, or the source stands still
+- PROCESSING
+- WAITING FOR INPUT: a material is missing, it says which
+- OUTPUT BLOCKED: full. Collect it or lead it away
+- OUTPUT BLOCKED: what stands ahead cannot take more
+- WAITING FOR POWER: no source reaches it, or the source stands still
 - LIVE
 - OVERLOAD: the voltage drops for everyone. Take a load off or add a source
 - LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it

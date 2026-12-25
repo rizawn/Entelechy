@@ -18,10 +18,10 @@ Heavy cast iron. What does not move does not chatter.
 
 ## Main uses
 
-- Goes into: [CNC lathe](../manufacturing/cnc_lathe.md), [CNC mill](../manufacturing/cnc_mill.md)
+- Goes into: [CNC lathe](../manufacturing/cnc_lathe.md), [CNC mill](../manufacturing/cnc_mill.md), [CNC mining rig](../mining/cnc_rig.md)
 
 ## Related
 
-[Cast iron](../materials/cast_iron.md), [Foundry sand](../materials/foundry_sand.md), [CNC lathe](../manufacturing/cnc_lathe.md), [CNC mill](../manufacturing/cnc_mill.md)
+[Cast iron](../materials/cast_iron.md), [Foundry sand](../materials/foundry_sand.md), [CNC lathe](../manufacturing/cnc_lathe.md), [CNC mill](../manufacturing/cnc_mill.md), [CNC mining rig](../mining/cnc_rig.md)
 
 [All materials and parts](README.md)

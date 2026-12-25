@@ -19,10 +19,10 @@ A flat plate with holes in a grid.
 
 ## Main uses
 
-- Goes into: [Machine stand](../power/machine_stand.md), [Machine assembly bench](../manufacturing/machine_bench.md)
+- Goes into: [Machine stand](../power/machine_stand.md), [Machine assembly bench](../manufacturing/machine_bench.md), [Extraction station](../mining/extraction_station.md), [Heavy conveyor](../logistics/heavy_conveyor.md), [Earthmover](../manufacturing/earthmover.md)
 
 ## Related
 
-[Steel stock](../materials/steel_stock.md), [Steel plate](../materials/steel_plate.md), [Machine stand](../power/machine_stand.md), [Machine assembly bench](../manufacturing/machine_bench.md)
+[Steel stock](../materials/steel_stock.md), [Steel plate](../materials/steel_plate.md), [Machine stand](../power/machine_stand.md), [Machine assembly bench](../manufacturing/machine_bench.md), [Extraction station](../mining/extraction_station.md), [Heavy conveyor](../logistics/heavy_conveyor.md), [Earthmover](../manufacturing/earthmover.md)
 
 [All materials and parts](README.md)

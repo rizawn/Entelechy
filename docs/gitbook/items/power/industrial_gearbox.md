@@ -31,17 +31,17 @@ The six ratios of a gearbox with half the drag.
 
 ### What its panel says, and what to do
 
-- NO POWER: no source reaches it
-- TOO SLOW: under 5 rpm
-- STALLED: the load needs more torque than the source gives
+- WAITING FOR POWER: no source reaches it
+- INSUFFICIENT TORQUE: too slow, under 5 rpm
+- INSUFFICIENT TORQUE: the load needs more torque than the source gives
 - HELD: a brake is applied
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Geared electric drill](../mining/geared_drill.md), [Electric excavator](../manufacturing/electric_excavator.md)
 
 ## Related
 
-[Precision gear](../materials/precision_gear.md), [Machine casing](../materials/machine_casing.md), [Industrial bearing](../materials/industrial_bearing.md), [Grease](../materials/lubricant.md)
+[Precision gear](../materials/precision_gear.md), [Machine casing](../materials/machine_casing.md), [Industrial bearing](../materials/industrial_bearing.md), [Grease](../materials/lubricant.md), [Geared electric drill](../mining/geared_drill.md), [Electric excavator](../manufacturing/electric_excavator.md)
 
 [All power](README.md)

@@ -20,10 +20,10 @@ Guide, screw and servo in one piece.
 
 ## Main uses
 
-- Goes into: [CNC lathe](../manufacturing/cnc_lathe.md), [CNC mill](../manufacturing/cnc_mill.md), [Measuring station](../power/measuring_station.md)
+- Goes into: [CNC lathe](../manufacturing/cnc_lathe.md), [CNC mill](../manufacturing/cnc_mill.md), [Measuring station](../power/measuring_station.md), [CNC mining rig](../mining/cnc_rig.md)
 
 ## Related
 
-[Linear rail](../materials/linear_rail.md), [Ball screw](../materials/ball_screw.md), [Servo motor](../materials/servo_motor.md), [Steel plate](../materials/steel_plate.md), [CNC lathe](../manufacturing/cnc_lathe.md), [CNC mill](../manufacturing/cnc_mill.md), [Measuring station](../power/measuring_station.md)
+[Linear rail](../materials/linear_rail.md), [Ball screw](../materials/ball_screw.md), [Servo motor](../materials/servo_motor.md), [Steel plate](../materials/steel_plate.md), [CNC lathe](../manufacturing/cnc_lathe.md), [CNC mill](../manufacturing/cnc_mill.md), [Measuring station](../power/measuring_station.md), [CNC mining rig](../mining/cnc_rig.md)
 
 [All materials and parts](README.md)

@@ -18,10 +18,10 @@
 
 ## Main uses
 
-- Goes into: [Piston rod](../materials/piston_rod.md), [Machine spindle](../materials/spindle.md), [Pipe flange](../materials/pipe_flange.md), [Precision gear](../materials/precision_gear.md), [Machine plate](../materials/machine_plate.md), [Press die](../materials/press_die.md)
+- Goes into: [Piston rod](../materials/piston_rod.md), [Machine spindle](../materials/spindle.md), [Pipe flange](../materials/pipe_flange.md), [Precision gear](../materials/precision_gear.md), [Machine plate](../materials/machine_plate.md), [Press die](../materials/press_die.md), [Crown body](../materials/crown_body.md)
 
 ## Related
 
-[Steel ingot](../materials/steel_ingot.md), [Piston rod](../materials/piston_rod.md), [Machine spindle](../materials/spindle.md), [Pipe flange](../materials/pipe_flange.md), [Precision gear](../materials/precision_gear.md), [Machine plate](../materials/machine_plate.md), [Press die](../materials/press_die.md)
+[Steel ingot](../materials/steel_ingot.md), [Piston rod](../materials/piston_rod.md), [Machine spindle](../materials/spindle.md), [Pipe flange](../materials/pipe_flange.md), [Precision gear](../materials/precision_gear.md), [Machine plate](../materials/machine_plate.md), [Press die](../materials/press_die.md), [Crown body](../materials/crown_body.md)
 
 [All materials and parts](README.md)

@@ -128,6 +128,7 @@ Puts three kinds of parts together: bearings, frames, shafts, belts, cages and r
 - 6 [Frame rail](../materials/frame_rail.md), 1 [Print head](../materials/print_head.md), 1 [Heated plate](../materials/heated_plate.md), 3 [Stepper motor](../materials/stepper_motor.md), 3 [Stepper drive](../materials/stepper_drive.md), 1 [Processor board](../materials/core_board.md) → 1 [Polymer printer](../manufacturing/polymer_printer.md) (45.0 N·m, 2.5 runs a minute at 60 rpm)
 - 1 [Motor kit, 230 V](../materials/motor_kit.md), 1 [Pipe flange](../materials/pipe_flange.md), 1 [Contactor](../electrical/contactor.md) → 1 [Motor of a machine](../materials/drive_kit.md) (45.0 N·m, 2.5 runs a minute at 60 rpm)
 - 6 [Frame rail](../materials/frame_rail.md), 3 [Machine plate](../materials/machine_plate.md), 12 [Steel bolts](../materials/steel_bolt.md), 1 [Crane mast](../materials/crane_mast.md) → 1 [Machine assembly bench](../manufacturing/machine_bench.md) (45.0 N·m, 2.5 runs a minute at 60 rpm)
+- 1 [Steel sheet](../materials/steel_sheet.md), 1 [Industrial bearing](../materials/industrial_bearing.md), 1 [Polymer sheet](../materials/polymer_sheet.md) → 3 [Rapid conveyor](../logistics/rapid_conveyor.md) (40.0 N·m, 5.0 runs a minute at 60 rpm)
 - 1 [Electromagnet](../materials/electromagnet.md), 2 [Contact set](../materials/contact_tip.md), 1 [Terminal block](../materials/terminal_block.md) → 2 [Relay](../electrical/relay.md) (30.0 N·m, 7.5 runs a minute at 60 rpm)
 - 1 [Copper bar](../materials/copper_bar.md), 1 [Tin ingot](../materials/tin_ingot.md), 2 [Spring](../materials/steel_spring.md) → 6 [Contact set](../materials/contact_tip.md) (25.0 N·m, 15.0 runs a minute at 60 rpm)
 - 1 [Cage rotor](../materials/cage_rotor.md), 1 [Wound stator](../materials/wound_stator.md), 1 [Housing casting](../materials/housing_casting.md), 1 [Terminal block](../materials/terminal_block.md) → 1 [Induction motor](../electrical/induction_motor.md) (45.0 N·m, 3.8 runs a minute at 60 rpm)
@@ -138,11 +139,11 @@ Puts three kinds of parts together: bearings, frames, shafts, belts, cages and r
 
 ### What its panel says, and what to do
 
-- RUNNING
-- WAITING: a material is missing, it says which
-- STOPPED: output full. Collect it or lead it away
-- BLOCKED: what stands ahead cannot take more
-- NO CURRENT: no source reaches it, or the source stands still
+- PROCESSING
+- WAITING FOR INPUT: a material is missing, it says which
+- OUTPUT BLOCKED: full. Collect it or lead it away
+- OUTPUT BLOCKED: what stands ahead cannot take more
+- WAITING FOR POWER: no source reaches it, or the source stands still
 - LIVE
 - OVERLOAD: the voltage drops for everyone. Take a load off or add a source
 - LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it

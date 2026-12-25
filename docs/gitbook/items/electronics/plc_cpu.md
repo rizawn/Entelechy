@@ -43,7 +43,7 @@ The head of a modular controller. Put its modules in a row to its right, side by
 
 ### What its panel says, and what to do
 
-- NO CURRENT: no source reaches it, or the source stands still
+- WAITING FOR POWER: no source reaches it, or the source stands still
 - LIVE
 - OVERLOAD: the voltage drops for everyone. Take a load off or add a source
 - LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it
@@ -52,10 +52,10 @@ The head of a modular controller. Put its modules in a row to its right, side by
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Extraction station](../mining/extraction_station.md)
 
 ## Related
 
-[Module casing](../materials/module_casing.md), [Processor board](../materials/core_board.md), [Backplane connector](../materials/backplane_connector.md), [Mounting rail](../materials/mounting_rail.md), [Serial interface](../components/serial_interface.md)
+[Module casing](../materials/module_casing.md), [Processor board](../materials/core_board.md), [Backplane connector](../materials/backplane_connector.md), [Mounting rail](../materials/mounting_rail.md), [Serial interface](../components/serial_interface.md), [Extraction station](../mining/extraction_station.md)
 
 [All electronics and computers](README.md)

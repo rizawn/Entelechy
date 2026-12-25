@@ -27,14 +27,14 @@ Carries items ahead while a shaft from the side turns it. Conveyors in a row sha
 | Output ports | goods at the front |
 | Energy | passes the shaft on, friction 1.5 N·m |
 | Buffer | none |
-| Replaced in place by | [Industrial conveyor](../logistics/fast_conveyor.md), [Electric conveyor](../electrical/electric_conveyor.md) |
+| Replaced in place by | [Industrial conveyor](../logistics/fast_conveyor.md), [Electric conveyor](../electrical/electric_conveyor.md), [Rapid conveyor](../logistics/rapid_conveyor.md), [Precision conveyor](../logistics/precision_conveyor.md), [Heavy conveyor](../logistics/heavy_conveyor.md) |
 | Automation | part of a line |
 
 ### What its panel says, and what to do
 
-- NO POWER: no source reaches it
-- TOO SLOW: under 5 rpm
-- STALLED: the load needs more torque than the source gives
+- WAITING FOR POWER: no source reaches it
+- INSUFFICIENT TORQUE: too slow, under 5 rpm
+- INSUFFICIENT TORQUE: the load needs more torque than the source gives
 - HELD: a brake is applied
 
 ## Main uses

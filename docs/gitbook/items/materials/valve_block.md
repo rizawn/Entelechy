@@ -18,10 +18,10 @@ A block of steel full of holes that meet in the right places.
 
 ## Main uses
 
-- Goes into: [Hydraulic unit](../power/hydraulic_unit.md), [Relief manifold](../power/relief_manifold.md), [Directional valve](../power/oil_valve.md), [Flow regulator](../power/flow_regulator.md), [Oil junction](../power/oil_junction.md), [Oil filter](../power/oil_filter.md), [Flow transmitter](../power/flow_transmitter.md)
+- Goes into: [Hydraulic unit](../power/hydraulic_unit.md), [Relief manifold](../power/relief_manifold.md), [Directional valve](../power/oil_valve.md), [Flow regulator](../power/flow_regulator.md), [Oil junction](../power/oil_junction.md), [Oil filter](../power/oil_filter.md), [Flow transmitter](../power/flow_transmitter.md), [Hydraulic deep drill](../mining/hydraulic_drill.md)
 
 ## Related
 
-[Steel plate](../materials/steel_plate.md), [Hydraulic unit](../power/hydraulic_unit.md), [Relief manifold](../power/relief_manifold.md), [Directional valve](../power/oil_valve.md), [Flow regulator](../power/flow_regulator.md), [Oil junction](../power/oil_junction.md), [Oil filter](../power/oil_filter.md), [Flow transmitter](../power/flow_transmitter.md)
+[Steel plate](../materials/steel_plate.md), [Hydraulic unit](../power/hydraulic_unit.md), [Relief manifold](../power/relief_manifold.md), [Directional valve](../power/oil_valve.md), [Flow regulator](../power/flow_regulator.md), [Oil junction](../power/oil_junction.md), [Oil filter](../power/oil_filter.md), [Flow transmitter](../power/flow_transmitter.md), [Hydraulic deep drill](../mining/hydraulic_drill.md)
 
 [All materials and parts](README.md)

@@ -18,10 +18,10 @@ The same for the heavy machines, on three phases.
 
 ## Main uses
 
-- Goes into: [Electric crusher](../manufacturing/electric_crusher.md), [Electric rolling mill](../manufacturing/electric_rolling_mill.md), [Electric press](../manufacturing/electric_press.md), [Electric assembler](../manufacturing/electric_assembler.md), [Electric concrete mixer](../manufacturing/electric_concrete_mixer.md), [Electric mining drill](../manufacturing/electric_drill.md)
+- Goes into: [Electric crusher](../manufacturing/electric_crusher.md), [Electric rolling mill](../manufacturing/electric_rolling_mill.md), [Electric press](../manufacturing/electric_press.md), [Electric assembler](../manufacturing/electric_assembler.md), [Electric concrete mixer](../manufacturing/electric_concrete_mixer.md), [Electric mining drill](../manufacturing/electric_drill.md), [Precision drill](../mining/precision_drill.md), [Smart drill](../mining/smart_drill.md), [Controlled drill](../mining/plc_drill.md), [Grading rig](../manufacturing/grading_rig.md), [Concrete pump](../logistics/concrete_pump.md)
 
 ## Related
 
-[Three-phase motor](../electrical/three_phase_motor.md), [Mounting plate](../materials/mounting_plate.md), [Machined gear](../materials/steel_gear.md), [Electric crusher](../manufacturing/electric_crusher.md), [Electric rolling mill](../manufacturing/electric_rolling_mill.md), [Electric press](../manufacturing/electric_press.md), [Electric assembler](../manufacturing/electric_assembler.md), [Electric concrete mixer](../manufacturing/electric_concrete_mixer.md), [Electric mining drill](../manufacturing/electric_drill.md)
+[Three-phase motor](../electrical/three_phase_motor.md), [Mounting plate](../materials/mounting_plate.md), [Machined gear](../materials/steel_gear.md), [Electric crusher](../manufacturing/electric_crusher.md), [Electric rolling mill](../manufacturing/electric_rolling_mill.md), [Electric press](../manufacturing/electric_press.md), [Electric assembler](../manufacturing/electric_assembler.md), [Electric concrete mixer](../manufacturing/electric_concrete_mixer.md), [Electric mining drill](../manufacturing/electric_drill.md), [Precision drill](../mining/precision_drill.md) and 4 more
 
 [All materials and parts](README.md)

@@ -15,8 +15,7 @@
 - **Known limitation:** trying the campus, BP-250, takes two minutes or more for each test. Turn to another page and the trial stops.
 - **Known limitation:** laying out a crowded board by itself takes up to half a minute, and the game waits for it.
 - **Known limitation:** a works takes trees and rocks for obstacles. Clear its ground first.
-- **Not in this release:** Industrial Challenge scenarios and a world with a chosen starting age. There are Survival and Creative.
-- **Not tested:** everything since 0.7.0 is built and checked piece by piece without a window. Nobody has played it, and the long tests were not run.
+- **Not tested by a person:** everything since 0.7.0 was tried by scripts, without a window and in one. Nobody has played it through.
 - **Known limitation:** an arm takes as many pieces as it can lift, up to the number its program names. It feels walls and machines in the way of its tool, not in the way of its elbow.
 - **Known limitation:** a program of a controller is checked against its tests on a bench. A machine that behaves otherwise than the test says is not found by it.
 - **Known limitation:** a vehicle goes to the next stop on its way and no farther. A program that knows the way leads it on from stop to stop.
@@ -29,7 +28,9 @@
 - **Basic:** the bench has no undo. Taking a part off gives it back.
 - **Known limitation:** loops of shafts are refused.
 - **Known limitation:** water and steam have no pipe friction and boilers do not explode. A boiler that is too full closes its damper or blows off.
-- **Known limitation:** soil is one kind of material. There are no soil layers, and ground cannot be shaped under buildings.
+- **Known limitation:** soil is one kind of material. Ground cannot be shaped under buildings, and there are no tunnels.
+- **Known limitation:** wet concrete does not set in a store or a wagon.
+- **Known limitation:** a world holds at most 4096 parts of buildings (floors, walls, foundations) and 200 000 changed corners of the ground.
 - **Known limitation:** concrete does not crack, and weather does not change its curing.
 - **Known limitation:** goods put from crate to crate by an arm count again for the goal "products put into crates".
 - **Known limitation:** English only, no gamepad, tested on two PCs, one with an RTX 5060 and one with Intel Iris Xe graphics. AMD graphics were never tried.

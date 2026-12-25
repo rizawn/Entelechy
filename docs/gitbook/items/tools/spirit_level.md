@@ -18,10 +18,10 @@ Hold it: shows height and slope of the ground. In the bag it keeps the hoe on on
 
 ## Main uses
 
-- Used by hand, as described above.
+- Goes into: [Laser level](../tools/laser_level.md)
 
 ## Related
 
-[Timber](../materials/timber.md), [Ceramic insulator](../materials/ceramic_insulator.md), [Copper strip](../materials/copper_strip.md)
+[Timber](../materials/timber.md), [Ceramic insulator](../materials/ceramic_insulator.md), [Copper strip](../materials/copper_strip.md), [Laser level](../tools/laser_level.md)
 
 [All tools](README.md)

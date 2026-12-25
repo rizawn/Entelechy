@@ -31,7 +31,7 @@ Stores 600 kJ for the moment when everything starts at once. It makes no steam.
 
 ### What its panel says, and what to do
 
-- NO STEAM: connect it to a steam line
+- WAITING FOR FLUID: no steam. Connect it to a steam line
 
 ## Main uses
 

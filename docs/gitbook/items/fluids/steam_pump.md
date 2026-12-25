@@ -31,7 +31,7 @@ Lifts water with steam alone: 0.6 litres a second, for 600 W of steam at 20 m.
 
 ### What its panel says, and what to do
 
-- NO STEAM: connect it to a steam line
+- WAITING FOR FLUID: no steam. Connect it to a steam line
 - NEEDS WATER: lead water to its side or pour a bucket in
 
 ## Main uses

@@ -20,10 +20,10 @@ Listens until the cable is quiet, then speaks. Knows its own address and nobody 
 
 ## Main uses
 
-- Goes into: [Fieldbus node](../electronics/bus_node.md), [Network port](../electronics/plc_port.md), [Control station](../electronics/control_station.md), [Wall display](../electronics/wall_display.md), [Stacker crane](../electronics/stacker_crane.md), [Vehicle control](../electronics/agv_control.md), [Freight port](../electronics/freight_port.md)
+- Goes into: [Fieldbus node](../electronics/bus_node.md), [Network port](../electronics/plc_port.md), [Control station](../electronics/control_station.md), [Wall display](../electronics/wall_display.md), [Stacker crane](../electronics/stacker_crane.md), [Vehicle control](../electronics/agv_control.md), [Freight port](../electronics/freight_port.md), [Extraction station](../mining/extraction_station.md)
 
 ## Related
 
-[Copper-clad board](../materials/copper_clad_board.md), [Serial interface](../components/serial_interface.md), [Microcontroller](../chips/microcontroller.md), [Light coupler](../materials/isolator_chip.md), [Solder paste](../materials/solder_paste.md), [Fieldbus node](../electronics/bus_node.md), [Network port](../electronics/plc_port.md), [Control station](../electronics/control_station.md), [Wall display](../electronics/wall_display.md), [Stacker crane](../electronics/stacker_crane.md) and 2 more
+[Copper-clad board](../materials/copper_clad_board.md), [Serial interface](../components/serial_interface.md), [Microcontroller](../chips/microcontroller.md), [Light coupler](../materials/isolator_chip.md), [Solder paste](../materials/solder_paste.md), [Fieldbus node](../electronics/bus_node.md), [Network port](../electronics/plc_port.md), [Control station](../electronics/control_station.md), [Wall display](../electronics/wall_display.md), [Stacker crane](../electronics/stacker_crane.md) and 3 more
 
 [All materials and parts](README.md)

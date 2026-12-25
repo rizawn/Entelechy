@@ -31,7 +31,7 @@ Put its back against a kiln or furnace: the heat that would be lost boils water 
 
 ### What its panel says, and what to do
 
-- NO STEAM: connect it to a steam line
+- WAITING FOR FLUID: no steam. Connect it to a steam line
 - NEEDS WATER: lead water to its side or pour a bucket in
 
 ## Main uses

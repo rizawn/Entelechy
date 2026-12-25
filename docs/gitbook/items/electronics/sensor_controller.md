@@ -43,7 +43,7 @@ A small controller for four sensors at posts 1 to 4 with a data cable to tell ot
 
 ### What its panel says, and what to do
 
-- NO CURRENT: no source reaches it, or the source stands still
+- WAITING FOR POWER: no source reaches it, or the source stands still
 - LIVE
 - OVERLOAD: the voltage drops for everyone. Take a load off or add a source
 - LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it
@@ -57,10 +57,10 @@ A small controller for four sensors at posts 1 to 4 with a data cable to tell ot
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Precision drill](../mining/precision_drill.md)
 
 ## Related
 
-[Microcontroller](../chips/microcontroller.md), [Serial interface](../components/serial_interface.md), [Copper-clad board](../materials/copper_clad_board.md), [Electronics housing](../electronics/electronics_housing.md)
+[Microcontroller](../chips/microcontroller.md), [Serial interface](../components/serial_interface.md), [Copper-clad board](../materials/copper_clad_board.md), [Electronics housing](../electronics/electronics_housing.md), [Precision drill](../mining/precision_drill.md)
 
 [All electronics and computers](README.md)

@@ -19,10 +19,10 @@ Twisted fibre.
 
 ## Main uses
 
-- Goes into: [Gate](../construction/gate.md), [Hand saw](../tools/hand_saw.md), [Chisel](../tools/chisel.md), [Stone hammer](../tools/hammer.md), [Copper axe](../tools/copper_axe.md), [Copper pickaxe](../tools/copper_pickaxe.md), [Coupling](../materials/coupling.md), [Belt](../materials/belt.md), [Sorter](../logistics/sorter.md), [Sifter](../manufacturing/sifter.md), [Bucket](../tools/empty_bucket.md), [Water hose](../materials/water_hose.md), [Survey markers](../tools/survey_marker.md)
+- Goes into: [Gate](../construction/gate.md), [Hand saw](../tools/hand_saw.md), [Chisel](../tools/chisel.md), [Stone hammer](../tools/hammer.md), [Copper axe](../tools/copper_axe.md), [Copper pickaxe](../tools/copper_pickaxe.md), [Coupling](../materials/coupling.md), [Belt](../materials/belt.md), [Sorter](../logistics/sorter.md), [Sifter](../manufacturing/sifter.md), [Bucket](../tools/empty_bucket.md), [Water hose](../materials/water_hose.md), [Survey markers](../tools/survey_marker.md), [Industrial blasting charge](../tools/blasting_charge.md)
 
 ## Related
 
-[Plant fibre](../resources/plant_fiber.md), [Bark](../resources/bark.md), [Gate](../construction/gate.md), [Hand saw](../tools/hand_saw.md), [Chisel](../tools/chisel.md), [Stone hammer](../tools/hammer.md), [Copper axe](../tools/copper_axe.md), [Copper pickaxe](../tools/copper_pickaxe.md), [Coupling](../materials/coupling.md), [Belt](../materials/belt.md) and 5 more
+[Plant fibre](../resources/plant_fiber.md), [Bark](../resources/bark.md), [Gate](../construction/gate.md), [Hand saw](../tools/hand_saw.md), [Chisel](../tools/chisel.md), [Stone hammer](../tools/hammer.md), [Copper axe](../tools/copper_axe.md), [Copper pickaxe](../tools/copper_pickaxe.md), [Coupling](../materials/coupling.md), [Belt](../materials/belt.md) and 6 more
 
 [All materials and parts](README.md)

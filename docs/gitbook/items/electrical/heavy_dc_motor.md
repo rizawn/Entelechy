@@ -42,7 +42,7 @@
 
 ### What its panel says, and what to do
 
-- NO CURRENT: no source reaches it, or the source stands still
+- WAITING FOR POWER: no source reaches it, or the source stands still
 - LIVE
 - OVERLOAD: the voltage drops for everyone. Take a load off or add a source
 - LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it
@@ -51,10 +51,10 @@
 
 ## Main uses
 
-- Goes into: [Traction substation](../railway/traction_substation.md), [Traction motor](../materials/traction_motor.md)
+- Goes into: [Traction substation](../railway/traction_substation.md), [Traction motor](../materials/traction_motor.md), [Geared electric drill](../mining/geared_drill.md), [Electric excavator](../manufacturing/electric_excavator.md)
 
 ## Related
 
-[Industrial rotor](../materials/industrial_rotor.md), [Wound stator](../materials/wound_stator.md), [Commutator](../materials/commutator.md), [Brushes](../materials/brush_assembly.md), [Steel machine frame](../materials/steel_frame.md), [Traction substation](../railway/traction_substation.md), [Traction motor](../materials/traction_motor.md)
+[Industrial rotor](../materials/industrial_rotor.md), [Wound stator](../materials/wound_stator.md), [Commutator](../materials/commutator.md), [Brushes](../materials/brush_assembly.md), [Steel machine frame](../materials/steel_frame.md), [Traction substation](../railway/traction_substation.md), [Traction motor](../materials/traction_motor.md), [Geared electric drill](../mining/geared_drill.md), [Electric excavator](../manufacturing/electric_excavator.md)
 
 [All electrical](README.md)

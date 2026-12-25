@@ -71,6 +71,8 @@
 | [Assembler upgrade kit](assembler_upgrade_kit.md) | 13 | Click a mechanical assembler with it, and a steam crank in your bag, to convert it. |
 | [Port adapter](port_adapter.md) | 8 | A loose docking lip. Machines grow their own beside a conveyor; a steel silo is bolted together with two of these. |
 | [Blueprint sheet](blueprint_sheet.md) | 8 | Takes one plan of a factory, or the record of one experiment. |
+| [Concrete hose](concrete_hose.md) | 26 | Wide, with steel wound into it. Leads wet concrete from a pump to a pouring boom, and nothing else. |
+| [Mixer wagon](mixer_wagon.md) | 28 | Carries 120 wet concrete on rails. The axle turns its drum. Standing still it lets it run into formwork up to 4 m beside the track. |
 
 ## Era II, Industrial Revolution
 
@@ -410,4 +412,5 @@
 | [Frame rail](frame_rail.md) | 59 | Steel profile with a slot along each side. Everything can be bolted to it anywhere. |
 | [Machine plate](machine_plate.md) | 59 | A flat plate with holes in a grid. |
 | [Motor of a machine](drive_kit.md) | 62 | A motor with a flange of the usual size and its starter, for a machine of your own. |
+| [Crown body](crown_body.md) | 60 | A steel ring for the head of a mining rig, cut on a CNC lathe. It still wants its teeth. |
 

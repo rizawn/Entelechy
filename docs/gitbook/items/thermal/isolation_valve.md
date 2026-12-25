@@ -31,7 +31,7 @@ Shuts a steam main, so that a part of it can be worked on.
 
 ### What its panel says, and what to do
 
-- NO STEAM: connect it to a steam line
+- WAITING FOR FLUID: no steam. Connect it to a steam line
 
 ## Main uses
 

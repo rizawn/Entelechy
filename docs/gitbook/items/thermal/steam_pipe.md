@@ -31,14 +31,14 @@ Insulated pipe for steam. Every metre loses a little heat.
 
 ### What its panel says, and what to do
 
-- NO STEAM: connect it to a steam line
+- WAITING FOR FLUID: no steam. Connect it to a steam line
 
 ## Main uses
 
-- Goes into: [Steam elbow](../thermal/steam_elbow.md), [Steam junction](../thermal/steam_junction.md), [Steam valve](../thermal/steam_valve.md), [Exhaust outlet](../thermal/steam_exhaust.md)
+- Goes into: [Steam elbow](../thermal/steam_elbow.md), [Steam junction](../thermal/steam_junction.md), [Steam valve](../thermal/steam_valve.md), [Exhaust outlet](../thermal/steam_exhaust.md), [Steam piston drill](../mining/steam_piston_drill.md), [Steam excavator](../manufacturing/steam_excavator.md)
 
 ## Related
 
-[Metal tube](../materials/metal_tube.md), [Heat insulation](../materials/heat_insulation.md), [Steam elbow](../thermal/steam_elbow.md), [Steam junction](../thermal/steam_junction.md), [Steam valve](../thermal/steam_valve.md), [Exhaust outlet](../thermal/steam_exhaust.md)
+[Metal tube](../materials/metal_tube.md), [Heat insulation](../materials/heat_insulation.md), [Steam elbow](../thermal/steam_elbow.md), [Steam junction](../thermal/steam_junction.md), [Steam valve](../thermal/steam_valve.md), [Exhaust outlet](../thermal/steam_exhaust.md), [Steam piston drill](../mining/steam_piston_drill.md), [Steam excavator](../manufacturing/steam_excavator.md)
 
 [All thermal](README.md)

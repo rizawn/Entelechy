@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.0.1 Factory refinement
+
+- Ore lies in the ground: coloured fields in four sizes with up to three layers and three qualities, from tens of thousands to millions of pieces. Worlds of 1.0.0 keep the ground you know; new ground has fields.
+- Fifteen drills, 8 to 600 pieces a minute, from a shaft to an extraction station. A steam-age line from ore to iron runs by itself without any electronics.
+- Belts from 30 to 1200 pieces a minute. They carry exactly that now. Belts, shafts and pipes are laid by dragging.
+- Levelling: blasting charge, two excavators, grading rig, earthmover, spirit level and laser level. Concrete by hopper, pump, boom and mixer wagon.
+- At least three programs to start from for each of the 33 programmable devices, with settings and a list of what is missing.
+- Ladder, function blocks, structured text, a robot taught by hand, operator screens arranged by dragging, parts and tool ways in 3D.
+- Planner that compares with what stands, curves of goods, settings copied from machine to machine, eleven overlays.
+- Laboratory, five challenges and custom worlds.
+- New menus: rust, brass and lamps. All pages, settings and the first screen.
+- Machines say in the same words what they wait for, and name what stands in their way.
+- Mended: a world with an axis or an indexing table could not be saved, or the machine stood elsewhere afterwards.
+- Mended: a robot that never had current began with a fault. Alarm texts were cut. Far rivers were steps. Five minerals looked like bushes and were missing on the map. A merger with three ways in left one waiting for ever.
+
 ## 1.0.0 Genesis (built, not played, not reviewed)
 
 - 40 whole works, BP-211 to BP-250, from a workbench with a kiln to a campus with a train, vehicles, a crane, robots and controllers. They use nothing that was not there before.
