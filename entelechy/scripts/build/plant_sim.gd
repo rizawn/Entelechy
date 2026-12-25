@@ -485,7 +485,9 @@ func _tap() -> void:
 func input_of(cell: Vector2i) -> float:
 	var b: Dictionary = session.buildings[cell]
 	var held: Array = BuildingDB.INFO[b["kind"]].get("govern", [0])
-	var goal: float = held[int(b.get("set", 0)) % held.size()]
+	var goal: float = b.get("asked", float(held[int(b.get("set", 0)) % held.size()]))
+	if b.has("asked") and goal < 1.0: # a governor drive holds it shut
+		return 0.0
 	# the governor closes the steam over the last 4 % of its speed
 	var open: float = clampf((1.02 - absf(sim.rpm_of(cell)) / goal) / 0.04, 0.0, 1.0) if goal > 0.0 else 1.0
 	return minf(pressure(b) / 0.25, 1.0) * open if b.get("on", true) else 0.0

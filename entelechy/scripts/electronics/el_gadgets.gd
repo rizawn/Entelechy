@@ -1,12 +1,12 @@
 class_name ElGadgets
 extends RefCounted
 ## Devices that live on the 10 V of a housing and join its board to the plant: machine interface, item reader, route
-## gate, operator panel, signal tower, signal terminal. Each takes signals at some posts and gives them at others, a
+## gate, operator panel, signal tower, signal terminal, governor drive. Each takes signals at some posts and gives them at others, a
 ## step after it saw what it tells. None of them makes a machine work that has no power, material or room: they can
 ## only hold it.
 ##
 ## building: mode: AUTO, HAND or OFF (interface);  picks: three items (reader);  keys, springs: one bit for each key
-##   (panel);  halt: held now, not saved
+##   (panel);  halt: held now, not saved;  asked: speed a governor drive asks of an engine, not saved
 
 const AUTO: int = 0
 const HAND: int = 1
@@ -18,11 +18,12 @@ const OHM: float = 100.0 # behind what it gives
 const TAKES: float = 1.0e5 # what a signal it takes hangs on
 const PRESS: int = 5 # steps a key that springs back stays down
 const STUCK: int = 50 # steps a machine may stand with everything it needs before that is called a fault
-const FEELS: Dictionary = {"interface": "a machine or belt", "reader": "a belt or route gate"}
+const FEELS: Dictionary = {"interface": "a machine, a belt or an arm", "governor": "a steam engine or turbine that has a governor", "reader": "a belt or route gate"}
 
 var plant: PlantSim = null
 var cells: Array[Vector2i] = []
 var halted: Dictionary = {} # machines that are held now
+var governed: Dictionary = {} # engines that are told a speed now
 
 var _of: Dictionary = {} # cell -> what is remembered from step to step
 
@@ -55,14 +56,23 @@ static func target(s: GameSession, cell: Vector2i, b: Dictionary) -> Variant:
 		if not s.buildings.has(n):
 			continue
 		var kind: String = s.buildings[n]["kind"]
-		if BuildingDB.MOVERS.has(kind) or what == "interface" and BuildingDB.is_station(kind):
+		if what == "governor":
+			if BuildingDB.INFO[kind].has("govern"):
+				return n
+			continue
+		if BuildingDB.MOVERS.has(kind) or what == "interface" and (BuildingDB.is_station(kind) or is_arm(kind)):
 			return n
 	return null
+
+
+static func is_arm(kind: String) -> bool:
+	return BuildingDB.like(kind) == "steam_inserter"
 
 
 ## Before the power network is worked out: acts on what stood at its posts and decides what it gives next.
 func step() -> void:
 	var hold: Dictionary = {}
+	var told: Dictionary = {}
 	for c: Vector2i in cells:
 		var b: Dictionary = plant.session.buildings.get(c, {})
 		var p: CircuitNet.Part = plant.current.by_cell.get(c)
@@ -86,12 +96,20 @@ func step() -> void:
 				b["lit"] = _bits(p, on, 6, 4)
 			"tower":
 				b["lit"] = _bits(p, on, 2, 4)
+			"governor":
+				_governor(c, b, p, on, x, told)
 	for c: Vector2i in halted:
 		if not hold.has(c) and plant.session.buildings.has(c):
 			plant.session.buildings[c].erase("halt")
 	for c: Vector2i in hold:
 		plant.session.buildings[c]["halt"] = true
 	halted = hold
+	for c: Vector2i in governed:
+		if not told.has(c) and plant.session.buildings.has(c):
+			plant.session.buildings[c].erase("asked")
+	for c: Vector2i in told:
+		plant.session.buildings[c]["asked"] = told[c]
+	governed = told
 
 
 ## Volts at a post against its minus, as the network had them last.
@@ -132,6 +150,8 @@ func _interface(c: Vector2i, b: Dictionary, p: CircuitNet.Part, on: bool, x: Dic
 		hold[to] = true
 	if x.has("may") and x["may"] != may:
 		plant.session.count_stat("interface_switched", 1)
+		if is_arm(plant.session.buildings[to]["kind"]) and int(b.get("mode", AUTO)) == AUTO:
+			plant.session.count_stat("arm_switched", 1)
 		if not may and int(b.get("mode", AUTO)) == AUTO and int(x.get("batch", 0)) > 0:
 			plant.session.count_stat("batches", 1)
 		x["batch"] = 0
@@ -170,6 +190,10 @@ static func state_of(plant_: PlantSim, c: Vector2i) -> Dictionary:
 		var items: Array = Logistics.items_of(b)
 		var moves: bool = plant_.sim.logistics.speed_now(c) > 0
 		return {"runs": moves, "broken": b.get("tripped", false), "input": not items.is_empty(), "space": ahead_free(plant_, c), "ready": false, "sum": int(b.get("sum_out", 0))}
+	if is_arm(b["kind"]):
+		var idle: bool = int(b.get("phase", Arms.WAIT)) == Arms.WAIT
+		var power: bool = float(b.get(Arms.store_of(b), 0.0)) >= 100.0
+		return {"runs": not idle and power, "broken": false, "input": plant_.sim.logistics.arms.sees(c, b), "space": int(b.get("phase", Arms.WAIT)) != Arms.PLACE, "ready": false, "sum": int(b.get("sum_out", 0))}
 	var e: Dictionary = s.crusher_entry(c)
 	var mark: Array = [e["done"], (e["state"] as PackedInt64Array)[1], snappedf(float(e.get("joule", 0.0)), 1.0)]
 	var runs: bool = e.has("mark") and e["mark"] != mark or float(plant_.seen.get(c, {}).get("burn", 0.0)) > 0.0 and Processing.can_work(e)
@@ -231,6 +255,37 @@ static func gate_out(c: Vector2i, b: Dictionary, way: int) -> Vector2i:
 	return c + BuildingDB.dir_of(int(b["rot"]) + [3, 0, 1][way - 1])
 
 
+# ---------------------------------------------------------------- governor drive
+
+## Speed that is asked for, rpm: 1 V none, 9 V the highest the engine has a governor for. 0 for a signal that is no
+## signal. Two drives at one engine: the lower one counts.
+static func asks(p: CircuitNet.Part, on: bool, kind: String) -> float:
+	var v: float = at(p, 2)
+	return 0.0 if not on or v < 0.5 or v > 9.8 else clampf((v - 1.0) / 8.0, 0.0, 1.0) * top_speed(kind)
+
+
+static func top_speed(kind: String) -> float:
+	return float((BuildingDB.INFO[kind]["govern"] as Array).max())
+
+
+func _governor(c: Vector2i, b: Dictionary, p: CircuitNet.Part, on: bool, x: Dictionary, told: Dictionary) -> void:
+	var to: Variant = target(plant.session, c, b)
+	if to == null:
+		_give(p, false, [false])
+		return
+	var e: Dictionary = plant.session.buildings[to]
+	var rpm: float = asks(p, on, e["kind"])
+	told[to] = minf(rpm, told.get(to, INF))
+	_give(p, on, [PlantSim.pressure(e) > 0.05 and e.get("on", true)])
+	if rpm > 1.0 and absf(absf(plant.sim.rpm_of(to)) / rpm - 1.0) < 0.05: # held: ten steps are a second
+		x["held"] = int(x.get("held", 0)) + 1
+		if x["held"] >= 10:
+			x["held"] = 0
+			plant.session.count_stat("governed", 1)
+	else:
+		x["held"] = 0
+
+
 # ---------------------------------------------------------------- operator panel
 
 func press(c: Vector2i, key: int) -> void:
@@ -275,6 +330,14 @@ static func text(plant_: PlantSim, c: Vector2i, b: Dictionary) -> String:
 		"panel":
 			var down: Array = range(4).filter(func(k: int) -> bool: return int(b.get("keys", 0)) >> k & 1 == 1).map(func(k: int) -> String: return str(k + 1))
 			return "%sKeys down: %s" % [supply, ", ".join(down) if not down.is_empty() else "none"]
+		"governor":
+			var to: Variant = target(plant_.session, c, b)
+			if to == null:
+				return "FEELS NOTHING: put its back against %s" % FEELS["governor"]
+			var e: Dictionary = plant_.session.buildings[to]
+			var rpm: float = asks(p, on, e["kind"])
+			var said: String = "ASKS %.0f rpm, the %s turns at %.0f" % [rpm, BuildingDB.display_name(e["kind"]).to_lower(), absf(plant_.sim.rpm_of(to))] if rpm > 0.0 else "CLOSES THE STEAM: %s" % ("SPEED is 1 V or less" if at(p, 2) >= 0.5 else "nothing comes to SPEED")
+			return supply + (said if on else "CLOSES THE STEAM")
 		"tower":
 			var lit: Array = range(4).filter(func(k: int) -> bool: return int(b.get("lit", 0)) >> k & 1 == 1).map(func(k: int) -> String: return ["green", "yellow", "red", "horn"][k])
 			return supply + ("Dark" if lit.is_empty() else "Shows %s" % ", ".join(lit))
@@ -285,6 +348,9 @@ static func text(plant_: PlantSim, c: Vector2i, b: Dictionary) -> String:
 static func posts(p: CircuitNet.Part) -> PackedStringArray:
 	var out: PackedStringArray = []
 	for k in range(2, (p.el["posts"] as Array).size()):
+		if p.el["posts"][k] == "SPEED":
+			out.append("SPEED %.1f V" % at(p, k))
+			continue
 		var l: int = level(p, k)
 		out.append("%s %s" % [p.el["posts"][k], "high" if l == 1 else "low" if l == 0 else "between, %.1f V" % at(p, k)])
 	return out

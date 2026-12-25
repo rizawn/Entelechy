@@ -52,6 +52,8 @@ const MACHINES: Dictionary = {
 		"role": "Three lamps on a pole and a horn, each lit by a signal. To be seen across a hall."},
 	"signal_terminal": {"name": "Signal terminal", "group": "Electronics", "ports": [], "gadget": "terminal", "el": {"type": "gadget", "posts": ["+", "-", "1", "2", "3", "4", "5", "6", "7", "8"], "gives": [], "v": 10.0, "w": 0.02, "ohm": 5000.0, "links": 24},
 		"role": "Eight screws that join what is led to them. Splits a bus cable into its lines and brings lines together. For signals, not for power."},
+	"governor_drive": {"name": "Governor drive", "group": "Electronics", "ports": [], "gadget": "governor", "el": {"type": "gadget", "posts": ["+", "-", "SPEED", "STEAM"], "gives": [3], "v": 10.0, "w": 2.0, "ohm": 50.0, "links": 6},
+		"role": "Stands against a steam engine or turbine and sets its governor. SPEED takes 1 to 9 V: none to all of the speed the engine is made for. STEAM is high while the engine has some to work with. Without a clear signal it closes the steam."},
 }
 
 ## Parts of their models that light up, turn or go down; see MachineMotion.PARTS and PlantViews.
@@ -72,7 +74,7 @@ const STUFFS: Dictionary = {
 }
 
 ## The phase that brings the blueprints of a stage of the book.
-const STAGE_OF: Dictionary = {0: 37, 2: 38, 4: 40, 5: 41, 6: 42, 7: 42}
+const STAGE_OF: Dictionary = {0: 37, 2: 38, 4: 40, 5: 41, 6: 42, 7: 43, 8: 44}
 
 const STAGES: Array[Dictionary] = [
 	{"name": "Materials engineering", "unlocks": ["polymer_processor", "resin_reactor", "curing_chamber", "fibre_loom", "foil_mill", "composite_press", "solder_station",
@@ -133,6 +135,23 @@ const STAGES: Array[Dictionary] = [
 			["batch", "Let a board stop a machine after a batch", "batches", 1],
 			["sort", "Send 30 pieces through route gates told by a board", "gate_moves", 30],
 			["five_boards", "Keep 5 boards from drawings at work at once", "live", 5]]},
+	{"name": "Arithmetic and order", "unlocks": ["governor_drive"],
+		"why": "A works that can reckon, wait and take turns needs nobody to stand beside it.",
+		"goals": [
+			["subtract", "Prove a subtractor", "verified:BP-032", 1],
+			["alu", "Prove an arithmetic unit", "verified:BP-031", 1],
+			["timer", "Prove a timer", "verified:BP-041", 1],
+			["steps", "Prove a sequence control", "verified:BP-043", 1],
+			["turns", "Prove who may go first", "verified:BP-046", 1]]},
+	{"name": "Works under control", "unlocks": [],
+		"why": "Water, steam, current, stock and trains: each looked after by a board of its own.",
+		"goals": [
+			["tanks", "Prove a control for several tanks", "verified:BP-051", 1],
+			["governed", "Let a board hold the speed of a steam engine for a minute", "governed", 60],
+			["arm", "Let a board hold and release an arm 4 times", "arm_switched", 4],
+			["shed", "Prove a control that sheds loads", "verified:BP-060", 1],
+			["request", "Prove a material request", "verified:BP-064", 1],
+			["hub", "Prove a monitoring hub", "verified:BP-070", 1]]},
 ]
 
 

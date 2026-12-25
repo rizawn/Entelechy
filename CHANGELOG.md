@@ -1,3 +1,12 @@
+# 0.7.5 | 2026-12-25 | built, not tested as a whole
+
+- 40 more blueprints, BP-031 to BP-070, 70 in all: arithmetic unit, subtractor, priority encoder, AND/OR plane, shift register, memory, instruction decoder; timers, sequences, timetable, who may go first; motors that never fight each other; tanks, valves, condenser, boiler feed, fuel; generator, battery, load shedding, backup, energy counter; store, orders, lines, queue; occupied track, signals, loading a wagon; a board of alarms.
+- Governor drive: a board sets the speed of a steam engine or turbine. Without a clear signal it closes the steam.
+- A machine interface also holds an arm. What the arm already carries it still puts down.
+- The library is sorted by family as well as by level, and finds a blueprint by the sensor or machine it works with. It shows where boards of a drawing are built in and compares a drawing with its own older revisions.
+- Two more stages: Arithmetic and order, Works under control.
+- Saves: still format 8.
+
 # 0.7.0 | 2026-12-25
 - Era V, first part: Advanced Materials and Custom Circuits. Seven stages, 71 new definitions: 17 machines and devices, 48 materials and goods, 6 components. 1133 recipes in all.
 - Polymers, resins, glass cloth, ceramics, fine copper foil and solder without lead. What a board is made of decides how large it may be, whether it has copper on one side or two, and how much heat its parts stand.

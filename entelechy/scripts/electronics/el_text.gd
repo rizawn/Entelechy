@@ -211,7 +211,7 @@ static func desolder(s: GameSession, b: Dictionary) -> String:
 const POSTS: Dictionary = {"electronics_workbench": [Vector3(0.30, 0.885, -0.12), Vector3(0.42, 0.0, 0.0)], "motor_drive": [Vector3(0.0, 1.04, 0.0), Vector3(0.0, 0.0, 0.20)],
 	"computer": [Vector3(1.10, 1.32, -0.24), Vector3(0.0, 0.0, 0.07)], "monitoring_station": [Vector3(1.20, 1.72, -0.30), Vector3(0.0, 0.0, 0.07)], "data_hub": [Vector3(0.0, 1.13, 0.0), Vector3(0.0, 0.0, 0.07)],
 	"design_desk": [Vector3(1.12, 1.27, -0.20), Vector3(0.0, 0.0, 0.07)], "control_rack": [Vector3(0.0, 1.52, 0.0), Vector3(0.0, 0.0, 0.21)],
-	"machine_interface": [Vector3(0.0, 1.04, 0.0), Vector3(0.0, 0.0, 0.14)], "item_reader": [Vector3(0.0, 1.04, 0.0), Vector3(0.0, 0.0, 0.14)],
+	"machine_interface": [Vector3(0.0, 1.04, 0.0), Vector3(0.0, 0.0, 0.14)], "item_reader": [Vector3(0.0, 1.04, 0.0), Vector3(0.0, 0.0, 0.14)], "governor_drive": [Vector3(0.0, 1.04, 0.0), Vector3(0.0, 0.0, 0.14)],
 	"route_gate": [Vector3(-0.24, 1.01, 0.0), Vector3(0.0, 0.0, 0.12)], "operator_panel": [Vector3(-0.08, 1.25, 0.0), Vector3(0.0, 0.0, 0.18)],
 	"signal_tower": [Vector3(0.05, 1.11, 0.0), Vector3(0.0, 0.0, 0.05)], "signal_terminal": [Vector3(0.0, 0.91, 0.0), Vector3(0.0, 0.0, 0.22)]}
 

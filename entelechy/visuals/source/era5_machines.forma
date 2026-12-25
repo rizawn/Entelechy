@@ -234,6 +234,16 @@ key_plate = CX(0.100,-0.09,0.80,0.055,0.016) !bronze Static
 key = box(0.030,0.014,0.080) | bevel(all,0.004) | move(0.118,-0.09,0.80) !paint_red Static
 eyes = [CX(0.100,0.05+0.05*(i%2),0.70+0.055*int(i/2),0.014,0.014) for i in range(5)] !ceramic Static
 glow = CX(0.102,-0.09,0.67,0.014,0.016) !glow_green Glow
+== governor_drive
+%device_
+arm = CX(-0.22,0,0.78,0.030,0.30) !steel Static
+fork = box(0.05,0.22,0.05) | move(-0.38,0,0.78) | add(CX(-0.42,0.09,0.78,0.022,0.08)) | add(CX(-0.42,-0.09,0.78,0.022,0.08)) !bronze Static
+spindle_ = CZ(-0.17,0,0.80,0.016,0.38) !steel Static
+balls = sphere(0.045,segs=20) | move(-0.17,0.11,1.08) | add(sphere(0.045,segs=20) | move(-0.17,-0.11,1.08)) !bronze Static
+links_ = tube([(-0.17,0,1.17),(-0.17,0.11,1.08),(-0.17,0,1.00)],r=0.009) | add(tube([(-0.17,0,1.17),(-0.17,-0.11,1.08),(-0.17,0,1.00)],r=0.009)) !steel Static
+dial = CX(0.092,-0.06,0.80,0.080,0.012) !ceramic Static
+hand = box(0.006,0.012,0.070) | rot(35,0,0) | move(0.104,-0.05,0.82) !paint_red Static
+glow = CX(0.100,0.12,0.67,0.014,0.016) !glow_green Glow
 == item_reader
 %device_
 snout = box(0.24,0.24,0.10) | bevel(all,0.010) | move(-0.18,0,0.80) !paint_ochre Static

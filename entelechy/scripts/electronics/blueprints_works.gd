@@ -3,7 +3,7 @@ extends RefCounted
 ## BP-063 to BP-070: stores, orders, railway and the lamps that show it all. See BlueprintBook.
 
 const ALL: Dictionary = {
-	"BP-063": {"name": "Store control", "tier": 10, "stage": 7, "family": "production", "with": ["level_sensor", "machine_interface"], "purpose": "Fills a store when it runs low and gives out of it only above a reserve.",
+	"BP-063": {"name": "Store control", "tier": 10, "stage": 8, "family": "production", "with": ["level_sensor", "machine_interface"], "purpose": "Fills a store when it runs low and gives out of it only above a reserve.",
 		"use": ["A crate of plates between two halls", "Keeps the last steel for the boiler, not for the boards"],
 		"limits": "Works from how full a store is; put a level sensor against the crate. When both are asked for at once your setting decides. Without a reading neither goes in nor out.",
 		"params": {"low": [4, 1, 8, "Fills below, tenths"], "high": [8, 2, 9, "Full at, tenths"], "least": [2, 1, 7, "Reserve, tenths"], "both": [0, 0, 2, "Wanted at once", ["both go on", "filling waits", "giving waits"]]}, "rule": [["low<high", "Filling has to start below full"]],
@@ -24,7 +24,7 @@ const ALL: Dictionary = {
 		"tests": [["Between empty and full", "steps", "ENABLE=1 DEMAND=0 STOCK={low*10-5}% wait=0.5 FILL?1 RELEASE?0 STOCK={low+high*5}% wait=0.2 FILL?1 STOCK={high*10+5}% wait=0.2 FILL?0 FULL?1 DEMAND=1 RELEASE?1 STOCK={least*10-5}% wait=0.2 RELEASE?0 EMPTY?1"],
 			["?low=4 ?least=2 Both at once", "steps", "ENABLE=1 DEMAND=1 STOCK=95% wait=0.5 RELEASE?1 STOCK=35% wait=0.2 FILL?{both+1%2} RELEASE?{2-both+1/2}"],
 			["Sensor cut off", "steps", "ENABLE=1 DEMAND=1 STOCK=95% wait=0.5 RELEASE?1 STOCK=~ wait=0.2 RELEASE?0 FILL?0 VALID?0"]]},
-	"BP-064": {"name": "Material request", "tier": 10, "stage": 7, "family": "production", "with": ["machine_interface", "item_reader", "operator_panel"], "purpose": "Orders what is missing and remembers what is on its way, so that nothing is ordered twice.",
+	"BP-064": {"name": "Material request", "tier": 10, "stage": 8, "family": "production", "with": ["machine_interface", "item_reader", "operator_panel"], "purpose": "Orders what is missing and remembers what is on its way, so that nothing is ordered twice.",
 		"use": ["Plates from the other hall", "Wagons of coal, one for each request"],
 		"limits": "STOCK is a number of lots, from BP-014 or BP-019. Each pulse at REQUEST is one lot; each pulse at ARRIVED takes one off TRANSIT. It asks until STOCK and TRANSIT together make the target, one lot at a time. A lot that is lost on the way is waited for until RESET. A lot has to be counted into STOCK when it arrives, not later.",
 		"params": {"target": [8, 1, 15, "Lots wanted"], "pace": [0, 0, 3, "One request every", ["0.5 s", "1 s", "2 s", "4 s"]]},
@@ -68,7 +68,7 @@ const ALL: Dictionary = {
 			["?pace=0 ?target>3 Used up", "steps", "ENABLE=1 STOCK={target} wait=2 TRANSIT?0 STOCK={target-1} wait=2 TRANSIT?1 STOCK={target-2} wait=2 TRANSIT?2 ENABLE=0 STOCK=0 wait=2 TRANSIT?2"],
 			["?pace=0 Nothing on its way, nothing arrives", "steps", "ENABLE=0 STOCK=0 wait=0.5 ARRIVED^3 TRANSIT?0"], ["?pace=0 ?target>1 Reset, power cut", "steps", "ENABLE=1 STOCK={target-1} wait=2 TRANSIT?1 RESET=1 TRANSIT?0 ENABLE=0 RESET=0 wait=1 TRANSIT?0"]],
 		"rule": [["target>1", "One lot is no store: ask for two at least"]]},
-	"BP-065": {"name": "Several lines", "tier": 10, "stage": 7, "family": "production", "with": ["machine_interface", "operator_panel"], "purpose": "Runs as many of three lines as are needed, and takes another one when one of them cannot.",
+	"BP-065": {"name": "Several lines", "tier": 10, "stage": 8, "family": "production", "with": ["machine_interface", "operator_panel"], "purpose": "Runs as many of three lines as are needed, and takes another one when one of them cannot.",
 		"use": ["Three presses, of which one is usually enough", "Two assemblers and one to spare"],
 		"limits": "DEMAND is how many lines are to run, 0 to 3. READY of a line is low when it has no material or its output is full. SHORT: fewer can run than are wanted. Line 0 comes first.",
 		"make": """
@@ -104,7 +104,7 @@ const ALL: Dictionary = {
 			or cy cz s1
 			BP-008(n=2,make=3) s0 s1 DEMAND0 DEMAND1 . . SHORT""",
 		"tests": [["Every case", "table", "LINE0 = READY0 & !FAULT0 & (DEMAND > 0); LINE1 = READY1 & !FAULT1 & (DEMAND > (READY0 & !FAULT0)); LINE2 = READY2 & !FAULT2 & (DEMAND > (READY0 & !FAULT0) + (READY1 & !FAULT1)); SHORT = DEMAND > (READY0 & !FAULT0) + (READY1 & !FAULT1) + (READY2 & !FAULT2)"]]},
-	"BP-066": {"name": "Queue of orders", "tier": 10, "stage": 7, "family": "production", "with": ["operator_panel", "machine_interface"], "purpose": "Up to eight orders wait in a row; whoever is free takes the first.",
+	"BP-066": {"name": "Queue of orders", "tier": 10, "stage": 8, "family": "production", "with": ["operator_panel", "machine_interface"], "purpose": "Up to eight orders wait in a row; whoever is free takes the first.",
 		"use": ["Orders from a panel to an assembler", "Pieces that need the same machine in the order they came"],
 		"limits": "JOB is the kind of an order, 0 to 7. PUT and TAKE count when they rise: held down they count once. A ninth order is refused while FULL is high, and TAKE does nothing to an empty row, so a doubled answer takes nothing away. CLEAR throws all away. The row lives in chips: without current it is gone.",
 		"make": """
@@ -149,7 +149,7 @@ const ALL: Dictionary = {
 			["Answers too many", "steps", "wait=0.3 TAKE^3 wait=0.1 VALID?0 JOB=3 PUT^ wait=0.1 NEXT?3 TAKE=1 wait=0.5 VALID?0 JOB=4 PUT^ wait=0.1 VALID?1 NEXT?4 wait=0.5 VALID?1"],
 			["Thrown away, power cut", "steps", "wait=0.3 JOB=3 PUT^ PUT^ wait=0.1 VALID?1 CLEAR^ VALID?0 JOB=6 PUT^ wait=0.1 NEXT?6 off=1 wait=0.3 VALID?0"]]},
 	# ---- railway
-	"BP-067": {"name": "Occupied track", "tier": 10, "stage": 7, "family": "railway", "with": ["proximity_sensor", "rail"], "purpose": "Watches a section of track with a sensor at each end: from the first car that comes in until the last has left at the other end.",
+	"BP-067": {"name": "Occupied track", "tier": 10, "stage": 8, "family": "railway", "with": ["proximity_sensor", "rail"], "purpose": "Watches a section of track with a sensor at each end: from the first car that comes in until the last has left at the other end.",
 		"use": ["Before BP-068, which works the signals", "A crossing that rings while a train is near"],
 		"limits": "Two proximity sensors, each against a rail. A train may be longer than the section. One that turns back and leaves where it came in keeps it occupied until RESET: better a false stop than a false go. It also counts as occupied when a sensor is cut off, and after a power cut until RESET is pressed.",
 		"make": """
@@ -199,7 +199,7 @@ const ALL: Dictionary = {
 			["The other way, a long train", "steps", "SENSOR_A=0% SENSOR_B=0% wait=0.4 RESET^ wait=0.1 SENSOR_B=100% wait=0.2 SENSOR_A=100% wait=0.2 SENSOR_B=0% wait=0.1 OCCUPIED?1 SENSOR_A=0% wait=0.1 CLEAR?1 SENSOR_A=100% wait=0.1 SENSOR_A=0% wait=0.1 OCCUPIED?1"],
 			["Turns back", "steps", "SENSOR_A=0% SENSOR_B=0% wait=0.4 RESET^ wait=0.1 SENSOR_A=100% wait=0.2 SENSOR_A=0% wait=0.2 SENSOR_A=100% wait=0.2 SENSOR_A=0% wait=0.2 OCCUPIED?1 RESET^ wait=0.1 CLEAR?1"],
 			["Sensor cut off", "steps", "SENSOR_A=0% SENSOR_B=0% wait=0.4 RESET^ wait=0.1 CLEAR?1 SENSOR_B=~ wait=0.1 OCCUPIED?1 VALID?0 RESET^ OCCUPIED?1 SENSOR_B=0% wait=0.1 VALID?1 CLEAR?1"]]},
-	"BP-068": {"name": "Signals of a single track", "tier": 10, "stage": 7, "family": "railway", "with": ["rail_signal", "rail_switch", "position_sensor"], "purpose": "Two trains want over the same piece of track from both ends: only one signal ever shows clear.",
+	"BP-068": {"name": "Signals of a single track", "tier": 10, "stage": 8, "family": "railway", "with": ["rail_signal", "rail_switch", "position_sensor"], "purpose": "Two trains want over the same piece of track from both ends: only one signal ever shows clear.",
 		"use": ["A passing place", "The way in and out of a station"],
 		"limits": "A rail signal shows clear only while it has its 24 V: lead them over K1 for side A and K2 for side B. Without current, without a reading or with a switch set the other way both show danger. The signal that is clear falls back as soon as the train is on the track; the next is decided when the track is free again. ROUTE_A and ROUTE_B tell that the switches lie right for that side.",
 		"make": """
@@ -238,7 +238,7 @@ const ALL: Dictionary = {
 			["Both sides", "steps", "VALID=1 OCCUPIED=0 STOP=0 ROUTE_A=1 ROUTE_B=1 wait=0.3 ASK_A=1 ASK_B=1 SIGNAL_A?1 SIGNAL_B?0 OCCUPIED=1 wait=0.2 SIGNAL_A?0 SIGNAL_B?0 OCCUPIED=0 SIGNAL_B?1 SIGNAL_A?0 OCCUPIED=1 wait=0.2 OCCUPIED=0 SIGNAL_A?1 SIGNAL_B?0"],
 			["Switches the other way", "steps", "VALID=1 OCCUPIED=0 STOP=0 ROUTE_A=0 ROUTE_B=1 wait=0.3 ASK_A=1 DANGER?1 ROUTE_A=1 SIGNAL_A?1 ROUTE_A=0 SIGNAL_A?0"],
 			["Always the safe side", "steps", "VALID=1 OCCUPIED=0 STOP=0 ROUTE_A=1 ROUTE_B=1 wait=0.3 ASK_A=1 SIGNAL_A?1 VALID=~ wait=0.1 DANGER?1 VALID=1 SIGNAL_A?1 OCCUPIED=~ wait=0.1 DANGER?1 OCCUPIED=0 SIGNAL_A?1 STOP=~ wait=0.1 DANGER?1 K1?0"]]},
-	"BP-069": {"name": "Loading a wagon", "tier": 10, "stage": 7, "family": "railway", "with": ["proximity_sensor", "machine_interface", "electric_inserter", "rail_station"], "purpose": "Lets arms load once the wagon stands still, counts the pieces and gives the train leave when it has them.",
+	"BP-069": {"name": "Loading a wagon", "tier": 10, "stage": 8, "family": "railway", "with": ["proximity_sensor", "machine_interface", "electric_inserter", "rail_station"], "purpose": "Lets arms load once the wagon stands still, counts the pieces and gives the train leave when it has them.",
 		"use": ["Forty plates for each wagon", "Unloads the same way: the arm looks the other way"],
 		"limits": "WAGON is a proximity sensor at the rail; the wagon has to stand there for two seconds. LOAD leads to ENABLE of a machine interface against the arm, its DONE to MOVED. STOCK says that there is something to load. Leaves the wagon early, loading stops at once, PARTIAL is raised, and whatever the arm holds stays in the arm. The count begins anew with the next wagon.",
 		"params": {"target": [40, 1, 255, "Pieces for a wagon"]},
@@ -290,7 +290,7 @@ const ALL: Dictionary = {
 		"tests": [["?target<100 Loads its number", "steps", "WAGON=0% STOCK=1 ENABLE=1 wait=0.5 LOAD?0 WAGON=100% wait=1 LOAD?0 wait=3 LOAD?1 MOVED^{target-1} LOAD?1 DONE?0 MOVED^ LOAD?0 DONE?1 MOVED^ DONE?1 WAGON=0% wait=0.2 DONE?0 PARTIAL?0"],
 			["?target>5 ?target<100 It leaves early", "steps", "WAGON=100% STOCK=1 ENABLE=1 wait=4 LOAD?1 MOVED^3 WAGON=0% wait=0.1 LOAD?0 PARTIAL?1 DONE?0 WAGON=100% wait=4 LOAD?1 MOVED^{target} DONE?1 PARTIAL?0"],
 			["Nothing to load, sensor cut off", "steps", "WAGON=100% STOCK=0 ENABLE=1 wait=4 LOAD?0 STOCK=1 LOAD?1 WAGON=~ wait=0.1 LOAD?0 VALID?0"]]},
-	"BP-070": {"name": "Monitoring hub", "tier": 10, "stage": 7, "family": "monitoring", "with": ["signal_tower", "operator_panel", "level_sensor", "pressure_sensor"], "purpose": "Four readings, four lamps and one horn. What is new blinks until somebody has seen it.",
+	"BP-070": {"name": "Monitoring hub", "tier": 10, "stage": 8, "family": "monitoring", "with": ["signal_tower", "operator_panel", "level_sensor", "pressure_sensor"], "purpose": "Four readings, four lamps and one horn. What is new blinks until somebody has seen it.",
 		"use": ["The board at the door of a power house", "Four tanks at a look"],
 		"limits": "A channel is out of order above its limit, or below it, as you set it; one that is cut off is out of order too and lights LOST. A lamp blinks from the moment it happens until ACK, then stays lit until it is over. What was over before ACK blinks on, so nothing goes by unseen. FIRST is the channel that began, until all is quiet. It keeps no list: for that take a monitoring station.",
 		"params": {"low": [3, 1, 8, "Lower limit, tenths"], "high": [8, 2, 9, "Upper limit, tenths"], "m0": [0, 0, 1, "Channel 0 warns", ["when low", "when high"]], "m1": [0, 0, 1, "Channel 1 warns", ["when low", "when high"]], "m2": [1, 0, 1, "Channel 2 warns", ["when low", "when high"]], "m3": [1, 0, 1, "Channel 3 warns", ["when low", "when high"]]},

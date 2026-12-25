@@ -108,6 +108,7 @@ const RECIPES: Dictionary = {
 	"route_gate": {"in": {"steel_sheet": 3, "solenoid": 2, "photodiode": 3, "sealed_casing": 1}, "out": {"route_gate": 1}, "at": LAB, "needs": "precision_screwdriver"},
 	"operator_panel": {"in": {"polymer_casing": 1, "panel_key": 4, "coloured_lens": 4, "led": 4, "edge_connector": 1}, "out": {"operator_panel": 1}, "at": LAB, "needs": "precision_screwdriver"},
 	"signal_tower": {"in": {"steel_tube": 1, "coloured_lens": 3, "led": 6, "buzzer": 1, "npn_transistor": 4}, "out": {"signal_tower": 1}, "at": LAB, "needs": "precision_screwdriver"},
+	"governor_drive": {"in": {"sealed_casing": 1, "governor": 1, "solenoid": 1, "npn_transistor": 2, "ic_opamp": 1, "edge_connector": 1}, "out": {"governor_drive": 1}, "at": LAB, "needs": "precision_screwdriver"},
 	"signal_terminal": {"in": {"polymer_casing": 1, "cured_resin": 1, "connector_pins": 12}, "out": {"signal_terminal": 2}, "at": LAB, "needs": "precision_screwdriver"},
 }
 

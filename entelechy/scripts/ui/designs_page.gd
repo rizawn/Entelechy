@@ -14,6 +14,8 @@ var values: Dictionary = {} # settings of the blueprint that is shown
 
 var _view: int = 0
 var _tier: int = 0
+var _family: String = "" # only this family of blueprints, "" all
+var _about: Dictionary = {} # id of a blueprint -> the words it is found by
 var _find: LineEdit = null
 var _name: LineEdit = null
 var _tag: LineEdit = null
@@ -28,7 +30,7 @@ var _sure: String = "" # what a second click on delete would delete
 func _init(s: GameSession) -> void:
 	super(s, 290.0, 330.0)
 	_find = LineEdit.new()
-	_find.placeholder_text = "Find by name, use or tag"
+	_find.placeholder_text = "Find by name, use, device or tag"
 	_find.text_changed.connect(func(_t: String) -> void: fill())
 	_find.text_submitted.connect(func(_t: String) -> void: _find.release_focus())
 	_name = DeskPage.field("Name", 32, func(t: String) -> void:
@@ -79,7 +81,9 @@ func groups() -> Array:
 	var fits: Callable = func(id: String) -> bool:
 		if words == "":
 			return true
-		var e: Dictionary = BlueprintBook.of(id) if Modules.official(id) else session.designs[id]
+		if Modules.official(id):
+			return Array(words.split(" ", false)).all(func(w: String) -> bool: return (_about.get_or_add(id, BlueprintBook.words(id)) as String).contains(w))
+		var e: Dictionary = session.designs[id]
 		return ("%s %s %s %s %s" % [id, e["name"], e.get("purpose", e.get("note", "")), " ".join(e.get("use", [])), " ".join(e.get("tags", []))]).to_lower().contains(words)
 	var out: Array = []
 	match VIEWS[_view]:
@@ -90,7 +94,10 @@ func groups() -> Array:
 			for cat: String in SheetDesigns.CATS:
 				out.append([{"circuit": "Your circuits", "logic": "Your logic", "module": "Your modules", "board": "Your board drawings", "control system": "Your control systems"}[cat], mine.filter(func(id: String) -> bool: return session.designs[id]["cat"] == cat)])
 			for t in range(1, BlueprintBook.TIERS.size()) if _view == 0 else []:
-				if _tier in [0, t]:
+				if _family != "":
+					if t == 1:
+						out.append([BlueprintBook.FAMILIES[_family], BlueprintBook.all().keys().filter(func(id: String) -> bool: return BlueprintBook.family(id) == _family and fits.call(id))])
+				elif _tier in [0, t]:
 					out.append([BlueprintBook.TIERS[t], BlueprintBook.all().keys().filter(func(id: String) -> bool: return BlueprintBook.of(id)["tier"] == t and fits.call(id))])
 	return out.filter(func(g: Array) -> bool: return not (g[1] as Array).is_empty())
 
@@ -107,7 +114,19 @@ func fill() -> void:
 	if _view == 0:
 		DeskPage.row(left, range(BlueprintBook.TIERS.size()).map(func(i: int) -> Array: return ["All" if i == 0 else str(i), func() -> void:
 			_tier = i
-			fill(), i == _tier, "Every part of the works" if i == 0 else BlueprintBook.TIERS[i]]))
+			_family = ""
+			fill(), i == _tier and _family == "", "Every part of the works" if i == 0 else BlueprintBook.TIERS[i]]))
+		var about: OptionButton = OptionButton.new()
+		about.focus_mode = Control.FOCUS_NONE
+		about.add_item("All families")
+		for f: String in BlueprintBook.FAMILIES:
+			about.add_item(BlueprintBook.FAMILIES[f])
+		about.selected = BlueprintBook.FAMILIES.keys().find(_family) + 1
+		about.item_selected.connect(func(i: int) -> void:
+			_family = BlueprintBook.FAMILIES.keys()[i - 1] if i > 0 else ""
+			_tier = 0
+			fill())
+		left.add_child(about)
 	DeskPage.row(left, [["Begin a new drawing", begin]])
 	for g: Array in groups():
 		DeskPage.head(left, g[0])
@@ -249,6 +268,9 @@ func _official() -> void:
 		DeskPage.say(side, "It belongs to a later stage of the works: %s" % Quests.place_name(t), 13, UiKit.WARN)
 	DeskPage.say(side, "Good for: %s." % "; ".join(e["use"]), 12, UiKit.DIM)
 	DeskPage.say(side, "Limits: %s" % e["limits"], 12, UiKit.DIM)
+	var around: Array = BlueprintBook.around(chosen)
+	if not around.is_empty():
+		DeskPage.say(side, "Works with: %s." % ", ".join(around.map(ItemDB.item_name)), 12, UiKit.DIM)
 	for name: String in e.get("params", {}):
 		DeskPage.row(side, [["<", set_value.bind(name, -1)], ["%s: %s" % [e["params"][name][3], BlueprintBook.setting(chosen, name, values[name])], set_value.bind(name, 1)], [">", set_value.bind(name, 1)]])
 	DeskPage.row(side, [["Take a copy to work on", copy], ["Unmark" if (session.shelf["fav"] as Array).has(chosen) else "Mark", mark]])
@@ -285,6 +307,7 @@ func _own() -> void:
 	var users: PackedStringArray = SheetDesigns.users(session, chosen)
 	if not users.is_empty():
 		DeskPage.say(side, "Used in: %s" % ", ".join(users), 12, UiKit.DIM)
+	_installed()
 	_compare()
 
 
@@ -316,10 +339,27 @@ func _common() -> void:
 	_facts.text = "%d part%s, %d nets, about %d cm2 of board, %s at rest. %s" % [(flat["parts"] as Array).size(), "" if (flat["parts"] as Array).size() == 1 else "s", SheetDesigns._lines(flat), SheetDesigns._room(flat) * 2, ElParts.figure(SheetDesigns._draw(s, flat), "A") if not bill.is_empty() else "0 A", "It can become a board." if why == "" else "A module: %s" % why]
 
 
-## Two drawings side by side: parts, room, current.
+## Where boards of this drawing stand in the works, and of which revision. A new revision changes none of them.
+func _installed() -> void:
+	var said: PackedStringArray = []
+	for c: Vector2i in session.buildings:
+		var b: Dictionary = session.buildings[c]
+		if not BuildingDB.INFO[b["kind"]].has("bench"):
+			continue
+		for made: Array in ElRack.all_in(b):
+			var of: Dictionary = Designs.of(made[0])
+			if of.get("from", "") == chosen:
+				said.append("revision %d in the %s at %d, %d" % [int(of.get("rev", 0)), BuildingDB.display_name(b["kind"]).to_lower(), c.x, c.y])
+	if not said.is_empty():
+		DeskPage.head(side, "Built in")
+		DeskPage.say(side, "\n".join(said.slice(0, 12)) + ("\nand %d more" % (said.size() - 12) if said.size() > 12 else ""), 12)
+
+
+## Two drawings side by side: parts, room, current. Older revisions of the same drawing are named rev 1, rev 2 ...
 func _compare() -> void:
 	DeskPage.head(side, "Compare with")
-	var others: Array = own().filter(func(id: String) -> bool: return id != chosen)
+	var others: Array = (d()["revs"] as Array).map(func(r: Dictionary) -> String: return "rev %d" % int(r["n"]))
+	others.append_array(own().filter(func(id: String) -> bool: return id != chosen))
 	if others.is_empty():
 		DeskPage.say(side, "There is no other drawing yet.", 12, UiKit.DIM)
 		return
@@ -327,14 +367,14 @@ func _compare() -> void:
 	pick.focus_mode = Control.FOCUS_NONE
 	pick.add_item("Nothing")
 	for id: String in others:
-		pick.add_item(session.designs[id]["name"])
+		pick.add_item("Revision %s of this" % id.substr(4) if id.begins_with("rev ") else String(session.designs[id]["name"]))
 	pick.selected = others.find(_against) + 1
 	pick.item_selected.connect(func(i: int) -> void:
 		_against = others[i - 1] if i > 0 else ""
 		refresh())
 	side.add_child(pick)
 	if others.has(_against):
-		var rows: Array = SheetDesigns.compare(d()["sheet"], session.designs[_against]["sheet"])
+		var rows: Array = SheetDesigns.compare(d()["sheet"], Designs.revision(chosen, int(_against.substr(4)))["sheet"] if _against.begins_with("rev ") else session.designs[_against]["sheet"])
 		for r: Array in rows:
 			DeskPage.say(side, "%s: %s here, %s there" % r, 12)
 		if rows.is_empty():
