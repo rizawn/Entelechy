@@ -51,6 +51,69 @@ func test_oil_moves_a_clamp() -> void:
 	check(_again() != null, "it can be saved while it runs")
 
 
+## A valve whose coil A hangs on the 10 V of a housing through a wire that can be taken off again.
+func _valve(kind: String, x: int, z: int, h: Vector2i) -> Vector2i:
+	var v: Vector2i = _put(kind, x, z)
+	_feed_from(h, v)
+	_wire(h, "+", v, "A")
+	return v
+
+
+func test_a_press_presses() -> void:
+	_pad(-8, -8, 10, 8)
+	var h: Vector2i = _house(-4, -4, _battery(-7, -6))
+	var unit: Vector2i = _put("hydraulic_unit", 0, 0)
+	var relief: Vector2i = _put("relief_manifold", 2, 0)
+	var valve: Vector2i = _valve("oil_valve", 2, -3, h)
+	var press: Vector2i = _put("hydraulic_press", 5, 0)
+	s.buildings[unit]["oil"] = 60.0
+	_hose(unit, "P", relief, "P")
+	_hose(unit, "TANK", relief, "T")
+	_hose(relief, "P", valve, "P")
+	_hose(relief, "T", valve, "T")
+	_hose(valve, "A", press, "A")
+	_hose(valve, "B", press, "B")
+	s.crusher_entry(press)["recipe"] = "press_electrical_enclosure"
+	Processing._change(s.crusher_entry(press)["in"], "pressed_panel", 4)
+	Processing._change(s.crusher_entry(press)["in"], "terminal_block", 1)
+	bm.buildings_changed.emit()
+	sim.refresh()
+	_live({unit: 975.0}, 9.0)
+	var net: FluidNet = sim.plant.fluids
+	check(net.out_of(press) > 0.5, "the ram goes down: %.2f, valve %s, unit %s, press %s" % [net.out_of(press), net.say(valve), net.say(unit), net.say(press)])
+	eq(int(s.crusher_entry(press)["out"].get("electrical_enclosure", 0)), 0, "the piece lies under it until it goes up")
+	check(_again() != null, "it can be saved under pressure")
+	for l: Dictionary in s.buildings[h]["links"]: # the wire goes from coil A to coil B
+		if l["item"] == "control_wire":
+			l["b"] = _way("oil_valve", 1, "B")
+	bm.buildings_changed.emit()
+	sim.refresh()
+	_live({unit: 975.0}, 9.0)
+	eq(int(s.crusher_entry(press)["out"].get("electrical_enclosure", 0)), 2, "and leaves what it pressed: %s" % str(s.crusher_entry(press)))
+
+
+func test_air_shoves() -> void:
+	_pad(-8, -8, 10, 8)
+	var h: Vector2i = _house(-4, -4, _battery(-7, -6))
+	var pump: Vector2i = _put("air_compressor", 0, 0)
+	var valve: Vector2i = _valve("air_valve", 2, -3, h)
+	var push: Vector2i = _put("air_pusher", 5, 0)
+	var ahead: Vector2i = _put("crate", 6, 0)
+	_hose(pump, "P", valve, "P", "air_hose")
+	_hose(valve, "A", push, "A", "air_hose")
+	_hose(valve, "B", push, "B", "air_hose")
+	bm.buildings_changed.emit()
+	sim.refresh()
+	(s.buildings[push].get_or_add("feed", {}) as Dictionary)["copper_plate"] = 1
+	_live({pump: 390.0}, 12.0)
+	var net: FluidNet = sim.plant.fluids
+	check(net.out_of(push) > 0.9, "the rod goes out: %.2f, valve %s, compressor %s, pusher %s" % [net.out_of(push), net.say(valve), net.say(pump), net.say(push)])
+	var n: int = int(Logistics.crate_items(s.buildings[ahead]).get("copper_plate", 0))
+	eq(n + int((s.buildings[push]["feed"] as Dictionary).get("copper_plate", 0)) + int((s.buildings[push].get("tray", {}) as Dictionary).get("copper_plate", 0)), 1, "nothing is lost or doubled")
+	eq(n, 1, "and the plate lies in the crate: %s" % str(s.buildings[push]))
+	check(_again() != null, "it can be saved with air in it")
+
+
 func test_a_lathe_makes_parts() -> void:
 	_pad(-6, -6, 8, 6)
 	var lathe: Vector2i = _put("cnc_lathe", 0, 0)
@@ -96,7 +159,7 @@ func test_a_station_sorts_out() -> void:
 
 func test_a_machine_of_ones_own() -> void:
 	_pad(-6, -6, 8, 6)
-	var d: String = _plan("BP-208", {"many": 40})
+	var d: String = _plan("BP-208", {"many": 20})
 	var id: String = "machine_" + d
 	check(ItemDB.is_item(id), "it is a thing now")
 	check((RecipeDB.RECIPES[id]["in"] as Dictionary).size() > 4, "and costs what is in it: %s" % str(RecipeDB.RECIPES.get(id, {})))

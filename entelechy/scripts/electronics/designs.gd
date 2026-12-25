@@ -379,7 +379,7 @@ static func _plan(id: String, d: Dictionary) -> void:
 			var item: String = JobBook.item_of(c)
 			if item == "part":
 				item = "part_" + id
-				ItemDB.ITEMS[item] = {"name": "Part: %s" % d["name"], "group": "part", "desc": "A part of your own: %s of %s." % [c.part["k"], c.stock["of"]]}
+				ItemDB.ITEMS[item] = {"name": "Part: %s" % d["name"], "group": "part", "desc": "A part of your own: %s of %s." % [c.part["kind"], c.stock["of"]]}
 			RecipeDB.RECIPES["part_" + id] = {"in": c.needs(), "out": {item: 1}, "at": JobBook.AT[u[1]], "text": u[4], "own": true}
 			return
 

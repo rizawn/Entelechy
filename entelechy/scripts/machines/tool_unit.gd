@@ -54,7 +54,7 @@ func step(_dt: float) -> void:
 		elif b.has("bits"):
 			b["bits"].erase(c.prog.tools[n])
 	b["cool"] = c.s["cool"]
-	if c.sweep() == 1:
+	if int(e()["out"].get("steel_scrap", 0)) < Processing.BUFFER_MAX and c.sweep() == 1:
 		Processing._change(e()["out"], "steel_scrap", 1)
 	if int(c.s["good"]) > good:
 		plant.sim.finished(cell, 1)
@@ -148,4 +148,6 @@ func serve(id: String) -> Variant:
 	for n: int in core.prog.tools:
 		if core.prog.tools[n] == id:
 			core.tools[n] = 0.0
+	if int(core.s["alarm"]) == 3 and not core.running() and lacks().is_empty():
+		core.reset()
 	return ""

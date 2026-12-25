@@ -118,6 +118,9 @@ func _begin() -> void:
 			return
 		s["was"] = id
 	else:
+		if prog.tools.keys().any(func(n: int) -> bool: return not tools.has(n)): # before a piece is spoiled
+			_alarm(3)
+			return
 		if need.keys().any(func(id: String) -> bool: return host.many(prog.from, id) < int(need[id])):
 			_alarm(1)
 			return

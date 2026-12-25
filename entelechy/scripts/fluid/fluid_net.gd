@@ -186,7 +186,7 @@ func keep() -> void:
 				if name.trim_suffix("G") == own["n"]:
 					t[name.trim_prefix(own["n"])] = core.kept(name)
 			s.buildings[c]["fl"] = {"p": (own["nodes"] as Array).map(func(k: int) -> float: return core.p[k]),
-				"x": range(int(own["row"]), int(own["row"]) + int(own["rows"])).map(func(i: int) -> float: return core.rows[i][12]), "t": t}
+				"x": range(int(own["row"]), int(own["row"]) + int(own["rows"])).map(func(i: int) -> float: return fmod(core.rows[i][12], 90.0)), "t": t}
 
 
 # ---------------------------------------------------------------- a tenth of a second
@@ -236,7 +236,7 @@ func _orders(x: Dictionary, c: Vector2i) -> void:
 		var heat: float = float(b.get("heat", 0.0))
 		if (el["posts"] as Array).has("ON"):
 			var post: int = (el["posts"] as Array).find("ON")
-			var told: bool = p != null and (ElGadgets.at(p, post) > ElGadgets.HIGH or not _wired(c, post))
+			var told: bool = not _wired(c, post) or p != null and ElGadgets.at(p, post) > ElGadgets.HIGH
 			var on: bool = told and heat > HOUSE_LEAST and x["short"] == 0.0
 			core.tell(n, float(on))
 			core.tell(n + ".SPEED", clampf(heat / maxf(float(el["w"]) * 0.1, 1.0), 0.0, 1.0) * 1000.0)
@@ -391,6 +391,24 @@ static func write(b: Dictionary, row: Dictionary) -> void:
 
 # ---------------------------------------------------------------- words
 
+## How far out the rod of a cylinder is, 0 to 1, for what is seen of it.
+func out_of(c: Vector2i) -> float:
+	var x: Dictionary = at.get(c, {})
+	if x.is_empty():
+		return 0.0
+	var core: FluidCore = x["core"]
+	var n: String = x["of"][c]["n"]
+	var mm: Variant = core.read_(n + ".MM")
+	return clampf(float(mm) / (core.rows[core.things[n]["row"]][5] * 1000.0), 0.0, 1.0) if mm != null else 0.0
+
+
+## Whether a pump, compressor or fan turns.
+func works(c: Vector2i) -> bool:
+	var x: Dictionary = at.get(c, {})
+	var b: Dictionary = plant.session.buildings[c]
+	return not x.is_empty() and (float(b.get("heat", 0.0)) > HOUSE_LEAST if b["kind"] == "oil_cooler" else b.get("on", false))
+
+
 func say(c: Vector2i) -> String:
 	var b: Dictionary = plant.session.buildings[c]
 	var x: Dictionary = at.get(c, {})
@@ -407,9 +425,9 @@ func say(c: Vector2i) -> String:
 		return "FELL DOWN: something lies before it. Pick it up"
 	match k:
 		"pump", "compressor":
-			if float(b.get("heat", 0.0)) <= HOUSE_LEAST:
+			if float(b.get("heat", 0.0)) <= HOUSE_LEAST and not b.get("on", false):
 				return "NO CURRENT: it wants 400 V"
-			if int(core.read_(n + ".DRY")) == 1:
+			if k == "pump" and int(core.read_(n + ".DRY")) == 1:
 				return "RUNS DRY: too little oil in its tank"
 			if not b.get("on", false):
 				return "STANDS: nothing tells it to run"

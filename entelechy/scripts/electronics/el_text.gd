@@ -238,7 +238,13 @@ static func desolder(s: GameSession, b: Dictionary) -> String:
 
 ## kind -> [middle of its row of posts, from there to the last one]
 const ROBOT: Array = [Vector3(-0.34, 0.94, 0.0), Vector3(0.0, 0.0, 0.26)]
-const POSTS: Dictionary = {"electronics_workbench": [Vector3(0.30, 0.885, -0.12), Vector3(0.42, 0.0, 0.0)], "motor_drive": [Vector3(0.0, 1.04, 0.0), Vector3(0.0, 0.0, 0.20)],
+const STRIP2: Array = [Vector3(-0.34, 1.04, 0.0), Vector3(0.0, 0.0, 0.10)]
+const STRIP3: Array = [Vector3(-0.40, 1.14, 0.0), Vector3(0.0, 0.0, 0.13)]
+const POSTS: Dictionary = {"hydraulic_unit": STRIP3, "air_compressor": STRIP3, "oil_valve": STRIP2, "oil_cooler": STRIP2, "hydraulic_press": STRIP2, "hydraulic_lift": STRIP2, "hydraulic_clamp": STRIP2,
+	"pressure_transmitter": STRIP2, "flow_transmitter": STRIP2, "air_valve": STRIP2, "air_pusher": STRIP2, "air_gate": STRIP2, "air_gripper": STRIP2, "air_clamp": STRIP2,
+	"cnc_lathe": [Vector3(-0.36, 1.80, 0.0), Vector3(0.0, 0.0, 0.32)], "cnc_mill": [Vector3(-0.36, 1.80, 0.0), Vector3(0.0, 0.0, 0.32)], "polymer_printer": [Vector3(-0.36, 1.50, 0.0), Vector3(0.0, 0.0, 0.32)],
+	"measuring_station": [Vector3(-0.36, 1.40, -0.10), Vector3(0.0, 0.0, 0.13)], "machine_stand": [Vector3(-0.42, 1.53, 0.0), Vector3(0.0, 0.0, 0.32)],
+	"electronics_workbench": [Vector3(0.30, 0.885, -0.12), Vector3(0.42, 0.0, 0.0)], "motor_drive": [Vector3(0.0, 1.04, 0.0), Vector3(0.0, 0.0, 0.20)],
 	"computer": [Vector3(1.10, 1.32, -0.24), Vector3(0.0, 0.0, 0.07)], "monitoring_station": [Vector3(1.20, 1.72, -0.30), Vector3(0.0, 0.0, 0.07)], "data_hub": [Vector3(0.0, 1.13, 0.0), Vector3(0.0, 0.0, 0.07)],
 	"design_desk": [Vector3(1.12, 1.27, -0.20), Vector3(0.0, 0.0, 0.07)], "control_rack": [Vector3(0.0, 1.52, 0.0), Vector3(0.0, 0.0, 0.21)],
 	"machine_interface": [Vector3(0.0, 1.04, 0.0), Vector3(0.0, 0.0, 0.14)], "item_reader": [Vector3(0.0, 1.04, 0.0), Vector3(0.0, 0.0, 0.14)], "governor_drive": [Vector3(0.0, 1.04, 0.0), Vector3(0.0, 0.0, 0.14)],

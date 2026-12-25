@@ -25,6 +25,7 @@ The Founder: build everything up to 1.0.0 first, no playing for tests, review to
 | 0.7.5 | `dev/v0.7.5-industrial-intelligence` | yes |
 | 0.8.0 | `dev/v0.8.0-automation` | yes |
 | 0.8.5 | `dev/v0.8.5-networks-logistics` | yes |
+| 0.9.0 | `dev/v0.9.0-digital-engineering` (the pack proposes `dev/v0.9.0-advanced-industry`) | yes |
 
 ## Order
 

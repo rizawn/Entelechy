@@ -17,6 +17,9 @@
 - **Known limitation:** a vehicle goes to the next stop on its way and no farther. A program that knows the way leads it on from stop to stop.
 - **Known limitation:** a vehicle that is taken off its lane loses what was in its battery. A shelf holds one kind of thing.
 - **Known limitation:** curves, bars and columns are drawn when one stands at a screen. On the glass in the world they are letters.
+- **Known limitation:** oil does not get thinner when it is hot, and hoses do not burst: a relief valve that is missing stops the pump instead.
+- **Known limitation:** a part of your own can be made and measured, but no recipe asks for it yet. What a machine of your own costs is counted from its drawing and rounded to whole parts.
+- **Known limitation:** an own machine on its stand shows the same picture whatever is in it. It works after its drawing.
 - **Not supported:** an operating system, files, colour or sound of a computer, radio, variable capacitors, a network outside of the game.
 - **Basic:** the bench has no undo. Taking a part off gives it back.
 - **Known limitation:** loops of shafts are refused.

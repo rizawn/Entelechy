@@ -209,7 +209,7 @@ static func read_work(e: Dictionary, into: Dictionary, kind: String) -> String:
 			if r.has("lost") and id is String and ItemDB.is_item(id):
 				r[side][id] = 1 # what lies in it was right once
 			var n: Variant = GameSession._int_in(e[side][id], 1, Processing.most(into, id) if id is String else 0)
-			if n == null or not ((r[side] as Dictionary).has(id) or (side == "out" and id == "ash" and BuildingDB.INFO[kind].has("fire")) or (side == "out" and Orders.takes(kind) and id is String and ItemDB.is_item(id))):
+			if n == null or not ((r[side] as Dictionary).has(id) or (side == "out" and id == "ash" and BuildingDB.INFO[kind].has("fire")) or (side == "out" and BuildingDB.INFO[kind].has("shop") and id in ["misfit_part", "steel_scrap"]) or (side == "out" and Orders.takes(kind) and id is String and ItemDB.is_item(id))):
 				return "machine buffer out of range"
 			into[side][String(id)] = n
 	return ""

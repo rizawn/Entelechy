@@ -65,7 +65,7 @@ const ALL: Dictionary = {
 			turn P Q
 			""",
 		"tests": [["The belt fits both", "OK?1"], ["The ratio of the diameters", "P.RPM={big*10} Q.RPM?{d*10}~1"], ["A groove for another belt", "Q.PROFILE=12 OK?0"], ["Too small for its belt", "P.PROFILE=22 P.DIAMETER=60 P.OK?0"]]},
-	"BP-180": {"name": "Parametric belt", "tier": 16, "family": "parts", "sort": "part", "with": ["polymer_stock", "power_belt"], "purpose": "A V-belt of your length: how far apart it holds the shafts, what it pulls and how much it slips.",
+	"BP-180": {"name": "Parametric belt", "tier": 16, "family": "parts", "sort": "part", "with": ["polymer_stock", "belt"], "purpose": "A V-belt of your length: how far apart it holds the shafts, what it pulls and how much it slips.",
 		"use": ["Finding the belt for two pulleys that stand there already"], "limits": "It slips two in a hundred at what it is rated for, and more when more is asked. Half as much again as it is rated for and it goes through altogether. Two belts side by side pull twice as hard and need two grooves.",
 		"params": {"length": [1200, 400, 6000, "Length, mm"], "d": [100, 70, 300, "Driving, mm"], "big": [200, 70, 600, "Driven, mm"], "count": [1, 1, 6, "Belts"]}, "rule": [["d+big*11<length*4", "Too short to go round both"]],
 		"text": """

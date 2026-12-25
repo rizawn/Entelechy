@@ -133,9 +133,9 @@ const ALL: Dictionary = {
 			wire C.ENOUGH STAND.OUT2
 			""",
 		"tests": [["It takes three over", "IN=copper_plate*3 A.T.BAR=7 STAND.IN1=1 wait=60 OUT?copper_plate*3 IN?0 A.FELL?0"], ["From an empty tank it fills first", "IN=copper_plate STAND.IN1=1 wait=5 OUT?0 STAND.OUT2?0 wait=80 OUT?1"], ["Nothing there: it waits", "A.T.BAR=7 STAND.IN1=1 wait=10 A.ARM.HOME?1 OUT?0"], ["The current goes on the way: the jaws open", "IN=copper_plate A.T.BAR=7 STAND.IN1=1 wait=0.4 A.HAND.HELD?1 STAND.power=0 wait=5 A.HAND.HELD?0 OUT?0"]]},
-	"BP-208": {"name": "Custom precision conveyor drive", "tier": 18, "family": "machines", "sort": "machine", "with": ["machine_bench", "machine_stand", "drive_kit", "conveyor_belt", "plc_cpu"], "purpose": "A belt that brings exactly as many things as were asked for, at the speed that was asked for.",
+	"BP-208": {"name": "Custom precision conveyor drive", "tier": 18, "family": "machines", "sort": "machine", "with": ["machine_bench", "machine_stand", "drive_kit", "conveyor", "plc_cpu"], "purpose": "A belt that brings exactly as many things as were asked for, at the speed that was asked for.",
 		"use": ["Before a machine that wants one at a time", "Counting"], "limits": "It counts what leaves the belt. Things lie forty centimetres apart, so its speed says how many come in a minute; where the end is full the belt keeps them.",
-		"params": {"many": [5, 1, 40, "Things at a time"], "ratio": [15, 5, 60, "Ratio, 1 to"], "speed": [100, 30, 100, "Speed, %"]},
+		"params": {"many": [5, 1, 20, "Things at a time"], "ratio": [15, 5, 60, "Ratio, 1 to"], "speed": [100, 30, 100, "Speed, %"]},
 		"text": """
 			unit D drive
 			motor M 0.75 kW 1450 rpm
@@ -161,7 +161,7 @@ const ALL: Dictionary = {
 			wire C.SPEED D.M.SPEED
 			wire C.READY STAND.OUT1
 			""",
-		"tests": [["As many as were asked for", "IN=copper_plate*40 STAND.IN1=1 wait={many*ratio/10+40} STAND.IN1=0 OUT?{many} STAND.OUT1?1 D.RUNS?0"], ["And again", "IN=copper_plate*40 STAND.IN1=1 wait={many*ratio/10+40} STAND.IN1=0 wait=1 STAND.IN1=1 wait={many*ratio/10+40} OUT?{many*2}"], ["Its speed is that of drum and ratio", "STAND.IN1=1 wait=3 D.RPM?{1450/ratio*speed/100}~{100/ratio+2}"],
+		"tests": [["As many as were asked for", "IN=copper_plate*{many*2} STAND.IN1=1 wait={many*ratio/10+40} STAND.IN1=0 OUT?{many} STAND.OUT1?1 D.RUNS?0"], ["And again", "IN=copper_plate*{many*2} STAND.IN1=1 wait={many*ratio/10+40} STAND.IN1=0 wait=1 STAND.IN1=1 wait={many*ratio/10+40} OUT?{many*2}"], ["Its speed is that of drum and ratio", "STAND.IN1=1 wait=3 D.RPM?{1450/ratio*speed/100}~{100/ratio+2}"],
 			["Nothing comes: it waits and does not count", "STAND.IN1=1 wait=20 OUT?0 STAND.OUT1?0"]]},
 	"BP-209": {"name": "Custom CNC machine cell", "tier": 18, "family": "machines", "sort": "machine", "with": ["machine_bench", "machine_stand", "cnc_mill", "measuring_station", "hydraulic_unit", "hydraulic_cylinder", "plc_cpu"], "purpose": "Spindle, axes, a clamp with its own oil and a controller: plates with holes, piece after piece, each one measured.",
 		"use": ["A machine tool for one part"], "limits": "It only does what is written in it: a cut that leaves the block, a hole deeper than the drill or a tool that is not there stop it before anything is spoiled. A part that is out of measure goes into the bin.",

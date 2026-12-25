@@ -95,7 +95,17 @@ static func port(kind: String, n: int) -> Vector3:
 ## Height of the row and how far it reaches to each side, where that is not usual.
 const PORTS: Dictionary = {}
 
-const LIGHTS: Dictionary = {}
+const LIGHTS: Dictionary = {
+	"hydraulic_unit": {"Fan": Vector3(-0.185, 0.60, 0.08), "Glow": Vector3.ZERO}, "air_compressor": {"Fan": Vector3(0.345, 0.54, 0.05), "Glow": Vector3.ZERO}, "oil_cooler": {"Fan": Vector3(0.02, 0.52, 0.02)},
+	"hydraulic_press": {"Rod": Vector3.ZERO}, "hydraulic_lift": {"Rod": Vector3.ZERO}, "hydraulic_clamp": {"Rod": Vector3.ZERO}, "air_pusher": {"Rod": Vector3.ZERO}, "air_gate": {"Rod": Vector3.ZERO},
+	"air_gripper": {"Rod": Vector3.ZERO}, "air_clamp": {"Rod": Vector3.ZERO},
+	"cnc_lathe": {"Spin": Vector3(0.12, 1.08, 0.0), "Head": Vector3.ZERO, "Glow": Vector3.ZERO}, "cnc_mill": {"Spin": Vector3(0.10, 0.0, 0.5), "Head": Vector3.ZERO, "Glow": Vector3.ZERO},
+	"polymer_printer": {"Head": Vector3.ZERO, "Glow": Vector3.ZERO}, "measuring_station": {"Head": Vector3.ZERO, "Glow": Vector3.ZERO}, "machine_stand": {"Built": Vector3.ZERO, "Glow": Vector3.ZERO},
+}
+
+## How far a rod goes from one end to the other.
+const MOVES: Dictionary = {"hydraulic_press": Vector3(0.0, -0.30, 0.0), "hydraulic_lift": Vector3(0.0, 0.46, 0.0), "hydraulic_clamp": Vector3(0.10, 0.0, 0.0), "air_pusher": Vector3(0.28, 0.0, 0.0), "air_gate": Vector3(0.14, 0.0, 0.0),
+	"air_gripper": Vector3(0.72, 0.0, 0.0), "air_clamp": Vector3(0.08, 0.0, 0.0)}
 
 ## Which phase brings which part of the plans.
 const STAGE_OF: Dictionary = {15: 57, 16: 59, 17: 60, 18: 62}

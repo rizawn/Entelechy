@@ -1,5 +1,5 @@
 {
- "manifest": "Entelechy visuals, audio and UI theme (0.8.5)",
+ "manifest": "Entelechy visuals, audio and UI theme (0.9.0)",
  "author": "Prism (OpenBot agent) for the Entelechy project",
  "created": "2026-12-22",
  "origin": "Machines, items, icons, trees, shaders, terrain and synthesised sounds are original work. Third-party sources, all CC0 1.0 unless stated, are listed under third_party.",
@@ -49,6 +49,87 @@
    "source_bytes": 12712,
    "source_sha256": "40c7aa75679f36b173e25bf24cf7b13d35084d8eace0d5fda2aca83fcd194be4",
    "description": "Model \"agv stop\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/air_clamp.glb",
+   "bytes": 80072,
+   "sha256": "921f7041635c68194bd67e823b6fb817042d308a09af4c5c956672c48c7f443a",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"air clamp\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/air_compressor.glb",
+   "bytes": 261696,
+   "sha256": "d4b3d73c7dc34d7f3e4cd6ee98ce6af7a9712b44ffcc075076509c7e030a5424",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"air compressor\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/air_gate.glb",
+   "bytes": 86288,
+   "sha256": "477783945cbf96e0a34cc3ed860c3c70ba7e80e4bfb7ca1b25e307e2ca75332b",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"air gate\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/air_gripper.glb",
+   "bytes": 103836,
+   "sha256": "afd4b476faa6482254d0595f7e0a0c0675a43944032d05a73b2f7e948a3ff754",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"air gripper\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/air_junction.glb",
+   "bytes": 113644,
+   "sha256": "78be21cc2e57594f9dcec41f901e62cc77ea2c3eaa58be5b49d2d026ef55a9c1",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"air junction\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/air_pusher.glb",
+   "bytes": 85300,
+   "sha256": "23cd7ddcaee23c7de2454d2277b90afadeefe8da8346f8a60a9dbbf14905b363",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"air pusher\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/air_service_unit.glb",
+   "bytes": 80428,
+   "sha256": "dd3f6fcb8820ebff51208f6d5c16ee6a6dc595e8475f2e94bb01493c3c4781dc",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"air service unit\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/air_tank.glb",
+   "bytes": 136184,
+   "sha256": "2b28a1e149d58446d32e24f19c4c14085579601f0d4165bb51e73b8ac3b3e516",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"air tank\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/air_valve.glb",
+   "bytes": 109724,
+   "sha256": "4981ed96d67c7792c79c79ac1c393c0c47e3cf344bb6768c99a1d61807c22e74",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"air valve\", built by source/bake_forma.py"
   },
   {
    "file": "models/alarm_bell.glb",
@@ -400,6 +481,24 @@
    "source_bytes": 35842,
    "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
    "description": "v0.3.0 industry part \"clutch\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/cnc_lathe.glb",
+   "bytes": 757148,
+   "sha256": "742d6564888f658e8f8867bf313d189b8c8a629f1ea6197398827c8b35026bc0",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"cnc lathe\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/cnc_mill.glb",
+   "bytes": 297880,
+   "sha256": "54d7750130432f0bf69e0d47442ca6ad8bc5a6b01438fad1479481ea1b7dd56a",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"cnc mill\", built by source/bake_forma.py"
   },
   {
    "file": "models/component_feeder.glb",
@@ -1156,6 +1255,15 @@
    "description": "Model \"floor stone\", built by source/bake_forma.py"
   },
   {
+   "file": "models/flow_regulator.glb",
+   "bytes": 65628,
+   "sha256": "51f18ae7f4cdaee47aed1e18be0b9df5b1db181d7f89b542699c0b43812f0b68",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"flow regulator\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/flow_sensor.glb",
    "bytes": 93040,
    "sha256": "b892fec3c1a555b0f9a61fc1207c8e3b3acac2117807d3ad3d580547a779aea3",
@@ -1163,6 +1271,15 @@
    "source_bytes": 27244,
    "source_sha256": "54d21740613affcdceb48458bd9d87a4a3b7337ad4d2b06e23db83b41665a7a4",
    "description": "Model \"flow sensor\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/flow_transmitter.glb",
+   "bytes": 92588,
+   "sha256": "bff4fcb9a06cbdc7345961fed86c8900ec395932202c1c2073f1bf7efe7fab92",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"flow transmitter\", built by source/bake_forma.py"
   },
   {
    "file": "models/fluid_junction.glb",
@@ -1458,6 +1575,51 @@
    "source_bytes": 35842,
    "source_sha256": "c3ced879de2a6a69b37e2fdd39a98f1a64e8d2f99ff34fbab58fd775427e5b90",
    "description": "v0.3.0 industry part \"hopper\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/hydraulic_clamp.glb",
+   "bytes": 87844,
+   "sha256": "49ff93abd7287436586bc3daef932a1f69ab087a586ac5017948f0c5890a9292",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"hydraulic clamp\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/hydraulic_lift.glb",
+   "bytes": 133224,
+   "sha256": "14d24c0b674c7d4671d6eb3879b0e7775a36d539c325390406f78a81792c56e5",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"hydraulic lift\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/hydraulic_motor.glb",
+   "bytes": 116844,
+   "sha256": "6c7c25fe05d7bdac23134956eb5ebd982ddc1e45a2c9db559ddd1d4ea1622ba2",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"hydraulic motor\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/hydraulic_press.glb",
+   "bytes": 145412,
+   "sha256": "a15311e7df6fe7f680e1b1778bf603120762a153249a0874d3f6e0a9cad15700",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"hydraulic press\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/hydraulic_unit.glb",
+   "bytes": 289056,
+   "sha256": "16bee183c211913f80e13d62c1565d5c48d2d49333256e23d5e660830975eccf",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"hydraulic unit\", built by source/bake_forma.py"
   },
   {
    "file": "models/hydro_turbine.glb",
@@ -1814,6 +1976,15 @@
    "description": "Model \"load shedder\", built by source/bake_forma.py"
   },
   {
+   "file": "models/machine_bench.glb",
+   "bytes": 142144,
+   "sha256": "faac6be29f1a0f6b65e044abe790b2f20f24fc118358d777bdbef6a06ed077b2",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"machine bench\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/machine_interface.glb",
    "bytes": 108376,
    "sha256": "b87d8738caacb8ec1e2841b922511d9d20d1f5e5bb3de2b730de62e3075fb758",
@@ -1823,6 +1994,15 @@
    "description": "Model \"machine interface\", built by source/bake_forma.py"
   },
   {
+   "file": "models/machine_stand.glb",
+   "bytes": 190848,
+   "sha256": "4df730b8af096199b6bb2135705fd1dd457133f95fad0e24080250b67aaa9bef",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"machine stand\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/main_breaker.glb",
    "bytes": 80400,
    "sha256": "8fd5675d0734bf1d0d53c14b76000919ebbf2b4711598501dbd0dfc00c6d77c0",
@@ -1830,6 +2010,15 @@
    "source_bytes": 20920,
    "source_sha256": "9049964fa2aa88cf2a623efe2f65751e88e47e677016d10bc62f3f40e7cfe566",
    "description": "Model \"main breaker\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/measuring_station.glb",
+   "bytes": 121264,
+   "sha256": "dc16f3e3195eab0f3e9651eb3207cea2262cc2d13faa12baee817ed86eee8d7f",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"measuring station\", built by source/bake_forma.py"
   },
   {
    "file": "models/merger.glb",
@@ -1884,6 +2073,51 @@
    "source_bytes": 27244,
    "source_sha256": "54d21740613affcdceb48458bd9d87a4a3b7337ad4d2b06e23db83b41665a7a4",
    "description": "Model \"motor drive\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/oil_accumulator.glb",
+   "bytes": 111500,
+   "sha256": "154cd60be6ecded8a447fb2c18faeaeb4e205c381b0a91c6a5b94395e966cb8a",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"oil accumulator\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/oil_cooler.glb",
+   "bytes": 214924,
+   "sha256": "4f4759806b73cf4f9d9ba3aa239892c29d0806729751c5e3b6c02b2ddb4d3782",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"oil cooler\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/oil_filter.glb",
+   "bytes": 150344,
+   "sha256": "ab8faaf479aac3661968c517dba47aa5caef3f559a817560c7b9118d053218c8",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"oil filter\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/oil_junction.glb",
+   "bytes": 109920,
+   "sha256": "cc894fcc9c32b9c2c8b4a74f219ec14a3b7520342d89b187388faca31443b35e",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"oil junction\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/oil_valve.glb",
+   "bytes": 149684,
+   "sha256": "cdab659b88c835078b6151ac3f88bebca99e8a50173fe2ee8404bc9d52ebf38f",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"oil valve\", built by source/bake_forma.py"
   },
   {
    "file": "models/operator_panel.glb",
@@ -2102,6 +2336,15 @@
    "description": "Model \"pole transformer\", built by source/bake_forma.py"
   },
   {
+   "file": "models/polymer_printer.glb",
+   "bytes": 172400,
+   "sha256": "6c737c95d620a3b3ccf63ab156e0424b9fb64ec6d8892a926b950c7a295fc60a",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"polymer printer\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/polymer_processor.glb",
    "bytes": 397056,
    "sha256": "4d7add3914f639983c4a784c0783b8497e0beee12e11bba884c643eeb6d6563f",
@@ -2199,6 +2442,15 @@
    "source_bytes": 20920,
    "source_sha256": "9049964fa2aa88cf2a623efe2f65751e88e47e677016d10bc62f3f40e7cfe566",
    "description": "Model \"pressure switch\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/pressure_transmitter.glb",
+   "bytes": 89824,
+   "sha256": "1b0ee76f59d1b0d44699a20a4efc9787ded498c48577d0c63ac9ba064618d69d",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"pressure transmitter\", built by source/bake_forma.py"
   },
   {
    "file": "models/process_chamber.glb",
@@ -2397,6 +2649,15 @@
    "source_bytes": 11703,
    "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
    "description": "Model \"reinforced wall\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/relief_manifold.glb",
+   "bytes": 191244,
+   "sha256": "02139824b435d6d84b3a4b5790294d18fc1cd0c266a7a4f7f8069e80c373e30a",
+   "source": "source/era8_machines.forma",
+   "source_bytes": 26511,
+   "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
+   "description": "Model \"relief manifold\", built by source/bake_forma.py"
   },
   {
    "file": "models/research_workbench.glb",
@@ -4343,6 +4604,66 @@
    "sha256": "5f8e5b6f739278f24a9524b571e769b68ceee4e321ca25a4de89b8a66e5dcb26"
   },
   {
+   "file": "icons/air_clamp.png",
+   "bytes": 15053,
+   "sha256": "7bbdb3da862e84307822754ad644fcfd1fa674b4756cb1669e9f15a1a4e9ea2f"
+  },
+  {
+   "file": "icons/air_compressor.png",
+   "bytes": 16432,
+   "sha256": "2d759333abe76ad6aa903fe1da327b2d4eb20414988c82841cb1d93a5f5c27b4"
+  },
+  {
+   "file": "icons/air_cylinder.png",
+   "bytes": 10049,
+   "sha256": "ac670064f22e848751e0af45fdf637951b925657bdb846a04bf387864e8fa1f7"
+  },
+  {
+   "file": "icons/air_gate.png",
+   "bytes": 16877,
+   "sha256": "0d0e31632b487d65e5011c2770b4eb5e1b808f29972b0cb3c657a4712d0e3edc"
+  },
+  {
+   "file": "icons/air_gripper.png",
+   "bytes": 16786,
+   "sha256": "beaacad09577c6cc740cd35c72370228d7adc4db91eab117d2324b54127b5253"
+  },
+  {
+   "file": "icons/air_hose.png",
+   "bytes": 18082,
+   "sha256": "01dd2c84ed1f508561ac922ef2d35b5607b5fddad658cba4af5f0cc2dc96e15c"
+  },
+  {
+   "file": "icons/air_jaws.png",
+   "bytes": 20467,
+   "sha256": "fda08f887c93670eb4b1f1d8283ca3c0df703a702b94f62df2730d1f2f8a4f89"
+  },
+  {
+   "file": "icons/air_junction.png",
+   "bytes": 17095,
+   "sha256": "6fab91a6f9c047b5177c53a07b4345a3f7d3554441b8e857fbc9ffa641153de1"
+  },
+  {
+   "file": "icons/air_pusher.png",
+   "bytes": 16512,
+   "sha256": "6282d4b3bcefd7acdcb6ffe2f4b8980e216039149ba1c1559e49af61fd29b965"
+  },
+  {
+   "file": "icons/air_service_unit.png",
+   "bytes": 16553,
+   "sha256": "c78c0d042150c8da141e3f2265ceeef97cbd6bdf19b106e6138ee6f996d363b6"
+  },
+  {
+   "file": "icons/air_tank.png",
+   "bytes": 13008,
+   "sha256": "66522630f1187484ec574d652f0c75c0c5abb9ae783d9156d4342b2dd8532a07"
+  },
+  {
+   "file": "icons/air_valve.png",
+   "bytes": 17000,
+   "sha256": "80abdcb00fd7e292bb95e8a3b1e52de338834b83530c05a00dd42a6a8fcf9232"
+  },
+  {
    "file": "icons/alarm_bell.png",
    "bytes": 8743,
    "sha256": "27f504e2bf296029a7c71703a3054e7d4abea35207cb95f34f4278605a1e3771"
@@ -4456,6 +4777,11 @@
    "file": "icons/bearing.png",
    "bytes": 27701,
    "sha256": "30d4d5eedb628a6bc569d1ec54fe7116f73300806be33592c774817ddd3f8658"
+  },
+  {
+   "file": "icons/bearing_set.png",
+   "bytes": 15549,
+   "sha256": "a29493ef9f51f188bf4e8f55d8477263b4f52884b0a5abdcc7633b5ffb1ff3d7"
   },
   {
    "file": "icons/belt.png",
@@ -4653,6 +4979,11 @@
    "sha256": "f9d0030d1577f5d56416a40cc3602d070d31f786d78eb994d17bb19f2042c6ea"
   },
   {
+   "file": "icons/bronze_stock.png",
+   "bytes": 18551,
+   "sha256": "c74710926762479ace420bbd246361a6c97985cf62363066ee741e8be9c5fd09"
+  },
+  {
    "file": "icons/brush_assembly.png",
    "bytes": 20777,
    "sha256": "39e8b7da723b63e82c5e14584416cfdecb2289403075628a5e53b1762ca8e772"
@@ -4711,6 +5042,11 @@
    "file": "icons/capacitor.png",
    "bytes": 17863,
    "sha256": "0fe5d06c64c32922145af2cdb84dbf61411958d6b846507c94171e2b99303ed6"
+  },
+  {
+   "file": "icons/carbide_insert.png",
+   "bytes": 9452,
+   "sha256": "4cf6cc275345fa83ef6d75b5c72b8066f1d1114755ba7d01894d67f14bf11e38"
   },
   {
    "file": "icons/carbon_resistor.png",
@@ -4863,6 +5199,11 @@
    "sha256": "90cef83a719c58adcb0f09d928df7ff38d365296ff0bd36f4e1370ac7cbd02ab"
   },
   {
+   "file": "icons/clamp_arm.png",
+   "bytes": 16400,
+   "sha256": "eca3c3171bc557f8b5d653c73a0b3ff235924a84ae0ed925ccc6b227ff4f027f"
+  },
+  {
    "file": "icons/clay.png",
    "bytes": 16123,
    "sha256": "0d09d034a0c874710e4f655cd3cf82c87b83b3645d1ea6576226ed172ce66b63"
@@ -4888,6 +5229,16 @@
    "sha256": "a2b0f1ca3b010d0936609b1aa2c0cc69b4c7d7095ff7dd7e2bc1d7b3901b3df6"
   },
   {
+   "file": "icons/cnc_lathe.png",
+   "bytes": 19833,
+   "sha256": "8617ea1bbb1154429f8ae34223e10dc67c70e38a13a25f5bb068377bd44def05"
+  },
+  {
+   "file": "icons/cnc_mill.png",
+   "bytes": 19452,
+   "sha256": "50c87792f98b78859306f7c45542cf3a859a83069b45a43823957e8cdcd6adc0"
+  },
+  {
    "file": "icons/coal.png",
    "bytes": 26926,
    "sha256": "d9d4fd51b9dfaf711bc645de5da938a07c9c9ae1d4de07dd658cd72e77c51a9c"
@@ -4901,6 +5252,11 @@
    "file": "icons/coil.png",
    "bytes": 22538,
    "sha256": "31a8f9f630d6682d4b737066327d02e04fbd532f0a7ee6a50516778b32e7283a"
+  },
+  {
+   "file": "icons/coined_contact.png",
+   "bytes": 14292,
+   "sha256": "a8d9e2210a9de7fedcf04afecf6333626d7d2a77785fd2eec6f1a1597eb3464b"
   },
   {
    "file": "icons/coke.png",
@@ -4946,6 +5302,11 @@
    "file": "icons/composite_press.png",
    "bytes": 27637,
    "sha256": "15f9df9494b722dfe900e83a1310f74f1b985c53bd0a8fba4d5348ceaa2d196c"
+  },
+  {
+   "file": "icons/compressor_head.png",
+   "bytes": 24334,
+   "sha256": "f338a67ab57119039cf2b8768c92a9fafbe466e92d1f6086a8a984d8845e4877"
   },
   {
    "file": "icons/computer.png",
@@ -5338,6 +5699,11 @@
    "sha256": "e37a92fe85d919cf61a2a1bfe56ef8674667a2779a218a9a5fbb8d4b2f8f5778"
   },
   {
+   "file": "icons/cutting_fluid.png",
+   "bytes": 18187,
+   "sha256": "476f56d11d2dd2ed2442a69a7b63a88aa3bea6614692c6ad190a3f237b93504e"
+  },
+  {
    "file": "icons/cutting_tool.png",
    "bytes": 10317,
    "sha256": "22df9a8f0af5ea881a0f6401ee24c225b98e5b13807e34c3d3e3fed30bb80408"
@@ -5461,6 +5827,11 @@
    "file": "icons/drill_press.png",
    "bytes": 16603,
    "sha256": "36f3e2f91936d6577ce9e75854d208415a1d34bd4fc6d20aba0e15ca41d55dc4"
+  },
+  {
+   "file": "icons/drive_kit.png",
+   "bytes": 26221,
+   "sha256": "5d7f33aafa90a0cc1919aeb38372f105f41cc4876d4e546276b79bce2fcc9b82"
   },
   {
    "file": "icons/drive_wheel.png",
@@ -5688,6 +6059,11 @@
    "sha256": "bf30f3b8ef81f7c6502f2c91c7285e090c32baab7b76c12aeeedc2312cb40a91"
   },
   {
+   "file": "icons/end_mill.png",
+   "bytes": 19455,
+   "sha256": "62f87be165c4e444db51495b7a7e8716ea4114a745b012ef1d2c188b0279b676"
+  },
+  {
    "file": "icons/energy_meter.png",
    "bytes": 8920,
    "sha256": "c6bd0fd090dcbb24b176c47dcc2c3b721af6cfdd6adb62d5a52b49b55c44a80c"
@@ -5716,6 +6092,11 @@
    "file": "icons/fastener_machine.png",
    "bytes": 22502,
    "sha256": "a9f137a91861a6463f2706a5d76833271f7c72fce0793366db5b65b8b6c9b93d"
+  },
+  {
+   "file": "icons/feed_axis.png",
+   "bytes": 12537,
+   "sha256": "bc16e8ac32aec3a19f4f584c1bcd474b3ba2ad017e85e4aa49d89946e77f2218"
   },
   {
    "file": "icons/feeder_cable.png",
@@ -5756,6 +6137,11 @@
    "file": "icons/film_capacitor.png",
    "bytes": 13937,
    "sha256": "79159978b7d58ebc1cd0092de341cba185629de5365c49616c6c87a299a4ef35"
+  },
+  {
+   "file": "icons/filter_element.png",
+   "bytes": 12510,
+   "sha256": "9cb4d4cd52880d578a31aec0a0d4c4726a6c9ef885af8bf9772d3821ef96eb0e"
   },
   {
    "file": "icons/fine_copper_foil.png",
@@ -5808,9 +6194,19 @@
    "sha256": "74ee47521be481c5ae9ea61e9bcd394092f85b641ecd4c2ad91a0585a870f8a6"
   },
   {
+   "file": "icons/flow_regulator.png",
+   "bytes": 14773,
+   "sha256": "11774e6c2a9e05d7b4d7ed4976bc2109dae416f46d272230400b34518fb46781"
+  },
+  {
    "file": "icons/flow_sensor.png",
    "bytes": 11604,
    "sha256": "cb80480230805df7d517835accab8d3f91f46801b3b351b2cc6635522f86c726"
+  },
+  {
+   "file": "icons/flow_transmitter.png",
+   "bytes": 18022,
+   "sha256": "e45a9779b0ca9c33a65b475d2815eb5c4a830a52b1f7f5db5bc2c2dbf708c87d"
   },
   {
    "file": "icons/fluid_junction.png",
@@ -5878,6 +6274,11 @@
    "sha256": "c24c7c3f9920b1d6143f9b63ec13b8d334f1a36f312e0deccf5a5c2b83f60171"
   },
   {
+   "file": "icons/frame_rail.png",
+   "bytes": 13496,
+   "sha256": "4c05afc5acfbe189152939aaf2f68d5cfaa07bf79b5f6ddc7164d1efab3a72f5"
+  },
+  {
    "file": "icons/freight_port.png",
    "bytes": 11773,
    "sha256": "e72d47e42756b37a9168fd6da9a495a9567d876d1c6aff2a50a4a5ddcf50322d"
@@ -5928,6 +6329,11 @@
    "sha256": "a78c3cede005318838b490829730dc3ca12adda547cb78b04c37d9c305329b9d"
   },
   {
+   "file": "icons/gas_bladder.png",
+   "bytes": 13938,
+   "sha256": "2f7ddb47ab117b52f1d4ebb8bd812d3b4e28514941d185244eefb0ee48981320"
+  },
+  {
    "file": "icons/gate.png",
    "bytes": 17062,
    "sha256": "52b4655f5f39ab1a1521b0ef059a98dc38c444d865f2ddb3b308a8b3a56c6717"
@@ -5943,9 +6349,19 @@
    "sha256": "32a2533b424b61654058b836b9eceed58804f67eb2a86cfdcf6bcf411bff42c3"
   },
   {
+   "file": "icons/gear_cutter.png",
+   "bytes": 29299,
+   "sha256": "9249e7b4499d37f528e5f5240015f488c8f259b134f9c593f81b877313ef02e1"
+  },
+  {
    "file": "icons/gear_large.png",
    "bytes": 21799,
    "sha256": "2ad37e3f953d20b1b433b9d110ed7fd8aaccb9c1eb7b42551273b50eb51abe6c"
+  },
+  {
+   "file": "icons/gear_pump.png",
+   "bytes": 21799,
+   "sha256": "78aba97bb0a10ee720633801c923301b720aab7d48f69b11542510d8020d5f2e"
   },
   {
    "file": "icons/gear_wood.png",
@@ -6128,6 +6544,11 @@
    "sha256": "ac8283e3dbe5653b23bf3beb47fe43cd9b403debf04837b42fb4cec660be20e7"
   },
   {
+   "file": "icons/heated_plate.png",
+   "bytes": 9925,
+   "sha256": "fc5c2cf3266ebdb4fbac34903a774695756017aa99b6d079ae3f9f796288910c"
+  },
+  {
    "file": "icons/heating_wire.png",
    "bytes": 11945,
    "sha256": "0ce34e7be9ed86232a81713020f92336671801ec92a7789d16ca082afafda705"
@@ -6173,6 +6594,11 @@
    "sha256": "0e7fd5bf2b11e08c28d1f469d153001ae54140cf122b5a853589c26528c2fcb7"
   },
   {
+   "file": "icons/honed_tube.png",
+   "bytes": 12835,
+   "sha256": "bc9937f7e0a6af4492bac003dadad504bb1fca4a6717ab5aa99c1499c7fc7ac8"
+  },
+  {
    "file": "icons/hopper.png",
    "bytes": 22766,
    "sha256": "981a0668496ee2305d0dccab38ba2fa758be19dc25ffa1bd36d40154b247792b"
@@ -6181,6 +6607,46 @@
    "file": "icons/housing_casting.png",
    "bytes": 19720,
    "sha256": "c31409e5adf19527a27caef444eaa2fe4b3bae9f54b4d77f741c24585f66fc44"
+  },
+  {
+   "file": "icons/hydraulic_clamp.png",
+   "bytes": 16132,
+   "sha256": "d48eb5b08f66f3e5d162221cc8d52266e4dc87d093e7b735bf87649d9c9d7d25"
+  },
+  {
+   "file": "icons/hydraulic_cylinder.png",
+   "bytes": 14268,
+   "sha256": "2a5ae0e1db6722771f8e24a7d2db7faca5fdbddf49501d8e20ccd0451a717da6"
+  },
+  {
+   "file": "icons/hydraulic_hose.png",
+   "bytes": 14125,
+   "sha256": "e3348c640a4bff161a07316f3221a28420412ec5e9b8cebddd94d692590707ec"
+  },
+  {
+   "file": "icons/hydraulic_lift.png",
+   "bytes": 19482,
+   "sha256": "3c0ee00ce5ffeaeec93ec863c5ac6660c957de721f36f03374ce40cbc79cb85c"
+  },
+  {
+   "file": "icons/hydraulic_motor.png",
+   "bytes": 21779,
+   "sha256": "7d34c29a50317f2c22553beb8ea75113ef81474944fb1062c5e303317e673a51"
+  },
+  {
+   "file": "icons/hydraulic_oil.png",
+   "bytes": 20883,
+   "sha256": "cdacb3ce26c0f175ee4635171425806ee844b7ada996cf565d118f4b5345f5c0"
+  },
+  {
+   "file": "icons/hydraulic_press.png",
+   "bytes": 20438,
+   "sha256": "6178413c7148de3f40732a71568a67daa99eac1aaa056d3c7015537108b89835"
+  },
+  {
+   "file": "icons/hydraulic_unit.png",
+   "bytes": 18322,
+   "sha256": "49c1b082c221fd49c2aa5d4ca01620114ece02d49787bbb486e69ab0680dc4b7"
   },
   {
    "file": "icons/hydro_turbine.png",
@@ -6818,6 +7284,16 @@
    "sha256": "607353be4b726b4dde52d5d5bd75cc8effc41a71db893c8544f03f414a729aa6"
   },
   {
+   "file": "icons/machine_bed.png",
+   "bytes": 15277,
+   "sha256": "9b3887b719375c78620cab7ce59bf4437ca4abac3a9e55ee93516226a6c7df10"
+  },
+  {
+   "file": "icons/machine_bench.png",
+   "bytes": 19104,
+   "sha256": "48c28e1783feee20e145e4014d47c65259563b576305498a1b989f2f178a1df2"
+  },
+  {
    "file": "icons/machine_casing.png",
    "bytes": 21356,
    "sha256": "f7424b0735de2b1462651dd0c8f8ab30824a3971f7659c244953d78f29e049ae"
@@ -6826,6 +7302,16 @@
    "file": "icons/machine_interface.png",
    "bytes": 12096,
    "sha256": "91a3824a316f73adfdac097c2cbb1ff4bacd32b3e763157f3eed1d4d012a3a2d"
+  },
+  {
+   "file": "icons/machine_plate.png",
+   "bytes": 12351,
+   "sha256": "7611aa14d93b1211f40161af2150ed48d3ef3c622125c0001981a42e9d83dcc5"
+  },
+  {
+   "file": "icons/machine_stand.png",
+   "bytes": 19104,
+   "sha256": "e9014374a9b33af8259b916fb76f25f51f5846d12c01ad3765e826a6c79ba0fe"
   },
   {
    "file": "icons/magnet_core.png",
@@ -6841,6 +7327,11 @@
    "file": "icons/main_breaker.png",
    "bytes": 22873,
    "sha256": "0b805d46fa4165feb2c17cb4b7481af1785de5553a3d4a8040d70ed092ba6349"
+  },
+  {
+   "file": "icons/main_spindle.png",
+   "bytes": 19931,
+   "sha256": "21595bde2f8e272e2a0f1f8a4935ea7f4a631bc96d5127589f1b8ab5963a2725"
   },
   {
    "file": "icons/mains_indicator.png",
@@ -6866,6 +7357,16 @@
    "file": "icons/masonry_hammer.png",
    "bytes": 7354,
    "sha256": "0fc30e63b402efe72ebc475d29f8cc8ef721bea67801b485da07c242d22ef3b2"
+  },
+  {
+   "file": "icons/measuring_probe.png",
+   "bytes": 8643,
+   "sha256": "f18f2c2136137d37db2aa93e0692acc3db109a06c376e9774ddc319d1a9a6f14"
+  },
+  {
+   "file": "icons/measuring_station.png",
+   "bytes": 20548,
+   "sha256": "79899bcf6132a49f3b048eae473d25bb54d225fa77356bc0bb29d5184370426b"
   },
   {
    "file": "icons/measuring_tape.png",
@@ -6926,6 +7427,11 @@
    "file": "icons/milling_machine.png",
    "bytes": 20120,
    "sha256": "546a090935b90e7c55cc411b25139d9c55175f688280567eafc8ba1ee2358e03"
+  },
+  {
+   "file": "icons/misfit_part.png",
+   "bytes": 13945,
+   "sha256": "03b5eee32a57841c921eeb06719d4a57dbb00f8c947cff85e740324529a0a777"
   },
   {
    "file": "icons/module_casing.png",
@@ -7036,6 +7542,31 @@
    "file": "icons/nut.png",
    "bytes": 19604,
    "sha256": "6801e80a5b1aabe59164932d0876fa686fb6fd6d6901d20f03be7517d9fb3988"
+  },
+  {
+   "file": "icons/oil_accumulator.png",
+   "bytes": 14894,
+   "sha256": "e585cddb8af8a13844fa4fad6f65cd2905e63ef22bcec94e9edc1f2608e7f727"
+  },
+  {
+   "file": "icons/oil_cooler.png",
+   "bytes": 18575,
+   "sha256": "480bd1c961f88fb6ec49801e9d55d1d8d57f3985d27b000c8ce226c83eeeab3e"
+  },
+  {
+   "file": "icons/oil_filter.png",
+   "bytes": 18166,
+   "sha256": "b75593808d442a43b4575188d0cfa6b44df36a7c41f324b5e48c4565895a4d85"
+  },
+  {
+   "file": "icons/oil_junction.png",
+   "bytes": 18210,
+   "sha256": "46f84f49bc2a08f5ae58a1ce086206e1ec5e766b5775a8ffddd7d1148a9b9c99"
+  },
+  {
+   "file": "icons/oil_valve.png",
+   "bytes": 18321,
+   "sha256": "2d699ac54902c2c6d95730a73df681be69012d3057cb641085878dbf51d846d1"
   },
   {
    "file": "icons/operational_amplifier.png",
@@ -7213,6 +7744,11 @@
    "sha256": "2060864a2348b84ccb6200cfb6b332d3dc6896d97745eca451b6e7388632bd23"
   },
   {
+   "file": "icons/piston_rod.png",
+   "bytes": 7550,
+   "sha256": "e2c056a6a7edd2d9c4001fef6510f1bb2e6b4142254a56576d720fa96379dd93"
+  },
+  {
    "file": "icons/planks.png",
    "bytes": 15718,
    "sha256": "282d464769278915fcc7a06e31718aa535ef9a64486e483383b5a91796bf8152"
@@ -7318,6 +7854,11 @@
    "sha256": "02f4678c0fb9738bbb299d73d8cd6a8382c5369c1ca9a75521f1ba3b0d78608c"
   },
   {
+   "file": "icons/polymer_printer.png",
+   "bytes": 20653,
+   "sha256": "33bbedb22b9005c8cb15d419eb4fd3824e7409fb602c7a195832fb960d2bc902"
+  },
+  {
    "file": "icons/polymer_processor.png",
    "bytes": 20114,
    "sha256": "3eee1d407d7110dd5e8ca577398fe914862f58d3d9c13f48cb7b40096385ec19"
@@ -7326,6 +7867,11 @@
    "file": "icons/polymer_sheet.png",
    "bytes": 9778,
    "sha256": "5359540c6cbd1f4587ed561ce0ae12ce153fcca90f23011bd8ac5e1ad1b97b76"
+  },
+  {
+   "file": "icons/polymer_stock.png",
+   "bytes": 14724,
+   "sha256": "0b7598a109f42d532f33048e57504be06be439c02f490aa90336d4d26d58b99b"
   },
   {
    "file": "icons/porcelain.png",
@@ -7361,6 +7907,11 @@
    "file": "icons/potentiometer.png",
    "bytes": 20019,
    "sha256": "bee5f417d2b796ada855d93b21a25ba8622c2906263e879b54cdb6160814225d"
+  },
+  {
+   "file": "icons/power_chuck.png",
+   "bytes": 23370,
+   "sha256": "cf83be7d6a9b64c762d909db843583d247dcb607155f26c1582f6a304408279f"
   },
   {
    "file": "icons/power_diode.png",
@@ -7438,6 +7989,26 @@
    "sha256": "17cb79a56dc00ab8b03b79dee0b7e3b02036f515bff5d4b9aff76fa283d3d8a0"
   },
   {
+   "file": "icons/press_die.png",
+   "bytes": 26368,
+   "sha256": "d8881dd382b1f4396a0909e33f9b01b7482ecbf984511635030059e80a48daf2"
+  },
+  {
+   "file": "icons/press_frame.png",
+   "bytes": 23215,
+   "sha256": "f16439a6f58163a8f8afe93fa070ab2a563dc70be738770e8a4bbfff6e67d7b5"
+  },
+  {
+   "file": "icons/pressed_panel.png",
+   "bytes": 14056,
+   "sha256": "ce85b4023a8a59e751dad1cfca344684ee9ca43bde8009d14e82249ac8705700"
+  },
+  {
+   "file": "icons/pressed_shell.png",
+   "bytes": 16227,
+   "sha256": "867b1c145578b429bddd3e993d598019008ecfed0149a72a417af8e682ef7578"
+  },
+  {
    "file": "icons/pressure_sensor.png",
    "bytes": 10388,
    "sha256": "8a6dc466af5568f5be5ed8faa2fb6accc3187bde1bc44f92faba1d860788fb1a"
@@ -7448,9 +8019,24 @@
    "sha256": "600e4fc3195ca6d388aea1a223173f58c5888582ee27ee4099999fff2b3eadff"
   },
   {
+   "file": "icons/pressure_transmitter.png",
+   "bytes": 15601,
+   "sha256": "75fdcadd79ff4ade3287a7205e3052bb050b101d82b2cc8b6884ec95c498ab50"
+  },
+  {
    "file": "icons/priming_bulb.png",
    "bytes": 8497,
    "sha256": "efe6e4c5e8f03a2c40da1ca22b3f65c0b426896fc0daeca50c3f3e326cb9c76e"
+  },
+  {
+   "file": "icons/print_head.png",
+   "bytes": 19874,
+   "sha256": "f32fb7017e5bcbdf3c9cbb1dce7f5310d453a09eebe8b1164bb9a9c8499657df"
+  },
+  {
+   "file": "icons/print_wire.png",
+   "bytes": 26361,
+   "sha256": "ae30f1f2dc10f17bbc16c43fc6efd9ad8cbb9287ce0be13f4cf7d745d276c9f5"
   },
   {
    "file": "icons/process_chamber.png",
@@ -7743,6 +8329,11 @@
    "sha256": "ea9ec4034a9a5f26138db9026152d539e2378301ac5eba781172cea5874272fe"
   },
   {
+   "file": "icons/relief_manifold.png",
+   "bytes": 12754,
+   "sha256": "5b42218f6e1a1e77716a96643d1e3444afbcaa79382a9a8e5be6a2473150ea8a"
+  },
+  {
    "file": "icons/research_workbench.png",
    "bytes": 18267,
    "sha256": "059c95cb8e48feeee7710b7be00fe316295012092cc935a7d887519d9e1dd59f"
@@ -8021,6 +8612,11 @@
    "file": "icons/signal_tower.png",
    "bytes": 5543,
    "sha256": "9cfda7a072915d245b28573ea214ddd1119f6de76463d5380837d59d83b43eee"
+  },
+  {
+   "file": "icons/silencer.png",
+   "bytes": 15680,
+   "sha256": "bcd3873384a3af1f43ee6d739d76df75d749191c6ba9d48c7738a4d5b115f5f7"
   },
   {
    "file": "icons/silica_sand.png",
@@ -8408,6 +9004,11 @@
    "sha256": "0e05b1204abb280dc01d2af31f4f3f5c8fc7c5c19edbdb31a4aec7129fcd01c6"
   },
   {
+   "file": "icons/steel_stock.png",
+   "bytes": 17422,
+   "sha256": "e699bfc6ef8e96cd9387ca3abd0f123dae71918e433bb7926dae3b2885846744"
+  },
+  {
    "file": "icons/steel_tube.png",
    "bytes": 15013,
    "sha256": "362b953de93508efcb8673cbf5857e241c310c5c24204dba9d0bc4b1e962ffd3"
@@ -8618,6 +9219,16 @@
    "sha256": "09f061adfa130ac9c2fa7e8e073afa7cfb28a92467dbceb334a610465434b74c"
   },
   {
+   "file": "icons/tool_holder.png",
+   "bytes": 14986,
+   "sha256": "d72e5a2078d034f127e71ade093b71f4aa810ad9dbeac8b3f0daf498c0363bf4"
+  },
+  {
+   "file": "icons/tool_magazine.png",
+   "bytes": 22181,
+   "sha256": "c3f06a49847d7e16c321eef13ec2216bb2552b2767e2c75812d4dabbdd138286"
+  },
+  {
    "file": "icons/tool_rack.png",
    "bytes": 15442,
    "sha256": "44a66fbe0850224c667a26247351f978ffecb5b3e95072ff44f69d60e99dbfc7"
@@ -8698,9 +9309,19 @@
    "sha256": "b668dc981b6ee623dcc9300bc532f35d78b5df49ee23a05435259b22577e3e9a"
   },
   {
+   "file": "icons/turning_tool.png",
+   "bytes": 9355,
+   "sha256": "5274f93f8d39d5cbe27b6d390d556ebc3ba258d06b4fa67edd8d1fc0dfd7c2a4"
+  },
+  {
    "file": "icons/tweezers.png",
    "bytes": 7897,
    "sha256": "58eb6d3ac53097d0be782a4e7625c9a374684d42c4ae389e6dc63915330fa81a"
+  },
+  {
+   "file": "icons/twist_drill.png",
+   "bytes": 18990,
+   "sha256": "5d4112ca985ce2a56bba15a84760da3890c3714d6e87ae36e0154b97672f9473"
   },
   {
    "file": "icons/upper_floor_mount.png",
@@ -8718,9 +9339,19 @@
    "sha256": "d1f632aabff8e8f95e82f303aa5f74ef20bb3c2994a45f19d6e4b70dd6341e33"
   },
   {
+   "file": "icons/valve_block.png",
+   "bytes": 23639,
+   "sha256": "34a7214ffe189da7d161cf7a4aad7da07aa5557262deae3c7cf6bc2b1f3e5e7f"
+  },
+  {
    "file": "icons/valve_body.png",
    "bytes": 19444,
    "sha256": "e61bd0f11d508f4a49d2eaa469a6c13965121a6bdeb7c588f09ba216e67a1169"
+  },
+  {
+   "file": "icons/valve_spool.png",
+   "bytes": 12379,
+   "sha256": "49bc1668668e5ad90e6a1c157fc9633ff4a1158861dbc638747ea2a81f731f52"
   },
   {
    "file": "icons/varnish.png",
@@ -9031,6 +9662,33 @@
    "description": "Model \"adjustable wrench\", built by source/bake_forma.py"
   },
   {
+   "file": "models/items/air_cylinder.glb",
+   "bytes": 25744,
+   "sha256": "7072bab25f02bc50099c101570a6bf631c54254752568fafa7b741d3b5a9a899",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"air cylinder\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/air_hose.glb",
+   "bytes": 154396,
+   "sha256": "0f12ebe3cbd8d85ae14f43186d2378efa48ebee76c25167847a11626883c182d",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"air hose\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/air_jaws.glb",
+   "bytes": 22308,
+   "sha256": "2214f9c5f7c29eb6e616471db4c3c1f09961c3f6074c4b60a3e501f54b3f41b2",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"air jaws\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/items/anchor_bolt.glb",
    "bytes": 317460,
    "sha256": "10e36591e24639fb318ac3098eec1cbb6c6e33027f00e2146840f787814bf238",
@@ -9128,6 +9786,15 @@
    "source_bytes": 31953,
    "source_sha256": "ad79720e30d35eb278baadd6bc4b6e325f288f19acc839992e136759de3d2382",
    "description": "Model \"bearing\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/bearing_set.glb",
+   "bytes": 407488,
+   "sha256": "c50634a74128b56ad8b3695f2343de44807c30f79fc809166509f6b0ecf1d030",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"bearing set\", built by source/bake_forma.py"
   },
   {
    "file": "models/items/belt.glb",
@@ -9355,6 +10022,15 @@
    "description": "Model \"bronze ingot\", built by source/bake_forma.py"
   },
   {
+   "file": "models/items/bronze_stock.glb",
+   "bytes": 22368,
+   "sha256": "cc83e84a7d923086d1120b637bb3cb7a2c288390bf30d12609ebad5aa5053f9d",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"bronze stock\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/items/brush_assembly.glb",
    "bytes": 11048,
    "sha256": "735efcf1b085e3f2961a18e168aa391e840e1eab11a5bef646cc62c17a3379c9",
@@ -9425,6 +10101,15 @@
    "source_bytes": 21228,
    "source_sha256": "8e76eb4b42a89c95ebcd6394d9551ef463ff2a09ad91510c0ff7338502209d3a",
    "description": "Model \"capacitor\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/carbide_insert.glb",
+   "bytes": 22172,
+   "sha256": "f04d2c60d35fb2b6de7e5f718ed2ae0ce6037fe339ca125301e6599a6eef5c84",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"carbide insert\", built by source/bake_forma.py"
   },
   {
    "file": "models/items/carbon_resistor.glb",
@@ -9625,6 +10310,15 @@
    "description": "Model \"clad reinforced board\", built by source/bake_forma.py"
   },
   {
+   "file": "models/items/clamp_arm.glb",
+   "bytes": 25984,
+   "sha256": "16c7c7c8d1cc3da22e3e30f7d31e6aa05b96b83bcdbb251c9c5d1d0b510f6234",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"clamp arm\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/items/clay.glb",
    "bytes": 42624,
    "sha256": "f78897dda129096cb0f651d3c168a9d851641541538da8c1cff6a96a25b395bb",
@@ -9688,6 +10382,15 @@
    "description": "Model \"coil\", built by source/bake_forma.py"
   },
   {
+   "file": "models/items/coined_contact.glb",
+   "bytes": 24016,
+   "sha256": "65aa3c216f86a35a28bbec3bb60d8c320057355fd24d49641cb84645de7d662b",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"coined contact\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/items/coke.glb",
    "bytes": 70976,
    "sha256": "cbd265fbee67e5d02bf6d9c3a994e0b743e3fb6721e1eba43d10f7d3048ded0d",
@@ -9740,6 +10443,15 @@
    "source_bytes": 55953,
    "source_sha256": "f7e425c24e07585121228ea497a83751dc3ba0b378f52703e77cf5944f16ef9f",
    "description": "Model \"component tester\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/compressor_head.glb",
+   "bytes": 64008,
+   "sha256": "e70bdf5450207121589462fd3c1bf4182fedf98044841d2714a29dd4e7ba331b",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"compressor head\", built by source/bake_forma.py"
   },
   {
    "file": "models/items/computer_case.glb",
@@ -10129,6 +10841,15 @@
    "description": "Model \"current collector\", built by source/bake_forma.py"
   },
   {
+   "file": "models/items/cutting_fluid.glb",
+   "bytes": 116984,
+   "sha256": "98c803f2875c4a0f5efe0227d4c27433ec857176748036382b6592266556c081",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"cutting fluid\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/items/cutting_tool.glb",
    "bytes": 4828,
    "sha256": "c3005ce1c59273b7654db4f802d9b535824d3782fb5bf6d7199898806a8b87cf",
@@ -10208,6 +10929,15 @@
    "source_bytes": 27866,
    "source_sha256": "1f091676b39caa16fac6fb62ae0e94b2e5a76051b1eda698241e00a0533b9378",
    "description": "Model \"drill head\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/drive_kit.glb",
+   "bytes": 126228,
+   "sha256": "84eb4b6234d94b61854a350ad65c3ab5dd37544068fb6390c52ad4b49e4d3f91",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"drive kit\", built by source/bake_forma.py"
   },
   {
    "file": "models/items/drive_wheel.glb",
@@ -10354,6 +11084,15 @@
    "description": "Model \"encoder disc\", built by source/bake_forma.py"
   },
   {
+   "file": "models/items/end_mill.glb",
+   "bytes": 40460,
+   "sha256": "6fced7b43809f2e4cdc0877da86564328f90b0b040a3c8705b790fa1ea1932a1",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"end mill\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/items/etch_resist.glb",
    "bytes": 43056,
    "sha256": "6cf7c24deda1101ee1da76fe90993afd638e25afeb5094dfb8bd61de5052318e",
@@ -10361,6 +11100,15 @@
    "source_bytes": 55953,
    "source_sha256": "f7e425c24e07585121228ea497a83751dc3ba0b378f52703e77cf5944f16ef9f",
    "description": "Model \"etch resist\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/feed_axis.glb",
+   "bytes": 17392,
+   "sha256": "e29e02b0f98ea468ea1bd91af684e0fd4b3133c620a54ef7e7a5707d784027e2",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"feed axis\", built by source/bake_forma.py"
   },
   {
    "file": "models/items/feeder_cable.glb",
@@ -10406,6 +11154,15 @@
    "source_bytes": 55953,
    "source_sha256": "f7e425c24e07585121228ea497a83751dc3ba0b378f52703e77cf5944f16ef9f",
    "description": "Model \"film capacitor\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/filter_element.glb",
+   "bytes": 41464,
+   "sha256": "224fdaacffc72609f9d8b03606a2b0d6af2c82e8d81c8e74853e377bf1f17e23",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"filter element\", built by source/bake_forma.py"
   },
   {
    "file": "models/items/fine_copper_foil.glb",
@@ -10534,6 +11291,15 @@
    "description": "Model \"frame\", built by source/bake_forma.py"
   },
   {
+   "file": "models/items/frame_rail.glb",
+   "bytes": 17644,
+   "sha256": "745ed59b5385bbd8e4bbe34c10d2524a720ca9450148d65d50f22e550b53cc54",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"frame rail\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/items/frequency_counter.glb",
    "bytes": 48688,
    "sha256": "b55b48207b2be0113df0d5560be61cac25752c183a177ebd42645c49da96f229",
@@ -10570,6 +11336,15 @@
    "description": "Model \"gantry beam\", built by source/bake_forma.py"
   },
   {
+   "file": "models/items/gas_bladder.glb",
+   "bytes": 49936,
+   "sha256": "96e5fe3351fa91304ee7cab5344dfb64ac610de0ebc27209e2703acaedb21543",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"gas bladder\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/items/gear_blank.glb",
    "bytes": 26072,
    "sha256": "620bfb7e3b26bedbc6cace194c6917fae790940074082ead2a35e5b042b0ac07",
@@ -10588,6 +11363,15 @@
    "description": "Model \"gear casting\", built by source/bake_forma.py"
   },
   {
+   "file": "models/items/gear_cutter.glb",
+   "bytes": 61776,
+   "sha256": "5feaf602c6b953722e6eb6766f5b34e3fe347d8d83e80160fa4c702da46b7795",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"gear cutter\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/items/gear_large.glb",
    "bytes": 94928,
    "sha256": "2ec351708d6444fd942271d9a861fbb1cf7df69025c8e4c67aac745e34b5331e",
@@ -10595,6 +11379,15 @@
    "source_bytes": 31953,
    "source_sha256": "ad79720e30d35eb278baadd6bc4b6e325f288f19acc839992e136759de3d2382",
    "description": "Model \"gear large\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/gear_pump.glb",
+   "bytes": 42992,
+   "sha256": "3ce6115311f17442edf030d1cc4d3ea57e9695ef593b434892ecdc2a20e68ddc",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"gear pump\", built by source/bake_forma.py"
   },
   {
    "file": "models/items/gear_wood.glb",
@@ -10795,6 +11588,15 @@
    "description": "Model \"heat substrate\", built by source/bake_forma.py"
   },
   {
+   "file": "models/items/heated_plate.glb",
+   "bytes": 29872,
+   "sha256": "6a3b91f3afe6efe44718b6ec046f21f37d07c145829acc2d13ddedb37217cb1f",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"heated plate\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/items/heating_wire.glb",
    "bytes": 272552,
    "sha256": "11be101763cd15191269e3ccf407b586c163e0714cd589dd8dd50c5d9b206275",
@@ -10840,6 +11642,15 @@
    "description": "Model \"heavy motor kit\", built by source/bake_forma.py"
   },
   {
+   "file": "models/items/honed_tube.glb",
+   "bytes": 42340,
+   "sha256": "6a5a23e0843fce138b3df2bebe3c8b7a74eaec575782117f3f8bd8416629daff",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"honed tube\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/items/housing_casting.glb",
    "bytes": 19724,
    "sha256": "f65d9c7204aca7d5074685f07b3e76bf82fdd37ef4fa0eb1da560771aba38e4e",
@@ -10847,6 +11658,33 @@
    "source_bytes": 27866,
    "source_sha256": "1f091676b39caa16fac6fb62ae0e94b2e5a76051b1eda698241e00a0533b9378",
    "description": "Model \"housing casting\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/hydraulic_cylinder.glb",
+   "bytes": 59156,
+   "sha256": "8e2d1df9a6461d7858ecfbb93d17ef279ca731792983c2a93bb6e6c92b1df3d0",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"hydraulic cylinder\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/hydraulic_hose.glb",
+   "bytes": 84476,
+   "sha256": "3d3477638c08ab87d104fae8595b4bdb244803bb48ef23aeaae212a59cce5b86",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"hydraulic hose\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/hydraulic_oil.glb",
+   "bytes": 36800,
+   "sha256": "7a608bed9dc8eb2a15a56ef1e9ad592b3eda2d540d581c3caf270bb6fa454da5",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"hydraulic oil\", built by source/bake_forma.py"
   },
   {
    "file": "models/items/i_beam.glb",
@@ -11641,6 +12479,15 @@
    "description": "Model \"lubricant\", built by source/bake_forma.py"
   },
   {
+   "file": "models/items/machine_bed.glb",
+   "bytes": 10040,
+   "sha256": "2bf02cfad0404deb35f91a47d7bef88fe433f524a7c0aadb0f7bc571ff175da3",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"machine bed\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/items/machine_casing.glb",
    "bytes": 43076,
    "sha256": "69186440a9c494849d33687ab37f9b5daad97cfb7389739dff00917f0b51b452",
@@ -11648,6 +12495,15 @@
    "source_bytes": 27866,
    "source_sha256": "1f091676b39caa16fac6fb62ae0e94b2e5a76051b1eda698241e00a0533b9378",
    "description": "Model \"machine casing\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/machine_plate.glb",
+   "bytes": 186436,
+   "sha256": "97048ac524bdd74873f051d1532bb256939d44db43506c6c720efede39e44417",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"machine plate\", built by source/bake_forma.py"
   },
   {
    "file": "models/items/magnet_core.glb",
@@ -11666,6 +12522,15 @@
    "source_bytes": 21228,
    "source_sha256": "8e76eb4b42a89c95ebcd6394d9551ef463ff2a09ad91510c0ff7338502209d3a",
    "description": "Model \"magnet wire\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/main_spindle.glb",
+   "bytes": 130112,
+   "sha256": "89cc6b0900fd94f87a5266bdade149a36dcf81c060c4356935d75a26c06bb37a",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"main spindle\", built by source/bake_forma.py"
   },
   {
    "file": "models/items/mains_indicator.glb",
@@ -11711,6 +12576,15 @@
    "source_bytes": 27866,
    "source_sha256": "1f091676b39caa16fac6fb62ae0e94b2e5a76051b1eda698241e00a0533b9378",
    "description": "Model \"masonry hammer\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/measuring_probe.glb",
+   "bytes": 37160,
+   "sha256": "d1c96112307be8992741087db9457dbe1f13029230a7f6310bb43fe9c6a3e2d7",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"measuring probe\", built by source/bake_forma.py"
   },
   {
    "file": "models/items/measuring_tape.glb",
@@ -11801,6 +12675,15 @@
    "source_bytes": 55953,
    "source_sha256": "f7e425c24e07585121228ea497a83751dc3ba0b378f52703e77cf5944f16ef9f",
    "description": "Model \"microcontroller\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/misfit_part.glb",
+   "bytes": 16336,
+   "sha256": "2f4369862da20b0915f4fbb2561f65ecef301c86348b9909ce524725a1e8d7f4",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"misfit part\", built by source/bake_forma.py"
   },
   {
    "file": "models/items/module_casing.glb",
@@ -12163,6 +13046,15 @@
    "description": "Model \"piston assembly\", built by source/bake_forma.py"
   },
   {
+   "file": "models/items/piston_rod.glb",
+   "bytes": 15952,
+   "sha256": "dd338dd6a6107768b1fa5bbec8b6b32ac9218a20364913cf19b27af58373f6cc",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"piston rod\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/items/planks.glb",
    "bytes": 14388,
    "sha256": "854876d011c87e6fc4d427c28186cf4763a6d3eb0256e23c8780be99eefa7e19",
@@ -12262,6 +13154,15 @@
    "description": "Model \"polymer sheet\", built by source/bake_forma.py"
   },
   {
+   "file": "models/items/polymer_stock.glb",
+   "bytes": 16112,
+   "sha256": "e2c8a7a671e86ad8021dcf6552decc845bdd117ccab21e82d271a01e1d09653e",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"polymer stock\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/items/porcelain.glb",
    "bytes": 34020,
    "sha256": "6fe30dfdbafff9e51b0b210b4f23a36e7ed71316f3d83831a3b47ef5519df15e",
@@ -12296,6 +13197,15 @@
    "source_bytes": 55953,
    "source_sha256": "f7e425c24e07585121228ea497a83751dc3ba0b378f52703e77cf5944f16ef9f",
    "description": "Model \"potentiometer\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/power_chuck.glb",
+   "bytes": 33180,
+   "sha256": "f5442d5d708603ebcc862b53f7895997117701cf7cc101bd6ed8eafc33f9fcb0",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"power chuck\", built by source/bake_forma.py"
   },
   {
    "file": "models/items/power_diode.glb",
@@ -12388,6 +13298,42 @@
    "description": "Model \"prepared fibre sheet\", built by source/bake_forma.py"
   },
   {
+   "file": "models/items/press_die.glb",
+   "bytes": 43088,
+   "sha256": "7e1710c1d604e844bd9f9309a693d4fd5826121bb97d7568751994ec2b0e3284",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"press die\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/press_frame.glb",
+   "bytes": 31680,
+   "sha256": "354bea39682adb851c202aaca8465d886fed6afc268d91be1de10999dc3d7a57",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"press frame\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/pressed_panel.glb",
+   "bytes": 17536,
+   "sha256": "cd08cdcd7fdd714c47133d5f99eb636d61b6f5097c0f8e8f81ed6f48146bf292",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"pressed panel\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/pressed_shell.glb",
+   "bytes": 23852,
+   "sha256": "efc6c0471b928384259b8568c71e69e5e709385c3197e7ffe46f6a106f2f5add",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"pressed shell\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/items/priming_bulb.glb",
    "bytes": 30852,
    "sha256": "b94b6e676ee75866d73a100ea6be2713a4bfb5f770c6472b2cdbfd075dc9e23e",
@@ -12395,6 +13341,24 @@
    "source_bytes": 31953,
    "source_sha256": "ad79720e30d35eb278baadd6bc4b6e325f288f19acc839992e136759de3d2382",
    "description": "Model \"priming bulb\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/print_head.glb",
+   "bytes": 35692,
+   "sha256": "7c84440c5f48653067a68d54e875031504f468f854c128e679a7b46ac84740ca",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"print head\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/print_wire.glb",
+   "bytes": 203112,
+   "sha256": "dc94ea5990200cd7119beee9d2f9e97acfdecbe8404ccaf008fd03be775f3580",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"print wire\", built by source/bake_forma.py"
   },
   {
    "file": "models/items/processor_chip.glb",
@@ -13036,6 +14000,15 @@
    "description": "Model \"signal relay\", built by source/bake_forma.py"
   },
   {
+   "file": "models/items/silencer.glb",
+   "bytes": 1277780,
+   "sha256": "bf34691c365231e3c26277218f990d023721d68067f21c2c5d1c68de3d20429f",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"silencer\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/items/silica_sand.glb",
    "bytes": 34088,
    "sha256": "e5889b9818b537f8797b1938094408dd5b79f5cb9eb5c23f26a9d007f69b7208",
@@ -13277,6 +14250,15 @@
    "source_bytes": 21228,
    "source_sha256": "8e76eb4b42a89c95ebcd6394d9551ef463ff2a09ad91510c0ff7338502209d3a",
    "description": "Model \"steel spring\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/steel_stock.glb",
+   "bytes": 34688,
+   "sha256": "f4ed622e17b11c45d196518904ef4e22b3696cc9f00e4fac39ab938a4085dc94",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"steel stock\", built by source/bake_forma.py"
   },
   {
    "file": "models/items/steel_tube.glb",
@@ -13531,6 +14513,24 @@
    "description": "Model \"tool flange\", built by source/bake_forma.py"
   },
   {
+   "file": "models/items/tool_holder.glb",
+   "bytes": 38196,
+   "sha256": "46849ef7d1d1691874a936a8862e3be80b4052aa16895bc330e0c13cff8577ef",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"tool holder\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/tool_magazine.glb",
+   "bytes": 77672,
+   "sha256": "3f074659dd0f898e00b32ce947dde653ea8a5209888248f9a7d37a1d69e1f667",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"tool magazine\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/items/touch_glass.glb",
    "bytes": 14744,
    "sha256": "0ba2c8289df8db69574fefab50180a1bcb0abd019b11270b2d7e46f7f2f1970c",
@@ -13603,6 +14603,15 @@
    "description": "Model \"turbine rotor\", built by source/bake_forma.py"
   },
   {
+   "file": "models/items/turning_tool.glb",
+   "bytes": 11020,
+   "sha256": "b7447fe5f06b37681ae87501c10ad9a3da31e196ca747b3201248dda8e86b4bb",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"turning tool\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/items/tweezers.glb",
    "bytes": 33996,
    "sha256": "0920bf14ff0f72a2ca19a466afe7fd62a61a4d019310622b4bf2a7370d54e470",
@@ -13610,6 +14619,15 @@
    "source_bytes": 55953,
    "source_sha256": "f7e425c24e07585121228ea497a83751dc3ba0b378f52703e77cf5944f16ef9f",
    "description": "Model \"tweezers\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/twist_drill.glb",
+   "bytes": 485648,
+   "sha256": "14853e272fbd5536dbd2707ad22c5f2bd3c8de9a5c8f0c82c9a9ffca2d63db2c",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"twist drill\", built by source/bake_forma.py"
   },
   {
    "file": "models/items/vacuum_gripper.glb",
@@ -13621,6 +14639,15 @@
    "description": "Model \"vacuum gripper\", built by source/bake_forma.py"
   },
   {
+   "file": "models/items/valve_block.glb",
+   "bytes": 126472,
+   "sha256": "a91a11c1883d4bad3f35819be01a240e48114dae1930a28ab353e94e05ad2b42",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"valve block\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/items/valve_body.glb",
    "bytes": 57716,
    "sha256": "b16a25fce4d80407740e280aa75c92158736cabb0db169a63f0dfac3f083000e",
@@ -13628,6 +14655,15 @@
    "source_bytes": 27866,
    "source_sha256": "1f091676b39caa16fac6fb62ae0e94b2e5a76051b1eda698241e00a0533b9378",
    "description": "Model \"valve body\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/valve_spool.glb",
+   "bytes": 37012,
+   "sha256": "6ad3351d4d84d19d71960e427ff7ac06b025e7e281e040bae799f7bd681559cd",
+   "source": "source/era8_items.forma",
+   "source_bytes": 16408,
+   "source_sha256": "86f46d7772c9a00f53d4683327013761ba855b4f3591658ecd7c7b2b141a17b8",
+   "description": "Model \"valve spool\", built by source/bake_forma.py"
   },
   {
    "file": "models/items/varnish.glb",

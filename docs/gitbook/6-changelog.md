@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.0 Precision and Pressure (built, not played, not reviewed)
+
+- Oil and air under pressure, worked out in the core: pumps, valves, cylinders, motors, coolers, tanks. Oil comes back to its tank, a leak loses it, a relief valve turns pressure into heat.
+- A hydraulic press, lift and clamp; pushers, gates, clamps and a pick unit with air.
+- Machine parts drawn with numbers: gears, shafts, screws, keys, bearings, belts and springs, with what they hold and why they do not fit.
+- A lathe, a mill and a printer that follow a job step by step. Tools wear, a worn one makes misfit parts, a measuring station sorts them out.
+- Machines of your own: a drawing of drives, oil, axes, robots and controllers becomes a thing, is built at a bench and works on a stand.
+- 60 plans, BP-151 to BP-210. Seven new stages, 29 machines, 45 parts and tools.
+
 ## 0.8.5 Networks and Logistics (built, not played, not reviewed)
 
 - Fieldbus nodes far from their controller, a second network port for gateways, a control station that runs programs without any module, a wall display.

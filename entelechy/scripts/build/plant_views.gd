@@ -147,9 +147,12 @@ func _fit(what: String, cell: Vector2i, side: int, owner_: Vector2i) -> void:
 	_things.append(mi)
 
 
+var _seen: float = 0.0 # s that tools have moved
+
+
 func hook(c: Vector2i, way: int = 0) -> Vector3:
 	var kind: String = world.session.buildings[c]["kind"]
-	if BuildingDB.group(kind) == "Electronics":
+	if BuildingDB.group(kind) == "Electronics" or ElText.POSTS.has(kind):
 		return _out(c, ElText.hook(kind, way))
 	var own: Variant = HOOKS.get(kind, STAND if BuildingDB.group(kind) in ["Switchgear", "Meters", "Automation"] else HOOK)
 	if own is Array:
@@ -363,6 +366,8 @@ func _show(c: Vector2i, b: Dictionary, node: Node3D, delta: float) -> void:
 		ArmView.axis(b, parts, delta)
 	elif parts.has("Disc"):
 		ArmView.table(b, parts, delta)
+	if EraEight.MACHINES.has(b["kind"]):
+		_precise(c, b, parts, delta)
 	if parts.has("Screen"):
 		(parts["Screen"] as Node3D).visible = false # the letters of ScreenDisplay stand in its place
 	if parts.has("Glow"):
@@ -371,6 +376,29 @@ func _show(c: Vector2i, b: Dictionary, node: Node3D, delta: float) -> void:
 		BuildManager.models.configure(node, b)
 	if _boards.get(c) is BoardDisplay:
 		(_boards[c] as BoardDisplay).update(b)
+
+
+## Rods go as far as oil or air has pushed them, fans turn while there is work, tools follow their job.
+func _precise(c: Vector2i, b: Dictionary, parts: Dictionary, delta: float) -> void:
+	var run: Object = world.sim.plant.boards.runs.get(c)
+	if parts.has("Rod"):
+		(parts["Rod"] as Node3D).position = (parts["Rod"] as Node3D).position.lerp((EraEight.MOVES[b["kind"]] as Vector3) * world.sim.plant.fluids.out_of(c), minf(delta * 8.0, 1.0))
+	if parts.has("Fan") and world.sim.plant.fluids.works(c):
+		(parts["Fan"] as Node3D).rotate_object_local(Vector3(0.0, 0.0, 1.0) if b["kind"] == "oil_cooler" else Vector3.RIGHT, delta * 14.0)
+	if parts.has("Built"):
+		(parts["Built"] as Node3D).visible = b.has("built")
+	if run is ToolUnit:
+		var core: CncCore = run.core
+		if parts.has("Spin") and core.read_("SPIN") == 1:
+			(parts["Spin"] as Node3D).rotate_object_local(Vector3.UP if b["kind"] == "cnc_mill" else Vector3(0.0, 0.0, 1.0), delta * 22.0)
+		if parts.has("Head"):
+			_seen += delta
+			var to: Vector3 = Vector3.ZERO
+			if core.running():
+				to = Vector3(sin(_seen * 2.1) * 0.10, 0.0, cos(_seen * 1.7) * 0.10 if b["kind"] == "polymer_printer" else core.progress() * -0.30) if b["kind"] != "cnc_mill" else Vector3(0.0, -0.06 - 0.03 * sin(_seen * 1.3), 0.0)
+			(parts["Head"] as Node3D).position = (parts["Head"] as Node3D).position.lerp(to, minf(delta * 3.0, 1.0))
+	elif run is GaugeUnit:
+		(parts["Head"] as Node3D).position.y = -0.10 * sin(clampf(float(b.get("wait", 0.0)) / GaugeUnit.LONG, 0.0, 1.0) * PI)
 
 
 ## The mast goes along the rail, the carriage up and down, the fork to the side its place is on.
