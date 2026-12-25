@@ -96,6 +96,9 @@ func _init(w: WorldView, s: GameSession) -> void:
 	plans.taken.connect(func(text: String) -> void:
 		show_page("Control")
 		unit.take(text))
+	plans.placed.connect(func(plan: Dictionary) -> void:
+		close()
+		world.interaction.plans.start(plan))
 	_pages = {"Equipment": equip, "Circuit": bench, "Blueprints": designs, "Drawing": sheet, "Tests": tests, "Logic": logic, "Circuit boards": boards, "Library": library, "Program": program, "Measurements": station, "Plans": plans, "Control": unit, "Screen": screen, "Settings": device}
 	for name: String in _pages:
 		_pages[name].worked.connect(func(sound: String) -> void: worked.emit(sound))
@@ -135,7 +138,7 @@ func pages_of(kind: String) -> Array:
 	if BuildingDB.INFO[kind].has("gadget") or BuildingDB.INFO[kind].has("rack"):
 		return ["Settings"]
 	if kind == "design_desk":
-		return DESK + ["Circuit boards"] + (["Plans"] if session.is_creative() or Quests.tier(session) >= EraSix.FIRST else [])
+		return DESK + ["Circuit boards"] + ["Plans"]
 	if kind == "computer" or BuildingDB.INFO[kind].has("own"):
 		return ["Program"]
 	var out: Array = ["Circuit"]

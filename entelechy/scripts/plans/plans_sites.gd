@@ -1893,12 +1893,10 @@ const ALL: Dictionary = {
 		"tests": [["Loads, works, empties", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 ARM.RESET=1 SHEETS=steel_sheet*4 wait=250 OUT?mounting_rail*16 SHEETS?0 RAW?0 PRESS?0"],
 			["The current goes with the arm in the press", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 ARM.RESET=1 SHEETS=steel_sheet*2 wait=12 POWER:BREAKER.on=0 wait=10 save POWER:BREAKER.on=1 wait=3 ARM.RESET=1 wait=200 OUT?mounting_rail*8 PRESS?0"]]},
 	"BP-250": {"name": "Genesis integrated industrial campus", "tier": 19, "family": "production", "sort": "site", "with": ["turbo_alternator", "steel_furnace", "electric_locomotive", "guided_vehicle", "stacker_crane", "plc_cpu", "control_station", "machine_stand"], "purpose": "One works out of all the others: ore comes by rail, turns into plate, frames and stock, and vehicles, cranes and controllers carry it from one hall to the next.",
-		"use": ["The last great work of a world", "Parts of it, one after the other, as you can pay for them"], "limits": "Build it in this order: power station, railway, steel works, workshop, warehouse, then the vehicle between them. Coal, coke, limestone, bolts and girders still have to be brought. A locomotive with its wagon is put on the rails by hand and set to run by itself. Twelve kilowatts carry it when not every machine works at once.",
+		"use": ["The last great work of a world", "Parts of it, one after the other, as you can pay for them"], "limits": "Build it in this order: power station, railway, steel works, workshop, warehouse, then the vehicle between them. It wants level ground, as there is where a world begins; water comes by pipe or by hand. Coal, coke, limestone, bolts and girders still have to be brought. A locomotive with its wagon is put on the rails by hand and set to run by itself. Twelve kilowatts carry it when not every machine works at once.",
 		"params": {"least": [20, 5, 200, "Pieces of ore that are worth a train"]},
 		"text": """
-			ground river
-			site TIMBER BP-213 0 0
-			site ROOM BP-245 8 0
+			site FIRST BP-211 14 1
 			site RAIL BP-244 0 8 least={least}
 			site STEEL BP-220 14 18
 			fill heavy_foundation 31 18 35 19
@@ -1911,17 +1909,12 @@ const ALL: Dictionary = {
 			site MACHINES BP-249 38 39
 			put busbar MIDDLE 26 24
 			put busbar EAST 36 36
-			put busbar NORTH 13 7
 			cable feeder_cable POWER:BUS SHOP:BUS
 			cable feeder_cable SHOP:BUS MIDDLE
 			cable feeder_cable MIDDLE RAIL:BUS
-			cable feeder_cable RAIL:BUS NORTH
 			cable feeder_cable SHOP:BUS EAST
 			cable feeder_cable EAST STORE:BUS
 			cable feeder_cable EAST MACHINES:BUS
-			put lighting_transformer LIGHT1 11 6
-			cable reinforced_cable NORTH "L1-L2" LIGHT1 "400 V"
-			cable reinforced_cable LIGHT1 "230 V" ROOM:MAINS line
 			put lighting_transformer LIGHT2 38 37
 			cable reinforced_cable EAST "L2-L3" LIGHT2 "400 V"
 			cable reinforced_cable LIGHT2 "230 V" ARMS:MAINS line
@@ -1970,6 +1963,7 @@ const ALL: Dictionary = {
 			keep num NO
 			keep num CMD
 			keep num CARRIED
+			num N_LOADS
 			num ACT
 			num TAKE
 			bit CHARGES
@@ -1990,6 +1984,7 @@ const ALL: Dictionary = {
 			DO = ACT mod 4 if ACT == 1 | ACT == 2 | ACT == 4
 			TAKE = 0
 			TAKE = PLATE if LEG == 2
+			N_LOADS = CARRIED
 			LEG = LEG mod 3 + 1 if ACT == 3
 			NO = AGV.N_DONE1 + 1 if ACT == 1 | ACT == 2 | ACT == 4
 			S = ACT mod 3 if ACT >= 1 & ACT <= 3
@@ -2006,7 +2001,20 @@ const ALL: Dictionary = {
 			show AGV.N_BATT1 "Battery"
 			alarm FLAT if AGV.N_FAULT1 == 3 "Its battery is empty"
 			done
+			put control_station OFFICE 44 23 west node=2
+			cable data_cable OFFICE CARRIER
+			cable insulated_cable FLEET "supply L N" OFFICE "supply L N"
+			program OFFICE
+			node CAR 1
+			node AGV 9
+			num LOADS
+			LOADS = CAR.N_LOADS if valid(CAR)
+			show LOADS "Loads carried from hall to hall"
+			show AGV.N_BATT1 "Battery of the vehicle, thousandths"
+			alarm SILENT if !valid(CAR) "The vehicle has lost its controller"
+			alarm STUCK if valid(AGV) & AGV.N_FAULT1 > 0 "The vehicle stands and cannot go on"
+			done
 			""",
-		"tests": [["Ore, plate and frames go from hall to hall", "POWER:TANK1.water=190 POWER:COAL1=coal*60 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*60 POWER:BOILER2.water=120 POWER:TANK3.water=190 POWER:COAL3=coal*60 POWER:BOILER3.water=120 wait=250 RAIL:TRACK.train=electric_locomotive+ore_wagon RAIL:ORE=iron_ore*40 STEEL:PLATES=steel_plate*2 SHOP:PARTS=i_beam*12+steel_bolt*12 SHOP:CPU.ON=1 CARRIER.ON=1 wait=600 STORE:CLERK.STORED?>3 STEEL:PLATES?steel_plate*0 STEEL:ORE?>iron_ore*10 TIMBER:SAW.rpm?>10"],
-			["The current goes while everything is under way", "POWER:TANK1.water=190 POWER:COAL1=coal*60 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*60 POWER:BOILER2.water=120 POWER:TANK3.water=190 POWER:COAL3=coal*60 POWER:BOILER3.water=120 wait=250 RAIL:TRACK.train=electric_locomotive+ore_wagon RAIL:ORE=iron_ore*40 STEEL:PLATES=steel_plate*2 SHOP:PARTS=i_beam*12+steel_bolt*12 SHOP:CPU.ON=1 CARRIER.ON=1 wait=150 POWER:BREAKER.on=0 wait=20 save POWER:BREAKER.on=1 wait=530 STORE:CLERK.STORED?>3 STEEL:PLATES?steel_plate*0 STEEL:ORE?>iron_ore*10"]]},
+		"tests": [["Ore, plate and frames go from hall to hall", "POWER:TANK1.water=190 POWER:COAL1=coal*60 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*60 POWER:BOILER2.water=120 POWER:TANK3.water=190 POWER:COAL3=coal*60 POWER:BOILER3.water=120 wait=250 FIRST:WOOD=wood*14 FIRST:ORE=copper_ore*4 RAIL:TRACK.train=electric_locomotive+ore_wagon RAIL:ORE=iron_ore*40 STEEL:PLATES=steel_plate*2 SHOP:PARTS=i_beam*12+steel_bolt*12 SHOP:CPU.ON=1 CARRIER.ON=1 wait=600 STORE:CLERK.STORED?>3 STEEL:PLATES?steel_plate*0 STEEL:ORE?>iron_ore*10 OFFICE.LOADS?>2 FIRST:METAL?>refined_copper*1"],
+			["The current goes while everything is under way", "POWER:TANK1.water=190 POWER:COAL1=coal*60 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*60 POWER:BOILER2.water=120 POWER:TANK3.water=190 POWER:COAL3=coal*60 POWER:BOILER3.water=120 wait=250 FIRST:WOOD=wood*14 FIRST:ORE=copper_ore*4 RAIL:TRACK.train=electric_locomotive+ore_wagon RAIL:ORE=iron_ore*40 STEEL:PLATES=steel_plate*2 SHOP:PARTS=i_beam*12+steel_bolt*12 SHOP:CPU.ON=1 CARRIER.ON=1 wait=150 POWER:BREAKER.on=0 wait=20 save POWER:BREAKER.on=1 wait=530 STORE:CLERK.STORED?>3 STEEL:PLATES?steel_plate*0 STEEL:ORE?>iron_ore*10"]]},
 }

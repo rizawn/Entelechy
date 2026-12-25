@@ -5,6 +5,9 @@ extends DeskPage
 ## over there.
 
 signal taken(text: String) # into the machine one stands at
+signal placed(plan: Dictionary) # a whole works, to be built
+
+const SLICE: int = 9000 # microseconds a frame for the trial of a whole works
 
 var chosen: String = ""
 var values: Dictionary = {}
@@ -19,6 +22,9 @@ var _said: Label = UiKit.label("", 13)
 var _found: Dictionary = {} # what examine() said last
 var _at_test: int = -1
 var _sure: String = ""
+var _bench: SiteBench = null # the whole works that is being tried
+var _closing: bool = false # a revision is to be closed when it passes
+var _state: Label = null
 
 
 func _init(s: GameSession) -> void:
@@ -41,7 +47,11 @@ func _init(s: GameSession) -> void:
 	_code.text_changed.connect(func() -> void: _write("text", _code.text.left(Plans.TEXT)))
 	_test.text_changed.connect(func() -> void:
 		if not official() and _at_test >= 0 and _at_test < d()["tests"].size():
-			d()["tests"][_at_test]["x"] = _test.text.replace("\n", " ").left(8000)
+			var x: String = _test.text.replace("\n", " ").left(8000)
+			if x != d()["tests"][_at_test]["x"]:
+				_stop()
+				_found = {}
+			d()["tests"][_at_test]["x"] = x
 			session.dirty = true)
 	middle.add_child(_code)
 	middle.add_child(_test)
@@ -74,11 +84,15 @@ func typing() -> bool:
 
 func _write(k: String, v: Variant) -> void:
 	if not official() and not d().is_empty():
+		if sort() == "site" and d()[k] != v:
+			_stop()
+			_found = {}
 		d()[k] = v
 		session.dirty = true
 
 
 func open(id: String) -> void:
+	_stop()
 	chosen = id if PlanBook.has(id) or session.designs.get(id, {}).get("kind", "") == "plan" else ""
 	values = PlanBook.values(chosen, {}) if official() else {}
 	_found = {}
@@ -161,6 +175,9 @@ func _got(id: String) -> void:
 
 
 func examine() -> void:
+	if sort() == "site":
+		_try_site()
+		return
 	_found = Plans.examine(sort(), text(), tests())
 	_mark(_found["faults"])
 	if not _found["faults"].is_empty():
@@ -172,11 +189,81 @@ func examine() -> void:
 
 
 func freeze() -> void:
-	examine()
+	if sort() == "site":
+		if not _found.get("ok", false):
+			_try_site()
+			_closing = _bench != null
+			return
+	else:
+		examine()
 	if _found["ok"]:
 		var n: int = Plans.freeze(session, chosen, _found)
 		note = "Revision %d: it passed its tests and never changes again." % n if n > 0 else "What was made after the last revision is still in use. Use it up, or bring the text into a new plan"
 		worked.emit("craft")
+	refresh()
+
+
+## A whole works takes minutes to try, so it is done a little in every frame.
+func _try_site() -> void:
+	_stop()
+	_found = {"faults": SiteText.read(text()).faults, "tests": [], "ok": false}
+	_mark(_found["faults"])
+	if _found["faults"].is_empty() and not tests().is_empty():
+		_next_site()
+		return
+	note = "It has no test yet: without one nobody knows whether it does what it should" if tests().is_empty() else "Line %d: %s" % _found["faults"][0]
+	refresh()
+
+
+func _next_site() -> void:
+	var n: int = _found["tests"].size()
+	if n < tests().size():
+		_bench = SiteBench.new(text(), session)
+		_bench.begin(tests()[n]["x"])
+	else:
+		_found["ok"] = (_found["tests"] as Array).all(func(t: Dictionary) -> bool: return t["ok"])
+		worked.emit("switch" if _found["ok"] else "operate")
+		if _closing and _found["ok"]:
+			_closing = false
+			freeze()
+			return
+		_closing = false
+	refresh()
+
+
+func _stop() -> void:
+	_closing = false
+	if _bench != null:
+		_bench.close()
+		_bench = null
+
+
+func _process(_delta: float) -> void:
+	if _bench == null:
+		return
+	if not is_visible_in_tree():
+		_stop()
+		return
+	if _bench.why != "" or _bench.work(SLICE):
+		var closing: bool = _closing
+		_found["tests"].append({"n": tests()[_found["tests"].size()]["n"]}.merged(_bench.found()))
+		_stop()
+		_closing = closing
+		_next_site()
+	elif _state != null:
+		_state.text = "Trying test %d of %d: %d seconds of its work so far" % [_found["tests"].size() + 1, tests().size(), int(_bench.time)]
+
+
+func _exit_tree() -> void:
+	_stop()
+
+
+func take_designs(all: Array) -> void:
+	_stop()
+	for x: Array in all:
+		if (Plans.from_official(session, x[0], x[1]) if PlanBook.has(x[0]) else SheetDesigns.from_official(session, x[0], x[1])) == "":
+			note = "The library has room for %d designs" % Designs.MOST
+	worked.emit("craft")
 	refresh()
 
 
@@ -199,6 +286,7 @@ func set_value(name: String, by: int) -> void:
 	var why: String = PlanBook.rule(chosen, v)
 	note = why
 	if why == "":
+		_stop()
 		values = v
 		_found = {}
 		_show_text()
@@ -231,7 +319,7 @@ func _facts() -> void:
 		DeskPage.say(side, "%s  %s" % [chosen, e["name"]], 16, UiKit.ACCENT)
 		DeskPage.say(side, e["purpose"], 14)
 		if not PlanBook.unlocked(session, chosen):
-			DeskPage.say(side, "It belongs to a later stage of the works: %s" % Quests.place_name(LateEras.stage_of(e["tier"])), 13, UiKit.WARN)
+			DeskPage.say(side, "Comes with: %s." % ", ".join(PlanBook.lacks(session, chosen).map(ItemDB.item_name)) if e["sort"] == "site" else "It belongs to a later stage of the works: %s" % Quests.place_name(LateEras.stage_of(e["tier"])), 13, UiKit.WARN)
 		DeskPage.say(side, "Good for: %s." % "; ".join(e["use"]), 12, UiKit.DIM)
 		DeskPage.say(side, "Limits: %s" % e["limits"], 12, UiKit.DIM)
 		DeskPage.say(side, "Works with: %s." % ", ".join((e["with"] as Array).map(ItemDB.item_name)), 12, UiKit.DIM)
@@ -252,6 +340,8 @@ func _facts() -> void:
 				refresh()
 			else:
 				taken.emit(text())]])
+	if sort() == "site":
+		_site()
 	DeskPage.head(side, "Tests")
 	var said: Array = _found.get("tests", [])
 	for i in tests().size():
@@ -278,6 +368,29 @@ func _facts() -> void:
 		_test.text = tests()[_at_test]["x"]
 		_test.editable = not official()
 		_said.text = "A test is read from left to right: NAME=1 sets, NAME^ presses, wait=5 lets five seconds pass, NAME?1 asks."
+
+
+## What a whole works needs before it stands: ground, machines, boards.
+func _site() -> void:
+	_state = null
+	if _bench != null:
+		_state = DeskPage.say(side, "", 13, UiKit.ACCENT)
+	var t: SiteText = SiteText.read(text())
+	var plan: Dictionary = t.plan(PlanBook.of(chosen)["name"] if official() else d()["name"])
+	if plan.is_empty():
+		DeskPage.say(side, "It cannot be built yet: try it, and it says why.", 13, UiKit.WARN)
+		return
+	DeskPage.head(side, "Building it")
+	DeskPage.say(side, "%d by %d cells, %d pieces%s." % [plan["w"], plan["d"], (plan["pieces"] as Array).size(), {"flat": "", "river": ", on the bank of a river", "lake": ", on the shore of a lake"}[t.ground]], 13)
+	DeskPage.say(side, "Takes %s." % ItemDB.cost_text(Blueprints.cost(plan)), 12, UiKit.DIM)
+	var lack: Dictionary = Blueprints.missing(session, plan)
+	if not lack.is_empty():
+		DeskPage.say(side, "Not in your bag: %s." % ItemDB.cost_text(lack), 12, UiKit.WARN)
+	var undone: Array = t.undone(session)
+	if not undone.is_empty():
+		DeskPage.say(side, "Made with designs of your own library that are not finished: %s. Without them those machines stand there without an order." % ", ".join(undone.map(func(x: Array) -> String: return (PlanBook if PlanBook.has(x[0]) else BlueprintBook).of(x[0])["name"])), 12, UiKit.WARN)
+		DeskPage.row(side, [["Take them into the library", take_designs.bind(undone)]])
+	DeskPage.row(side, [["Build it", func() -> void: placed.emit(plan)]])
 
 
 func _revisions() -> void:

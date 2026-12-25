@@ -83,5 +83,5 @@ func test_book_is_checked() -> void:
 		p["pieces"][-1][bad[0]] = bad[1]
 		eq(Blueprints.read(p), {}, "refused %s" % [bad])
 	eq(Blueprints.read({"name": "x", "w": 1000, "d": 1, "pieces": plan["pieces"]}), {}, "too large")
-	check(Blueprints.capture(s, Vector2i.ZERO, Vector2i(40, 2), "x").has("why"), "too wide to draw")
+	check(Blueprints.capture(s, Vector2i.ZERO, Vector2i(60, 2), "x").has("why"), "too wide to draw")
 	DirAccess.remove_absolute(ProjectSettings.globalize_path(BOOK))

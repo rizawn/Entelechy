@@ -79,6 +79,18 @@ func plan(name_: String, whole: bool = false) -> Dictionary:
 	return Blueprints.read({"name": name_, "w": far.x, "d": far.y, "pieces": all}, TRIAL_SIDE if whole else Blueprints.SIDE_MAX)
 
 
+## Boards, jobs and machines it is made with that the works of this world has not finished: [[blueprint, values], ...].
+func undone(s: GameSession) -> Array:
+	var out: Array = []
+	for n: int in circuits:
+		var id: String = circuits[n][0]
+		if (own < 0 or n < own) and not out.any(func(x: Array) -> bool: return x[0] == id):
+			var name_: String = (PlanBook if PlanBook.has(id) else BlueprintBook).of(id)["name"]
+			if not s.designs.values().any(func(d: Dictionary) -> bool: return d["name"] == name_ and (d.get("ok", false) or not (d.get("revs", []) as Array).is_empty())):
+				out.append(circuits[n])
+	return out
+
+
 func _bad(why: String) -> void:
 	faults.append([_line, why])
 

@@ -133,7 +133,8 @@ static func trial(build: BuildManager, plan: Dictionary, at: Vector2i) -> Dictio
 			else:
 				heights[n] = build.base_y(cell)
 				s.buildings[cell] = {"kind": p["kind"], "rot": p["rot"]}
-				s.index_covers()
+				for c: Vector2i in BuildingDB.cells_of(cell, p).slice(1): # one machine more, not the whole world again
+					s.covers[c] = cell
 			order.append(n)
 			left.erase(n)
 			moved = true

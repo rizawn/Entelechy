@@ -118,6 +118,8 @@ static func freeze(s: GameSession, id: String, found: Dictionary) -> int:
 ## Official plans of this sort whose tests the text passes: made the same way or not, it does the same.
 static func proves(d: Dictionary) -> PackedStringArray:
 	var out: PackedStringArray = []
+	if d["sort"] == "site": # its tests take minutes and just passed: they need not run again for forty others
+		return [d["of"]] if d["of"] != "" and d["tests"] == PlanBook.tests(d["of"], PlanBook.values(d["of"], d["v"])) else out
 	for id: String in PlanBook.all():
 		if PlanBook.of(id)["sort"] != d["sort"]:
 			continue

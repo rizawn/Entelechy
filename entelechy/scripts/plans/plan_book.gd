@@ -74,8 +74,14 @@ static func tests(id: String, v: Dictionary) -> Array:
 	return out
 
 
+## A whole works may be built as soon as its machines may.
 static func unlocked(s: GameSession, id: String) -> bool:
-	return s.is_creative() or Quests.tier(s) >= LateEras.stage_of(of(id)["tier"])
+	return lacks(s, id).is_empty() if of(id)["sort"] == "site" else s.is_creative() or Quests.tier(s) >= LateEras.stage_of(of(id)["tier"])
+
+
+## What a whole works stands on that comes later.
+static func lacks(s: GameSession, id: String) -> Array:
+	return (of(id)["with"] as Array).filter(func(k: String) -> bool: return not Quests.unlocked(s, k))
 
 
 static func setting(id: String, name: String, x: int) -> String:

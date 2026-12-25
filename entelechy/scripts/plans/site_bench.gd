@@ -69,7 +69,7 @@ var at: int = 0 # the token it is at
 
 var _build: Builder = null
 var _ground: Ground = null
-var _home: GameSession = null # the world of the player, whose designs stay registered
+var _home: GameSession = null # the world of the player: its designs may be used here, and are registered again after it
 var _words: PackedStringArray = []
 var _left: int = 0 # ticks of a wait
 
@@ -82,8 +82,8 @@ func _init(text_: String, home: GameSession = null) -> void:
 		return
 	s = GameSession.create_new(1, GameSession.MODE_CREATIVE)
 	if home != null:
-		s.designs = home.designs
-		Designs.open(home)
+		s.designs = home.designs.duplicate() # what it makes for the trial is no gift to the library
+		Designs.open(s)
 	_world()
 	for n: int in text.circuits:
 		_board(text.circuits[n][0], text.circuits[n][1])
@@ -99,6 +99,8 @@ func _init(text_: String, home: GameSession = null) -> void:
 ## Has to be called when it is no longer needed: its machines are no part of any scene.
 func close() -> void:
 	_forget()
+	if _home != null:
+		Designs.open(_home)
 
 
 func _forget() -> void:
@@ -241,8 +243,6 @@ func _token(w: String) -> String:
 func _save() -> String:
 	sim.store_spin()
 	var r: Dictionary = GameSession.from_payload(JSON.parse_string(JSON.stringify(s.to_payload())))
-	if _home != null:
-		Designs.open(_home)
 	if not r["ok"]:
 		return "it cannot be read again: %s" % r.get("error", "")
 	var turned: Array = sim._driven.keys()
