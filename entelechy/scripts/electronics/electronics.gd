@@ -107,6 +107,7 @@ func step() -> void:
 
 ## Writes what is on its way into the buildings, before a save.
 func keep() -> void:
+	plant.fluids.keep()
 	tick(_due.size())
 	for c: Vector2i in runs:
 		if is_same(plant.session.buildings.get(c), runs[c].b):

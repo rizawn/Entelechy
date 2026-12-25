@@ -259,6 +259,8 @@ func accepts(cell: Vector2i, id: String, from: Vector2i, now: bool, seen: Dictio
 		return crate_room(b, id) > 0 or not now
 	if BuildingDB.INFO[b["kind"]].has("motion"):
 		return MotionUnit.is_near(cell, b, at) and (not now or MotionUnit.takes(b))
+	if EraEight.FEEDS.has(b["kind"]):
+		return from == BuildingDB.beyond(cell, b, int(b["rot"]) + 2) and (not now or FluidNet.room_for(b))
 	if BuildingDB.is_station(b["kind"]):
 		var e: Dictionary = session.crusher_entry(cell)
 		if Processing.takes(e, id) and (not now or int(e["in"].get(id, 0)) < Processing.feed_limit(e, id)):
@@ -305,6 +307,11 @@ func give(cell: Vector2i, id: String, from: Vector2i) -> bool:
 		return true
 	if BuildingDB.INFO[b["kind"]].has("motion"):
 		return MotionUnit.is_near(cell, b, at) and MotionUnit.put(b, id)
+	if EraEight.FEEDS.has(b["kind"]):
+		if from != BuildingDB.beyond(cell, b, int(b["rot"]) + 2) or not FluidNet.room_for(b):
+			return false
+		Processing._change(b.get_or_add("feed", {}), id, 1)
+		return true
 	if BuildingDB.INFO[b["kind"]].has("fire") and fuel_count(b) == 0 and stoke(b, id, 1) == 1:
 		return true # a cold fire comes before the tray of what is fuel and material in one
 	if BuildingDB.is_station(b["kind"]):
@@ -360,6 +367,8 @@ static func contents(s: GameSession, cell: Vector2i) -> Dictionary:
 		if id != "":
 			out[id] = int(out.get(id, 0)) + 1
 	WarehouseUnit.contents(b, out)
+	if BuildingDB.INFO[b["kind"]].has("fluid"):
+		FluidNet.contents(b, out)
 	if b.get("memory", false) and b["kind"] == "plc_cpu":
 		out["plc_memory"] = 1
 	if b.has("held"):

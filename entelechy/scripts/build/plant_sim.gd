@@ -32,6 +32,7 @@ var session: GameSession = null
 var current: Circuits = Circuits.new(self)
 var trains: Trains = null
 var boards: Electronics = null
+var fluids: FluidNet = null
 ## Joules a machine has drawn from its store since the last step (shaft work, not yet converted).
 var drawn: Dictionary = {}
 ## Torque that pumps and dynamos ask of their shaft, N*m.
@@ -51,6 +52,7 @@ func _init(s: MechSim) -> void:
 	session = s.session
 	trains = Trains.new(self)
 	boards = Electronics.new(self)
+	fluids = FluidNet.new(self)
 
 
 func count(entry: String, amount: float) -> void:
@@ -95,8 +97,16 @@ func refresh() -> void:
 	trains.refresh()
 	current.refresh(cells)
 	boards.refresh(cells)
+	fluids.refresh(cells)
 	for medium: String in LINES:
 		_nets[medium] = _connect(medium, cells)
+
+
+## After oil was poured in.
+func refresh_fluids() -> void:
+	var cells: Array = session.buildings.keys()
+	cells.sort()
+	fluids.refresh(cells)
 
 
 func _connect(medium: String, cells: Array) -> Dictionary:
@@ -235,6 +245,7 @@ func step() -> void:
 	_flow("steam")
 	trains.step()
 	boards.step()
+	fluids.step()
 	current.step()
 	boards.begin()
 	_tap()

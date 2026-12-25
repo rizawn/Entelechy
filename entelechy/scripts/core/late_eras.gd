@@ -5,7 +5,14 @@ extends RefCounted
 
 
 static func machines(older: Dictionary) -> Dictionary:
-	return EraSix.merged(EraSix.merged(EraSix.with_machines(older), EraSeven.MACHINES), EraEight.MACHINES)
+	var all: Dictionary = EraSix.merged(EraSix.merged(EraSix.with_machines(older), EraSeven.MACHINES), EraEight.MACHINES)
+	for kind: String in EraEight.MACHINES: # which hoses fit, see BuildingDB.LINKS
+		if EraEight.MACHINES[kind].has("fluid"):
+			all[kind] = (all[kind] as Dictionary).duplicate()
+			for medium: String in ["oil", "air"]:
+				if EraEight.MACHINES[kind]["fluid"]["of"] in ["", medium]:
+					all[kind][medium] = true
+	return all
 
 
 static func own() -> Dictionary:

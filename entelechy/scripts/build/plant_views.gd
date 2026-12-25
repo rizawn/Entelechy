@@ -43,7 +43,7 @@ const LAMPS: Dictionary = {"electric_lamp": [Color(1.0, 0.86, 0.62), 2.2, 9.0], 
 const HOOK: Vector3 = Vector3(0.0, 0.45, 0.0)
 ## item -> [material, radius, sag per metre]
 const LINES: Dictionary = {"water_hose": ["ent_rubber", 0.03, 0.05], "steam_hose": ["ent_cloth", 0.045, 0.04], "insulated_cable": ["ent_rubber", 0.012, 0.05], "reinforced_cable": ["ent_rubber", 0.026, 0.035],
-	"sensor_cable": ["ent_rubber", 0.009, 0.05], "data_cable": ["ent_paint_red", 0.008, 0.05], "control_wire": ["ent_paint_red", 0.007, 0.05], "three_core_cable": ["ent_rubber", 0.020, 0.04], "feeder_cable": ["ent_rubber", 0.038, 0.03], "overhead_line": ["ent_copper", 0.014, 0.02], "contact_wire": ["ent_copper", 0.010, 0.002], "railway_cable": ["ent_rubber", 0.030, 0.03]}
+	"sensor_cable": ["ent_rubber", 0.009, 0.05], "data_cable": ["ent_paint_red", 0.008, 0.05], "hydraulic_hose": ["ent_rubber", 0.022, 0.04], "air_hose": ["ent_glass_dark", 0.012, 0.05], "control_wire": ["ent_paint_red", 0.007, 0.05], "three_core_cable": ["ent_rubber", 0.020, 0.04], "feeder_cable": ["ent_rubber", 0.038, 0.03], "overhead_line": ["ent_copper", 0.014, 0.02], "contact_wire": ["ent_copper", 0.010, 0.002], "railway_cable": ["ent_rubber", 0.030, 0.03]}
 ## Belts and trays a machine can dock to with a lip.
 const DOCKS: PackedStringArray = ["conveyor", "conveyor_corner", "inclined_conveyor", "splitter", "merger", "sorter", "fast_conveyor", "fast_corner"]
 ## Where vapour leaves a machine, in its own frame.
@@ -179,6 +179,9 @@ func _tie(c: Vector2i, l: Dictionary) -> void:
 		_hang(ends[0], ends[1], l["item"], l.get("burnt", false))
 		return
 	if l["item"] != "overhead_line":
+		if FluidNet.HOSES.has(l["item"]):
+			_hang(_out(c, EraEight.port(world.session.buildings[c]["kind"], int(l.get("a", 0)))), _out(l["to"], EraEight.port(world.session.buildings[l["to"]]["kind"], int(l.get("b", 0)))), l["item"])
+			return
 		_hang(hook(c, int(l.get("a", 0))), hook(l["to"], int(l.get("b", 0))), l["item"], l.get("burnt", false))
 		return
 	var a: Array = _wires_of(c)

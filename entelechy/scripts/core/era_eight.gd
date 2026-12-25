@@ -13,16 +13,19 @@ const COILS: Dictionary = {"type": "gadget", "posts": ["+", "-", "A", "B"], "giv
 const ENDS: Dictionary = {"type": "gadget", "posts": ["+", "-", "HOME", "END"], "gives": [2, 3], "v": 10.0, "w": 0.2, "ohm": 500.0, "links": 4}
 const GRIPS: Dictionary = {"type": "gadget", "posts": ["+", "-", "TIGHT"], "gives": [2], "v": 10.0, "w": 0.2, "ohm": 500.0, "links": 4}
 
+## Those that take in what a belt brings from behind.
+const FEEDS: PackedStringArray = ["hydraulic_lift", "air_pusher", "air_gate", "air_gripper"]
+
 const MACHINES: Dictionary = {
 	# ---- oil
 	"hydraulic_unit": {"name": "Hydraulic unit", "group": "Fluid power", "ports": [], "el": {"type": "housing", "posts": HOUSED, "v": 400.0, "w": 6500.0, "links": 8},
-		"fluid": {"of": "oil", "ports": ["P", "TANK"], "text": "pump {n} TANK P 20 l/min 200 bar 5.5 kW"}, "litres": 60.0,
+		"fluid": {"of": "oil", "ports": ["P", "TANK"], "text": "pump {n} TANK P 20 l/min 200 bar 5.5 kW"}, "oil_l": 60.0,
 		"role": "Pumps oil out of its tank into line P, 20 litres a minute at up to 200 bar. All oil has to come back to TANK. Fill it with hydraulic oil. It runs while ON is high, or always when nothing is wired to ON."},
-	"relief_manifold": {"name": "Relief manifold", "group": "Fluid power", "ports": [], "fluid": {"of": "oil", "ports": ["P", "T"], "text": "relief {n} P T {set} bar"}, "sets": [40, 80, 120, 160, 190], "unit": "bar",
+	"relief_manifold": {"name": "Relief manifold", "group": "Fluid power", "ports": [], "fluid": {"of": "oil", "ports": ["P", "T"], "text": "relief {n} P T {set} bar"}, "sets": [160, 190, 40, 80, 120], "unit": "bar",
 		"role": "Opens when line P is pressed harder than it is set, and lets oil run back through T. What it lets go becomes heat. [T] sets it."},
 	"oil_valve": {"name": "Directional valve", "group": "Fluid power", "ports": [], "gadget": "fluid", "el": COILS, "fluid": {"of": "oil", "ports": ["P", "T", "A", "B"], "text": "valve {n} P T A B {set}"}, "sets": ["shut", "vent", "idle"], "unit": "",
 		"role": "Coil A leads the oil from P to A and from B to T, coil B the other way round. [T] chooses what the middle does: shut holds, vent lets A and B go, idle sends the pump's oil back."},
-	"flow_regulator": {"name": "Flow regulator", "group": "Fluid power", "ports": [], "fluid": {"of": "oil", "ports": ["A", "B"], "text": "flow {n} A B {set} l/min"}, "sets": [1, 2, 4, 8, 15], "unit": "l/min",
+	"flow_regulator": {"name": "Flow regulator", "group": "Fluid power", "ports": [], "fluid": {"of": "oil", "ports": ["A", "B"], "text": "flow {n} A B {set} l/min"}, "sets": [4, 8, 15, 1, 2], "unit": "l/min",
 		"role": "No more than its setting gets from A to B, whatever pushes. From B to A it is open. [T] sets it."},
 	"oil_junction": {"name": "Oil junction", "group": "Fluid power", "ports": [], "fluid": {"of": "oil", "ports": ["1", "2", "3", "4", "5", "6"], "same": true, "text": ""}, "role": "Six ports that are one."},
 	"oil_filter": {"name": "Oil filter", "group": "Fluid power", "ports": [], "fluid": {"of": "oil", "ports": ["IN", "OUT"], "text": "filter {n} IN OUT 40 l/min"},
@@ -31,35 +34,49 @@ const MACHINES: Dictionary = {
 		"role": "Blows air through a bundle of tubes with oil in them. Takes four kilowatts of heat out of hot oil while its fan turns."},
 	"oil_accumulator": {"name": "Oil accumulator", "group": "Fluid power", "ports": [], "fluid": {"of": "oil", "ports": ["P"], "text": "store {n} P 4 l 60 bar"},
 		"role": "Four litres of gas behind rubber. Takes oil in when there is too much and gives it back when all want some at once. Below 60 bar it is empty."},
-	"hydraulic_press": {"name": "Hydraulic press", "group": "Fluid power", "ports": [], "covers": [Vector2i(0, 1)], "gadget": "fluid", "el": ENDS, "speed": 1, "recipes": true, "hand": false,
+	"hydraulic_press": {"name": "Hydraulic press", "group": "Processing", "ports": [], "covers": [Vector2i(0, 1)], "gadget": "fluid", "el": ENDS, "tray_of": true,
 		"fluid": {"of": "oil", "ports": ["A", "B"], "text": "cylinder {n} A B 125 70 400 mm\nwall {n} 330 mm"},
 		"role": "Up to 240 kN. A piece lies under it until the ram has gone all the way through; with too little pressure it stops there and nothing is made."},
-	"hydraulic_lift": {"name": "Hydraulic lift", "group": "Fluid power", "ports": [], "gadget": "fluid", "el": ENDS, "fluid": {"of": "oil", "ports": ["A", "B"], "text": "cylinder {n} A B 50 28 800 mm\nload {n} 2 kN\nlift {n}G {n} FROM TO 20"},
+	"hydraulic_lift": {"name": "Hydraulic lift", "group": "Fluid power", "ports": [], "gadget": "fluid", "el": ENDS, "fluid": {"of": "oil", "ports": ["A", "B"], "text": "cylinder {n} A B 50 28 800 mm\nload {n} 2 kN\nlift {n}G {n} {n}_FROM {n}_TO 20"},
 		"role": "Takes up to 20 pieces from behind while it is down and gives them to the front when it is up. A shut valve holds it where it is."},
 	"hydraulic_clamp": {"name": "Hydraulic clamp", "group": "Fluid power", "ports": [], "gadget": "fluid", "el": GRIPS, "clamps": true, "fluid": {"of": "oil", "ports": ["A", "B"], "text": "cylinder {n} A B 50 28 100 mm\nwall {n} 60 mm"},
 		"role": "Holds the work of the machine in front of it. That machine then works only while the clamp is tight."},
-	"hydraulic_motor": {"name": "Hydraulic motor", "group": "Fluid power", "ports": ["E"], "fluid": {"of": "oil", "ports": ["A", "B"], "text": "motor {n} A B 50 cm3 0 N*m"},
+	"hydraulic_motor": {"name": "Hydraulic motor", "group": "Fluid power", "ports": [0], "inertia": 0.5, "friction": 0.1, "source": EraThree.LINE, "fluid": {"of": "oil", "ports": ["A", "B"], "text": "motor {n} A B 50 cm3 0 N*m"},
 		"role": "Turns a shaft with oil: slow, strong, and it may stand still under load for as long as it likes."},
 	# ---- both
 	"pressure_transmitter": {"name": "Pressure transmitter", "group": "Fluid power", "ports": [], "gadget": "fluid", "el": FEELS, "fluid": {"of": "", "ports": ["P"], "text": "gauge {n} P"},
 		"role": "Gives 0 to 10 V for the pressure in its line: 0 to 250 bar in oil, 0 to 10 bar in air."},
-	"flow_transmitter": {"name": "Flow transmitter", "group": "Fluid power", "ports": [], "gadget": "fluid", "el": FEELS, "fluid": {"of": "", "ports": ["IN", "OUT"], "text": "meter {n} IN OUT {set} l/min"}, "sets": [50, 100, 250, 500], "unit": "l/min",
+	"flow_transmitter": {"name": "Flow transmitter", "group": "Fluid power", "ports": [], "gadget": "fluid", "el": FEELS, "fluid": {"of": "", "ports": ["IN", "OUT"], "text": "meter {n} IN OUT {set} l/min"}, "sets": [100, 250, 500, 50], "unit": "l/min",
 		"role": "Gives 0 to 10 V for what flows through it. [T] sets what 10 V stand for."},
 	# ---- air
 	"air_compressor": {"name": "Air compressor", "group": "Fluid power", "ports": [], "el": {"type": "housing", "posts": HOUSED, "v": 400.0, "w": 2600.0, "links": 8}, "fluid": {"of": "air", "ports": ["P"], "text": "compressor {n} AIR P 250 l/min 8 bar 2.2 kW"},
 		"role": "Draws in 250 litres a minute and presses them to up to 8 bar. It runs while ON is high, or always when nothing is wired to ON. Give it a tank."},
 	"air_tank": {"name": "Air tank", "group": "Fluid power", "ports": [], "fluid": {"of": "air", "ports": ["P"], "text": "vessel {n} P 200 l"}, "role": "200 litres. At 7 bar it holds 1400 litres more than an open one."},
-	"air_service_unit": {"name": "Air service unit", "group": "Fluid power", "ports": [], "fluid": {"of": "air", "ports": ["IN", "OUT"], "text": "reducer {n} IN OUT {set} bar"}, "sets": [2, 3, 4, 5, 6], "unit": "bar",
+	"air_service_unit": {"name": "Air service unit", "group": "Fluid power", "ports": [], "fluid": {"of": "air", "ports": ["IN", "OUT"], "text": "reducer {n} IN OUT {set} bar"}, "sets": [6, 5, 4, 3, 2], "unit": "bar",
 		"role": "Dries and cleans the air and holds OUT at the pressure it is set to. [T] sets it."},
 	"air_junction": {"name": "Air junction", "group": "Fluid power", "ports": [], "fluid": {"of": "air", "ports": ["1", "2", "3", "4", "5", "6"], "same": true, "text": ""}, "role": "Six ports that are one."},
 	"air_valve": {"name": "Air valve", "group": "Fluid power", "ports": [], "gadget": "fluid", "el": COILS, "fluid": {"of": "air", "ports": ["P", "A", "B"], "text": "valve {n} P AIR A B {set}"}, "sets": ["spring", "shut", "vent"], "unit": "",
 		"role": "Coil A feeds A and lets B out into the open, coil B the other way round. With the spring it needs only coil A and goes back by itself. [T] chooses."},
-	"air_pusher": {"name": "Air pusher", "group": "Fluid power", "ports": [], "gadget": "fluid", "el": ENDS, "fluid": {"of": "air", "ports": ["A", "B"], "text": "cylinder {n} A B 40 16 300 mm\npush {n}G {n} FROM TO"},
+	"air_pusher": {"name": "Air pusher", "group": "Fluid power", "ports": [], "gadget": "fluid", "el": ENDS, "fluid": {"of": "air", "ports": ["A", "B"], "text": "cylinder {n} A B 40 16 300 mm\npush {n}G {n} {n}_FROM {n}_TO"},
 		"role": "Shoves what comes from behind it on to the front. When there is no room in front it stops with the piece before it."},
-	"air_gate": {"name": "Air gate", "group": "Fluid power", "ports": [], "gadget": "fluid", "el": ENDS, "fluid": {"of": "air", "ports": ["A", "B"], "text": "cylinder {n} A B 32 12 200 mm\ngate {n}G {n} FROM LEFT RIGHT"},
+	"air_gate": {"name": "Air gate", "group": "Fluid power", "ports": [], "gadget": "fluid", "el": ENDS, "fluid": {"of": "air", "ports": ["A", "B"], "text": "cylinder {n} A B 32 12 200 mm\ngate {n}G {n} {n}_FROM {n}_LEFT {n}_RIGHT"},
 		"role": "What comes from behind goes left while its rod is in and right while it is out. In between nothing passes."},
-	"air_gripper": {"name": "Air pick unit", "group": "Fluid power", "ports": [], "gadget": "fluid", "el": ENDS, "fluid": {"of": "air", "ports": ["A", "B", "G"], "text": "cylinder {n} A B 32 12 900 mm\njaws {n}G G {n} FROM TO 4 bar"},
+	"air_gripper": {"name": "Air pick unit", "group": "Fluid power", "ports": [], "gadget": "fluid", "el": ENDS, "fluid": {"of": "air", "ports": ["A", "B", "G"], "text": "cylinder {n} A B 32 12 900 mm\njaws {n}G G {n} {n}_FROM {n}_TO 4 bar"},
 		"role": "Jaws on a sliding arm. Air in G closes them on a piece behind, the arm carries it to the front, and without air they let go, wherever that is."},
 	"air_clamp": {"name": "Air clamp", "group": "Fluid power", "ports": [], "gadget": "fluid", "el": GRIPS, "clamps": true, "fluid": {"of": "air", "ports": ["A", "B"], "text": "cylinder {n} A B 63 20 60 mm\nwall {n} 40 mm"},
 		"role": "Holds light work on the machine in front of it. That machine then works only while the clamp is tight."},
 }
+
+
+## Where a hose ends on a machine, in its own frame: ports sit in a row on its left side.
+static func port(kind: String, n: int) -> Vector3:
+	var info: Dictionary = MACHINES[kind]
+	var row: Array = PORTS.get(kind, [0.42, 0.30])
+	var many: int = maxi((info["fluid"]["ports"] as Array).size() - 1, 1)
+	return Vector3(row[1] * (n - many * 0.5) / many * 1.4 if (info["fluid"]["ports"] as Array).size() > 1 else 0.0, row[0], -0.36)
+
+
+## Height of the row and how far it reaches to each side, where that is not usual.
+const PORTS: Dictionary = {}
+
+const LIGHTS: Dictionary = {}

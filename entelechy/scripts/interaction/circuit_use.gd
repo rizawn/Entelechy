@@ -199,6 +199,15 @@ func ends(cell: Vector2i) -> Array:
 	return out
 
 
+## Cables and hoses that have ends to choose from.
+static func has_ways(item: String) -> bool:
+	return EraThree.CABLES.has(item) or FluidNet.HOSES.has(item)
+
+
+static func ways_on(kind: String, item: String) -> Array:
+	return FluidNet.ways(kind) if FluidNet.HOSES.has(item) else EraThree.ways_of(kind, EraThree.CABLES[item]["cores"])
+
+
 ## The posts a cable in the hand would be tied to: chosen with [T], else the first free ones.
 func way_on(cell: Vector2i, item: String) -> int:
 	if _way_for != [cell, item]:
@@ -208,7 +217,7 @@ func way_on(cell: Vector2i, item: String) -> int:
 
 
 func next_way(cell: Vector2i, item: String) -> void:
-	way = (way_on(cell, item) + 1) % EraThree.ways_of(i.session.buildings[cell]["kind"], EraThree.CABLES[item]["cores"]).size()
+	way = (way_on(cell, item) + 1) % ways_on(i.session.buildings[cell]["kind"], item).size()
 
 
 func forget() -> void:
@@ -217,6 +226,16 @@ func forget() -> void:
 
 func _free(cell: Vector2i, item: String) -> int:
 	var kind: String = i.session.buildings[cell]["kind"]
+	if FluidNet.HOSES.has(item):
+		var taken: Dictionary = {}
+		for c: Vector2i in i.session.buildings:
+			for l: Dictionary in i.session.buildings[c].get("links", []):
+				if FluidNet.HOSES.has(l["item"]) and (c == cell or l["to"] == cell):
+					taken[int(l.get("a" if c == cell else "b", 0))] = true
+		for n in FluidNet.ports(kind).size():
+			if not taken.has(n):
+				return n
+		return 0
 	var el: Dictionary = EraThree.el_of(kind)
 	if el["type"] == "joint" and (el["posts"] as Array).size() <= 3:
 		return 0 # all cables of a pole lie on the same bars
@@ -232,8 +251,8 @@ func _free(cell: Vector2i, item: String) -> int:
 
 
 func way_text(cell: Vector2i, item: String) -> String:
-	var ways: Array = EraThree.ways_of(i.session.buildings[cell]["kind"], EraThree.CABLES[item]["cores"])
-	return " to %s%s" % [ways[way_on(cell, item)][0], "   [T] other posts" if ways.size() > 1 else ""] + (advice(cell, item) if Settings.electrical_help else "")
+	var ways: Array = ways_on(i.session.buildings[cell]["kind"], item)
+	return " to %s%s" % [ways[way_on(cell, item)][0], "   [T] other posts" if ways.size() > 1 else ""] + (advice(cell, item) if Settings.electrical_help and EraThree.CABLES.has(item) else "")
 
 
 ## Whether this cable stands what is written on the rating plate, and which one would.

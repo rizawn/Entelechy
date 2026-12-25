@@ -79,6 +79,15 @@ const RECIPES: Dictionary = {
 	"cnc_lathe": {"in": {"machine_bed": 1, "main_spindle": 1, "feed_axis": 2, "power_chuck": 1, "tool_magazine": 1, "servo_drive": 3, "core_board": 1, "electrical_enclosure": 1}, "out": {"cnc_lathe": 1}, "at": B, "needs": "adjustable_wrench"},
 	"cnc_mill": {"in": {"machine_bed": 1, "main_spindle": 1, "feed_axis": 3, "clamp_arm": 2, "tool_magazine": 1, "servo_drive": 4, "core_board": 1, "electrical_enclosure": 1}, "out": {"cnc_mill": 1}, "at": B, "needs": "adjustable_wrench"},
 	"measuring_station": {"in": {"dense_ceramic": 4, "feed_axis": 2, "measuring_probe": 1, "core_board": 1, "electrical_enclosure": 1}, "out": {"measuring_station": 1}, "at": B, "needs": "adjustable_wrench"},
+	# ---- jobs of machine tools, see JobBook
+	"cnc_piston_rod": {"in": {"steel_stock": 1}, "out": {"piston_rod": 1}, "at": "cnc_lathe", "job": "piston_rod"},
+	"cnc_spindle": {"in": {"steel_stock": 4}, "out": {"spindle": 1}, "at": "cnc_lathe", "job": "spindle"},
+	"cnc_bronze_bushing": {"in": {"bronze_stock": 1}, "out": {"bronze_bushing": 1}, "at": "cnc_lathe", "job": "bronze_bushing"},
+	"cnc_pipe_flange": {"in": {"steel_stock": 2}, "out": {"pipe_flange": 1}, "at": "cnc_mill", "job": "pipe_flange"},
+	"cnc_precision_gear": {"in": {"steel_stock": 1}, "out": {"precision_gear": 1}, "at": "cnc_mill", "job": "precision_gear"},
+	"cnc_machine_plate": {"in": {"steel_stock": 4}, "out": {"machine_plate": 1}, "at": "cnc_mill", "job": "machine_plate"},
+	"cnc_press_die": {"in": {"steel_stock": 5}, "out": {"press_die": 1}, "at": "cnc_mill", "job": "press_die"},
+	"cnc_polymer_casing": {"in": {"print_wire": 7}, "out": {"polymer_casing": 1}, "at": "polymer_printer", "job": "polymer_casing"},
 	# ---- printing
 	"print_wire": {"in": {"rigid_polymer": 1}, "out": {"print_wire": 6}, "at": "polymer_processor", "load": 25.0},
 	"print_head": {"in": {"heating_wire": 1, "bronze_fitting": 1, "stepper_motor": 1, "thermistor": 1}, "out": {"print_head": 1}, "at": LAB, "needs": "precision_screwdriver"},

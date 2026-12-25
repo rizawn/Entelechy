@@ -62,7 +62,7 @@ func prompt(cell: Vector2i, kind: String) -> String:
 	var item: String = ItemDB.item_name(id).to_lower() if id != "" else ""
 	match _means(cell, kind):
 		"link":
-			var post: String = circuit.way_text(cell, id) if EraThree.CABLES.has(id) else ""
+			var post: String = circuit.way_text(cell, id) if CircuitUse.has_ways(id) else ""
 			return "[LMB] Tie the %s here%s" % [item, post] if link_from != null else "[LMB] Start or take off a %s%s" % [item, post]
 		"circuit":
 			return circuit.prompt(cell, b, circuit.means(cell, b, id))
@@ -214,7 +214,7 @@ func configure(cell: Vector2i) -> void:
 
 
 func holds_cable(cell: Vector2i) -> bool:
-	return EraThree.CABLES.has(i.held()) and BuildingDB.INFO[i.session.buildings[cell]["kind"]].has("wire")
+	return CircuitUse.has_ways(i.held()) and BuildingDB.INFO[i.session.buildings[cell]["kind"]].has(BuildingDB.LINKS[i.held()])
 
 
 func _say_drive(b: Dictionary) -> void:
@@ -241,7 +241,7 @@ func _give(items: Dictionary) -> bool:
 # ---------------------------------------------------------------- hoses and cables
 
 func _link(cell: Vector2i, item: String) -> bool:
-	var here: int = circuit.way_on(cell, item) if EraThree.CABLES.has(item) else 0
+	var here: int = circuit.way_on(cell, item) if CircuitUse.has_ways(item) else 0
 	if link_from == null or not i.session.buildings.has(link_from):
 		link_from = cell
 		way_from = here

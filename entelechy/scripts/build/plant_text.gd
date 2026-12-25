@@ -11,6 +11,8 @@ static func diagnose(sim: MechSim, cell: Vector2i) -> String:
 	var seen: Dictionary = p.seen.get(cell, {})
 	if BuildingDB.like(kind) == "steam_inserter":
 		return sim.logistics.arms.diagnose(cell)
+	if BuildingDB.INFO[kind].has("fluid") and not (BuildingDB.is_station(kind) and Processing.problem(sim.session.crusher_entry(cell)) != ""):
+		return p.fluids.say(cell)
 	if BuildingDB.group(kind) == "Logistics":
 		return sim.logistics.diagnose(cell)
 	if BuildingDB.group(kind) in ["Water", "Steam"] and p.misfit(cell) != "":
@@ -158,6 +160,8 @@ static func lines(sim: MechSim, cell: Vector2i, out: Array[String]) -> void:
 		out.append("Holds %d %s" % [b["tray"][id], ItemDB.item_name(id).to_lower()])
 	if info.has("lift"):
 		out.append("Moves %.2f litres a second, %.1f m up (at most %.0f m)" % [float(seen.get("flow", 0.0)), float(seen.get("lift", 0.0)), info["lift"]])
+	if info.has("fluid"):
+		sim.plant.fluids.lines(cell, out)
 	if info.has("wire"):
 		CircuitText.lines(sim.plant.current, cell, out)
 	if kind == "water_meter":

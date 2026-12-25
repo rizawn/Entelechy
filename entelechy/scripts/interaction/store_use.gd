@@ -15,6 +15,10 @@ func _init(interaction: Interaction) -> void:
 func _means(cell: Vector2i, kind: String) -> String:
 	if FleetUnit.LANES.has(kind) and i.held() == VEHICLE:
 		return "put"
+	if i.held() == "hydraulic_oil" and BuildingDB.INFO[kind].has("oil_l"):
+		return "oil"
+	if i.held() == "filter_element" and kind == "oil_filter":
+		return "element"
 	if kind != "storage_rack" or BuildingDB.LINKS.has(i.held()):
 		return ""
 	if i.held() != "":
@@ -28,6 +32,10 @@ func prompt(cell: Vector2i, kind: String) -> String:
 			return "[LMB] Put the vehicle here"
 		"fill":
 			return "[LMB] Put %s on a shelf" % ItemDB.item_name(i.held()).to_lower()
+		"oil":
+			return "[LMB] Pour ten litres in"
+		"element":
+			return "[LMB] Put a new filter element in"
 		"empty":
 			return "[LMB] Take what lies on the lowest shelf"
 	return "[T] another number   (stop %d)" % int(i.session.buildings[cell].get("stop", 0)) if kind == "agv_stop" else "Take something in your hand to put it on a shelf" if kind == "storage_rack" else ""
@@ -54,6 +62,21 @@ func operate(cell: Vector2i, kind: String) -> bool:
 				return true
 			i._toast("%d %s on the shelf" % [went, ItemDB.item_name(i.held()).to_lower()], 0)
 			i.plant._spend(i.held(), went)
+			i.session.dirty = true
+			i.acted.emit("feed", i.build.model_position(cell))
+		"oil":
+			var why: String = i.sim.plant.fluids.pour(cell)
+			if why != "":
+				i._toast("Does not work: %s" % why, 2)
+				return true
+			i.plant._spend("hydraulic_oil", 1)
+			i.session.dirty = true
+			i.acted.emit("feed", i.build.model_position(cell))
+		"element":
+			if not i.sim.plant.fluids.clean(cell):
+				i._toast("The old one is still good", 2)
+				return true
+			i.plant._spend("filter_element", 1)
 			i.session.dirty = true
 			i.acted.emit("feed", i.build.model_position(cell))
 		"empty":

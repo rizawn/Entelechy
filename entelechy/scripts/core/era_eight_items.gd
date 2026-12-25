@@ -45,6 +45,7 @@ const ITEMS: Dictionary = {
 	"feed_axis": {"name": "Feed axis", "group": "part", "desc": "Guide, screw and servo in one piece."},
 	"power_chuck": {"name": "Power chuck", "group": "part", "desc": "Three jaws that a cylinder closes, with a switch that tells whether they did."},
 	"measuring_probe": {"name": "Measuring probe", "group": "part", "desc": "A ruby on a thin stem. Feels a hundredth of a millimetre."},
+	"misfit_part": {"name": "Misfit part", "group": "part", "desc": "Nearly right, and good for nothing. Its machine had a worn tool or was interrupted."},
 	# ---- printing
 	"print_wire": {"name": "Printing wire", "group": "material", "desc": "10 cm3 of polymer drawn to an even wire."},
 	"print_head": {"name": "Print head", "group": "part", "desc": "Melts wire and lays it down four tenths of a millimetre wide."},

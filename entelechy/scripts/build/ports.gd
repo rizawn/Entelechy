@@ -139,6 +139,11 @@ static func link_problem(buildings: Dictionary, a: Vector2i, b: Vector2i, item: 
 			return "the %s has no place for it" % BuildingDB.display_name(buildings[c]["kind"]).to_lower()
 		if (buildings[c].get("links", []) as Array).size() >= links_max(buildings[c]["kind"]):
 			return "too many ends on one machine"
+	if FluidNet.HOSES.has(item):
+		for c: Vector2i in [a, b]:
+			for l: Array in hoses_at(buildings, c):
+				if l[0] != item: # a gauge fits both, but only one at a time
+					return "it already hangs on a line of %s" % ("oil" if item == "air_hose" else "air")
 	var most: int = EraFour.DATA_SPAN if item == "data_cable" else BuildingDB.LINK_MAX
 	if EraThree.CABLES.has(item) and item != "insulated_cable":
 		most = mini(EraThree.CABLES[item]["span"], mini(BuildingDB.INFO[buildings[a]["kind"]].get("span", 8), BuildingDB.INFO[buildings[b]["kind"]].get("span", 8)))
@@ -151,3 +156,13 @@ static func link_problem(buildings: Dictionary, a: Vector2i, b: Vector2i, item: 
 	if link_length(a, b) > most:
 		return "%d m apart, at most %d m" % [link_length(a, b), most]
 	return ""
+
+
+## [item, the machine at its other end] of every hose of oil or air that ends here.
+static func hoses_at(buildings: Dictionary, cell: Vector2i) -> Array:
+	var out: Array = []
+	for c: Vector2i in buildings:
+		for l: Dictionary in buildings[c].get("links", []):
+			if FluidNet.HOSES.has(l["item"]) and (c == cell or l["to"] == cell):
+				out.append([l["item"], l["to"] if c == cell else c])
+	return out

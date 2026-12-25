@@ -40,7 +40,7 @@ static func has_room(e: Dictionary) -> bool:
 
 
 static func can_work(e: Dictionary) -> bool:
-	return not e.get("spent", false) and int(e.get("left", 1)) > 0 and not recipe_of(e).has("lost") and not (e.get("host", {}) as Dictionary).get("halt", false) and has_inputs(e) and has_room(e) and has_water(e)
+	return not e.get("spent", false) and int(e.get("left", 1)) > 0 and not recipe_of(e).has("lost") and not (e.get("host", {}) as Dictionary).get("halt", false) and not (e.get("host", {}) as Dictionary).get("loose", false) and has_inputs(e) and has_room(e) and has_water(e)
 
 
 ## Litres one run takes out of the machine's own tank are there.
@@ -154,6 +154,8 @@ static func set_recipe(session: GameSession, cell: Vector2i, id: String) -> Dict
 
 ## Why a machine with enough power does not work, "" when it could.
 static func problem(e: Dictionary) -> String:
+	if (e.get("host", {}) as Dictionary).get("loose", false):
+		return "NOT CLAMPED: the clamp beside it is open"
 	if (e.get("host", {}) as Dictionary).get("halt", false):
 		return "HELD: a machine interface keeps it still. Its key can set it to work by hand."
 	if recipe_of(e).has("lost"):

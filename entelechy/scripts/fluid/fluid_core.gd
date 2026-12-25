@@ -435,9 +435,7 @@ func _goods(t: Dictionary) -> void:
 						for _i in int(RecipeDB.RECIPES[t["recipe"]]["in"][id]):
 							host.take(from, id)
 					has[t["recipe"]] = 1
-					c[8] = t["at_mm"] / 1000.0
-					c[9] = float(RecipeDB.RECIPES[t["recipe"]]["kn"]) * 1000.0
-					c[10] = t["mm"] / 1000.0
+					_under(t)
 			elif not t.has("made") and c[12] * 1000.0 >= t["at_mm"] + t["mm"] - 0.01:
 				t["made"] = true
 				t["done"] = 1
@@ -516,15 +514,64 @@ func _room_for(recipe: String, place: String) -> bool:
 
 # ---------------------------------------------------------------- saving
 
+const KEEPS: PackedStringArray = ["on", "share", "dirt", "water", "coils", "has", "made", "count", "load"]
+
+
+## What one thing remembers.
+func kept(name: String) -> Dictionary:
+	var one: Dictionary = {}
+	for k: String in KEEPS:
+		if things[name].has(k):
+			one[k] = things[name][k].duplicate() if things[name][k] is Dictionary or things[name][k] is Array else things[name][k]
+	return one
+
+
+## Whether that could be such a thing, for what comes out of a file.
+static func fits(one: Dictionary) -> bool:
+	for k: String in one:
+		var v: Variant = one[k]
+		if not KEEPS.has(k) or k == "has" and (not v is Dictionary or not (v as Dictionary).keys().all(func(id: Variant) -> bool: return ItemDB.is_item(String(id)) or RecipeDB.RECIPES.has(String(id))) or not (v as Dictionary).values().all(func(n: Variant) -> bool: return GameSession._int_in(n, 1, 99) != null)) \
+				or k == "coils" and (not v is Array or (v as Array).size() != 2 or not (v as Array).all(func(n: Variant) -> bool: return GameSession._int_in(n, 0, 1) != null)) or k == "made" and not v is bool \
+				or not k in ["has", "coils", "made"] and not GameSession._number(v, 1.0e9):
+			return false
+	return true
+
+
+## Gives one thing its memory back, whatever its text says now about pressures and sizes.
+func back(name: String, one: Dictionary) -> void:
+	var t: Dictionary = things[name]
+	for k: String in one:
+		if not t.has(k) and k != "made":
+			continue
+		if k == "has":
+			for id: String in one[k]:
+				t["has"][id] = int(one[k][id])
+		elif k == "coils":
+			t[k] = [int(one[k][0]), int(one[k][1])]
+		else:
+			t[k] = one[k]
+	if t.has("coils"):
+		_spool(t)
+	if t["k"] == "press" and not (t["has"] as Dictionary).is_empty():
+		t["recipe"] = t["has"].keys()[0]
+		_under(t)
+
+
+## Lays a piece under the ram.
+func _under(t: Dictionary) -> void:
+	var c: PackedFloat64Array = rows[things[t["rod"]]["row"]]
+	var e: Dictionary = RecipeDB.RECIPES[t["recipe"]]
+	t["mm"] = float(e.get("mm", 5.0))
+	c[8] = t["at_mm"] / 1000.0
+	c[9] = float(e["kn"]) * 1000.0
+	c[10] = t["mm"] / 1000.0
+
+
 ## All that is not said by the text: pressures, rods, coils, goods.
 func state() -> Dictionary:
 	var its: Dictionary = {}
 	for name: String in things:
-		var one: Dictionary = {}
-		for k: String in ["on", "share", "dirt", "water", "coils", "has", "made", "count", "load"]:
-			if things[name].has(k):
-				one[k] = things[name][k].duplicate() if things[name][k] is Dictionary or things[name][k] is Array else things[name][k]
-		its[name] = one
+		its[name] = kept(name)
 	return {"p": Array(p), "x": rows.map(func(r: PackedFloat64Array) -> float: return r[12]), "told": rows.map(func(r: PackedFloat64Array) -> Array: return Array(r.slice(3, 12))), "tank": tank, "lost": lost, "temp": temp, "began": _began, "things": its}
 
 

@@ -160,6 +160,8 @@ static func setting(kind: String, b: Dictionary) -> String:
 		return "%.0f%s" % [Sensors.set_point(kind, b), Sensors.SETS[BuildingDB.INFO[kind]["senses"]][2]]
 	if BuildingDB.INFO.has(kind) and BuildingDB.INFO[kind].has("reads"):
 		return "up to %s" % ElSensors.show(BuildingDB.INFO[kind]["reads"], ElSensors.full(kind, b))
+	if BuildingDB.INFO.has(kind) and BuildingDB.INFO[kind].has("sets"):
+		return ("%s %s" % [BuildingDB.INFO[kind]["sets"][k % (BuildingDB.INFO[kind]["sets"] as Array).size()], BuildingDB.INFO[kind].get("unit", "")]).strip_edges()
 	if el.has("steps"):
 		return "%.0f ohm" % el["steps"][k % (el["steps"] as Array).size()]
 	if el.has("sets"):
@@ -177,4 +179,6 @@ static func settings(kind: String) -> int:
 	if BuildingDB.INFO.has(kind) and BuildingDB.INFO[kind].has("reads"):
 		var ends: int = (ElSensors.SCALES[BuildingDB.INFO[kind]["reads"]][1] as Array).size()
 		return ends if ends > 1 else 0
+	if BuildingDB.INFO.has(kind) and BuildingDB.INFO[kind].has("sets"):
+		return (BuildingDB.INFO[kind]["sets"] as Array).size()
 	return (el.get("steps", el.get("sets", [])) as Array).size() if el.has("steps") or el.has("sets") else 4 if el.has("delay") else 0
