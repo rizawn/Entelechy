@@ -18,10 +18,10 @@ Rows of blades on one shaft.
 
 ## Main uses
 
-- Goes into: [Steam turbine](../power/steam_turbine.md)
+- Goes into: [Steam turbine](../power/steam_turbine.md), [River turbine](../power/hydro_turbine.md), [High-capacity pump](../electrical/high_capacity_pump.md)
 
 ## Related
 
-[Steel sheet](../materials/steel_sheet.md), [Steel rod](../materials/steel_rod.md), [Precision gear](../materials/precision_gear.md), [Steam turbine](../power/steam_turbine.md)
+[Steel sheet](../materials/steel_sheet.md), [Steel rod](../materials/steel_rod.md), [Precision gear](../materials/precision_gear.md), [Steam turbine](../power/steam_turbine.md), [River turbine](../power/hydro_turbine.md), [High-capacity pump](../electrical/high_capacity_pump.md)
 
 [All materials and parts](README.md)

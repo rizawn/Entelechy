@@ -18,10 +18,10 @@ Iron shaped to carry a field.
 
 ## Main uses
 
-- Goes into: [Permanent magnet](../materials/permanent_magnet.md)
+- Goes into: [Permanent magnet](../materials/permanent_magnet.md), [Electromagnet](../materials/electromagnet.md)
 
 ## Related
 
-[Refined iron](../materials/refined_iron.md), [Iron plate](../materials/iron_plate.md), [Permanent magnet](../materials/permanent_magnet.md)
+[Refined iron](../materials/refined_iron.md), [Iron plate](../materials/iron_plate.md), [Permanent magnet](../materials/permanent_magnet.md), [Electromagnet](../materials/electromagnet.md)
 
 [All materials and parts](README.md)

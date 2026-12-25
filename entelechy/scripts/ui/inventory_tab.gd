@@ -60,7 +60,7 @@ func clear_grid() -> void:
 
 
 func width() -> int:
-	return 3 if panel.at_bench else 2
+	return 2 if panel.benches.is_empty() else 3
 
 
 func refresh() -> String:
@@ -115,19 +115,20 @@ func grid_hit(cell: int, right: bool) -> void:
 
 ## Lays a recipe out, from the recipe book.
 func lay_out(recipe: String) -> void:
-	if RecipeDB.RECIPES[recipe]["at"] == RecipeDB.BENCH and not panel.at_bench:
+	var at: String = RecipeDB.RECIPES[recipe]["at"]
+	if RecipeDB.BENCHES.has(at) and not panel.benches.has(at):
 		return
 	grid = Crafting.layout(recipe, width())
 	choice = maxi(matches().find(recipe), 0)
 
 
 func matches() -> Array:
-	return Crafting.match_grid(grid, width(), panel.at_bench)
+	return Crafting.match_grid(grid, width(), panel.benches)
 
 
 func _draw_craft() -> void:
 	InventoryPanel.clear(_craft)
-	_craft.add_child(UiKit.label("Workbench" if panel.at_bench else "Craft by hand", 15, UiKit.ACCENT))
+	_craft.add_child(UiKit.label("Craft by hand" if panel.benches.is_empty() else " and ".join(panel.benches.map(func(k: String) -> String: return BuildingDB.display_name(k))), 15, UiKit.ACCENT))
 	var g: GridContainer = GridContainer.new()
 	g.columns = width()
 	g.add_theme_constant_override("h_separation", 4)

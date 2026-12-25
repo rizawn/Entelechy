@@ -3,7 +3,7 @@ extends RefCounted
 ## One file per world with integrity checking. All worlds lie in one folder; the single save of
 ## the versions before v0.3.5 ("world.json") is simply one of them.
 ##
-## File layout (JSON): {"format": "entelechy-save", "version": 5, "checksum": sha256(payload),
+## File layout (JSON): {"format": "entelechy-save", "version": 8, "checksum": sha256(payload),
 ##                      "payload": "<JSON text of GameSession.to_payload()>"}
 ## The payload is stored as a string so the checksum covers the exact bytes written
 ## (re-serialising parsed numbers would change "5" into "5.0").
@@ -16,8 +16,10 @@ const FORMAT: String = "entelechy-save"
 ## Version 2 added workshop parts, item logistics, spin, quests and the hotbar. Version 1 files
 ## still load; the first save over one keeps the original next to it (keep_original). Version 4 (v0.3.6)
 ## added water, steam, current, benches, blueprints and deposits. Version 5 (v0.4.0) added reshaped
-## ground, concrete sites and the second layer of deposits.
-const VERSION: int = 5
+## ground, concrete sites and the second layer of deposits. Version 6 (v0.5.0) added boards, posts and trains.
+## Version 7 (v0.6.0) added electronics: circuits, processors, designs, data cables and histories.
+## Version 8 (v0.7.0) added drawings with revisions, racks, orders, and devices that read and hold machines.
+const VERSION: int = 8
 const OLDEST_VERSION: int = 1
 const DEFAULT_PATH: String = "user://saves/world.json"
 const MAX_BYTES: int = 32 * 1024 * 1024
@@ -34,6 +36,12 @@ static func has_any_file(path: String = DEFAULT_PATH) -> bool:
 
 ## Returns {ok: bool, error: String}.
 static func save_game(session: GameSession, path: String = DEFAULT_PATH) -> Dictionary:
+	var r: Dictionary = _save(session, path)
+	Designs.hold(session)
+	return r
+
+
+static func _save(session: GameSession, path: String) -> Dictionary:
 	var payload_text: String = JSON.stringify(session.to_payload(), "", true, true)
 	var envelope: Dictionary = {
 		"format": FORMAT,

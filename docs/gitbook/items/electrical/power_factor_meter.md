@@ -1,0 +1,56 @@
+# Power factor meter
+
+Share of the current that does work. Motors pull it down, capacitors bring it back.
+
+| | |
+|---|---|
+| Identifier | `power_factor_meter` |
+| Era | Era III, Electrical Revolution |
+| Category | Meters |
+| Required research | Stage 23, Alternating current |
+| Workstation | Workbench |
+| Stack in a bag slot | 200 |
+| Status | Available in current release |
+
+## Acquisition
+
+- Workbench: 2 [Meter movement](../materials/meter_movement.md), 1 [Choke](../electrical/inductor.md), 1 [Switch box](../materials/electrical_enclosure.md) → 1 [Power factor meter](../electrical/power_factor_meter.md) (needs a [Screwdriver](../tools/screwdriver.md) in the bag)
+
+## Machine
+
+| | |
+|---|---|
+| Dimensions | 1 by 1 cells (one cell is a metre) |
+| Foundation | none needed on level ground |
+| Input ports | cable terminal |
+| Output ports | as input, both ways |
+| Energy | current, see below |
+| Buffer | none |
+| Replaced in place by | none |
+| Automation | part of a line |
+
+### Electrical
+
+| | |
+|---|---|
+| Posts | L1, N1, L2, N2 |
+| Current | direct and alternating |
+
+### What its panel says, and what to do
+
+- NO CURRENT: no source reaches it, or the source stands still
+- LIVE
+- OVERLOAD: the voltage drops for everyone. Take a load off or add a source
+- LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it
+- WRONG CURRENT: it needs direct or alternating current
+- BURNT OUT: mend it with a click
+
+## Main uses
+
+- Placed in the world.
+
+## Related
+
+[Meter movement](../materials/meter_movement.md), [Choke](../electrical/inductor.md), [Switch box](../materials/electrical_enclosure.md)
+
+[All electrical](README.md)

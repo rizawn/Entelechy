@@ -19,10 +19,10 @@ Drilled ring that joins heavy pipe.
 
 ## Main uses
 
-- Goes into: [Steam main](../thermal/steam_main.md), [Steam accumulator](../thermal/steam_accumulator.md), [Condenser](../thermal/condenser.md), [Heat exchanger](../thermal/heat_exchanger.md), [Industrial tank](../fluids/industrial_tank.md)
+- Goes into: [Steam main](../thermal/steam_main.md), [Steam accumulator](../thermal/steam_accumulator.md), [Condenser](../thermal/condenser.md), [Heat exchanger](../thermal/heat_exchanger.md), [Industrial tank](../fluids/industrial_tank.md), [Industrial electric pump](../electrical/electric_industrial_pump.md), [High-capacity pump](../electrical/high_capacity_pump.md)
 
 ## Related
 
-[Steel plate](../materials/steel_plate.md), [Steam main](../thermal/steam_main.md), [Steam accumulator](../thermal/steam_accumulator.md), [Condenser](../thermal/condenser.md), [Heat exchanger](../thermal/heat_exchanger.md), [Industrial tank](../fluids/industrial_tank.md)
+[Steel plate](../materials/steel_plate.md), [Steam main](../thermal/steam_main.md), [Steam accumulator](../thermal/steam_accumulator.md), [Condenser](../thermal/condenser.md), [Heat exchanger](../thermal/heat_exchanger.md), [Industrial tank](../fluids/industrial_tank.md), [Industrial electric pump](../electrical/electric_industrial_pump.md), [High-capacity pump](../electrical/high_capacity_pump.md)
 
 [All materials and parts](README.md)

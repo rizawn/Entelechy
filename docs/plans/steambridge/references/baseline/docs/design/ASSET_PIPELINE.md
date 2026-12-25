@@ -1,0 +1,1 @@
+﻿# Use original Forma geometry with provenance or documented commercial permissions. Export GLB in metres, Y up. Validate moving pivots, material values, dimensions and physical contacts in Godot. Record origins and terms in the asset manifest. Track GLB with LFS. Keep the validation rotor out of release.

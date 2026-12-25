@@ -35,6 +35,8 @@ Fires clay and sand into bricks, insulators and crucibles. Needs fuel.
 - 2 [Clay](../resources/clay.md), 1 [Sand](../resources/sand.md) → 2 [Refractory brick](../materials/refractory_brick.md) (50 kJ of fire, 2.9 runs a minute in a hot fire)
 - 1 [Clay](../resources/clay.md), 1 [Sand](../resources/sand.md) → 2 [Ceramic insulator](../materials/ceramic_insulator.md) (40 kJ of fire, 3.6 runs a minute in a hot fire)
 - 2 [Clay](../resources/clay.md), 1 [Sand](../resources/sand.md) → 1 [Crucible](../tools/crucible.md) (60 kJ of fire, 2.4 runs a minute in a hot fire)
+- 2 [Fireclay](../resources/fireclay.md), 1 [Silica sand](../resources/silica_sand.md) → 2 [Porcelain insulator](../materials/porcelain.md) (60 kJ of fire, 2.4 runs a minute in a hot fire)
+- 2 [Crushed iron ore](../materials/crushed_iron_ore.md), 1 [Clay](../resources/clay.md) → 4 [Ferrite core](../materials/ferrite_core.md) (50 kJ of fire, 2.9 runs a minute in a hot fire)
 
 ### What its panel says, and what to do
 

@@ -222,3 +222,241 @@ One roof over everything: light, dry, and room to grow.
 
 Opens: Steel grating, Steel beam, Steel column, Steel brace, Steel stairs, Steel ramp, Steel railing, Corrugated wall, Factory window, Factory roof, Glass roof, Steel door, Steel gate
 
+## Stage 22: Direct current (Era III, Electrical Revolution)
+
+Volts push, ohms hold back, amperes are what comes of it. Learn it on a bench before it runs a hall.
+
+- Goal: Build an electrical workstation
+- Goal: Light a lamp on its board from a hand generator or cell
+- Goal: Take 300 W from motors on a 120 V line
+
+Opens: Combination pliers, Screwdriver, Soldering iron, Test meter, Lead ingot, Lead plate, Insulating varnish, Magnet wire, Electrical sheet, Insulating paper, Copper bar, Heating wire, Sealed electrolyte, Laminated core, Contact set, Spring, Electromagnet, Wound stator, Meter movement, Lamp bulb, Switch box, Control wire, Electrical workstation, Direct current generator, Direct current motor, Heavy direct current motor, Terminal strip, Sealed cell, Hand generator, Bench motor, Resistor 10 ohm, Resistor 100 ohm, Rheostat, Indicator lamp 24 V, Toggle switch, Cartridge fuse 5 A, Panel breaker 10 A, Panel voltmeter, Panel ammeter, Two-pole switch, Fuse box, Two-pole breaker, Voltmeter, Ammeter, Wattmeter, Energy meter
+
+## Stage 23: Alternating current (Era III, Electrical Revolution)
+
+Turn the current round a hundred times a second, and a motor needs no brushes any more.
+
+- Goal: Keep an alternator between 47 and 53 Hz with 300 W on it
+- Goal: Take 500 W from induction motors
+- Goal: Run a three-phase motor on all three wires
+
+Opens: Slip rings, Cage rotor, Three-phase stator, Transformer winding, Crimping tool, Three-core cable, Feeder cable, Single-phase alternator, Three-phase alternator, Induction motor, Three-phase motor, Great three-phase motor, Choke, Paper capacitor, Indicator lamp 230 V, Bench transformer, Factory lamp, Ventilation fan, Frequency meter, Power factor meter, Waveform analyzer, Capacitor bank, Three-pole isolator, Three-pole breaker, Porcelain insulator
+
+## Stage 24: Distribution (Era III, Electrical Revolution)
+
+Eight times the volts, an eighth of the amperes, a sixty-fourth of the loss.
+
+- Goal: Send 300 W through a transformer
+- Goal: Bring 1000 W out of a 3300 V line
+- Goal: Set a breaker or fuse again that has opened
+
+Opens: Insulating oil, Overhead line, Armoured cable, Line pole, Transmission tower, Cable pit, Busbar, Earth rod, Control transformer, Lighting transformer, Step-up transformer, Step-down transformer, Pole transformer, Main breaker, Street lamp, Floodlight
+
+## Stage 25: Electromechanical control (Era III, Electrical Revolution)
+
+A small current moves a contact, the contact moves a big one. Now a machine can start another.
+
+- Goal: Wire four components in a control cabinet
+- Goal: Let relays and contactors switch 10 times
+- Goal: Let a float switch start and stop an electric pump by itself
+
+Opens: Solenoid, Buzzer, Selector, Push button, closing, Push button, opening, Relay, Industrial relay, Relay for 230 V, Latching relay, Time relay, Small contactor, Contactor, Contactor for 24 V, Motor overload relay, Emergency stop, Control cabinet, Push buttons, Selector switch, Float switch, Pressure switch, Temperature switch, Speed switch, Limit switch, Solenoid valve, Magnetic steam valve, Signal lamp, Alarm bell, Electric pump
+
+## Stage 26: Electrified industry (Era III, Electrical Revolution)
+
+No line shaft, no steam pipe: each machine gets a cable and stands where the work wants it.
+
+- Goal: Let machines with their own motor work 60 runs
+- Goal: Let an electric assembler make 10 parts
+- Goal: Make 20 runs in an electric furnace
+
+Opens: Motor kit, 230 V, Motor kit, 400 V, Electric crusher, Electric ball mill, Electric rolling mill, Electric lathe, Electric milling machine, Electric drill press, Electric press, Electric saw, Electric wire drawing machine, Electric coil winder, Electric assembler, Electric concrete mixer, Electric pipe former, Electric fastener machine, Electric mining drill, Electric ore washer, Electric conveyor, Electric inserter, Industrial electric pump, High-capacity pump, Forced cooler, Resistance furnace, Electric melting furnace
+
+## Stage 27: Stored energy (Era III, Electrical Revolution)
+
+A boiler needs minutes, a lamp cannot wait. Something has to stand between them.
+
+- Goal: Keep 1000 kJ in batteries
+- Goal: Let a transfer switch go over to its second source
+- Goal: Let a load shedder drop its line and take it back
+
+Opens: Battery bank, Battery rack, Battery charger, Rotary converter, Transfer switch, Load shedder
+
+## Stage 28: Power for a country (Era III, Electrical Revolution)
+
+One station, one line, and trains that bring what it feeds.
+
+- Goal: Take 1000 W from river turbines
+- Goal: Deliver 6000 W at once
+- Goal: Let an electric train deliver 100 pieces
+
+Opens: River turbine, Turbo alternator, Rail, Rail curve, Rail switch, right, Buffer stop, Railway platform, Rail signal, Railway mast, Rail switch, left, Rail feeder, Traction substation, Contact wire, Railway feeder cable, Railway insulator, Wheelset, Coupler, Traction motor, Current collector, Drum controller, Ore wagon, Electric locomotive
+
+## Stage 29: Semiconductors (Era IV, Electronic and Digital Age)
+
+Sand holds a crystal that conducts only when it is told to.
+
+- Goal: Wash and grind 12 quartz powder
+- Goal: Melt 6 industrial silicon
+- Goal: Saw 8 wafers from a silicon crystal
+- Goal: Make 4 rectifier diodes
+- Goal: Make 4 NPN transistors
+
+Opens: Washed quartz, Quartz powder, Quartz crucible, Industrial silicon, Refined silicon, Electronic silicon, Silicon crystal, Raw wafer, Polished wafer, Donor material, Acceptor material, Junction wafer, Transistor wafer, Junction die, Transistor die, Clear glass, Moulding resin, Bonding wire, Lead frame, Component leads, Cooling plate, Silicon furnace, Crystal grower, Wafer saw, Wafer polisher, Process chamber, Die saw, Packaging press, Signal diode, Rectifier diode, Power diode, Zener diode, Light-emitting diode, Photodiode, NPN transistor, PNP transistor, Power transistor, N-channel MOSFET, P-channel MOSFET, Power MOSFET
+
+## Stage 30: Analog electronics (Era IV, Electronic and Digital Age)
+
+A signal is a voltage that means something. Learn to hold it, to make it bigger and to turn it into a number.
+
+- Goal: Build an electronics workbench
+- Goal: Light a light-emitting diode on a breadboard
+- Goal: Make steady direct current out of the transformer of the bench
+- Goal: Make the signal of the generator three times as big
+- Goal: Turn a voltage that changes into a number with a converter chip
+
+Opens: Electronics workbench, Tweezers, Flush cutter, Precision screwdriver, Small breadboard, Breadboard, Jumper wire, Laboratory supply, Digital multimeter, Oscilloscope, Function generator, Ferrite core, Resistor paste, Ceramic plate, Tin foil, Sensor cable, Electronics assembler, Carbon resistor, Precision resistor, Power resistor, Variable resistor, Potentiometer 10 kilohm, Thermistor, Photoresistor, Ceramic capacitor, Film capacitor, Electrolytic capacitor, Reservoir capacitor, Signal inductor, Power inductor, Board transformer, Voltage regulator, Operational amplifier, Signal relay 12 V, Converter chip, analog to digital, Converter chip, digital to analog, Timer chip, Crystal clock, Adjustable clock, Temperature sensor, Light sensor, Level sensor, Pressure sensor, Speed sensor, Position sensor, Proximity sensor, Current sensor, Voltage sensor, Flow sensor
+
+## Stage 31: The laboratory (Era IV, Electronic and Digital Age)
+
+A prototype is allowed to be wrong. That is what it is for.
+
+- Goal: Let a switch work a lamp through a transistor
+- Goal: Build a circuit that swings by itself
+- Goal: Find what the bench complains about and mend it
+- Goal: Keep a circuit in your library
+
+Opens: Large breadboard, Laboratory breadboard, Frequency counter, Component tester, Logic probe, Inspection lens, Desoldering pump, Solder wire, Flux, Fine soldering iron, Switch row, Lamp row
+
+## Stage 32: Digital logic (Era IV, Electronic and Digital Age)
+
+High or low, nothing between. From there on it is only counting.
+
+- Goal: Build a NOT from transistors
+- Goal: Build a half adder
+- Goal: Build a full adder
+- Goal: Add two numbers of four bits
+- Goal: Keep four bits in a register
+- Goal: Count to nine and show it
+- Goal: Make a chip of your own out of a circuit that works
+
+Opens: Inverter chip, Schmitt inverter chip, AND chip, OR chip, NAND chip, NOR chip, XOR chip, XNOR chip, Three-state buffer chip, Selector chip, Decoder chip, Encoder chip, Display decoder chip, Adder chip, Comparator chip, Latch chip, D flip-flop chip, JK flip-flop chip, Register chip, 4 bits, Register chip, 8 bits, Counter chip, Decade counter chip, Shift register chip, Clock distributor chip, Bus chip, Pulse button, Seven-segment display, Two-figure display, Character display, Logic analyzer
+
+## Stage 33: Boards and chips (Era IV, Electronic and Digital Age)
+
+What works once on the bench can be made a thousand times without a wire.
+
+- Goal: Press 4 copper-clad boards
+- Goal: Release a circuit board of your own for making
+- Goal: Make a board after your design
+- Goal: Let a board work in a housing
+- Goal: Pack 4 logic chips by machine
+
+Opens: Glass fibre, Fibreglass board, Copper foil, Copper-clad board, Track ink, Green coat, Solder paste, Hand drill, Laminator, Board printer, Board drill, Board finisher, Component placer, Soldering oven, Board tester, Electronics housing, Photo lacquer, Circuit mask, Oxidised wafer, Patterned wafer, logic, Logic wafer, Logic die, Mounted logic die, Chip package, Wafer furnace, Pattern projector, Die bonder, Wafer tester, Arithmetic chip, Memory chip, 16 by 4, Driver, four ways, Motor bridge, Relay module
+
+## Stage 34: The computer (Era IV, Electronic and Digital Age)
+
+A machine that does whatever is written down, one step after the other.
+
+- Goal: Build an arithmetic unit that adds and subtracts
+- Goal: Write a number into a memory chip and read it again
+- Goal: Make a processor
+- Goal: Fit a computer with processor and memories and switch it on
+- Goal: Let a program write 10 signs on its screen
+
+Opens: Ceramic chip package, Chip socket, Patterned wafer, memory, Memory wafer, Memory die, Mounted memory die, Patterned wafer, processor, Processor wafer, Processor die, Mounted processor die, Data memory chip, Program memory chip, Processor E8, Motherboard, Computer supply, Computer case, Keyboard, Picture tube, Computer
+
+## Stage 35: Control everywhere (Era IV, Electronic and Digital Age)
+
+A thinking part costs less than a relay now. Put one into every machine.
+
+- Goal: Let a controller read a sensor
+- Goal: Let controllers switch contacts 10 times
+- Goal: Let a controller start and stop a pump by the level of a tank
+- Goal: Send 20 bytes over data cables
+- Goal: Show 3 measurements at a monitoring station
+
+Opens: Microcontroller, Serial interface, Data cable, Data hub, Sensor controller, Pump controller, Industrial controller, Motor drive, Monitoring station
+
+## Stage 36: Materials engineering (Era V, Advanced Materials and Circuit Design)
+
+A circuit is only as good as what holds it, insulates it and carries its heat away.
+
+- Goal: Make 12 polymer pellets
+- Goal: Weave 6 glass cloth
+- Goal: Roll 12 fine copper foil
+- Goal: Alloy 6 solder without lead
+- Goal: Press 4 clad boards of a new kind
+
+Opens: Polymer processor, Resin reactor, Curing chamber, Fibre loom, Foil mill, Composite press, Solder works, Polymer feedstock, Polymer pellets, Flexible polymer, Rigid polymer, Insulating polymer, Heat-proof polymer, Polymer sheet, Polymer casing, Refined rubber, Electrical rubber, Reinforced insulation, Cable jacket, Heat-proof cable jacket, Insulating sleeve, Sealing gasket, Resin feedstock, Industrial resin, Cured resin, Encapsulating resin, Board resin, Protective coating, Cleaning fluid, Glass cloth, Resin paper board, Reinforced board, Heat-proof board, Metal core board, Copper-clad paper board, Copper-clad reinforced board, Copper-clad heat-proof board, Copper-clad metal core board, Fine copper foil, Refined tin, Solder alloy, Ceramic powder, Dense ceramic, Insulating film, Thermal pad, Heat sink blank, Heat sink
+
+## Stage 37: Logic from one gate (Era V, Advanced Materials and Circuit Design)
+
+One gate is enough. Everything that can be decided from yes and no can be built of NAND.
+
+- Goal: Build a design desk
+- Goal: Prove a NAND made of transistors
+- Goal: Prove a NOT
+- Goal: Prove an AND
+- Goal: Prove an OR
+- Goal: Prove an XOR
+
+Opens: Design desk, Low-drop diode, Surge diode, Board fuse, Cooled power transistor, Cooled power MOSFET, Cooled voltage regulator
+
+## Stage 38: Circuit design (Era V, Advanced Materials and Circuit Design)
+
+Draw it once, prove it once, use it a hundred times.
+
+- Goal: Begin a drawing of your own
+- Goal: Close 3 revisions that passed their tests
+- Goal: Use a proved drawing as a module in another and prove that one too
+- Goal: Prove a half adder
+
+Opens: Connector pins, Edge connector, Sealed casing
+
+## Stage 39: Board engineering (Era V, Advanced Materials and Circuit Design)
+
+From a drawing to a shelf full of boards that are all alike.
+
+- Goal: Make a board from one of your revisions
+- Goal: Let the industrial electronics assembler finish an order of 5 boards or more
+- Goal: Make 10 boards from drawings
+- Goal: Let a board from a drawing work in a housing
+
+Opens: Component feeder, Industrial electronics assembler, Electronics enclosure, Bus cable, Signal terminal
+
+## Stage 40: Logic systems (Era V, Advanced Materials and Circuit Design)
+
+A circuit that remembers can count, wait and take turns.
+
+- Goal: Prove a comparator of four bits
+- Goal: Prove a latch
+- Goal: Prove a register
+- Goal: Prove a counter
+- Goal: Prove a clock divider
+- Goal: Prove an input conditioner
+
+Opens: Operator panel, Panel key, Coloured lens, Signal tower
+
+## Stage 41: Industrial control (Era V, Advanced Materials and Circuit Design)
+
+Now it leaves the desk and gets a pump, a boiler and a belt to look after.
+
+- Goal: Prove a relay driver
+- Goal: Let a board of gates or amplifiers start and stop a pump by the level of a tank
+- Goal: Let a board start and stop a machine through its interface 4 times
+- Goal: Let a board drive a motor through a motor drive
+- Goal: Let two boards work at once in one plant
+
+Opens: Machine interface, Item reader, Control rack, Backplane
+
+## Stage 42: Industrial intelligence (Era V, Advanced Materials and Circuit Design)
+
+Boards that build boards. The works look after themselves, and you look after the works.
+
+- Goal: Make 20 boards in the industrial electronics assembler
+- Goal: Let a board stop a machine after a batch
+- Goal: Send 30 pieces through route gates told by a board
+- Goal: Keep 5 boards from drawings at work at once
+
+Opens: Route gate
+

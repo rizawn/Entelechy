@@ -2,14 +2,16 @@ class_name Blueprints
 extends RefCounted
 ## Plans of factories: what stands where and how it is set, never what it holds.
 ## A plan: {name, w, d, pieces: [{kind, x, z, level, rot, ...settings}]}, x and z from its corner.
-## Settings of a piece: the plain ones in KEEP, recipe, and belt / links as indices of other pieces.
+## Settings of a piece: the plain ones in KEEP, recipe, and belt / links as indices of other pieces. "holds" names the
+## design of a finished circuit board, "rack" those in a rack with the lines they are led to; they are put in when the
+## world has such a design and the bag has a board of it.
 
 const FILE: String = "user://blueprints.json"
 const SIDE_MAX: int = 24
 const PIECES_MAX: int = 200
 const PLANS_MAX: int = 60
 const FILE_MAX: int = 4_000_000
-const KEEP: PackedStringArray = ["on", "gear", "limit", "turn", "filter", "drop", "reach", "gears"]
+const KEEP: PackedStringArray = ["on", "gear", "limit", "turn", "filter", "drop", "reach", "gears", "set", "board", "bread", "text", "tag", "watch", "mode", "picks", "springs", "zone"]
 
 
 ## The plan of everything that stands completely between two corners, or {why}.
@@ -34,7 +36,11 @@ static func capture(s: GameSession, a: Vector2i, b: Vector2i, name_: String) -> 
 		var p: Dictionary = {"kind": m["kind"], "x": g.x - lo.x, "z": g.y - lo.y, "level": BuildingDB.storey_of(cell), "rot": int(m["rot"])}
 		for prop: String in KEEP:
 			if m.has(prop):
-				p[prop] = m[prop].duplicate() if m[prop] is Array else m[prop]
+				p[prop] = Board.copy(m[prop], true) if prop == "board" else ElWork.plan(m[prop]) if prop == "bread" else m[prop].duplicate(true) if m[prop] is Array or m[prop] is Dictionary else m[prop]
+		if m.has("made"):
+			p["holds"] = Designs.title(m["made"])
+		if m.has("rack"):
+			p["rack"] = (m["rack"] as Array).map(func(x: Variant) -> Array: return [] if x == null else [Designs.title(x["made"]), x["to"].duplicate()])
 		if s.crushers.has(cell) and not BuildingDB.digs(m["kind"]):
 			p["recipe"] = s.crushers[cell]["recipe"]
 		at[cell] = pieces.size()
@@ -49,7 +55,7 @@ static func capture(s: GameSession, a: Vector2i, b: Vector2i, name_: String) -> 
 			pieces[at[cell]]["belt"] = at[m["link"]]
 		var links: Array = (m.get("links", []) as Array).filter(func(l: Dictionary) -> bool: return at.has(l["to"]))
 		if not links.is_empty():
-			pieces[at[cell]]["links"] = links.map(func(l: Dictionary) -> Array: return [at[l["to"]], l["item"]])
+			pieces[at[cell]]["links"] = links.map(func(l: Dictionary) -> Array: return [at[l["to"]], l["item"], int(l.get("a", 0)), int(l.get("b", 0))])
 	return {"name": name_, "w": size.x, "d": size.y, "pieces": pieces}
 
 
@@ -78,6 +84,8 @@ static func cost(plan: Dictionary) -> Dictionary:
 		out[p["kind"]] = int(out.get(p["kind"], 0)) + 1
 		for g: String in p.get("gears", []):
 			out[g] = int(out.get(g, 0)) + 1
+		Board.contents(p, out)
+		ElWork.contents(p, out)
 		for l: Array in p.get("links", []):
 			out[l[1]] = int(out.get(l[1], 0)) + Ports.link_length(cell_of(p, Vector2i.ZERO), cell_of(plan["pieces"][l[0]], Vector2i.ZERO))
 	return out
@@ -191,18 +199,39 @@ static func _set_up(build: BuildManager, pieces: Array, p: Dictionary, at: Vecto
 	var cell: Vector2i = cell_of(p, at)
 	for prop: String in KEEP:
 		if p.has(prop):
-			build.configure(cell, prop, p[prop].duplicate() if p[prop] is Array else p[prop])
+			build.configure(cell, prop, p[prop].duplicate(true) if p[prop] is Array or p[prop] is Dictionary else p[prop])
 	for g: String in p.get("gears", []):
 		_pay(s, g, 1)
+	var board: Dictionary = {}
+	Board.contents(p, board)
+	ElWork.contents(p, board)
+	for id: String in board:
+		_pay(s, id, board[id])
+	if p.has("holds"):
+		if _named(s, p["holds"], func(item: String) -> String: return ElWork.lay_board(s, s.buildings[cell], item)):
+			build.configure(cell, "lab", null)
+	var rack: Array = p.get("rack", [])
+	for i in rack.size():
+		if not (rack[i] as Array).is_empty() and _named(s, rack[i][0], func(item: String) -> String: return ElRack.put(s, s.buildings[cell], i, item)):
+			s.buildings[cell]["rack"][i]["to"] = (rack[i][1] as Array).duplicate()
+			build.configure(cell, "lab", null)
 	if p.has("belt"):
 		build.configure(cell, "link", cell_of(pieces[p["belt"]], at))
 	if p.has("links"):
 		build.configure(cell, "links", (p["links"] as Array).map(func(l: Array) -> Dictionary:
 			var to: Vector2i = cell_of(pieces[l[0]], at)
 			_pay(s, l[1], Ports.link_length(cell, to))
-			return {"to": to, "item": l[1], "n": Ports.link_length(cell, to), "fill": 0.0}))
+			return PlantUse._new_link(to, l[1], Ports.link_length(cell, to), l[2], l[3])))
 	if p.has("recipe") and Quests.unlocked_recipe(s, p["recipe"]):
 		Processing.set_recipe(s, cell, p["recipe"])
+
+
+## Lays a finished board of this name with `lay` (item -> "" or why not). Two designs may have one name.
+static func _named(s: GameSession, name_: String, lay: Callable) -> bool:
+	for id: String in s.designs:
+		if s.designs[id]["name"] == name_ and s.designs[id].get("ok", false) and (s.is_creative() or s.inventory.count("board_" + id) > 0) and lay.call("board_" + id) == "":
+			return true
+	return false
 
 
 static func _pay(s: GameSession, item: String, n: int) -> void:
@@ -274,6 +303,19 @@ static func _read_settings(e: Dictionary, p: Dictionary, count: int) -> bool:
 	if BuildingIo.read(plain, probe) != "":
 		return false
 	p.merge(probe)
+	if e.get("holds") is String and p["kind"] == "electronics_housing":
+		p["holds"] = Designs.clean(e["holds"])
+	if e.has("rack"):
+		if not BuildingDB.INFO[p["kind"]].has("rack") or not e["rack"] is Array or (e["rack"] as Array).size() != EraFive.RACK:
+			return false
+		p["rack"] = []
+		for x: Variant in e["rack"]:
+			if not x is Array or not (x as Array).is_empty() and ((x as Array).size() != 2 or not x[0] is String or not x[1] is Array or (x[1] as Array).size() != ElRack.LINES):
+				return false
+			var to: Array = [] if (x as Array).is_empty() else (x[1] as Array).map(func(l: Variant) -> Variant: return GameSession._int_in(l, 0, ElRack.LINES))
+			if to.has(null):
+				return false
+			(p["rack"] as Array).append([] if to.is_empty() else [Designs.clean(x[0]), to])
 	if e.has("recipe"):
 		if typeof(e["recipe"]) != TYPE_STRING or not BuildingDB.is_station(p["kind"]) or not RecipeDB.at(p["kind"]).has(e["recipe"]):
 			return false
@@ -283,13 +325,16 @@ static func _read_settings(e: Dictionary, p: Dictionary, count: int) -> bool:
 		if p["belt"] == null or BuildingDB.like(p["kind"]) != "pulley":
 			return false
 	if e.has("links"):
-		if typeof(e["links"]) != TYPE_ARRAY or (e["links"] as Array).size() > 8:
+		if typeof(e["links"]) != TYPE_ARRAY or (e["links"] as Array).size() > Ports.links_max(p["kind"]):
 			return false
 		p["links"] = []
 		for l: Variant in e["links"]:
-			if typeof(l) != TYPE_ARRAY or (l as Array).size() != 2 or GameSession._int_in(l[0], 0, count - 1) == null or typeof(l[1]) != TYPE_STRING or not BuildingDB.LINKS.has(l[1]):
+			if typeof(l) != TYPE_ARRAY or not (l as Array).size() in [2, 4] or GameSession._int_in(l[0], 0, count - 1) == null or typeof(l[1]) != TYPE_STRING or not BuildingDB.LINKS.has(l[1]):
 				return false
-			(p["links"] as Array).append([int(l[0]), String(l[1])])
+			var ways: Array = [GameSession._int_in(l[2], 0, 63), GameSession._int_in(l[3], 0, 63)] if (l as Array).size() == 4 else [0, 0] # plans of 0.4.0 know no posts
+			if ways.has(null):
+				return false
+			(p["links"] as Array).append([int(l[0]), String(l[1])] + ways)
 	return true
 
 

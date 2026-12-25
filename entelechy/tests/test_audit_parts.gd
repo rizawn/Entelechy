@@ -147,12 +147,33 @@ func test_belts_carry_around_every_corner() -> void:
 
 
 ## Every machine that takes and gives pieces: belt at the front, belt at the back, four directions.
-func test_belts_dock_and_let_go_at_every_machine() -> void:
+## Four parts that can run at the same time.
+func test_belts_dock_and_let_go_at_every_machine_1() -> void:
+	_docked(0)
+
+
+func test_belts_dock_and_let_go_at_every_machine_2() -> void:
+	_docked(1)
+
+
+func test_belts_dock_and_let_go_at_every_machine_3() -> void:
+	_docked(2)
+
+
+func test_belts_dock_and_let_go_at_every_machine_4() -> void:
+	_docked(3)
+
+
+func _docked(quarter: int) -> void:
+	var nth: int = 0
 	for kind: String in BuildingDB.kinds():
 		if not BuildingDB.is_station(kind) or BuildingDB.digs(kind):
 			continue
 		var ways: Array = RecipeDB.at(kind)
 		if ways.is_empty():
+			continue
+		nth += 1
+		if nth % 4 != quarter:
 			continue
 		var why: String = ""
 		for rot in 4:
@@ -191,10 +212,16 @@ func test_every_drill_on_every_deposit() -> void:
 		for x in range(-5, 6):
 			for r: Dictionary in cm.gen.chunk_resources(Vector2i(x, z)):
 				(places.get_or_add(r["kind"], []) as Array).append([r["pos"], r["id"]])
+	var jobs: Array = [] # [recipe, machine]
 	for id: String in RecipeDB.RECIPES:
+		if RecipeDB.RECIPES[id].has("vein"):
+			for kind: String in BuildingDB.INFO:
+				if BuildingDB.like(kind) == RecipeDB.RECIPES[id]["at"]: # the electric one too
+					jobs.append([id, kind])
+	for job: Array in jobs:
+		var id: String = job[0]
+		var at: String = job[1]
 		var r: Dictionary = RecipeDB.RECIPES[id]
-		if not r.has("vein"):
-			continue
 		var c: Variant = null
 		for p: Array in places.get(r["vein"], []):
 			cm.load_all_around(p[0])
@@ -202,16 +229,16 @@ func test_every_drill_on_every_deposit() -> void:
 				s.depleted[p[1]] = 0
 				cm.get_chunk(WorldGen.chunk_of(p[0])).resources.erase(p[1])
 			for rot in 4:
-				if c == null and bm.check_place(r["at"], Vector2i(floori(p[0].x), floori(p[0].z)), rot)["ok"]:
-					c = _put(r["at"], floori(p[0].x), floori(p[0].z), rot)
+				if c == null and bm.check_place(at, Vector2i(floori(p[0].x), floori(p[0].z)), rot)["ok"]:
+					c = _put(at, floori(p[0].x), floori(p[0].z), rot)
 			if c != null:
 				break
 		if c == null:
-			note("recipe", id, false, "no place for a %s on %s" % [r["at"], r["vein"]])
+			note("recipe", id, false, "no place for a %s on %s" % [at, r["vein"]])
 			continue
 		var e: Dictionary = s.crusher_entry(c)
 		for _i in 6000:
-			if BuildingDB.INFO[r["at"]].has("watts"):
+			if BuildingDB.INFO[at].has("watts"):
 				s.buildings[c]["steam"] = PlantSim.capacity(s.buildings[c], "steam")
 				sim.advance(MechSim.TICK)
 			else:
@@ -220,7 +247,7 @@ func test_every_drill_on_every_deposit() -> void:
 				break
 		var made: int = int(e["out"].get(RecipeDB.product(id), 0))
 		note("recipe", id, e["recipe"] == id and made > 0 and made % int(r["out"][RecipeDB.product(id)]) == 0, "%s gave %s" % [e["recipe"], e["out"]])
-		note("functional", r["at"], made > 0, "digs nothing on %s" % r["vein"])
+		note("functional", at, made > 0, "digs nothing on %s" % r["vein"])
 		_there_and_back(c)
 		s.crushers.erase(c)
 		bm.remove(c)
@@ -247,9 +274,11 @@ func _there_and_back(cell: Vector2i) -> void:
 
 func test_wheel_intake_and_tap_at_their_own_places() -> void:
 	_world(GameSession.create_new(42, GameSession.MODE_CREATIVE), false)
-	for kind: String in ["waterwheel", "tree_tap", "water_intake"]:
+	for kind: String in ["waterwheel", "hydro_turbine", "tree_tap", "water_intake"]:
 		check(not bm.check_place(kind, Vector2i.ZERO, 0)["ok"], "%s is refused on a meadow" % kind)
-		var spot: Array = _spot(kind)
+		var spot: Array = _spot(BuildingDB.like(kind))
+		if BuildingDB.INFO[kind].has("base") and not spot.is_empty():
+			bm.add_part("concrete_foundation", spot[0], 0, 0, cm.gen.cell_height(spot[0]))
 		note("placement", kind, not spot.is_empty(), "no place within 12 chunks")
 		if not spot.is_empty():
 			_put(kind, spot[0].x, spot[0].y, spot[1])

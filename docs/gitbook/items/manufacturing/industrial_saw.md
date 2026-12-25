@@ -26,7 +26,7 @@ Cuts plate and rebar, and logs with less waste.
 | Output ports | goods at the front |
 | Energy | shaft: every recipe below says its torque; friction 1.2 N·m on top |
 | Buffer | 20 pieces of each material from belts and arms |
-| Replaced in place by | none |
+| Replaced in place by | [Electric saw](../manufacturing/electric_saw.md) |
 | Automation | belts dock to it by themselves, arms reach it |
 
 ### Recipes
@@ -34,6 +34,8 @@ Cuts plate and rebar, and logs with less waste.
 - 1 [Steel plate](../materials/steel_plate.md) → 4 [Cutting tool](../materials/cutting_tool.md), 1 [Steel scrap](../materials/steel_scrap.md) (28.0 N·m, 7.5 runs a minute at 60 rpm)
 - 1 [Steel plate](../materials/steel_plate.md) → 5 [Rebar](../materials/rebar.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
 - 2 [Wood](../resources/wood.md) → 5 [Planks](../materials/planks.md) (26.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Porcelain insulator](../materials/porcelain.md) → 6 [Ceramic plate](../materials/ceramic_substrate.md) (10.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Dense ceramic](../materials/dense_ceramic.md) → 8 [Ceramic plate](../materials/ceramic_substrate.md) (12.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 
@@ -48,10 +50,10 @@ Cuts plate and rebar, and logs with less waste.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric saw](../manufacturing/electric_saw.md)
 
 ## Related
 
-[Steel machine frame](../materials/steel_frame.md), [Cutting tool](../materials/cutting_tool.md), [Industrial bearing](../materials/industrial_bearing.md), [Machined gear](../materials/steel_gear.md)
+[Steel machine frame](../materials/steel_frame.md), [Cutting tool](../materials/cutting_tool.md), [Industrial bearing](../materials/industrial_bearing.md), [Machined gear](../materials/steel_gear.md), [Electric saw](../manufacturing/electric_saw.md)
 
 [All manufacturing](README.md)

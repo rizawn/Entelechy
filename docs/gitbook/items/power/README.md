@@ -37,8 +37,8 @@
 
 | Item | Stage | What for |
 |---|---|---|
-| [Industrial steam engine](industrial_engine.md) | 18 | 2400 W from 10 kW of steam. Its governor lets it idle on almost nothing. Needs a heavy foundation. |
-| [Steam turbine](steam_turbine.md) | 18 | 4500 W at 300 rpm from 14 kW of steam. Fast and thrifty, and weak when it stands still. |
+| [Industrial steam engine](industrial_engine.md) | 18 | 2400 W from 10 kW of steam. Needs a heavy foundation. [T] sets its governor, which holds a steady speed. |
+| [Steam turbine](steam_turbine.md) | 18 | 4500 W at 300 rpm from 14 kW of steam. Fast and thrifty, and weak when it stands still. [T] sets its governor. |
 | [Industrial motor](industrial_motor.md) | 18 | 750 W at the shaft from 48 V. Sets a machine free from the line shaft. |
 | [Industrial dynamo](industrial_dynamo.md) | 18 | 2400 W at 48 V and 120 rpm. Connect it with reinforced cable: thin cable would burn it all. |
 | [Steel shaft](steel_shaft.md) | 18 | Runs in greased bronze. Twelve times less drag than a wooden shaft. |
@@ -53,4 +53,10 @@
 | [Disconnect switch](disconnect_switch.md) | 18 | Cuts a heavy line off, so that it can be worked on. |
 | [Circuit breaker](circuit_breaker.md) | 18 | Opens by itself above 40 A. Click it to set it again. |
 | [Distribution panel](distribution_panel.md) | 18 | Shows supply, demand, delivery and losses of the whole net. |
+
+## Era III, Electrical Revolution
+
+| Item | Stage | What for |
+|---|---|---|
+| [River turbine](hydro_turbine.md) | 28 | A propeller in the stream. Its power grows with the cube of the water's speed: twice the speed, eight times the power. |
 

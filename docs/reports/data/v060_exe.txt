@@ -1,0 +1,82 @@
+# exe_check.ps1, 2026-12-25 13:22, builds/windows/v0.6.0/Entelechy.exe (869a4676...), game of commit a18385a
+# World: end of the survival play after Era IV (seed 42). Its mines are worked out and every machine waits for material, so production is not asked for.
+start 1 : 2026-12-25 13:22:31 [INFO] app: world ready: 31 chunks, seed 42
+drawn by: Vulkan 1.3.286 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+end 1 : exit code 0, errors in play 0
+start 2 : 2026-12-25 13:24:27 [INFO] app: world ready: 31 chunks, seed 42
+drawn by: Vulkan 1.3.286 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+end 2 : exit code 0, errors in play 0
+EXE NOT TESTED production.first_start  no machine of this world has material left
+EXE PASS reload.machines  369 machines
+EXE PASS reload.parts  190 parts
+EXE PASS reload.bag  12 places used
+EXE PASS reload.goals  130 goals
+EXE PASS reload.cables_and_boards  152 links, 3 boards
+EXE PASS reload.heat_of_cables  at most 3.82e-05 apart
+EXE PASS reload.charge  1082.7, then 1082.7 kJ in batteries; 0.5 s of play between the two saves
+EXE PASS reload.water  768.3, then 768.2 l of water; 0.5 s of play between the two saves
+EXE PASS reload.steam  1834.0, then 1834.2 kJ of steam; 0.5 s of play between the two saves
+EXE PASS reload.trains  [{"auto": true, "brake": true, "cars": [{"at": [85, 54, 0, 0.4406128463617407, 1], "heat": 1799.9999995272374, "hot": 0.0, "id": 2, "items": {}, "kind": "electric_locomotive", "tripped": false}, {"at": [82, 54, 0, 0.5403128463617418, 1], "from": [82, 55], "heat": 0.0, "hot": 0.0, "id": 1, "items": {
+EXE PASS reload.designs  3 in the library
+EXE PASS reload.electronics  computer, electronics_housing, electronics_workbench, motor_controller, motor_controller, sensor_controller
+EXE PASS reload.programs  4 machines with a program
+EXE PASS reload.screens  ["1+..+10=055"]
+EXE PASS reload.memory  214193773 instructions before, 214217179 after
+EXE PASS programs.go_on  1648877 instructions more in 92 s
+EXE NOT TESTED production.second_start  no machine of this world has material left
+EXE RESULT 0 failed
+files: C:\IzoLabs\EntelechyCache\qa\exe-20261225-132206
+
+# ---------------------------------------------------------------------------
+# The same Entelechy.exe, 13:26
+# World: the same play after phase 9 of Era III: furnaces at work, batteries, boards, a train.
+start 1 : 2026-12-25 13:26:28 [INFO] app: world ready: 31 chunks, seed 42
+drawn by: Vulkan 1.3.286 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+end 1 : exit code 0, errors in play 0
+start 2 : 2026-12-25 13:28:23 [INFO] app: world ready: 31 chunks, seed 42
+drawn by: Vulkan 1.3.286 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+end 2 : exit code 0, errors in play 0
+EXE PASS production.first_start  91 s played, runs more: {'worked:electric_furnace': 4, 'worked:resistance_furnace': 4}
+EXE PASS reload.machines  315 machines
+EXE PASS reload.parts  186 parts
+EXE PASS reload.bag  20 places used
+EXE PASS reload.goals  94 goals
+EXE PASS reload.cables_and_boards  95 links, 3 boards
+EXE PASS reload.heat_of_cables  at most 0.000637 apart
+EXE PASS reload.charge  1197.8, then 1197.8 kJ in batteries; 0.1 s of play between the two saves
+EXE PASS reload.water  765.1, then 765.1 l of water; 0.1 s of play between the two saves
+EXE PASS reload.steam  1834.8, then 1835.4 kJ of steam; 0.1 s of play between the two saves
+EXE PASS reload.trains  [{"auto": true, "brake": true, "cars": [{"at": [85, 54, 0, 0.4406128463617407, 1], "heat": 1799.9999995272374, "hot": 3.6710152768315266e-17, "id": 2, "items": {}, "kind": "electric_locomotive", "tripped": false}, {"at": [82, 54, 0, 0.5403128463617418, 1], "from": [82, 55], "heat": 0.0, "hot": 0.0, 
+EXE NOT TESTED electronics  none in this world
+EXE PASS production.second_start  92 s played, runs more: {'worked:electric_furnace': 4, 'worked:resistance_furnace': 4}
+EXE RESULT 0 failed
+files: C:\IzoLabs\EntelechyCache\qa\exe-20261225-132608
+
+# ---------------------------------------------------------------------------
+# Before it: the first exe of 0.6.0, 12:54, game of commit 88e3b5f. Never released. It showed D-037.
+start 1 : 2026-12-25 12:55:17 [INFO] app: world ready: 31 chunks, seed 42
+drawn by: Vulkan 1.3.286 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+end 1 : exit code 0, errors in play 0
+start 2 : 2026-12-25 12:57:44 [INFO] app: world ready: 31 chunks, seed 42
+drawn by: Vulkan 1.3.286 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+end 2 : exit code 0, errors in play 0
+EXE FAIL production.first_start  121 s played, runs more: {}
+EXE PASS reload.machines  369 machines
+EXE PASS reload.parts  190 parts
+EXE PASS reload.bag  12 places used
+EXE PASS reload.goals  130 goals
+EXE PASS reload.cables_and_boards  152 links, 3 boards
+EXE FAIL reload.heat_of_cables  at most 0.0858 apart
+EXE PASS reload.charge  1082.7, then 1082.7 kJ in batteries; 0.3 s of play between the two saves
+EXE PASS reload.water  767.4, then 767.4 l of water; 0.3 s of play between the two saves
+EXE PASS reload.steam  1834.0, then 1827.5 kJ of steam; 0.3 s of play between the two saves
+EXE PASS reload.trains  [{"auto": true, "brake": true, "cars": [{"at": [85, 54, 0, 0.4406128463617407, 1], "heat": 1799.9999995272374, "hot": 0.0, "id": 2, "items": {}, "kind": "electric_locomotive", "tripped": false}, {"at": [82, 54, 0, 0.5403128463617418, 1], "from": [82, 55], "heat": 0.0, "hot": 0.0, "id": 1, "items": {
+EXE PASS reload.designs  3 in the library
+EXE PASS reload.electronics  computer, electronics_housing, electronics_workbench, motor_controller, motor_controller, sensor_controller
+EXE PASS reload.programs  4 machines with a program
+EXE PASS reload.screens  ["1+..+10=055"]
+EXE PASS reload.memory  214739205 instructions before, 214759006 after
+EXE PASS programs.go_on  2188905 instructions more in 122 s
+EXE FAIL production.second_start  122 s played, runs more: {}
+EXE RESULT 3 failed
+files: C:\IzoLabs\EntelechyCache\qa\exe-20261225-125453
