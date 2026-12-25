@@ -79,6 +79,8 @@ static func _house(b: Dictionary, run: ElHouse) -> String:
 		return "SWITCHED OFF"
 	if not run.fed():
 		return "NO CURRENT: it wants 230 V at L and N" if bench else "NO SUPPLY: it wants 12 to 60 V at L and N"
+	if run.c.behind > 0.05:
+		return "RUNS BEHIND: it swings faster than can be followed, so it lives at %d %% of its pace" % roundi(100.0 * (1.0 - run.c.behind))
 	return "WORKS"
 
 

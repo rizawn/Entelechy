@@ -231,3 +231,27 @@ func test_no_machine_feeds_itself() -> void:
 	_run(120.0)
 	near(sim.rpm_of(g), 0.0, 3.0, "without the engine it runs down")
 	_balanced("loop")
+
+
+func test_only_a_real_overload_is_called_one() -> void:
+	_pad(-6, -2, 0, 1)
+	var g: Vector2i = _mains("alternator")
+	var motors: Array[Vector2i] = []
+	for i in 4:
+		var m: Vector2i = _put("induction_motor", 2 + i, -2)
+		_cable(g if i == 0 else motors[i - 1], m, "reinforced_cable")
+		motors.append(m)
+	_go(12.0)
+	var lamp: Vector2i = _put("arc_floodlight", 2, 2)
+	_cable(g, lamp, "reinforced_cable")
+	_go(2.0)
+	var net: Dictionary = sim.plant.current.island(lamp)
+	check(float(net["wanted"]) > float(net["cap"]) * 1.5 and float(net["given"]) < 0.5 * float(net["cap"]), "four motors turn freely: their plates say %.0f W, the alternator gives %.0f of %.0f W" % [net["wanted"], net["given"], net["cap"]])
+	check(not sim.diagnose(lamp).begins_with("OVERLOAD"), "nothing is overloaded: %s" % sim.diagnose(lamp))
+	var last: Vector2i = lamp
+	for i in 5:
+		var l: Vector2i = _put("arc_floodlight", 3 + i, 2)
+		_cable(last, l, "reinforced_cable")
+		last = l
+	_go(4.0)
+	check(sim.diagnose(last).begins_with("OVERLOAD"), "six floodlights are too much for it: %s" % sim.diagnose(last))

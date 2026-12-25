@@ -110,14 +110,16 @@ func step(dt: float) -> void:
 			go_dark(p)
 		return
 	var ask: Array = _feed(p)
-	if _still >= 5 and ask == _asked and probes.is_empty():
+	var felt: Array = [ask, plant.boards.light(cell) if bench else 0.0, snappedf(plant.boards.warmth(cell), 0.1)]
+	if _still >= 5 and felt == _asked and probes.is_empty():
+		_book(dt) # it takes what it took before
 		return
-	_asked = ask
+	_asked = felt
 	var before: PackedFloat64Array = c.state
 	for t in ask.size():
 		c.tie(t, ask[t])
-	c.env["light"] = plant.boards.light(cell) if bench else 0.0
-	c.env["temp"] = plant.boards.warmth(cell)
+	c.env["light"] = felt[1]
+	c.env["temp"] = felt[2]
 	c.run(dt, budget, 0 if probes.is_empty() else SAMPLES, probes)
 	_record()
 	_book(dt)
@@ -175,7 +177,9 @@ func _switch() -> void:
 
 ## Whether the circuit stands still, so that it need not be worked out again until something reaches it.
 func _rests(before: PackedFloat64Array) -> bool:
-	if c._fine or c._a[4] > 0.0 or before.size() != c.state.size() or c.status != 0 or (bench and lab_of(b)["on"]):
+	if c.restless or c._a[4] > 0.0 or before.size() != c.state.size() or c.status != 0 or (bench and lab_of(b)["on"]):
+		return false
+	if c.parts.any(func(p: Dictionary) -> bool: return p.has("hot") or float(p.get("push", 0.0)) > 0.0): # it is getting too hot, or a button is on its way back
 		return false
 	for i in range(1, before.size()):
 		if absf(before[i] - c.state[i]) > 1.0e-5:

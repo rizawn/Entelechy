@@ -38,6 +38,7 @@ var _elements: int = 0
 var _gates: int = 0
 var _pins: int = 0
 var _fine: bool = false
+var restless: bool = false # something on it goes on by itself even when no voltage changes
 var _last: Dictionary = {} # part index -> pin levels a step ago
 var _due: Dictionary = {} # part index -> what the pulses of a controller still owe
 
@@ -47,7 +48,7 @@ func setup(p: Array, on: Array, extra: Array, nodes: int) -> void:
 	var old: ElCircuit = null
 	if not state.is_empty():
 		old = ElCircuit.new()
-		for f: String in ["_laid", "pins", "state", "_first", "_chip_of", "_chips", "_nodes", "_elements", "_gates"]:
+		for f: String in ["_laid", "pins", "state", "_first", "_chip_of", "_chips", "_nodes", "_elements", "_gates", "_pins"]:
 			old.set(f, get(f))
 	parts = p
 	_laid = p.duplicate()
@@ -66,6 +67,7 @@ func setup(p: Array, on: Array, extra: Array, nodes: int) -> void:
 	_chip_of = {}
 	_chips = []
 	_fine = false
+	restless = false
 	for i in parts.size():
 		var kind: String = parts[i]["k"]
 		var e: Dictionary = ElParts.of(kind)
@@ -76,12 +78,13 @@ func setup(p: Array, on: Array, extra: Array, nodes: int) -> void:
 			for n: int in m[1]:
 				_nodes = maxi(_nodes, inner + n - ElParts.INNER + 1 if n >= ElParts.INNER else 0)
 		_fine = _fine or STEPPED.has(e["as"]) or kind in ["microcontroller", "character_display"] or (e["as"] == "three" and (e["el"].has("coil") or e["el"]["type"] == "dc_motor"))
+		restless = restless or kind in ["microcontroller", "character_display"] or (e["as"] == "three" and e["el"]["type"] in ["dc_motor", "battery"])
 		if e["as"] != "chip" or parts[i].get("burnt", false):
 			continue
 		var s: Dictionary = Chips.spec(e["chip"])
 		var names: Array = e["pins"]
 		_chip_of[i] = _chips.size()
-		_chips.append([i, s, gates.size(), ports.size()])
+		_chips.append([i, s, gates.size(), ports.size(), clocks.size() if s["clock"] >= 0 else -1])
 		var node_of: Callable = func(name: String) -> int:
 			return inner + name.substr(1).to_int() if name.begins_with("#") else pins[i][names.find(name)]
 		var in_at: int = ports.size()
@@ -164,6 +167,12 @@ func _carry_over(old: ElCircuit) -> void:
 			var b: Array = old._chips[old._chip_of[j]]
 			for k in (a[1]["gates"] as Array).size():
 				state[1 + _elements + _nodes + a[2] + k] = old.state[1 + old._elements + old._nodes + b[2] + k]
+			var here: int = 1 + _elements + _nodes + _gates
+			var there: int = 1 + old._elements + old._nodes + old._gates
+			for k in (a[1]["in"] as Array).size() + (a[1]["out"] as Array).size(): # without these two gates that hold each other forget what they held
+				state[here + a[3] + k] = old.state[there + b[3] + k]
+			if a[4] >= 0:
+				state[here + _pins + a[4]] = old.state[there + old._pins + b[4]]
 
 
 func length() -> int:

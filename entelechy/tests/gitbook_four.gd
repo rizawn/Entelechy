@@ -216,4 +216,6 @@ static func catalogues(write: Callable, table: Callable, new: Array, ref: Callab
 			if e.has(k):
 				ends.append(_figure(float(e[k]), k.to_upper()))
 		return "| %s | %d | %s | %s | %s |" % [ref.call(id), stage.call(id), " ".join(e["pins"]), e["desc"], ", ".join(ends) if not ends.is_empty() else "-"])
+	table.call("ERA_IV_TOOL_CATALOG.md", "Era IV: tools and instruments", "| Name | Id | Stage | What for |", new.filter(func(id: String) -> bool: return EraFourItems.ITEMS.get(id, {}).get("group", "") == "tool"), func(id: String) -> String:
+		return "| %s | %d | %s |" % [ref.call(id), stage.call(id), EraFourItems.ITEMS[id]["desc"]])
 	write.call("INSTRUCTION_SET_REFERENCE.md", instructions())

@@ -428,7 +428,9 @@ func line_of(c: Vector2i) -> Vector2:
 	return p.line if p != null else Vector2.ZERO
 
 
-## {cap, wanted, given, used, volts, hz, ac, fault, source} of everything joined to this machine.
+## {cap, wanted, given, used, volts, hz, ac, fault, source, over} of everything joined to this machine.
+## over: more is asked for than there is, and it shows. A motor asks for what stands on its plate also while it turns
+## freely, so the sum alone says nothing.
 func island(cell: Vector2i) -> Dictionary:
 	var out: Dictionary = {"cap": 0.0, "wanted": 0.0, "given": 0.0, "used": 0.0, "fault": "", "source": "", "hz": 0.0, "ac": false, "sources": 0, "loads": 0}
 	var own: Part = by_cell.get(cell)
@@ -453,4 +455,5 @@ func island(cell: Vector2i) -> Dictionary:
 			out["wanted"] += p.want
 			out["used"] += p.watts
 			out["loads"] += 1
+	out["over"] = float(out["wanted"]) > float(out["cap"]) + 1.0 and (float(out["given"]) > 0.9 * float(out["cap"]) or absf(own.volts) < 0.6 * float(own.el.get("v", 0.0)))
 	return out

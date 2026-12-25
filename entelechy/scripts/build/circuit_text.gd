@@ -57,7 +57,7 @@ static func diagnose(c: Circuits, cell: Vector2i, b: Dictionary) -> String:
 			return "LOW VOLTAGE: %.0f of %.0f V. Its torque falls with the square of that" % [absf(p.volts), p.el["v"]] if p.type != CircuitNet.DC_MOTOR else "LOW VOLTAGE: %.0f of %.0f V" % [absf(p.volts), p.el["v"]]
 		if float(b.get("hot", 0.0)) > 1.4:
 			return "OVERHEATING: more current than its winding stands"
-	if float(net["wanted"]) > float(net["cap"]) + 1.0:
+	if net.get("over", false):
 		return "OVERLOAD: %.0f W asked for, %.0f W available. The voltage drops for everyone" % [net["wanted"], net["cap"]]
 	if CircuitNet.SOURCES.has(p.type):
 		return "GIVING %.0f W" % p.watts if p.watts > 0.5 else "READY: nothing draws current"

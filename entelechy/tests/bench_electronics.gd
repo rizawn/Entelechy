@@ -175,6 +175,15 @@ func _industry():
 			w.sim.plant.boards.begin()
 			w.sim.plant.boards.step()
 		var boards = (Time.get_ticks_usec() - t) / 60000.0
+		for i in 1200: # those steps had no power network beside them and drank the stores empty
+			if i % 60 == 0:
+				_steam_for(works)
+			w.sim.advance(1.0 / 60.0)
+			if i == 600:
+				for n in works:
+					var pc = w.sim.plant.boards.runs[Vector2i((n % 5) * 13 - 25, (n / 5) * 5 - 15) + Vector2i(5, 2)]
+					if pc.on:
+						pc.load_text(ProgramBook.ALL["count"]["text"])
 		var pc0 = w.sim.plant.boards.runs[o0 + Vector2i(5, 2)]
 		var station = w.sim.plant.boards.runs[o0 + Vector2i(7, 2)]
 		var live = "computer %s \"%s\", station has %d lines, housing takes %.2f W" % ["on" if pc0.on else "off", pc0.screen.right(3), station.now.size(), float(s.buildings[o0 + Vector2i(8, 0)].get("took", 0.0))]

@@ -12,6 +12,9 @@ def world(path):
         return json.loads(json.load(f)["payload"])
 
 
+RAN = 17  # place of the count of instructions in "head" of a processor, see processor.gd
+
+
 def machines(w):
     return {(b["x"], b["z"]): b for b in w["buildings"]}
 
@@ -66,6 +69,21 @@ if a.get("trains") or b["trains"] or c["trains"]:
     check("reload.trains", len(b["trains"]) == len(c["trains"]) > 0, json.dumps(c["trains"])[:300])
 else:
     print("EXE NOT TESTED reload.trains  none in this world")
+electronic = lambda m: {k: v for k, v in m.items() if any(x in v for x in ("cpu", "made", "bread", "rack"))}
+if electronic(mb) or b.get("designs"):
+    check("reload.designs", b.get("designs") == c.get("designs"), "%d in the library" % len(c.get("designs", {})))
+    same = lambda m: {k: [v.get(x) for x in ("made", "bread", "rack", "slots", "node", "tools")] for k, v in electronic(m).items()}
+    check("reload.electronics", same(mb) == same(mc), ", ".join(sorted(v["kind"] for v in electronic(mc).values())))
+    minds = lambda m: {k: v["cpu"] for k, v in m.items() if "cpu" in v}
+    check("reload.programs", {k: v["rom"] for k, v in minds(mb).items()} == {k: v["rom"] for k, v in minds(mc).items()}, "%d machines with a program" % len(minds(mc)))
+    glass = lambda m: {k: v["screen"] for k, v in m.items() if v.get("screen") and v["kind"] == "computer"}
+    check("reload.screens", glass(mb) == glass(mc), json.dumps(list(glass(mc).values()))[:200])
+    ran = lambda m: sum(int(v["head"][RAN]) for v in minds(m).values())
+    if minds(mc):
+        check("reload.memory", 0 <= ran(mc) - ran(mb) <= 4000.0 * len(minds(mc)) * (gap + 1.0), "%d instructions before, %d after" % (ran(mb), ran(mc)))
+        check("programs.go_on", ran(machines(d)) > ran(mc), "%d instructions more in %.0f s" % (ran(machines(d)) - ran(mc), d["play_seconds"] - c["play_seconds"]))
+else:
+    print("EXE NOT TESTED electronics  none in this world")
 played("production.second_start", c, d)
 print("EXE RESULT %d failed" % failed)
 sys.exit(1 if failed else 0)

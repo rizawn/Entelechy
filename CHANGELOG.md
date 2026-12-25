@@ -1,3 +1,17 @@
+# 0.6.0 | 2026-12-25
+- Era IV, the Electronic and Digital Age: seven stages, 192 new definitions, 38 of them machines and devices.
+- Silicon from washed sand to the die: silicon furnace, crystal grower, saw, polisher, process chamber. Chips with patterns come out of a wafer furnace, a pattern projector and a die bonder.
+- A second solver in the native core, for electronics over time: resistors, capacitors, coils, diodes, transistors and amplifiers, together with logic gates on one board.
+- 39 components and 33 packaged circuits. A chip is the gates on its page and nothing else.
+- Electronics workbench: breadboard, drawing, circuit boards, and a library with 26 circuits to lay out and take apart. It says in words what is wrong with a circuit.
+- Laboratory supply, multimeter, oscilloscope, function generator, frequency counter, component tester, logic analyzer.
+- Circuit boards and chips of your own: design, copper by hand or by itself, a check before release, then made by hand or by machines in a line.
+- The E8, a computer that runs real instructions: assembler, step by step, registers and memory to look at. Its programs see the game and nothing of the PC.
+- Housings, ten sensors, sensor and motor controller, industrial controller, motor drive, data cable, hub and monitoring station. A program starts and stops a pump by the level in a tank.
+- A fourth assembler, for electronics. The planner counts current, steam, coal and water beside shaft power.
+- Saves: format 7. Worlds of all earlier versions are converted and the original file is kept. 0.5.0 cannot open worlds saved by 0.6.0.
+- Put off: operating system and files for the computer, radio, colour and sound of the computer, rails in a plan (blueprint).
+
 # 0.5.0 | 2026-12-24
 - Era III, the Electrical Revolution: seven stages, 168 new definitions, 85 of them machines.
 - One circuit solver in the native core for everything with a wire: volts, ohms, amperes, frequency, power factor, losses. The 48 V parts of earlier versions run on it too.

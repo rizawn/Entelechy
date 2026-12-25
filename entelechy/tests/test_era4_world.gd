@@ -105,6 +105,38 @@ func test_a_breadboard_works_in_a_housing_and_reaches_its_posts() -> void:
 	_balanced("breadboard with a sensor")
 
 
+## Nothing changes on this board, so it is not worked out anew ten times a second. It pays for its current all the same,
+## warmth still reaches it, and what is asked too much of still burns.
+func test_a_quiet_board_is_no_free_lamp() -> void:
+	var bat: Vector2i = _battery(0, 0)
+	var h: Vector2i = _put("electronics_housing", 3, 0)
+	bm.configure(h, "bread", ElExamples.build([["power_resistor", 6, "+ -"], ["thermistor", 0, "+ 1"], ["precision_resistor", 11, "1 -"]], "breadboard"))
+	_cable(bat, h)
+	_go(4.0)
+	var r: ElHouse = _run_of(h)
+	check(r._still >= 5, "it rests")
+	near(_part(h).watts, 2.0, 0.1, "and still takes one watt for a hundred ohms and one for itself, %.2f W" % _part(h).watts)
+	_balanced("a board at rest")
+	var cold: float = r.screw(2)
+	_pad(2, 1, 5, 4)
+	var f: Vector2i = _put("resistance_furnace", 3, 2)
+	s.buildings[f]["heat"] = 200000.0 * PlantSim.size_of(s.buildings[f])
+	_go(1.0)
+	r = _run_of(h)
+	check(sim.plant.boards.warmth(h) > 40.0, "it gets warm beside the furnace: %.0f" % sim.plant.boards.warmth(h))
+	check(r.screw(2) > cold + 0.5, "the thermistor feels it: %.2f V, %.2f before" % [r.screw(2), cold])
+	bm.remove(f)
+	bm.configure(bat, "links", [])
+	_go(5.0)
+	check(r.fed(), "without its cable it lives on what is stored in the housing")
+	_go(20.0)
+	check(not r.fed(), "but not for ever: %.2f J left" % float(s.buildings[h].get("heat", 0.0)))
+	bm.configure(h, "bread", ElExamples.build([["carbon_resistor", 5, "+ -"]], "breadboard"))
+	_cable(bat, h)
+	_go(16.0)
+	check((_run_of(h) as ElHouse).c.parts[0].get("burnt", false), "a fifth too much heat burns it slowly: %s" % str((_run_of(h) as ElHouse).c.parts))
+
+
 func test_a_made_board_switches_a_relay_contact() -> void:
 	var d: Dictionary = Pcb.from_bread(ElExamples.build([["toggle_switch", 0, "+ a"], ["relay_board", 0, "a - +"], ["carbon_resistor", 13, "a -"]], "breadboard"))
 	check(d.has("parts"), "a board out of it: %s" % str(d).left(80))

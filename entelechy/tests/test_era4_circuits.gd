@@ -298,3 +298,32 @@ func test_adding_a_wire_keeps_what_runs() -> void:
 	eq(other.c.state.size(), r.c.state.size(), "a saved state fits")
 	other.c.restore("nonsense")
 	eq(range(4).reduce(func(s: int, i: int) -> int: return s | other.c.bit(k, "Q%d" % i) << i, 0), was, "the count is there after loading")
+
+
+## Whatever is built or set anywhere lays every board out anew. No board may notice.
+func test_a_change_elsewhere_leaves_memories_alone() -> void:
+	for id: String in ElExamples.ALL:
+		var r: Rig = _rig(id, 5.0).run(0.3)
+		var was: PackedFloat64Array = r.c.state
+		r.c.setup(r.d["parts"], r.n["pins"], r.c.ties, r.n["count"])
+		var nodes: int = 1 + r.c._elements
+		var other: Array = range(1, was.size() - r.c._chips.size()).filter(func(i: int) -> bool:
+			var loose: bool = i > r.c._first[-1] and i < nodes or i >= nodes and i < nodes + r.c._outer and not r.c.pins.any(func(on: PackedInt32Array) -> bool: return on.has(i - nodes))
+			return was[i] != r.c.state[i] and not loose) # what hangs on the screws starts anew, it has no memory
+		eq(other.size(), 0, "%s: %d of %d numbers are others after it, the first is %s" % [id, other.size(), was.size(), str(other).left(20)])
+	# two NAND gates that hold each other: S and R rest high
+	var names: PackedStringArray = ElParts.pins("ic_nand")
+	var on: Dictionary = {"VCC": 0, "GND": 1, "1A": 2, "1B": 5, "1Y": 4, "2A": 3, "2B": 4, "2Y": 5}
+	var pins: Array = [Array(names).map(func(n: String) -> int: return on.get(n, 1 if n.ends_with("A") or n.ends_with("B") else 6 + names.find(n)))]
+	var parts: Array = [{"k": "ic_nand"}]
+	var c: ElCircuit = ElCircuit.new()
+	var set_: Callable = func(s_: float, r_: float) -> void:
+		c.setup(parts, pins, [[ElParts.SOURCE, [0, 1], [5.0, 0.05, 1.0, 0.0, 0.0]], [ElParts.SOURCE, [2, 1], [s_, 100.0]], [ElParts.SOURCE, [3, 1], [r_, 100.0]]], 6 + names.size())
+		c.run(0.05, 20000)
+	for turn in 4:
+		var high: bool = turn % 2 == 0
+		set_.call(0.0 if high else 5.0, 5.0 if high else 0.0)
+		for _i in 3:
+			set_.call(5.0, 5.0)
+		near(c.volts(4) - c.volts(1), 5.0 if high else 0.0, 0.3, "the latch still holds what it was told")
+		near(c.volts(5) - c.volts(1), 0.0 if high else 5.0, 0.3, "and so does its other side")

@@ -265,7 +265,7 @@ func data_line(a: Vector2i, b: Vector2i) -> void:
 
 ## Buckets out of one tank into another.
 func bail(from: Vector2i, to: Vector2i, until_: float) -> void:
-	for _i in 12:
+	for _i in 24:
 		if float(s.buildings[from].get("water", 0.0)) <= until_:
 			return
 		await make("empty_bucket", 1)
