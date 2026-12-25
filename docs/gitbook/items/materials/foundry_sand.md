@@ -19,10 +19,10 @@ Silica bound with clay. Every casting needs a fresh mould.
 
 ## Main uses
 
-- Goes into: [Gear casting](../materials/gear_casting.md), [Housing casting](../materials/housing_casting.md), [Cylinder casting](../materials/cylinder_casting.md), [Machine casing](../materials/machine_casing.md), [Flywheel rim](../materials/flywheel_rim.md), [Bronze bushing](../materials/bronze_bushing.md), [Bronze fitting](../materials/bronze_fitting.md), [Valve body](../materials/valve_body.md)
+- Goes into: [Gear casting](../materials/gear_casting.md), [Housing casting](../materials/housing_casting.md), [Cylinder casting](../materials/cylinder_casting.md), [Machine casing](../materials/machine_casing.md), [Flywheel rim](../materials/flywheel_rim.md), [Bronze bushing](../materials/bronze_bushing.md), [Bronze fitting](../materials/bronze_fitting.md), [Valve body](../materials/valve_body.md), [Robot foot](../materials/robot_foot.md), [Machine bed](../materials/machine_bed.md)
 
 ## Related
 
-[Silica sand](../resources/silica_sand.md), [Clay](../resources/clay.md), [Burnt moulding sand](../materials/foundry_waste.md), [Gear casting](../materials/gear_casting.md), [Housing casting](../materials/housing_casting.md), [Cylinder casting](../materials/cylinder_casting.md), [Machine casing](../materials/machine_casing.md), [Flywheel rim](../materials/flywheel_rim.md), [Bronze bushing](../materials/bronze_bushing.md), [Bronze fitting](../materials/bronze_fitting.md) and 1 more
+[Silica sand](../resources/silica_sand.md), [Clay](../resources/clay.md), [Burnt moulding sand](../materials/foundry_waste.md), [Gear casting](../materials/gear_casting.md), [Housing casting](../materials/housing_casting.md), [Cylinder casting](../materials/cylinder_casting.md), [Machine casing](../materials/machine_casing.md), [Flywheel rim](../materials/flywheel_rim.md), [Bronze bushing](../materials/bronze_bushing.md), [Bronze fitting](../materials/bronze_fitting.md) and 3 more
 
 [All materials and parts](README.md)

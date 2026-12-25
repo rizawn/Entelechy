@@ -87,13 +87,14 @@ static func has_crusher_step() -> bool:
 	return _has("crusher_step")
 
 
-static func net_build(nodes: PackedFloat64Array, edges: PackedFloat64Array) -> PackedInt32Array:
-	var result: Variant = _call("net_build", [0, nodes, edges])
+## `slot`: 0 for the world, 1 for the works on trial (see SiteBench).
+static func net_build(nodes: PackedFloat64Array, edges: PackedFloat64Array, slot: int = 0) -> PackedInt32Array:
+	var result: Variant = _call("net_build", [slot, nodes, edges])
 	return result if typeof(result) == TYPE_PACKED_INT32_ARRAY else PackedInt32Array()
 
 
-static func net_step(inputs: PackedFloat64Array, ticks: int) -> PackedFloat64Array:
-	var result: Variant = _call("net_step", [0, inputs, ticks])
+static func net_step(inputs: PackedFloat64Array, ticks: int, slot: int = 0) -> PackedFloat64Array:
+	var result: Variant = _call("net_step", [slot, inputs, ticks])
 	return result if typeof(result) == TYPE_PACKED_FLOAT64_ARRAY else PackedFloat64Array()
 
 

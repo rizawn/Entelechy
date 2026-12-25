@@ -18,10 +18,10 @@ Rolled profile that carries halls.
 
 ## Main uses
 
-- Goes into: [Steel beam](../construction/steel_beam.md), [Steel column](../construction/steel_column.md), [Steel ramp](../construction/steel_ramp.md), [Steel machine frame](../materials/steel_frame.md)
+- Goes into: [Steel beam](../construction/steel_beam.md), [Steel column](../construction/steel_column.md), [Steel ramp](../construction/steel_ramp.md), [Steel machine frame](../materials/steel_frame.md), [Transmission tower](../electrical/transmission_tower.md), [Gantry beam](../materials/gantry_beam.md), [Press frame](../materials/press_frame.md)
 
 ## Related
 
-[Steel ingot](../materials/steel_ingot.md), [Steel beam](../construction/steel_beam.md), [Steel column](../construction/steel_column.md), [Steel ramp](../construction/steel_ramp.md), [Steel machine frame](../materials/steel_frame.md)
+[Steel ingot](../materials/steel_ingot.md), [Steel beam](../construction/steel_beam.md), [Steel column](../construction/steel_column.md), [Steel ramp](../construction/steel_ramp.md), [Steel machine frame](../materials/steel_frame.md), [Transmission tower](../electrical/transmission_tower.md), [Gantry beam](../materials/gantry_beam.md), [Press frame](../materials/press_frame.md)
 
 [All materials and parts](README.md)

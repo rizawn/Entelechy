@@ -1,0 +1,56 @@
+# v0.8.5 items: parts of networks, the crane and the vehicles.
+%include era2_common.forma
+&S(px,py,pz,sx,sy,sz) = box(sx,sy,sz,z0=pz) | bevel(all,0.0025) | move(px,py,0)
+&C(px,py,pz,rr,ln) = cyl(rr,ln,segs=28,z0=pz) | move(px,py,0)
+&LX(px,py,pz,rr,ln) = cyl(rr,ln,segs=28,axis=x,at=(px,py,pz))
+&LY(px,py,pz,rr,ln) = cyl(rr,ln,segs=28,axis=y,at=(px,py,pz))
+== network_board
+board = box(0.20,0.14,0.006,z0=0.004) !paint_green Static
+edge = [box(0.010,0.012,0.007) | move(-0.075+0.015*i,-0.064,0.007) for i in range(11)] !bronze Static
+chip = S(-0.02,0.01,0.010,0.050,0.050,0.010) !rubber Static
+legs_ = [box(0.004,0.064,0.004) | move(-0.040+0.0067*i,0.010,0.012) for i in range(7)] !steel Static
+jacks = [S(0.075,-0.028+0.056*i,0.010,0.050,0.040,0.034) for i in range(2)] !sheet Static
+mouths = [S(0.092,-0.028+0.056*i,0.015,0.022,0.030,0.022) for i in range(2)] !rubber Static
+coil_ = [torus(0.012,0.005) | move(0.028,-0.028+0.056*i,0.015) for i in range(2)] !copper Static
+== large_display
+frame_ = S(0,0,0,0.34,0.22,0.024) !paint_slate Static
+pane = B(0,0,0.024,0.32,0.20,0.004) !glass Static
+dots = [box(0.010,0.010,0.002) | move(-0.150+0.0158*(i%20),-0.088+0.0195*int(i/20),0.029) for i in range(200)] !paint_red Static
+plug_ = S(-0.12,-0.118,0.004,0.06,0.020,0.016) !bronze Static
+== rack_beam
+beam = B(0,0,0,0.40,0.036,0.060) | cut(B(0,-0.012,0.008,0.5,0.036,0.044)) !paint_ochre Static
+ends = TU(B(0.20,0,-0.010,0.010,0.060,0.090)) !steel Static
+hooks_ = [TU(S(0.210,-0.012+0.0*i,0.002+0.036*i,0.016,0.012,0.018)) for i in range(2)] !steel Static
+== crane_mast
+rails_ = TW(B(0,0.060,0,0.42,0.022,0.030)) !paint_ochre Static
+rungs = [B(-0.18+0.060*i,0,0.006,0.012,0.11,0.014) for i in range(7)] !steel Static
+ends = TU(S(0.21,0,-0.004,0.024,0.17,0.040)) !paint_slate Static
+wheel_ = LY(0.21,0,0.050,0.028,0.020) !iron_cast Static
+== telescopic_fork
+low = B(0,0,0,0.26,0.14,0.018) !iron_cast Static
+mid = B(0.05,0,0.018,0.26,0.10,0.016) !steel Static
+top = B(0.11,0,0.034,0.26,0.066,0.014) !paint_ochre Static
+rolls = [TW(C(-0.09+0.06*i,0.058,0.016,0.009,0.010)) for i in range(4)] !steel Static
+motor = LY(-0.10,0.10,0.030,0.026,0.07) !paint_slate Static
+== guide_wire
+rings_ = [torus(0.075+0.003*(i%3),0.0065) | move(0,0,0.008+0.011*i) for i in range(6)] !paint_red Static
+end_ = tube([(0.075,0,0.05),(0.12,0.02,0.03),(0.15,0.05,0.008),(0.19,0.05,0.007)],r=0.0065) !paint_red Static
+tip = LX(0.198,0.05,0.007,0.004,0.024) !copper Static
+band = TU(B(0.077,0,0,0.026,0.016,0.075)) !ceramic Static
+== drive_wheel
+tyre = LY(0,0,0.075,0.075,0.050) | bevel(outer_rim,0.008) !rubber Static
+hub = LY(0,-0.004,0.075,0.046,0.056) !iron_cast Static
+bolts = [LY(0.030*cos(60*i),-0.034,0.075+0.030*sin(60*i),0.006,0.008) for i in range(6)] !steel Static
+motor = LY(0,0.085,0.075,0.050,0.11) !paint_slate Static
+head = S(0,0.050,0.118,0.10,0.09,0.030) | add(C(0,0.050,0.146,0.032,0.016)) !paint_ochre Static
+== vehicle_battery
+tray = B(0,0,0,0.30,0.20,0.10) | cut(B(0,0,0.012,0.284,0.184,0.2)) !paint_slate Static
+cells = [S(-0.092+0.092*(i%3),-0.044+0.088*int(i/3),0.014,0.084,0.080,0.100) for i in range(6)] !paint_green Static
+poles = [C(-0.110+0.092*(i%3)+0.036*int(i/6),-0.044+0.088*(int(i/3)%2),0.114,0.007,0.010) for i in range(12)] !bronze Static
+handle_ = tube([(0.150,-0.05,0.05),(0.180,-0.05,0.05),(0.180,0.05,0.05),(0.150,0.05,0.05)],r=0.006) !steel Static
+== lane_reader
+case = S(0,0,0.010,0.18,0.060,0.050) !paint_slate Static
+coils = TU(torus(0.022,0.006) | move(0.055,0,0.008)) !copper Static
+eye = LY(0,-0.032,0.036,0.015,0.010) !glass Static
+eyes = TU(LY(0.040,-0.031,0.036,0.007,0.008)) !paint_red Static
+lead = tube([(0,0.030,0.036),(0,0.070,0.030),(0.03,0.10,0.008)],r=0.005) !rubber Static

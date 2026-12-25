@@ -14,7 +14,7 @@ set(GODOT_EXE "" CACHE FILEPATH "Godot 4.7.2 console executable for runtime test
 
 function(val_strict tgt)
   if(MSVC)
-    target_compile_options(${tgt} PRIVATE /W4 /WX)
+    target_compile_options(${tgt} PRIVATE /W4 /WX /wd4127) # the self check compares two constants on purpose; MSVC 19.29 warns
   else()
     target_compile_options(${tgt} PRIVATE -Wall -Wextra -Wpedantic -Wconversion -Wshadow -Werror)
   endif()

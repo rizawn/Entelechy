@@ -18,7 +18,7 @@ Saws planks and timber at a workbench. A sawmill gives twice as much.
 
 ## Main uses
 
-- Tool for making: [Planks](../materials/planks.md), [Timber](../materials/timber.md), [Formwork panel](../materials/formwork_panel.md)
+- Tool for making: [Planks](../materials/planks.md), [Timber](../materials/timber.md), [Formwork panel](../materials/formwork_panel.md), [Heat sink](../materials/heat_sink.md)
 
 ## Related
 

@@ -20,10 +20,10 @@ Insulated wire wound on a core.
 
 ## Main uses
 
-- Goes into: [Generator rotor](../materials/generator_rotor.md), [Generator stator](../materials/generator_stator.md), [Pilot power meter](../instrumentation/electric_meter.md), [Circuit breaker](../power/circuit_breaker.md)
+- Goes into: [Generator rotor](../materials/generator_rotor.md), [Generator stator](../materials/generator_stator.md), [Pilot power meter](../instrumentation/electric_meter.md), [Circuit breaker](../power/circuit_breaker.md), [Bench motor](../electrical/bench_motor.md), [Wattmeter](../electrical/wattmeter.md)
 
 ## Related
 
-[Copper wire](../materials/copper_wire.md), [Rubber sheet](../materials/rubber_sheet.md), [Generator rotor](../materials/generator_rotor.md), [Generator stator](../materials/generator_stator.md), [Pilot power meter](../instrumentation/electric_meter.md), [Circuit breaker](../power/circuit_breaker.md)
+[Copper wire](../materials/copper_wire.md), [Rubber sheet](../materials/rubber_sheet.md), [Generator rotor](../materials/generator_rotor.md), [Generator stator](../materials/generator_stator.md), [Pilot power meter](../instrumentation/electric_meter.md), [Circuit breaker](../power/circuit_breaker.md), [Bench motor](../electrical/bench_motor.md), [Wattmeter](../electrical/wattmeter.md)
 
 [All materials and parts](README.md)

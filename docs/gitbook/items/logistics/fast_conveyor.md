@@ -8,7 +8,7 @@ Steel rollers and a strong belt: twice as fast as a conveyor at the same speed o
 | Era | Era II, Industrial Revolution |
 | Category | Logistics |
 | Required research | Stage 20, Mining and transport |
-| Workstation | Workbench, Industrial assembler |
+| Workstation | Workbench, Industrial assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Steel rollers and a strong belt: twice as fast as a conveyor at the same speed o
 
 - Workbench: 1 [Steel sheet](../materials/steel_sheet.md), 1 [Steel rod](../materials/steel_rod.md), 1 [Reinforced rubber](../materials/reinforced_rubber.md) → 2 [Industrial conveyor](../logistics/fast_conveyor.md)
 - Industrial assembler: 1 [Steel sheet](../materials/steel_sheet.md), 1 [Steel rod](../materials/steel_rod.md), 1 [Reinforced rubber](../materials/reinforced_rubber.md) → 3 [Industrial conveyor](../logistics/fast_conveyor.md) (40.0 N·m, 7.5 runs a minute at 60 rpm)
+- Assembly station: 1 [Steel sheet](../materials/steel_sheet.md), 1 [Steel rod](../materials/steel_rod.md), 1 [Reinforced rubber](../materials/reinforced_rubber.md) → 3 [Industrial conveyor](../logistics/fast_conveyor.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Machine
 
@@ -39,10 +40,10 @@ Steel rollers and a strong belt: twice as fast as a conveyor at the same speed o
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric conveyor](../electrical/electric_conveyor.md)
 
 ## Related
 
-[Steel sheet](../materials/steel_sheet.md), [Steel rod](../materials/steel_rod.md), [Reinforced rubber](../materials/reinforced_rubber.md)
+[Steel sheet](../materials/steel_sheet.md), [Steel rod](../materials/steel_rod.md), [Reinforced rubber](../materials/reinforced_rubber.md), [Electric conveyor](../electrical/electric_conveyor.md)
 
 [All logistics](README.md)

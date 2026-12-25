@@ -1,0 +1,308 @@
+# v0.8.0: modular controllers, motion, robots and the cell around them. One-cell machines face +X.
+# Arms are drawn stretched out along +X with their joints at the pivots of EraSix.LIGHTS; PlantViews bends them.
+%include era3_common.forma
+&MOTY(px,py,pz,rr,ln) = CY(px,py,pz,rr,ln) | bevel(outer_rim,0.008) | add([box(0.012,ln*0.8,0.010) | move(rr,0,0) | rot(0,24*i,0) | move(px,py,pz) for i in range(15)])
+&ARM(x0,zz,ln,ra,rb,ww) = CY(x0,0,zz,ra,ww) | add(CY(x0+ln,0,zz,rb,ww)) | add(extrude2d([(0,-ra),(ln,-rb),(ln,rb),(0,ra)],-ww*0.42,ww*0.42) | rot(90,0,0) | move(x0,0,zz)) | bevel(all,0.004)
+&CAPS(xx,zz,rr,ww) = TW(CY(xx,ww,zz,rr,0.03)) | add([TW(CY(xx+rr*0.72*cos(60*i),ww+0.018,zz+rr*0.72*sin(60*i),0.010,0.014)) for i in range(6)])
+%% rack_
+%terminal
+feet = TW(R(-0.04,0.36,0,0.36,0.10,0.05)) !iron_cast Static
+posts = TW(B(-0.10,0.36,0.04,0.05,0.05,1.26)) !iron_cast Static
+plate = B(-0.10,0,0.66,0.02,1.00,0.62) !sheet Static
+rail = B(-0.075,0,0.93,0.03,1.00,0.08) | add(TW(B(-0.06,0,0.92,0.012,1.00,0.012))) !steel Static
+duct = B(-0.05,0,0.56,0.12,1.00,0.09) | cut([box(0.03,0.012,0.06) | move(0.012,-0.48+0.04*i,0.61) for i in range(25)]) !paint_slate Static
+%% module_
+%rack_
+case = R(0.05,0,0.72,0.24,0.70,0.56) !paint_slate Static
+face = box(0.012,0.64,0.50) | bevel(all,0.004) | move(0.172,0,1.00) !sheet Static
+vents = [box(0.18,0.02,0.012) | move(0.05,-0.27+0.06*i,1.281) for i in range(10)] !rubber Static
+block = R(0.02,0,1.282,0.10,0.66,0.035) !rubber Static
+pins = PINS(5,0.13,1.317) | move(0.02,0,0) !ceramic Static
+&EYES(nn,yy,zz,gap) = [CX(0.180,yy+gap*i,zz,0.012,0.012) for i in range(nn)]
+&STRIP(yy,zz,ww) = box(0.03,ww,0.07) | bevel(all,0.004) | move(0.186,yy,zz)
+&HEADS(nn,yy,zz,gap) = [CX(0.203,yy+gap*i,zz,0.011,0.010) for i in range(nn)]
+
+# ---------------------------------------------------------------- controller
+== plc_cpu
+%module_
+band = box(0.006,0.64,0.07) | move(0.180,0,1.20) !paint_green Static
+window = box(0.008,0.26,0.13) | bevel(all,0.002) | move(0.180,-0.12,1.06) !glass Static
+lines_ = [box(0.004,0.20-0.03*(i%3),0.008) | move(0.186,-0.13,1.10-0.022*i) for i in range(5)] !glow_green Glow
+key = CX(0.190,0.16,1.06,0.045,0.03) | add(box(0.02,0.016,0.07) | rot(30,0,0) | move(0.214,0.16,1.06)) !paint_red Static
+socket = box(0.02,0.10,0.05) | move(0.186,-0.20,0.86) !bronze Static
+slot_ = box(0.016,0.16,0.08) | bevel(all,0.004) | move(0.186,0.14,0.86) !rubber Static
+eyes = EYES(4,-0.03,0.93,0.05) !ceramic Static
+glow = EYES(2,-0.03,0.80,0.05) !glow_green Glow
+== plc_supply
+%module_
+band = box(0.006,0.64,0.07) | move(0.180,0,1.20) !paint_red Static
+fins = [box(0.05,0.012,0.36) | move(0.196,-0.28+0.035*i,0.95) for i in range(10)] !iron_cast Static
+switch_ = box(0.03,0.10,0.14) | bevel(all,0.005) | move(0.188,0.20,1.02) !rubber Static
+rocker = box(0.02,0.06,0.06) | rot(0,12,0) | move(0.204,0.20,1.04) !paint_red Static
+warn = box(0.004,0.07,0.07) | rot(45,0,0) | move(0.180,0.20,0.86) !paint_ochre Static
+glow = EYES(1,0.10,1.13,0.05) !glow_green Glow
+== plc_inputs
+%module_
+band = box(0.006,0.64,0.07) | move(0.180,0,1.20) !paint_ochre Static
+eyes = EYES(8,-0.21,1.10,0.06) !ceramic Static
+glow = EYES(3,-0.21,1.10,0.12) | scale(1.01,1,1) !glow_green Glow
+strip = STRIP(0,0.96,0.56) | add(STRIP(0,0.84,0.56)) !rubber Static
+heads = HEADS(8,-0.245,0.96,0.07) | add(HEADS(8,-0.245,0.84,0.07)) !bronze Static
+arrow = extrude2d([(-0.04,0.03),(0.04,0.03),(0,-0.03)],0,0.004) | rot(90,0,90) | move(0.180,0.27,1.10) !paint_slate Static
+== plc_outputs
+%module_
+band = box(0.006,0.64,0.07) | move(0.180,0,1.20) !paint_slate Static
+eyes = EYES(8,-0.21,1.10,0.06) !ceramic Static
+glow = EYES(3,-0.15,1.10,0.12) | scale(1.01,1,1) !glow_yellow Glow
+strip = STRIP(0,0.96,0.56) !rubber Static
+heads = HEADS(8,-0.245,0.96,0.07) !bronze Static
+fuses = [CX(0.188,-0.245+0.07*i,0.84,0.018,0.04) for i in range(8)] !glass Static
+arrow = extrude2d([(-0.04,-0.03),(0.04,-0.03),(0,0.03)],0,0.004) | rot(90,0,90) | move(0.180,0.27,1.10) !paint_red Static
+== plc_relays
+%module_
+band = box(0.006,0.64,0.07) | move(0.180,0,1.20) !bronze Static
+cans = [box(0.10,0.12,0.18) | bevel(all,0.008) | move(0.22,-0.225+0.15*i,1.04) for i in range(4)] !glass Static
+coils = [CZ(0.21,-0.225+0.15*i,0.97,0.035,0.11) for i in range(4)] !copper Static
+strip = STRIP(0,0.84,0.60) !rubber Static
+heads = HEADS(8,-0.245,0.84,0.07) !bronze Static
+glow = EYES(4,-0.225,1.15,0.15) !glow_yellow Glow
+== plc_analog_in
+%module_
+band = box(0.006,0.64,0.07) | move(0.180,0,1.20) !paint_green Static
+dials = [CX(0.182,-0.225+0.15*i,1.06,0.055,0.012) for i in range(4)] !ceramic Static
+hands = [box(0.004,0.006,0.045) | move(0,0,0.018) | rot(-50+34*i,0,0) | move(0.191,-0.225+0.15*i,1.05) for i in range(4)] !paint_red Static
+strip = STRIP(0,0.88,0.56) !rubber Static
+heads = HEADS(8,-0.245,0.88,0.07) !bronze Static
+glow = EYES(1,-0.28,0.79,0.05) !glow_green Glow
+== plc_analog_out
+%module_
+band = box(0.006,0.64,0.07) | move(0.180,0,1.20) !copper Static
+slides = [box(0.010,0.016,0.16) | move(0.182,-0.225+0.15*i,1.05) for i in range(4)] !rubber Static
+knobs = [box(0.024,0.05,0.022) | bevel(all,0.003) | move(0.190,-0.225+0.15*i,1.00+0.025*i) for i in range(4)] !ceramic Static
+strip = STRIP(0,0.88,0.56) !rubber Static
+heads = HEADS(8,-0.245,0.88,0.07) !bronze Static
+glow = EYES(1,-0.28,0.79,0.05) !glow_green Glow
+== plc_counter
+%module_
+band = box(0.006,0.64,0.07) | move(0.180,0,1.20) !handle Static
+frames = [box(0.014,0.26,0.075) | bevel(all,0.004) | move(0.182,-0.15+0.30*(i%2),1.09-0.10*int(i/2)) for i in range(4)] !rubber Static
+wheels_ = [box(0.006,0.036,0.050) | bevel(all,0.002) | move(0.190,-0.245+0.047*(i%5)+0.30*(int(i/5)%2),1.09-0.10*int(i/10)) for i in range(20)] !ceramic Static
+strip = STRIP(0,0.86,0.56) !rubber Static
+heads = HEADS(8,-0.245,0.86,0.07) !bronze Static
+glow = EYES(1,-0.28,0.79,0.05) !glow_green Glow
+== plc_link
+%module_
+band = box(0.006,0.64,0.07) | move(0.180,0,1.20) !paint_ochre Static
+sockets = [CX(0.190,-0.14+0.28*i,1.02,0.060,0.03) for i in range(2)] !bronze Static
+holes = [CX(0.192,-0.14+0.28*i,1.02,0.045,0.03) for i in range(2)] !rubber Static
+loop = tube([(0.20,-0.14,1.02),(0.30,-0.14,0.98),(0.32,-0.05,0.80),(0.22,0.02,0.62)],r=0.018) !paint_slate Static
+chain = [box(0.004,0.05,0.025) | bevel(all,0.002) | move(0.180,-0.05+0.05*i,0.84) for i in range(3)] !paint_red Static
+glow = EYES(2,-0.03,1.13,0.06) !glow_green Glow
+== hmi_panel
+%terminal
+foot = R(-0.05,0,0,0.44,0.56,0.05) !iron_cast Static
+post = R(-0.10,0,0.04,0.10,0.18,0.86) !paint_slate Static
+case = box(0.12,0.78,0.56) | bevel(all,0.018) | rot(0,-16,0) | move(0,0,1.14) !paint_slate Static
+rim = box(0.016,0.68,0.44) | bevel(all,0.006) | rot(0,-16,0) | move(0.062,0,1.158) !iron_cast Static
+glass_ = box(0.012,0.62,0.38) | rot(0,-16,0) | move(0.070,0,1.160) !glass Static
+screen = box(0.004,0.60,0.36) | rot(0,-16,0) | move(0.077,0,1.162) !glow_green Screen
+visor = box(0.16,0.78,0.014) | rot(0,-6,0) | move(0.02,0,1.435) !paint_slate Static
+stop = CX(0,0.33,0,0.035,0.05) | rot(0,-16,0) | move(0.115,0,0.93) !paint_red Static
+pins = PINS(2,0.30,1.43) | move(-0.10,0,0) !ceramic Static
+== zone_marker
+%terminal
+base = R(0,0,0,0.44,0.44,0.05) !iron_cast Static
+pole = CZ(0,0,0.04,0.032,1.40) !steel Static
+stripes = [CZ(0,0,0.16+0.20*i,0.036,0.10) for i in range(5)] !paint_ochre Static
+board = box(0.016,0.40,0.40) | bevel(all,0.004) | rot(45,0,0) | move(0.045,0,1.20) !paint_ochre Static
+edge = box(0.010,0.34,0.34) | rot(45,0,0) | move(0.050,0,1.20) | cut(box(0.1,0.30,0.30) | rot(45,0,0) | move(0.05,0,1.20)) !rubber Static
+arm_ = box(0.008,0.18,0.03) | rot(35,0,0) | move(0.056,0.02,1.22) | add(box(0.008,0.14,0.03) | rot(-50,0,0) | move(0.056,-0.04,1.16)) !rubber Static
+box_ = R(-0.07,0,0.70,0.10,0.24,0.20) !paint_slate Static
+glow = CZ(0,0,1.44,0.045,0.07) !glow_yellow Glow
+pins = PINS(2,0.12,0.90) | move(-0.07,0,0) !ceramic Static
+== load_sensor
+%sensor
+arm = B(-0.26,0,0.70,0.40,0.06,0.05) !steel Static
+hook_ = torus(0.05,0.012) | rot(90,0,0) | move(-0.44,0,0.66) !steel Static
+bridge = TW(box(0.12,0.006,0.03) | move(-0.26,0.033,0.725)) !copper Static
+weight = R(0.10,0,0.56,0.02,0.12,0.09) !bronze Static
+
+# ---------------------------------------------------------------- motion
+%% axis_
+%terminal
+bed = R(1.5,0,0,3.94,0.50,0.08) !iron_cast Static
+feet = [B(-0.30+1.20*i,0,0.08,0.12,0.40,0.36) for i in range(4)] !iron_cast Static
+beam = R(1.5,0,0.44,3.90,0.36,0.16) !paint_slate Static
+rails = TW(B(1.5,0.13,0.60,3.60,0.045,0.05)) !steel Static
+thread_ = [CX(-0.14+0.07*i,0,0.645,0.030,0.018) for i in range(47)] !sheet Static
+ends = R(-0.26,0,0.60,0.10,0.34,0.14) | add(R(3.30,0,0.60,0.10,0.34,0.14)) !iron_cast Static
+stops = TW(CX(-0.18,0.10,0.70,0.022,0.05)) | add(TW(CX(3.22,0.10,0.70,0.022,0.05))) !rubber Static
+car = R(0,0,0.655,0.34,0.44,0.06) !paint_ochre Car
+nut = R(0,0,0.61,0.16,0.12,0.06) !bronze Car
+tray = R(0,0,0.715,0.62,0.62,0.022) | add(TW(B(0,0.30,0.73,0.62,0.02,0.05))) !sheet Car
+arrows = [extrude2d([(0,0.05),(0.10,0),(0,-0.05)],0,0.004) | move(0.40+0.80*i,0.20,0) | rot(90,0,0) | move(0,-0.185,0.52) for i in range(4)] | mirror(y) | mirror(y) !paint_ochre Static
+cabinet = R(-0.20,0.38,0.08,0.44,0.20,0.86) !paint_slate Static
+door_ = B(-0.20,0.486,0.14,0.38,0.012,0.74) !sheet Static
+block = R(-0.20,0.38,0.94,0.40,0.12,0.03) !rubber Static
+pins = PINS(6,0.06,0) | rot(0,0,90) | move(-0.20,0.38,0.97) !ceramic Static
+glow = CY(-0.06,0.496,0.82,0.014,0.014) !glow_green Glow
+== linear_axis
+%axis_
+motor = CX(-0.40,0,0.68,0.095,0.18) | bevel(outer_rim,0.010) !paint_green Static
+code_ = CX(-0.485,0,0.68,0.060,0.03) !rubber Static
+bellows = [B(0.36+0.09*i,0,0.60,0.02,0.24,0.10) for i in range(4)] !rubber Static
+lamp2 = B(-0.20,0.494,0.52,0.20,0.006,0.10) !glass Static
+== stepper_axis
+%axis_
+motor = R(-0.40,0,0.60,0.18,0.17,0.17) !iron_cast Static
+rings = [box(0.012,0.176,0.176) | move(-0.46+0.05*i,0,0.685) for i in range(3)] !sheet Static
+belt_ = B(3.40,0,0.64,0.02,0.10,0.10) !rubber Static
+== indexing_table
+%terminal
+base = R(0.5,-0.5,0,1.94,1.94,0.10) !iron_cast Static
+drum = CZ(0.5,-0.5,0.10,0.62,0.42) | bevel(outer_rim,0.02) !paint_slate Static
+ring_ = PZ(0.5,-0.5,0.50,0.66,0.52,0.05) !steel Static
+disc = CZ(0.5,-0.5,0.56,0.90,0.05) | bevel(outer_rim,0.010) !sheet Disc
+hub = CZ(0.5,-0.5,0.61,0.14,0.05) | add([CZ(0.5+0.10*cos(60*i),-0.5+0.10*sin(60*i),0.66,0.012,0.012) for i in range(6)]) !iron_cast Disc
+seats = [R(0.62,0,0.61,0.40,0.40,0.03) | rot(0,0,90*i) | move(0.5,-0.5,0) for i in range(4)] !paint_ochre Disc
+nests = [box(0.30,0.30,0.05) | cut(box(0.25,0.25,0.2)) | move(0.62,0,0.66) | rot(0,0,90*i) | move(0.5,-0.5,0) for i in range(4)] !iron_cast Disc
+motor = CZ(-0.30,0.30,0.10,0.11,0.50) | bevel(top_rim,0.02) !paint_green Static
+bolt_ = R(1.30,-1.30,0.10,0.18,0.18,0.42) | add(CZ(1.24,-1.24,0.50,0.035,0.08)) !bronze Static
+cabinet = R(1.32,0.30,0.10,0.22,0.34,0.84) !paint_slate Static
+block = R(1.32,0.30,0.94,0.12,0.32,0.03) !rubber Static
+pins = PINS(5,0.06,0.97) | move(1.32,0.30,0) !ceramic Static
+glow = CX(1.434,0.40,0.80,0.014,0.014) !glow_green Glow
+
+# ---------------------------------------------------------------- robots
+%% robobox_
+%terminal
+cabinet = R(-0.34,0,0.06,0.24,0.66,0.80) !paint_slate Static
+grille = [B(-0.464,-0.24+0.04*i,0.20,0.010,0.018,0.34) for i in range(13)] !rubber Static
+block = R(-0.34,0,0.86,0.12,0.62,0.03) !rubber Static
+pins = PINS(8,0.075,0.89) | move(-0.34,0,0) !ceramic Static
+glow = [CX(-0.463,0.10+0.06*i,0.74,0.014,0.014) for i in range(3)] !glow_green Glow
+%% wrist_
+flange = CZ(0,0,0.255,0.055,0.03) | add(CZ(0,0,0.285,0.040,0.05)) !steel Tool
+== cartesian_robot
+%robobox_
+base = R(0,0,0,0.94,0.94,0.06) !iron_cast Static
+post = R(0,0,0.06,0.24,0.28,1.88) !paint_ochre Static
+ribs = TW(extrude2d([(0,0),(0.26,0),(0,0.70)],-0.012,0.012) | rot(90,0,0) | move(0.12,0.10,0.06)) !paint_ochre Static
+rail0 = R(0,0,1.92,0.16,3.70,0.14) !paint_slate Static
+guides = B(0.088,0,1.94,0.016,3.60,0.03) | add(B(0.088,0,2.01,0.016,3.60,0.03)) !steel Static
+stops = TW(B(0.05,1.84,1.92,0.18,0.03,0.18)) !rubber Static
+sled = R(0.02,0,1.88,0.30,0.34,0.24) !iron_cast J1
+boom = R(1.45,0,2.06,2.90,0.14,0.13) !paint_ochre J1
+guide2 = TW(B(1.50,0.078,2.08,2.76,0.012,0.03)) | add(TW(B(1.50,0.078,2.14,2.76,0.012,0.03))) !steel J1
+motor1 = CX(-0.24,0,2.12,0.07,0.20) | add(CZ(0.02,0.12,2.12,0.06,0.20)) !paint_green J1
+car = R(0,0,2.02,0.26,0.30,0.22) !iron_cast J0
+motor0 = CY(0,0.24,2.13,0.065,0.18) !paint_green J0
+column = R(0,0.0,0.33,0.09,0.09,1.62) !sheet J2
+rack0 = [B(0.047,0,0.42+0.03*i,0.008,0.05,0.014) for i in range(48)] !steel J2
+%wrist_
+== gantry_robot
+%robobox_
+bases = R(0,0,0,0.94,0.94,0.08) | add(R(5.0,0,0,0.94,0.94,0.08)) !concrete Static
+posts = R(0.06,0,0.08,0.34,0.44,2.80) | add(R(5.0,0,0.08,0.34,0.44,2.80)) !paint_ochre Static
+gussets = [TW(extrude2d([(0,0),(0.30,0),(0,0.80)],-0.014,0.014) | rot(0,0,90) | rot(90,0,0) | rot(0,0,90) | move(0.06+4.94*i,0.22,0.08)) for i in range(2)] !paint_ochre Static
+beam = R(2.5,0,2.86,5.60,0.40,0.34) !paint_ochre Static
+webs = [TW(B(0.10+0.48*i,0.204,2.88,0.02,0.012,0.30)) for i in range(11)] !iron_cast Static
+guides = TW(B(2.5,0.17,3.20,5.40,0.05,0.04)) !steel Static
+hazard = [TW(box(0.06,0.008,0.20) | rot(0,35,0) | move(0.20+0.60*i,0.205,3.03)) for i in range(9)] !rubber Static
+saddle = R(0,0,3.22,0.60,0.62,0.12) | add(TW(B(0,0.27,2.78,0.40,0.06,0.46))) !iron_cast J0
+cross_ = R(0.0,0,2.66,0.26,3.60,0.16) !paint_slate J0
+crossr = B(0.138,0,2.68,0.016,3.50,0.03) | add(B(0.138,0,2.77,0.016,3.50,0.03)) !steel J0
+motor0 = CZ(0.12,0,3.34,0.11,0.28) !paint_green J0
+sled = R(0.10,0,2.60,0.30,0.40,0.28) !iron_cast J1
+motor1 = CX(0.34,0,2.74,0.08,0.22) !paint_green J1
+column = R(0,0,0.33,0.15,0.15,2.40) | move(0.10,0,0) !sheet J2
+rack0 = [B(0.179,0,0.50+0.045*i,0.010,0.08,0.020) for i in range(48)] !steel J2
+foot_ = R(0.05,0,0.285,0.30,0.22,0.05) !iron_cast J2
+%wrist_
+== scara_robot
+%robobox_
+base = R(0,0,0,0.94,0.94,0.06) | add(CZ(0,0,0.06,0.24,0.05)) !iron_cast Static
+post = CZ(0,0,0.10,0.15,1.42) | bevel(outer_rim,0.012) !ceramic Static
+collar = CZ(0,0,1.50,0.18,0.06) !paint_slate Static
+arm0 = extrude2d([(-0.05,-0.15),(1.10,-0.11),(1.10,0.11),(-0.05,0.15)],1.57,1.71) | bevel(all,0.006) | add(CZ(0,0,1.56,0.17,0.17)) | add(CZ(1.10,0,1.56,0.13,0.17)) !ceramic J0
+cap0 = CZ(0,0,1.73,0.12,0.09) | bevel(top_rim,0.02) !paint_slate J0
+arm1 = extrude2d([(0,-0.12),(1.0,-0.10),(1.0,0.10),(0,0.12)],1.76,1.90) | bevel(all,0.006) | move(1.10,0,0) | add(CZ(1.10,0,1.74,0.13,0.18)) | add(CZ(2.10,0,1.74,0.11,0.18)) !ceramic J1
+hood = R(1.52,0,1.90,0.66,0.19,0.13) !paint_slate J1
+hose = tube([(1.24,0,1.96),(0.90,0,2.30),(0.30,0,2.24),(0,0,1.82)],r=0.022) !rubber J1
+quill = CZ(2.10,0,0.32,0.028,1.64) !steel J2
+screw_ = [CZ(2.10,0,0.42+0.045*i,0.033,0.016) for i in range(34)] !sheet J2
+flange = CZ(2.10,0,0.255,0.055,0.03) | add(CZ(2.10,0,0.285,0.040,0.05)) !steel Tool
+== palletizer_robot
+%robobox_
+base = R(0,0,0,0.96,0.96,0.08) | add(CZ(0,0,0.08,0.34,0.16)) !iron_cast Static
+bolts = [CZ(0.29,0,0.24,0.020,0.03) | rot(0,0,45*i) for i in range(8)] !steel Static
+turret = CZ(0,0,0.26,0.32,0.14) | add(TW(R(0,0.24,0.38,0.44,0.10,0.56))) !paint_ochre J0
+motor0 = CZ(-0.22,0,0.40,0.10,0.34) !paint_slate J0
+arm1 = ARM(0,0.80,1.50,0.19,0.14,0.30) !paint_ochre J1
+caps1 = CAPS(0,0.80,0.15,0.16) | add(CAPS(1.50,0.80,0.11,0.16)) !iron_cast J1
+rod1 = B(0.75,0.20,1.02,1.50,0.035,0.05) !steel J1
+tail = R(-0.30,0,0.68,0.32,0.26,0.24) !iron_cast J1
+arm2 = ARM(1.50,0.80,1.60,0.15,0.10,0.22) !paint_ochre J2
+motor2 = CY(1.50,-0.28,0.80,0.10,0.22) !paint_slate J2
+rod2 = B(2.30,0.15,0.95,1.60,0.030,0.045) !steel J2
+hose = tube([(1.50,0,1.00),(2.00,0,1.16),(2.70,0,1.06),(3.06,0,0.92)],r=0.026) !rubber J2
+head = CX(3.10,0,0.80,0.10,0.16) | add(CX(3.22,0,0.80,0.075,0.08)) !paint_slate Tool
+flange = CX(3.27,0,0.80,0.090,0.03) !steel Tool
+== sixaxis_robot
+%robobox_
+base = R(0,0,0,0.92,0.92,0.07) | add(CZ(0,0,0.07,0.25,0.16)) !iron_cast Static
+bolts = [CZ(0.21,0,0.23,0.015,0.025) | rot(0,0,45*i) for i in range(8)] !steel Static
+turret = CZ(0,0,0.245,0.23,0.15) | add(TW(R(0,0.185,0.36,0.32,0.08,0.44))) !paint_ochre J0
+motor0 = CZ(-0.17,0,0.39,0.07,0.24) !rubber J0
+arm1 = ARM(0,0.70,1.25,0.14,0.105,0.24) !paint_ochre J1
+caps1 = CAPS(0,0.70,0.11,0.13) | add(CAPS(1.25,0.70,0.085,0.13)) !iron_cast J1
+motor1 = CY(0.10,-0.24,0.70,0.075,0.18) !rubber J1
+arm2 = ARM(1.25,0.70,0.40,0.125,0.105,0.19) | add(CX(1.95,0,0.70,0.085,0.70)) !paint_ochre J2
+ring_ = [CX(1.70+0.28*i,0,0.70,0.092,0.03) for i in range(3)] !iron_cast J2
+fork_ = TW(B(2.42,0.075,0.63,0.20,0.03,0.14)) !paint_ochre J2
+hose = tube([(1.25,0,0.88),(1.55,0,0.98),(2.05,0,0.92),(2.36,0,0.82)],r=0.018) !rubber J2
+head = CY(2.45,0,0.70,0.062,0.115) | add(CX(2.53,0,0.70,0.052,0.12)) !paint_slate Tool
+flange = CX(2.605,0,0.70,0.060,0.03) !steel Tool
+== inspection_robot
+%robobox_
+base = R(0,0,0,0.80,0.80,0.06) | add(CZ(0,0,0.06,0.16,0.42)) !paint_slate Static
+turret = CZ(0,0,0.49,0.14,0.12) | add(TW(R(0,0.105,0.60,0.18,0.05,0.28))) !ceramic J0
+arm1 = CY(0,0,0.80,0.085,0.15) | add(CX(0.45,0,0.80,0.048,0.80)) | add(CY(0.90,0,0.80,0.070,0.15)) !ceramic J1
+rings1 = CX(0.14,0,0.80,0.053,0.03) | add(CX(0.76,0,0.80,0.053,0.03)) !paint_green J1
+arm2 = CY(0.90,0.12,0.80,0.066,0.09) | add(CX(1.34,0.12,0.80,0.040,0.80)) | add(CY(1.80,0.10,0.80,0.055,0.12)) !ceramic J2
+rings2 = CX(1.06,0.12,0.80,0.045,0.03) | add(CX(1.64,0.12,0.80,0.045,0.03)) !paint_green J2
+head = CY(1.80,0,0.80,0.050,0.10) | add(CX(1.86,0,0.80,0.040,0.10)) !paint_slate Tool
+flange = CX(1.92,0,0.80,0.048,0.024) !steel Tool
+
+# ---------------------------------------------------------------- the cell
+== assembly_station
+legs_ = Q4(B(0.40,0.40,0,0.07,0.07,0.78)) | add(TW(B(0,0.40,0.18,0.76,0.05,0.06))) | add(TU(B(0.40,0,0.18,0.05,0.76,0.06))) !iron_cast Static
+top = R(0,0,0.78,0.94,0.94,0.06) !steel Static
+slots_ = [B(0,-0.36+0.18*i,0.836,0.90,0.024,0.006) for i in range(5)] !rubber Static
+nest = R(0,0,0.84,0.40,0.40,0.05) | cut(box(0.30,0.30,0.05,z0=0.855)) !paint_ochre Static
+clamps = Q4(R(0.24,0.12,0.84,0.09,0.05,0.09)) !paint_slate Static
+pads = Q4(CX(0.185,0.12,0.90,0.016,0.05)) !rubber Static
+bins = [R(-0.38,-0.33+0.22*i,0.84,0.16,0.20,0.10) | cut(box(0.13,0.17,0.1,z0=0.855) | move(-0.38,-0.33+0.22*i,0)) for i in range(4)] !sheet Static
+bits = [CZ(-0.38+0.03*(i%3),-0.36+0.22*int(i/3),0.856,0.012,0.04) for i in range(12)] !bronze Static
+shelf = B(0,0,0.24,0.72,0.72,0.02) !sheet Static
+lamp_post = CZ(0.42,0.42,0.84,0.012,0.16) !iron_cast Static
+status_lamp = CZ(0.42,0.42,1.00,0.026,0.035) !lamp Static
+== fixture_table
+legs_ = Q4(B(0.40,0.40,0,0.08,0.08,0.76)) | add(TW(B(0,0.40,0.30,0.76,0.05,0.06))) !paint_slate Static
+top = R(0,0,0.76,0.94,0.94,0.05) !steel Static
+holes = [CZ(-0.40+0.10*(i%9),-0.40+0.10*int(i/9),0.808,0.012,0.004) for i in range(81)] !rubber Static
+nests = [box(0.34,0.34,0.05) | cut(box(0.28,0.28,0.2)) | cut(box(0.5,0.14,0.2)) | move(-0.22+0.44*(i%2),-0.22+0.44*int(i/2),0.835) for i in range(4)] !paint_ochre Static
+pegs = [CZ(-0.22+0.44*(i%2),-0.22+0.44*int(i/2),0.81,0.018,0.04) for i in range(4)] !bronze Static
+== pallet
+skids = [B(0,-0.40+0.40*i,0,0.96,0.10,0.10) for i in range(3)] !timber Static
+boards_ = [B(-0.42+0.14*i,0,0.10,0.115,0.96,0.024) for i in range(7)] !timber Static
+nails = [CZ(-0.42+0.14*(i%7),-0.40+0.40*int(i/7),0.122,0.008,0.005) for i in range(21)] !steel Static
+corners = Q4(B(0.46,0.46,0.124,0.05,0.05,0.02)) !paint_ochre Static
+== tool_rack
+feet = TW(R(0,0.40,0,0.50,0.08,0.06)) !iron_cast Static
+posts = TW(B(0,0.40,0.06,0.07,0.07,0.98)) !paint_slate Static
+bars_ = [B(0,0,0.94-0.40*i,0.34,0.80,0.05) for i in range(2)] !paint_slate Static
+forks = [TW(B(0.16,0.035,0.945,0.14,0.018,0.035)) | move(0,-0.28+0.19*i,0) for i in range(4)] !steel Static
+tools_ = [CZ(0.18,-0.28+0.19*i,0.86,0.040,0.10) for i in range(4)] !paint_ochre Static
+jaws = [TW(B(0.18,0.024,0.76,0.02,0.012,0.10)) | move(0,-0.28+0.19*i,0) for i in range(4)] !steel Static
+eyes = [CX(0.175,-0.28+0.19*i,1.005,0.012,0.012) for i in range(4)] !ceramic Static

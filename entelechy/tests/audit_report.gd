@@ -20,9 +20,11 @@ func _initialize() -> void:
 	_read_runs(args[0])
 	var played: Dictionary = SaveManager.load_game(args[1])
 	stats = played["session"].stats if played.get("ok", played.has("session")) else {}
+	Designs.open(GameSession.new()) # boards and chips the player drew there are not items of the game
 	DirAccess.make_dir_recursive_absolute(_path(OUT))
 	for id: String in ItemDB.ids():
-		rows[id] = _row(id)
+		if not id.ends_with("_" + Designs.PRACTICE): # the practice board exists in no list but that of an open world; test_era4_together.gd has it
+			rows[id] = _row(id)
 	_csv()
 	_tables()
 	var full: int = rows.values().filter(func(r: Array) -> bool: return r[8] == "PASS").size()
@@ -41,7 +43,7 @@ func _path(rel: String) -> String:
 func _read_runs(dir: String) -> void:
 	var passed: Dictionary = {} # test function -> suite
 	for run: String in DirAccess.get_directories_at(dir):
-		var log_: String = FileAccess.get_file_as_string(dir.path_join(run).path_join("log"))
+		var log_: String = FileAccess.get_file_as_string(dir.path_join(run).path_join("log.txt"))
 		for line: String in log_.split("\n"):
 			if line.begins_with("PASS  ") or line.begins_with("FAIL  "):
 				var suite: String = line.substr(6).get_slice(" :: ", 0)
@@ -49,7 +51,7 @@ func _read_runs(dir: String) -> void:
 				(runs.get_or_add(suite, {}) as Dictionary)[name_] = line.begins_with("PASS")
 				if line.begins_with("PASS"):
 					passed[name_] = suite
-		var audit: String = dir.path_join(run).path_join("u/Godot/app_userdata/Entelechy/audit")
+		var audit: String = dir.path_join(run).path_join("Roaming/Godot/app_userdata/Entelechy/audit")
 		for f: String in DirAccess.get_files_at(audit) if DirAccess.dir_exists_absolute(audit) else PackedStringArray():
 			var part: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(audit.path_join(f)))
 			for column: String in part:
@@ -125,13 +127,19 @@ func _row(id: String) -> Array:
 	for t: String in named.get(id, []):
 		proof[t] = true
 	if _played(id):
-		proof["era2_check (survival)"] = true
+		proof["survival play"] = true
 	row.append("; ".join(proof.keys().slice(0, 6)) if not proof.is_empty() else "test_audit: recipe, purpose, save")
 	row.append(DEFECTS.get(id, ""))
 	return row
 
 
 func _era(id: String) -> String:
+	if EraFive.owns(id):
+		return "V"
+	if EraFour.owns(id) or Bread.BOARDS.has(id):
+		return "IV"
+	if EraThree.owns(id):
+		return "III"
 	if EraTwoItems.ITEMS.has(id) or EraTwoItems.TOOLS.has(id) or EraTwo.MACHINES.has(id) or EraTwo.STRUCTURES.has(id):
 		return "II"
 	var ways: Array = RecipeDB.making(id)

@@ -62,3 +62,45 @@
 | [Survey markers](survey_marker.md) | 14 | Four pegs and a line. Needed to mark out more than 25 cells. |
 | [Crowbar](crowbar.md) | 14 | Takes formwork off, and breaks up concrete. |
 
+## Era III, Electrical Revolution
+
+| Item | Stage | What for |
+|---|---|---|
+| [Combination pliers](pliers.md) | 22 | Take one cable off at a time. A burnt one is lost. |
+| [Screwdriver](screwdriver.md) | 22 | For terminals. Every switch box is closed with it. |
+| [Soldering iron](soldering_iron.md) | 22 | Heated in the fire. Joins fine wire with tin. |
+| [Crimping tool](crimping_tool.md) | 23 | Presses lugs on heavy cable. |
+| [Test meter](multimeter.md) | 22 | Hold it: shows volts between the posts of what you look at, its amperes, and what is wrong with it. |
+
+## Era IV, Electronic and Digital Age
+
+| Item | Stage | What for |
+|---|---|---|
+| [Tweezers](tweezers.md) | 30 | For parts that fingers are too thick for. |
+| [Flush cutter](precision_cutter.md) | 30 | Cuts fine wire and leads right at the board. |
+| [Precision screwdriver](precision_screwdriver.md) | 30 | For instruments, housings and sensors. |
+| [Fine soldering iron](fine_soldering_iron.md) | 31 | A tip like a needle. Solders a board by hand. |
+| [Desoldering pump](desoldering_pump.md) | 31 | Sucks solder away: takes a finished board apart and gives its components back. |
+| [Hand drill](hand_drill.md) | 33 | Drills the holes of a board, one after the other. |
+| [Inspection lens](inspection_lens.md) | 31 | Look at a board or breadboard with it: it tells what is wrong with it. |
+| [Logic probe](logic_probe.md) | 31 | Hold it to a housing or controller: it shows which posts are high, low or open. |
+
+## Era VI, Automation
+
+| Item | Stage | What for |
+|---|---|---|
+| [Electric gripper](electric_gripper.md) | 49 | Tool of a robot. Holds one piece of up to 15 kg, also without current. |
+| [Heavy gripper](heavy_gripper.md) | 50 | Tool of a robot. Four pieces at once or one of up to 120 kg. |
+| [Vacuum gripper](vacuum_gripper.md) | 50 | Tool of a robot. Four light pieces at once, up to 10 kg. Two seconds without current and it lets go. |
+| [Camera](camera_tool.md) | 51 | Tool of a robot. Tells whether a piece is what it should be. |
+| [Assembly tool](assembly_tool.md) | 50 | Tool of a robot. Screws, presses and solders at an assembly station. |
+
+## Era VII, Precision Engineering
+
+| Item | Stage | What for |
+|---|---|---|
+| [Turning tool](turning_tool.md) | 60 | For a CNC lathe: faces, turns and bores. |
+| [Twist drill set](twist_drill.md) | 60 | 3 to 40 mm. For a CNC lathe or mill. |
+| [End mill set](end_mill.md) | 60 | 4 to 20 mm. For a CNC mill: profiles, pockets and slots. |
+| [Gear cutter set](gear_cutter.md) | 60 | One cutter for each module from 1 to 6. For a CNC mill. |
+

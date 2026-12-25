@@ -26,7 +26,7 @@ A flywheel and a crank press casings and brackets out of sheet in one stroke.
 | Output ports | goods at the front |
 | Energy | shaft: every recipe below says its torque; friction 3.0 N·m on top |
 | Buffer | 20 pieces of each material from belts and arms |
-| Replaced in place by | none |
+| Replaced in place by | [Electric press](../manufacturing/electric_press.md) |
 | Automation | belts dock to it by themselves, arms reach it |
 
 ### Recipes
@@ -34,6 +34,18 @@ A flywheel and a crank press casings and brackets out of sheet in one stroke.
 - 3 [Steel sheet](../materials/steel_sheet.md) → 1 [Machine casing](../materials/machine_casing.md) (70.0 N·m, 7.5 runs a minute at 60 rpm)
 - 1 [Steel sheet](../materials/steel_sheet.md) → 8 [Bracket](../materials/bracket.md) (50.0 N·m, 15.0 runs a minute at 60 rpm)
 - 2 [Refined iron](../materials/refined_iron.md) → 2 [Iron plate](../materials/iron_plate.md) (55.0 N·m, 15.0 runs a minute at 60 rpm)
+- 4 [Electrical sheet](../materials/electrical_sheet.md), 2 [Rivets](../materials/rivet.md) → 1 [Laminated core](../materials/laminated_core.md) (55.0 N·m, 15.0 runs a minute at 60 rpm)
+- 3 [Steel sheet](../materials/steel_sheet.md), 1 [Industrial seal](../materials/industrial_seal.md) → 2 [Switch box](../materials/electrical_enclosure.md) (50.0 N·m, 15.0 runs a minute at 60 rpm)
+- 2 [Copper strip](../materials/copper_strip.md), 1 [Tin ingot](../materials/tin_ingot.md) → 8 [Lead frame](../materials/lead_frame.md) (40.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Copper bar](../materials/copper_bar.md) → 4 [Cooling plate](../materials/heat_plate.md) (35.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Refined rubber](../materials/refined_rubber.md) → 4 [Sealing gasket](../materials/sealing_gasket.md) (25.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Copper bar](../materials/copper_bar.md) → 3 [Heat sink blank](../materials/heat_sink_blank.md) (40.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Copper strip](../materials/copper_strip.md), 1 [Refined tin](../materials/refined_tin.md) → 24 [Connector pins](../materials/connector_pins.md) (25.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Steel sheet](../materials/steel_sheet.md) → 4 [Mounting rail](../materials/mounting_rail.md) (25.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Steel tube](../materials/steel_tube.md), 2 [Steel sheet](../materials/steel_sheet.md) → 1 [Robot link](../materials/robot_link.md) (40.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Refined rubber](../materials/refined_rubber.md) → 4 [Suction cup](../materials/suction_cup.md) (20.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Bronze ingot](../materials/bronze_ingot.md) → 4 [Silencer](../materials/silencer.md) (60.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Dense ceramic](../materials/dense_ceramic.md), 1 [Coke](../materials/coke.md), 1 [Steel ingot](../materials/steel_ingot.md) → 6 [Carbide insert](../materials/carbide_insert.md) (70.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 
@@ -48,10 +60,10 @@ A flywheel and a crank press casings and brackets out of sheet in one stroke.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric press](../manufacturing/electric_press.md)
 
 ## Related
 
-[Steel machine frame](../materials/steel_frame.md), [Cast iron](../materials/cast_iron.md), [Flywheel rim](../materials/flywheel_rim.md), [Connecting rod](../materials/connecting_rod.md), [Industrial bearing](../materials/industrial_bearing.md)
+[Steel machine frame](../materials/steel_frame.md), [Cast iron](../materials/cast_iron.md), [Flywheel rim](../materials/flywheel_rim.md), [Connecting rod](../materials/connecting_rod.md), [Industrial bearing](../materials/industrial_bearing.md), [Electric press](../manufacturing/electric_press.md)
 
 [All manufacturing](README.md)

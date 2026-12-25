@@ -26,13 +26,14 @@ Drills flanges and mounting plates.
 | Output ports | goods at the front |
 | Energy | shaft: every recipe below says its torque; friction 0.8 N·m on top |
 | Buffer | 20 pieces of each material from belts and arms |
-| Replaced in place by | none |
+| Replaced in place by | [Electric drill press](../manufacturing/electric_drill_press.md) |
 | Automation | belts dock to it by themselves, arms reach it |
 
 ### Recipes
 
 - 1 [Steel plate](../materials/steel_plate.md) → 2 [Pipe flange](../materials/pipe_flange.md), 1 [Steel scrap](../materials/steel_scrap.md) (26.0 N·m, 7.5 runs a minute at 60 rpm)
 - 1 [Steel plate](../materials/steel_plate.md) → 3 [Mounting plate](../materials/mounting_plate.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- 1 [Steel plate](../materials/steel_plate.md) → 1 [Machine plate](../materials/machine_plate.md) (45.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 
@@ -47,10 +48,10 @@ Drills flanges and mounting plates.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric drill press](../manufacturing/electric_drill_press.md)
 
 ## Related
 
-[Steel machine frame](../materials/steel_frame.md), [Machine spindle](../materials/spindle.md), [Machined gear](../materials/steel_gear.md), [Cutting tool](../materials/cutting_tool.md)
+[Steel machine frame](../materials/steel_frame.md), [Machine spindle](../materials/spindle.md), [Machined gear](../materials/steel_gear.md), [Cutting tool](../materials/cutting_tool.md), [Electric drill press](../manufacturing/electric_drill_press.md)
 
 [All manufacturing](README.md)

@@ -261,10 +261,11 @@ static func give_up(s: GameSession, key: Vector3i) -> Dictionary:
 
 
 ## Marks sites for all cast parts of a plan that do not stand yet. {marked: how many, reason}
-static func from_plan(build: BuildManager, plan: Dictionary, at: Vector2i) -> Dictionary:
+## `later`: only for those the works itself is to cast, or only for the others.
+static func from_plan(build: BuildManager, plan: Dictionary, at: Vector2i, later: bool) -> Dictionary:
 	var groups: Dictionary = {} # [kind, rot, level] -> cells
 	for p: Dictionary in plan["pieces"]:
-		if is_cast(p["kind"]):
+		if is_cast(p["kind"]) and p.get("cast", false) == later:
 			var key: Vector3i = BuildParts.key_of(p["kind"], Blueprints.cell_of(p, at), p["rot"], p["level"])
 			if not build.session.structures.has(key) and not build.session.site_cells.has(key):
 				(groups.get_or_add([p["kind"], int(p["rot"]), int(p["level"])], []) as Array).append(Blueprints.cell_of(p, at))

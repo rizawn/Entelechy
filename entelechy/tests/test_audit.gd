@@ -54,6 +54,34 @@ func _uses(id: String) -> PackedStringArray:
 		out.append("line")
 	if BuildingDB.INFO.values().any(func(i: Dictionary) -> bool: return i.get("fit") == id):
 		out.append("built into a machine")
+	if EraThreeParts.PARTS.has(id):
+		out.append("mounted on a board")
+	if ElParts.all().has(id) or Chips.has(id):
+		out.append("component on a breadboard")
+	if Bread.BOARDS.has(id) or id == "jumper_wire":
+		out.append("holds and joins components")
+	if EraFourItems.INSTRUMENTS.has(id):
+		out.append("stands on the electronics workbench")
+	if EraFive.STUFFS.values().any(func(k: Dictionary) -> bool: return id in [k["blank"], k["coat"]]):
+		out.append("what a circuit board is made of")
+	if ElComputer.SLOTS.has(id):
+		out.append("in a socket of a computer")
+	if id.begins_with("board_") and not Designs.of(id).is_empty():
+		out.append("in an electronics housing")
+	if id in ["multimeter", "logic_probe"]:
+		out.append("measures")
+	if RobotText.TOOLS.has(id) or CncText.TOOLS.has(id):
+		out.append("held by a robot or a machine tool")
+	if id in ["hydraulic_oil", "cutting_fluid", "guided_vehicle", "filter_element"]:
+		out.append("put into a machine")
+	if PartCore.STUFF.values().any(func(x: Array) -> bool: return x.has(id)) or id == "drive_kit":
+		out.append("what own parts and machines are made of")
+	if id == "misfit_part":
+		out.append("waste that has to be sorted out")
+	if id == "desoldering_pump":
+		out.append("takes boards apart")
+	if Rails.CARS.has(id):
+		out.append("runs on rails")
 	if BuildingDB.DRIVE_GEARS.has(id):
 		out.append("gear of a drive")
 	if PlantUse.BUCKETS.has(id) or id in ["priming_bulb", "assembler_upgrade_kit", "marking_stick", "blueprint_sheet"] or GroundUse.HOES.has(id) or GroundUse.SHOVELS.has(id):
@@ -134,7 +162,7 @@ func test_when_everything_can_be_had() -> void:
 		for id: String in [res["item"]] + (res.get("extra", {}) as Dictionary).keys():
 			if id != "":
 				at[id] = 1
-	var other: Array = [["stone_furnace", "ash"], ["empty_bucket", "half_bucket"], ["empty_bucket", "filled_bucket"], ["copper_strip", "wire_offcut"], ["wooden_shovel", "soil"], ["tree_tap", "latex"]]
+	var other: Array = [["stone_furnace", "ash"], ["empty_bucket", "half_bucket"], ["empty_bucket", "filled_bucket"], ["copper_strip", "wire_offcut"], ["wooden_shovel", "soil"], ["tree_tap", "latex"], ["cnc_lathe", "misfit_part"]]
 	for stage in range(1, Quests.TIERS.size() + 1):
 		var grew: bool = true
 		while grew:
@@ -172,18 +200,44 @@ func _survival() -> void:
 
 ## Floor of the class a machine asks for, wide enough for every direction it can face.
 func _floor(base: int) -> void:
-	for x in range(-4, 5):
-		for z in range(-4, 5):
+	for x in range(-6, 7):
+		for z in range(-6, 7):
 			bm.add_part(["foundation", "concrete_foundation", "reinforced_foundation", "heavy_foundation"][base], Vector2i(x, z), 0, 0, 8.0)
 
 
-func test_every_machine_is_placed_saved_and_taken_away_in_four_directions() -> void:
-	var ground_only: PackedStringArray = ["waterwheel", "tree_tap", "water_intake"] # tried at their own places
-	for base in 4:
+## In five parts that can run at the same time; the last takes what wants a foundation.
+func test_every_machine_is_placed_saved_and_taken_away_1() -> void:
+	_placed([0], 0)
+
+
+func test_every_machine_is_placed_saved_and_taken_away_2() -> void:
+	_placed([0], 1)
+
+
+func test_every_machine_is_placed_saved_and_taken_away_3() -> void:
+	_placed([0], 2)
+
+
+func test_every_machine_is_placed_saved_and_taken_away_4() -> void:
+	_placed([0], 3)
+
+
+func test_every_machine_is_placed_saved_and_taken_away_5() -> void:
+	_placed([1, 2, 3], -1)
+
+
+## Each kind in all four directions. `quarter`: only every fourth of them, -1 for all.
+func _placed(bases: Array, quarter: int) -> void:
+	var ground_only: PackedStringArray = ["waterwheel", "hydro_turbine", "tree_tap", "water_intake"] # tried at their own places
+	var nth: int = 0
+	for base: int in bases:
 		_survival()
 		_floor(base)
 		for kind: String in BuildingDB.kinds():
 			if int(BuildingDB.INFO[kind].get("base", 0)) != base or ground_only.has(kind) or BuildingDB.digs(kind):
+				continue
+			nth += 1
+			if quarter >= 0 and nth % 4 != quarter:
 				continue
 			var why: String = ""
 			for rot in 4:

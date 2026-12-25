@@ -8,7 +8,7 @@ A reinforced belt between two of them pulls 600 N·m before it slips.
 | Era | Era II, Industrial Revolution |
 | Category | Transmission |
 | Required research | Stage 18, Industrial power |
-| Workstation | Workbench, Industrial assembler |
+| Workstation | Workbench, Industrial assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ A reinforced belt between two of them pulls 600 N·m before it slips.
 
 - Workbench: 1 [Machined gear](../materials/steel_gear.md), 1 [Steel rod](../materials/steel_rod.md), 2 [Reinforced rubber](../materials/reinforced_rubber.md) → 1 [Steel pulley](../power/steel_pulley.md)
 - Industrial assembler: 1 [Machined gear](../materials/steel_gear.md), 1 [Steel rod](../materials/steel_rod.md), 2 [Reinforced rubber](../materials/reinforced_rubber.md) → 1 [Steel pulley](../power/steel_pulley.md) (40.0 N·m, 5.0 runs a minute at 60 rpm)
+- Assembly station: 1 [Machined gear](../materials/steel_gear.md), 1 [Steel rod](../materials/steel_rod.md), 2 [Reinforced rubber](../materials/reinforced_rubber.md) → 1 [Steel pulley](../power/steel_pulley.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Machine
 

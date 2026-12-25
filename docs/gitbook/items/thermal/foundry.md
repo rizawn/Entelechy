@@ -39,6 +39,8 @@ Pours iron and bronze into sand moulds. Needs a casting frame built in and fresh
 - 1 [Bronze ingot](../materials/bronze_ingot.md), 1 [Foundry sand](../materials/foundry_sand.md) → 2 [Bronze bushing](../materials/bronze_bushing.md), 1 [Burnt moulding sand](../materials/foundry_waste.md) (40 kJ of fire, 7.2 runs a minute in a hot fire)
 - 1 [Bronze ingot](../materials/bronze_ingot.md), 1 [Foundry sand](../materials/foundry_sand.md) → 2 [Bronze fitting](../materials/bronze_fitting.md), 1 [Burnt moulding sand](../materials/foundry_waste.md) (40 kJ of fire, 7.2 runs a minute in a hot fire)
 - 2 [Bronze ingot](../materials/bronze_ingot.md), 1 [Foundry sand](../materials/foundry_sand.md) → 1 [Valve body](../materials/valve_body.md), 1 [Burnt moulding sand](../materials/foundry_waste.md) (50 kJ of fire, 5.8 runs a minute in a hot fire)
+- 4 [Cast iron](../materials/cast_iron.md), 2 [Foundry sand](../materials/foundry_sand.md) → 1 [Robot foot](../materials/robot_foot.md) (80 kJ of fire, 3.6 runs a minute in a hot fire)
+- 12 [Cast iron](../materials/cast_iron.md), 4 [Foundry sand](../materials/foundry_sand.md) → 1 [Machine bed](../materials/machine_bed.md) (120 kJ of fire, 2.4 runs a minute in a hot fire)
 
 ### What its panel says, and what to do
 

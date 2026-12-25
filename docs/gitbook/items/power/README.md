@@ -37,8 +37,8 @@
 
 | Item | Stage | What for |
 |---|---|---|
-| [Industrial steam engine](industrial_engine.md) | 18 | 2400 W from 10 kW of steam. Its governor lets it idle on almost nothing. Needs a heavy foundation. |
-| [Steam turbine](steam_turbine.md) | 18 | 4500 W at 300 rpm from 14 kW of steam. Fast and thrifty, and weak when it stands still. |
+| [Industrial steam engine](industrial_engine.md) | 18 | 2400 W from 10 kW of steam. Needs a heavy foundation. [T] sets its governor, which holds a steady speed. |
+| [Steam turbine](steam_turbine.md) | 18 | 4500 W at 300 rpm from 14 kW of steam. Fast and thrifty, and weak when it stands still. [T] sets its governor. |
 | [Industrial motor](industrial_motor.md) | 18 | 750 W at the shaft from 48 V. Sets a machine free from the line shaft. |
 | [Industrial dynamo](industrial_dynamo.md) | 18 | 2400 W at 48 V and 120 rpm. Connect it with reinforced cable: thin cable would burn it all. |
 | [Steel shaft](steel_shaft.md) | 18 | Runs in greased bronze. Twelve times less drag than a wooden shaft. |
@@ -53,4 +53,39 @@
 | [Disconnect switch](disconnect_switch.md) | 18 | Cuts a heavy line off, so that it can be worked on. |
 | [Circuit breaker](circuit_breaker.md) | 18 | Opens by itself above 40 A. Click it to set it again. |
 | [Distribution panel](distribution_panel.md) | 18 | Shows supply, demand, delivery and losses of the whole net. |
+
+## Era III, Electrical Revolution
+
+| Item | Stage | What for |
+|---|---|---|
+| [River turbine](hydro_turbine.md) | 28 | A propeller in the stream. Its power grows with the cube of the water's speed: twice the speed, eight times the power. |
+
+## Era VII, Precision Engineering
+
+| Item | Stage | What for |
+|---|---|---|
+| [Hydraulic unit](hydraulic_unit.md) | 57 | Pumps oil out of its tank into line P, 20 litres a minute at up to 200 bar. All oil has to come back to TANK. Fill it with hydraulic oil. It runs while ON is high, or always when nothing is wired to ON. |
+| [Relief manifold](relief_manifold.md) | 57 | Opens when line P is pressed harder than it is set, and lets oil run back through T. What it lets go becomes heat. [T] sets it. |
+| [Directional valve](oil_valve.md) | 57 | Coil A leads the oil from P to A and from B to T, coil B the other way round. [T] chooses what the middle does: shut holds, vent lets A and B go, idle sends the pump's oil back. |
+| [Flow regulator](flow_regulator.md) | 57 | No more than its setting gets from A to B, whatever pushes. From B to A it is open. [T] sets it. |
+| [Oil junction](oil_junction.md) | 57 | Six ports that are one. |
+| [Oil filter](oil_filter.md) | 57 | Catches dust and chips. The fuller it gets, the harder oil goes through, and in the end it goes past. Click it with a new filter element. |
+| [Oil cooler](oil_cooler.md) | 57 | Blows air through a bundle of tubes with oil in them. Takes four kilowatts of heat out of hot oil while its fan turns. |
+| [Oil accumulator](oil_accumulator.md) | 57 | Four litres of gas behind rubber. Takes oil in when there is too much and gives it back when all want some at once. Below 60 bar it is empty. |
+| [Hydraulic lift](hydraulic_lift.md) | 57 | Takes up to 20 pieces from behind while it is down and gives them to the front when it is up. A shut valve holds it where it is. |
+| [Hydraulic clamp](hydraulic_clamp.md) | 57 | Holds the work of the machine in front of it. That machine then works only while the clamp is tight. |
+| [Hydraulic motor](hydraulic_motor.md) | 57 | Turns a shaft with oil: slow, strong, and it may stand still under load for as long as it likes. |
+| [Pressure transmitter](pressure_transmitter.md) | 57 | Gives 0 to 10 V for the pressure in its line: 0 to 250 bar in oil, 0 to 10 bar in air. |
+| [Flow transmitter](flow_transmitter.md) | 57 | Gives 0 to 10 V for what flows through it. [T] sets what 10 V stand for. |
+| [Air compressor](air_compressor.md) | 58 | Draws in 250 litres a minute and presses them to up to 8 bar. It runs while ON is high, or always when nothing is wired to ON. Give it a tank. |
+| [Air tank](air_tank.md) | 58 | 200 litres. At 7 bar it holds 1400 litres more than an open one. |
+| [Air service unit](air_service_unit.md) | 58 | Dries and cleans the air and holds OUT at the pressure it is set to. [T] sets it. |
+| [Air junction](air_junction.md) | 58 | Six ports that are one. |
+| [Air valve](air_valve.md) | 58 | Coil A feeds A and lets B out into the open, coil B the other way round. With the spring it needs only coil A and goes back by itself. [T] chooses. |
+| [Air pusher](air_pusher.md) | 58 | Shoves what comes from behind it on to the front. When there is no room in front it stops with the piece before it. |
+| [Air gate](air_gate.md) | 58 | What comes from behind goes left while its rod is in and right while it is out. In between nothing passes. |
+| [Air pick unit](air_gripper.md) | 58 | Jaws on a sliding arm. Air in G closes them on a piece behind, the arm carries it to the front, and without air they let go, wherever that is. |
+| [Air clamp](air_clamp.md) | 58 | Holds light work on the machine in front of it. That machine then works only while the clamp is tight. |
+| [Measuring station](measuring_station.md) | 61 | Feels every piece that comes from behind for two seconds. Good ones go on to the front, others to the right. Click it with a part to say which one is good. |
+| [Machine stand](machine_stand.md) | 62 | Bears a machine of your own. Material comes from behind, what is made leaves to the front and what is bad to the right. Signals go to IN1 to IN4 and come from OUT1 to OUT4. Without a wire at IN1 it is told to run. |
 

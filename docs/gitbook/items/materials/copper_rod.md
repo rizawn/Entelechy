@@ -19,10 +19,10 @@ Turned from plate.
 
 ## Main uses
 
-- Goes into: [Tree tap](../fluids/tree_tap.md), [Wire cutter](../tools/bench_cutter.md), [Copper wire](../materials/copper_wire.md), [Terminal block](../materials/terminal_block.md), [Copper nails](../materials/nails.md)
+- Goes into: [Tree tap](../fluids/tree_tap.md), [Wire cutter](../tools/bench_cutter.md), [Copper wire](../materials/copper_wire.md), [Terminal block](../materials/terminal_block.md), [Copper nails](../materials/nails.md), [Magnet wire](../materials/magnet_wire.md), [Earth rod](../electrical/grounding_rod.md), [Contact wire](../materials/contact_wire.md)
 
 ## Related
 
-[Copper strip](../materials/copper_strip.md), [Copper plate](../materials/copper_plate.md), [Tree tap](../fluids/tree_tap.md), [Wire cutter](../tools/bench_cutter.md), [Copper wire](../materials/copper_wire.md), [Terminal block](../materials/terminal_block.md), [Copper nails](../materials/nails.md)
+[Copper strip](../materials/copper_strip.md), [Copper plate](../materials/copper_plate.md), [Tree tap](../fluids/tree_tap.md), [Wire cutter](../tools/bench_cutter.md), [Copper wire](../materials/copper_wire.md), [Terminal block](../materials/terminal_block.md), [Copper nails](../materials/nails.md), [Magnet wire](../materials/magnet_wire.md), [Earth rod](../electrical/grounding_rod.md), [Contact wire](../materials/contact_wire.md)
 
 [All materials and parts](README.md)

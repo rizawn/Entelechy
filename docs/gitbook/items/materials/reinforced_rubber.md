@@ -18,10 +18,10 @@ Rubber on steel wire, for belts that pull.
 
 ## Main uses
 
-- Goes into: [Industrial seal](../materials/industrial_seal.md), [Steel pulley](../power/steel_pulley.md), [Reinforced cable](../materials/reinforced_cable.md), [Industrial conveyor](../logistics/fast_conveyor.md), [Industrial corner](../logistics/fast_corner.md)
+- Goes into: [Industrial seal](../materials/industrial_seal.md), [Steel pulley](../power/steel_pulley.md), [Reinforced cable](../materials/reinforced_cable.md), [Industrial conveyor](../logistics/fast_conveyor.md), [Industrial corner](../logistics/fast_corner.md), [Feeder cable](../materials/feeder_cable.md), [Railway feeder cable](../materials/railway_cable.md), [Wafer polisher](../manufacturing/wafer_polisher.md), [Hydraulic hose](../materials/hydraulic_hose.md)
 
 ## Related
 
-[Rubber sheet](../materials/rubber_sheet.md), [Steel wire](../materials/steel_wire.md), [Industrial seal](../materials/industrial_seal.md), [Steel pulley](../power/steel_pulley.md), [Reinforced cable](../materials/reinforced_cable.md), [Industrial conveyor](../logistics/fast_conveyor.md), [Industrial corner](../logistics/fast_corner.md)
+[Rubber sheet](../materials/rubber_sheet.md), [Steel wire](../materials/steel_wire.md), [Industrial seal](../materials/industrial_seal.md), [Steel pulley](../power/steel_pulley.md), [Reinforced cable](../materials/reinforced_cable.md), [Industrial conveyor](../logistics/fast_conveyor.md), [Industrial corner](../logistics/fast_corner.md), [Feeder cable](../materials/feeder_cable.md), [Railway feeder cable](../materials/railway_cable.md), [Wafer polisher](../manufacturing/wafer_polisher.md) and 1 more
 
 [All materials and parts](README.md)

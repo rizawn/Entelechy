@@ -1,6 +1,6 @@
 class_name PlantSim
 extends RefCounted
-## Water, steam, fires and the pilot current, ten times a second. This class only decides what is
+## Water, steam, fires and current, ten times a second. This class only decides what is
 ## connected to what and keeps the amounts in the buildings; every flow, boiling, burning and
 ## current comes from SimBridge.plant_step (genesis/plant.h).
 ## Connected pipes of one line form one vessel. Water pipes act as a standpipe: how full the line
@@ -9,9 +9,9 @@ extends RefCounted
 const STEP: float = 0.1
 const TICKS: int = 6
 const PIPE_SPAN: float = 20.0
-const LINES: Dictionary = {"water": ["water_pipe", "fluid_junction", "water_valve", "siphon_valve", "drain_valve", "water_meter"],
-	"steam": ["steam_pipe", "steam_elbow", "steam_junction", "steam_valve", "steam_relief", "steam_gauge", "steam_exhaust", "steam_main", "steam_main_junction", "isolation_valve"]}
-const VALVES: PackedStringArray = ["water_valve", "siphon_valve", "steam_valve", "isolation_valve"]
+const LINES: Dictionary = {"water": ["water_pipe", "fluid_junction", "water_valve", "siphon_valve", "solenoid_valve", "drain_valve", "water_meter"],
+	"steam": ["steam_pipe", "steam_elbow", "steam_junction", "steam_valve", "steam_relief", "steam_gauge", "steam_exhaust", "steam_main", "steam_main_junction", "isolation_valve", "steam_solenoid_valve"]}
+const VALVES: PackedStringArray = ["water_valve", "siphon_valve", "solenoid_valve", "steam_valve", "isolation_valve", "steam_solenoid_valve"]
 const STEAM_W: float = 2400.0 # through one port
 const SEGMENT_LOSS_W: float = 4.0
 const VENT_W: float = 3000.0
@@ -29,7 +29,10 @@ const CUP: int = 8
 
 var sim: MechSim = null
 var session: GameSession = null
-var current: PilotCurrent = null
+var current: Circuits = Circuits.new(self)
+var trains: Trains = null
+var boards: Electronics = null
+var fluids: FluidNet = null
 ## Joules a machine has drawn from its store since the last step (shaft work, not yet converted).
 var drawn: Dictionary = {}
 ## Torque that pumps and dynamos ask of their shaft, N*m.
@@ -47,7 +50,9 @@ var heat: WasteHeat = WasteHeat.new(self)
 func _init(s: MechSim) -> void:
 	sim = s
 	session = s.session
-	current = PilotCurrent.new(self)
+	trains = Trains.new(self)
+	boards = Electronics.new(self)
+	fluids = FluidNet.new(self)
 
 
 func count(entry: String, amount: float) -> void:
@@ -89,9 +94,19 @@ func refresh() -> void:
 		if session.buildings[c]["kind"] == "tree_tap":
 			_taps.append(c)
 	heat.refresh(cells)
+	trains.refresh()
 	current.refresh(cells)
+	boards.refresh(cells)
+	fluids.refresh(cells)
 	for medium: String in LINES:
 		_nets[medium] = _connect(medium, cells)
+
+
+## After oil was poured in.
+func refresh_fluids() -> void:
+	var cells: Array = session.buildings.keys()
+	cells.sort()
+	fluids.refresh(cells)
 
 
 func _connect(medium: String, cells: Array) -> Dictionary:
@@ -99,7 +114,7 @@ func _connect(medium: String, cells: Array) -> Dictionary:
 	var groups: Array = []
 	for c: Vector2i in cells:
 		var kind: String = session.buildings[c]["kind"]
-		if not has(kind, medium) or of.has(c) or _pumps_it(kind, medium):
+		if not has(kind, medium) or of.has(c) or (medium == "water" and has(kind, "lift")):
 			continue
 		of[c] = groups.size()
 		var group: Array[Vector2i] = [c]
@@ -118,7 +133,7 @@ func _connect(medium: String, cells: Array) -> Dictionary:
 		var b: Dictionary = session.buildings[c]
 		if not has(b["kind"], medium):
 			continue
-		if _pumps_it(b["kind"], medium):
+		if (medium == "water" and has(b["kind"], "lift")):
 			var ends: Array = [-1, -1]
 			for i in 2:
 				var side: Vector2i = c + BuildingDB.dir_of(int(b["rot"])) * (1 if i == 1 else -1)
@@ -127,23 +142,19 @@ func _connect(medium: String, cells: Array) -> Dictionary:
 					ends[i] = of[n]
 			_pumps.append([c, ends[0], ends[1]])
 			continue
-		if _shut(b):
+		if shut(b):
 			continue
 		for n: Vector2i in _mates(c, medium):
-			if of.has(n) and of[n] > of[c] and not _shut(session.buildings[n]):
+			if of.has(n) and of[n] > of[c] and not shut(session.buildings[n]):
 				edges.append([of[c], of[n], 0, 0.0, 0.0, null, minf(_bore(c), _bore(n)), _one_way(c, n)])
 		for l: Dictionary in b.get("links", []):
-			if BuildingDB.LINKS[l["item"]] == medium and of[l["to"]] != of[c] and not _shut(session.buildings[l["to"]]):
+			if BuildingDB.LINKS[l["item"]] == medium and of[l["to"]] != of[c] and not shut(session.buildings[l["to"]]):
 				edges.append([of[c], of[l["to"]], 1 if medium == "water" else 0, _crest(c, l["to"]), hose_litres(l), l, 1.0, 0])
 	return {"of": of, "cells": groups, "edges": edges}
 
 
 static func hose_litres(l: Dictionary) -> float:
 	return HOSE_L * int(l["n"])
-
-
-static func _pumps_it(kind: String, medium: String) -> bool:
-	return medium == "water" and has(kind, "lift")
 
 
 ## Size of a machine's steam ports, 1 for ordinary pipe.
@@ -160,12 +171,12 @@ func _one_way(a: Vector2i, b: Vector2i) -> int:
 	return 0
 
 
-static func _shut(b: Dictionary) -> bool:
-	return VALVES.has(b["kind"]) and not b.get("on", true)
+static func shut(b: Dictionary) -> bool:
+	return VALVES.has(b["kind"]) and not b.get("on", not EraThree.el_of(b["kind"]).get("opens", false)) # a magnetic one is shut until its coil lifts it
 
 
 func _is_line(c: Vector2i, medium: String) -> bool:
-	return LINES[medium].has(session.buildings[c]["kind"]) and not _shut(session.buildings[c])
+	return LINES[medium].has(session.buildings[c]["kind"]) and not shut(session.buildings[c])
 
 
 ## Machines whose port of this medium meets one of this machine's.
@@ -232,7 +243,11 @@ func step() -> void:
 	_burn()
 	_flow("water")
 	_flow("steam")
+	trains.step()
+	boards.step()
+	fluids.step()
 	current.step()
+	boards.begin()
 	_tap()
 
 
@@ -247,12 +262,8 @@ func _settle_drawn() -> void:
 			"steam_crank", "steam_engine":
 				heat.condense(c, use_steam(b, work / float(BuildingDB.INFO[b["kind"]].get("eff", STEAM_EFF))), work)
 				count("shaft_from_steam", work)
-			"small_motor":
-				b["heat"] = maxf(float(b.get("heat", 0.0)) - work / PilotCurrent.ELECTRIC_EFF, 0.0)
-				count("shaft_from_current", work)
-			"small_dynamo":
-				b["heat"] = minf(float(b.get("heat", 0.0)) + work * PilotCurrent.ELECTRIC_EFF, PilotCurrent.store_of(b["kind"]) * 2.0)
-				count("shaft_to_dynamo", work)
+			_:
+				current.settle(c, work)
 	drawn.clear()
 
 
@@ -319,15 +330,18 @@ func _burn() -> void:
 			var runs: int = 0
 			while float(e["joule"]) >= float(Processing.recipe_of(e)["heat"]) and Processing.can_work(e):
 				e["joule"] = float(e["joule"]) - float(Processing.recipe_of(e)["heat"])
+				Processing.drink(session, e)
 				Processing.finish(e)
 				runs += 1
 			if runs > 0:
 				sim.finished(c, runs)
+		session.dirty = session.dirty or fuel > 0.0
+		if (BuildingDB.INFO[b["kind"]].get("burns", [""]) as Array).is_empty():
+			continue # glowing wire leaves no ash
 		b["burnt"] = float(b.get("burnt", 0.0)) + fuel
 		if float(b["burnt"]) >= BuildingDB.ASH_J:
 			b["burnt"] = float(b["burnt"]) - BuildingDB.ASH_J
 			Processing._change(b.get_or_add("tray", {}) if BuildingDB.like(b["kind"]) == "boiler" else session.crusher_entry(c)["out"], "ash", 1)
-		session.dirty = session.dirty or fuel > 0.0
 	heat.boil()
 
 
@@ -420,7 +434,7 @@ func _flow(medium: String) -> void:
 				loads[p[0]] = 9.81 * _stroke(pump) * lift / (TAU * PUMP_EFF) if moved > 0.0 else 0.0
 	for i in groups.size():
 		for c: Vector2i in groups[i]:
-			if BuildingDB.like(session.buildings[c]["kind"]) != "boiler" if medium == "steam" else session.buildings[c]["kind"] == "water_meter":
+			if not (BuildingDB.like(session.buildings[c]["kind"]) == "boiler" or session.buildings[c]["kind"] == "steam_pump") if medium == "steam" else LINES["water"].has(session.buildings[c]["kind"]):
 				seen[c] = {"flow": through[i]}
 
 
@@ -478,12 +492,21 @@ func _tap() -> void:
 			session.dirty = true
 
 
-## What drives a steam or electric source right now, 0..1.
+## What a machine of one's own gives a shaft.
+func stand_line(cell: Vector2i) -> Vector2:
+	return (boards.runs[cell] as StandUnit).line() if boards.runs.get(cell) is StandUnit else Vector2.ZERO
+
+
+## What drives a steam engine right now, 0..1.
 func input_of(cell: Vector2i) -> float:
 	var b: Dictionary = session.buildings[cell]
-	if BuildingDB.like(b["kind"]) == "small_motor":
-		return clampf(float(b.get("volts", 0.0)) / PilotCurrent.VOLTS, 0.0, 1.0) * minf(float(b.get("heat", 0.0)) / 10.0, 1.0)
-	return minf(pressure(b) / 0.25, 1.0) if b.get("on", true) else 0.0
+	var held: Array = BuildingDB.INFO[b["kind"]].get("govern", [0])
+	var goal: float = b.get("asked", float(held[int(b.get("set", 0)) % held.size()]))
+	if b.has("asked") and goal < 1.0: # a governor drive holds it shut
+		return 0.0
+	# the governor closes the steam over the last 4 % of its speed
+	var open: float = clampf((1.02 - absf(sim.rpm_of(cell)) / goal) / 0.04, 0.0, 1.0) if goal > 0.0 else 1.0
+	return minf(pressure(b) / 0.25, 1.0) * open if b.get("on", true) else 0.0
 
 
 ## All water (litres) and stored heat (joules) in the world, for the books.

@@ -26,7 +26,7 @@ Double batches, 240 litres of its own water. Feed it by belt and let a belt carr
 | Output ports | goods at the front |
 | Energy | shaft: every recipe below says its torque; friction 2.0 N·m on top |
 | Buffer | 20 pieces of each material from belts and arms; 240 litres of water |
-| Replaced in place by | none |
+| Replaced in place by | [Electric concrete mixer](../manufacturing/electric_concrete_mixer.md) |
 | Automation | belts dock to it by themselves, arms reach it |
 
 ### Recipes
@@ -48,10 +48,10 @@ Double batches, 240 litres of its own water. Feed it by belt and let a belt carr
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric concrete mixer](../manufacturing/electric_concrete_mixer.md)
 
 ## Related
 
-[Steel machine frame](../materials/steel_frame.md), [Steel plate](../materials/steel_plate.md), [Machined gear](../materials/steel_gear.md), [Industrial bearing](../materials/industrial_bearing.md), [Industrial pump](../fluids/industrial_pump.md)
+[Steel machine frame](../materials/steel_frame.md), [Steel plate](../materials/steel_plate.md), [Machined gear](../materials/steel_gear.md), [Industrial bearing](../materials/industrial_bearing.md), [Industrial pump](../fluids/industrial_pump.md), [Electric concrete mixer](../manufacturing/electric_concrete_mixer.md)
 
 [All manufacturing](README.md)

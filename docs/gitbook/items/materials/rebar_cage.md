@@ -8,7 +8,7 @@ Set one into every cell of reinforced formwork before you pour.
 | Era | Era II, Industrial Revolution |
 | Category | Parts |
 | Required research | Stage 15, Concrete |
-| Workstation | Workbench, Industrial assembler |
+| Workstation | Workbench, Industrial assembler, Assembly station |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Set one into every cell of reinforced formwork before you pour.
 
 - Workbench: 2 [Rebar](../materials/rebar.md), 4 [Rebar ties](../materials/rebar_tie.md) → 1 [Rebar cage](../materials/rebar_cage.md) (needs a [Rebar bender](../tools/rebar_bender.md) in the bag)
 - Industrial assembler: 2 [Rebar](../materials/rebar.md), 4 [Rebar ties](../materials/rebar_tie.md) → 1 [Rebar cage](../materials/rebar_cage.md) (30.0 N·m, 15.0 runs a minute at 60 rpm)
+- Assembly station: 2 [Rebar](../materials/rebar.md), 4 [Rebar ties](../materials/rebar_tie.md) → 1 [Rebar cage](../materials/rebar_cage.md) (0.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Main uses
 

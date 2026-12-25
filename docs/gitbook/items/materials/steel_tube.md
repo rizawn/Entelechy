@@ -18,10 +18,10 @@ For high pressure.
 
 ## Main uses
 
-- Goes into: [Industrial boiler](../thermal/industrial_boiler.md), [Steam main](../thermal/steam_main.md)
+- Goes into: [Industrial boiler](../thermal/industrial_boiler.md), [Steam main](../thermal/steam_main.md), [Floodlight](../electrical/arc_floodlight.md), [Rail signal](../railway/rail_signal.md), [Railway mast](../railway/catenary_mast.md), [Current collector](../materials/current_collector.md), [Temperature sensor](../electronics/temperature_sensor.md), [Signal tower](../electronics/signal_tower.md), [Robot link](../materials/robot_link.md), [Crane mast](../materials/crane_mast.md), [Honed tube](../materials/honed_tube.md), [Oil filter](../power/oil_filter.md)
 
 ## Related
 
-[Steel plate](../materials/steel_plate.md), [Industrial boiler](../thermal/industrial_boiler.md), [Steam main](../thermal/steam_main.md)
+[Steel plate](../materials/steel_plate.md), [Industrial boiler](../thermal/industrial_boiler.md), [Steam main](../thermal/steam_main.md), [Floodlight](../electrical/arc_floodlight.md), [Rail signal](../railway/rail_signal.md), [Railway mast](../railway/catenary_mast.md), [Current collector](../materials/current_collector.md), [Temperature sensor](../electronics/temperature_sensor.md), [Signal tower](../electronics/signal_tower.md), [Robot link](../materials/robot_link.md) and 3 more
 
 [All materials and parts](README.md)

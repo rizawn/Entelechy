@@ -4,6 +4,8 @@ extends SceneTree
 ##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- industry [preset]
 ##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- steam [preset] [soak seconds]
 ##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- era2 [preset]
+##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- era3 [preset] [soak seconds]
+##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- save [preset] <world.json>
 ## Untyped on purpose: the "world" part also runs against the released v0.2.0 sources.
 
 const SHOP = ["crank", "shaft", "gears", "shaft", "crusher"]
@@ -28,13 +30,18 @@ func _run():
 	print("BENCH %s, %s, %s, preset %d" % [RenderingServer.get_video_adapter_name(), OS.get_processor_name(), root.size, Settings.preset])
 	w = WorldView.new()
 	root.add_child(w)
-	w.start(GameSession.create_new(42, "creative"))
+	w.start(SaveManager.load_game(args[2])["session"] if args[0] == "save" else GameSession.create_new(42, "creative"))
 	if args[0] == "world":
 		await _world()
 	elif args[0] == "steam":
 		await _steam(int(args[2]) if args.size() > 2 else 0)
+	elif args[0] == "save":
+		await _look(false, Vector3(w.session.buildings.keys()[-1].x, 0, w.session.buildings.keys()[-1].y), 35, 40, 45.0)
+		await _measure("played world", "| %d machines, %d parts, %d trains" % [w.session.buildings.size(), w.session.structures.size(), w.session.trains.size()])
 	elif args[0] == "era2":
 		await _era2()
+	elif args[0] == "era3":
+		await _era3(int(args[2]) if args.size() > 2 else 0)
 	else:
 		await _industry()
 	quit()
@@ -182,6 +189,10 @@ func _steam(soak):
 		await _measure("steam, %d machines" % (works * 20), "| whole tick %.3f ms, %d pieces so far" % [tick, int(s.stats.get("made:crushed_ore", 0))])
 		w.sim.set_physics_process(false)
 	w.sim.set_physics_process(true)
+	await _soak(soak)
+
+
+func _soak(soak):
 	for i in range(0, soak, 60):
 		var t0 = Time.get_ticks_msec()
 		while Time.get_ticks_msec() - t0 < 60000:
@@ -245,3 +256,78 @@ func _era2():
 					w.build.add_part("reinforced_column", Vector2i(130 + x, 90 + z), 0, level, w.build.base_y(Vector2i(130, 90)))
 	await _look(false, Vector3(136, 0, 96), 35, 30, 30.0)
 	await _measure("four storeys", "| %d parts" % s.structures.size())
+
+
+## Electrical works of twenty pieces: alternator with its engine, busbar, breaker, transformer, contactor, meters,
+## lamps, motors with loads, battery with its charger. All of them on their own cables, all under current.
+func _era3(soak):
+	await _look(false, Vector3(10, 0, 10), 35, 50, 45.0)
+	var s = w.session
+	var line = [["industrial_engine", 2, 0], ["three_phase_alternator", 3, 0], ["busbar", 5, 0], ["motor_breaker", 6, 0], ["three_phase_motor", 9, 0], ["load", 10, 0], ["lighting_transformer", 5, 1], ["line_breaker", 6, 1],
+		["factory_lamp", 7, 1], ["induction_motor", 8, 1], ["load", 9, 1], ["battery_charger", 5, 2], ["battery_bank", 6, 2], ["electric_lamp", 7, 2], ["control_transformer", 8, 2], ["control_contactor", 9, 2],
+		["signal_lamp", 10, 2], ["voltmeter", 10, 1], ["frequency_meter", 0, 1], ["wattmeter", 1, 1]]
+	# from, to, cable, posts at each end
+	var cables = [[1, 2, "three_core_cable", 0, 0], [2, 3, "three_core_cable", 0, 0], [3, 4, "three_core_cable", 1, 0], [2, 6, "reinforced_cable", 0, 0], [6, 7, "reinforced_cable", 1, 0], [7, 8, "insulated_cable", 1, 0],
+		[8, 9, "insulated_cable", 0, 0], [6, 11, "insulated_cable", 1, 0], [11, 12, "insulated_cable", 1, 0], [12, 13, "insulated_cable", 0, 0], [7, 14, "insulated_cable", 1, 0], [14, 15, "control_wire", 2, 6], [14, 15, "control_wire", 3, 7],
+		[14, 16, "insulated_cable", 1, 0], [8, 17, "insulated_cable", 0, 0], [6, 18, "insulated_cable", 1, 0], [6, 19, "insulated_cable", 1, 0]]
+	w.sim.set_physics_process(false)
+	var works = 0
+	process_frame.connect(func(): _steam_for(s.buildings.size() / 20)) # full boilers, or the engines run dry within seconds
+	for target in [1, 5, 25, 50]:
+		while works < target:
+			var o = Vector2i((works % 5) * 13 - 25, (works / 5) * 5 - 15)
+			for p in line:
+				s.buildings[o + Vector2i(p[1], p[2])] = {"kind": p[0], "rot": 0}
+			s.buildings[o + Vector2i(2, 0)]["set"] = 3
+			for l in cables:
+				var from = s.buildings[o + Vector2i(line[l[0]][1], line[l[0]][2])]
+				if not from.has("links"):
+					from["links"] = []
+				from["links"].append({"to": o + Vector2i(line[l[1]][1], line[l[1]][2]), "item": l[2], "n": 2, "fill": 0.0, "a": l[3], "b": l[4]})
+			works += 1
+			for p in line:
+				w.build._spawn(o + Vector2i(p[1], p[2]))
+		s.index_covers()
+		w.build.buildings_changed.emit()
+		var t = Time.get_ticks_usec()
+		w.sim.mark_dirty()
+		w.sim.refresh()
+		var rebuild = (Time.get_ticks_usec() - t) / 1000.0
+		_steam_for(works)
+		for i in 3600:
+			if i % 60 == 0:
+				_steam_for(works)
+			w.sim.advance(1.0 / 60.0)
+		_steam_for(works)
+		t = Time.get_ticks_usec()
+		for i in 600:
+			if i % 60 == 0:
+				_steam_for(works)
+			w.sim.advance(1.0 / 60.0)
+		var tick = (Time.get_ticks_usec() - t) / 600000.0
+		var o0 = Vector2i(-25, -15)
+		# Read before the steps below: they take current without turning the shafts, and the alternators run empty.
+		var lit = "motor %.0f rpm, lamp %.0f W" % [w.sim.rpm_of(o0 + Vector2i(9, 0)), w.sim.plant.current.by_cell[o0 + Vector2i(7, 1)].watts]
+		var step = 0
+		t = Time.get_ticks_usec()
+		for i in 60:
+			w.sim.plant.current.step()
+			step += 1
+		step = (Time.get_ticks_usec() - t) / 1000.0 / step
+		_steam_for(works)
+		for i in 60: # everything under current again before the frames are measured
+			w.sim.advance(1.0 / 60.0)
+		w.sim.set_physics_process(true)
+		await _measure("era 3, %d machines" % (works * 20), "| rebuild %.1f ms, whole tick %.3f ms, one current step %.3f ms, %d parts, %s" % [
+			rebuild, tick, step, w.sim.plant.current.parts.size(), lit])
+		w.sim.set_physics_process(false)
+	w.sim.set_physics_process(true)
+	await _soak(soak)
+	var o = Vector2i(-25, -15)
+	print("BENCH at the end: motor %.0f rpm, lamp %.0f W" % [w.sim.rpm_of(o + Vector2i(9, 0)), w.sim.plant.current.by_cell[o + Vector2i(7, 1)].watts])
+
+
+func _steam_for(works):
+	for n in works:
+		var e = w.session.buildings[Vector2i((n % 5) * 13 - 25, (n / 5) * 5 - 15) + Vector2i(2, 0)]
+		e["steam"] = PlantSim.capacity(e, "steam")

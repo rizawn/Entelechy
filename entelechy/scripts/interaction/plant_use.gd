@@ -13,10 +13,13 @@ const HANDFUL: int = 5 # pieces of fuel per click
 
 var i: Interaction = null
 var link_from: Variant = null # first end of the hose or cable in the hand
+var way_from: int = 0 # and the posts it is tied to
+var circuit: CircuitUse = null
 
 
 func _init(interaction: Interaction) -> void:
 	i = interaction
+	circuit = CircuitUse.new(i)
 
 
 ## What a click on this machine means now: "" when it is not about this class.
@@ -24,9 +27,12 @@ func _means(cell: Vector2i, kind: String) -> String:
 	var b: Dictionary = i.session.buildings[cell]
 	var info: Dictionary = BuildingDB.INFO[kind]
 	var id: String = i.held()
-	kind = BuildingDB.like(kind)
 	if BuildingDB.LINKS.has(id):
 		return "link" if info.has(BuildingDB.LINKS[id]) else ""
+	if circuit.means(cell, b, id) != "":
+		return "circuit"
+	var coil: bool = EraThree.el_of(kind).get("opens", false) # a magnet works this valve, no hand
+	kind = BuildingDB.like(kind)
 	if BUCKETS.has(id) and (POURS.has(kind) or DRAWS.has(kind) or (info.has("litres") and BuildingDB.is_station(kind))):
 		return "pour" if BUCKETS[id] > 0 else "draw" if DRAWS.has(kind) else "empty"
 	if id == "priming_bulb" and info.has("water"):
@@ -47,7 +53,7 @@ func _means(cell: Vector2i, kind: String) -> String:
 		return "filter" if id != "" and b.get("filter") != id and not i.session.is_creative() else "swing"
 	if kind == "fuse_module" and b.get("tripped", false):
 		return "fuse"
-	return "toggle" if TOGGLES.has(kind) else ""
+	return "toggle" if TOGGLES.has(kind) and not coil else ""
 
 
 func prompt(cell: Vector2i, kind: String) -> String:
@@ -56,7 +62,10 @@ func prompt(cell: Vector2i, kind: String) -> String:
 	var item: String = ItemDB.item_name(id).to_lower() if id != "" else ""
 	match _means(cell, kind):
 		"link":
-			return "[LMB] Tie the %s here" % item if link_from != null else "[LMB] Start or take off a %s" % item
+			var post: String = circuit.way_text(cell, id) if CircuitUse.has_ways(id) else ""
+			return "[LMB] Tie the %s here%s" % [item, post] if link_from != null else "[LMB] Start or take off a %s%s" % [item, post]
+		"circuit":
+			return circuit.prompt(cell, b, circuit.means(cell, b, id))
 		"pour":
 			return "[LMB] Pour 5 litres in   (%.0f of %.0f)" % [float(b.get("water", 0.0)), BuildingDB.INFO[kind]["litres"]]
 		"draw":
@@ -86,7 +95,7 @@ func prompt(cell: Vector2i, kind: String) -> String:
 		"fuse":
 			return "[LMB] Set the fuse again"
 		"toggle":
-			return "[LMB] %s the %s" % ["Close" if b.get("on", not SHUT_AT_FIRST.has(kind)) else "Open", TOGGLES[BuildingDB.like(kind)]]
+			return "[LMB] %s the %s" % ["Close" if b.get("on", not SHUT_AT_FIRST.has(kind)) else "Open", TOGGLES[BuildingDB.like(kind)]] + ("   [T] governor: %s" % CircuitText.setting(kind, b) if BuildingDB.INFO[kind].has("govern") else "")
 	return ""
 
 
@@ -101,6 +110,8 @@ func operate(cell: Vector2i, kind: String) -> bool:
 			return false
 		"link":
 			done = "operate" if _link(cell, id) else ""
+		"circuit":
+			done = circuit.operate(cell, b, circuit.means(cell, b, id))
 		"pour":
 			if float(b.get("water", 0.0)) + 5.0 > float(BuildingDB.INFO[kind]["litres"]):
 				i._toast("There is no room for 5 more litres", 2)
@@ -179,6 +190,7 @@ func operate(cell: Vector2i, kind: String) -> bool:
 			i._toast("The arm puts things %s" % Arms.DROP_NAMES[int(b["drop"])], 0)
 		"fuse":
 			i.build.configure(cell, "tripped", null)
+			i.session.count_stat("breaker_reset", 1)
 			i._toast("Fuse set. If it opens again, take a load off the line.", 0)
 		"toggle":
 			i.build.configure(cell, "on", not b.get("on", not SHUT_AT_FIRST.has(kind)))
@@ -189,12 +201,20 @@ func operate(cell: Vector2i, kind: String) -> bool:
 	return true
 
 
-## The second key: how far an inserter reaches.
+## The second key: the posts a cable goes to, a setting, how far an inserter reaches.
 func configure(cell: Vector2i) -> void:
 	var b: Dictionary = i.session.buildings[cell]
-	if BuildingDB.like(b["kind"]) == "steam_inserter" and int(b.get("phase", Arms.WAIT)) == Arms.WAIT:
+	if holds_cable(cell):
+		circuit.next_way(cell, i.held())
+	elif circuit.next_setting(cell) or i.rail.configure(cell) or i.store.configure(cell):
+		pass
+	elif BuildingDB.like(b["kind"]) == "steam_inserter" and int(b.get("phase", Arms.WAIT)) == Arms.WAIT:
 		i.build.configure(cell, "reach", 1 if int(b.get("reach", 2)) == 2 else 2)
 		i._toast("The arm takes from %d cell%s ahead" % [b["reach"], "s" if b["reach"] == 2 else ""], 0)
+
+
+func holds_cable(cell: Vector2i) -> bool:
+	return CircuitUse.has_ways(i.held()) and BuildingDB.INFO[i.session.buildings[cell]["kind"]].has(BuildingDB.LINKS[i.held()])
 
 
 func _say_drive(b: Dictionary) -> void:
@@ -221,15 +241,20 @@ func _give(items: Dictionary) -> bool:
 # ---------------------------------------------------------------- hoses and cables
 
 func _link(cell: Vector2i, item: String) -> bool:
+	var here: int = circuit.way_on(cell, item) if CircuitUse.has_ways(item) else 0
 	if link_from == null or not i.session.buildings.has(link_from):
 		link_from = cell
+		way_from = here
 		i._toast("%s in hand: click the other end (Esc cancels). Click the same two again to take one off." % ItemDB.item_name(item), 0)
 		return true
 	var from: Vector2i = link_from
 	link_from = null
-	var at: Array = Ports.link_between(i.session.buildings, from, cell, item)
+	circuit.forget()
+	var at: Array = Ports.link_between(i.session.buildings, from, cell, item, way_from, here)
 	if not at.is_empty():
 		var l: Dictionary = i.session.buildings[at[0]]["links"][at[1]]
+		if EraThree.CABLES.has(item):
+			return circuit.take_off([at[0], l])
 		if not _give({item: int(l["n"])}):
 			return false
 		i.sim.plant.count("spilled", float(l["fill"]))
@@ -246,9 +271,18 @@ func _link(cell: Vector2i, item: String) -> bool:
 		i._toast("Does not work: %s" % why, 2)
 		return false
 	_spend(item, n)
-	i.build.configure(from, "links", (i.session.buildings[from].get("links", []) as Array) + [{"to": cell, "item": item, "n": n, "fill": 0.0}])
+	i.build.configure(from, "links", (i.session.buildings[from].get("links", []) as Array) + [_new_link(cell, item, n, way_from, here)])
 	i._toast("%d m of %s" % [n, ItemDB.item_name(item).to_lower()], 1)
 	return true
+
+
+static func _new_link(to: Vector2i, item: String, n: int, a: int, b: int) -> Dictionary:
+	var l: Dictionary = {"to": to, "item": item, "n": n, "fill": 0.0}
+	if a > 0: # the first posts are what a cable without a word about it means
+		l["a"] = a
+	if b > 0:
+		l["b"] = b
+	return l
 
 
 # ---------------------------------------------------------------- the bucket at open water

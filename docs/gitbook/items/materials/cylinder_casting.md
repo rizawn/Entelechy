@@ -18,10 +18,10 @@ Thick wall, to be bored out.
 
 ## Main uses
 
-- Goes into: [Industrial pump](../fluids/industrial_pump.md), [Steam pump](../fluids/steam_pump.md), [Industrial steam engine](../power/industrial_engine.md), [Steam drill](../mining/steam_drill.md)
+- Goes into: [Industrial pump](../fluids/industrial_pump.md), [Steam pump](../fluids/steam_pump.md), [Industrial steam engine](../power/industrial_engine.md), [Steam drill](../mining/steam_drill.md), [Compressor head](../materials/compressor_head.md)
 
 ## Related
 
-[Cast iron](../materials/cast_iron.md), [Foundry sand](../materials/foundry_sand.md), [Industrial pump](../fluids/industrial_pump.md), [Steam pump](../fluids/steam_pump.md), [Industrial steam engine](../power/industrial_engine.md), [Steam drill](../mining/steam_drill.md)
+[Cast iron](../materials/cast_iron.md), [Foundry sand](../materials/foundry_sand.md), [Industrial pump](../fluids/industrial_pump.md), [Steam pump](../fluids/steam_pump.md), [Industrial steam engine](../power/industrial_engine.md), [Steam drill](../mining/steam_drill.md), [Compressor head](../materials/compressor_head.md)
 
 [All materials and parts](README.md)
