@@ -24,7 +24,7 @@ func _depth(id: String, seen: Array) -> int:
 
 
 func _initialize() -> void:
-	var out: PackedStringArray = ["# Inventory of 1.0.0", "", "Written by `entelechy/tests/inventory.gd` from the registries.", "", "| What | Number |", "|---|---|"]
+	var out: PackedStringArray = ["# Inventory of 1.0.1", "", "Written by `entelechy/tests/inventory.gd` from the registries.", "", "| What | Number |", "|---|---|"]
 	var goals: int = 0
 	for t: Dictionary in Quests.TIERS:
 		goals += (t["goals"] as Array).size()

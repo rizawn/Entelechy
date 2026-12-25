@@ -300,7 +300,7 @@ func _stage_6() -> void:
 		var put: int = stock(pair[0], pair[1], pair[2])
 		check("crate.filled_%s" % pair[1], put == pair[2], "%d put in" % put)
 	await machines(60.0)
-	check("auto.both_run", say(mill) == "PROCESSING" and say(saw) == "PROCESSING" and say(mill + d) == "PROCESSING", "%s / %s / %s" % [say(mill), say(saw), say(mill + d)])
+	check("auto.both_run", say(mill) == "PROCESSING" and say(saw) == "PROCESSING" and say(mill + d) == "RUNNING", "%s / %s / %s" % [say(mill), say(saw), say(mill + d)])
 	await view(j + d, 13.0, 200, 32, "industry_running")
 	await view(mill, 6.0, 230, 30, "logistics")
 	await _shed()

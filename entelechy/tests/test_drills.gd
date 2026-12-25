@@ -77,7 +77,9 @@ func test_steam_and_housed_drills_bring_it_up() -> void:
 			check(sim.diagnose(mid).begins_with("FAULT"), "no crown, no work: %s" % sim.diagnose(mid))
 			eq(sim.plant.boards.runs[mid].serve(DrillUnit.CROWN), "", "a crown fits")
 		_up(mid, 2.0)
-		near(_up(mid, 60.0), Drills.rate(kind) * float(field_["quality"]), maxf(Drills.TIERS[kind][1], Drills.rate(kind) * 0.05), "%s, a minute, to the run" % kind)
+		var up: float = _up(mid, 60.0)
+		print("MEASURED %s %s %.1f %.1f %.0f %.0f" % [kind, "steam" if BuildingDB.INFO[kind].has("joules") else "400 V", up / float(field_["quality"]), Drills.TIERS[kind][4], Drills.rate(kind), Drills.TIERS[kind][4]])
+		near(up, Drills.rate(kind) * float(field_["quality"]), maxf(Drills.TIERS[kind][1], Drills.rate(kind) * 0.05), "%s, a minute, to the run" % kind)
 		if kind == "cnc_rig":
 			check(float(s.buildings[mid]["bits"][DrillUnit.CROWN]) > 0.0, "the crown wears")
 		s.buildings[mid]["steam"] = 0.0

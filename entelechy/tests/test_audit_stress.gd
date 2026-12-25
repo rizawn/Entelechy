@@ -274,8 +274,8 @@ func _build_qa_world() -> void:
 		var at: Vector2i = Vector2i(-40 + n % 14 * 6, 22 + n / 14 * 6)
 		n += 1
 		_clear_at(Vector3(at.x, 0, at.y))
-		for x in range(-2, 3):
-			for z in range(-2, 3):
+		for x in range(-5, 6):
+			for z in range(-5, 6):
 				if BuildingDB.cells_of(at, {"kind": kind, "rot": 0}).has(at + Vector2i(x, z)) or maxi(absi(x), absi(z)) < 2: # a world holds only so many parts
 					bm.add_part("heavy_foundation", at + Vector2i(x, z), 0, 0, 8.0)
 		_put(kind, at.x, at.y)
@@ -299,8 +299,13 @@ func _build_qa_world() -> void:
 		for id: String in ids.slice(i, i + 12):
 			s.buildings[c]["items"][id] = 5
 	_world(s, false) # patches, trees and the lake as nature made them
+	var fields: Array[Dictionary] = []
+	for i in 625:
+		fields.append_array(cm.gen.fields_in(Vector2i(i % 25 - 12, i / 25 - 12)))
 	for kind: String in BuildingDB.kinds():
-		if BuildingDB.digs(kind) or kind in ["waterwheel", "hydro_turbine", "tree_tap", "water_intake"]:
+		if BuildingDB.digs(kind):
+			check(_on_a_field(kind, fields), "a place for %s" % kind)
+		elif kind in ["waterwheel", "hydro_turbine", "tree_tap", "water_intake"]:
 			var spot: Array = _spot("waterwheel" if kind == "hydro_turbine" else kind)
 			if check(not spot.is_empty(), "a place for %s" % kind):
 				if kind == "hydro_turbine":
@@ -312,12 +317,30 @@ func _build_qa_world() -> void:
 	check(kept["ok"], "kept: %s" % kept.get("error", ""))
 
 
+## A drill in the middle of a field of its own, on a floor that carries the heaviest.
+func _on_a_field(kind: String, fields: Array[Dictionary]) -> bool:
+	for f: Dictionary in fields:
+		var mid: Vector2i = Vector2i(floori(f["pos"].x), floori(f["pos"].y))
+		if BuildingDB.like(kind) == "quarry_machine" and not Drills.QUARRY_VEINS.has(f["kind"]) or f["r"] < 4.0 or s.buildings.has(mid):
+			continue
+		_clear_at(Vector3(mid.x, 0, mid.y))
+		var y: float = bm.base_y(mid) + 0.3
+		for c: Vector2i in BuildingDB.cells_of(mid, {"kind": kind, "rot": 0}):
+			bm.add_part("reinforced_foundation", c, 0, 0, y)
+		fields.erase(f)
+		if bm.check_place(kind, mid, 0)["ok"]:
+			_put(kind, mid.x, mid.y)
+			return true
+	return false
+
+
 ## Felled for good, so that nothing grows through a machine when the world is opened.
 func _clear_at(at: Vector3) -> void:
 	cm.load_all_around(at)
 	for c: Vector2i in cm.chunks:
 		for id: String in cm.get_chunk(c).resources:
-			s.depleted[id] = 0
+			if not Deposits.is_patch(cm.get_chunk(c).resources[id]["kind"]): # that would be the end of the field
+				s.depleted[id] = 0
 		cm.get_chunk(c).resources.clear()
 
 

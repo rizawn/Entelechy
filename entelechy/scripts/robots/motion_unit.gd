@@ -231,11 +231,11 @@ const KEYS: PackedStringArray = ["x", "off", "homed", "jam", "seats", "bolt"]
 
 
 static func read(e: Dictionary, b_: Dictionary) -> String:
-	for k: String in ["x", "off", "bolt"]:
-		if e.has(k):
-			if not GameSession._number(e[k], 4.0):
+	for k: Array in [["axis_x", "x"], ["off", "off"], ["bolt", "bolt"]]:
+		if e.has(k[0]):
+			if not GameSession._number(e[k[0]], 4.0):
 				return "invalid place of an axis"
-			b_[k] = float(e[k])
+			b_[k[1]] = float(e[k[0]])
 	for k: String in ["homed", "jam"]:
 		if e.get(k) == true:
 			b_[k] = true

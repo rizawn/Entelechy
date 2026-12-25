@@ -2,7 +2,7 @@ class_name ElIo
 extends RefCounted
 ## Saving what is electronic in a machine, and strict reading of it from an untrusted file.
 
-const KEYS: PackedStringArray = ["bread", "made", "live", "lab", "tools", "core", "rel", "duty", "node", "tag", "text", "cpu", "slots", "rack", "screen", "up", "watch", "log", "robot", "was", "kept", "memory", "peer", "outs", "wait_s", "uid", "told", "crane", "counted", "x", "off", "homed", "jam", "seats", "bolt"]
+const KEYS: PackedStringArray = ["bread", "made", "live", "lab", "tools", "core", "rel", "duty", "node", "tag", "text", "cpu", "slots", "rack", "screen", "up", "watch", "log", "robot", "was", "kept", "memory", "peer", "outs", "wait_s", "uid", "told", "crane", "counted", "off", "homed", "jam", "seats", "bolt"]
 const TAG: int = 24 # signs in the name of a device
 
 
@@ -10,6 +10,8 @@ static func write(b: Dictionary, row: Dictionary) -> void:
 	for k: String in KEYS:
 		if b.has(k):
 			row[k] = b[k].duplicate(true) if b[k] is Dictionary or b[k] is Array else b[k]
+	if b.has("x"): # the place of an axis; "x" in the row is the cell it stands on
+		row["axis_x"] = b["x"]
 	if b.get("paused", false): # a program that was stopped by hand
 		row["paused"] = true
 

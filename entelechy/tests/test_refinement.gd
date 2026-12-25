@@ -17,7 +17,7 @@ func test_an_alarm_says_its_whole_text() -> void:
 	var says: String = "A train waits and there is nothing for it in the racks of the store"
 	var p: PlcText = PlcText.read("in HOT 1.1\nalarm OVER if HOT \"%s\"" % says)
 	eq(p.faults, [], "a sentence is allowed")
-	eq(p.screen[-1], ["alarm", "OVER", says], "all of it")
+	eq((p.screen[-1] as Array).slice(0, 3), ["alarm", "OVER", says], "all of it")
 	check(not PlcText.read("in HOT 1.1\nalarm OVER if HOT \"%s\"" % "x".repeat(PlcText.ALARM_LONG + 1)).faults.is_empty(), "a longer one is a mistake with a line")
 
 
@@ -47,3 +47,21 @@ func test_far_rivers_have_no_steps() -> void:
 ## A-04: no two buttons of one screen have the same words.
 func test_the_workbench_has_one_drawing_page() -> void:
 	check(not (LabView.DESK as Array).has("Drawing") and (LabView.DESK as Array).has("Circuit drawings"), str(LabView.DESK))
+
+
+## R-12: an axis wrote how far it had gone over the column it stands on: a world with one was not saved, or it stood
+## somewhere else afterwards.
+func test_an_axis_stays_where_it_stands() -> void:
+	var fresh: Vector2i = _put("linear_axis", 9, 0)
+	var gone: Vector2i = _put("stepper_axis", -9, 4)
+	var table: Vector2i = _put("indexing_table", 9, 6)
+	s.buildings[gone].merge({"x": 0.4, "off": 0.1, "homed": true}, true)
+	s.buildings[table]["x"] = 3.0
+	var r: Dictionary = GameSession.from_payload(JSON.parse_string(JSON.stringify(s.to_payload())))
+	if not check(r["ok"], r["error"]):
+		return
+	var b: Dictionary = r["session"].buildings
+	eq([b.has(fresh), b.has(gone), b.has(table)], [true, true, true], "all three where they were")
+	near(b[fresh].get("x", 0.0), 0.0, 0.0001, "the new one has not moved")
+	near(b[gone]["x"], 0.4, 0.0001, "the other stands where it was")
+	near(b[table]["x"], 3.0, 0.0001, "and so does the table")

@@ -52,7 +52,7 @@ const MACHINES: Dictionary = {
 	"multi_drill": {"name": "Multi-head drill", "group": "Processing", "ports": [], "digs": true, "covers": [Vector2i(-1, 0), Vector2i(0, -1), Vector2i(-1, -1), Vector2i(0, 1), Vector2i(-1, 1)], "base": 1, "shop": true, "unit": true, "data": true, "holds": 400, "probe": true, "sets": STORES,
 		"heads": [Vector2i(0, 0), Vector2i(0, -1), Vector2i(0, 1)], "el": {"type": "housing", "posts": SIGNALS, "v": 400.0, "w": 6000.0, "links": 14}, "role": "Three heads side by side. A head that stands beside the ore, or for which there is no current, brings up nothing."},
 	"hydraulic_drill": {"name": "Hydraulic deep drill", "group": "Processing", "ports": [], "digs": true, "covers": [Vector2i(-1, 0), Vector2i(0, 1), Vector2i(-1, 1)], "base": 1, "inertia": 20.0, "friction": 1.5, "source": EraThree.LINE, "holds": 400, "probe": true,
-		"fluid": {"of": "oil", "ports": ["A", "B"], "text": "motor {n} A B 110 cm3 0 N*m"}, "role": "Oil turns it, slow and strong, down to the deep layer. A hydraulic unit with 20 litres a minute is just enough; all the oil comes back."},
+		"fluid": {"of": "oil", "ports": ["A", "B"], "text": "motor {n} A B 110 cm3 0 N*m"}, "role": "Oil turns it, slow and strong, down to the deep layer. One hydraulic unit of 20 litres a minute brings it close to its full speed; all the oil comes back."},
 	"cnc_rig": {"name": "CNC mining rig", "group": "Processing", "ports": [], "digs": true, "covers": [Vector2i(-1, 0), Vector2i(0, 1), Vector2i(-1, 1)], "base": 2, "shop": true, "unit": true, "data": true, "holds": 500, "gives": 2, "probe": true, "sets": STORES,
 		"el": {"type": "housing", "posts": SIGNALS, "v": 400.0, "w": 9000.0, "links": 14}, "role": "Drives a rock crown that you make yourself on a CNC lathe. The crown wears by what it brings up; without one the rig stands still."},
 	"extraction_station": {"name": "Extraction station", "group": "Processing", "ports": [], "digs": true, "base": 2, "shop": true, "unit": true, "data": true, "holds": 900, "gives": 2, "probe": true, "sets": STORES,
@@ -124,7 +124,7 @@ static func add_recipes(all: Dictionary) -> void:
 	for id: String in all.keys().filter(func(r: String) -> bool: return all[r].has("vein")):
 		var r: Dictionary = all[id]
 		var item: String = (r["out"] as Dictionary).keys()[0]
-		if not Deposits.is_patch(r["vein"]):
+		if not Deposits.PATCHES.has(r["vein"]): # the list and no function: this runs while classes load, and that one may come later
 			for old: Array in [["steam_drill", 1, 1.0], ["industrial_drill", 2, 4.0], ["quarry_machine", 3, 4.0]]:
 				if old[0] != "quarry_machine" or r["vein"] == "rock":
 					all[id.replace("drill_", old[0] + "_")] = {"in": {}, "out": {item: int(r["out"][item]) * int(old[1])}, "at": old[0], "load": float(r["load"]) * float(old[2]), "work": maxi(1, int(r["work"]) / 2), "vein": r["vein"]}

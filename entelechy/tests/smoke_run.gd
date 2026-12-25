@@ -246,7 +246,7 @@ func _save_load() -> void:
 	app.pause_menu.quit_button().pressed.emit()
 	await _frames(10)
 	var info: String = app.menu.info_text()
-	check("load.menu_continue", app.state == Main.State.MENU and not app.menu.continue_button().disabled and info.begins_with("World: seed %d, survival mode" % SEED), info)
+	check("load.menu_continue", app.state == Main.State.MENU and not app.menu.continue_button().disabled and info.begins_with("World: seed %d, survival," % SEED), info)
 	await _shot("10_save_load_2_menu_continue")
 	app.menu.continue_button().pressed.emit()
 	_expect_paused = false

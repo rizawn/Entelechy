@@ -67,7 +67,7 @@ static func diagnose(sim: MechSim, cell: Vector2i) -> String:
 		if BuildingDB.like(src["kind"]) == "waterwheel" and absf(float(src["input"])) < BuildingDB.WHEEL_MIN_FLOW:
 			return "WAITING FOR POWER: the water here does not flow"
 		if int(BuildingDB.INFO[src["kind"]]["source"]) >= BuildingDB.SOURCE_STEAM_CRANK and float(src["input"]) < 0.02:
-			return "WAITING FOR POWER: the motor on this line gets no voltage" if BuildingDB.INFO[src["kind"]].get("wire", false) else "WAITING FOR FLUID: the steam machine on this line gets none"
+			return "WAITING FOR POWER: the motor on this line gets no voltage" if BuildingDB.INFO[src["kind"]].get("wire", false) else "WAITING FOR FLUID: no oil under pressure reaches the motor on this line" if BuildingDB.INFO[src["kind"]].has("fluid") else "WAITING FOR FLUID: the steam machine on this line gets none"
 		return "IDLE"
 	if BuildingDB.is_station(kind) and absf(float(r["rpm"])) < RecipeDB.MIN_RPM:
 		return "INSUFFICIENT TORQUE: too slow, it needs at least 5 rpm"
