@@ -62,6 +62,8 @@ func _uses(id: String) -> PackedStringArray:
 		out.append("holds and joins components")
 	if EraFourItems.INSTRUMENTS.has(id):
 		out.append("stands on the electronics workbench")
+	if EraFive.STUFFS.values().any(func(k: Dictionary) -> bool: return id in [k["blank"], k["coat"]]):
+		out.append("what a circuit board is made of")
 	if ElComputer.SLOTS.has(id):
 		out.append("in a socket of a computer")
 	if id.begins_with("board_") and not Designs.of(id).is_empty():
