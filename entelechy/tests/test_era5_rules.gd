@@ -167,6 +167,37 @@ func _across(d: Dictionary) -> Array:
 	return []
 
 
+## The same two resistors on each kind of board: 0.45 and 0.30 W where a quarter is allowed. What the board is made of
+## decides which of them lasts.
+func test_what_a_board_is_made_of_decides_what_burns() -> void:
+	var bat: Vector2i = _full(_put("battery_bank", 0, 0), 0.9)
+	var places: Array = [Vector2i(3, 0), Vector2i(6, 0), Vector2i(0, 4), Vector2i(3, 4), Vector2i(-4, 0)]
+	var at: Dictionary = {}
+	for stuff: String in EraFive.STUFFS:
+		var d: Dictionary = Pcb.from_bread(ElExamples.build([["carbon_resistor", 4, "+ -"], ["carbon_resistor", 5, "+ -"]], "breadboard"))
+		if stuff != "":
+			d["stuff"] = stuff
+		d["layers"] = EraFive.STUFFS[stuff]["layers"]
+		check(Pcb.make_all(d), "%s: laid out" % stuff)
+		eq(Pcb.check(d), PackedStringArray(), "%s: by the rules" % stuff)
+		var id: String = Designs.add(s, {"kind": "board", "name": "Heat " + stuff, "pcb": d, "ok": true})
+		at[stuff] = _house(places[at.size()].x, places[at.size()].y, bat)
+		_on_board(at[stuff], "board_" + id)
+	_go(0.6)
+	var plain: float = (sim.plant.boards.runs[at[""]] as ElHouse).c.strain(0)
+	check(plain > 1.6 and plain < 2.1, "on fibreglass the first bears %.2f times what it may" % plain)
+	for stuff: String in at:
+		near((sim.plant.boards.runs[at[stuff]] as ElHouse).c.strain(0) * float(EraFive.STUFFS[stuff]["cool"]), plain, 0.1, "%s: %.1f times the heat" % [stuff, EraFive.STUFFS[stuff]["cool"]])
+	_go(40.0)
+	var burnt: Dictionary = {}
+	for stuff: String in at:
+		burnt[stuff] = (s.buildings[at[stuff]]["live"] as Array).map(func(p: Dictionary) -> bool: return p.get("burnt", false))
+	eq(burnt[""], [true, true], "fibreglass: both gone")
+	eq(burnt["paper"], [true, true], "resin paper: both gone")
+	eq(burnt["heat"], [true, false], "heat-proof: the smaller one lasts")
+	eq(burnt["metal"], [false, false], "metal core: both last")
+
+
 func test_an_assembler_without_current_part_or_room() -> void:
 	_pad(-8, -3, 10, 5)
 	var item: String = _made("BP-002")
