@@ -15,4 +15,6 @@
 
 All of them read the numbers the simulation works with. None of them estimates.
 
-**Not built as parts of their own:** steam flow meter, float valve, separate ampere meter. The panels show those values.
+Era III adds a voltmeter, ammeter, frequency, power, power factor and energy meter and a waveform analyzer, see [Electrical materials](22-electrical-materials.md) and [Electrical troubleshooting](35-electrical-troubleshooting.md). A float switch with a solenoid valve does the work of a float valve.
+
+**Not built as a part of its own:** a steam flow meter. The panels show that value.

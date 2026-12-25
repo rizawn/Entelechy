@@ -3,8 +3,8 @@ extends RefCounted
 ## Making things by hand. Recipes live in RecipeDB; this applies them to a session.
 
 
-## bench: the player stands at a workbench.
-static func check(session: GameSession, id: String, bench: bool = true) -> Dictionary:
+## at: the benches the player stands at.
+static func check(session: GameSession, id: String, at: Array = RecipeDB.BENCHES) -> Dictionary:
 	if not RecipeDB.has(id):
 		return _no("Unknown recipe")
 	var r: Dictionary = RecipeDB.RECIPES[id]
@@ -15,8 +15,8 @@ static func check(session: GameSession, id: String, bench: bool = true) -> Dicti
 	if not Quests.unlocked_recipe(session, id):
 		var stage: int = RecipeDB.stage(id)
 		return _no("Locked: reach %s, %s" % [Quests.place_name(stage), Quests.TIERS[stage - 1]["name"]])
-	if r["at"] == RecipeDB.BENCH and not bench:
-		return _no("Needs a workbench within reach")
+	if RecipeDB.BENCHES.has(r["at"]) and not at.has(r["at"]):
+		return _no("Needs a %s within reach" % BuildingDB.display_name(r["at"]).to_lower())
 	if r.has("needs") and not ItemDB.tool_or_better(r["needs"]).any(func(t: String) -> bool: return session.inventory.count(t) > 0):
 		return _no("Needs a %s in your inventory" % ItemDB.item_name(r["needs"]).to_lower())
 	if Bench.BY_HAND.has(id) and not session.stats.has("by_hand:" + id):
@@ -31,8 +31,8 @@ static func check(session: GameSession, id: String, bench: bool = true) -> Dicti
 
 
 ## All or nothing: the ingredients are spent only when the result fits.
-static func craft(session: GameSession, id: String, bench: bool = true) -> Dictionary:
-	var c: Dictionary = check(session, id, bench)
+static func craft(session: GameSession, id: String, at: Array = RecipeDB.BENCHES) -> Dictionary:
+	var c: Dictionary = check(session, id, at)
 	if not c["ok"]:
 		return c
 	var r: Dictionary = RecipeDB.RECIPES[id]
@@ -52,7 +52,7 @@ static func craft(session: GameSession, id: String, bench: bool = true) -> Dicti
 
 ## Recipes that a grid of item ids makes ("" = empty cell), row by row. A recipe with a pattern
 ## needs that pattern anywhere in the grid; the others need just their ingredients, one cell each.
-static func match_grid(grid: PackedStringArray, width: int, bench: bool) -> Array:
+static func match_grid(grid: PackedStringArray, width: int, at: Array) -> Array:
 	var used: Dictionary = {}
 	var lo: Vector2i = Vector2i(width, width)
 	var hi: Vector2i = -Vector2i.ONE
@@ -68,7 +68,7 @@ static func match_grid(grid: PackedStringArray, width: int, bench: bool) -> Arra
 		rows.append(Array(grid.slice(y * width + lo.x, y * width + hi.x + 1)))
 	return RecipeDB.RECIPES.keys().filter(func(id: String) -> bool:
 		var r: Dictionary = RecipeDB.RECIPES[id]
-		if not RecipeDB.by_hand(id) or (r["at"] == RecipeDB.BENCH and not bench):
+		if not RecipeDB.by_hand(id) or (RecipeDB.BENCHES.has(r["at"]) and not at.has(r["at"])):
 			return false
 		if r.has("grid"):
 			return pattern(id) == rows

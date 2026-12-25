@@ -19,6 +19,7 @@ A hard plate with a fine hole.
 ## Main uses
 
 - Goes into: [Wire drawer](../tools/wire_drawer.md), [Wire mill](../manufacturing/wire_mill.md)
+- Tool for making: [Bonding wire](../materials/bonding_wire.md), [Solder wire](../materials/solder_wire.md)
 
 ## Related
 

@@ -21,10 +21,10 @@ Almost pure quartz. For glass and for foundry moulds.
 
 ## Main uses
 
-- Goes into: [Foundry sand](../materials/foundry_sand.md), [Refractory brick](../materials/refractory_brick.md), [Ceramic insulator](../materials/ceramic_insulator.md), [Glass pane](../materials/glass_pane.md)
+- Goes into: [Foundry sand](../materials/foundry_sand.md), [Refractory brick](../materials/refractory_brick.md), [Ceramic insulator](../materials/ceramic_insulator.md), [Glass pane](../materials/glass_pane.md), [Porcelain insulator](../materials/porcelain.md), [Washed quartz](../materials/washed_quartz.md)
 
 ## Related
 
-[Foundry sand](../materials/foundry_sand.md), [Refractory brick](../materials/refractory_brick.md), [Ceramic insulator](../materials/ceramic_insulator.md), [Glass pane](../materials/glass_pane.md)
+[Foundry sand](../materials/foundry_sand.md), [Refractory brick](../materials/refractory_brick.md), [Ceramic insulator](../materials/ceramic_insulator.md), [Glass pane](../materials/glass_pane.md), [Porcelain insulator](../materials/porcelain.md), [Washed quartz](../materials/washed_quartz.md)
 
 [All resources](README.md)

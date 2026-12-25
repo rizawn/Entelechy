@@ -29,6 +29,8 @@
  * - Steam crank, steam engine, motor: the same straight line, scaled by the input 0..1 (steam or
  *   voltage at hand); a one-way clutch keeps them from braking. The caller takes the energy they
  *   gave (source torque times speed) out of the steam or electricity it had set aside.
+ * - Line: an electric motor at its present voltage (genesis/emachine.h); the caller sets both ends.
+ * - River turbine: at half its free speed Cp * rho * A * v^3 / 2, a straight line on both sides.
  * - Undershot waterwheel: F = eff * rho * A * v * (v - w R), torque = F * R. Zero for still
  *   water, greatest at standstill (finite), zero when the rim moves with the water, braking
  *   when it is driven faster than the water.
@@ -58,6 +60,9 @@ extern "C" {
 #define MECH_WHEEL_AREA_M2 0.45 /* wetted paddle area */
 #define MECH_WHEEL_EFFICIENCY 0.7
 #define MECH_MAX_FLOW_M_S 10.0
+#define MECH_RIVER_AREA_M2 2.0 /* swept by a river turbine */
+#define MECH_RIVER_CP 0.4      /* best share of the stream's power it can take (Betz: 0.593) */
+#define MECH_RIVER_FREE 8.4    /* rad/s without load, per m/s */
 
 typedef enum mech_net_status {
     MECH_NET_OK = 0,
@@ -79,7 +84,9 @@ typedef enum mech_source_kind {
     MECH_SOURCE_MOTOR = 5,        /* input 0..1; 45 W at best  */
     MECH_SOURCE_INDUSTRIAL_ENGINE = 6, /* input 0..1; 2400 W at 120 rpm */
     MECH_SOURCE_TURBINE = 7,           /* input 0..1; 4500 W at 300 rpm */
-    MECH_SOURCE_INDUSTRIAL_MOTOR = 8   /* input 0..1; 750 W at 150 rpm */
+    MECH_SOURCE_INDUSTRIAL_MOTOR = 8,  /* input 0..1; 750 W at 150 rpm */
+    MECH_SOURCE_LINE = 9, /* input: torque at standstill, N*m, signed; mech_net.line_k is its fall per rad/s */
+    MECH_SOURCE_RIVER = 10 /* input: speed of the water, m/s; its blades turn one way in either stream */
 } mech_source_kind;
 
 typedef struct mech_node_def {
@@ -132,6 +139,7 @@ typedef struct mech_net {
     double sec_inertia[MECH_NET_MAX_NODES]; /* by section */
     double speed[MECH_NET_MAX_NODES];       /* by section */
     int32_t coupling[MECH_NET_MAX_NODES];   /* child nodes fed by a coupling */
+    double line_k[MECH_NET_MAX_NODES]; /* in, of MECH_SOURCE_LINE nodes; 0 after a build */
     /* step scratch */
     double limit[MECH_NET_MAX_NODES], impulse[MECH_NET_MAX_NODES], held[MECH_NET_MAX_NODES];
     double mass[MECH_NET_MAX_NODES], drive[MECH_NET_MAX_NODES], slope[MECH_NET_MAX_NODES], before[MECH_NET_MAX_NODES];

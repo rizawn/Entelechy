@@ -26,7 +26,8 @@ func _make(c: Vector2i, id: String) -> float:
 		b["water"] = float(r["litres"])
 	if BuildingDB.INFO[b["kind"]].has("fit"):
 		b["fit"] = true
-	if r.has("heat"):
+	var electric: bool = (BuildingDB.INFO[b["kind"]].get("burns", ["coal"]) as Array).is_empty() # test_era3_works and test_era4_world give those current
+	if r.has("heat") and not electric:
 		var fuel: String = BuildingDB.INFO[b["kind"]].get("burns", ["coal"])[0]
 		Logistics.stoke(b, fuel, 10)
 		check(Logistics.fuel_count(b) > 0, "%s burns %s" % [b["kind"], fuel])
@@ -39,6 +40,8 @@ func _make(c: Vector2i, id: String) -> float:
 	while made.is_empty() and t < 400.0:
 		for _i in 30:
 			if r.has("heat"):
+				if electric:
+					b["fuel"] = float(EraThree.el_of(b["kind"])["store"])
 				sim.advance(MechSim.TICK)
 			else:
 				if BuildingDB.INFO[b["kind"]].has("watts"):

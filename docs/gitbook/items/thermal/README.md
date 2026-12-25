@@ -34,3 +34,14 @@
 | [Radiator](radiator.md) | 17 | Gives heat to the air. Put it against a condenser. |
 | [Heat exchanger](heat_exchanger.md) | 17 | Put its back against a kiln or furnace: the heat that would be lost boils water into steam. The two never mix. |
 
+## Era IV, Electronic and Digital Age
+
+| Item | Stage | What for |
+|---|---|---|
+| [Silicon furnace](silicon_furnace.md) | 29 | An arc between two carbon rods. Turns quartz powder and coke into silicon, and melts it again until it is clean. |
+| [Crystal grower](crystal_grower.md) | 29 | Pulls one single crystal out of molten silicon, a hair at a time. Its walls want cooling water. |
+| [Process chamber](process_chamber.md) | 29 | A closed glowing tube. Lets a trace of donor or acceptor material creep into a wafer: that makes its junctions. |
+| [Board finisher](pcb_finisher.md) | 33 | Bakes a green coat onto a board that leaves only the pads bare. |
+| [Soldering oven](reflow_oven.md) | 33 | Melts the solder of a whole board at once. |
+| [Wafer furnace](wafer_furnace.md) | 33 | Grows a skin of glass on a polished wafer. Only where that skin is opened later does anything reach the silicon. |
+

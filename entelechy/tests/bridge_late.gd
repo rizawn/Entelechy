@@ -31,11 +31,11 @@ func _phase_e() -> void:
 	await make("planks", 40)
 	await _fire(12)
 	hand("")
-	await make("wood", 1)
+	await make("wood", 5)
 	await go(w.build.model_position(tools[1]))
 	hand("")
-	use(tools[1])
-	await machines(10.0)
+	use(tools[1], 5) # one log is cut by the swing of a motor that turns already
+	await machines(20.0)
 	check("motor.too_weak_is_named", say(tools[1]).begins_with("STALLED"), say(tools[1]))
 	for c: Vector2i in tools.slice(1, 3):
 		await go(w.build.model_position(c))
@@ -66,7 +66,7 @@ func _phase_e() -> void:
 	await machines(20.0)
 	net = w.sim.plant.current.island(meter)
 	print("BRIDGE overload: wanted %.0f W, given %.0f W, fuse tripped %s, %s" % [net["wanted"], net["given"], s.buildings[fuse].get("tripped", false), say(fuse)])
-	check("current.has_a_limit", float(net["given"]) <= PilotCurrent.DYNAMO_W + 0.5 and (s.buildings[fuse].get("tripped", false) or float(net["wanted"]) > float(net["given"])), say(meter))
+	check("current.has_a_limit", float(net["given"]) <= 320.0 + 0.5 and (s.buildings[fuse].get("tripped", false) or float(net["wanted"]) > float(net["given"])), say(meter))
 	for z in [8, 10]: # the two motors too many go again
 		remove(at(12, z))
 		remove(at(11, z))

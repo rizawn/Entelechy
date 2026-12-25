@@ -39,10 +39,10 @@ Steel rollers and a strong belt: twice as fast as a conveyor at the same speed o
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric conveyor](../electrical/electric_conveyor.md)
 
 ## Related
 
-[Steel sheet](../materials/steel_sheet.md), [Steel rod](../materials/steel_rod.md), [Reinforced rubber](../materials/reinforced_rubber.md)
+[Steel sheet](../materials/steel_sheet.md), [Steel rod](../materials/steel_rod.md), [Reinforced rubber](../materials/reinforced_rubber.md), [Electric conveyor](../electrical/electric_conveyor.md)
 
 [All logistics](README.md)

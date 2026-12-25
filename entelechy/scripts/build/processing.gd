@@ -38,6 +38,14 @@ static func has_water(e: Dictionary) -> bool:
 	return float(recipe_of(e).get("litres", 0.0)) <= float((e.get("host", {}) as Dictionary).get("water", 0.0))
 
 
+## Takes the water of one run out of the machine's tank.
+static func drink(session: GameSession, e: Dictionary) -> void:
+	var litres: float = recipe_of(e).get("litres", 0.0)
+	if litres > 0.0:
+		e["host"]["water"] = maxf(0.0, float(e["host"]["water"]) - litres)
+		session.ledger["used"] = float(session.ledger.get("used", 0.0)) + litres
+
+
 ## Advances one machine by native ticks. `dig` takes one hit out of the patch below a drill. Returns how many runs it finished.
 static func step(session: GameSession, e: Dictionary, rpm: float, ticks: int, dig: Callable = Callable()) -> int:
 	if rpm == 0.0 or not can_work(e):
@@ -54,10 +62,7 @@ static func step(session: GameSession, e: Dictionary, rpm: float, ticks: int, di
 		e["done"] = int(e["done"]) - RecipeDB.work(e["recipe"])
 		runs += 1
 		finish(e)
-		var litres: float = recipe_of(e).get("litres", 0.0)
-		if litres > 0.0:
-			e["host"]["water"] = maxf(0.0, float(e["host"]["water"]) - litres)
-			session.ledger["used"] = float(session.ledger.get("used", 0.0)) + litres
+		drink(session, e)
 	return runs
 
 

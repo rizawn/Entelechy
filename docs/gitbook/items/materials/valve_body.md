@@ -19,10 +19,10 @@ Housing and stem in one.
 
 ## Main uses
 
-- Goes into: [Steam main junction](../thermal/steam_main_junction.md), [Isolation valve](../thermal/isolation_valve.md), [Steam pump](../fluids/steam_pump.md), [Check valve](../fluids/check_valve.md), [Drain valve](../fluids/drain_valve.md), [Industrial steam engine](../power/industrial_engine.md), [Steam turbine](../power/steam_turbine.md), [Steam drill](../mining/steam_drill.md)
+- Goes into: [Steam main junction](../thermal/steam_main_junction.md), [Isolation valve](../thermal/isolation_valve.md), [Steam pump](../fluids/steam_pump.md), [Check valve](../fluids/check_valve.md), [Drain valve](../fluids/drain_valve.md), [Industrial steam engine](../power/industrial_engine.md), [Steam turbine](../power/steam_turbine.md), [Steam drill](../mining/steam_drill.md), [Process chamber](../thermal/process_chamber.md)
 
 ## Related
 
-[Bronze ingot](../materials/bronze_ingot.md), [Foundry sand](../materials/foundry_sand.md), [Steam main junction](../thermal/steam_main_junction.md), [Isolation valve](../thermal/isolation_valve.md), [Steam pump](../fluids/steam_pump.md), [Check valve](../fluids/check_valve.md), [Drain valve](../fluids/drain_valve.md), [Industrial steam engine](../power/industrial_engine.md), [Steam turbine](../power/steam_turbine.md), [Steam drill](../mining/steam_drill.md)
+[Bronze ingot](../materials/bronze_ingot.md), [Foundry sand](../materials/foundry_sand.md), [Steam main junction](../thermal/steam_main_junction.md), [Isolation valve](../thermal/isolation_valve.md), [Steam pump](../fluids/steam_pump.md), [Check valve](../fluids/check_valve.md), [Drain valve](../fluids/drain_valve.md), [Industrial steam engine](../power/industrial_engine.md), [Steam turbine](../power/steam_turbine.md), [Steam drill](../mining/steam_drill.md) and 1 more
 
 [All materials and parts](README.md)

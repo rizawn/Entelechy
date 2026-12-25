@@ -1,5 +1,14 @@
 # Transportation
 
-**Status: deferred.** There is no railway in this version: no rails, locomotives, wagons or stations. It was left out so that concrete, steel, steam power and automation could be finished and tested. The tutorial for a first railway will come with it.
+**Status: available**, the railway from stage 28.
 
-Available today: wheelbarrow for concrete, belts, inclined belts, arms, and roads that make you faster.
+| Way | Good for | From stage |
+|---|---|---|
+| Hands and wheelbarrow | the first site | 1, 15 |
+| Belts, inclined belts, arms | inside a hall | 3 and later |
+| Fast and electric conveyors | between halls | 20, 26 |
+| Electric railway | bulk goods over a distance: 200 pieces a wagon | 28 |
+
+Roads and paving make you faster on foot. For trains see [The electric railway](33-electric-railway.md) and [the first railway](../tutorials/08-first-railway.md).
+
+There are no road vehicles, ships or steam locomotives.

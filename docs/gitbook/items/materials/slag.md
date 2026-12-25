@@ -8,7 +8,7 @@ Glassy waste of a furnace. A crusher makes gravel of it.
 | Era | Era 1.5, Steambridge |
 | Category | Materials |
 | Required research | Stage 9, Phase B: Controlled heat |
-| Workstation | Stone furnace, Blast furnace, Steel furnace, Industrial furnace |
+| Workstation | Stone furnace, Blast furnace, Steel furnace, Industrial furnace, Silicon furnace |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -24,13 +24,14 @@ Glassy waste of a furnace. A crusher makes gravel of it.
 - Industrial furnace: 4 [Iron concentrate](../materials/iron_concentrate.md) → 4 [Refined iron](../materials/refined_iron.md), 1 [Slag](../materials/slag.md) (180 kJ of fire, 3.2 runs a minute in a hot fire)
 - Industrial furnace: 4 [Copper concentrate](../materials/copper_concentrate.md) → 4 [Refined copper](../materials/refined_copper.md), 1 [Slag](../materials/slag.md) (150 kJ of fire, 3.8 runs a minute in a hot fire)
 - Industrial furnace: 6 [Tin ore](../resources/tin_ore.md) → 4 [Tin ingot](../materials/tin_ingot.md), 2 [Slag](../materials/slag.md) (120 kJ of fire, 4.8 runs a minute in a hot fire)
+- Silicon furnace: 3 [Industrial silicon](../materials/industrial_silicon.md), 1 [Limestone powder](../materials/limestone_powder.md) → 2 [Refined silicon](../materials/refined_silicon.md), 1 [Slag](../materials/slag.md) (90 kJ of fire, 3.2 runs a minute in a hot fire)
 
 ## Main uses
 
-- Goes into: [Gravel](../materials/gravel.md), [Cement powder](../materials/cement.md)
+- Goes into: [Gravel](../materials/gravel.md), [Cement powder](../materials/cement.md), [Lead ingot](../materials/lead_ingot.md)
 
 ## Related
 
-[Copper ore](../resources/copper_ore.md), [Iron ore](../resources/iron_ore.md), [Iron concentrate](../materials/iron_concentrate.md), [Coke](../materials/coke.md), [Crushed limestone](../materials/crushed_limestone.md), [Crushed iron ore](../materials/crushed_iron_ore.md), [Cast iron](../materials/cast_iron.md), [Steel scrap](../materials/steel_scrap.md), [Tin ore](../resources/tin_ore.md), [Copper concentrate](../materials/copper_concentrate.md) and 2 more
+[Copper ore](../resources/copper_ore.md), [Iron ore](../resources/iron_ore.md), [Iron concentrate](../materials/iron_concentrate.md), [Coke](../materials/coke.md), [Crushed limestone](../materials/crushed_limestone.md), [Crushed iron ore](../materials/crushed_iron_ore.md), [Cast iron](../materials/cast_iron.md), [Steel scrap](../materials/steel_scrap.md), [Tin ore](../resources/tin_ore.md), [Copper concentrate](../materials/copper_concentrate.md) and 5 more
 
 [All materials and parts](README.md)

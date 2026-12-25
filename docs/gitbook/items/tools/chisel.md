@@ -18,7 +18,7 @@ Dresses stone blocks at a workbench. A grinder wastes less.
 
 ## Main uses
 
-- Tool for making: [Stone block](../materials/stone_block.md)
+- Tool for making: [Stone block](../materials/stone_block.md), [Junction die](../materials/junction_die.md), [Transistor die](../materials/transistor_die.md), [Ceramic plate](../materials/ceramic_substrate.md)
 
 ## Related
 

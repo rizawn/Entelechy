@@ -18,10 +18,10 @@ Rough block for a bearing or valve.
 
 ## Main uses
 
-- Goes into: [Industrial bearing](../materials/industrial_bearing.md)
+- Goes into: [Industrial bearing](../materials/industrial_bearing.md), [Induction motor](../electrical/induction_motor.md), [Electric pump](../electrical/electric_pump.md), [Wafer saw](../manufacturing/wafer_saw.md), [Wafer polisher](../manufacturing/wafer_polisher.md)
 
 ## Related
 
-[Cast iron](../materials/cast_iron.md), [Foundry sand](../materials/foundry_sand.md), [Industrial bearing](../materials/industrial_bearing.md)
+[Cast iron](../materials/cast_iron.md), [Foundry sand](../materials/foundry_sand.md), [Industrial bearing](../materials/industrial_bearing.md), [Induction motor](../electrical/induction_motor.md), [Electric pump](../electrical/electric_pump.md), [Wafer saw](../manufacturing/wafer_saw.md), [Wafer polisher](../manufacturing/wafer_polisher.md)
 
 [All materials and parts](README.md)

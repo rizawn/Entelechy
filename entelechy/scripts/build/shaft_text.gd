@@ -64,10 +64,10 @@ static func diagnose(sim: MechSim, cell: Vector2i) -> String:
 			return held
 		if src["kind"] == "crank" and float(src["input"]) == 0.0:
 			return "IDLE: nobody is turning the crank"
-		if src["kind"] == "waterwheel" and absf(float(src["input"])) < BuildingDB.WHEEL_MIN_FLOW:
+		if BuildingDB.like(src["kind"]) == "waterwheel" and absf(float(src["input"])) < BuildingDB.WHEEL_MIN_FLOW:
 			return "IDLE: the water here does not flow"
 		if int(BuildingDB.INFO[src["kind"]]["source"]) >= BuildingDB.SOURCE_STEAM_CRANK and float(src["input"]) < 0.02:
-			return "NO CURRENT: the motor on this line gets no voltage" if BuildingDB.like(src["kind"]) == "small_motor" else "NO STEAM: the steam machine on this line gets none"
+			return "NO CURRENT: the motor on this line gets no voltage" if BuildingDB.INFO[src["kind"]].get("wire", false) else "NO STEAM: the steam machine on this line gets none"
 		return "IDLE"
 	if BuildingDB.is_station(kind) and absf(float(r["rpm"])) < RecipeDB.MIN_RPM:
 		return "TOO SLOW: needs at least 5 rpm"

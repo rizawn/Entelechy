@@ -49,12 +49,17 @@ var terrain: Dictionary = {}
 ## Concrete being made, first part key -> site, and part key -> site key. See Concrete.
 var sites: Dictionary = {}
 var site_cells: Dictionary = {}
+## What moves on the rails, see Trains.
+var trains: Array = []
 ## Lifetime counters that quests read, name -> int.
+const COUNTERS: int = 20000 # kinds of them a save may hold; every item counts under several names
 var stats: Dictionary = {}
 ## Where water and energy went, name -> litres or joules (PlantSim).
 var ledger: Dictionary = {}
 ## Finished quest goals, goal id -> true.
 var goals: Dictionary = {}
+## Circuits, boards, chips and programs of the player, see Designs.
+var designs: Dictionary = {}
 ## Creative worlds: what the nine hotbar slots build (item ids, "" = empty).
 var hotbar: PackedStringArray = ["crank", "shaft", "gears", "load", "crusher", "", "", "", ""]
 ## Marked places on the map: [{name, x, z, color}], and the one that is followed (-1 for none).
@@ -63,6 +68,8 @@ var found: Dictionary = {} # chunk -> true, chunks whose deposit is on the map
 var waypoint: int = -1
 var world_name: String = "World"
 var dirty: bool = false
+## Writes what electronics have in their heads into the buildings, see Electronics.
+var keeper: Callable = Callable()
 
 
 func make_gen() -> WorldGen:
@@ -84,6 +91,7 @@ static func create_new(seed_value: int, mode_value: String) -> GameSession:
 	s.world_seed = clampi(seed_value, 0, SEED_MAX)
 	s.mode = mode_value if mode_value == MODE_CREATIVE else MODE_SURVIVAL
 	s.dirty = true
+	Designs.open(s)
 	return s
 
 
@@ -123,12 +131,11 @@ func index_covers() -> bool:
 ## ---------------------------------------------------------------- serialisation
 
 func to_payload() -> Dictionary:
+	if keeper.is_valid():
+		keeper.call()
 	var blds: Array = []
-	var cells: Array[Vector2i] = []
-	for c: Vector2i in buildings:
-		cells.append(c)
-	cells.sort_custom(func(a: Vector2i, b: Vector2i) -> bool:
-		return a.x < b.x or (a.x == b.x and a.y < b.y))
+	var cells: Array = buildings.keys()
+	cells.sort()
 	for c: Vector2i in cells:
 		var b: Dictionary = buildings[c]
 		var row: Dictionary = {"x": c.x, "z": c.y, "kind": b["kind"], "rot": b["rot"]}
@@ -146,10 +153,7 @@ func to_payload() -> Dictionary:
 	for c: Vector2i in cells:
 		if crushers.has(c):
 			var e: Dictionary = crushers[c]
-			var st: Array = []
-			for v: int in e["state"]:
-				st.append(v)
-			crs.append({"x": c.x, "z": c.y, "state": st, "recipe": e["recipe"], "done": e["done"], "in": e["in"].duplicate(), "out": e["out"].duplicate(), "joule": e.get("joule", 0.0)})
+			crs.append({"x": c.x, "z": c.y, "state": Array(e["state"]), "recipe": e["recipe"], "done": e["done"], "in": e["in"].duplicate(), "out": e["out"].duplicate(), "joule": e.get("joule", 0.0)})
 	return {
 		"seed": world_seed,
 		"world_version": world_version,
@@ -178,6 +182,8 @@ func to_payload() -> Dictionary:
 		"waypoint": waypoint,
 		"terrain": terrain.keys().map(func(v: Vector2i) -> Array: return [v.x, v.y, terrain[v]]),
 		"sites": Concrete.write(self),
+		"trains": TrainIo.write(self),
+		"designs": Designs.write(self),
 	}
 
 
@@ -204,6 +210,10 @@ static func from_payload(data: Variant) -> Dictionary:
 	if typeof(mode_v) != TYPE_STRING or (mode_v != MODE_SURVIVAL and mode_v != MODE_CREATIVE):
 		return _bad("unknown game mode")
 	s.mode = mode_v
+
+	var own: String = Designs.read(d.get("designs"), s) # items in the world may come from them
+	if own != "":
+		return _bad(own)
 
 	var bl: Variant = d.get("buildings")
 	if typeof(bl) != TYPE_ARRAY:
@@ -357,7 +367,7 @@ static func _read_v3(d: Dictionary, s: GameSession) -> String:
 			return "invalid machine speed"
 		s.spin[k] = Vector2(float(v[0]), float(v[1]))
 	var st: Variant = d.get("stats", {})
-	if typeof(st) != TYPE_DICTIONARY or (st as Dictionary).size() > 1000:
+	if typeof(st) != TYPE_DICTIONARY or (st as Dictionary).size() > COUNTERS:
 		return "stats is not an object"
 	for k: Variant in st:
 		if typeof(k) != TYPE_STRING or _int_in(st[k], 0, 9_000_000_000_000) == null:
@@ -453,7 +463,8 @@ static func _read_v5(d: Dictionary, s: GameSession) -> String:
 		if typeof(v) != TYPE_ARRAY or (v as Array).size() != 3 or BuildingIo.cell([v[0], v[1]]) == null or not _number(v[2], 1000.0):
 			return "invalid ground height"
 		s.terrain[Vector2i(int(v[0]), int(v[1]))] = float(v[2])
-	return Concrete.read(d.get("sites", []), s)
+	var why: String = Concrete.read(d.get("sites", []), s)
+	return why if why != "" else TrainIo.read(d.get("trains", []), s)
 
 
 static func _number(v: Variant, limit: float) -> bool:

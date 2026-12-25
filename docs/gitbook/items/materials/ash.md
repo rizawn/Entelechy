@@ -18,10 +18,10 @@ What a fire leaves behind.
 
 ## Main uses
 
-- Goes into: [Glass pane](../materials/glass_pane.md)
+- Goes into: [Glass pane](../materials/glass_pane.md), [Donor material](../materials/donor_material.md), [Acceptor material](../materials/acceptor_material.md), [Clear glass](../materials/electronic_glass.md)
 
 ## Related
 
-[Glass pane](../materials/glass_pane.md)
+[Glass pane](../materials/glass_pane.md), [Donor material](../materials/donor_material.md), [Acceptor material](../materials/acceptor_material.md), [Clear glass](../materials/electronic_glass.md)
 
 [All materials and parts](README.md)

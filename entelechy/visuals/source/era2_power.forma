@@ -109,7 +109,7 @@ needle = box(0.010,0.004,0.12) | move(0,-0.069,1.045) !paint_red Needle
 
 == industrial_tank
 base = R(-0.5,-0.5,0,1.94,1.94,0.10) !iron_cast Static
-_sh = PZ(-0.5,-0.5,0.10,0.94,0.915,2.38)
+_sh = PZ(-0.5,-0.5,1.29,0.94,0.915,2.38)
 shell = _sh | cut(B(0.40,-0.5,0.40,0.30,0.10,1.90)) | add(CZ(-0.5,-0.5,0.10,0.94,0.02)) !paint_slate Static
 bands = [PZ(-0.5,-0.5,0.30+0.70*i,0.955,0.93,0.05) for i in range(4)] !iron_cast Static
 _rv = sphere(0.014) | move(0.957,0,0)

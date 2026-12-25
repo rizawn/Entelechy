@@ -8,7 +8,7 @@ Crushed stone for bedding and paving.
 | Era | Era I, Mechanical Age |
 | Category | Materials |
 | Required research | Stage 1, Primitive workshop |
-| Workstation | Crusher, Sifter, Ore crusher, Ore washer, Rock drill, Steam drill, Industrial drill, Quarry machine |
+| Workstation | Crusher, Sifter, Ore crusher, Ore washer, Rock drill, Industrial furnace, Steam drill, Industrial drill, Quarry machine |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -23,16 +23,17 @@ Crushed stone for bedding and paving.
 - Ore washer: 3 [Crushed iron ore](../materials/crushed_iron_ore.md) → 2 [Iron concentrate](../materials/iron_concentrate.md), 1 [Gravel](../materials/gravel.md) (4 litres of water a run, 10.0 N·m, 7.5 runs a minute at 60 rpm)
 - Ore washer: 3 [Crushed copper ore](../materials/crushed_copper_ore.md) → 2 [Copper concentrate](../materials/copper_concentrate.md), 1 [Gravel](../materials/gravel.md) (4 litres of water a run, 10.0 N·m, 7.5 runs a minute at 60 rpm)
 - Rock drill: from the patch → 2 [Gravel](../materials/gravel.md) (7.0 N·m, 1.9 runs a minute at 60 rpm)
+- Industrial furnace: 8 [Slag](../materials/slag.md), 1 [Coke](../materials/coke.md) → 1 [Lead ingot](../materials/lead_ingot.md), 6 [Gravel](../materials/gravel.md) (120 kJ of fire, 4.8 runs a minute in a hot fire)
 - Steam drill: from the patch → 2 [Gravel](../materials/gravel.md) (16 turns a run, steam 600 W)
 - Industrial drill: from the patch → 4 [Gravel](../materials/gravel.md) (28.0 N·m, 3.8 runs a minute at 60 rpm)
 - Quarry machine: from the patch → 6 [Gravel](../materials/gravel.md) (28.0 N·m, 3.8 runs a minute at 60 rpm)
 
 ## Main uses
 
-- Goes into: [Paving](../construction/floor_stone.md), [Gravel ramp](../construction/ramp_stone.md), [Stone wall](../construction/wall_stone.md), [Wet concrete](../materials/wet_concrete.md), [Gravel road](../construction/gravel_road.md), [Dry concrete mix](../materials/dry_concrete_mix.md)
+- Goes into: [Paving](../construction/floor_stone.md), [Gravel ramp](../construction/ramp_stone.md), [Stone wall](../construction/wall_stone.md), [Wet concrete](../materials/wet_concrete.md), [Gravel road](../construction/gravel_road.md), [Dry concrete mix](../materials/dry_concrete_mix.md), [Rail](../railway/rail.md)
 
 ## Related
 
-[Stone](../resources/stone.md), [Crushed ore](../materials/crushed_ore.md), [Slag](../materials/slag.md), [Burnt moulding sand](../materials/foundry_waste.md), [Crushed iron ore](../materials/crushed_iron_ore.md), [Crushed copper ore](../materials/crushed_copper_ore.md), [Paving](../construction/floor_stone.md), [Gravel ramp](../construction/ramp_stone.md), [Stone wall](../construction/wall_stone.md), [Wet concrete](../materials/wet_concrete.md) and 2 more
+[Stone](../resources/stone.md), [Crushed ore](../materials/crushed_ore.md), [Slag](../materials/slag.md), [Burnt moulding sand](../materials/foundry_waste.md), [Crushed iron ore](../materials/crushed_iron_ore.md), [Crushed copper ore](../materials/crushed_copper_ore.md), [Coke](../materials/coke.md), [Paving](../construction/floor_stone.md), [Gravel ramp](../construction/ramp_stone.md), [Stone wall](../construction/wall_stone.md) and 4 more
 
 [All materials and parts](README.md)

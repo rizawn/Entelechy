@@ -54,15 +54,29 @@ func refresh() -> String:
 func _draw_result() -> void:
 	InventoryPanel.clear(_result)
 	var p: Dictionary = FactoryStats.plan(item, per_minute, rpm)
-	var watts: float = 0.0
+	var needs: Dictionary = {"shaft": 0.0, "steam": 0.0, "fire": 0.0, "current": 0.0}
+	var litres: float = 0.0
 	for step: Dictionary in p["steps"]:
 		var r: String = step["recipe"]
-		watts += step["watts"]
+		needs[step["by"]] += step["watts"]
+		litres += step["litres"]
 		_row(RecipeDB.RECIPES[r]["at"], "%d x %s for %s" % [step["machines"], BuildingDB.display_name(RecipeDB.RECIPES[r]["at"]).to_lower(), RecipeDB.title(r).to_lower()],
-			"%.2f busy, %.1f runs a minute, %.0f W" % [step["exact"], step["runs"], step["watts"]])
+			"%.2f busy, %.1f runs a minute, %.0f W of %s%s" % [step["exact"], step["runs"], step["watts"], step["by"], ", %.1f litres" % step["litres"] if step["litres"] > 0.0 else ""])
 	for id: String in p["raw"]:
 		_row(id, "%.1f %s a minute" % [p["raw"][id], ItemDB.item_name(id).to_lower()], "to bring in")
-	_result.add_child(UiKit.label("Power at the machines: %.0f W. Each gear mesh on the way adds 5 %%." % watts, 14, UiKit.ACCENT))
+	var said: PackedStringArray = []
+	if needs["shaft"] > 0.0:
+		said.append("%.0f W at the shafts. Each gear mesh on the way adds 5 %%." % needs["shaft"])
+	if needs["steam"] > 0.0:
+		said.append("%.0f W of steam." % needs["steam"])
+	if needs["fire"] > 0.0:
+		said.append("%.0f W of fire: %.1f coal a minute." % [needs["fire"], needs["fire"] * 60.0 / BuildingDB.FUELS["coal"]])
+	if needs["current"] > 0.0:
+		said.append("%.0f W of current while all of it works." % needs["current"])
+	if litres > 0.0:
+		said.append("%.1f litres of water a minute." % litres)
+	for text: String in said:
+		_result.add_child(UiKit.label(text, 14, UiKit.ACCENT))
 
 
 func _row(icon: String, text: String, more: String) -> void:

@@ -86,6 +86,7 @@ func _display_tab() -> void:
 	_number(t, "Interface scale", "ui_scale", 0.05, "%.2f")
 	_toggle(t, "Show FPS counter", "show_fps")
 	_toggle(t, "Show current goals", "show_goals")
+	_toggle(t, "Electrical help: advice on cables, short readings (off: engineering figures)", "electrical_help")
 
 
 func _game_tab() -> void:
