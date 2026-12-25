@@ -96,10 +96,6 @@ static func _build() -> Theme:
 	t.set_stylebox("panel", "PanelContainer", box(PANEL, EDGE, 4, 12))
 	t.set_stylebox("panel", "Panel", box(PANEL, EDGE, 4, 12))
 	t.set_stylebox("normal", "LineEdit", box(PANEL_LO, EDGE, 3, 8))
-	for state: String in ["normal", "read_only"]: # a text of a program is read against nothing but its ground
-		t.set_stylebox(state, "CodeEdit", box(Color(PANEL_LO, 0.97), EDGE, 3, 8))
-	t.set_stylebox("focus", "CodeEdit", box(Color(PANEL_LO, 0.0), ACCENT, 3, 8))
-	t.set_color("font_readonly_color", "CodeEdit", TEXT)
 	t.set_stylebox("focus", "LineEdit", box(PANEL_LO, ACCENT, 3, 8))
 	t.set_stylebox("normal", "OptionButton", box(PANEL_HI, EDGE, 3, 10))
 	t.set_stylebox("hover", "OptionButton", box(PANEL_HI.lightened(0.08), ACCENT, 3, 10))

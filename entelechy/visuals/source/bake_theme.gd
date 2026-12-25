@@ -234,6 +234,10 @@ func _theme() -> void:
 	t.set_color("font_placeholder_color", "LineEdit", UiKit.TEXT_OFF)
 	t.set_color("caret_color", "LineEdit", UiKit.ACCENT_HI)
 	t.set_color("selection_color", "LineEdit", Color(UiKit.ACCENT, 0.35))
+	for state: String in ["normal", "read_only"]: # the text of a program is read before nothing but its ground
+		t.set_stylebox(state, "CodeEdit", _flat(UiKit.PANEL_LO, UiKit.EDGE))
+	t.set_stylebox("focus", "CodeEdit", _flat(Color(0, 0, 0, 0), UiKit.ACCENT))
+	t.set_color("font_readonly_color", "CodeEdit", UiKit.TEXT)
 	for kind: String in ["HSlider", "VSlider"]:
 		t.set_stylebox("slider", kind, _flat(UiKit.PANEL_LO, UiKit.EDGE, 1, 4))
 		t.set_stylebox("grabber_area", kind, _flat(UiKit.ACCENT.darkened(0.35), UiKit.EDGE, 1, 4))
