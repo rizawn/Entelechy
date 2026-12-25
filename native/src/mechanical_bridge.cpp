@@ -36,6 +36,9 @@
 //                      result 7 each: r, x, e, magnetising x, torque at rest, its fall, Hz made
 //       kind 6 train (genesis/train.h): a = mass, m/s, push, fall, grade, hold; b = seconds
 //                      result m/s, m/s before friction, m moved, J of the motors, J of friction
+//       kind 11 oil or air (genesis/fluid.h): a = air, nodes, tank, dry, seconds, pieces; 2 per node: Pa, m3;
+//                      b = 13 per part: kind, a, b, 8 values, in, x
+//                      result err, tank, leaked, held; Pa per node; 7 per part: q, v, force, J given, J lost, flags, x
 //       kind 7 circuit board, 8 logic, 9 computer, 10 copper on a board: see electronics.h
 //   tick_hz() -> int          fixed simulation rate (60)
 //   crush_full() -> int       progress units per piece
@@ -50,6 +53,7 @@
 extern "C" {
 #include "genesis/circuit.h"
 #include "genesis/emachine.h"
+#include "genesis/fluid.h"
 #include "genesis/mechanics.h"
 #include "genesis/network.h"
 #include "genesis/plant.h"
@@ -419,6 +423,52 @@ bool train_moves(const double *a, double dt, void *out)
     return true;
 }
 
+bool fluid(const double *a, int64_t n, const double *b, int64_t m, void *out)
+{
+    static fl_circuit c;
+    c = {};
+    int32_t pieces = 0;
+    if (n < 8 || m % 13 != 0 || m / 13 > FL_MAX_PARTS || !to_index(a[1], &c.nodes) || !to_index(a[5], &pieces) ||
+        c.nodes < 1 || c.nodes > FL_MAX_NODES || n != 6 + 2 * c.nodes) {
+        return false;
+    }
+    c.air = a[0] != 0.0;
+    c.parts = static_cast<int32_t>(m / 13);
+    c.tank = a[2];
+    c.dry = a[3];
+    for (int32_t i = 0; i < c.nodes; ++i) {
+        c.p[i] = a[6 + 2 * i];
+        c.vol[i] = a[7 + 2 * i];
+    }
+    for (int32_t k = 0; k < c.parts; ++k, b += 13) {
+        fl_part &e = c.part[k];
+        if (!to_index(b[0], &e.kind) || !to_index(b[1], &e.a) || !to_index(b[2], &e.b)) {
+            return false;
+        }
+        std::memcpy(e.p, b + 3, sizeof e.p);
+        e.in = b[11];
+        e.x = b[12];
+    }
+    if (!fl_step(&c, a[4], pieces) || !packed_make(g_f64, out, 4 + c.nodes + 7 * c.parts)) {
+        return false;
+    }
+    double *w = g_api.f64_index(out, 0);
+    *w++ = c.err;
+    *w++ = c.tank;
+    *w++ = c.lost;
+    *w++ = fl_content(&c);
+    for (int32_t i = 0; i < c.nodes; ++i) {
+        *w++ = c.p[i];
+    }
+    for (int32_t k = 0; k < c.parts; ++k) {
+        const fl_part &e = c.part[k];
+        const double all[7] = {e.q, e.v, e.force, e.work, e.heat, static_cast<double>(e.flags), e.x};
+        std::memcpy(w, all, sizeof all);
+        w += 7;
+    }
+    return true;
+}
+
 bool electronics(int64_t kind, const double *a, int64_t n, const double *b, int64_t m, void *out)
 {
     const double *r = nullptr;
@@ -443,6 +493,7 @@ void fill_plant(void *out, int64_t kind, const void *a_arr, const void *b_arr)
                     : kind == 4 ? circuit(a, n, b, m, out)
                     : kind == 5 ? m == 0 && emachines(a, n, out)
                     : kind == 6 ? n == 6 && m == 1 && train_moves(a, b[0], out)
+                    : kind == 11 ? fluid(a, n, b, m, out)
                                 : kind >= 7 && kind <= 10 && electronics(kind, a, n, b, m, out);
     if (!ok) {
         g_f64.ctor(out, nullptr);

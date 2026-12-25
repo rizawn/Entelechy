@@ -16,6 +16,9 @@ func _initialize() -> void:
 			row.append("%s: %s [%s*%d] out %d" % [r, b.robots[r].state(), b.robots[r].s["held"], b.robots[r].s["many"], b.robots[r].s["out"]])
 		for p: String in b.plcs:
 			row.append(p + ": " + " ".join(b.plcs[p].prog.tags.keys().filter(func(t: String) -> bool: return b.plcs[p].get_(t) != 0)))
+		for x: String in b.fluids:
+			var c: FluidCore = b.fluids[x]
+			row.append(x + ": " + " ".join(c.nodes.slice(1).map(func(n: String) -> String: return "%s %.1f" % [n, c.read_(n)])) + " | " + " ".join(c.things.keys().filter(func(n: String) -> bool: return c.things[n]["k"] == "cylinder").map(func(n: String) -> String: return "%s %.1f mm %.1f kN" % [n, c.read_(n + ".MM"), c.read_(n + ".KN")])))
 		for m: String in b.machines:
 			row.append("%s in %s out %s" % [m, b.machines[m]["e"]["in"], b.machines[m]["e"]["out"]])
 		print(" | ".join(row))

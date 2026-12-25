@@ -12,6 +12,8 @@ extends RefCounted
 ##   unit AGV fleet 9 2 1-2 2-3:20 3=DOCK 1=CHARGE    two vehicles, lanes between stops with their metres, stores and
 ##                                     chargers at stops
 ##   unit PORT port 10 STATION         a railway platform with the store STATION: PORT.TRAIN=1  PORT.wagon=iron_ore*9
+##   unit H oil 50                      a circuit with a tank of 50 litres, unit A air without one, written as in
+##                                     FluidText: H.PUMP=1  H.CYL.MM?>300  H.P?120~5  H.LOST?0
 ## Controllers with an address talk over a cable as slow as the real one. LINE.net=0 cuts one off, LINE.lose=3 loses
 ## the next three frames for it.
 ## Robots know places by name, so two that write FEEDER mean the same one.
@@ -22,6 +24,9 @@ extends RefCounted
 
 const TOKENS: int = 400
 const LONGEST: float = 3600.0
+const MANY: PackedStringArray = ["cell", "net", "fluid"] # sorts of plans that are made of units
+const KINDS: PackedStringArray = ["plc", "robot", "machine", "store", "bus", "crane", "fleet", "port", "oil", "air"]
+const WRITTEN: PackedStringArray = ["plc", "robot", "oil", "air"] # those with lines of their own
 
 var why: String = ""
 var plcs: Dictionary = {} # name -> PlcCore
@@ -32,9 +37,12 @@ var wires: Array = [] # [from, tag, to, tag]
 var time: float = 0.0
 var peers: Dictionary = {} # name -> Peer
 var yards: Dictionary = {} # name -> Yard
+var fluids: Dictionary = {} # name -> FluidCore
 
 var _hands: Dictionary = {} # name of a robot -> Hands
 var _taken: Dictionary = {} # place or zone -> robot
+var _units: Array = []
+var _dark: Dictionary = {} # controllers without current
 
 
 ## Whoever has an address on the cable of the bench.
@@ -160,6 +168,43 @@ class Yard extends RefCounted:
 			train = 0
 
 
+## The places a circuit of oil or air reaches.
+class Shelves extends RefCounted:
+	var bench: WeakRef = null
+	var fell: Dictionary = {}
+
+	func s(place: String) -> Dictionary:
+		return bench.get_ref().stores.get_or_add(place, {"items": {}, "room": 40, "is": ""})
+
+	func look(place: String) -> String:
+		var all: Array = s(place)["items"].keys()
+		return all[0] if not all.is_empty() else ""
+
+	func many(place: String, id: String) -> int:
+		return int(s(place)["items"].get(id, 0))
+
+	func spare(place: String) -> int:
+		return int(s(place)["room"]) - CellBench.many(s(place)["items"])
+
+	func room(place: String) -> bool:
+		return spare(place) > 0
+
+	func take(place: String, id: String) -> bool:
+		if many(place, id) == 0:
+			return false
+		Processing._change(s(place)["items"], id, -1)
+		return true
+
+	func put(place: String, id: String) -> bool:
+		if not room(place):
+			return false
+		Processing._change(s(place)["items"], id, 1)
+		return true
+
+	func drops(id: String) -> void:
+		fell[id] = int(fell.get(id, 0)) + 1
+
+
 ## What a robot of the cell can touch.
 class Hands extends RefCounted:
 	var bench: WeakRef = null
@@ -277,20 +322,20 @@ static func many(box: Dictionary) -> int:
 
 ## [[name, kind, extra, first line, text], ...] and the wires of a plan, or one unit for a plain program.
 static func split(sort: String, text: String) -> Dictionary:
-	if not sort in ["cell", "net"]:
+	if not sort in MANY:
 		return {"units": [["ARM" if sort == "robot" else "PLC", sort, "", 0, text]], "wires": [], "faults": []}
 	var out: Dictionary = {"units": [], "wires": [], "faults": []}
 	var rows: PackedStringArray = text.split("\n")
 	for n in rows.size():
 		var w: PackedStringArray = rows[n].get_slice("//", 0).strip_edges().split(" ", false)
 		if w.size() > 2 and w[0] == "unit":
-			if not w[2] in ["plc", "robot", "machine", "store", "bus", "crane", "fleet", "port"] or not w[1].is_valid_ascii_identifier() or out["units"].any(func(u: Array) -> bool: return u[0] == w[1]):
-				out["faults"].append([n + 1, "write it like: unit LINE plc, robot, machine, store, bus, crane, fleet or port; every name once"])
+			if not w[2] in KINDS or not w[1].is_valid_ascii_identifier() or out["units"].any(func(u: Array) -> bool: return u[0] == w[1]):
+				out["faults"].append([n + 1, "write it like: unit LINE plc; every name once, and one of: %s" % ", ".join(KINDS)])
 			out["units"].append([w[1], w[2], " ".join(w.slice(3)), n + 1, ""])
 		elif w.size() == 3 and w[0] == "wire" and w[1].contains(".") and w[2].contains("."):
 			out["wires"].append([w[1].get_slice(".", 0), w[1].substr(w[1].find(".") + 1), w[2].get_slice(".", 0), w[2].substr(w[2].find(".") + 1), n + 1])
 		elif not w.is_empty():
-			if out["units"].is_empty() or not out["units"][-1][1] in ["plc", "robot"]:
+			if out["units"].is_empty() or not out["units"][-1][1] in WRITTEN:
 				out["faults"].append([n + 1, "this belongs to no program"])
 				continue
 			out["units"][-1][4] += "\n".repeat(n - int(out["units"][-1][3]) - String(out["units"][-1][4]).count("\n")) + rows[n]
@@ -321,6 +366,10 @@ static func faults(sort: String, text: String) -> Array:
 				has[u[0]] = ["RUN", "INPUT", "SPACE", "DONE", "ENABLE", "STOP"]
 			"store":
 				has[u[0]] = ["ANY", "FULL"]
+			"oil", "air":
+				var fl: Dictionary = FluidText.read(u[4], u[1] == "air")
+				found = fl["faults"]
+				has[u[0]] = FluidCore.tags_of(fl["rows"])
 			_:
 				if String(u[2]).get_slice(" ", 0).to_int() < 1:
 					found = [[0, "it needs an address: unit %s %s 7" % [u[0], u[1]]]]
@@ -341,6 +390,7 @@ func _init(sort: String, text: String) -> void:
 		return
 	var all: Dictionary = split(sort, text)
 	wires = all["wires"]
+	_units = all["units"]
 	for u: Array in all["units"]:
 		match String(u[1]):
 			"plc":
@@ -366,6 +416,15 @@ func _init(sort: String, text: String) -> void:
 				machines[u[0]] = {"e": entry(u[2]), "halt": false, "runs": false, "pulse": 0, "sum": 0}
 			"store":
 				stores[u[0]] = {"items": {}, "room": maxi(String(u[2]).to_int(), 1) if u[2] != "" else 40, "is": ""}
+			"oil", "air":
+				var sh: Shelves = Shelves.new()
+				sh.bench = weakref(self)
+				fluids[u[0]] = FluidCore.written(u[4], u[1] == "air", maxf(String(u[2]).to_float(), 10.0) if u[2] != "" else 50.0)
+				fluids[u[0]].host = sh
+				for t: Dictionary in fluids[u[0]].things.values():
+					for place: String in t.get("places", []):
+						if not RecipeDB.RECIPES.has(place):
+							stores.get_or_add(place, {"items": {}, "room": 40, "is": ""})
 			"bus":
 				_peer(u[0], String(u[2]).to_int(), BusCore.new())
 				peers[u[0]].of.id = peers.size()
@@ -433,11 +492,16 @@ func kind_at(place: String) -> String:
 # ---------------------------------------------------------------- running
 
 func signal_of(unit: String, tag: String) -> int:
+	if _dark.has(unit):
+		return 0
 	if plcs.has(unit):
 		return plcs[unit].get_(tag)
 	if robots.has(unit):
 		var t: Dictionary = robots[unit].prog.tags[tag]
 		return int(robots[unit].s["out"]) >> int(t["ch"]) - 1 & 1 if t["k"] == "output" else robots[unit].core.get_(tag)
+	if fluids.has(unit):
+		var v: Variant = fluids[unit].read_(tag)
+		return int(v) if v != null else 0
 	if stores.has(unit):
 		return int(many(stores[unit]["items"]) > 0) if tag == "ANY" else int(many(stores[unit]["items"]) >= int(stores[unit]["room"]))
 	var m: Dictionary = machines[unit]
@@ -456,9 +520,14 @@ func step() -> void:
 	for w: Array in wires:
 		if plcs.has(w[2]):
 			plcs[w[2]].put(w[3], signal_of(w[0], w[1]))
+		elif fluids.has(w[2]):
+			fluids[w[2]].tell(w[3], signal_of(w[0], w[1]))
+	for name: String in fluids:
+		fluids[name].step()
 	_talk()
 	for name: String in plcs:
-		plcs[name].scan(1)
+		if not _dark.has(name):
+			plcs[name].scan(1)
 	for name: String in peers:
 		if peers[name].of is BusCore:
 			peers[name].of.step()
@@ -564,10 +633,10 @@ func token(w: String) -> String:
 	var word: String = w.substr(name.length() + 1)
 	var unit: String = name.get_slice(".", 0)
 	var tag: String = name.substr(unit.length() + 1) if name.contains(".") else ""
-	if tag == "" and not yards.has(unit) and not robots.has(unit) and not stores.has(unit) and not machines.has(unit) and not _is_place(unit): # one unit needs no name in front
+	if tag == "" and not fluids.has(unit) and not yards.has(unit) and not robots.has(unit) and not stores.has(unit) and not machines.has(unit) and not _is_place(unit): # one unit needs no name in front
 		tag = unit
 		unit = robots.keys()[0] if not robots.is_empty() else plcs.keys()[0]
-	elif not plcs.is_empty() and not peers.has(unit) and not robots.has(unit) and not stores.has(unit) and not machines.has(unit) and not _is_place(unit): # the place of a list, like BOOK.2
+	elif not plcs.is_empty() and not fluids.has(unit) and not peers.has(unit) and not robots.has(unit) and not stores.has(unit) and not machines.has(unit) and not _is_place(unit): # the place of a list, like BOOK.2
 		tag = name
 		unit = plcs.keys()[0]
 	if sign_ == "^":
@@ -597,8 +666,18 @@ func put(unit: String, tag: String, word: String) -> String:
 		peers[unit].net = word != "0" if tag == "net" else peers[unit].net
 		peers[unit].lose = word.to_int() if tag == "lose" else peers[unit].lose
 		return ""
+	if fluids.has(unit):
+		var n: Variant = PlcText.value(word) if word.contains("%") else word.to_float() if word.is_valid_float() else null
+		return fluids[unit].tell(tag, float(n)) if n != null else "%s is no number" % word
 	if yards.has(unit) or peers.has(unit) and peers[unit].of != null:
 		return _put_yard(unit, tag, word)
+	if plcs.has(unit) and tag == "power": # without current it forgets and drops everything
+		if word == "0":
+			_dark[unit] = true
+			plcs[unit].reset(plcs[unit].kept(true))
+		else:
+			_dark.erase(unit)
+		return ""
 	if plcs.has(unit):
 		return PlcBench._put(plcs[unit], tag, word)
 	if robots.has(unit):
@@ -683,7 +762,21 @@ func _put_yard(unit: String, tag: String, word: String) -> String:
 	return ""
 
 
+## A number against what is asked of it: 12, >12, <12, or 12~3 for 9 to 15.
+static func near(v: float, word: String) -> bool:
+	if word.begins_with(">"):
+		return v > word.substr(1).to_float()
+	if word.begins_with("<"):
+		return v < word.substr(1).to_float()
+	return absf(v - word.get_slice("~", 0).to_float()) <= (word.get_slice("~", 1).to_float() if word.contains("~") else 0.0005)
+
+
 func asked(unit: String, tag: String, word: String) -> String:
+	if fluids.has(unit):
+		var v: Variant = fluids[unit].read_(tag) if tag != "FELL" else many((fluids[unit].host as Shelves).fell)
+		if v == null:
+			return "nobody knows %s" % tag
+		return "" if near(float(v), word) else "%s of %s is %s, it should be %s" % [tag, unit, String.num(v, 3), word]
 	if peers.has(unit) and peers[unit].of != null:
 		var v: Variant = peers[unit].of.tag(tag)
 		if v != null:
@@ -731,6 +824,14 @@ func _save() -> String:
 		_taken.clear()
 	for name: String in robots:
 		robots[name].again()
+	for name: String in fluids:
+		var old: FluidCore = fluids[name]
+		var u: Array = _units.filter(func(x: Array) -> bool: return x[0] == name)[0]
+		var fresh: FluidCore = FluidCore.written(u[4], old.air, old.room * 1000.0)
+		if not fresh.again(JSON.parse_string(JSON.stringify(old.state()))):
+			return "the circuit %s cannot be read again" % name
+		fresh.host = old.host
+		fluids[name] = fresh
 	for name: String in yards:
 		var core: Object = yards[name].core
 		if core is CraneCore:

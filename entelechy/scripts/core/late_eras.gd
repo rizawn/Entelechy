@@ -5,19 +5,19 @@ extends RefCounted
 
 
 static func machines(older: Dictionary) -> Dictionary:
-	return EraSix.merged(EraSix.with_machines(older), EraSeven.MACHINES)
+	return EraSix.merged(EraSix.merged(EraSix.with_machines(older), EraSeven.MACHINES), EraEight.MACHINES)
 
 
 static func own() -> Dictionary:
-	return EraSix.MACHINES.merged(EraSeven.MACHINES)
+	return EraSix.MACHINES.merged(EraSeven.MACHINES).merged(EraEight.MACHINES)
 
 
 static func items() -> Dictionary:
-	return EraSixItems.ITEMS.merged(EraSevenItems.ITEMS)
+	return EraSixItems.ITEMS.merged(EraSevenItems.ITEMS).merged(EraEightItems.ITEMS)
 
 
 static func recipes() -> Dictionary:
-	return EraSixRecipes.all().merged(EraSixRecipes.share(EraSevenRecipes.RECIPES))
+	return EraSixRecipes.all().merged(EraSixRecipes.share(EraSevenRecipes.RECIPES)).merged(EraSixRecipes.share(EraEightRecipes.RECIPES))
 
 
 static func stages() -> Array[Dictionary]:

@@ -25,7 +25,7 @@ endfunction()
 
 # ---- C17 core: no Godot headers, no allocation ----
 add_library(genesis_core STATIC core/src/mechanics.c core/src/network.c core/src/plant.c
-  core/src/circuit.c core/src/emachine.c core/src/train.c
+  core/src/circuit.c core/src/emachine.c core/src/train.c core/src/fluid.c
   core/src/analog.c core/src/digital.c core/src/board.c core/src/computer.c core/src/route.c)
 target_include_directories(genesis_core PUBLIC core/include)
 if(NOT MSVC)
@@ -49,7 +49,7 @@ entelechy_strict(test_circuit)
 add_executable(test_train tests/unit/test_train.c)
 target_link_libraries(test_train PRIVATE genesis_core)
 entelechy_strict(test_train)
-foreach(unit analog digital board computer route)
+foreach(unit analog digital board computer route fluid)
   add_executable(test_${unit} tests/unit/test_${unit}.c)
   target_link_libraries(test_${unit} PRIVATE genesis_core)
   entelechy_strict(test_${unit})
@@ -65,7 +65,7 @@ entelechy_strict(mechanical_bridge)
 
 enable_testing()
 foreach(cfg Debug Release)
-  foreach(unit mechanics network plant circuit train analog digital board computer route)
+  foreach(unit mechanics network plant circuit train analog digital board computer route fluid)
     add_test(NAME unit_${unit}_${cfg} COMMAND test_${unit} CONFIGURATIONS ${cfg})
     set_tests_properties(unit_${unit}_${cfg} PROPERTIES
       PASS_REGULAR_EXPRESSION "SUMMARY: [0-9]+ checks, 0 failed")
