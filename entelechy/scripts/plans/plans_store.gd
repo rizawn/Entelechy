@@ -214,7 +214,7 @@ const ALL: Dictionary = {
 			REMEMBER off 60s if LOST
 			alarm LATE if REMEMBER "An order did not come"
 			""",
-		"tests": [["One order, not two", "STORE.N_COUNT={least} wait=5 STORE.N_COUNT=1 wait=5 ORDERS?>0 ON_WAY?>4"], ["?least=40 By the numbers", "STORE.N_COUNT=100 wait=1 ON_WAY?0 ORDERS?1 STORE.N_COUNT=30 wait=5 ORDERS?2 ON_WAY?60 wait=5 ORDERS?2"], ["It comes", "STORE.N_COUNT=1 wait=1 STORE.N_COUNT=700 wait=1 ON_WAY?0"], ["It does not come", "wait=1 STORE.N_COUNT=1 wait={late} wait=2 LATE?1 ON_WAY?{lot}"]]},
+		"tests": [["One order, not two", "STORE.N_COUNT={least} wait=5 STORE.N_COUNT=1 wait=5 ORDERS?>0 ON_WAY?>4"], ["?least=40 ?lot=60 ?late=120 By the numbers", "STORE.N_COUNT=100 wait=1 ON_WAY?0 ORDERS?1 STORE.N_COUNT=30 wait=5 ORDERS?2 ON_WAY?60 wait=5 ORDERS?2"], ["It comes", "STORE.N_COUNT=1 wait=1 STORE.N_COUNT=700 wait=1 ON_WAY?0"], ["It does not come", "wait=1 STORE.N_COUNT=1 wait={late} wait=2 LATE?1 ON_WAY?{lot}"]]},
 	"BP-137": {"name": "Packing an order", "tier": 14, "family": "warehouse", "sort": "net", "with": ["stacker_crane", "storage_rack", "crane_rail"], "purpose": "Collects different things for one order at one table, and says it is whole only when all of it lies there.",
 		"use": ["Building sites that want bars and plates together"], "limits": "Two kinds here. If one is missing the order stays open and SHORT names it; what already lies at the table stays there.",
 		"text": """
@@ -540,7 +540,7 @@ const ALL: Dictionary = {
 		"tests": [["The emptier one first", "AGV.batt1=20% AGV.batt2=10% wait=1 SPARE=1 wait=10 OWNER?2 AGV.N_AT2?3 AGV.N_AT1?1"], ["Then the other", "AGV.batt1=20% AGV.batt2=10% wait=1 SPARE=1 wait=10 AGV.batt2=99% wait=20 OWNER?1 AGV.N_AT2?2 AGV.N_AT1?3"], ["No current to spare", "AGV.batt1=20% AGV.batt2=10% wait=10 OWNER?0 AGV.N_AT2?2"]]},
 	"BP-144": {"name": "Fleet office", "tier": 14, "family": "vehicles", "sort": "net", "with": ["agv_control", "guided_vehicle", "control_station"], "purpose": "Two vehicles and a list of places that want something. Each place gets one vehicle, a free one with enough battery, and none gets two.",
 		"use": ["Workshops that call for material"], "limits": "It hands out the work; the way is for BP-139. Each vehicle has its own lanes here, so none stands in another's way.",
-		"params": {"least": [200, 100, 600, "Battery that is enough for a trip"]},
+		"params": {"least": [200, 100, 400, "Battery that is enough for a trip"]},
 		"text": """
 			unit OFFICE plc 1
 			node AGV 9
@@ -649,7 +649,7 @@ const ALL: Dictionary = {
 		"tests": [["Empty, then off", "PORT.wagon=iron_ore*30 wait=2 PORT.TRAIN=1 wait=8 PORT.TRAIN?0 STORE?iron_ore*30 PORT.wagon?0"], ["No room", "PORT.wagon=iron_ore*90 wait=2 PORT.TRAIN=1 wait=9 STORE?iron_ore*60 PORT.TRAIN?1 WAITS?1 STORE=0 wait=6 PORT.TRAIN?0 STORE?iron_ore*30"], ["It cannot wait for ever", "PORT.wagon=iron_ore*90 wait=2 PORT.TRAIN=1 wait={wait} wait=9 PORT.TRAIN?0 PORT.wagon?iron_ore*30 UNFINISHED?1"]]},
 	"BP-147": {"name": "One site asks another", "tier": 14, "family": "network", "sort": "net", "with": ["plc_cpu", "plc_memory", "data_hub", "electric_locomotive"], "purpose": "A building site asks for material, the store sends it, the site counts what came. Asked, sent and come are three numbers, and none is made up.",
 		"use": ["Two works with a railway between them"], "limits": "The numbers travel by cable, the material by train: a request alone brings nothing. What was sent and never came is shown as missing.",
-		"params": {"lot": [30, 5, 100, "Pieces it asks for at once"], "least": [20, 1, 200, "Asks when fewer are left"]},
+		"params": {"lot": [30, 5, 100, "Pieces it asks for at once"], "least": [20, 1, 200, "Asks when fewer are left"]}, "rule": [["lot>=least", "One lot has to be enough, or it asks again and again"]],
 		"text": """
 			unit SITE plc 1
 			node STORE 2
@@ -727,7 +727,7 @@ const ALL: Dictionary = {
 			LOAD = valid(GRID) & N_CUT < 2
 			lamp LOAD "The lights are on"
 			""",
-		"tests": [["Enough", "LINE.IN1=48% wait={slow} wait={slow} wait={slow} wait=3 MINE.LOAD?1 TOWN.LOAD?1"], ["Too little", "LINE.IN1=48% wait={slow} wait={slow} wait={slow} wait=3 LINE.IN1=20% wait=1.5 MINE.LOAD?0 TOWN.LOAD?1 wait=3 TOWN.LOAD?0 MINE.MUST?1"], ["Cut off", "LINE.IN1=48% wait={slow} wait={slow} wait={slow} wait=3 TOWN.net=0 wait=4 TOWN.LOAD?0 TOWN.MUST?1 MINE.LOAD?1"]]},
+		"tests": [["Enough", "LINE.IN1={high/10+1}% wait={slow} wait={slow} wait={slow} wait=3 MINE.LOAD?1 TOWN.LOAD?1"], ["Too little", "LINE.IN1={high/10+1}% wait={slow} wait={slow} wait={slow} wait=3 LINE.IN1=20% wait=1.5 MINE.LOAD?0 TOWN.LOAD?1 wait=3 TOWN.LOAD?0 MINE.MUST?1"], ["Cut off", "LINE.IN1={high/10+1}% wait={slow} wait={slow} wait={slow} wait=3 TOWN.net=0 wait=4 TOWN.LOAD?0 TOWN.MUST?1 MINE.LOAD?1"]]},
 	"BP-149": {"name": "One order, two halls", "tier": 14, "family": "production", "sort": "net", "with": ["plc_cpu", "plc_memory", "control_station", "machine_interface"], "purpose": "Splits an order between two halls by what each can do, and gives to the other what one cannot finish.",
 		"use": ["Two presses in two halls"], "limits": "Made is counted where it is made. If both halls stand, the order waits and says so.",
 		"text": """

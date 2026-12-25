@@ -223,6 +223,8 @@ func remove(cell: Vector2i) -> Dictionary:
 		return {"ok": false, "reason": "A car or vehicle stands on it"}
 	if not session.is_creative():
 		# Refund everything or nothing: a full stack must not silently swallow the refund.
+		if session.keeper.is_valid(): # machines write down what they hold
+			session.keeper.call()
 		var refund: Dictionary = Logistics.contents(session, cell)
 		refund[kind] = int(refund.get(kind, 0)) + 1
 		for c: Vector2i in session.buildings: # cables and hoses that end here come back too

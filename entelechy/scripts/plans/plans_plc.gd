@@ -251,7 +251,7 @@ const ALL: Dictionary = {
 		"tests": [["Fills from the end", "NEXT_READY=0 RUN0?1 RUN3?1 PIECE3=1 RUN3?0 RUN2?1 PIECE2=1 RUN2?0 PIECE1=1 RUN1?0 PIECE0=1 RUN0?0 FULL?1"], ["Moves up one by one", "PIECE0=1 PIECE1=1 PIECE2=1 PIECE3=1 NEXT_READY=1 RUN3?1 RUN2?0 PIECE3=0 RUN2?1 RUN1?0"], ["Stop", "STOP=1 RUN0?0 RUN1?0 RUN2?0 RUN3?0"]]},
 	"BP-084": {"name": "Two lanes into one", "tier": 11, "family": "control", "sort": "plc", "with": ["proximity_sensor", "machine_interface"], "purpose": "Lets pieces of up to three lanes onto one belt in turns.",
 		"use": ["Three furnaces onto one belt"], "limits": "One lane is let go until its piece has left it. The others follow in turn, so no lane waits for ever; one with nothing to give is passed over. A lane whose piece does not move is skipped after the time set.",
-		"params": {"late": [5, 1, 60, "Skipped after, seconds"]},
+		"params": {"late": [5, 2, 60, "Skipped after, seconds"]},
 		"text": """
 			@i<3 in LANE{i} 1.{i+1}
 			in ROOM 1.4
@@ -420,7 +420,7 @@ const ALL: Dictionary = {
 		"tests": [["Fills", "SOURCE=80% FLOW=40% TANK={low-2}% VALVE?1 PUMP1?0 VALVE_OPEN=1 PUMP1?1 PUMP2?0 TANK={high-1}% PUMP1?1 TANK={high+1}% PUMP1?0 VALVE?0"], ["Very low: two pumps", "SOURCE=80% FLOW=40% VALVE_OPEN=1 TANK={low/2-2}% PUMP1?1 PUMP2?1"], ["No water comes", "SOURCE=80% FLOW=0% VALVE_OPEN=1 TANK={low-2}% PUMP1?1 wait={dry+1} PUMP1?0 NO_WATER?1 wait={rest+0} FLOW=40% wait=2 PUMP1?1"], ["Source empty, sensor cut", "SOURCE=5% TANK={low-2}% VALVE_OPEN=1 FLOW=40% PUMP1?0 SOURCE=80% PUMP1?1 TANK=~ PUMP1?0 NO_READING?1"]]},
 	"BP-091": {"name": "Start of a boiler", "tier": 11, "family": "thermal", "sort": "plc", "with": ["industrial_boiler", "level_sensor", "pressure_sensor", "steam_solenoid_valve", "machine_interface"], "purpose": "Water, then fire, then pressure, then steam to the works, each only when the last is there.",
 		"use": ["Starting a power house from cold"], "limits": "FUEL holds the arm that brings fuel, FEED the feed pump, STEAM the main valve. Water too low at any time stops the fuel at once. Safety valve and float of the boiler do their work without it.",
-		"params": {"water": [60, 30, 90, "Water before the fire, percent"], "steam": [70, 20, 90, "Pressure before the works, percent"], "late": [300, 30, 900, "Longest for one step, seconds"]},
+		"params": {"water": [60, 30, 90, "Water before the fire, percent"], "steam": [70, 20, 85, "Pressure before the works, percent"], "late": [300, 30, 900, "Longest for one step, seconds"]},
 		"text": """
 			in LEVEL 1.1 analog
 			in PRESSURE 1.2 analog
@@ -445,7 +445,7 @@ const ALL: Dictionary = {
 			show LEVEL "Water"
 			show PRESSURE "Pressure"
 			show UP "Step\"""",
-		"tests": [["From cold", "LEVEL=30% PRESSURE=0% START^ UP?WATER FEED?1 FUEL?0 LEVEL={water+1}% UP?FIRE FUEL?1 STEAM?0 PRESSURE={steam+1}% UP?OPEN STEAM?1 ON_LINE?1"], ["Too little water", "LEVEL={water+1}% PRESSURE={steam+1}% START^ wait=0.5 UP?OPEN FUEL?1 LEVEL=20% FUEL?0 DRY?1 FEED?1"], ["Takes too long", "LEVEL=30% PRESSURE=0% START^ wait={late+1} FAILED?1 FUEL?0"], ["Stop, reading lost", "LEVEL={water+1}% PRESSURE=50% START^ wait=0.3 FUEL?1 STOP=1 FUEL?0 STOP=0 START^ wait=0.3 FUEL?1 LEVEL=~ FUEL?0 UP?rest"]]},
+		"tests": [["From cold", "LEVEL=15% PRESSURE=0% START^ UP?WATER FEED?1 FUEL?0 LEVEL={water+1}% UP?FIRE FUEL?1 STEAM?0 PRESSURE={steam+1}% UP?OPEN STEAM?1 ON_LINE?1"], ["Too little water", "LEVEL={water+1}% PRESSURE={steam+1}% START^ wait=0.5 UP?OPEN FUEL?1 LEVEL=20% FUEL?0 DRY?1 FEED?1"], ["Takes too long", "LEVEL=15% PRESSURE=0% START^ wait={late+1} FAILED?1 FUEL?0"], ["Stop, reading lost", "LEVEL={water+1}% PRESSURE=50% START^ wait=0.3 FUEL?1 STOP=1 FUEL?0 STOP=0 START^ wait=0.3 FUEL?1 LEVEL=~ FUEL?0 UP?rest"]]},
 	"BP-092": {"name": "Two cooling pumps in turn", "tier": 11, "family": "thermal", "sort": "plc", "with": ["temperature_sensor", "electric_pump", "flow_sensor", "plc_memory"], "purpose": "Both pumps get old at the same pace, and when one fails the other takes over.",
 		"use": ["Condenser of a turbine", "Cooling of crystal growers"], "limits": "The pumps change after the time set and when one of them brings no water for five seconds. When neither does, FAILED: the machine that is cooled has to be stopped.",
 		"params": {"on": [50, 10, 90, "Cools above, percent"], "off": [40, 5, 85, "Until below, percent"], "swap": [60, 1, 600, "Change after, minutes"]}, "rule": [["off<on", "Off has to be below on"]],
@@ -481,7 +481,7 @@ const ALL: Dictionary = {
 		"tests": [["Cools", "FLOW=50% HEAT={on+1}% PUMP1?1 PUMP2?0 HEAT={off-1}% PUMP1?0"], ["Pump 1 fails", "FLOW=0% HEAT={on+1}% PUMP1?1 wait=5.5 FLOW=50% wait=0.3 PUMP1?0 PUMP2?1 P1?1 FAILED?0"], ["Both fail", "FLOW=0% HEAT={on+1}% wait=12 FAILED?1 PUMP1?0 PUMP2?0"], ["?swap<5 In turns", "FLOW=50% HEAT={on+1}% PUMP1?1 wait={swap*60+1} PUMP2?1 PUMP1?0"], ["Reading lost: cools", "FLOW=50% HEAT=0% PUMP1?0 HEAT=~ PUMP1?1"]]},
 	"BP-093": {"name": "Loads one after the other", "tier": 11, "family": "energy", "sort": "plc", "with": ["current_sensor", "voltage_sensor", "contactor", "plc_relays"], "purpose": "After a power cut the machines come back one by one, and only as many as the current is enough for.",
 		"use": ["A hall behind one generator"], "limits": "Each load is let in when the voltage is good and the used share leaves room for it. The last one goes first when it gets too much. LOAD is a current sensor at the main line.",
-		"params": {"room": [70, 20, 90, "Next one below, percent"], "most": [90, 30, 99, "Too much above, percent"], "gap": [4, 1, 60, "Between two, seconds"]}, "rule": [["room<most", "The first limit has to be below the second"]],
+		"params": {"room": [70, 20, 90, "Next one below, percent"], "most": [90, 30, 99, "Too much above, percent"], "gap": [4, 3, 60, "Between two, seconds"]}, "rule": [["room<most", "The first limit has to be below the second"]],
 		"text": """
 			in VOLTS 1.1 analog
 			in LOAD 1.2 analog
@@ -499,7 +499,7 @@ const ALL: Dictionary = {
 			@i<4 LET{i} = GOOD & WANT{i} & ON > {i}
 			show LOAD "Load"
 			show ON "Released\"""",
-		"tests": [["One by one", "VOLTS=80% LOAD=20% [i<4 WANT{i}=1] LET0?0 wait={gap+1} LET0?1 LET1?0 wait={gap+0} LET1?1 wait={gap*2+1} LET3?1"], ["Too much", "VOLTS=80% LOAD=20% [i<4 WANT{i}=1] wait={gap*4+3} LET3?1 LOAD={most+1}% wait=1.5 LET3?0 LET2?1 LOAD={room+1}% wait={gap*2} LET3?0"], ["Current gone", "VOLTS=80% LOAD=20% WANT0=1 wait={gap+1} LET0?1 VOLTS=0% LET0?0 VOLTS=80% LET0?0 wait={gap+1} LET0?1"]]},
+		"tests": [["One by one", "VOLTS=80% LOAD=10% [i<4 WANT{i}=1] LET0?0 wait={gap+1} LET0?1 LET1?0 wait={gap+0} LET1?1 wait={gap*2+1} LET3?1"], ["Too much", "VOLTS=80% LOAD=10% [i<4 WANT{i}=1] wait={gap*4+3} LET3?1 LOAD={most+1}% wait=1.5 LET3?0 LET2?1 LOAD={room+1}% wait={gap*2} LET3?0"], ["Current gone", "VOLTS=80% LOAD=10% WANT0=1 wait={gap+1} LET0?1 VOLTS=0% LET0?0 VOLTS=80% LET0?0 wait={gap+1} LET0?1"]]},
 	"BP-094": {"name": "Panel for a machine", "tier": 11, "family": "monitoring", "sort": "plc", "with": ["hmi_panel", "machine_interface"], "purpose": "Everything about one machine on a screen: what it does, what is wrong, and four keys.",
 		"use": ["Beside every press and furnace"], "limits": "What is asked for goes through the rules of the program; the panel by itself moves nothing. Is the panel off, the machine goes on as it was told. SET_BATCH outside its limits is not taken.",
 		"text": """

@@ -181,8 +181,11 @@ static func number(text: String, v: Dictionary) -> int:
 	return out
 
 
-## "make=0", "i>=n", "n<4": null when it is no such question.
+## "make=0", "i>=n", "n<4", "n<4|i>2" for one or the other: null when it is no such question.
 static func holds(text: String, v: Dictionary) -> Variant:
+	if text.contains("|"):
+		var each: Array = Array(text.split("|")).map(func(x: String) -> Variant: return holds(x, v))
+		return null if each.has(null) else each.has(true)
 	for sign_now: String in ["!=", "<=", ">=", "<", ">", "="]:
 		if text.contains(sign_now):
 			var a: int = number(text.get_slice(sign_now, 0), v)

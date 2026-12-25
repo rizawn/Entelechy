@@ -22,7 +22,7 @@ const MACHINES: Dictionary = {
 		"role": "Eight inputs that are on or off: above 6 V is on, below is off."},
 	"plc_outputs": {"name": "Output module", "group": "Electronics", "ports": [], "gadget": "plc", "plc": true, "el": {"type": "gadget", "posts": ["+", "-"] + EIGHT, "gives": [2, 3, 4, 5, 6, 7, 8, 9], "v": 10.0, "w": 0.5, "ohm": 200.0, "links": 24},
 		"role": "Eight outputs of 10 V for signals: interfaces, gates, lamps, robots. For load take relays."},
-	"plc_relays": {"name": "Relay module", "group": "Electronics", "ports": [], "gadget": "plc", "plc": true, "el": {"type": "gadget", "posts": ["+", "-", "K1", "K1'", "K2", "K2'", "K3", "K3'", "K4", "K4'"], "gives": [], "relays": 4, "v": 10.0, "w": 1.0, "ohm": 100.0, "links": 16},
+	"plc_relays": {"name": "Relay output module", "group": "Electronics", "ports": [], "gadget": "plc", "plc": true, "el": {"type": "gadget", "posts": ["+", "-", "K1", "K1'", "K2", "K2'", "K3", "K3'", "K4", "K4'"], "gives": [], "relays": 4, "v": 10.0, "w": 1.0, "ohm": 100.0, "links": 16},
 		"role": "Four contacts of 10 A that belong to no voltage: for the coils of contactors, valves and small motors."},
 	"plc_analog_in": {"name": "Analog input module", "group": "Electronics", "ports": [], "gadget": "plc", "plc": true, "el": {"type": "gadget", "posts": ["+", "-"] + FOUR, "gives": [], "v": 10.0, "w": 0.5, "ohm": 200.0, "links": 16},
 		"role": "Four readings of 1 to 9 V in thousandths. Knows a cut wire from an empty tank."},

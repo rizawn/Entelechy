@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.5 Industrial Ecosystem (built, not played, not reviewed)
+
+- No new machines. All ages were set to work together, and what did not fit was mended.
+- A robot that loads a machine tool comes out of its door again. It never did before.
+- A machine that is taken away gives back exactly what it held, with the piece in its jaws.
+- Every official plan holds at both ends of each of its settings. What cannot work is refused with the reason.
+- The governor drive can be made; bearing sets and coined contacts are of use.
+- Era VII has its own name in the journal: Precision engineering.
+
 ## 0.9.0 Precision and Pressure (built, not played, not reviewed)
 
 - Oil and air under pressure, worked out in the core: pumps, valves, cylinders, motors, coolers, tanks. Oil comes back to its tank, a leak loses it, a relief valve turns pressure into heat.

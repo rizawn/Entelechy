@@ -236,7 +236,7 @@ func _orders(x: Dictionary, c: Vector2i) -> void:
 		var heat: float = float(b.get("heat", 0.0))
 		if (el["posts"] as Array).has("ON"):
 			var post: int = (el["posts"] as Array).find("ON")
-			var told: bool = not _wired(c, post) or p != null and ElGadgets.at(p, post) > ElGadgets.HIGH
+			var told: bool = not plant.current.tied(c).has(post) or p != null and ElGadgets.at(p, post) > ElGadgets.HIGH
 			var on: bool = told and heat > HOUSE_LEAST and x["short"] == 0.0
 			core.tell(n, float(on))
 			core.tell(n + ".SPEED", clampf(heat / maxf(float(el["w"]) * 0.1, 1.0), 0.0, 1.0) * 1000.0)
@@ -250,16 +250,6 @@ func _orders(x: Dictionary, c: Vector2i) -> void:
 			core.tell(n + ".B", float(ElGadgets.at(p, 3) > ElGadgets.HIGH))
 	elif core.things.get(n, {}).get("k", "") == "motor":
 		_turned(x, c)
-
-
-## Whether a cable ends on this post.
-func _wired(c: Vector2i, post: int) -> bool:
-	for owner: Vector2i in plant.session.buildings:
-		for l: Dictionary in plant.session.buildings[owner].get("links", []):
-			if EraThree.CABLES.has(l["item"]) and (owner == c or l["to"] == c):
-				if (EraThree.posts_of(plant.session.buildings[c]["kind"], int(l.get("a" if owner == c else "b", 0)), EraThree.CABLES[l["item"]]["cores"]) as Array).has(post):
-					return true
-	return false
 
 
 func _answers(x: Dictionary, c: Vector2i, hold: Dictionary) -> void:

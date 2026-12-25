@@ -6,7 +6,7 @@ extends RefCounted
 const ALL: Dictionary = {
 	"BP-111": {"name": "Fieldbus sensor node", "tier": 13, "family": "network", "sort": "net", "with": ["bus_node", "data_cable", "level_sensor", "plc_cpu"], "purpose": "Reads a tank at the other end of a data cable, and knows a reading from a silence.",
 		"use": ["A sensor too far away for a signal wire", "The first node of a new line"], "limits": "The last good reading stays when the node or its wire is gone, and GOOD says so. A reading is about half a second old, more on a full cable.",
-		"params": {"low": [200, 50, 900, "Level that is too low"]},
+		"params": {"low": [200, 50, 650, "Level that is too low"]},
 		"text": """
 			unit HEAD plc 1
 			node IO 7
@@ -39,7 +39,7 @@ const ALL: Dictionary = {
 			alarm GONE if !valid(IO) "The node does not answer"
 			unit IO bus 7
 			""",
-		"tests": [["Opens and says so", "wait=1 OPEN=1 wait=1 IO.OUT1?1 IO.IN1=1 wait=5 STUCK?0 OPEN=0 wait=1 IO.OUT1?0"], ["It is stuck", "wait=1 OPEN=1 wait=6 IO.OUT1?1 STUCK?1"], ["Lost words", "wait=1 OPEN=1 IO.lose=2 wait=2 IO.OUT1?1 IO.SAFE?0"], ["Nobody speaks: it lets go", "wait=1 OPEN=1 wait=1 IO.OUT1?1 HEAD.net=0 wait=4 IO.OUT1?0 IO.SAFE?1 GONE?1 HEAD.net=1 wait=2 IO.OUT1?1"]]},
+		"tests": [["Opens and says so", "wait=1 OPEN=1 wait=1 IO.OUT1?1 IO.IN1=1 wait=5 STUCK?0 OPEN=0 wait=1 IO.OUT1?0"], ["It is stuck", "wait=1 OPEN=1 wait=6 IO.OUT1?1 STUCK?1"], ["Lost words", "wait=1 OPEN=1 IO.lose=2 wait=2 IO.OUT1?1 IO.SAFE?0"], ["Nobody speaks: it lets go", "wait=1 OPEN=1 wait=1 IO.OUT1?1 HEAD.net=0 wait={quiet/10+2} IO.OUT1?0 IO.SAFE?1 GONE?1 HEAD.net=1 wait=2 IO.OUT1?1"]]},
 	"BP-113": {"name": "Remote rack", "tier": 13, "family": "network", "sort": "net", "with": ["bus_node", "data_hub", "push_button_station", "contactor"], "purpose": "Keys at one end of the hall, the motor at the other, the thinking in between. When either end is lost the motor stands and stays off.",
 		"use": ["Long conveyors", "A machine with two places to stand"], "limits": "After a break somebody has to press START again. The keys are looked at a few times a second: hold them for half a second.",
 		"text": """
@@ -134,7 +134,7 @@ const ALL: Dictionary = {
 		"tests": [["All known", "TWIN.net=0 wait=3 HERE?3 CONFLICT?0 KNOWN.1?>0"], ["Two at one address", "TWIN.net=0 wait=3 TWIN.net=1 wait=3 CONFLICT?1 BAD_B?1 BAD_A?0"], ["One was taken away", "TWIN.net=0 wait=3 C.net=0 wait=3 HERE?2 CONFLICT?0"], ["Changed and learnt", "TWIN.net=0 wait=3 B.net=0 wait=3 TWIN.net=1 wait=3 BAD_B?1 LEARN=1 LEARN=0 wait=2 CONFLICT?0 HERE?3"], ["It remembers", "TWIN.net=0 wait=3 save B.net=0 TWIN.net=1 wait=3 BAD_B?1"]]},
 	"BP-116": {"name": "Gateway between two cables", "tier": 13, "family": "network", "sort": "net", "with": ["plc_cpu", "plc_port", "data_cable"], "purpose": "Stands between two cables and carries over what is on its list, changed into what the other side expects.",
 		"use": ["Two halls that should not fill each other's cable", "An old line and a new one"], "limits": "Only what is named goes over. A number outside its range is not sent on; FRESH tells the other side that it hears old news.",
-		"params": {"low": [1, 1, 500, "Least that can be true"], "high": [900, 600, 1000, "Most that can be true"]},
+		"params": {"low": [1, 1, 100, "Least that can be true"], "high": [900, 600, 1000, "Most that can be true"]},
 		"text": """
 			unit GATE plc 1
 			node NEAR 2
@@ -351,7 +351,7 @@ const ALL: Dictionary = {
 			show OLD "Readings that are old"
 			alarm SOME_OLD if OLD > 0 "Not every reading is fresh"
 			""",
-		"tests": [["All fresh", "TANK.N_LEVEL=700 BOILER.N_PRESSURE=400 GRID.N_WATTS=2300 MILL.N_MADE=12 LEVEL?700 WATTS?2300 OLD?0"], ["One goes silent", "TANK.N_LEVEL=700 TANK=~ TANK.N_LEVEL=0 wait={old} wait=2 LEVEL?700 OLD?1 SOME_OLD?1 WORST?>4"], ["Back again", "TANK.N_LEVEL=700 TANK=~ wait={old} wait=2 TANK=1 OLD?0 WORST?0"]]},
+		"tests": [["All fresh", "TANK.N_LEVEL=700 BOILER.N_PRESSURE=400 GRID.N_WATTS=2300 MILL.N_MADE=12 LEVEL?700 WATTS?2300 OLD?0"], ["One goes silent", "TANK.N_LEVEL=700 TANK=~ TANK.N_LEVEL=0 wait={old} wait=2 LEVEL?700 OLD?1 SOME_OLD?1 WORST?>{old-1}"], ["Back again", "TANK.N_LEVEL=700 TANK=~ wait={old} wait=2 TANK=1 OLD?0 WORST?0"]]},
 	"BP-122": {"name": "Power on a screen", "tier": 13, "family": "monitoring", "sort": "plc", "with": ["control_station", "bus_node", "current_sensor", "voltage_sensor"], "purpose": "Volts and amperes of generation and load become watts, a sum of energy and a line over the last minutes.",
 		"use": ["Generators and the main line of a works"], "limits": "The sensors tell shares of their range: set RANGE_V and RANGE_A to it. What was not measured is not added up; GAPS counts those seconds.",
 		"params": {"volts": [500, 10, 5000, "Volts at full reading"], "amps": [50, 1, 500, "Amperes at full reading"]},
@@ -386,10 +386,10 @@ const ALL: Dictionary = {
 			alarm TOO_MUCH if OVER "More is used than generated"
 			alarm BLIND if !GOOD "A meter does not answer"
 			""",
-		"tests": [["Watts", "GEN.OK1=1 GEN.OK2=1 LOAD.OK1=1 GEN.N_IN1=500 GEN.N_IN2=400 LOAD.N_IN1=200 MADE_W?>0 BLIND?0 TOO_MUCH?0"], ["?volts=500 By the numbers", "GEN.OK1=1 GEN.OK2=1 LOAD.OK1=1 GEN.N_IN1=460 GEN.N_IN2=400 LOAD.N_IN1=200 USED_W?2300 MADE_W?4600 wait=10 WH?>5 WH?<8"], ["Blind is not zero", "GEN.OK1=1 GEN.OK2=1 LOAD.OK1=1 GEN.N_IN1=460 LOAD.N_IN1=200 wait=2 LOAD=~ LOAD.N_IN1=0 wait=5 USED_W?>0 BLIND?1 GAPS?>3"], ["Too much", "GEN.OK1=1 GEN.OK2=1 LOAD.OK1=1 GEN.N_IN1=460 GEN.N_IN2=200 LOAD.N_IN1=400 wait=6 TOO_MUCH?1"]]},
+		"tests": [["Watts", "GEN.OK1=1 GEN.OK2=1 LOAD.OK1=1 GEN.N_IN1=500 GEN.N_IN2=400 LOAD.N_IN1=200 MADE_W?>0 BLIND?0 TOO_MUCH?0"], ["?volts=500 ?amps=50 By the numbers", "GEN.OK1=1 GEN.OK2=1 LOAD.OK1=1 GEN.N_IN1=460 GEN.N_IN2=400 LOAD.N_IN1=200 USED_W?2300 MADE_W?4600 wait=10 WH?>5 WH?<8"], ["Blind is not zero", "GEN.OK1=1 GEN.OK2=1 LOAD.OK1=1 GEN.N_IN1=460 LOAD.N_IN1=200 wait=2 LOAD=~ LOAD.N_IN1=0 wait=5 USED_W?>0 BLIND?1 GAPS?>3"], ["Too much", "GEN.OK1=1 GEN.OK2=1 LOAD.OK1=1 GEN.N_IN1=460 GEN.N_IN2=200 LOAD.N_IN1=400 wait=6 TOO_MUCH?1"]]},
 	"BP-123": {"name": "Water on a screen", "tier": 13, "family": "monitoring", "sort": "plc", "with": ["control_station", "bus_node", "level_sensor", "flow_sensor"], "purpose": "Level, flow and pump of a water works on one page, with the sentence that fits: the well is dry, the pump turns and nothing comes, all is well.",
 		"use": ["Pump houses that nobody stands beside"], "limits": "It only looks. The controller at the pump keeps the tank by itself, also when this one is off.",
-		"params": {"low": [250, 50, 900, "Level that is low"]},
+		"params": {"low": [250, 50, 650, "Level that is low"]},
 		"text": """
 			node WORKS 2
 			num LEVEL
@@ -560,7 +560,7 @@ const ALL: Dictionary = {
 			show HIGHEST "Highest" in "kPa"
 			show GOOD_ONES "Entries that count"
 			""",
-		"tests": [["Writes", "wait=15 SITE.N_VALUE=100 wait={pace} wait=1 SITE.N_VALUE=300 wait={pace} wait=1 HIGHEST?300 GOOD_ONES?>1"], ["No reading is no zero", "wait=15 SITE.N_VALUE=200 wait={pace} wait=1 SITE=~ SITE.N_VALUE=0 wait={pace} wait=1 PAST.1?-1 MIDDLE?>100"], ["Stays without current", "wait=15 SITE.N_VALUE=250 wait={pace} wait=1 off=5 HIGHEST?250"]]},
+		"tests": [["Writes", "wait=15 SITE.N_VALUE=100 wait={pace} wait=1 SITE.N_VALUE=300 wait={pace} wait=1 HIGHEST?300 GOOD_ONES?>1"], ["No reading is no zero", "SITE.N_VALUE=200 wait=15 wait={pace} wait=1 SITE=~ SITE.N_VALUE=0 wait={pace} wait=1 PAST.1?-1 MIDDLE?>100"], ["Stays without current", "wait=15 SITE.N_VALUE=250 wait={pace} wait=1 off=5 HIGHEST?250"]]},
 	"BP-128": {"name": "Two lines compared", "tier": 13, "family": "monitoring", "sort": "plc", "with": ["control_station", "bus_node"], "purpose": "Lays two readings of the same unit over each other and tells how far they are apart, now and at worst.",
 		"use": ["Is it warmer in there than out here", "Two pumps that should do the same"], "limits": "Two readings of different units have no common scale: the program is refused. Where one is missing nothing is compared, and the gap stays a gap.",
 		"params": {"apart": [100, 10, 900, "Difference that is too large"]},
@@ -597,7 +597,7 @@ const ALL: Dictionary = {
 		"tests": [["Apart", "ONE.OK1=1 TWO.OK1=1 ONE.N_IN1=500 TWO.N_IN1=480 APART?20 AGAIN^ WORST?20 TOO_FAR?0"], ["Too far", "ONE.OK1=1 TWO.OK1=1 ONE.N_IN1=999 TWO.N_IN1=1 wait=6 TOO_FAR?1"], ["A gap", "ONE.OK1=1 TWO.OK1=1 ONE.N_IN1=500 TWO.N_IN1=480 AGAIN^ TWO=~ TWO.N_IN1=0 wait=3 APART?20 WORST?20 PAST_A.1?-1 PAST_B.1?-1"]]},
 	"BP-129": {"name": "Set point from afar", "tier": 13, "family": "monitoring", "sort": "net", "with": ["control_station", "hmi_panel", "plc_cpu"], "purpose": "Someone in the control room wishes for another value. The machine takes it only within its limits and only when it is not run from beside it.",
 		"use": ["Temperatures, speeds, levels of a hall far away"], "limits": "The room sees TAKEN only when the machine really has the value. LOCAL at the machine always wins.",
-		"params": {"least": [100, 0, 400, "Least the machine takes"], "most": [800, 500, 1000, "Most the machine takes"]},
+		"params": {"least": [100, 0, 400, "Least the machine takes"], "most": [800, 500, 900, "Most the machine takes"]},
 		"text": """
 			unit ROOM plc 1
 			node MILL 2
@@ -631,7 +631,7 @@ const ALL: Dictionary = {
 			N_SEEN = N_NO if NEW
 			show N_TARGET "Target"
 			""",
-		"tests": [["Taken", "wait=1 WISH=600 SEND^ wait=2 ANSWER?2 MILL.N_TARGET?600"], ["Outside", "wait=1 WISH=0 SEND^ wait=2 ANSWER?3 MILL.N_TARGET?300"], ["Not from here", "wait=1 MILL.LOCAL=1 WISH=600 SEND^ wait=2 ANSWER?4 MILL.N_TARGET?300"], ["Lost on the way", "wait=1 WISH=600 MILL.net=0 SEND^ wait=3 ANSWER?1 MILL.net=1 wait=2 ANSWER?2 MILL.N_TARGET?600"]]},
+		"tests": [["Taken", "wait=1 WISH={least+100} SEND^ wait=2 ANSWER?2 MILL.N_TARGET?{least+100}"], ["Outside", "wait=1 WISH={most+50} SEND^ wait=2 ANSWER?3 MILL.N_TARGET?300"], ["Not from here", "wait=1 MILL.LOCAL=1 WISH={least+100} SEND^ wait=2 ANSWER?4 MILL.N_TARGET?300"], ["Lost on the way", "wait=1 WISH={least+100} MILL.net=0 SEND^ wait=3 ANSWER?1 MILL.net=1 wait=2 ANSWER?2 MILL.N_TARGET?{least+100}"]]},
 	"BP-130": {"name": "The whole works at a glance", "tier": 13, "family": "monitoring", "sort": "net", "with": ["control_station", "wall_display", "plc_cpu", "data_hub"], "purpose": "Three places, one line each: runs, stands, broken, or nobody knows. A place that is silent is never shown as well.",
 		"use": ["The large picture on the wall"], "limits": "Each place says N_STATE by itself: 1 runs, 2 stands, 3 broken. More places are more lines of the same.",
 		"text": """

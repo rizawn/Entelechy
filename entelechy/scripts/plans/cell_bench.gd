@@ -709,6 +709,8 @@ func token(w: String) -> String:
 	var tag: String = name.substr(unit.length() + 1) if name.contains(".") else ""
 	if tag == "" and not fluids.has(unit) and not cncs.has(unit) and not drives.has(unit) and unit != "STAND" and not yards.has(unit) and not robots.has(unit) and not stores.has(unit) and not machines.has(unit) and not _is_place(unit): # one unit needs no name in front
 		tag = unit
+		if robots.is_empty() and plcs.is_empty():
+			return "there is no %s here" % unit
 		unit = robots.keys()[0] if not robots.is_empty() else plcs.keys()[0]
 	elif not plcs.is_empty() and not fluids.has(unit) and not cncs.has(unit) and not drives.has(unit) and unit != "STAND" and not peers.has(unit) and not robots.has(unit) and not stores.has(unit) and not machines.has(unit) and not _is_place(unit): # the place of a list, like BOOK.2
 		tag = name

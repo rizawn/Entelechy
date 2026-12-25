@@ -114,7 +114,8 @@ const ERA_THREE: int = 28
 ## Last phase of Era IV.
 const ERA_FOUR: int = 35
 const ERA_FIVE: int = EraSix.FIRST
-const ENDS: Array = [ERA_ONE, BRIDGE, ERA_TWO, ERA_THREE, ERA_FOUR, ERA_FIVE]
+const ERA_SIX: int = EraSix.FIRST + 12 # phases of EraSix and EraSeven
+const ENDS: Array = [ERA_ONE, BRIDGE, ERA_TWO, ERA_THREE, ERA_FOUR, ERA_FIVE, ERA_SIX]
 
 const ERAS: Array[Dictionary] = [
 	{"name": "Era I: Mechanical industry", "text": "Rotation, gears, water power and the first automatic line."},
@@ -124,13 +125,16 @@ const ERAS: Array[Dictionary] = [
 	{"name": "Era IV: Electronic and digital age", "text": "Silicon, transistors, chips, circuit boards, a computer you program yourself and controllers in every machine."},
 	{"name": "Era V: Advanced materials and programmable circuits", "text": "New boards and insulation, logic from single gates, circuits you draw, prove, make by the dozen and set to work."},
 	{"name": "Era VI: The Automation Age", "text": "Controllers, robots, networks, a warehouse and vehicles without drivers: works that run by themselves."},
+	{"name": "Era VII: Precision engineering", "text": "Oil and air, parts made to measure, tools that follow a drawing and machines of your own design."},
 ]
 
 
 ## "Era I, stage 3 of 7", "Era 1.5, phase A", "Era II, stage 1 of 8", "Era III, phase A" or "Era IV, phase A".
 static func place_name(t: int) -> String:
 	if t > TIERS.size():
-		return "Era VI complete"
+		return "Era VII complete"
+	if t > ERA_SIX:
+		return "Era VII, phase %d" % (t - ERA_SIX)
 	if t > ERA_FIVE:
 		return "Era VI, phase %d" % (t - ERA_FIVE)
 	if t > ERA_FOUR:

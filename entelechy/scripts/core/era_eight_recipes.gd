@@ -71,7 +71,7 @@ const RECIPES: Dictionary = {
 	"gear_cutter": {"in": {"steel_plate": 1, "carbide_insert": 3}, "out": {"gear_cutter": 1}, "at": MILL, "load": 65.0},
 	"tool_holder": {"in": {"steel_ingot": 1, "steel_spring": 1}, "out": {"tool_holder": 1}, "at": LATHE, "load": 60.0},
 	"tool_magazine": {"in": {"tool_holder": 8, "stepper_motor": 1, "steel_plate": 2}, "out": {"tool_magazine": 1}, "at": B, "needs": "wrench"},
-	"main_spindle": {"in": {"spindle": 1, "industrial_bearing": 4, "servo_motor": 1, "encoder_disc": 1}, "out": {"main_spindle": 1}, "at": B, "needs": "adjustable_wrench"},
+	"main_spindle": {"in": {"spindle": 1, "bearing_set": 2, "servo_motor": 1, "encoder_disc": 1}, "out": {"main_spindle": 1}, "at": B, "needs": "adjustable_wrench"},
 	"machine_bed": {"in": {"cast_iron": 12, "foundry_sand": 4}, "out": {"machine_bed": 1}, "at": "foundry", "heat": 120000.0},
 	"feed_axis": {"in": {"linear_rail": 2, "ball_screw": 1, "servo_motor": 1, "steel_plate": 1}, "out": {"feed_axis": 1}, "at": B, "needs": "wrench"},
 	"power_chuck": {"in": {"gripper_jaw": 3, "steel_plate": 1, "air_cylinder": 1, "limit_switch": 1}, "out": {"power_chuck": 1}, "at": B, "needs": "adjustable_wrench"},
@@ -97,6 +97,6 @@ const RECIPES: Dictionary = {
 	"frame_rail": {"in": {"steel_ingot": 1}, "out": {"frame_rail": 3}, "at": "rolling_mill", "load": 55.0},
 	"machine_plate": {"in": {"steel_plate": 1}, "out": {"machine_plate": 1}, "at": "drill_press", "load": 45.0},
 	"drive_kit": {"in": {"motor_kit": 1, "pipe_flange": 1, "contactor": 1}, "out": {"drive_kit": 1}, "at": B, "needs": "wrench"},
-	"machine_stand": {"in": {"frame_rail": 8, "machine_plate": 2, "electrical_enclosure": 1, "steel_bolt": 16}, "out": {"machine_stand": 1}, "at": "machine_bench", "load": 40.0, "work": 2},
+	"machine_stand": {"in": {"frame_rail": 8, "machine_plate": 2, "electrical_enclosure": 1, "coined_contact": 8, "steel_bolt": 16}, "out": {"machine_stand": 1}, "at": "machine_bench", "load": 40.0, "work": 2},
 	"machine_bench": {"in": {"frame_rail": 6, "machine_plate": 3, "steel_bolt": 12, "crane_mast": 1}, "out": {"machine_bench": 1}, "at": B, "needs": "adjustable_wrench"},
 }

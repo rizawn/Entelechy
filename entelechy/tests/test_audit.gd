@@ -70,6 +70,14 @@ func _uses(id: String) -> PackedStringArray:
 		out.append("in an electronics housing")
 	if id in ["multimeter", "logic_probe"]:
 		out.append("measures")
+	if RobotText.TOOLS.has(id) or CncText.TOOLS.has(id):
+		out.append("held by a robot or a machine tool")
+	if id in ["hydraulic_oil", "cutting_fluid", "guided_vehicle", "filter_element"]:
+		out.append("put into a machine")
+	if PartCore.STUFF.values().any(func(x: Array) -> bool: return x.has(id)) or id == "drive_kit":
+		out.append("what own parts and machines are made of")
+	if id == "misfit_part":
+		out.append("waste that has to be sorted out")
 	if id == "desoldering_pump":
 		out.append("takes boards apart")
 	if Rails.CARS.has(id):
@@ -154,7 +162,7 @@ func test_when_everything_can_be_had() -> void:
 		for id: String in [res["item"]] + (res.get("extra", {}) as Dictionary).keys():
 			if id != "":
 				at[id] = 1
-	var other: Array = [["stone_furnace", "ash"], ["empty_bucket", "half_bucket"], ["empty_bucket", "filled_bucket"], ["copper_strip", "wire_offcut"], ["wooden_shovel", "soil"], ["tree_tap", "latex"]]
+	var other: Array = [["stone_furnace", "ash"], ["empty_bucket", "half_bucket"], ["empty_bucket", "filled_bucket"], ["copper_strip", "wire_offcut"], ["wooden_shovel", "soil"], ["tree_tap", "latex"], ["cnc_lathe", "misfit_part"]]
 	for stage in range(1, Quests.TIERS.size() + 1):
 		var grew: bool = true
 		while grew:

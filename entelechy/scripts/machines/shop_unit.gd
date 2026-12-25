@@ -124,6 +124,11 @@ static func contents(b: Dictionary, out: Dictionary) -> void:
 	for t: String in b.get("bits", {}):
 		if float(b["bits"][t]) < 0.05: # a tool that was used is not a new one again
 			boxes.append({t: 1})
+	var cut: Dictionary = b.get("cnc", {}).get("core", {}).get("s", {})
+	if int(cut.get("at", -1)) >= 0 and cut.get("made", "") == "": # what is in its jaws is neither stock nor part
+		boxes.append({"misfit_part": 1})
+	elif cut.get("made", "") != "":
+		boxes.append({cut["made"]: 1})
 	for box: Dictionary in boxes:
 		for id: String in box:
 			if ItemDB.is_item(id):

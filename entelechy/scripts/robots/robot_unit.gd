@@ -167,9 +167,16 @@ func blocked(p: Vector3, except: String) -> String:
 			return "a wall"
 		was = c
 	var there: Vector2i = s.covers.get(was, was)
-	if there == cell or not s.buildings.has(there) or except != "" and there == at(except):
+	if there == cell or not s.buildings.has(there) or except != "" and there == at(except) or there == _under():
 		return ""
 	return "" if tall(s.buildings[there]["kind"]) < p.z else "the %s" % BuildingDB.display_name(s.buildings[there]["kind"]).to_lower()
+
+
+## The machine its tool is in now: the way out of it leads through its door.
+func _under() -> Vector2i:
+	var p: Vector3 = RobotArm.place(core.prog.arm, core.s["j"])
+	var c: Vector2i = cell + Vector2i((Vector2(BuildingDB.turned(Vector2i(1, 0), b["rot"])) * p.x + Vector2(BuildingDB.turned(Vector2i(0, 1), b["rot"])) * p.y).round())
+	return plant.session.covers.get(c, c)
 
 
 func _wall(a: Vector2i, c: Vector2i, up: float) -> bool:

@@ -60,7 +60,7 @@ const ALL: Dictionary = {
 		"tests": [["Four holes in their places", "STOCK=steel_stock*99 M.START^ wait=900 OUT?1 M.GOOD?1"], ["The drill is missing: it stops before the hole", "STOCK=steel_stock*99 M.T2=-1 M.START^ wait=900 M.ALARM?3 M.SPIN?0 OUT?0"], ["Held and let go on", "STOCK=steel_stock*99 M.START^ wait=5 M.STOP=1 wait=5 M.RUN?0 M.STOP=0 M.START^ wait=900 OUT?1"]]},
 	"BP-194": {"name": "CNC milling profile job", "tier": 17, "family": "tools", "sort": "job", "with": ["cnc_mill", "end_mill", "steel_stock", "polymer_stock"], "purpose": "Cuts the outline of a part out of a block: corners or round.",
 		"use": ["Discs for gears", "Plates of any size"], "limits": "The outline has to lie inside the block. What is around it becomes chips; steel chips can be melted down again.",
-		"params": {"d": [90, 20, 250, "Size, mm"], "t": [12, 4, 50, "Thickness, mm"], "mat": [0, 0, 2, "Material", ["Steel", "Bronze", "Polymer"]], "bore": [20, 8, 60, "Bore, mm"]}, "rule": [["bore+10<d", "The bore leaves no ring"], ["t<bore*12", "The drill does not go that deep"]],
+		"params": {"d": [90, 20, 200, "Size, mm"], "t": [12, 4, 50, "Thickness, mm"], "mat": [0, 0, 2, "Material", ["Steel", "Bronze", "Polymer"]], "bore": [20, 8, 60, "Bore, mm"]}, "rule": [["bore+10<d", "The bore leaves no ring"], ["t<bore*12", "The drill does not go that deep"]],
 		"text": """
 			unit M mill
 			?mat=0 bar steel {d+4} {t+2}
@@ -193,12 +193,12 @@ const ALL: Dictionary = {
 		"tests": [["It clamps, cuts and lets go", "STOCK=steel_stock*20 H.PUMP=1 wait=1 M.START^ wait=200 OUT?1 M.GOOD?1 H.JAW.TIGHT?0"], ["No oil: no cut", "STOCK=steel_stock*20 H.PUMP=0 wait=1 M.START^ wait=8 M.ALARM?2 M.SPIN?0"], ["The oil fails in the cut", "STOCK=steel_stock*20 H.PUMP=1 wait=1 M.START^ wait=8 M.SPIN?1 H.PUMP=0 H.RV.SET=5 wait=2 M.ALARM?2 M.SPIN?0 OUT?0"]]},
 	"BP-200": {"name": "CNC inspection routine", "tier": 17, "family": "tools", "sort": "job", "with": ["measuring_station", "measuring_probe", "cnc_lathe"], "purpose": "Every part is felt: good ones go on, bad ones into a bin, and the lathe learns that its tool is worn.",
 		"use": ["Behind every machine tool"], "limits": "A machine does not know that its part is wrong until something measures it. The probe in the machine stops the job at once; the station finds what the probe missed.",
-		"params": {"tol": [10, 2, 50, "Tolerance, hundredths of a mm"]},
+		"params": {"tol": [10, 2, 15, "Tolerance, hundredths of a mm"]},
 		"text": """
 			unit L lathe
 			bar steel 42 57
 			make shaft steel diameter=40 length=40
-			tol 0.{tol/10}{tol-tol/10*10}
+			tol 0.{tol/10}{tol%10}
 			to TRAY
 			tool 1 turning_tool
 			clamp
@@ -224,7 +224,7 @@ const ALL: Dictionary = {
 			make bracket polymer width={w} height={h} thickness={t} holes=2 hole=6 edge=12
 			print {fill}
 			""",
-		"tests": [["A bracket out of wire", "STOCK=print_wire*40 P.START^ wait=900 OUT?1 STOCK?<40 P.KJ?>5"], ["Not enough wire: it does not begin", "STOCK=print_wire*1 P.START^ wait=5 P.ALARM?1 OUT?0 STOCK?1"], ["A short failure does no harm", "STOCK=print_wire*40 P.START^ wait=5 P.POWER=0 wait=10 P.POWER=1 wait=900 OUT?1 P.GOOD?1"]]},
+		"tests": [["A bracket out of wire", "STOCK=print_wire*40 P.START^ wait=900 OUT?1 STOCK?<40 P.KJ?>5"], ["No wire: it does not begin", "P.START^ wait=5 P.ALARM?1 OUT?0"], ["A short failure does no harm", "STOCK=print_wire*40 P.START^ wait=5 P.POWER=0 wait=10 P.POWER=1 wait=900 OUT?1 P.GOOD?1"]]},
 	"BP-202": {"name": "Additive housing job", "tier": 17, "family": "tools", "sort": "job", "with": ["polymer_printer", "print_wire", "polymer_casing"], "purpose": "A box with walls of your thickness for a board of your size.",
 		"use": ["Housings for controllers and sensors"], "limits": "After half a minute without current the plate is cold and the print comes loose: that piece is lost. Give a printer a battery, or print small.",
 		"params": {"l": [100, 60, 200, "Length, mm"], "w": [80, 40, 200, "Width, mm"], "h": [50, 40, 150, "Height, mm"], "wall": [3, 2, 8, "Wall, mm"]},

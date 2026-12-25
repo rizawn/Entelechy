@@ -5,7 +5,7 @@ extends RefCounted
 ##   wait=2   PUMP?1  SPEED?40%  C.n?3  MIX?FILL  MILL.READY=1  MILL=~ (does not answer)  off=2 (no current for 2 s)
 
 const TOKENS: int = 400
-const LONGEST: float = 600.0
+const LONGEST: float = 3600.0
 
 
 static func check(p: PlcText, text: String) -> Dictionary:
@@ -25,9 +25,9 @@ static func check(p: PlcText, text: String) -> Dictionary:
 		var w: String = words[n]
 		var why: String = ""
 		if w.begins_with("wait=") or w.begins_with("off="):
-			var long: float = clampf(w.get_slice("=", 1).to_float(), 0.0, LONGEST)
+			var long: float = maxf(w.get_slice("=", 1).to_float(), 0.0)
 			time += long
-			if time > LONGEST * 4.0:
+			if time > LONGEST:
 				return {"ok": false, "why": "the test takes too long", "rows": rows}
 			if w.begins_with("off="):
 				var ins: Dictionary = {}

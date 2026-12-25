@@ -60,7 +60,7 @@ const RECIPES: Dictionary = {
 	"heavy_gripper": {"in": {"tool_flange": 1, "gripper_jaw": 4, "servo_motor": 1, "ball_screw": 2, "steel_plate": 2}, "out": {"heavy_gripper": 1}, "at": B, "needs": "wrench"},
 	"vacuum_gripper": {"in": {"tool_flange": 1, "suction_cup": 4, "bench_motor": 1, "copper_tube": 1}, "out": {"vacuum_gripper": 1}, "at": B, "needs": "wrench"},
 	"camera_tool": {"in": {"tool_flange": 1, "electronic_glass": 2, "photodiode": 8, "ic_adc": 1, "led_array": 1}, "out": {"camera_tool": 1}, "at": LAB, "needs": "precision_screwdriver"},
-	"assembly_tool": {"in": {"tool_flange": 1, "servo_motor": 1, "precision_screwdriver": 1, "fine_soldering_iron": 1}, "out": {"assembly_tool": 1}, "at": LAB, "needs": "precision_screwdriver"},
+	"assembly_tool": {"in": {"tool_flange": 1, "servo_motor": 1, "precision_screwdriver": 1, "fine_soldering_iron": 1}, "out": {"assembly_tool": 1}, "at": LAB, "needs": "wrench"},
 	"cartesian_robot": {"in": {"robot_foot": 1, "linear_rail": 4, "ball_screw": 3, "servo_motor": 3, "cable_harness": 1, "robot_controller": 1, "teach_pendant": 1}, "out": {"cartesian_robot": 1}, "at": B, "needs": "adjustable_wrench"},
 	"scara_robot": {"in": {"robot_foot": 1, "robot_link": 2, "robot_joint": 3, "ball_screw": 1, "cable_harness": 1, "robot_controller": 1, "teach_pendant": 1}, "out": {"scara_robot": 1}, "at": B, "needs": "adjustable_wrench"},
 	"palletizer_robot": {"in": {"robot_foot": 2, "robot_link": 3, "heavy_joint": 3, "robot_joint": 1, "cable_harness": 1, "robot_controller": 1, "teach_pendant": 1}, "out": {"palletizer_robot": 1}, "at": B, "needs": "adjustable_wrench"},

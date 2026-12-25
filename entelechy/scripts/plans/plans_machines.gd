@@ -222,7 +222,7 @@ const ALL: Dictionary = {
 			""",
 		"tests": [["A part out of a block", "IN=steel_stock*8 STAND.IN1=1 wait=600 OUT?>0 BIN?0 STAND.OUT2?0"], ["No material: no part, and no fault", "STAND.IN1=1 wait=10 OUT?0 STAND.OUT2?0"], ["The drill is missing: it refuses", "IN=steel_stock*40 M.T2=-1 STAND.IN1=1 wait=600 M.ALARM?3 STAND.OUT2?1 OUT?0"], ["Worn tools: the part is found out", "IN=steel_stock*8 M.T1=900 STAND.IN1=1 wait=600 OUT?0 BIN?>0"], ["No oil: no cut", "IN=steel_stock*40 H.TANK=0 STAND.IN1=1 wait=20 M.ALARM?2 STAND.OUT2?1 M.SPIN?0"]]},
 	"BP-210": {"name": "Custom machine manufacturing cell", "tier": 18, "family": "machines", "sort": "machine", "with": ["machine_bench", "machine_stand", "cnc_mill", "palletizer_robot", "plc_cpu"], "purpose": "A mill makes the plates, a robot brings them, and at the assembly bench stands the next machine.",
-		"use": ["Machines that make machines"], "limits": "It makes the plates itself; rails, bolts and the switch box have to be brought to the bench. Nothing is made while the last machine still stands there.",
+		"use": ["Machines that make machines"], "limits": "It makes the plates itself; rails, bolts, contacts and the switch box have to be brought to the bench. Nothing is made while the last machine still stands there.",
 		"text": """
 			unit M mill
 			block steel 204 124 12
@@ -277,5 +277,5 @@ const ALL: Dictionary = {
 			wire C.FAULT STAND.OUT2
 			wire BENCH.RUN STAND.OUT1
 			""",
-		"tests": [["A second machine", "IN=steel_stock*8 BENCH=frame_rail*8+electrical_enclosure+steel_bolt*16 STAND.IN1=1 wait=900 OUT?machine_stand*1 IN?0"]]},
+		"tests": [["A second machine", "IN=steel_stock*8 BENCH=frame_rail*8+electrical_enclosure+coined_contact*8+steel_bolt*16 STAND.IN1=1 wait=900 OUT?machine_stand*1 IN?0"]]},
 }

@@ -7,7 +7,7 @@ const STUFFS: Array = ["Steel", "Bronze", "Polymer"]
 const ALL: Dictionary = {
 	"BP-176": {"name": "Parametric spur gear", "tier": 16, "family": "parts", "sort": "part", "with": ["steel_stock", "gear_cutter", "cnc_mill"], "purpose": "A gear for your number of teeth, size of tooth, bore and material, with the wheel it runs with.",
 		"use": ["Any ratio between two shafts", "The gears of a gearbox"], "limits": "Two gears mesh only when their module is the same, and their shafts lie half the sum of their pitch circles apart. A polymer gear runs quietly and bears a fifth of a steel one. Fewer than twelve teeth cannot be cut.",
-		"params": {"teeth": [18, 12, 60, "Teeth"], "other": [36, 12, 120, "Teeth of the wheel"], "module": [2, 1, 6, "Module, mm"], "bore": [15, 6, 60, "Bore, mm"], "mat": [0, 0, 2, "Material", STUFFS]}, "rule": [["teeth*module>module*7+bore", "The bore leaves no ring below the teeth"]],
+		"params": {"teeth": [18, 12, 60, "Teeth"], "other": [36, 12, 120, "Teeth of the wheel"], "module": [2, 1, 6, "Module, mm"], "bore": [15, 6, 60, "Bore, mm"], "mat": [0, 0, 2, "Material", STUFFS]}, "rule": [["teeth*module>module*7+bore", "The bore leaves no ring below the teeth"], ["other*module>module*7+bore", "The bore leaves no ring in the wheel"]],
 		"text": """
 			?mat=0 gear PINION steel teeth={teeth} module={module} width={module*10} bore={bore}
 			?mat=1 gear PINION bronze teeth={teeth} module={module} width={module*10} bore={bore}
@@ -22,7 +22,7 @@ const ALL: Dictionary = {
 			["Another module does not mesh", "WHEEL.MODULE={module+1} OK?0"], ["Another bore does not go on the shaft", "PINION.BORE={bore+1} OK?0"], ["Too few teeth", "PINION.TEETH=9 PINION.OK?0"], ["Power goes on, a little is lost", "PINION.RPM=1000 PINION.NM=1 EFF?>95 EFF?<99"]]},
 	"BP-177": {"name": "Parametric shaft", "tier": 16, "family": "parts", "sort": "part", "with": ["steel_stock", "cnc_lathe"], "purpose": "A shaft of your length and thickness, and the greatest torque it bears.",
 		"use": ["Between a motor and what it drives"], "limits": "What it bears grows with the third power of its thickness: twice as thick bears eight times as much. Longer than sixty times its thickness it would whip.",
-		"params": {"d": [25, 6, 120, "Diameter, mm"], "length": [400, 20, 2000, "Length, mm"], "mat": [0, 0, 2, "Material", STUFFS]}, "rule": [["length<d*60+1", "So thin and long it would whip"]],
+		"params": {"d": [25, 6, 100, "Diameter, mm"], "length": [400, 20, 2000, "Length, mm"], "mat": [0, 0, 2, "Material", STUFFS]}, "rule": [["length<d*60+1", "So thin and long it would whip"]],
 		"text": """
 			?mat=0 shaft SHAFT steel diameter={d} length={length}
 			?mat=1 shaft SHAFT bronze diameter={d} length={length}
@@ -46,7 +46,7 @@ const ALL: Dictionary = {
 		"tests": [["Both shafts fit", "OK?1"], ["What goes in comes out", "A.RPM=1450 A.NM={nm} B.RPM?1450 B.NM?{nm} SAFE?1~0.01"], ["More than it is rated for", "A.NM={nm*2} SAFE?<1"], ["A shaft of another size", "B.DIAMETER={b+1} OK?0"], ["A rating its bore cannot bear", "JOINT.RATING=5000 JOINT.BORE=20 JOINT.OK?0"]]},
 	"BP-179": {"name": "Parametric pulley", "tier": 16, "family": "parts", "sort": "part", "with": ["steel_stock", "polymer_stock", "cnc_lathe"], "purpose": "Two pulleys for one belt: the ratio is that of their diameters.",
 		"use": ["Quiet drives over some distance"], "limits": "The groove has to be as wide as the belt, and the pulley at least five times as thick as the belt is wide, or the belt breaks from bending. Both turn the same way.",
-		"params": {"d": [80, 50, 300, "Small, mm"], "big": [160, 50, 600, "Large, mm"], "bore": [20, 6, 60, "Bore, mm"], "profile": [1, 0, 3, "Belt", ["10 mm", "13 mm", "17 mm", "22 mm"]]}, "rule": [["bore*2<d+1", "The bore leaves nothing below the groove"], ["profile<3|d>109", "So wide a belt needs at least 110 mm"], ["profile<2|d>84", "So wide a belt needs at least 85 mm"], ["profile<1|d>64", "So wide a belt needs at least 65 mm"]],
+		"params": {"d": [80, 50, 300, "Small, mm"], "big": [160, 50, 600, "Large, mm"], "bore": [20, 6, 60, "Bore, mm"], "profile": [1, 0, 3, "Belt", ["10 mm", "13 mm", "17 mm", "22 mm"]]}, "rule": [["bore*2<d+1", "The bore leaves nothing below the groove"], ["profile<3|d>109", "So wide a belt needs at least 110 mm"], ["profile<2|d>84", "So wide a belt needs at least 85 mm"], ["profile<1|d>64", "So wide a belt needs at least 65 mm"], ["profile<3|big>109", "The large one is too small for so wide a belt"], ["profile<2|big>84", "The large one is too small for so wide a belt"], ["profile<1|big>64", "The large one is too small for so wide a belt"]],
 		"text": """
 			?profile=0 pulley P steel diameter={d} bore={bore} profile=10
 			?profile=0 pulley Q steel diameter={big} bore={bore} profile=10
@@ -193,7 +193,7 @@ const ALL: Dictionary = {
 	"BP-190": {"name": "Parametric gearbox", "tier": 16, "family": "parts", "sort": "part", "with": ["steel_stock", "industrial_bearing", "cnc_mill", "cnc_lathe"], "purpose": "Two pairs of gears on three shafts in one housing: the ratio is the product of both.",
 		"use": ["Slow and strong from a fast motor"], "limits": "Each pair loses two in a hundred. The last shaft carries the most torque and has to be the thickest. After two pairs it turns the same way as the motor.",
 		"params": {"z1": [16, 12, 40, "First gear, teeth"], "z2": [48, 12, 100, "Second gear, teeth"], "z3": [20, 12, 40, "Third gear, teeth"], "z4": [48, 12, 80, "Fourth gear, teeth"], "module": [2, 1, 3, "Module, mm"], "nm": [10, 1, 40, "Torque of the motor, N*m"]},
-		"rule": [["module*z1>module*7+15", "The first gear is too small for its shaft"], ["module*z3>module*7+20", "The third gear is too small for its shaft"], ["z2*nm<z1*80+1", "Too much for the middle shaft"], ["module*z4>module*7+30", "The fourth gear is too small for its shaft"]],
+		"rule": [["module*z1>module*7+15", "The first gear is too small for its shaft"], ["module*z3>module*7+20", "The third gear is too small for its shaft"], ["module*z2>module*7+20", "The second gear is too small for its shaft"], ["z2*nm<z1*80+1", "Too much for the middle shaft"], ["module*z4>module*7+30", "The fourth gear is too small for its shaft"]],
 		"text": """
 			shaft IN steel diameter=15 length=120
 			shaft MID steel diameter=20 length=120

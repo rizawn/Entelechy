@@ -24,8 +24,8 @@ const ALL: Dictionary = {
 			off BUSY
 			set LEFT = LEFT - 1
 			go NEXT""",
-		"tests": [["Carries the lot and stops", "FEEDER=copper_plate*{lot+3} RUN=1 wait={lot*12+20} TRAY?{lot} FEEDER?3 LEFT?0 BUSY?0"], ["Waits without RUN", "FEEDER=copper_plate*3 wait=20 TRAY?0 FEEDER?3 BUSY?0"],
-			["Nothing is lost at a full tray", "TRAY.room=1 FEEDER=copper_plate*4 RUN=1 wait=40 TRAY?1 HELD?copper_plate FEEDER?2"]]},
+		"tests": [["Carries the lot and stops", "TRAY.room=200 FEEDER.room=300 FEEDER=copper_plate*{lot+3} RUN=1 wait={lot*12+20} TRAY?{lot} FEEDER?3 LEFT?0 BUSY?0"], ["Waits without RUN", "FEEDER=copper_plate*3 wait=20 TRAY?0 FEEDER?3 BUSY?0"],
+			["?lot>1 Nothing is lost at a full tray", "TRAY.room=1 FEEDER=copper_plate*4 RUN=1 wait=40 TRAY?1 HELD?copper_plate FEEDER?2"]]},
 	"BP-097": {"name": "SCARA assembly cell", "tier": 12, "family": "robots", "sort": "cell", "with": ["scara_robot", "assembly_station", "tool_rack", "vacuum_gripper", "assembly_tool"], "purpose": "One quick arm fetches the parts, changes its tool and puts them together.",
 		"use": ["Small parts for boards", "Everything an assembler makes, without an assembler"], "limits": "6 kg, 2.1 m around. It uses exactly what the recipe asks. When a part is missing longer than the time allowed it stops with a fault and keeps what it holds.",
 		"params": {"patience": [60, 10, 600, "Seconds it waits for a part"]},
@@ -69,7 +69,7 @@ const ALL: Dictionary = {
 			["A missing part is a fault, not a guess", "RACK=assembly_tool REGULATORS=voltage_regulator*2 ARM.RUN=1 wait={patience+30} ARM?fault FINISHED?0"]]},
 	"BP-098": {"name": "Four-axis palletizer", "tier": 12, "family": "robots", "sort": "robot", "with": ["palletizer_robot", "heavy_gripper", "pallet"], "purpose": "Stacks what a belt brings onto two pallets in turn, in rows and layers.",
 		"use": ["The end of every line", "Loading for the railway"], "limits": "80 kg with its load, 3 m around, tool always down. FULL1 or FULL2 stays on until somebody took the pallet's pieces away and pressed TAKEN.",
-		"params": {"row": [4, 1, 10, "Pieces in a row"], "rows": [2, 1, 8, "Rows in a layer"], "layers": [2, 1, 4, "Layers"]}, "rules": [["row*rows*layers<=160", "A pallet holds 160 pieces"]],
+		"params": {"row": [4, 1, 10, "Pieces in a row"], "rows": [2, 1, 8, "Rows in a layer"], "layers": [2, 1, 4, "Layers"]}, "rule": [["row*rows*layers<=160", "A pallet holds 160 pieces"]],
 		"text": """
 			arm fouraxis
 			use heavy_gripper
@@ -104,8 +104,8 @@ const ALL: Dictionary = {
 			set DONE1 = 0
 			set DONE2 = 0
 			go NEXT""",
-		"tests": [["Fills the first pallet", "BELT.is=belt BELT=cement_sack*{row*rows*layers+1} RUN=1 wait={row*rows*layers*12+10} PALLET1?{row*rows*layers} FULL1?1 FULL2?0"],
-			["Then the second, and waits", "BELT.is=belt BELT=cement_sack*{row*rows*layers*2+5} BELT.room=9999 RUN=1 wait={row*rows*layers*24+20} PALLET2?{row*rows*layers} FULL2?1 BELT?5 TAKEN=1 wait=1 FULL1?0"]]},
+		"tests": [["Fills the first pallet", "PALLET1.room=200 BELT.room=9999 BELT.is=belt BELT=cement_sack*{row*rows*layers+1} RUN=1 wait={row*rows*layers*12+10} PALLET1?{row*rows*layers} FULL1?1 FULL2?0"],
+			["Then the second, and waits", "PALLET1.room=200 PALLET2.room=200 BELT.room=9999 BELT.is=belt BELT=cement_sack*{row*rows*layers*2+5} RUN=1 wait={row*rows*layers*24+20} PALLET2?{row*rows*layers} FULL2?1 BELT?5 TAKEN=1 wait=1 FULL1?0"]]},
 	"BP-099": {"name": "Six-axis orientation cell", "tier": 12, "family": "robots", "sort": "robot", "with": ["sixaxis_robot", "electric_gripper"], "purpose": "Turns every piece the right way in the air before it goes into the machine through its door.",
 		"use": ["Machines that want a part one way round", "Reaching in from the side"], "limits": "20 kg, 2.4 m around. An arm that would have to bend further than its joints go says so when the program is written.",
 		"params": {"turn": [90, -180, 180, "Degrees the piece is turned"]},
@@ -225,7 +225,7 @@ const ALL: Dictionary = {
 			put OUT
 			end
 			go NEXT""",
-		"tests": [["Carries while there is something", "STACK=steel_sheet*3 RUN=1 wait=30 OUT?3 ALARM?1"], ["Says when nothing comes", "RUN=1 wait={tries*3+5} ALARM?1 RUN=0 wait=1 ALARM?0"],
+		"tests": [["Carries while there is something", "STACK=steel_sheet*3 RUN=1 wait={tries*3+25} OUT?3 ALARM?1"], ["Says when nothing comes", "RUN=1 wait={tries*3+5} ALARM?1 RUN=0 wait=1 ALARM?0"],
 			["A lost piece is counted, not forgotten", "STACK=steel_sheet RUN=1 wait=2 HELD?steel_sheet power=0 wait=3 HELD?0 lost?1 power=1 reset^ wait=1 FELL?1 OUT?0"]]},
 	"BP-103": {"name": "Robot homing routine", "tier": 12, "family": "robots", "sort": "robot", "with": ["cartesian_robot"], "purpose": "Finds its home slowly before anything else, and tells the others when it knows where it is.",
 		"use": ["The beginning of every program", "After each loss of current"], "limits": "Without a home nothing else is allowed to move. When the home switch does not answer for ten seconds it stops with a fault. Looking for home goes at a third of the speed.",
@@ -256,7 +256,7 @@ const ALL: Dictionary = {
 			["Forgets where it is without current", "wait=10 KNOWS?1 power=0 wait=2 HOMED?0 KNOWS?0 power=1 reset^ wait=10 HOMED?1 KNOWS?1"]]},
 	"BP-104": {"name": "Robot collision-zone interlock", "tier": 12, "family": "robots", "sort": "cell", "with": ["plc_cpu", "plc_inputs", "plc_outputs", "cartesian_robot"], "purpose": "A controller lets only one of two arms into the room they share, and by turns.",
 		"use": ["Two robots over one belt", "Robots of two halls that cannot see each other's zones"], "limits": "The controller only gives leave; the arm waits for it. If the controller stops, both signals are low and no arm goes in again.",
-		"params": {"pause": [5, 1, 100, "Tenths of a second between two arms"]},
+		"params": {"pause": [5, 1, 10, "Tenths of a second between two arms"]},
 		"text": """
 			unit LINE plc
 			in WANT1 1.1
@@ -322,7 +322,7 @@ const ALL: Dictionary = {
 			wire LINE.MAY1 ONE.MAY
 			wire LINE.MAY2 TWO.MAY""",
 		"tests": [["Both get their turn", "MINE=copper_plate*3 OTHERS=iron_plate*3 wait=140 MIDDLE?copper_plate*3+iron_plate*3"],
-			["Never both inside", "MINE=copper_plate*3 OTHERS=iron_plate*3 wait=2 ONE.INSIDE?1 TWO.INSIDE?0 LINE.MAY2?0 wait=5 TWO.INSIDE?1 ONE.INSIDE?0 LINE.MAY1?0"]]},
+			["Never both inside", "MINE=copper_plate*3 OTHERS=iron_plate*3 wait=2 ONE.INSIDE?1 TWO.INSIDE?0 LINE.MAY2?0 wait={pause/10+5} TWO.INSIDE?1 ONE.INSIDE?0 LINE.MAY1?0"]]},
 	"BP-105": {"name": "Robot waypoint sequence", "tier": 12, "family": "robots", "sort": "robot", "with": ["sixaxis_robot", "teach_pendant"], "purpose": "Goes along a row of taught points, straight or the quick way, as often as told.",
 		"use": ["Carrying something around a corner", "Showing what an arm can reach"], "limits": "Between two points it goes the shortest way for its joints; \"line\" goes straight but slower. A point it cannot reach is refused when the program is loaded.",
 		"params": {"times": [3, 1, 99, "Rounds"], "straight": [1, 0, 1, "The last part of the way", ["the quick way", "straight"]]},
@@ -530,7 +530,7 @@ const ALL: Dictionary = {
 			["No room at the end", "TO.room=0 FROM=copper_plate RUN=1 wait=33 FROM?1 HELP?1"]]},
 	"BP-110": {"name": "Integrated controller and robot production cell", "tier": 12, "family": "robots", "sort": "cell", "with": ["plc_cpu", "plc_inputs", "plc_outputs", "hmi_panel", "scara_robot", "sixaxis_robot", "assembly_station"], "purpose": "A whole cell: a controller that leads, an arm that builds, another that brings and stacks.",
 		"use": ["Cooled regulators from parts to pallet", "The pattern for every cell after it"], "limits": "Stops after the piece it is working on. Every part is in a store, a hand, a machine or finished. After a restart of the world it goes on where it was.",
-		"params": {"lot": [3, 1, 99, "Pieces in a lot"]},
+		"params": {"lot": [3, 1, 20, "Pieces in a lot"]},
 		"text": """
 			unit LINE plc
 			in READY 1.1

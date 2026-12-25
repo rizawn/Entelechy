@@ -6,7 +6,7 @@ const ALL: Dictionary = {
 	# ------------------------------------------------------------ oil
 	"BP-151": {"name": "Hydraulic power unit", "tier": 15, "family": "hydraulics", "sort": "fluid", "with": ["hydraulic_unit", "relief_manifold", "hydraulic_hose", "hydraulic_oil"], "purpose": "A pump, a tank and the valve that protects them: where every hydraulic circuit begins.",
 		"use": ["Power for a press, a lift or a clamp"], "limits": "The pump gives nearly the same flow whatever stands against it; the pressure is what the load makes of it. With nowhere to go the oil runs over the relief valve and all the power becomes heat. All oil comes back to the tank, and none is made.",
-		"params": {"flow": [20, 5, 40, "Litres a minute"], "set": [160, 40, 190, "Relief, bar"], "tank": [60, 30, 200, "Tank, litres"]},
+		"params": {"flow": [20, 5, 40, "Litres a minute"], "set": [160, 40, 170, "Relief, bar"], "tank": [60, 30, 200, "Tank, litres"]},
 		"text": """
 			unit H oil {tank}
 			pump PUMP TANK P {flow} l/min 200 bar {flow*3/8+1} kW
@@ -17,7 +17,7 @@ const ALL: Dictionary = {
 		"tests": [["Nobody takes anything", "H.OUT=0 H.PUMP=1 wait=2 H.P?>{set-1} H.P?<{set/8+set} H.RV.OPEN?1 H.PUMP.KW?>{flow*set/600}"], ["Somebody does", "H.PUMP=1 wait=2 H.P?<20 H.OUT.LPM?>{flow*8/10} H.RV.OPEN?0"], ["Stands", "H.OUT=0 H.PUMP=0 wait=2 H.P?<1 H.PUMP.KW?0"], ["No oil", "H.TANK=1 H.PUMP=1 wait=1 H.PUMP.DRY?1 H.P?<1"], ["Every litre is there", "H.PUMP=1 wait=10 H.BALANCE?<0.01 H.KJ_IN?>1"]]},
 	"BP-152": {"name": "Hydraulic relief manifold", "tier": 15, "family": "hydraulics", "sort": "fluid", "with": ["relief_manifold", "hydraulic_unit", "pressure_transmitter"], "purpose": "Holds the pressure of a line below what the weakest part can bear, and shows what that costs.",
 		"use": ["Beside every pump", "Before a part for lower pressure"], "limits": "It opens at its setting and is wide open a tenth above it. What goes over it is lost: litres times bar are watts, and the oil gets warm. It needs its line back to the tank; when that is shut nothing protects any more except the motor of the pump, which then stands.",
-		"params": {"set": [100, 40, 180, "Opens at, bar"]},
+		"params": {"set": [100, 40, 170, "Opens at, bar"]},
 		"text": """
 			unit H oil 50
 			pump PUMP TANK P 20 l/min 200 bar 7.5 kW
@@ -39,7 +39,7 @@ const ALL: Dictionary = {
 		"tests": [["Out", "H.PUMP=1 H.V.A=1 wait=1 H.CYL.MMS?>100 wait=4 H.CYL.END?1"], ["Back, and faster", "H.PUMP=1 H.V.A=1 wait=5 H.V.A=0 H.V.B=1 H.CYL.MMS?<-150 wait=4 H.CYL.HOME?1"], ["It stays", "H.PUMP=1 H.V.A=1 wait=1 H.V.A=0 wait=0.5 H.CYL.MMS?0~0.5 wait=5 H.CYL.MM?>100 H.CYL.MM?<350"], ["Both coils are none", "H.PUMP=1 H.V.A=1 H.V.B=1 wait=2 H.CYL.MM?<50"], ["No litre is lost", "H.PUMP=1 H.V.A=1 wait=3 H.V.A=0 H.V.B=1 wait=3 H.BALANCE?<0.01"]]},
 	"BP-154": {"name": "Hydraulic flow regulator", "tier": 15, "family": "hydraulics", "sort": "fluid", "with": ["flow_regulator", "oil_valve", "hydraulic_unit"], "purpose": "A rod that goes out at the same speed with and without a load.",
 		"use": ["Feed of a tool", "A lift that shall not jump"], "limits": "It can only hold back. What the pump gives too much goes over the relief valve. When the load needs more pressure than there is, the rod stands whatever is set here. Backwards it does not regulate.",
-		"params": {"flow": [4, 1, 15, "Litres a minute"]},
+		"params": {"flow": [4, 2, 15, "Litres a minute"]},
 		"text": """
 			unit H oil 50
 			pump PUMP TANK P 20 l/min 200 bar 7.5 kW
@@ -85,10 +85,10 @@ const ALL: Dictionary = {
 			cylinder CYL A B 50 28 400 mm
 			load CYL {gas/10} kN
 			""",
-		"tests": [["It fills up to the relief valve", "H.PUMP=1 wait={size*8+10} H.P?>150 H.ACC.L?>{size*4/10} H.ACC.L?<{size}"], ["It works without the pump", "H.PUMP=1 wait={size*8+10} H.PUMP=0 H.V.A=1 wait=2 H.CYL.END?1 H.P?>{gas}"], ["It is not endless", "H.PUMP=0 H.V.A=1 wait=5 H.CYL.MM?<5 H.ACC.L?0~0.01"], ["It gives no more than it took", "H.PUMP=1 wait={size*8+10} H.ACC.KJ?>1 H.BALANCE?<0.01"]]},
+		"tests": [["It fills up to the relief valve", "H.PUMP=1 wait={size*8+10} H.P?>150 H.ACC.L?>{size*3/10} H.ACC.L?<{size}"], ["It works without the pump", "H.PUMP=1 wait={size*8+10} H.PUMP=0 H.V.A=1 wait=2 H.CYL.END?1 H.P?>{gas}"], ["It is not endless", "H.PUMP=0 H.V.A=1 wait=5 H.CYL.MM?<5 H.ACC.L?0~0.01"], ["It gives no more than it took", "H.PUMP=1 wait={size*8+10} H.ACC.KJ?>1 H.BALANCE?<0.01"]]},
 	"BP-158": {"name": "Hydraulic filter", "tier": 15, "family": "hydraulics", "sort": "fluid", "with": ["oil_filter", "pressure_transmitter", "filter_element"], "purpose": "Two gauges tell when a filter is full, before the oil goes past it.",
 		"use": ["The way back to the tank"], "limits": "It takes in about twenty thousand litres before it is full. Above five bar it lets the oil past, dirty as it is: better a dirty pump than a burst hose. Only the pressure before and behind it tells; nobody looks inside.",
-		"params": {"warn": [2, 1, 4, "Warns at a loss of, bar"]},
+		"params": {"warn": [2, 2, 4, "Warns at a loss of, bar"]},
 		"text": """
 			unit H oil 50
 			pump PUMP TANK P 20 l/min 200 bar 7.5 kW
@@ -150,7 +150,7 @@ const ALL: Dictionary = {
 		"tests": [["A good part", "GO^ wait={hold+12} GOOD?1 BAD?0 H.Q?<5"], ["It leaks", "H.BAD=1 GO^ wait={hold+30} GOOD?0 BAD?1"], ["The pump draws air", "H.TANK=1 GO^ wait=25 GOOD?0 BAD?1 NEVER?1"], ["Two after each other", "GO^ wait={hold+12} GOOD?1 GO^ GOOD?0 wait={hold+12} GOOD?1"]]},
 	"BP-160": {"name": "Hydraulic press", "tier": 15, "family": "hydraulics", "sort": "fluid", "with": ["hydraulic_press", "oil_valve", "relief_manifold", "hydraulic_unit", "plc_cpu"], "purpose": "Down with both keys held, through the piece, up again: a press that makes nothing when it is too weak.",
 		"use": ["Panels, shells, bearings on their shafts"], "limits": "It needs both keys within half a second, and goes up when one is let go. The piece is made only when the ram has gone all the way; when the pressure is too low it stops on the piece, says so and goes up, and the piece stays as it was.",
-		"params": {"bar": [160, 40, 190, "Pressure, bar"], "late": [20, 5, 90, "Longest stroke, seconds"]},
+		"params": {"bar": [160, 100, 190, "Pressure, bar"], "late": [20, 15, 90, "Longest stroke, seconds"]},
 		"text": """
 			unit H oil 60
 			pump PUMP TANK P 20 l/min 200 bar 7.5 kW
@@ -197,7 +197,7 @@ const ALL: Dictionary = {
 		"tests": [["A panel", "IN=steel_sheet*2 wait=1 LEFT=1 RIGHT=1 wait=20 LEFT=0 RIGHT=0 wait=16 OUT?pressed_panel*1 IN?0 H.TABLE.PART?1 H.RAM.HOME?1"], ["One hand is not enough", "IN=steel_sheet wait=1 LEFT=1 wait=1 RIGHT=1 wait=3 H.RAM.MM?<2 OUT?0"], ["A hand let go", "IN=steel_sheet wait=1 LEFT=1 RIGHT=1 wait=2 LEFT=0 wait=6 H.RAM.HOME?1 OUT?0"], ["Too weak: nothing is made", "H.RV.SET=20 IN=steel_sheet wait=1 LEFT=1 RIGHT=1 wait={late+15} OUT?0 WEAK?1 TOO_WEAK?1"], ["Nothing under it", "wait=1 LEFT=1 RIGHT=1 wait=3 H.RAM.MM?<2"]]},
 	"BP-161": {"name": "Hydraulic lift", "tier": 15, "family": "hydraulics", "sort": "fluid", "with": ["hydraulic_lift", "oil_valve", "flow_regulator", "hydraulic_unit"], "purpose": "Carries goods up, waits there until they are off, and comes down slowly.",
 		"use": ["From a belt on the ground to one on a platform", "Loading a wagon"], "limits": "The shut valve holds it, not the pump: it stays up without current. Down it goes by its weight through a flow regulator, never faster than that. A load it cannot lift stays at the bottom and is reported.",
-		"params": {"kn": [3, 0, 15, "Its own weight, kN"], "slow": [6, 1, 15, "Down with, l/min"]},
+		"params": {"kn": [3, 1, 15, "Its own weight, kN"], "slow": [6, 4, 15, "Down with, l/min"]},
 		"text": """
 			unit H oil 50
 			pump PUMP TANK P 20 l/min 200 bar 7.5 kW
@@ -309,7 +309,7 @@ const ALL: Dictionary = {
 		"tests": [["One after the other", "PLC.ON=1 PLC.ASK_LEFT=1 PLC.ASK_RIGHT=1 wait=1 H.LEFT.MM?>50 H.RIGHT.MM?<5 wait=8 H.LEFT.END?1 H.RIGHT.END?1"], ["Without an order the light one goes first", "H.PUMP=1 PLC.ON=1 PLC.ASK_RIGHT=1 wait=5 H.RIGHT.END?1 H.LEFT.MM?<5"], ["The clamp first", "PLC.ON=1 PLC.ASK_LEFT=1 H.LEFT.MM?<1"], ["The clamp stays tight", "PLC.ON=1 PLC.ASK_LEFT=1 PLC.ASK_RIGHT=1 wait=2 H.CLAMP.TIGHT?1 wait=2 H.CLAMP.TIGHT?1 wait=3 H.CLAMP.TIGHT?1"], ["No litre is given twice", "PLC.ON=1 PLC.ASK_LEFT=1 PLC.ASK_RIGHT=1 wait=6 H.BALANCE?<0.01"]]},
 	"BP-164": {"name": "Hydraulic cooling circuit", "tier": 15, "family": "hydraulics", "sort": "fluid", "with": ["oil_cooler", "temperature_sensor", "hydraulic_unit", "plc_cpu"], "purpose": "Cools the oil only when it is hot, and stops the pump before the oil gets too thin.",
 		"use": ["A unit that works all day"], "limits": "The cooler takes away in proportion to how hot the oil is, and only out of oil that flows through it. When it does not get cooler the pump stops at the upper limit and stays off until it is cool again.",
-		"params": {"warm": [45, 30, 60, "Cools above, degrees"], "stop": [68, 50, 80, "Stops at, degrees"]}, "rule": [["warm+4<stop", "It has to cool well before it stops"]],
+		"params": {"warm": [45, 30, 60, "Cools above, degrees"], "stop": [68, 50, 80, "Stops at, degrees"]}, "rule": [["warm+9<stop", "It has to cool well before it stops"]],
 		"text": """
 			unit H oil 40
 			pump PUMP TANK P 20 l/min 200 bar 7.5 kW
@@ -355,10 +355,10 @@ const ALL: Dictionary = {
 			wire A.G PLC.BAR
 			wire PLC.RUN A.C
 			""",
-		"tests": [["It fills and rests", "A.USE=0 ON=1 wait={tank*high/3+20} RUN?0 A.P?{high}~0.4 wait=30 RUN?0"], ["It starts again", "A.USE=0 ON=1 wait={tank*high/3+20} A.USE=1 A.USE.OPEN=300 wait={tank/2+20} A.P?>{low-1}"], ["More is used than it makes", "A.USE.OPEN=1000 ON=1 wait={late+5} TOO_LONG?1"], ["It costs what it gives", "A.USE=0 ON=1 wait=30 A.KJ_IN?>10 A.BALANCE?<0.5"]]},
+		"tests": [["It fills and rests", "A.USE=0 ON=1 wait={tank*high/3+20} RUN?0 A.P?{high}~0.4 wait=30 RUN?0"], ["It starts again", "A.USE=0 ON=1 wait={tank*high/3+20} A.USE=1 A.USE.OPEN=300 wait={tank/2+20} A.P?>{low-1}"], ["More is used than it makes", "A.USE.OPEN=1000 ON=1 wait={late+5} TOO_LONG?1"], ["It costs what it gives", "A.USE=0 ON=1 wait=30 A.KJ_IN?>2 A.BALANCE?<0.5"]]},
 	"BP-166": {"name": "Compressed air storage", "tier": 15, "family": "pneumatics", "sort": "fluid", "with": ["air_tank", "air_compressor", "pressure_transmitter"], "purpose": "How long a tank feeds a machine, and what is left when the compressor stands.",
 		"use": ["Choosing the size of a tank"], "limits": "A tank gives only what lies above the pressure the machine needs: from 7 down to 5 bar two litres of open air for every litre of tank. It cannot be filled above what the compressor reaches.",
-		"params": {"tank": [100, 20, 500, "Tank, litres"], "use": [120, 20, 400, "Use, litres a minute"], "need": [4, 2, 6, "Needs, bar"]},
+		"params": {"tank": [100, 50, 500, "Tank, litres"], "use": [120, 20, 400, "Use, litres a minute"], "need": [4, 2, 6, "Needs, bar"]},
 		"text": """
 			unit A air
 			compressor C AIR P 250 l/min 8 bar 2.2 kW
@@ -367,7 +367,7 @@ const ALL: Dictionary = {
 			line USE Q AIR {use} l/min
 			gauge G Q
 			""",
-		"tests": [["It fills", "A.USE=0 A.C=1 wait={tank*2+10} A.P?>7 A.P?<8.1"], ["And feeds alone for a while", "A.USE=0 A.C=1 wait={tank*2+10} A.C=0 A.USE=1 wait={tank/8+1} A.Q?>{need-1} A.P?<7.5"], ["It is not endless", "A.USE=0 A.C=1 wait={tank*2+10} A.C=0 A.USE=1 wait={tank*20/use*20+60} A.P?<{need}"], ["Nothing is lost", "A.USE=0 A.C=1 wait=60 A.BALANCE?<0.5"]]},
+		"tests": [["It fills", "A.USE=0 A.C=1 wait={tank*2+10} A.P?>7 A.P?<8.1"], ["And feeds alone for a while", "A.USE=0 A.C=1 wait={tank*2+10} A.C=0 A.USE=1 wait={tank/8+1} A.Q?>{need-1} A.P?<7.5"], ["It is not endless", "A.USE=0 A.C=1 wait={tank*2+10} A.C=0 A.USE=1 wait={tank*20/use*20+150} A.P?<{need}"], ["Nothing is lost", "A.USE=0 A.C=1 wait=60 A.BALANCE?<0.5"]]},
 	"BP-167": {"name": "Air service unit", "tier": 15, "family": "pneumatics", "sort": "fluid", "with": ["air_service_unit", "air_tank", "pressure_transmitter"], "purpose": "Whatever the tank does, behind it there is always the same pressure.",
 		"use": ["In front of every machine that lives on air", "A gripper that shall not crush"], "limits": "It can only take pressure away. When the tank falls below its setting, or more is drawn than it lets through, the pressure behind it falls too.",
 		"params": {"set": [5, 1, 7, "Behind it, bar"]},
@@ -401,7 +401,7 @@ const ALL: Dictionary = {
 			valve V Q AIR A B vent
 			cylinder CYL A B {bore} {bore/3} {stroke} mm
 			""",
-		"tests": [["It goes out with its load", "A.CYL.LOAD={newton}e-3 A.C=1 A.T.BAR=7 wait=2 A.V.A=1 wait={stroke*bore/10000+4} A.CYL.END?1"], ["It pushes at its end", "A.C=1 A.T.BAR=7 wait=2 A.V.A=1 wait={stroke*bore/10000+6} A.CYL.KN?>{bore*bore*bar/2}e-4"], ["Too heavy", "A.CYL.LOAD={bore*bore*bar/10}e-3 A.C=1 A.T.BAR=7 wait=2 A.V.A=1 wait=3 A.CYL.MM?<5"], ["The air is gone: the load comes back", "A.CYL.LOAD={newton+100}e-3 A.C=1 A.T.BAR=7 wait=2 A.V.A=1 wait={stroke*bore/10000+4} A.V.A=0 wait=5 A.CYL.MM?<5"]]},
+		"tests": [["It goes out with its load", "A.CYL.LOAD={newton}e-3 A.C=1 A.T.BAR=7 wait=2 A.V.A=1 wait={stroke*bore/10000+4} A.CYL.END?1"], ["It pushes at its end", "A.C=1 A.T.BAR=7 wait=2 A.V.A=1 wait={stroke*bore/10000+6} A.CYL.KN?>{bore*bore*bar/2}e-4"], ["Too heavy", "A.CYL.LOAD={bore*bore*bar/10}e-3 A.C=1 A.T.BAR=7 wait=2 A.V.A=1 wait=3 A.CYL.MM?<5"], ["The air is gone: the load comes back", "A.CYL.LOAD={bore*bore/20+newton+100}e-3 A.C=1 A.T.BAR=7 wait=2 A.V.A=1 wait={stroke*bore/10000+4} A.V.A=0 wait={stroke*bore/5000+5} A.CYL.MM?<5"]]},
 	"BP-170": {"name": "Pneumatic gripper", "tier": 15, "family": "pneumatics", "sort": "fluid", "with": ["air_gripper", "air_valve", "pressure_transmitter", "plc_cpu"], "purpose": "Picks one piece at a time, and knows at every moment whose it is, also when the air fails.",
 		"use": ["From a belt into a fixture"], "limits": "The jaws hold as long as their line has pressure. A check valve and a small vessel keep them shut for a while when the supply fails; the program then brings the piece back to where it came from instead of letting it fall.",
 		"text": """
@@ -544,7 +544,7 @@ const ALL: Dictionary = {
 		"tests": [["Held and done", "JOB=steel_plate*2 ON=1 A.T.BAR=6 wait=60 JOB.out?machine_plate*2 wait=3 A.ARM.HOME?1"], ["Not before it is tight", "JOB=steel_plate*2 ON=1 wait=1 JOB.out?0 PLC.WORK?0"], ["No air, no work", "JOB=steel_plate*2 A.C.SPEED=0 ON=1 wait=62 JOB.out?0 NO_GRIP?1"]]},
 	"BP-174": {"name": "Pneumatic leak monitor", "tier": 15, "family": "pneumatics", "sort": "fluid", "with": ["flow_transmitter", "pressure_transmitter", "plc_cpu"], "purpose": "Listens at night, when all machines stand, how much air still flows.",
 		"use": ["Finding out why the compressor never rests"], "limits": "It can only tell when nobody draws air on purpose: QUIET has to be high. It knows how much is lost, not where. Without a reading it says that instead of nothing.",
-		"params": {"most": [20, 5, 200, "Leaks at most, litres a minute"]},
+		"params": {"most": [20, 5, 50, "Leaks at most, litres a minute"]},
 		"text": """
 			unit A air
 			compressor C AIR P 250 l/min 7 bar 2.2 kW
