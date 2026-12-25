@@ -1,44 +1,27 @@
-# Stopped by the Founder, 2026-12-25 12:08
+# Era V (v0.7.0) checkpoint
 
-Tests on this PC are stopped; the Founder wants them on the main PC and gives the next task personally. Do not start suites or the survival play here unasked.
-
-- 0.6.0: test_era4_together.gd (8 of 8) is new in both trees. The full run with it (tests/20261225-120446) was stopped after 22 suites, all passed. The audit script no longer counts designs and the practice board, and counts breadboards to Era IV; its tables are NOT regenerated yet. The scratch script that writes V060_FULL_ITEM_AUDIT.md needs 768 of 768.
-- 0.7.0: the survival play was stopped in phase 1 at 11110 s of machine time, 15 checks passed, none failed. It has to begin again with phase 1.
-- Report: docs/LAPORAN_2026-12-25.md in the main tree.
-
----
-
-# Where to go on, 2026-12-25 12:00
-
-This block is newer than the text below it.
-
-**0.6.0, main tree, branch dev/v0.6.0-electronics, nothing committed since dccabfe.** Measured and filled in: performance (ten minutes, solver), tank model repaired (D-035), pictures taken again, visual_check 771 of 771. Left, in this order:
-1. Read the last run of all suites, `C:/IzoLabs/EntelechyCache/tests/20261225-114532`. Fill SUITES, TESTS, EXE, EXE_ROW, EXE_RESULT, AUDIT_PLAYED in the V060 reports.
-2. `audit_report.gd` with that folder and `qa/era4b/final_world_060.json`; write V060_FULL_ITEM_AUDIT.md.
-3. Commit, export to builds/windows/v0.6.0, `exe_check.ps1`, V060_RELEASE_MANIFEST.md, last commit.
-
-**0.7.0, this worktree, detached at f7c6f80, nothing committed.** New today: test_era5_book.gd (all thirty blueprints made, housed, saved: 6 of 6), test_era5_rules.gd (6 of 6), blueprint_audit.gd (compiles, not run yet), ten V070 reports, ERA_V_BALANCING.md. Repaired: a design file with a module missing took another design of the same number (sheet_designs.gd `take`); goes into the ledger as D-036 after the merge. Not run since these changes: all suites of this tree, `sheet_test.gd -- all`.
-The real survival play runs on a copy, `staging/full5`, logs in `qa/era5/p1.txt` to `p9.txt`.
-Left: materials, gameplay, survival, save, performance, item, test and release reports; full suites; export; exe test.
-
-**0.7.5:** not begun. Its backlog is V075_BLUEPRINT_EXPANSION_BACKLOG.md.
-
----
-
-# Era V (v0.7.0) plan and checkpoint
-
-The full request is in `DIRECTIVE.md` (300 sections, received 2026-12-25). **No code of Era V exists, and none may be written yet.** Section 004 asks for a verified 0.6.0 first, and 0.6.0 has not been begun: it waits for 0.5.0.
+The full request is in `DIRECTIVE.md` (300 sections), its place among the later versions in `docs/plans/genesis`.
 
 | | |
 |---|---|
-| Order | 0.5.0 released, then Era IV (`docs/plans/era4`), then Era V |
-| Branch | `dev/v0.7.0-materials-circuits`, not made. It is cut from the verified 0.6.0 |
-| Parent commit | open |
-| Stage | before stage 0 |
-| Blueprints | 0 of 30 |
-| Last verified build and tests | `docs/migration/MIGRATION_CHECKPOINT.md` |
+| State | 2026-12-25 13:45: built, 30 of 30 blueprints. Being tested for release |
+| Branch | `dev/v0.7.0-materials-circuits`, worktree `C:/IzoLabs/EntelechyCache/work/era5` |
+| Parent | 0.6.0 as released, `e3fc312` on `dev/v0.6.0-electronics`, merged in `b24ad4d` |
+| Survival play | phases 1 to 3 of 9 passed, 4 at work. It runs on a copy, `staging/full5`, made of `5982d12`; logs `C:/IzoLabs/EntelechyCache/qa/era5/p1.txt` to `p9.txt`. That copy has not got D-037 |
+| Full run of the suites | begun 13:36 after the merge |
+| Open defects | D-010, accepted |
 
-## What it means for Era IV
+## Left for the release
+
+1. Read the full run; `sheet_test.gd` for all thirty blueprints; `blueprint_audit.gd` for their certificate; `audit_report.gd` for all ids.
+2. Survival phases 4 to 9. Then `V070_SURVIVAL_ACCEPTANCE.md`, `V070_FACTORY_GAMEPLAY_REVIEW.md`, `V070_FULL_ITEM_AUDIT.md`.
+3. Checks in a window: models, desk, first minutes, play. Pictures. Benchmarks: `V070_PERFORMANCE_REPORT.md`.
+4. `V070_SAVE_MIGRATION_REPORT.md`, `V070_TEST_REPORT.md`, `V070_RELEASE_REPORT.md` with gates G0 to G12. Player's book.
+5. Export to `builds/windows/v0.7.0`, `exe_check.ps1` in a world with materials and in one with electronics, manifest, last commit.
+
+Then 0.7.5, `docs/plans/genesis/V075_PLAN.md`. Nothing of it before 0.7.0 is closed.
+
+## Choices made in Era IV for Era V
 
 Era V builds on parts that Era IV has to make. These choices should be made once, in Era IV, so that nothing has to be written twice.
 
@@ -51,7 +34,3 @@ Era V builds on parts that Era IV has to make. These choices should be made once
 | NAND out of transistors (039) | `analog.c` needs a transistor that is computed, not a switch that is looked up |
 | Boards made as jobs, not as recipes (097) | PCB machines of Era IV take a design as their order from the start |
 | No blueprint that is really a script (143) | Reference circuits are data in the same format as the player's |
-
-## Next
-
-Nothing here until 0.6.0 is verified.

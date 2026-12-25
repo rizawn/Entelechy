@@ -1,3 +1,17 @@
+# 0.7.0 | 2026-12-25
+- Era V, first part: Advanced Materials and Custom Circuits. Seven stages, 71 new definitions: 17 machines and devices, 48 materials and goods, 6 components. 1133 recipes in all.
+- Polymers, resins, glass cloth, ceramics, fine copper foil and solder without lead. What a board is made of decides how large it may be, whether it has copper on one side or two, and how much heat its parts stand.
+- Design desk: draw circuits with a drawing of your own inside another, up to eight levels. A drawing is proved by its tests and gets a revision; a made board never changes afterwards.
+- 30 official blueprints, BP-001 to BP-030, from a NAND made of transistors to the control of tanks, boilers, belts and batches. They are drawings like yours: you can open, copy and change every one, and each board costs its parts.
+- Logic from a table: write what shall come out, get the gates, or NAND only.
+- Boards with copper on one or two sides, moved and turned by hand, checked against the drawing.
+- Industrial electronics assembler that takes orders, component feeder, control rack for four boards on one backplane.
+- Machine interface, item reader, route gate, operator panel, signal tower, terminal strip and bus cable: a board holds machines, sorts goods and ends batches. It can only hold a machine; it cannot run one that has no power, material or room.
+- Drawings can be written to a file and taken from one. Such a file can run nothing.
+- Repaired: a file whose module is missing no longer takes another design for it.
+- Saves: format 8. Worlds of all earlier versions are converted and the original file is kept. 0.6.0 cannot open worlds saved by 0.7.0.
+- Put off: rails in a plan (blueprint of a site), files, colour and sound of the computer, radio.
+
 # 0.6.0 | 2026-12-25
 - Era IV, the Electronic and Digital Age: seven stages, 192 new definitions, 38 of them machines and devices.
 - Silicon from washed sand to the die: silicon furnace, crystal grower, saw, polisher, process chamber. Chips with patterns come out of a wafer furnace, a pattern projector and a die bonder.
