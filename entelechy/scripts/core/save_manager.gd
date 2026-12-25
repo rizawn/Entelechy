@@ -35,6 +35,12 @@ static func has_any_file(path: String = DEFAULT_PATH) -> bool:
 
 ## Returns {ok: bool, error: String}.
 static func save_game(session: GameSession, path: String = DEFAULT_PATH) -> Dictionary:
+	var r: Dictionary = _save(session, path)
+	Designs.hold(session)
+	return r
+
+
+static func _save(session: GameSession, path: String) -> Dictionary:
 	var payload_text: String = JSON.stringify(session.to_payload(), "", true, true)
 	var envelope: Dictionary = {
 		"format": FORMAT,

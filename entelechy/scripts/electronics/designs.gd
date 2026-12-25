@@ -238,6 +238,12 @@ static func open(s: GameSession) -> void:
 		_register(id, s.designs[id])
 
 
+## Reading any file registers the designs of that file. Whoever only looked into one gives the open world its own back.
+static func hold(s: GameSession) -> void:
+	if _open.size() != s.designs.size() + 1 or not s.designs.keys().all(func(id: String) -> bool: return is_same(_open.get(id), s.designs[id])):
+		open(s)
+
+
 static func _unregister(id: String) -> void:
 	_open.erase(id)
 	for prefix: String in STEPS.keys() + ["chip_"]:

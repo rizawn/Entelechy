@@ -117,7 +117,7 @@ func _tie(a: Vector2i, b: Vector2i, item: String, way_a: int, way_b: int) -> voi
 	for end: Array in [[a, way_a], [b, way_b]]:
 		aim(end[0])
 		u.circuit.forget()
-		for _i in 14:
+		for _i in 24:
 			if u.circuit.way_on(end[0], item) == end[1]:
 				break
 			u.configure(end[0])

@@ -158,7 +158,8 @@ func _flasher() -> Dictionary:
 	return ElExamples.build([["ic_schmitt", 0, "c 1 - . - . - . - . - . - +"], ["carbon_resistor", 14, "1 c"], ["electrolytic_capacitor", 1, "c -"], ["relay_board", 0, "1 - +"], ["carbon_resistor", 8, "1 l"], ["led", 0, "l -"]], "breadboard")
 
 
-func _phase_5() -> void:
+## The first board, by hand and into a housing. Returns its item.
+func _first_board() -> String:
 	await own("laminator")
 	await make("copper_clad_board", 6)
 	var v: LabView = await lay(_flasher())
@@ -189,6 +190,7 @@ func _phase_5() -> void:
 	await wire(e4(HOT), box, "control_wire", 0, 16)
 	await wire(box, lamp, "control_wire", 17, 0)
 	await wire(e4(HOT), lamp, "control_wire", 1, 1)
+	await make(item, 1) # out of the crate it was put into
 	v = await sit(box)
 	v.bench.take_up(item)
 	check("board.in_housing", s.buildings[box].get("made", "") == item, v.bench.note)
@@ -200,6 +202,12 @@ func _phase_5() -> void:
 	await machines(15.0)
 	watch = Callable()
 	check("board.works", most[0] > 20.0 and most[1] < 1.0, "the lamp flashes over K1: %.0f W and %.0f W; %s" % [most[0], most[1], why(box)])
+	return item
+
+
+func _phase_5() -> void:
+	var done: Array = s.designs.keys().filter(func(x: String) -> bool: return s.designs[x]["kind"] == "board" and s.designs[x]["ok"])
+	var item: String = "board_" + String(done[0]) if s.buildings.has(e4(Vector2i(0, 9))) and not done.is_empty() else await _first_board() # "5a" goes on where it was left
 	# chips out of the machines
 	for kind: String in ["wafer_furnace", "pattern_projector", "die_bonder", "packaging_press"]:
 		await own(kind)

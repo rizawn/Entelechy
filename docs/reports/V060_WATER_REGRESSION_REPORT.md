@@ -4,8 +4,9 @@ All older water tests ran again on 2026-12-25 without a change to them. 50 of 50
 
 | Asked for | Test | Result |
 |---|---|---|
-| Hose, siphon, hand pump, valves | `test_audit_water`, `test_steam`, `test_flow` | pass |
-| Swimming, buckets, funnels | `test_audit`, `test_audit_water`, `smoke_run` | pass; `smoke_run` in a window is part of the release check |
+| Hose, siphon, hand pump, valves | `test_audit_water`, `test_steam` | pass |
+| Swimming | `test_view :: test_a_swimmer_swims_on_after_loading`, `smoke_run` in a window | pass |
+| Buckets, funnels | `test_audit`, `test_steam` | pass |
 | Intakes, pumps, pipes, tanks | `test_audit_water`: every port of every part in four directions | pass |
 | Lake to mill without a hand | the same | pass |
 | Boilers, condensers | `test_steam`, `test_era2_heat`, `test_audit_water` | pass; condensed water goes back |

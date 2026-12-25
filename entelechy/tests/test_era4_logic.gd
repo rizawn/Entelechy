@@ -335,6 +335,22 @@ func test_a_chip_of_ones_own() -> void:
 	check(not ItemDB.ITEMS.has(item) and not ElParts.has(item) and not RecipeDB.has(item), "another world does not know it")
 
 
+## The save reads back what it wrote and what it replaces: the older file does not know the newest design.
+func test_saving_keeps_the_open_world() -> void:
+	var s: GameSession = GameSession.create_new(5, "survival")
+	var path: String = "user://test_designs/world.json"
+	SaveManager.delete_all(path)
+	check(SaveManager.save_game(s, path)["ok"], "saved without a design")
+	var d: Dictionary = Pcb.from_bread(ElExamples.lay("led"))
+	Pcb.make_all(d)
+	var id: String = Designs.add(s, {"kind": "board", "name": "Lamp", "pcb": d, "ok": true})
+	for n in 2:
+		check(SaveManager.save_game(s, path)["ok"], "saved with one")
+		var item: String = "board_" + id
+		check(ItemDB.ITEMS.has(item) and RecipeDB.has(item) and is_same(Designs.of(item), s.designs[id]), "after save %d it is still an item, a recipe and the design of this world" % (n + 2))
+	SaveManager.delete_all(path)
+
+
 func test_boards_of_ones_own() -> void:
 	var s: GameSession = GameSession.create_new(5, "survival")
 	for name: String in ["led", "timer", "counter", "alu", "thermometer", "motor_control", "controller", "rectifier"]:
