@@ -39,7 +39,7 @@ const WHEEL_SPACING: int = 4
 const WHEEL_MIN_FLOW: float = 0.3
 
 ## What a storage building holds. A bin takes one kind of item only.
-const CRATES: Dictionary = {"crate_small": 60, "crate": 200, "bin": 400, "crate_large": 600, "steel_crate": 1200, "silo": 4000, "rail_station": 400, "component_feeder": 1200}
+const CRATES: Dictionary = {"crate_small": 60, "crate": 200, "bin": 400, "crate_large": 600, "steel_crate": 1200, "silo": 4000, "rail_station": 400, "component_feeder": 1200, "pallet": 160, "fixture_table": 4, "tool_rack": 8}
 ## How many pieces of each input movers put into a machine before they wait (hands may add more).
 const FEED_MAX: int = 20
 
@@ -292,7 +292,7 @@ static func digs(kind: String) -> bool:
 
 
 static func _all() -> Dictionary:
-	return EraFive.with_machines(EraFour.with_machines(EraThree.with_machines(STEAM_AGE.merged(EraTwo.MACHINES))))
+	return EraSix.with_machines(EraFive.with_machines(EraFour.with_machines(EraThree.with_machines(STEAM_AGE.merged(EraTwo.MACHINES)))))
 
 
 ## A table by kind, with the entry of an older machine also under the newer ones that are like it.

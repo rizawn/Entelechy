@@ -7,7 +7,7 @@ extends RefCounted
 ## Each phase of the bridge ends with a record at the research desk. Eras IV and V are announced, not playable.
 
 ## goal: [id, text, stat or "live", needed amount]
-static var TIERS: Array[Dictionary] = FIRST_TIERS + EraTwo.STAGES + EraThree.STAGES + EraFour.STAGES + EraFive.STAGES
+static var TIERS: Array[Dictionary] = FIRST_TIERS + EraTwo.STAGES + EraThree.STAGES + EraFour.STAGES + EraFive.STAGES + EraSix.STAGES
 const FIRST_TIERS: Array[Dictionary] = [
 	{"name": "Primitive workshop", "unlocks": ["workbench", "crank", "shaft", "crusher", "load", "foundation", "post", "wall_log", "fence", "gate", "floor_stone", "ramp_stone"],
 		"why": "Hands and raw materials. A crank turns muscle into rotation.",
@@ -265,6 +265,8 @@ static func _live(id: String, s: GameSession, sim: MechSim) -> int:
 		return best
 	if id == "steam":
 		return int(s.buildings.keys().any(func(c: Vector2i) -> bool: return s.buildings[c]["kind"] == "boiler" and PlantSim.pressure(s.buildings[c]) > 0.5))
+	if EraSixGoals.IDS.has(id):
+		return EraSixGoals.have(id, s, sim)
 	if EraFiveGoals.IDS.has(id):
 		return EraFiveGoals.have(id, s, sim)
 	if EraFourGoals.IDS.has(id):

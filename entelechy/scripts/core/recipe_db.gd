@@ -253,7 +253,8 @@ static var _by_item: Dictionary = {}
 
 
 static func _all() -> Dictionary:
-	var out: Dictionary = BRIDGE.merged(EraTwoRecipes.RECIPES).merged(EraThreeRecipes.all()).merged(EraFourRecipes.all()).merged(EraFiveRecipes.all())
+	var out: Dictionary = BRIDGE.merged(EraTwoRecipes.RECIPES).merged(EraThreeRecipes.all()).merged(EraFourRecipes.all()).merged(EraFiveRecipes.all()).merged(EraSixRecipes.all())
+	out.merge(EraSixRecipes.for_robots(out))
 	for id: String in out.keys().filter(func(r: String) -> bool: return out[r].has("vein")):
 		var r: Dictionary = out[id]
 		for kind: String in EraTwoRecipes.DIGGERS:

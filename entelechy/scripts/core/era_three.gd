@@ -229,6 +229,8 @@ static func el_of(kind: String) -> Dictionary:
 			_el[k] = EraFour.el_of(k)
 		for k: String in EraFive.MACHINES:
 			_el[k] = EraFive.el_of(k)
+		for k: String in EraSix.MACHINES:
+			_el[k] = EraSix.el_of(k)
 	return _el.get(kind, {})
 
 

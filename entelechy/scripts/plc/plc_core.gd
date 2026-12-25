@@ -64,7 +64,7 @@ func scan(tenths: int) -> void:
 	vals[prog.tags["MATH"]["i"]] = 0
 	for i: int in forced:
 		vals[i] = forced[i]
-	_work(tenths)
+	_work(tenths, prog.code)
 	for i: int in forced:
 		vals[i] = forced[i]
 	scans += 1
@@ -77,8 +77,14 @@ func _fit(x: int) -> int:
 	return x
 
 
-func _work(dt: int) -> void:
-	var code: PackedInt64Array = prog.code
+## Works a piece of a program and gives what is left: a yes, a no or a number.
+func ask(code: PackedInt64Array) -> int:
+	_stack[0] = 0
+	_work(0, code)
+	return _stack[0]
+
+
+func _work(dt: int, code: PackedInt64Array) -> void:
 	var s: PackedInt64Array = _stack
 	var n: int = 0
 	var at: int = 0

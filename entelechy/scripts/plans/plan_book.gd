@@ -13,7 +13,7 @@ static var _all: Dictionary = {}
 
 static func all() -> Dictionary:
 	if _all.is_empty():
-		for book: Dictionary in [PlansPlc.ALL]:
+		for book: Dictionary in [PlansPlc.ALL, PlansRobots.ALL]:
 			_all.merge(book)
 	return _all
 
