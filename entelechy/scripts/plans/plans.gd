@@ -5,7 +5,7 @@ extends RefCounted
 ## design: {kind: "plan", sort, name, of, v, note, text, tests: [{n, x}], revs: [{n, fp, text, tests}], next}
 ## What a machine was given is a copy of its own: later work on the plan does not reach it.
 
-const SORTS: Dictionary = {"plc": "Program of a controller", "robot": "Program of a robot", "cell": "Cell of robots and controllers", "net": "Controllers on one cable", "fluid": "Circuit of oil or air", "part": "Parts made to measure", "job": "Job of a machine tool", "machine": "Machine of one's own"}
+const SORTS: Dictionary = {"plc": "Program of a controller", "robot": "Program of a robot", "cell": "Cell of robots and controllers", "net": "Controllers on one cable", "fluid": "Circuit of oil or air", "part": "Parts made to measure", "job": "Job of a machine tool", "machine": "Machine of one's own", "site": "Whole works"}
 ## What a new one of each sort begins with.
 const FIRST: Dictionary = {
 	"plc": "// one line is one rung\nin START 1.1\nout LAMP 2.1\nLAMP = START\n",
@@ -15,6 +15,7 @@ const FIRST: Dictionary = {
 	"part": "gear PINION steel teeth=18 module=2 width=20 bore=15\nshaft IN steel diameter=15 length=100\njoin PINION IN\nturn IN PINION\n",
 	"job": "unit L lathe\nbar steel 32 117\nmake shaft steel diameter=30 length=100\ntool 1 turning_tool\nclamp\nT1\nface 1\nturn 30 104\ncut 100\nrelease\n",
 	"machine": "unit D drive\nmotor M 0.75 kW 1450 rpm\ngearbox 1:10 96 %\nbelt 100 mm 2 m IN OUT\nwire STAND.IN1 D.M\nwire D.RUNS STAND.OUT1\n",
+	"site": "put crank C 0 0 east\nput shaft - 1 0 east\nput sawmill SAW 2 0 east recipe=planks\nput crate OUT 3 0\n",
 	"net": "unit HEAD plc 1\nnode IO 7\nswitch ON \"On\"\nIO.OUT1 = ON\nunit IO bus 7\n",
 }
 const TEXT: int = 30000
@@ -43,6 +44,8 @@ static func faults(sort: String, text: String) -> Array:
 			return CellBench.faults(sort, text)
 		"part":
 			return PartCore.read(text).faults
+		"site":
+			return SiteBench.faults(text)
 	return [[0, "nobody can read this"]]
 
 
@@ -55,6 +58,8 @@ static func try(sort: String, text: String, x: String) -> Dictionary:
 			return CellBench.check(sort, text, x)
 		"part":
 			return PartCore.check(text, x)
+		"site":
+			return SiteBench.check(text, x)
 	return {"ok": false, "why": "nobody can try this", "rows": 0}
 
 

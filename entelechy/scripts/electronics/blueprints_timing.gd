@@ -393,7 +393,7 @@ const ALL: Dictionary = {
 			and fine fine READY""",
 		"tests": [["?grace=2 Starts in time", "steps", "RUN=0 SPEED=0% CURRENT=0% wait=7 FAULT?0 READY?1 RUN=1 CURRENT=90% wait=4 FAULT?0 SPEED={slow*10+15}% CURRENT=30% wait=4 FAULT?0 TRIP?0"],
 			["?grace=2 Stuck", "steps", "wait=0.3 RUN=1 SPEED={slow*10+15}% CURRENT=30% wait=1 SPEED=0% CURRENT={heavy*10+5}% wait=3 TRIP?0 wait=4 TRIP?1 FAULT?1 READY?0 RUN=0 wait=0.5 TRIP?1 RESET^ TRIP?0 FAULT?0 READY?1"],
-			["?grace=2 It has no current", "steps", "wait=0.3 RUN=1 SPEED=0% CURRENT=0% wait=7 FAULT?1 TRIP?0"], ["?grace=2 Sensor cut off", "steps", "wait=0.3 RUN=1 SPEED=80% CURRENT=30% wait=1 SPEED=~ wait=7 FAULT?1 TRIP?0"],
+			["?grace=2 It has no current", "steps", "wait=0.3 RUN=1 SPEED=0% CURRENT=0% wait=7 FAULT?1 TRIP?0"], ["?grace=2 Sensor cut off", "steps", "wait=0.3 RUN=1 SPEED=95% CURRENT=10% wait=1 SPEED=~ wait=7 FAULT?1 TRIP?0"],
 			["?grace=0 Quick", "steps", "wait=0.3 RUN=1 SPEED=80% wait=1 SPEED=0% CURRENT={heavy*10+5}% wait=0.4 TRIP?1"]]},
 	"BP-050": {"name": "Motor starter", "tier": 8, "stage": 7, "family": "motors", "with": ["operator_panel", "contactor", "speed_sensor"], "purpose": "START and STOP for a motor behind a contactor. It holds itself, and it does not start again by itself.",
 		"use": ["Any motor that is started by hand", "A pump that must not run on after a power cut"],

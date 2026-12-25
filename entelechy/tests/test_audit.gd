@@ -200,8 +200,8 @@ func _survival() -> void:
 
 ## Floor of the class a machine asks for, wide enough for every direction it can face.
 func _floor(base: int) -> void:
-	for x in range(-4, 5):
-		for z in range(-4, 5):
+	for x in range(-6, 7):
+		for z in range(-6, 7):
 			bm.add_part(["foundation", "concrete_foundation", "reinforced_foundation", "heavy_foundation"][base], Vector2i(x, z), 0, 0, 8.0)
 
 

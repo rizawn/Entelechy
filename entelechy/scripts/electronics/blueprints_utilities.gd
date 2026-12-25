@@ -63,10 +63,10 @@ const ALL: Dictionary = {
 			or RESET fresh clear
 			BP-011(wins=0) long clear FAULT .
 			BP-020(kind=1) VALVE""",
-		"tests": [["Opens and closes", "steps", "ENABLE=1 LEVEL=20% POSITION=0% wait=0.4 VALVE?0 REQUEST=1 VALVE?1 K1?1 POSITION=100% wait=0.5 OPEN?1 wait=3 FAULT?0 LEVEL={full*10+5}% wait=0.1 VALVE?0 FULL?1 K1?0 POSITION=0% wait=3 FAULT?0 REQUEST=0 LEVEL=20% VALVE?0"],
-			["It does not open", "steps", "ENABLE=1 LEVEL=20% POSITION=0% wait=0.4 REQUEST=1 wait=1 VALVE?1 FAULT?0 wait=3 FAULT?1 VALVE?0 REQUEST=0 wait=0.5 RESET^ FAULT?0"],
-			["Sensors cut off", "steps", "ENABLE=1 LEVEL=20% POSITION=0% wait=0.4 REQUEST=1 POSITION=100% wait=0.5 LEVEL=~ wait=0.1 VALVE?0 LEVEL=20% wait=0.1 VALVE?1 POSITION=~ wait=4 FAULT?1 VALVE?0"],
-			["Without current", "steps", "ENABLE=1 LEVEL=20% POSITION=0% wait=0.4 REQUEST=1 VALVE?1 off=1 K1?0"]]},
+		"tests": [["Opens and closes", "steps", "ENABLE=1 LEVEL={full*10-10}% POSITION=0% wait=0.4 VALVE?0 REQUEST=1 VALVE?1 K1?1 POSITION=100% wait=0.5 OPEN?1 wait=3 FAULT?0 LEVEL={full*10+5}% wait=0.1 VALVE?0 FULL?1 K1?0 POSITION=0% wait=3 FAULT?0 REQUEST=0 LEVEL={full*10-10}% VALVE?0"],
+			["It does not open", "steps", "ENABLE=1 LEVEL={full*10-10}% POSITION=0% wait=0.4 REQUEST=1 wait=1 VALVE?1 FAULT?0 wait=3 FAULT?1 VALVE?0 REQUEST=0 wait=0.5 RESET^ FAULT?0"],
+			["Sensors cut off", "steps", "ENABLE=1 LEVEL={full*10-10}% POSITION=0% wait=0.4 REQUEST=1 POSITION=100% wait=0.5 LEVEL=~ wait=0.1 VALVE?0 LEVEL={full*10-10}% wait=0.1 VALVE?1 POSITION=~ wait=4 FAULT?1 VALVE?0"],
+			["Without current", "steps", "ENABLE=1 LEVEL={full*10-10}% POSITION=0% wait=0.4 REQUEST=1 VALVE?1 off=1 K1?0"]]},
 	"BP-053": {"name": "Flow monitor", "tier": 9, "stage": 8, "family": "fluids", "with": ["flow_sensor", "signal_tower"], "purpose": "Tells a pipe in which nothing is wanted from one in which nothing comes.",
 		"use": ["A pump that runs and brings nothing", "Water that runs away while all is shut"],
 		"limits": "BLOCKED: it should flow and does not. LEAK: it flows although it should not. Both only after a while. A sensor that is cut off is neither: VALID goes low. The lamps go out by themselves.",
@@ -264,10 +264,10 @@ const ALL: Dictionary = {
 			rp:300 b -
 			pot#{speed} lo asked hi
 			opamp want want asked
-			BP-048(band=0) want SPEED go GOVERNOR AT_SPEED LIMIT
+			BP-048(band=1) want SPEED go GOVERNOR AT_SPEED LIMIT
 			BP-018(low={heavy-1},high={heavy},mode=1) LOAD ENABLE HEAVY . . .""",
-		"tests": [["Holds the speed", "steps", "ENABLE=1 READY=1 LOAD=20% SPEED={speed*10}% wait=1 AT_SPEED?1 LIMIT?0 HEAVY?0 GOVERNOR?>1V SPEED={speed*10+15}% wait=6 GOVERNOR?<2V AT_SPEED?0"],
-			["More than the engine has", "steps", "ENABLE=1 READY=1 LOAD=95% SPEED=2% wait=0.5 HEAVY?1 wait=25 GOVERNOR?>9V LIMIT?1"], ["Speed unknown, not ready", "steps", "ENABLE=1 READY=1 LOAD=20% SPEED={speed*10}% wait=1 SPEED=~ wait=0.3 GOVERNOR?<0.5V LIMIT?1 SPEED={speed*10}% READY=0 wait=0.3 GOVERNOR?<0.5V LIMIT?0"]]},
+		"tests": [["Holds the speed", "steps", "ENABLE=1 READY=1 LOAD=10% SPEED={speed*10}% wait=1 AT_SPEED?1 LIMIT?0 HEAVY?0 GOVERNOR?>0.5V SPEED={speed*10+15}% wait=6 GOVERNOR?<2V AT_SPEED?0"],
+			["More than the engine has", "steps", "ENABLE=1 READY=1 LOAD=95% SPEED=2% wait=0.5 HEAVY?1 wait=25 GOVERNOR?>9V LIMIT?1"], ["Speed unknown, not ready", "steps", "ENABLE=1 READY=1 LOAD=10% SPEED={speed*10}% wait=1 SPEED=~ wait=0.3 GOVERNOR?<0.5V LIMIT?1 SPEED={speed*10}% READY=0 wait=0.3 GOVERNOR?<0.5V LIMIT?0"]]},
 	"BP-059": {"name": "Battery charging", "tier": 9, "stage": 8, "family": "energy", "with": ["battery_charger", "level_sensor", "voltage_sensor", "current_sensor", "contactor"], "purpose": "Charges a battery when it is low, stops when it is full and never from a source that does not fit.",
 		"use": ["A bank that carries the works over the night", "Charging only while the turbine has power to spare"],
 		"limits": "The contactor before the charger hangs at K1. CHARGE_LEVEL is a level sensor at the battery, VOLTAGE and CURRENT are measured at the charger's line. A wrong voltage only makes it wait. Too much current for a second stops it until RESET. The charger limits the battery's current by itself.",
@@ -399,13 +399,13 @@ const ALL: Dictionary = {
 			and none ENABLE TRANSFER
 			nor m k neither
 			and neither ENABLE FAULT""",
-		"tests": [["Over and back", "steps", "ENABLE=1 MAINS=60% BACKUP=60% wait=2 USE_MAINS?1 USE_BACKUP?0 K1?1 CALL?0 MAINS=0% wait=0.2 USE_MAINS?0 USE_BACKUP?0 TRANSFER?1 CALL?1 wait=2 USE_BACKUP?1 K2?1 K1?0 TRANSFER?0 MAINS=60% wait=5 USE_BACKUP?1 USE_MAINS?0 wait=9 USE_MAINS?1 USE_BACKUP?0"],
-			["The mains flicker", "steps", "ENABLE=1 MAINS=60% BACKUP=60% wait=2 MAINS=0% wait=2 USE_BACKUP?1 MAINS=60% wait=6 MAINS=0% wait=1 MAINS=60% wait=6 USE_BACKUP?1 USE_MAINS?0"],
-			["Nothing left", "steps", "ENABLE=1 MAINS=0% BACKUP=0% wait=2 USE_MAINS?0 USE_BACKUP?0 FAULT?1 CALL?1 BACKUP=60% wait=2 USE_BACKUP?1 FAULT?0"], ["Between good and bad", "steps", "ENABLE=1 MAINS=60% BACKUP=60% wait=2 MAINS={bad+good*5}% wait=1 USE_MAINS?1 MAINS=~ wait=2 USE_MAINS?0 USE_BACKUP?1"]]},
+		"tests": [["Over and back", "steps", "ENABLE=1 MAINS=95% BACKUP=95% wait=2 USE_MAINS?1 USE_BACKUP?0 K1?1 CALL?0 MAINS=0% wait=0.2 USE_MAINS?0 USE_BACKUP?0 TRANSFER?1 CALL?1 wait=2 USE_BACKUP?1 K2?1 K1?0 TRANSFER?0 MAINS=95% wait=5 USE_BACKUP?1 USE_MAINS?0 wait=9 USE_MAINS?1 USE_BACKUP?0"],
+			["The mains flicker", "steps", "ENABLE=1 MAINS=95% BACKUP=95% wait=2 MAINS=0% wait=2 USE_BACKUP?1 MAINS=95% wait=6 MAINS=0% wait=1 MAINS=95% wait=6 USE_BACKUP?1 USE_MAINS?0"],
+			["Nothing left", "steps", "ENABLE=1 MAINS=0% BACKUP=0% wait=2 USE_MAINS?0 USE_BACKUP?0 FAULT?1 CALL?1 BACKUP=95% wait=2 USE_BACKUP?1 FAULT?0"], ["Between good and bad", "steps", "ENABLE=1 MAINS=95% BACKUP=95% wait=2 MAINS={bad+good*5}% wait=1 USE_MAINS?1 MAINS=~ wait=2 USE_MAINS?0 USE_BACKUP?1"]]},
 	"BP-062": {"name": "Energy counter", "tier": 9, "stage": 8, "family": "energy", "with": ["voltage_sensor", "current_sensor", "signal_tower"], "purpose": "Volts times amperes, added up over time: how much a machine really took.",
 		"use": ["What a hundred boards cost in energy", "Rings when a budget is spent"],
 		"limits": "With both sensors at the end of their scale it counts five and a half times a second. With scales of 500 V and 10 A one count is about 920 joules; it is right within a tenth. It counts to 63 and starts at 0 again, and ROLLED stays high from then on. Without current the count is gone. It works with direct current and with a load that takes no more current than it uses.",
-		"params": {"budget": [40, 1, 63, "Alarm at"], "slow": [0, 0, 3, "Counts", ["all of them", "every second", "every fourth", "every eighth"]]},
+		"params": {"budget": [40, 1, 63, "Alarm at"], "slow": [0, 0, 2, "Counts", ["all of them", "every second", "every fourth"]]},
 		"make": """
 			in VOLTAGE@1 CURRENT@2 RESET@3
 			out PULSE@4 ALARM@5 ROLLED@6

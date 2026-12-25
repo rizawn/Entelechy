@@ -25,6 +25,8 @@ var logistics: Logistics = null
 var plant: PlantSim = null
 var stats: FactoryStats = FactoryStats.new(self)
 var net: MechNetwork = null
+var slot: int = 0 # which of the core's nets it runs in
+var blind: bool = false # nobody sees it: nothing is drawn
 var ticks_run: int = 0
 var rebuilds: int = 0
 var net_count: int = 0
@@ -125,7 +127,7 @@ func _tick() -> void:
 	if not _core_ok:
 		return
 	_gather_inputs()
-	var out: PackedFloat64Array = SimBridge.net_step(_inputs, 1)
+	var out: PackedFloat64Array = SimBridge.net_step(_inputs, 1, slot)
 	if out.size() != net.cell_of_node.size() * OUT:
 		_core_ok = false
 		AppLog.error("sim", "the mechanics core refused a step")
@@ -154,7 +156,7 @@ func _rebuild() -> void:
 	rebuilds += 1
 	store_spin()
 	net = MechNetwork.solve(session.buildings, session.spin)
-	_meta = SimBridge.net_build(net.nodes, net.edges)
+	_meta = SimBridge.net_build(net.nodes, net.edges, slot)
 	_core_ok = _meta.size() == 2 + 2 * net.cell_of_node.size() and _meta[0] == 0
 	if not _core_ok:
 		AppLog.error("sim", "the mechanics core refused the machines (%d)" % (_meta[0] if not _meta.is_empty() else -999))
@@ -337,6 +339,8 @@ func _animate() -> void:
 
 
 func _indicate_all() -> void:
+	if blind:
+		return
 	_views.clear()
 	for cell: Vector2i in net.node_of:
 		if build.nodes.has(cell):

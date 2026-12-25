@@ -4,14 +4,15 @@ extends RefCounted
 ## A plan: {name, w, d, pieces: [{kind, x, z, level, rot, ...settings}]}, x and z from its corner.
 ## Settings of a piece: the plain ones in KEEP, recipe, and belt / links as indices of other pieces. "holds" names the
 ## design of a finished circuit board, "rack" those in a rack with the lines they are led to; they are put in when the
-## world has such a design and the bag has a board of it.
+## world has such a design and the bag has a board of it. "fit" lists what is put into a machine when it is built.
+## "cast": this concrete is what the works is for: its place is marked once the rest of the plan stands.
 
 const FILE: String = "user://blueprints.json"
-const SIDE_MAX: int = 24
-const PIECES_MAX: int = 200
+const SIDE_MAX: int = 48
+const PIECES_MAX: int = 1200
 const PLANS_MAX: int = 60
 const FILE_MAX: int = 4_000_000
-const KEEP: PackedStringArray = ["on", "gear", "limit", "turn", "filter", "drop", "reach", "gears", "set", "board", "bread", "text", "tag", "watch", "mode", "picks", "springs", "zone"]
+const KEEP: PackedStringArray = ["on", "gear", "limit", "turn", "filter", "drop", "reach", "gears", "set", "board", "bread", "text", "tag", "watch", "mode", "picks", "springs", "zone", "node", "peer", "stop"]
 
 
 ## The plan of everything that stands completely between two corners, or {why}.
@@ -43,6 +44,9 @@ static func capture(s: GameSession, a: Vector2i, b: Vector2i, name_: String) -> 
 			p["rack"] = (m["rack"] as Array).map(func(x: Variant) -> Array: return [] if x == null else [Designs.title(x["made"]), x["to"].duplicate()])
 		if s.crushers.has(cell) and not BuildingDB.digs(m["kind"]):
 			p["recipe"] = s.crushers[cell]["recipe"]
+		var has: Array = _fitted(m)
+		if not has.is_empty():
+			p["fit"] = has
 		at[cell] = pieces.size()
 		pieces.append(p)
 	if pieces.is_empty():
@@ -81,8 +85,12 @@ static func cell_of(p: Dictionary, at: Vector2i) -> Vector2i:
 static func cost(plan: Dictionary) -> Dictionary:
 	var out: Dictionary = {}
 	for p: Dictionary in plan["pieces"]:
+		if p.get("cast", false):
+			continue # its concrete is made there, not carried in
 		out[p["kind"]] = int(out.get(p["kind"], 0)) + 1
 		for g: String in p.get("gears", []):
+			out[g] = int(out.get(g, 0)) + 1
+		for g: String in p.get("fit", []):
 			out[g] = int(out.get(g, 0)) + 1
 		Board.contents(p, out)
 		ElWork.contents(p, out)
@@ -96,7 +104,7 @@ static func cost(plan: Dictionary) -> Dictionary:
 static func trial(build: BuildManager, plan: Dictionary, at: Vector2i) -> Dictionary:
 	var s: GameSession = build.session
 	var pieces: Array = plan["pieces"]
-	var left: Array = range(pieces.size())
+	var left: Array = range(pieces.size()).filter(func(n: int) -> bool: return not pieces[n].get("cast", false))
 	var order: Array = []
 	var heights: Dictionary = {}
 	var reason: String = ""
@@ -166,7 +174,7 @@ static func build_all(build: BuildManager, plan: Dictionary, at: Vector2i) -> Di
 		return {"ok": false, "reason": "Missing %s" % ItemDB.cost_text(need)}
 	var t: Dictionary = trial(build, plan, at)
 	if not s.is_creative(): # concrete is not carried around: it is marked, cast, and the rest built on it
-		var cast: Dictionary = Concrete.from_plan(build, plan, at)
+		var cast: Dictionary = Concrete.from_plan(build, plan, at, false)
 		if int(cast["marked"]) > 0:
 			return {"ok": false, "reason": "Marked %d concrete site%s of this plan. Cast them, then place the plan here again for the rest." % [cast["marked"], "" if cast["marked"] == 1 else "s"]}
 	if not t["ok"]:
@@ -190,6 +198,7 @@ static func build_all(build: BuildManager, plan: Dictionary, at: Vector2i) -> Di
 	for p: Dictionary in plan["pieces"]:
 		if not BuildingDB.is_structure(p["kind"]):
 			_set_up(build, plan["pieces"], p, at)
+	Concrete.from_plan(build, plan, at, true)
 	s.dirty = true
 	return {"ok": true, "reason": "", "built": built}
 
@@ -202,6 +211,9 @@ static func _set_up(build: BuildManager, pieces: Array, p: Dictionary, at: Vecto
 			build.configure(cell, prop, p[prop].duplicate(true) if p[prop] is Array or p[prop] is Dictionary else p[prop])
 	for g: String in p.get("gears", []):
 		_pay(s, g, 1)
+	for g: String in p.get("fit", []):
+		_pay(s, g, 1)
+		_fit(s, cell, g)
 	var board: Dictionary = {}
 	Board.contents(p, board)
 	ElWork.contents(p, board)
@@ -224,6 +236,42 @@ static func _set_up(build: BuildManager, pieces: Array, p: Dictionary, at: Vecto
 			return PlantUse._new_link(to, l[1], Ports.link_length(cell, to), l[2], l[3])))
 	if p.has("recipe") and Quests.unlocked_recipe(s, p["recipe"]):
 		Processing.set_recipe(s, cell, p["recipe"])
+
+
+## What may be put into a machine together with building it.
+static func fits(kind: String, id: String) -> bool:
+	var info: Dictionary = BuildingDB.INFO.get(kind, {})
+	if info.get("fit", "") == id:
+		return id != ""
+	if info.has("robot"):
+		return RobotText.TOOLS.has(id)
+	if kind in ["cnc_lathe", "cnc_mill"]:
+		return id == "cutting_fluid" or CncText.TOOLS.has(id) and id != ("end_mill" if kind == "cnc_lathe" else "turning_tool")
+	return id == "hydraulic_oil" and info.has("oil_l") or id == "guided_vehicle" and kind == "agv_stop"
+
+
+static func _fitted(m: Dictionary) -> Array:
+	if m.get("fit", false):
+		return [BuildingDB.INFO[m["kind"]]["fit"]]
+	if m.get("robot", {}).get("tool", "") != "":
+		return [m["robot"]["tool"]]
+	return (m.get("bits", {}) as Dictionary).keys().filter(func(id: String) -> bool: return fits(m["kind"], id))
+
+
+static func _fit(s: GameSession, cell: Vector2i, id: String) -> void:
+	var b: Dictionary = s.buildings[cell]
+	if BuildingDB.INFO[b["kind"]].get("fit", "") == id:
+		b["fit"] = true
+	elif RobotText.TOOLS.has(id):
+		b["robot"] = RobotCore.fresh(BuildingDB.INFO[b["kind"]]["robot"]).merged({"tool": id}, true)
+	elif id == "cutting_fluid":
+		b["cool"] = ToolUnit.CAN
+	elif id == "hydraulic_oil":
+		b["oil"] = minf(float(b.get("oil", 0.0)) + FluidNet.CAN_L, float(BuildingDB.INFO[b["kind"]]["oil_l"]))
+	elif id == "guided_vehicle":
+		FleetUnit.put(s, cell)
+	else:
+		b.get_or_add("bits", {})[id] = 0.0
 
 
 ## Lays a finished board of this name with `lay` (item -> "" or why not). Two designs may have one name.
@@ -266,14 +314,14 @@ static func load_all(path: String = FILE) -> Array:
 	var json: JSON = JSON.new()
 	if json.parse(FileAccess.get_file_as_string(path)) != OK or typeof(json.data) != TYPE_DICTIONARY or typeof(json.data.get("plans")) != TYPE_ARRAY:
 		return []
-	return (json.data["plans"] as Array).map(read).filter(func(p: Dictionary) -> bool: return not p.is_empty()).slice(0, PLANS_MAX)
+	return (json.data["plans"] as Array).map(func(p: Variant) -> Dictionary: return read(p)).filter(func(p: Dictionary) -> bool: return not p.is_empty()).slice(0, PLANS_MAX)
 
 
 ## A plan from untrusted data, {} when anything in it is wrong.
-static func read(v: Variant) -> Dictionary:
+static func read(v: Variant, side: int = SIDE_MAX) -> Dictionary:
 	if typeof(v) != TYPE_DICTIONARY or typeof(v.get("name")) != TYPE_STRING or typeof(v.get("pieces")) != TYPE_ARRAY:
 		return {}
-	var out: Dictionary = {"name": clean_name(v["name"]), "w": GameSession._int_in(v.get("w"), 1, SIDE_MAX), "d": GameSession._int_in(v.get("d"), 1, SIDE_MAX), "pieces": []}
+	var out: Dictionary = {"name": clean_name(v["name"]), "w": GameSession._int_in(v.get("w"), 1, side), "d": GameSession._int_in(v.get("d"), 1, side), "pieces": []}
 	var count: int = (v["pieces"] as Array).size()
 	if out["w"] == null or out["d"] == null or count < 1 or count > PIECES_MAX:
 		return {}
@@ -284,6 +332,8 @@ static func read(v: Variant) -> Dictionary:
 			"level": GameSession._int_in(e.get("level"), 0, BuildParts.LEVELS - 1), "rot": GameSession._int_in(e.get("rot"), 0, 3)}
 		if p.values().has(null):
 			return {}
+		if e.get("cast") == true and Concrete.is_cast(p["kind"]):
+			p["cast"] = true
 		if not BuildingDB.is_structure(p["kind"]) and not _read_settings(e, p, count):
 			return {}
 		(out["pieces"] as Array).append(p)
@@ -316,6 +366,10 @@ static func _read_settings(e: Dictionary, p: Dictionary, count: int) -> bool:
 			if to.has(null):
 				return false
 			(p["rack"] as Array).append([] if to.is_empty() else [Designs.clean(x[0]), to])
+	if e.has("fit"):
+		if not e["fit"] is Array or (e["fit"] as Array).size() > 20 or not (e["fit"] as Array).all(func(id: Variant) -> bool: return id is String and fits(p["kind"], id)):
+			return false
+		p["fit"] = (e["fit"] as Array).duplicate()
 	if e.has("recipe"):
 		if typeof(e["recipe"]) != TYPE_STRING or not BuildingDB.is_station(p["kind"]) or not RecipeDB.at(p["kind"]).has(e["recipe"]):
 			return false

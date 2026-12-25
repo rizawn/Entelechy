@@ -434,7 +434,7 @@ func _flow(medium: String) -> void:
 				loads[p[0]] = 9.81 * _stroke(pump) * lift / (TAU * PUMP_EFF) if moved > 0.0 else 0.0
 	for i in groups.size():
 		for c: Vector2i in groups[i]:
-			if BuildingDB.like(session.buildings[c]["kind"]) != "boiler" if medium == "steam" else LINES["water"].has(session.buildings[c]["kind"]):
+			if not (BuildingDB.like(session.buildings[c]["kind"]) == "boiler" or session.buildings[c]["kind"] == "steam_pump") if medium == "steam" else LINES["water"].has(session.buildings[c]["kind"]):
 				seen[c] = {"flow": through[i]}
 
 
