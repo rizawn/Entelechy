@@ -600,7 +600,7 @@ const ALL: Dictionary = {
 			unit AGV fleet 9 2 1-3:6 1-4:6 3-4:6 2-5:6 2-6:6 5-6:6 3=A 5=A 4=B 6=B
 			""",
 		"tests": [["Two calls, two vehicles", "AGV.deck1=iron_plate*10 AGV.deck2=iron_plate*10 wait=1 CALL_A^ CALL_B^ wait=25 A?iron_plate*10 B?iron_plate*10 SERVED?2"], ["One call, one vehicle", "AGV.deck1=iron_plate*10 AGV.deck2=iron_plate*10 wait=1 CALL_B^ wait=25 B?iron_plate*10 SERVED?1 AGV.N_AT2?2"], ["A weak battery stays", "AGV.batt1=5% AGV.deck1=iron_plate*10 AGV.deck2=iron_plate*10 wait=1 CALL_A^ wait=25 A?iron_plate*10 AGV.N_AT1?1"]]},
-	"BP-145": {"name": "The train leaves when it is worth it", "tier": 14, "family": "railway", "sort": "net", "with": ["freight_port", "rail_station", "locomotive"], "purpose": "Holds a train at the platform until enough is in it, or until it has waited long enough.",
+	"BP-145": {"name": "The train leaves when it is worth it", "tier": 14, "family": "railway", "sort": "net", "with": ["freight_port", "rail_station", "electric_locomotive"], "purpose": "Holds a train at the platform until enough is in it, or until it has waited long enough.",
 		"use": ["Ore that should not travel in ones and twos"], "limits": "A train that carries nothing at all is not sent, however long it stands.",
 		"params": {"least": [50, 5, 200, "Pieces that are worth a trip"], "long": [60, 10, 900, "Seconds it waits at most"]},
 		"text": """
@@ -647,7 +647,7 @@ const ALL: Dictionary = {
 			unit PORT port 10 STORE
 			""",
 		"tests": [["Empty, then off", "PORT.wagon=iron_ore*30 wait=2 PORT.TRAIN=1 wait=8 PORT.TRAIN?0 STORE?iron_ore*30 PORT.wagon?0"], ["No room", "PORT.wagon=iron_ore*90 wait=2 PORT.TRAIN=1 wait=9 STORE?iron_ore*60 PORT.TRAIN?1 WAITS?1 STORE=0 wait=6 PORT.TRAIN?0 STORE?iron_ore*30"], ["It cannot wait for ever", "PORT.wagon=iron_ore*90 wait=2 PORT.TRAIN=1 wait={wait} wait=9 PORT.TRAIN?0 PORT.wagon?iron_ore*30 UNFINISHED?1"]]},
-	"BP-147": {"name": "One site asks another", "tier": 14, "family": "network", "sort": "net", "with": ["plc_cpu", "plc_memory", "data_hub", "locomotive"], "purpose": "A building site asks for material, the store sends it, the site counts what came. Asked, sent and come are three numbers, and none is made up.",
+	"BP-147": {"name": "One site asks another", "tier": 14, "family": "network", "sort": "net", "with": ["plc_cpu", "plc_memory", "data_hub", "electric_locomotive"], "purpose": "A building site asks for material, the store sends it, the site counts what came. Asked, sent and come are three numbers, and none is made up.",
 		"use": ["Two works with a railway between them"], "limits": "The numbers travel by cable, the material by train: a request alone brings nothing. What was sent and never came is shown as missing.",
 		"params": {"lot": [30, 5, 100, "Pieces it asks for at once"], "least": [20, 1, 200, "Asks when fewer are left"]},
 		"text": """

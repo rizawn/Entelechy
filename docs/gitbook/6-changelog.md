@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.8.5 Networks and Logistics (built, not played, not reviewed)
+
+- Fieldbus nodes far from their controller, a second network port for gateways, a control station that runs programs without any module, a wall display.
+- Programs know lists, names of things and pages of a screen with bars, curves and columns.
+- A warehouse: racks with numbered shelves and a stacker crane that takes jobs by number, so none is done twice.
+- Guided vehicles on lanes in the floor, with stops, chargers and a control that keeps them apart.
+- A freight port that tells a controller what a train carries and holds it until it may leave.
+- 40 plans, BP-111 to BP-150. Five new stages, 12 machines, 10 parts.
+- A cable with more cores than a machine has posts for no longer stops the game.
+
 ## 0.8.0 The Automation Age (built, not played, not reviewed)
 
 - A modular controller: processor, supply, inputs, outputs, relays, analog modules, counters and a link to a second row. Modules side by side are the backplane.

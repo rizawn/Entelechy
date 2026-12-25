@@ -9,7 +9,7 @@ const MOST: int = 12 # modules with channels
 const LONG: int = 40
 ## kind -> [what PlcText calls it, channels]
 const MODULES: Dictionary = {"plc_inputs": ["inputs", 8], "plc_outputs": ["outputs", 8], "plc_relays": ["relays", 4], "plc_analog_in": ["analog_in", 4], "plc_analog_out": ["analog_out", 4], "plc_counter": ["counter", 4]}
-const ALSO: PackedStringArray = ["plc_supply", "plc_link", "hmi_panel"]
+const ALSO: PackedStringArray = ["plc_supply", "plc_link", "plc_port", "hmi_panel"]
 
 
 ## {slots: cells of the modules in order, all: every cell of the row, why} of the processor at a cell.

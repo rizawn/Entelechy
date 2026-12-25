@@ -231,7 +231,7 @@ func _facts() -> void:
 		DeskPage.say(side, "%s  %s" % [chosen, e["name"]], 16, UiKit.ACCENT)
 		DeskPage.say(side, e["purpose"], 14)
 		if not PlanBook.unlocked(session, chosen):
-			DeskPage.say(side, "It belongs to a later stage of the works: %s" % Quests.place_name(EraSix.STAGE_OF[e["tier"]]), 13, UiKit.WARN)
+			DeskPage.say(side, "It belongs to a later stage of the works: %s" % Quests.place_name(LateEras.stage_of(e["tier"])), 13, UiKit.WARN)
 		DeskPage.say(side, "Good for: %s." % "; ".join(e["use"]), 12, UiKit.DIM)
 		DeskPage.say(side, "Limits: %s" % e["limits"], 12, UiKit.DIM)
 		DeskPage.say(side, "Works with: %s." % ", ".join((e["with"] as Array).map(ItemDB.item_name)), 12, UiKit.DIM)

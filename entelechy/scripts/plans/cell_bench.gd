@@ -121,7 +121,11 @@ class Yard extends RefCounted:
 	func energy(_j: float) -> bool:
 		return power
 
-	func way(a: int, b: int) -> Array:
+	func open(_cell: Vector2i) -> bool:
+		return true
+
+	func way(v: Dictionary, b: int) -> Array:
+		var a: int = v["stop"]
 		var key: Array = [mini(a, b), maxi(a, b)]
 		if not lanes.has(key) or shut.has(key):
 			return []
@@ -137,7 +141,7 @@ class Yard extends RefCounted:
 		var b: Dictionary = box(1)
 		return {"train": train, "cargo": CellBench.many(wagon) * train, "room": (200 - CellBench.many(wagon)) * train, "stock": CellBench.many(b), "free": int(bench.get_ref().stores[at[1]]["room"]) - CellBench.many(b), "item": PlcText.code_of(wagon.keys()[0]) if not wagon.is_empty() and train == 1 else 0}
 
-	func say(_hold: int, _go: int, _mode: int) -> void:
+	func told(_hold: int, _go: int, _mode: int) -> void:
 		pass
 
 	## A wagon at the platform: ten pieces a second, and it leaves when it is let go or has nothing left to do.
@@ -655,9 +659,7 @@ func _put_yard(unit: String, tag: String, word: String) -> String:
 		if k < 0:
 			return "%s takes no %s" % [unit, tag]
 		var bus: BusCore = peers[unit].of
-		bus.ok[k] = int(word != "~")
-		if word != "~":
-			bus.ins[k] = 1000 if word == "1" else int(PlcText.value(word))
+		bus.feel(k, 0.0 if word == "~" else 10.0 if word == "1" else 1.0 + int(PlcText.value(word)) / 125.0)
 		return ""
 	var y: Yard = yards[unit]
 	match tag:

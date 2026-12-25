@@ -257,7 +257,7 @@ func item_mesh(item: String) -> Mesh:
 	if not _merged.has(id):
 		var root: Node3D
 		if ItemDB.ITEMS.has(id):
-			root = car(id) if Rails.CARS.has(id) else (load("%s/models/items/%s.glb" % [_base, id]) as PackedScene).instantiate()
+			root = car(id) if Rails.CARS.has(id) or id == "guided_vehicle" else (load("%s/models/items/%s.glb" % [_base, id]) as PackedScene).instantiate()
 			_apply_materials(root)
 		else:
 			root = make(id)

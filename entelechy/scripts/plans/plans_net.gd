@@ -493,7 +493,8 @@ const ALL: Dictionary = {
 		"text": """
 			node HALL 2
 			node YARD 3
-			out HORN 1.1
+			node DOOR 4
+			bit HORN
 			keep list BOOK 20
 			num ACTIVE
 			num UNSEEN
@@ -520,6 +521,7 @@ const ALL: Dictionary = {
 			UNSEEN = UNSEEN + 1 if A901.new
 			UNSEEN = UNSEEN + 1 if A902.new
 			HORN = UNSEEN > 0
+			DOOR.OUT1 = HORN
 			page "Alarms"
 			show ACTIVE "There now"
 			show UNSEEN "Not seen yet"

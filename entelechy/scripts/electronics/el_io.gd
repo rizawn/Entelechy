@@ -2,7 +2,7 @@ class_name ElIo
 extends RefCounted
 ## Saving what is electronic in a machine, and strict reading of it from an untrusted file.
 
-const KEYS: PackedStringArray = ["bread", "made", "live", "lab", "tools", "core", "rel", "duty", "node", "tag", "text", "cpu", "slots", "rack", "screen", "up", "watch", "log", "robot", "was", "kept", "memory", "peer", "counted", "x", "off", "homed", "jam", "seats", "bolt"]
+const KEYS: PackedStringArray = ["bread", "made", "live", "lab", "tools", "core", "rel", "duty", "node", "tag", "text", "cpu", "slots", "rack", "screen", "up", "watch", "log", "robot", "was", "kept", "memory", "peer", "outs", "wait_s", "uid", "told", "crane", "counted", "x", "off", "homed", "jam", "seats", "bolt"]
 const TAG: int = 24 # signs in the name of a device
 
 
@@ -39,11 +39,11 @@ static func read(e: Dictionary, b: Dictionary) -> String:
 		var bad: String = _bench(e, b)
 		if bad != "":
 			return bad
-	if b["kind"] == "plc_cpu" or info.has("robot"):
+	if b["kind"] in ["plc_cpu", "control_station"] or info.has("robot"):
 		for k: String in ["text", "was"]:
 			if e.get(k) is String and String(e[k]).length() <= PlcText.TEXT_MAX:
 				b[k] = String(e[k])
-	if b["kind"] == "plc_cpu":
+	if b["kind"] in ["plc_cpu", "control_station"]:
 		b["memory"] = e.get("memory") == true
 		b["kept"] = {}
 		for name: Variant in e["kept"] if e.get("kept") is Dictionary else {}:
@@ -51,13 +51,21 @@ static func read(e: Dictionary, b: Dictionary) -> String:
 				b["kept"][name] = int(e["kept"][name])
 			elif name is String and e["kept"][name] is Array and (e["kept"][name] as Array).size() <= PlcText.LONG and (e["kept"][name] as Array).all(func(x: Variant) -> bool: return GameSession._int_in(x, -PlcText.BIG, PlcText.BIG) != null) and (b["kept"] as Dictionary).size() < 200:
 				b["kept"][name] = (e["kept"][name] as Array).map(func(x: Variant) -> int: return int(x))
-	if b["kind"] == "hmi_panel" and GameSession._int_in(e.get("peer"), 1, DataNet.ADDRESSES) != null:
+	if b["kind"] in ["hmi_panel", "wall_display"] and GameSession._int_in(e.get("peer"), 1, DataNet.ADDRESSES) != null:
 		b["peer"] = int(e["peer"])
 	if info.has("robot") and e.has("robot"):
 		b["robot"] = RobotUnit.read_state(e["robot"], info["robot"])
 		if (b["robot"] as Dictionary).is_empty():
 			return "invalid robot"
 		b["counted"] = int(b["robot"]["sum"])
+	if b["kind"] == "bus_node":
+		BusUnit.read(e, b)
+	if b["kind"] == "freight_port":
+		PortUnit.read(e, b)
+	if e.has("crane"):
+		var bad: String = WarehouseUnit.read(e, b)
+		if bad != "":
+			return bad
 	if info.has("motion"):
 		var wrong: String = MotionUnit.read(e, b)
 		if wrong != "":

@@ -2,7 +2,7 @@ class_name PortCore
 extends RefCounted
 ## What stands between a railway platform and a controller: whether a wagon is there, what is in it and on the
 ## platform, and three words the other way: HOLD keeps the train, GO lets it leave, N_MODE is 0 to fill wagons and 1
-## to empty them. The host gives now() -> {train, cargo, room, stock, free, item} and is told by say(hold, go, mode).
+## to empty them. The host gives now() -> {train, cargo, room, stock, free, item} and is told by told(hold, go, mode).
 
 var _host: WeakRef = null
 var host: Object: # it holds this one, not the other way round
@@ -30,5 +30,5 @@ func put_tag(name: String, v: int) -> bool:
 			mode = int(v != 0)
 		_:
 			return false
-	host.say(hold, go, mode)
+	host.told(hold, go, mode)
 	return true

@@ -196,7 +196,7 @@ func _alarms() -> void:
 func tag(name: String) -> Variant:
 	if name == "RUNS":
 		return int(runs())
-	return core.get_(name) if core.prog.tags.has(name) else null
+	return core.get_(name) if core.place(name) >= 0 else null
 
 
 func put_tag(name: String, v: int) -> bool:
@@ -207,8 +207,19 @@ func put_tag(name: String, v: int) -> bool:
 	return true
 
 
+## What goes out: by its own cable, or by a network port in its row when only that one reaches the address.
 func post() -> Array:
-	return talk.post() if runs() else []
+	if not runs():
+		return []
+	var ports: Array = (row["all"] as Array).filter(func(c: Vector2i) -> bool: return plant.boards.runs.get(c) is NetPort)
+	var own: Array = []
+	for m: Array in talk.post():
+		var by: int = -1 if plant.boards.data.finds(cell, m[0]) else ports.find_custom(func(c: Vector2i) -> bool: return plant.boards.data.finds(c, m[0]))
+		if by < 0:
+			own.append(m)
+		else:
+			(plant.boards.runs[ports[by]].out as Array).append(m)
+	return own
 
 
 func hear(_from: int, _code: int) -> void:

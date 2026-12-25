@@ -152,7 +152,7 @@ static var PARTS: Dictionary = BuildingDB.shared({
 	"voltmeter": DIAL, "ammeter": DIAL, "wattmeter": DIAL, "frequency_meter": DIAL, "power_factor_meter": DIAL,
 	"energy_meter": {"Needle": Vector3(0.04, 0.98, 0.0)},
 	"gable_wall": {"Slope": Vector3.ZERO, "Fill": Vector3.ZERO},
-}.merged(EraFive.LIGHTS).merged(EraSix.glowing()).merged(EraFour.MACHINES.merged(EraFive.MACHINES).keys().filter(func(k: String) -> bool: return BuildingDB.group(k) == "Electronics" or BuildingDB.INFO[k].has("fire")).reduce(func(all: Dictionary, k: String) -> Dictionary:
+}.merged(EraFive.LIGHTS).merged(LateEras.glowing()).merged(EraFour.MACHINES.merged(EraFive.MACHINES).keys().filter(func(k: String) -> bool: return BuildingDB.group(k) == "Electronics" or BuildingDB.INFO[k].has("fire")).reduce(func(all: Dictionary, k: String) -> Dictionary:
 	return all.merged({k: {"Glow": Vector3.ZERO, "Needle": Vector3(0.282, 0.74, 0.0)} if k == "motor_drive" else {"Glow": Vector3.ZERO}}), {})))
 ## kind -> [lever pivot, axis, and for simple switches: property, its resting value, angle (or way it slides) otherwise]
 static var LEVERS: Dictionary = BuildingDB.shared({"gearbox": [Vector3(0.0, 0.66, 0.0), Vector3(0, 0, 1)],

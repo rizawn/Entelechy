@@ -191,6 +191,12 @@ static func _what(r: Dictionary) -> String:
 			return "%s = %s" % [r["name"], PlcText.word(r["of"])]
 		"on", "off", "pulse":
 			return "%s %s %.1f s" % [{"on": "late on", "off": "late off", "pulse": "pulse"}[r["k"]], r["name"], (worth_of(r.get("long", {})) if r.get("long") is Dictionary else int(r.get("long", 0))) / 10.0]
+		"put":
+			return "%s[%s] = %s" % [r["name"], PlcText.word(r["at"]), PlcText.word(r["of"])]
+		"add", "shift":
+			return "%s %s %s" % [r["k"], r["name"], PlcText.word(r["of"])]
+		"drop", "clear":
+			return "%s %s%s" % [r["k"], r["name"], " " + PlcText.word(r["at"]) if r.get("at") is Dictionary and not (r["at"] as Dictionary).is_empty() else ""]
 		"up", "down":
 			return "counts %s" % r["k"]
 		"alarm":

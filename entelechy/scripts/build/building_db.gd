@@ -292,7 +292,7 @@ static func digs(kind: String) -> bool:
 
 
 static func _all() -> Dictionary:
-	return EraSix.with_machines(EraFive.with_machines(EraFour.with_machines(EraThree.with_machines(STEAM_AGE.merged(EraTwo.MACHINES)))))
+	return LateEras.machines(EraFive.with_machines(EraFour.with_machines(EraThree.with_machines(STEAM_AGE.merged(EraTwo.MACHINES)))))
 
 
 ## A table by kind, with the entry of an older machine also under the newer ones that are like it.

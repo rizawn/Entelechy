@@ -229,8 +229,8 @@ static func el_of(kind: String) -> Dictionary:
 			_el[k] = EraFour.el_of(k)
 		for k: String in EraFive.MACHINES:
 			_el[k] = EraFive.el_of(k)
-		for k: String in EraSix.MACHINES:
-			_el[k] = EraSix.el_of(k)
+		for k: String in LateEras.own():
+			_el[k] = LateEras.el_of(k)
 	return _el.get(kind, {})
 
 
@@ -247,10 +247,10 @@ static func ways_of(kind: String, cores: int) -> Array:
 	var posts: Array = el_of(kind)["posts"]
 	if cores == 1:
 		return range(posts.size()).map(func(i: int) -> Array: return [posts[i], [i]])
-	if el_of(kind)["type"] == "housing":
-		return EraFour.ways_of(posts, cores)
-	if el_of(kind)["type"] == "gadget":
-		return EraFive.ways_of(posts, cores)
+	var house: bool = el_of(kind)["type"] == "housing"
+	if house or el_of(kind)["type"] == "gadget":
+		var all: Array = EraFour.ways_of(posts, cores) if house else EraFive.ways_of(posts, cores)
+		return all if not all.is_empty() else [["+ and -", [2, 3] if house else [0, 1]]] # no signals here: the other cores stay free
 	if el_of(kind).has("ways"):
 		return (el_of(kind)["ways"] as Array).map(func(x: Array) -> Array: return [x[0], (x[1] as Array).slice(0, cores)])
 	if cores == 2 and posts.size() == 3: # any two of three

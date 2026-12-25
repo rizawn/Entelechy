@@ -25,6 +25,7 @@ var device: DevicePage = null
 var plans: PlansPage = null
 var unit: UnitPage = null
 var screen: PanelPage = null
+var equip: EquipPage = null
 
 var _tabs: HBoxContainer = HBoxContainer.new()
 var _title: Label = UiKit.label("", 17, UiKit.ACCENT)
@@ -91,10 +92,11 @@ func _init(w: WorldView, s: GameSession) -> void:
 	plans = PlansPage.new(session)
 	unit = UnitPage.new(world, session)
 	screen = PanelPage.new(world, session)
+	equip = EquipPage.new(world, session)
 	plans.taken.connect(func(text: String) -> void:
 		show_page("Control")
 		unit.take(text))
-	_pages = {"Circuit": bench, "Blueprints": designs, "Drawing": sheet, "Tests": tests, "Logic": logic, "Circuit boards": boards, "Library": library, "Program": program, "Measurements": station, "Plans": plans, "Control": unit, "Screen": screen, "Settings": device}
+	_pages = {"Equipment": equip, "Circuit": bench, "Blueprints": designs, "Drawing": sheet, "Tests": tests, "Logic": logic, "Circuit boards": boards, "Library": library, "Program": program, "Measurements": station, "Plans": plans, "Control": unit, "Screen": screen, "Settings": device}
 	for name: String in _pages:
 		_pages[name].worked.connect(func(sound: String) -> void: worked.emit(sound))
 		_pages[name].visible = false
@@ -122,9 +124,13 @@ func _b() -> Dictionary:
 func pages_of(kind: String) -> Array:
 	if kind == "monitoring_station":
 		return ["Measurements"]
+	if kind == "control_station":
+		return ["Screen", "Control", "Plans"]
 	if kind == "plc_cpu" or BuildingDB.INFO[kind].has("robot"):
 		return ["Control", "Plans"]
-	if kind == "hmi_panel":
+	if BuildingDB.INFO[kind].has("unit"):
+		return ["Equipment"]
+	if ElText.SCREENS.has(kind):
 		return ["Screen"]
 	if BuildingDB.INFO[kind].has("gadget") or BuildingDB.INFO[kind].has("rack"):
 		return ["Settings"]
@@ -154,12 +160,17 @@ func open(at: Vector2i) -> void:
 	cell = at
 	_part = -1
 	var node: Node3D = world.build.nodes[cell]
-	var x: float = 0.5 if (BuildingDB.INFO[_b()["kind"]].get("covers", []) as Array).size() > 0 else 0.0
+	var covers: Array = BuildingDB.INFO[_b()["kind"]].get("covers", [])
+	var x: float = 0.5 if covers.has(Vector2i(1, 0)) else 0.0
 	var eye: Vector3 = Vector3(x, 1.75, 0.95)
 	var at_: Vector3 = Vector3(x, 0.95, 0.0)
 	if x == 0.0: # a case on a stand shows its face to +X
 		eye = Vector3(1.05, 1.15, 0.0)
 		at_ = Vector3(0.13, 1.0, 0.0)
+	if not covers.is_empty() and x == 0.0: # wide ones that look to +X
+		var mid: float = covers.size() * 0.5
+		eye = Vector3(1.1 + covers.size() * 0.5, 1.5, mid)
+		at_ = Vector3(0.0, 1.0 + covers.size() * 0.3, mid)
 	world.rig.bench_view = node.global_transform * Transform3D(Basis.looking_at(at_ - eye), eye)
 	visible = true
 	if BuildingDB.INFO[_b()["kind"]].has("bench"):
@@ -211,6 +222,8 @@ func show_page(name: String) -> void:
 			unit.open(cell)
 		"Screen":
 			screen.open(cell)
+		"Equipment":
+			equip.open(cell)
 		"Plans":
 			plans.only = "" if _b()["kind"] == "design_desk" else "robot" if BuildingDB.INFO[_b()["kind"]].has("robot") else "plc"
 			plans.open(plans.chosen if plans.fits(plans.sort()) else "")
@@ -290,5 +303,7 @@ func _process(delta: float) -> void:
 		unit.show_now()
 	elif page == "Screen":
 		screen.show_now()
+	elif page == "Equipment":
+		equip.show_now()
 	elif page == "Circuit" and _tabs.get_child_count() != pages_of(_b()["kind"]).size():
 		_bar()

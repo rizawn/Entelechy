@@ -23,6 +23,7 @@ var views: MachineViews = MachineViews.new()
 var plant_views: PlantViews = PlantViews.new()
 var site_views: SiteViews = SiteViews.new()
 var train_views: TrainViews = TrainViews.new()
+var fleet_views: FleetViews = FleetViews.new()
 
 ## A goal or stage was finished.
 signal quests_changed
@@ -74,6 +75,9 @@ func start(s: GameSession, ui_hover: Callable = Callable()) -> void:
 	train_views.name = "TrainViews"
 	add_child(train_views)
 	train_views.setup(self)
+	fleet_views.name = "FleetViews"
+	add_child(fleet_views)
+	fleet_views.setup(self)
 	rig.pace = func(p: Vector3) -> float: return BuildingDB.STRUCTURES.get(build.rules.floor_kind(p.x, p.z, p.y), {}).get("pace", 1.0)
 	rig.apply_session(session)
 	interaction.name = "Interaction"

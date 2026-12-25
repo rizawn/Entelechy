@@ -75,7 +75,7 @@ static func tests(id: String, v: Dictionary) -> Array:
 
 
 static func unlocked(s: GameSession, id: String) -> bool:
-	return s.is_creative() or Quests.tier(s) >= int(EraSix.STAGE_OF.get(of(id)["tier"], 1))
+	return s.is_creative() or Quests.tier(s) >= LateEras.stage_of(of(id)["tier"])
 
 
 static func setting(id: String, name: String, x: int) -> String:

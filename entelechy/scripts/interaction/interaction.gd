@@ -51,6 +51,7 @@ var plans: PlanUse = PlanUse.new(self)
 var site: SiteUse = SiteUse.new(self)
 var ground: GroundUse = GroundUse.new(self)
 var rail: RailUse = RailUse.new(self)
+var store: StoreUse = StoreUse.new(self)
 
 
 func setup(s: GameSession, r: CameraRig, c: ChunkManager, b: BuildManager, m: MechSim, ui_hover: Callable) -> void:
@@ -301,6 +302,8 @@ func primary_press() -> void:
 		plant.fill_bucket()
 	elif t == "car":
 		rail.click(hover["car"])
+	elif t == "vehicle":
+		store.click(hover["vehicle"])
 	elif t == "part" and BuildingDB.STRUCTURES[hover["kind"]].has("opens"):
 		var key: Vector3i = hover["part"]
 		build.toggle_part(key)
@@ -345,6 +348,9 @@ func remove_hovered() -> void:
 		return
 	if hover.has("car"):
 		rail.take(hover["car"])
+		return
+	if hover.has("vehicle"):
+		store.take(hover["vehicle"])
 		return
 	var part: Variant = hover.get("part")
 	if cell == null and part != null:
@@ -433,7 +439,7 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 			_clear_highlights()
 			return
 	var first: float = minf(float(bld.get("t", INF)), float(res.get("t", INF)))
-	if rail.pick(origin, dir, first) or site.pick(origin, dir, first):
+	if rail.pick(origin, dir, first) or store.pick(origin, dir, first) or site.pick(origin, dir, first):
 		_clear_highlights()
 		ground.hide()
 		return

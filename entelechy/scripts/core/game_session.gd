@@ -51,6 +51,7 @@ var sites: Dictionary = {}
 var site_cells: Dictionary = {}
 ## What moves on the rails, see Trains.
 var trains: Array = []
+var vehicles: Array = [] # see FleetUnit
 ## Lifetime counters that quests read, name -> int.
 const COUNTERS: int = 20000 # kinds of them a save may hold; every item counts under several names
 var stats: Dictionary = {}
@@ -189,6 +190,7 @@ func to_payload() -> Dictionary:
 		"terrain": terrain.keys().map(func(v: Vector2i) -> Array: return [v.x, v.y, terrain[v]]),
 		"sites": Concrete.write(self),
 		"trains": TrainIo.write(self),
+		"vehicles": FleetUnit.write(self),
 		"designs": Designs.write(self),
 		"shelf": shelf.duplicate(true),
 	}
@@ -473,7 +475,9 @@ static func _read_v5(d: Dictionary, s: GameSession) -> String:
 			return "invalid ground height"
 		s.terrain[Vector2i(int(v[0]), int(v[1]))] = float(v[2])
 	var why: String = Concrete.read(d.get("sites", []), s)
-	return why if why != "" else TrainIo.read(d.get("trains", []), s)
+	if why == "":
+		why = TrainIo.read(d.get("trains", []), s)
+	return why if why != "" else FleetUnit.read(d.get("vehicles", []), s)
 
 
 static func _number(v: Variant, limit: float) -> bool:

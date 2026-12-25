@@ -19,6 +19,7 @@ var plant: PlantSim = null
 var session: GameSession = null
 var rails: Rails = Rails.new()
 var steps: int = 0
+var ports: Dictionary = {} # platform -> PortUnit beside it
 var said: Dictionary = {} # train -> why it stands, for texts
 
 var _parts: Dictionary = {} # car -> its motor, found by the car's place in the list
@@ -211,6 +212,10 @@ func _plan(t: Dictionary, view: Dictionary) -> void:
 	if float(t["wait"]) > 0.0:
 		_drive(t, 0, true)
 		return
+	if speed < 0.05 and _held(t):
+		_drive(t, 0, true)
+		said[_key(t["cars"][0])] = "HELD at the platform by its controller"
+		return
 	if speed < 0.05 and float(goal[0]) < 0.15:
 		_drive(t, 0, true)
 		said[_key(t["cars"][0])] = goal[2]
@@ -272,6 +277,21 @@ func _touch(t: Dictionary) -> void:
 
 # ---------------------------------------------------------------- cargo
 
+## Wagons that stand at a platform.
+func wagons_at(station: Vector2i) -> Array:
+	var out: Array = []
+	for t: Dictionary in session.trains:
+		if absf(float(t["v"])) < 0.05:
+			for car: Dictionary in t["cars"]:
+				if car["kind"] == "ore_wagon" and rails.stations.any(func(x: Array) -> bool: return x[0] == station and rails.point(rails.middle(x[1])).distance_to(rails.point(car["at"])) <= 0.6):
+					out.append(car)
+	return out
+
+
+func _held(t: Dictionary) -> bool:
+	return ports.keys().any(func(c: Vector2i) -> bool: return ports[c].wants() == "hold" and wagons_at(c).any(func(car: Dictionary) -> bool: return t["cars"].any(func(x: Dictionary) -> bool: return is_same(x, car))))
+
+
 ## Whether a wagon has something to do at a station.
 func _wants(car: Dictionary, station: Vector2i) -> bool:
 	return load_of(car) > 0 if int(session.buildings[station].get("set", 0)) == 1 else load_of(car) < int(Rails.CARS[car["kind"]]["holds"])
@@ -290,6 +310,14 @@ func _serve(t: Dictionary) -> void:
 			var gives: bool = int(session.buildings[x[0]].get("set", 0)) == 0
 			var moved: bool = _load(car, x[0]) if gives else _unload(t, car, x[0])
 			t["idle"] = 0.0 if moved else minf(float(t.get("idle", 0.0)) + STEP, 60.0)
+			var word: String = ports[x[0]].wants() if ports.has(x[0]) else ""
+			if word == "hold":
+				t["idle"] = 0.0
+				continue
+			if word == "go":
+				car["last"] = x[0]
+				t["idle"] = 0.0
+				continue
 			if not _wants(car, x[0]) or (gives and float(t["idle"]) >= 5.0 and t["cars"].any(func(c: Dictionary) -> bool: return load_of(c) > 0)):
 				for c: Dictionary in t["cars"]: # the other wagons may stop here still, but no other station is done yet
 					if c.get("last") != x[0]:

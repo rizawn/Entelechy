@@ -206,7 +206,7 @@ func configure(cell: Vector2i) -> void:
 	var b: Dictionary = i.session.buildings[cell]
 	if holds_cable(cell):
 		circuit.next_way(cell, i.held())
-	elif circuit.next_setting(cell) or i.rail.configure(cell):
+	elif circuit.next_setting(cell) or i.rail.configure(cell) or i.store.configure(cell):
 		pass
 	elif BuildingDB.like(b["kind"]) == "steam_inserter" and int(b.get("phase", Arms.WAIT)) == Arms.WAIT:
 		i.build.configure(cell, "reach", 1 if int(b.get("reach", 2)) == 2 else 2)

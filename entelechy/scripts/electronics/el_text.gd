@@ -4,19 +4,23 @@ extends RefCounted
 
 const LAB: PackedStringArray = ["computer", "monitoring_station", "design_desk"] # opened like a bench, without being one
 const SETS: PackedStringArray = ["interface", "reader", "panel", "zone", "screen"] # devices with something to set on them
+const PROGRAMS: PackedStringArray = ["plc_cpu", "control_station"]
+const SCREENS: PackedStringArray = ["hmi_panel", "wall_display"]
 const LOW_V: float = 1.0 / 3.0 # share of the supply below which a post counts as low, above two of them as high
 
 
 ## Whether a click opens the laboratory view (LabView).
 static func opens(kind: String) -> bool:
-	return BuildingDB.INFO[kind].has("bench") or BuildingDB.INFO[kind].has("own") or BuildingDB.INFO[kind].has("robot") or kind == "plc_cpu" or LAB.has(kind) or SETS.has(BuildingDB.INFO[kind].get("gadget", ""))
+	return BuildingDB.INFO[kind].has("bench") or BuildingDB.INFO[kind].has("own") or BuildingDB.INFO[kind].has("robot") or PROGRAMS.has(kind) or SCREENS.has(kind) or BuildingDB.INFO[kind].has("unit") or LAB.has(kind) or SETS.has(BuildingDB.INFO[kind].get("gadget", ""))
 
 
 ## What the hint says about a click with nothing special in the hand.
 static func does(b: Dictionary) -> String:
-	if b["kind"] == "plc_cpu" or BuildingDB.INFO[b["kind"]].has("robot"):
+	if PROGRAMS.has(b["kind"]) or BuildingDB.INFO[b["kind"]].has("robot"):
 		return "Look into its program"
-	if b["kind"] == "hmi_panel":
+	if BuildingDB.INFO[b["kind"]].has("unit"):
+		return "Look what it does"
+	if SCREENS.has(b["kind"]):
 		return "Stand at the screen"
 	if BuildingDB.INFO[b["kind"]].has("gadget"):
 		return "Press its keys" if b["kind"] == "operator_panel" else "Set it"
@@ -43,10 +47,12 @@ static func diagnose(plant: PlantSim, cell: Vector2i, b: Dictionary) -> String:
 		return _house(b, run as ElHouse)
 	if p == null:
 		return "NOT CONNECTED: tie a cable to it"
-	if run is RobotUnit or run is MotionUnit:
+	if run is RobotUnit or run is MotionUnit or run is NetUnit or run is StationUnit or run is PanelUnit:
 		return run.state()
 	if kind == "plc_supply":
 		return "GIVES 10 V to its row" if float(b.get("heat", 0.0)) > 1.0 else "NO CURRENT: it wants 230 V at L and N"
+	if kind == "agv_charger":
+		return "NO CURRENT: it wants 400 V at L and N" if float(b.get("heat", 0.0)) < 1.0 else "CHARGES a vehicle" if b.get("gives", false) else "READY: a vehicle charges at the stop beside it"
 	if kind == "design_desk":
 		return "READY" if float(b.get("heat", 0.0)) > 1.0 else "NO CURRENT: it wants 230 V. One can draw on it all the same"
 	if kind == "motor_drive":
@@ -240,6 +246,8 @@ const POSTS: Dictionary = {"electronics_workbench": [Vector3(0.30, 0.885, -0.12)
 	"hmi_panel": [Vector3(-0.10, 1.48, 0.0), Vector3(0.0, 0.0, 0.15)], "zone_marker": [Vector3(-0.07, 0.95, 0.0), Vector3(0.0, 0.0, 0.06)],
 	"linear_axis": [Vector3(-0.20, 1.02, -0.38), Vector3(0.15, 0.0, 0.0)], "stepper_axis": [Vector3(-0.20, 1.02, -0.38), Vector3(0.15, 0.0, 0.0)], "indexing_table": [Vector3(1.32, 1.02, -0.30), Vector3(0.0, 0.0, 0.12)],
 	"cartesian_robot": ROBOT, "scara_robot": ROBOT, "palletizer_robot": ROBOT, "sixaxis_robot": ROBOT, "gantry_robot": ROBOT, "inspection_robot": ROBOT,
+	"bus_node": [Vector3(0.02, 1.28, 0.0), Vector3(0.0, 0.0, 0.22)], "agv_control": [Vector3(0.02, 1.26, 0.06), Vector3(0.0, 0.0, 0.135)], "freight_port": [Vector3(0.02, 1.28, 0.06), Vector3(0.0, 0.0, 0.07)],
+	"agv_charger": [Vector3(-0.10, 1.13, 0.0), Vector3(0.0, 0.0, 0.07)], "stacker_crane": [Vector3(-0.24, 1.24, 0.34), Vector3(0.12, 0.0, 0.0)], "control_station": [Vector3(-0.18, 1.49, 0.06), Vector3(0.0, 0.0, 0.18)], "wall_display": [Vector3(-0.10, 2.36, 0.10), Vector3(0.0, 0.0, 0.18)],
 	"signal_tower": [Vector3(0.05, 1.11, 0.0), Vector3(0.0, 0.0, 0.05)], "signal_terminal": [Vector3(0.0, 0.91, 0.0), Vector3(0.0, 0.0, 0.22)]}
 
 

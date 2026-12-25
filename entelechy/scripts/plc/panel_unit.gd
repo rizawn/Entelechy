@@ -13,6 +13,7 @@ var talk: PlcTalk = PlcTalk.new()
 var trend: Dictionary = {} # name -> last values, one a second
 
 var _n: int = 0
+var _last: Dictionary = {} # name -> step it was written down in
 
 
 func _init(p: PlantSim, at: Vector2i) -> void:
@@ -26,7 +27,39 @@ func setup() -> void:
 
 
 func on() -> bool:
-	return ElGadgets.supplied(plant.current.by_cell.get(cell))
+	return float(b.get("heat", 0.0)) > 10.0 if EraThree.el_of(b["kind"])["type"] == "housing" else ElGadgets.supplied(plant.current.by_cell.get(cell))
+
+
+func fed() -> bool:
+	return on()
+
+
+## The pages its program wrote: [[title, entries], ...], one without a title when there are none.
+static func pages(p: PlcText) -> Array:
+	var out: Array = [["", []]]
+	for w: Array in p.screen:
+		if w[0] == "page":
+			out.append([w[2], []])
+		else:
+			out[-1][1].append(w)
+	return out.filter(func(x: Array) -> bool: return not x[1].is_empty())
+
+
+## Names behind an entry whose values it needs.
+static func names(p: PlcText, w: Array) -> Array:
+	match String(w[0]):
+		"plot":
+			return range(1, int(p.tags[w[1]]["n"]) + 1).map(func(k: int) -> String: return "%s.%d" % [w[1], k])
+		"trend":
+			return [w[1], w[3]["with"]] if w[3].has("with") else [w[1]]
+		"alarm":
+			return [w[1], w[1] + ".new"]
+	return [w[1]]
+
+
+## A value with its unit, as a screen writes it.
+static func show(_p: PlcText, w: Array, v: Variant) -> String:
+	return "?" if v == null else "%d%s" % [v, " " + w[3]["unit"] if w.size() > 3 and w[3].has("unit") else ""]
 
 
 ## The controller it shows, or null.
@@ -54,18 +87,22 @@ func step(_dt: float) -> void:
 		return
 	var a: int = u.b.get("node", 0)
 	if not near(u):
-		talk.asks = {a: {}}
-		for w: Array in u.core.prog.screen.slice(0, PlcTalk.MOST / 2):
-			talk.asks[a][w[1]] = true
-			if w[0] == "alarm":
-				talk.asks[a][w[1] + ".new"] = true
+		var all: Array = []
+		for w: Array in u.core.prog.screen:
+			if w[0] != "page":
+				all.append_array(names(u.core.prog, w))
+		talk.asks = {a: {}} # what does not fit into one question comes with the next ones
+		for i in mini(all.size(), PlcTalk.MOST):
+			talk.asks[a][all[(i + _n / PlcTalk.EVERY * PlcTalk.MOST) % all.size()]] = true
 	if _n % 10 == 0:
 		for w: Array in u.core.prog.screen:
-			if w[0] == "show" and value(u, w[1]) != null:
-				var t: Array = trend.get_or_add(w[1], [])
-				t.append(value(u, w[1]))
-				if t.size() > 120:
-					t.pop_front()
+			for name: String in names(u.core.prog, w) if w[0] in ["show", "bar", "trend"] else []:
+				if value(u, name) != null and _last.get(name, -1) != _n:
+					_last[name] = _n
+					var t: Array = trend.get_or_add(name, [])
+					t.append(value(u, name))
+					if t.size() > 120:
+						t.pop_front()
 
 
 ## What stands behind a name now, null when nobody knows.
@@ -115,7 +152,7 @@ func keep() -> void:
 
 func state() -> String:
 	if not on():
-		return "NO SUPPLY: put it into the row of a controller or lead 10 V to it"
+		return "NO SUPPLY: put it into the row of a controller or lead 10 V to it" if b["kind"] == "hmi_panel" else "NO CURRENT: it wants 230 V"
 	var u: PlcUnit = unit()
 	if u == null:
 		return "NOBODY TO SHOW: it stands in no row and no controller hangs on its data cable"

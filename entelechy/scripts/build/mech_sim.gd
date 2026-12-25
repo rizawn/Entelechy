@@ -53,7 +53,7 @@ func setup(game_session: GameSession, builder: BuildManager) -> void:
 	build = builder
 	logistics = Logistics.new(session)
 	plant = PlantSim.new(self)
-	build.under_car = plant.trains.stands_on
+	build.under_car = func(c: Vector2i) -> bool: return plant.trains.stands_on(c) or not FleetUnit.at(session, c).is_empty()
 	logistics.arms = Arms.new(logistics, plant)
 	build.buildings_changed.connect(mark_dirty)
 	mark_dirty()

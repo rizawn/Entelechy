@@ -349,6 +349,11 @@ func _show(c: Vector2i, b: Dictionary, node: Node3D, delta: float) -> void:
 				(parts["Key%d" % i] as Node3D).position = Vector3(-0.012, -0.005, 0.0) * float(int(b.get("keys", 0)) >> i & 1)
 		if parts.has("Vane"): # shows where the next piece goes
 			(parts["Vane"] as Node3D).rotation.y = lerp_angle((parts["Vane"] as Node3D).rotation.y, [0.0, 1.1, 0.0, -1.1][int(b.get("route", 0))], minf(delta * 10.0, 1.0))
+	if parts.has("Mast"):
+		_crane(world.sim.plant.boards.runs.get(c) as WarehouseUnit, b, parts, delta)
+	elif parts.has("Bin0"):
+		for k in WarehouseUnit.SHELVES:
+			(parts["Bin%d" % k] as Node3D).visible = int(WarehouseUnit.bins(b)[k][1]) > 0
 	if parts.has("Tool"):
 		ArmView.arm(node, parts, world.sim.plant.boards.runs.get(c) as RobotUnit, delta)
 	elif parts.has("Car"):
@@ -363,6 +368,23 @@ func _show(c: Vector2i, b: Dictionary, node: Node3D, delta: float) -> void:
 		BuildManager.models.configure(node, b)
 	if _boards.get(c) is BoardDisplay:
 		(_boards[c] as BoardDisplay).update(b)
+
+
+## The mast goes along the rail, the carriage up and down, the fork to the side its place is on.
+func _crane(run: WarehouseUnit, b: Dictionary, parts: Dictionary, delta: float) -> void:
+	var s: Dictionary = run.core.s if run != null else b.get("crane", {"x": 0.0, "up": 0.0, "phase": 0, "n": 0})
+	var t: float = minf(delta * 9.0, 1.0)
+	var at: Vector3 = Vector3(lerpf((parts["Mast"] as Node3D).position.x, float(s["x"]), t), lerpf((parts["Lift"] as Node3D).position.y, float(s["up"]) * 0.7, t), 0.0)
+	(parts["Mast"] as Node3D).position.x = at.x
+	(parts["Lift"] as Node3D).position = at
+	var out: float = 0.0
+	if int(s["phase"]) in [CraneCore.TAKES, CraneCore.PUTS, CraneCore.RETURNS]:
+		var place: int = s.get("b" if s["phase"] == CraneCore.PUTS else "a", 1)
+		out = -0.8 if (place - 1) % 6 < WarehouseUnit.SHELVES else 0.8
+	at.z = move_toward((parts["Fork"] as Node3D).position.z, out, delta * 1.6)
+	(parts["Fork"] as Node3D).position = at
+	(parts["Load"] as Node3D).position = at
+	(parts["Load"] as Node3D).visible = int(s["n"]) > 0
 
 
 ## Turns a machine that has no shaft of its own in the network.

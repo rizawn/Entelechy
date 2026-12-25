@@ -95,6 +95,11 @@ func reach(from: Vector2i) -> Dictionary:
 	return best
 
 
+## Whether somebody with this address answers from here.
+func finds(c: Vector2i, a: int) -> bool:
+	return _next_to.has(c) and reach(c).keys().any(func(n: Vector2i) -> bool: return boards.runs.has(n) and int(boards.plant.session.buildings[n].get("node", 0)) == a)
+
+
 ## Everyone who hangs on the same cables: how many.
 func others(c: Vector2i) -> int:
 	return reach(c).keys().filter(func(n: Vector2i) -> bool: return not _hubs.has(n)).size() if _next_to.has(c) else 0

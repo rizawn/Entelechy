@@ -83,6 +83,14 @@ static func _read_plant(e: Dictionary, b: Dictionary) -> String:
 			b[prop[0]] = GameSession._int_in(e[prop[0]], prop[1], prop[2])
 			if b[prop[0]] == null:
 				return "%s out of range" % prop[0]
+	if e.has("bins"):
+		var bad: String = WarehouseUnit.read({"bins": e["bins"]}, b)
+		if bad != "":
+			return bad
+	if e.has("stop"):
+		b["stop"] = GameSession._int_in(e["stop"], 1, 999)
+		if b["stop"] == null or b["kind"] != "agv_stop":
+			return "invalid number of a stop"
 	for box: String in ["coals", "tray"]:
 		if e.has(box):
 			if Inventory.validate(e[box]) != "" or (box == "coals" and not BuildingDB.FUELS.has_all((e[box] as Dictionary).keys())):
@@ -128,7 +136,7 @@ static func _read_plant(e: Dictionary, b: Dictionary) -> String:
 ## Everything of a building that is not its place, as plain JSON values.
 static func write(b: Dictionary, row: Dictionary) -> void:
 	for prop: String in ["on", "gear", "items", "limit", "turn", "filter", "water", "steam", "heat", "fuel", "burnt", "volts", "charge", "hot", "wait", "push", "sum", "in", "set", "cycle", "ooze",
-			"fit", "tripped", "drop", "reach", "phase", "grip", "coals", "tray", "held", "gears", "vein", "job", "sheet", "scrap"]:
+			"fit", "tripped", "drop", "reach", "phase", "grip", "coals", "tray", "held", "gears", "vein", "job", "sheet", "scrap", "bins", "stop"]:
 		if b.has(prop):
 			row[prop] = b[prop].duplicate(true) if b[prop] is Dictionary or b[prop] is Array else b[prop]
 	if row.get("held") is bool:

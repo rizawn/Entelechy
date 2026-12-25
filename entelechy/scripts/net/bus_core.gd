@@ -1,17 +1,26 @@
 class_name BusCore
 extends RefCounted
 ## A fieldbus node: four readings and four outputs at an address, without a program of its own. The same in the works
-## and on the bench. Whoever asks reads N_IN1 (0 to 1000), IN1 (above half) and OK1 (a wire is there); whoever
+## and on the bench. Whoever asks reads N_IN1 (0 to 1000), IN1 (above 6 V) and OK1 (a wire is there); whoever
 ## tells OUT1 switches it. Nobody told it anything for N_WAIT tenths: every output goes off and SAFE is on.
 
 const WAYS: int = 4
 
 var ins: Array = [0, 0, 0, 0]
-var ok: Array = [0, 0, 0, 0]
+var ok: Array = [0, 0, 0, 0] # a reading is there: a cut wire has none
+var high: Array = [0, 0, 0, 0]
 var outs: Array = [0, 0, 0, 0]
 var wait: int = 20
 var quiet: int = 0
 var id: int = 0 # a number of its own, no two devices have the same
+
+
+## What stands at an input, in volts.
+func feel(k: int, v: float) -> void:
+	ok[k] = int(v >= 0.5)
+	high[k] = int(v > 6.0)
+	if v >= 0.5: # else the last good reading stays
+		ins[k] = clampi(roundi((v - 1.0) * 125.0), 0, 1000)
 
 
 func step() -> void:
@@ -26,7 +35,7 @@ static func _way(name: String, of: String) -> int:
 
 
 func tag(name: String) -> Variant:
-	for x: Array in [["N_IN", ins], ["IN", ins.map(func(v: int) -> int: return int(v > 500))], ["OK", ok], ["OUT", outs]]:
+	for x: Array in [["N_IN", ins], ["IN", high], ["OK", ok], ["OUT", outs]]:
 		if _way(name, x[0]) >= 0:
 			return x[1][_way(name, x[0])]
 	return {"SAFE": int(quiet >= wait), "N_WAIT": wait, "N_QUIET": quiet, "N_ID": id}.get(name)

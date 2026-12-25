@@ -7,6 +7,9 @@ extends RefCounted
 const ALL_SOLVES: int = 4000 # solutions of all boards together in a tenth of a second
 const LEAST_SOLVES: int = 40
 
+## Machines that only live on the data cable.
+static var UNITS: Dictionary = {"bus_node": BusUnit, "stacker_crane": WarehouseUnit, "agv_control": FleetUnit, "freight_port": PortUnit, "plc_port": NetPort, "control_station": StationUnit}
+
 var plant: PlantSim = null
 var data: DataNet = null
 var gadgets: ElGadgets = null
@@ -54,7 +57,9 @@ func refresh(cells: Array) -> void:
 			runs[c] = ElStation.new(plant, c) if is_new else old[c]
 		elif kind == "plc_cpu":
 			runs[c] = PlcUnit.new(plant, c) if is_new else old[c]
-		elif kind == "hmi_panel":
+		elif UNITS.has(kind):
+			runs[c] = UNITS[kind].new(plant, c) if is_new else old[c]
+		elif kind in ["hmi_panel", "wall_display"]:
 			runs[c] = PanelUnit.new(plant, c) if is_new else old[c]
 		elif info.has("robot"):
 			runs[c] = RobotUnit.new(plant, c) if is_new else old[c]
@@ -62,6 +67,10 @@ func refresh(cells: Array) -> void:
 			runs[c] = MotionUnit.new(plant, c) if is_new else old[c]
 		if runs.has(c) and not is_new:
 			runs[c].setup()
+	plant.trains.ports.clear()
+	for c: Vector2i in runs:
+		if runs[c] is PortUnit and runs[c].station != null:
+			plant.trains.ports[runs[c].station] = runs[c]
 	_roofs.clear()
 	for k: Vector3i in s.structures:
 		if k.z % BuildParts.SLOT_COUNT == BuildParts.SLOTS["roof"] and s.structures[k]["kind"] != "glass_roof":

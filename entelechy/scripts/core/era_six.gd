@@ -77,15 +77,6 @@ const LIGHTS: Dictionary = {
 	"zone_marker": {},
 }
 
-## Everything with parts that move or light up: LIGHTS, and the lamp nearly every electronic machine has.
-static func glowing() -> Dictionary:
-	var out: Dictionary = {}
-	for k: String in MACHINES:
-		if LIGHTS.has(k) or MACHINES[k]["group"] == "Electronics" and not MACHINES[k].has("reads"):
-			out[k] = (LIGHTS.get(k, {}) as Dictionary).merged({} if k == "hmi_panel" else {"Glow": Vector3.ZERO})
-	return out
-
-
 ## The phase that brings the plans of a part of the PlanBook, and the first phase of this era.
 const FIRST: int = 44
 const STAGE_OF: Dictionary = {11: 45, 12: 48}
@@ -164,11 +155,6 @@ static func merged(older: Dictionary, more: Dictionary) -> Dictionary:
 		if out[kind].has("gadget") or out[kind]["group"] == "Electronics":
 			out[kind]["span"] = 24
 	return out
-
-
-static func el_of(kind: String) -> Dictionary:
-	var e: Dictionary = MACHINES.get(kind, {})
-	return EraFour.SENSOR if e.has("reads") else e.get("el", {})
 
 
 static func owns(id: String) -> bool:

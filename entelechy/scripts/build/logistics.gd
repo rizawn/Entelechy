@@ -359,7 +359,8 @@ static func contents(s: GameSession, cell: Vector2i) -> Dictionary:
 	for id: String in b.get("seats", []):
 		if id != "":
 			out[id] = int(out.get(id, 0)) + 1
-	if b.get("memory", false):
+	WarehouseUnit.contents(b, out)
+	if b.get("memory", false) and b["kind"] == "plc_cpu":
 		out["plc_memory"] = 1
 	if b.has("held"):
 		out[b["held"]] = int(out.get(b["held"], 0)) + int(b.get("grip", 1))
@@ -401,6 +402,13 @@ static func stoke(b: Dictionary, id: String, amount: int) -> int:
 
 func diagnose(cell: Vector2i) -> String:
 	var b: Dictionary = session.buildings[cell]
+	match String(b["kind"]):
+		"storage_rack":
+			return "HOLDS " + ", ".join(WarehouseUnit.bins(b).map(func(x: Array) -> String: return "%d %s" % [x[1], ItemDB.item_name(x[0]).to_lower()] if int(x[1]) > 0 else "nothing"))
+		"agv_stop":
+			return "STOP %d%s" % [int(b.get("stop", 0)), "" if FleetUnit.at(session, cell).is_empty() else ": vehicle %d is here" % FleetUnit.at(session, cell)["n"]]
+		"agv_lane", "crane_rail":
+			return "LANE" if b["kind"] == "agv_lane" else "RAIL"
 	if BuildingDB.is_crate(b["kind"]):
 		var size: int = int(b.get("limit", BuildingDB.CRATES[b["kind"]]))
 		return "FULL: %d of %d" % [crate_total(b), size] if crate_total(b) >= size else "READY: %d of %d" % [crate_total(b), size]

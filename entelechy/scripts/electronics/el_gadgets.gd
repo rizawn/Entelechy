@@ -357,7 +357,7 @@ static func text(plant_: PlantSim, c: Vector2i, b: Dictionary) -> String:
 		"zone":
 			var who: Variant = plant_.boards.reserved.get("zone %d" % int(b.get("zone", 1)))
 			return supply + "ZONE %d: %s" % [int(b.get("zone", 1)), "free" if who == null else "a robot is in it"]
-		"plc", "screen":
+		"plc", "screen", "net":
 			var run: Object = plant_.boards.runs.get(c)
 			if run != null:
 				return run.state()

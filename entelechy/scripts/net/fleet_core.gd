@@ -8,7 +8,8 @@ extends RefCounted
 ## (0 any), N_MANY1 how many, and a new N_CMD1 begins it. N_DONE1 is the number of the last that is over.
 ## It tells N_AT1, N_NEXT1, N_BATT1 (0 to 1000), N_LOAD1, N_ITEM1, N_FAULT1, BUSY1. Standing at a charger it charges.
 ##
-## The host knows the works: way(a, b) -> cells from stop to stop with no other stop between, [] for none;
+## The host knows the works: way(vehicle, stop) -> cells from where it stands to a stop with no other stop
+## between, [] for none; open(cell) -> whether there still is a lane;
 ## take(stop, code) -> an id or "", give(stop, id) -> whether there was room, charge(stop, kj) -> kj it gave.
 
 const HOLDS: int = 40
@@ -110,12 +111,16 @@ func _one(v: Dictionary) -> void:
 			if v["go"] == v["stop"]:
 				v["phase"] = 2
 				return
-			v["path"] = host.way(v["stop"], v["go"]) if v["stop"] != 0 else []
+			v["path"] = host.way(v, v["go"])
 			if v["path"].is_empty():
 				_ends(v, 1)
 			else:
 				v["phase"] = 1
 		1:
+			if float(v["x"]) == 0.0 and not host.open(v["path"][0]):
+				v["path"] = []
+				_ends(v, 1)
+				return
 			if float(v["x"]) == 0.0 and _taken(v["path"][0], v):
 				v["wait"] = int(v["wait"]) + 1
 				if v["wait"] > 100:

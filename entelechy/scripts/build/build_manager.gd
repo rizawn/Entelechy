@@ -71,7 +71,7 @@ func stands_at(cell: Vector2i, feet: float) -> bool:
 	for level_ in BuildParts.LEVELS:
 		var c: Vector2i = BuildingDB.on_storey(cell, level_)
 		c = session.covers.get(c, c)
-		if session.buildings.has(c) and session.buildings[c]["kind"] != "tree_tap" and not Rails.is_track(session.buildings[c]["kind"]):
+		if session.buildings.has(c) and session.buildings[c]["kind"] != "tree_tap" and not Rails.is_track(session.buildings[c]["kind"]) and not FleetUnit.LANES.has(session.buildings[c]["kind"]) and session.buildings[c]["kind"] != "crane_rail":
 			var y: float = base_y(c)
 			if feet < y + BOX_HEIGHT and feet + BuildParts.BODY > y:
 				return true
@@ -219,8 +219,8 @@ func remove(cell: Vector2i) -> Dictionary:
 	if not session.buildings.has(cell):
 		return {"ok": false, "reason": "Nothing to remove here"}
 	var kind: String = session.buildings[cell]["kind"]
-	if Rails.is_track(kind) and under_car.is_valid() and under_car.call(cell):
-		return {"ok": false, "reason": "A car stands on it"}
+	if (Rails.is_track(kind) or FleetUnit.LANES.has(kind)) and under_car.is_valid() and under_car.call(cell):
+		return {"ok": false, "reason": "A car or vehicle stands on it"}
 	if not session.is_creative():
 		# Refund everything or nothing: a full stack must not silently swallow the refund.
 		var refund: Dictionary = Logistics.contents(session, cell)

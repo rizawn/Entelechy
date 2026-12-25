@@ -14,6 +14,9 @@
 - **Not tested:** everything since 0.7.0 is built and checked piece by piece without a window. Nobody has played it, and the long tests were not run.
 - **Known limitation:** an arm takes as many pieces as it can lift, up to the number its program names. It feels walls and machines in the way of its tool, not in the way of its elbow.
 - **Known limitation:** a program of a controller is checked against its tests on a bench. A machine that behaves otherwise than the test says is not found by it.
+- **Known limitation:** a vehicle goes to the next stop on its way and no farther. A program that knows the way leads it on from stop to stop.
+- **Known limitation:** a vehicle that is taken off its lane loses what was in its battery. A shelf holds one kind of thing.
+- **Known limitation:** curves, bars and columns are drawn when one stands at a screen. On the glass in the world they are letters.
 - **Not supported:** an operating system, files, colour or sound of a computer, radio, variable capacitors, a network outside of the game.
 - **Basic:** the bench has no undo. Taking a part off gives it back.
 - **Known limitation:** loops of shafts are refused.
