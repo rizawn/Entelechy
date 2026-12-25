@@ -26,7 +26,7 @@ Jaws for four pieces at a time. Wants the torque of an engine.
 | Output ports | goods at the front |
 | Energy | shaft: every recipe below says its torque; friction 2.5 N·m on top |
 | Buffer | 20 pieces of each material from belts and arms |
-| Replaced in place by | none |
+| Replaced in place by | [Electric crusher](../manufacturing/electric_crusher.md) |
 | Automation | belts dock to it by themselves, arms reach it |
 
 ### Recipes
@@ -49,10 +49,10 @@ Jaws for four pieces at a time. Wants the torque of an engine.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric crusher](../manufacturing/electric_crusher.md)
 
 ## Related
 
-[Machine frame](../materials/frame.md), [Cast iron](../materials/cast_iron.md), [Iron gear](../materials/iron_gear.md), [Bearing](../materials/bearing.md), [Anchor bolt](../materials/anchor_bolt.md)
+[Machine frame](../materials/frame.md), [Cast iron](../materials/cast_iron.md), [Iron gear](../materials/iron_gear.md), [Bearing](../materials/bearing.md), [Anchor bolt](../materials/anchor_bolt.md), [Electric crusher](../manufacturing/electric_crusher.md)
 
 [All manufacturing](README.md)

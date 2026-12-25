@@ -1,6 +1,6 @@
 # Steam turbine
 
-4500 W at 300 rpm from 14 kW of steam. Fast and thrifty, and weak when it stands still.
+4500 W at 300 rpm from 14 kW of steam. Fast and thrifty, and weak when it stands still. [T] sets its governor.
 
 | | |
 |---|---|

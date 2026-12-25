@@ -57,7 +57,7 @@ func stock(cell: Vector2i, id: String, n: int) -> int:
 
 
 func is_big(kind: String) -> bool:
-	return EraTwo.MACHINES.has(kind) and BuildingDB.is_station(kind)
+	return (EraTwo.MACHINES.has(kind) or EraThree.owns(kind)) and BuildingDB.is_station(kind)
 
 
 ## Owned Era II machines are as good as a station of the hand line.
@@ -129,7 +129,7 @@ func process(way: String, runs: int) -> void:
 			await go(w.build.model_position(cell))
 			hand("")
 	if Processing.can_work(e):
-		print("ERA2 stuck on %s: %s, boiler %s" % [way, say(cell), say(boil)])
+		print("ERA2 stuck on %s: %s, boiler %s %s" % [way, say(cell), say(boil), _line_state()])
 	if (e["out"] as Dictionary).is_empty():
 		print("ERA2 nothing made of %s: %s, in %s, water %.1f, bag %s" % [way, say(cell), e["in"], float(s.buildings[cell].get("water", 0.0)), s.inventory.to_dict()])
 	for _i in 3: # a click on an empty tray would feed the next run
@@ -236,3 +236,7 @@ func stage_done(n: int) -> void:
 
 func say(cell: Vector2i) -> String:
 	return super(cell) if s.buildings.has(cell) else "nothing there"
+
+
+func _line_state() -> String:
+	return ""

@@ -10,10 +10,10 @@ extends RefCounted
 const TICKS: int = 6
 const FULL: int = 1000
 const GAP: int = 250
-const CAPACITY: Dictionary = {"hopper": 1, "chute": 4, "conveyor": 4, "conveyor_corner": 4, "inclined_conveyor": 10, "splitter": 1, "merger": 1, "sorter": 1, "fast_conveyor": 4, "fast_corner": 4}
+const CAPACITY: Dictionary = {"hopper": 1, "chute": 4, "conveyor": 4, "conveyor_corner": 4, "inclined_conveyor": 10, "splitter": 1, "merger": 1, "sorter": 1, "fast_conveyor": 4, "fast_corner": 4, "electric_conveyor": 4}
 
 ## Position units per turn and tenth of a second * 60 where it is not 100.
-const SPEEDS: Dictionary = {"inclined_conveyor": 33.0, "fast_conveyor": 200.0, "fast_corner": 200.0}
+const SPEEDS: Dictionary = {"inclined_conveyor": 33.0, "fast_conveyor": 200.0, "electric_conveyor": 200.0, "fast_corner": 200.0}
 
 var session: GameSession = null
 var arms: Arms = null
@@ -294,7 +294,9 @@ static func contents(s: GameSession, cell: Vector2i) -> Dictionary:
 	if b.get("fit", false):
 		out[BuildingDB.INFO[b["kind"]]["fit"]] = 1
 	for l: Dictionary in b.get("links", []):
-		out[l["item"]] = int(out.get(l["item"], 0)) + int(l["n"])
+		if not l.get("burnt", false):
+			out[l["item"]] = int(out.get(l["item"], 0)) + int(l["n"])
+	Board.contents(b, out)
 	return out
 
 

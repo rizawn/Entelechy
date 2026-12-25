@@ -12,7 +12,7 @@ func _initialize() -> void:
 		"Written by `entelechy/tests/catalog.gd` from the game's registries. Do not edit by hand.", "",
 		"%d items in all: %d materials, parts and tools, %d machines, %d construction pieces. %d recipes: %d by hand or at the workbench, %d in machines." % [
 			ids.size(), ItemDB.ITEMS.size(), BuildingDB.INFO.size(), BuildingDB.STRUCTURES.size(), RecipeDB.RECIPES.size(), by_hand, RecipeDB.RECIPES.size() - by_hand],
-		"", "Stage: when it opens in a survival world. Stages 1 to 7 are Era I, 8 to 13 are the phases A to F of Era 1.5, 14 to 21 are Era II."]
+		"", "Stage: when it opens in a survival world. Stages 1 to 7 are Era I, 8 to 13 are the phases A to F of Era 1.5, 14 to 21 are Era II, 22 to 28 are the phases A to G of Era III."]
 	for g: String in ItemDB.GROUPS:
 		if g in ["machine", "structure"]:
 			continue

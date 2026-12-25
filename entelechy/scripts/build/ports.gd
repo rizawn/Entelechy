@@ -113,13 +113,20 @@ static func link_length(a: Vector2i, b: Vector2i) -> int:
 
 
 ## [owner, index] of the hose or cable of this kind that already joins two machines, [] for none.
-static func link_between(buildings: Dictionary, a: Vector2i, b: Vector2i, item: String) -> Array:
+## With posts (way_a, way_b) only one that ends on them.
+static func link_between(buildings: Dictionary, a: Vector2i, b: Vector2i, item: String, way_a: int = -1, way_b: int = -1) -> Array:
 	for pair: Array in [[a, b], [b, a]]:
 		var links: Array = buildings[pair[0]].get("links", [])
 		for i in links.size():
-			if links[i]["to"] == pair[1] and links[i]["item"] == item:
+			var ways: Array = [way_a, way_b] if pair[0] == a else [way_b, way_a]
+			if links[i]["to"] == pair[1] and links[i]["item"] == item and (way_a < 0 or [links[i].get("a", 0), links[i].get("b", 0)] == ways):
 				return [pair[0], i]
 	return []
+
+
+## Cables and hoses that may start at one machine.
+static func links_max(kind: String) -> int:
+	return int(EraThree.el_of(kind).get("links", 8))
 
 
 ## Why a hose or cable cannot join two machines, "" when it can.
@@ -128,11 +135,19 @@ static func link_problem(buildings: Dictionary, a: Vector2i, b: Vector2i, item: 
 	if a == b:
 		return "both ends are the same machine"
 	for c: Vector2i in [a, b]:
-		if not BuildingDB.INFO[buildings[c]["kind"]].has(medium) or BuildingDB.INFO[buildings[c]["kind"]].has("lift"):
+		if not BuildingDB.INFO[buildings[c]["kind"]].has(medium) or (medium == "water" and BuildingDB.INFO[buildings[c]["kind"]].has("lift")): # a pump sits in the line
 			return "the %s has no place for it" % BuildingDB.display_name(buildings[c]["kind"]).to_lower()
-		if (buildings[c].get("links", []) as Array).size() >= 8:
+		if (buildings[c].get("links", []) as Array).size() >= links_max(buildings[c]["kind"]):
 			return "too many ends on one machine"
-	var most: int = mini(BuildingDB.INFO[buildings[a]["kind"]].get("span", BuildingDB.LINK_MAX), BuildingDB.INFO[buildings[b]["kind"]].get("span", BuildingDB.LINK_MAX)) if item == "reinforced_cable" else BuildingDB.LINK_MAX
+	var most: int = BuildingDB.LINK_MAX
+	if EraThree.CABLES.has(item) and item != "insulated_cable":
+		most = mini(EraThree.CABLES[item]["span"], mini(BuildingDB.INFO[buildings[a]["kind"]].get("span", 8), BuildingDB.INFO[buildings[b]["kind"]].get("span", 8)))
+		var poles: bool = BuildingDB.like(buildings[a]["kind"]) == "power_pole" and BuildingDB.like(buildings[b]["kind"]) == "power_pole"
+		if item == "contact_wire":
+			return "contact wire hangs between railway masts and rail feeders" if not [a, b].all(func(c: Vector2i) -> bool: return buildings[c]["kind"] in ["catenary_mast", "rail_feeder"]) \
+				else "%d m apart, at most %d m" % [link_length(a, b), most] if link_length(a, b) > most else ""
+		if EraThree.CABLES[item].has("bare") and not poles and link_length(a, b) > 8:
+			return "bare line hangs between poles; its last 8 m may lead down to a machine"
 	if link_length(a, b) > most:
 		return "%d m apart, at most %d m" % [link_length(a, b), most]
 	return ""

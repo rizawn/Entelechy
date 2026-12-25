@@ -18,10 +18,10 @@ Drawn from rod. Strengthens belts.
 
 ## Main uses
 
-- Goes into: [Reinforced rubber](../materials/reinforced_rubber.md), [Industrial seal](../materials/industrial_seal.md), [Industrial clutch](../power/industrial_clutch.md), [Torque limiter](../power/torque_limiter.md), [Circuit breaker](../power/circuit_breaker.md), [Rebar ties](../materials/rebar_tie.md)
+- Goes into: [Reinforced rubber](../materials/reinforced_rubber.md), [Industrial seal](../materials/industrial_seal.md), [Industrial clutch](../power/industrial_clutch.md), [Torque limiter](../power/torque_limiter.md), [Circuit breaker](../power/circuit_breaker.md), [Rebar ties](../materials/rebar_tie.md), [Heating wire](../materials/heating_wire.md), [Spring](../materials/steel_spring.md), [Overhead line](../materials/overhead_line.md), [Armoured cable](../materials/armoured_cable.md), [Resistor 10 ohm](../electrical/resistor_small.md), [Resistor 100 ohm](../electrical/resistor_large.md)
 
 ## Related
 
-[Steel rod](../materials/steel_rod.md), [Reinforced rubber](../materials/reinforced_rubber.md), [Industrial seal](../materials/industrial_seal.md), [Industrial clutch](../power/industrial_clutch.md), [Torque limiter](../power/torque_limiter.md), [Circuit breaker](../power/circuit_breaker.md), [Rebar ties](../materials/rebar_tie.md)
+[Steel rod](../materials/steel_rod.md), [Reinforced rubber](../materials/reinforced_rubber.md), [Industrial seal](../materials/industrial_seal.md), [Industrial clutch](../power/industrial_clutch.md), [Torque limiter](../power/torque_limiter.md), [Circuit breaker](../power/circuit_breaker.md), [Rebar ties](../materials/rebar_tie.md), [Heating wire](../materials/heating_wire.md), [Spring](../materials/steel_spring.md), [Overhead line](../materials/overhead_line.md) and 3 more
 
 [All materials and parts](README.md)

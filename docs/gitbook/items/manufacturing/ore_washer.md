@@ -26,7 +26,7 @@ Water carries the stone away and leaves the heavy ore. Uses four litres a run.
 | Output ports | goods at the front |
 | Energy | shaft: every recipe below says its torque; friction 0.8 N·m on top |
 | Buffer | 20 pieces of each material from belts and arms; 60 litres of water |
-| Replaced in place by | none |
+| Replaced in place by | [Electric ore washer](../manufacturing/electric_ore_washer.md) |
 | Automation | belts dock to it by themselves, arms reach it |
 
 ### Recipes
@@ -48,10 +48,10 @@ Water carries the stone away and leaves the heavy ore. Uses four litres a run.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric ore washer](../manufacturing/electric_ore_washer.md)
 
 ## Related
 
-[Machine frame](../materials/frame.md), [Iron plate](../materials/iron_plate.md), [Iron gear](../materials/iron_gear.md), [Water pipe](../fluids/water_pipe.md)
+[Machine frame](../materials/frame.md), [Iron plate](../materials/iron_plate.md), [Iron gear](../materials/iron_gear.md), [Water pipe](../fluids/water_pipe.md), [Electric ore washer](../manufacturing/electric_ore_washer.md)
 
 [All manufacturing](README.md)

@@ -257,7 +257,8 @@ func test_one_hour_of_factory_work() -> void:
 
 # ---------------------------------------------------------------- the world kept for later checks
 
-const FIXTURE: String = "res://../docs/qa/fixture/qa_world.json"
+const FIXTURE: String = "res://../docs/qa/fixture/qa_world_050.json"
+const OLDER: String = "res://../docs/qa/fixture/qa_world.json" # as 0.4.0 wrote it, format 5
 
 
 ## Every machine and part there is, a crate with every item, and a factory at work. Built once and kept;
@@ -268,14 +269,15 @@ func _build_qa_world() -> void:
 	_factory()
 	var n: int = 0
 	for kind: String in BuildingDB.kinds():
-		if BuildingDB.digs(kind) or kind in ["waterwheel", "tree_tap", "water_intake"]:
+		if BuildingDB.digs(kind) or kind in ["waterwheel", "hydro_turbine", "tree_tap", "water_intake"]:
 			continue
 		var at: Vector2i = Vector2i(-40 + n % 14 * 6, 22 + n / 14 * 6)
 		n += 1
 		_clear_at(Vector3(at.x, 0, at.y))
 		for x in range(-2, 3):
 			for z in range(-2, 3):
-				bm.add_part("heavy_foundation", at + Vector2i(x, z), 0, 0, 8.0)
+				if BuildingDB.cells_of(at, {"kind": kind, "rot": 0}).has(at + Vector2i(x, z)) or maxi(absi(x), absi(z)) < 2: # a world holds only so many parts
+					bm.add_part("heavy_foundation", at + Vector2i(x, z), 0, 0, 8.0)
 		_put(kind, at.x, at.y)
 	n = 0
 	for kind: String in BuildingDB.STRUCTURES:
@@ -298,13 +300,16 @@ func _build_qa_world() -> void:
 			s.buildings[c]["items"][id] = 5
 	_world(s, false) # patches, trees and the lake as nature made them
 	for kind: String in BuildingDB.kinds():
-		if BuildingDB.digs(kind) or kind in ["waterwheel", "tree_tap", "water_intake"]:
-			var spot: Array = _spot(kind)
+		if BuildingDB.digs(kind) or kind in ["waterwheel", "hydro_turbine", "tree_tap", "water_intake"]:
+			var spot: Array = _spot("waterwheel" if kind == "hydro_turbine" else kind)
 			if check(not spot.is_empty(), "a place for %s" % kind):
+				if kind == "hydro_turbine":
+					bm.add_part("concrete_foundation", spot[0], 0, 0, cm.gen.cell_height(spot[0]))
 				_put(kind, spot[0].x, spot[0].y, spot[1])
 	_run(5.0)
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(FIXTURE).get_base_dir())
-	check(SaveManager.save_game(s, FIXTURE)["ok"], "kept")
+	var kept: Dictionary = SaveManager.save_game(s, FIXTURE)
+	check(kept["ok"], "kept: %s" % kept.get("error", ""))
 
 
 ## Felled for good, so that nothing grows through a machine when the world is opened.
@@ -339,3 +344,37 @@ func test_qa_world_opens_whole_and_works() -> void:
 			mill = maxf(mill, absf(sim.rpm_of(c)))
 	check(mill > 10.0, "its factory works: %.0f rpm" % mill)
 	check(before > 2000, "%d pieces" % before)
+
+
+## The same world as 0.4.0 left it: it opens, nothing in it is lost, its old dynamos and motors run on
+## the new circuits, and the first save over it keeps the old file beside it.
+func test_a_world_of_the_last_version_moves_on() -> void:
+	var file: String = "user://test_saves/old_world.json"
+	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path(file).get_base_dir())
+	for old: String in DirAccess.get_files_at("user://test_saves"):
+		if old.begins_with("old_world"):
+			DirAccess.remove_absolute(ProjectSettings.globalize_path("user://test_saves/" + old))
+	DirAccess.copy_absolute(ProjectSettings.globalize_path(OLDER), ProjectSettings.globalize_path(file))
+	var raw: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(file))
+	eq(int(raw["version"]), 5, "written by format 5")
+	var was: Dictionary = JSON.parse_string(raw["payload"]) if raw["payload"] is String else raw["payload"]
+	var r: Dictionary = SaveManager.load_game(file)
+	if not check(r["ok"], "opens: %s" % r.get("error", "")):
+		return
+	_world(r["session"], false)
+	eq([s.buildings.size(), s.structures.size()], [(was["buildings"] as Array).size(), (was["structures"] as Array).size()], "every machine and part")
+	var held: Dictionary = {}
+	for b: Dictionary in was["buildings"]:
+		if BuildingDB.is_crate(b["kind"]):
+			for id: String in b.get("items", {}):
+				held[id] = int(held.get(id, 0)) + int(b["items"][id])
+	var pieces: Dictionary = _pieces()
+	for id: String in held:
+		check(int(pieces.get(id, 0)) >= int(held[id]), "%s: %d of %d" % [id, int(pieces.get(id, 0)), int(held[id])])
+	_run(20.0)
+	check(sim.plant.current.status == 0, "its circuits are solved")
+	check(SaveManager.save_game(s, file)["ok"], "saved again")
+	eq(int(JSON.parse_string(FileAccess.get_file_as_string(file))["version"]), SaveManager.VERSION, "in the new format")
+	var copies: Array = Array(DirAccess.get_files_at("user://test_saves")).filter(func(f: String) -> bool: return f.begins_with("old_world") and f != "old_world.json" and int(JSON.parse_string(FileAccess.get_file_as_string("user://test_saves/" + f))["version"]) == 5)
+	check(not copies.is_empty(), "the file of the last version is kept: %s" % [copies])
+	check(SaveManager.load_game(file)["ok"], "and opens again")

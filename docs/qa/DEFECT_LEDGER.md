@@ -18,7 +18,13 @@ Defects of the game found while building and auditing 0.4.0, and the ones the au
 | D-013 | Blast furnace fed by arms or belts | P1 | closed |
 | D-014 | Goal of the steam drills: text | P3 | closed |
 | D-015 | Recipe book: opening a page | P2 | closed |
+| D-016 | Electrical machine just placed: inspector | P2 | closed |
+| D-017 | Overload relay: text | P3 | closed |
+| D-018 | Moving parts of newer machines | P3 | closed |
+| D-019 | Load shedder: hunting | P2 | closed |
+| D-020 | Electric train on natural ground | P1 | closed |
 | D-010 | Goal "products put into crates" | P3 | open, accepted |
+| D-021 | Direct3D 12 on Intel Iris Xe | P1 | closed: the game uses Vulkan |
 
 ## D-001 Drain valve hardly drains
 - **Reproduce:** full industrial tank, pipe, drain valve, open it.
@@ -99,5 +105,45 @@ Defects of the game found while building and auditing 0.4.0, and the ones the au
 - **Changed:** `entelechy/scripts/core/recipe_db.gd`, `quests.gd`: an index made once. Now 12 ms. The first opening of the page after the start still takes about 0.6 s.
 - **Retest:** `test_items`, `test_view`. **Regression:** every suite. Pass.
 
+## D-016 Looking at an electrical machine in the moment it is placed
+- **Reproduce:** place a pole or a contactor while the pointer rests on its cell; found by the survival play of 0.5.0, phases 3 and 4. For up to a tenth of a second the inspector asks for a zone that is not sorted yet.
+- **Expected:** a text. **Actual:** a script error in the log and an empty line; the game went on.
+- **Cause:** a part has no zone until the next step of the circuits.
+- **Changed:** `entelechy/scripts/build/circuit_net.gd`: a new part starts with an empty zone.
+- **Retest:** `test_era3_use :: test_a_machine_just_placed_can_be_looked_at`, new; it fails without the change. Pass.
+
+## D-017 An overload relay calls itself a fuse
+- **Reproduce:** jam a motor behind an overload relay, look at the relay. **Actual:** "FUSE OPEN". **Changed:** `entelechy/scripts/build/circuit_text.gd`: "RELAY OPEN".
+
+## D-018 Newer machines without their moving parts when the classes load in another order
+- **Reproduce:** start the game out of a script (`godot -s`) that names the building tables first, place an electric inserter: a script error at every frame, the arm stands still. A normal start of the game was not affected: there the tables are read in the right order.
+- **Cause:** the tables of moving parts, sounds and cable hooks copy the entries of the older machine while the classes load; the list of machines could still be empty then.
+- **Changed:** `entelechy/scripts/build/building_db.gd`: the list is made when it is first asked for.
+- **Retest:** `test_era3_use :: test_a_newer_machine_moves_like_its_older_kind`, new. The survival play from phase 5 on. Pass.
+
+## D-019 Load shedder switched on and off without end when a motor stood behind it
+- **Found by:** the survival play, phase F: 78 switchings within minutes, the assembler behind the shedder never ran.
+- **Reproduce:** three-phase alternator on an industrial engine, load shedder, electric assembler behind it. Every time the shedder takes the line back, the motor pulls it down to 316 V for about a second, and the shedder lets go at once.
+- **Cause:** it let go in the very step in which the line was below 82 %.
+- **Changed:** `entelechy/scripts/build/circuits.gd` (`hold`), `entelechy/scripts/core/era_three.gd`: the line has to stay low for 3 seconds. It takes the line back at 90 % instead of 95 %: a working engine set gives 91 to 96 %, so it often never came back.
+- **Retest:** `test_era3_control :: test_load_shedder_lets_a_motor_start`, new, and `test_transfer_switch_and_load_shedder`. Survival play phase F.
+
+## D-020 No train could get over a step of the ground
+- **Found by:** the survival play, phase G: the first railway laid on real ground. The locomotive rocked in a hollow at 14.4 m and never reached its wagon.
+- **Reproduce:** the ground has steps of 25 cm and a rail may be laid over one. A locomotive alone, notch 4, stood still at the first step. All tests before had been on level foundations.
+- **Cause:** 4 tonnes and a gear for 6 m/s. The pull at the current a substation gives was a third of what a step needs. In practice the trains never went faster than 2.3 m/s anyway.
+- **Changed:** `trains.gd`, `rails.gd`: gear for 3 m/s, 2 tonnes. A train that stands on a steeper place says "TOO STEEP: level the ground under the track". Notch 0 opens the motor circuit: before, a motor pushed on for a moment and the way to stop came out longer. `placement.gd`: masts, platforms and signals may stand one step higher or lower than the track, in whichever order they are built; before only the rail could.
+- **Found with it:** an automatic train rolled past the platform behind a step downwards, because the brake (0.9 N/kg) was weaker than the grade, went on to the buffer stop where no wire was left, and stood there for good. The brake has 1.8 N/kg now, and an automatic train turns back where the wire ends.
+- **Retest:** `test_rail :: test_a_loaded_train_climbs_a_step_of_the_ground`, new: a full wagon over one step, five in a row refused with the reason; `test_an_automatic_train_stops_beside_a_step_and_turns_where_the_wire_ends`, new. All of `test_rail`. Survival play phase G.
+
+## D-021 The picture dies on Intel Iris Xe with Direct3D 12
+- **Found by:** the move to another PC, 2026-12-25: i7-1165G7, Iris Xe, driver 32.0.101.5768 of July 2024. The first integrated graphics this game ever ran on.
+- **Reproduce:** `--path entelechy -- --smoke --shots=<folder>` on that PC. After one to three minutes every graphics call fails with 0x887a0005 (device removed). Three runs of three: twice the game went on without a picture, once the process crashed.
+- **Cause:** the graphics driver hangs in a compute job and Windows resets it: `LKD_0x141_Tdr:6_IMAGE_igdkmdn64.sys_GEN12LP_DX12COMPUTE_BBHANG`. Which job of the renderer sets it off was not traced.
+- **Proof that it is the driver path:** the same check with `--rendering-driver vulkan`: 76 of 76, no error. So were `play_check` (41) and `founder_check` (59).
+- **Changed:** `entelechy/project.godot`: `rendering_device/driver.windows` is `vulkan` for everybody. Decided by the Founder on 2026-12-25. The fault of the driver is still there: who starts the game with `--rendering-driver d3d12`, or has no Vulkan, can meet it.
+- **Retest:** on the same PC with the setting of the game and no flag, 2026-12-25: `smoke_run` 76 of 76 and `visual_check` 695 of 695, both on Vulkan, no error of the graphics. Before that the electrical works ran for ten minutes with 1000 machines.
+- **Not tried:** a newer Intel driver; Vulkan on the RTX 5060, where all earlier versions ran with Direct3D 12; a PC without Vulkan.
+
 ## Faults of test scripts, corrected
-Hammer put into a crate before use; a fuel that was also an ingredient burnt; the sand of the foundry made from its own waste without end; a click too many that fed the next run; dictionaries compared by their order; a hose expected to lift water to a pump. In each case the game was right and the script was changed, never a limit of the game.
+Hammer put into a crate before use; a fuel that was also an ingredient burnt; the sand of the foundry made from its own waste without end; a click too many that fed the next run; dictionaries compared by their order; a hose expected to lift water to a pump. In each case the game was right and the script was changed, never a limit of the game. The benchmark of the electrical works read its lamps right after sixty steps of the current without the shafts, when the alternators had run empty, and reported 0 W; in play they had 50 W the whole time (2026-12-25). Phase E of Era 1.5 gave a small motor one log to show that it is too weak for the saw. Since 0.5.0 a motor that already turns cuts that one log by its swing, and stalls at the second; the script now gives five (2026-12-25). Phase A of Era III asked for 200 pieces in a crate after a larger one was put over it; making the larger one had taken nine out of it. The script now compares before and after (2026-12-25).

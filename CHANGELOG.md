@@ -1,3 +1,18 @@
+# 0.5.0 | 2026-12-24
+- Era III, the Electrical Revolution: seven stages, 168 new definitions, 85 of them machines.
+- One circuit solver in the native core for everything with a wire: volts, ohms, amperes, frequency, power factor, losses. The 48 V parts of earlier versions run on it too.
+- Electrical workstation and control cabinet: components on a board, wired post by post with the hand.
+- Direct current, alternating current with one and three phases, transformers up to 3300 V, poles, towers, buried cable and busbars.
+- Fuses, breakers, overload relays, relays, contactors, and switches for level, pressure, heat, speed and pieces. No digital logic.
+- Machines with motors of their own, motor kits that convert older machines in place, electric furnaces, arms and conveyors, a third assembler.
+- Batteries, charger, rotary converter, transfer switch, load shedder. River turbine, turbo alternator.
+- Electric railway: rails, switches, contact wire, substation, locomotive, wagon, platforms, automatic runs. Signals show what the contacts you wire tell them; there is no built-in block system.
+- Meters for the panel and the hand. Setting "electrical help" with no effect on the balance of energy.
+- Several sources of current may share one group of cables.
+- Saves: format 6. Worlds of all earlier versions are converted and the original file is kept. 0.4.0 cannot open worlds saved by 0.5.0.
+- Windows: the game draws with Vulkan instead of Direct3D 12, whose driver on Intel Iris Xe could stop in the middle of play. Without Vulkan it falls back to Direct3D 12.
+- Put off: dams and pumped storage, steam locomotives, passenger cars.
+
 # 0.4.0 | 2026-12-24
 - Era II, the Industrial Revolution: eight stages, 208 new definitions (62 machines and network parts, 40 construction parts, 106 materials, parts and tools), 506 recipes in all.
 - Ground: a hoe levels it, a shovel digs, soil fills up. A spirit level sets the height.

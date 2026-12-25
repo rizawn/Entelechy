@@ -26,7 +26,7 @@ Rolls plate into tube and closes the seam.
 | Output ports | goods at the front |
 | Energy | shaft: every recipe below says its torque; friction 1.4 N·m on top |
 | Buffer | 20 pieces of each material from belts and arms |
-| Replaced in place by | none |
+| Replaced in place by | [Electric pipe former](../manufacturing/electric_pipe_former.md) |
 | Automation | belts dock to it by themselves, arms reach it |
 
 ### Recipes
@@ -48,10 +48,10 @@ Rolls plate into tube and closes the seam.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric pipe former](../manufacturing/electric_pipe_former.md)
 
 ## Related
 
-[Steel machine frame](../materials/steel_frame.md), [Machined gear](../materials/steel_gear.md), [Industrial bearing](../materials/industrial_bearing.md), [Cast iron](../materials/cast_iron.md)
+[Steel machine frame](../materials/steel_frame.md), [Machined gear](../materials/steel_gear.md), [Industrial bearing](../materials/industrial_bearing.md), [Cast iron](../materials/cast_iron.md), [Electric pipe former](../manufacturing/electric_pipe_former.md)
 
 [All manufacturing](README.md)

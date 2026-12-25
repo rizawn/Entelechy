@@ -18,10 +18,10 @@ Sheet and fibre around boilers and hot pipes.
 
 ## Main uses
 
-- Goes into: [Industrial furnace](../thermal/industrial_furnace.md), [Industrial boiler](../thermal/industrial_boiler.md), [Steam main](../thermal/steam_main.md), [Steam accumulator](../thermal/steam_accumulator.md)
+- Goes into: [Industrial furnace](../thermal/industrial_furnace.md), [Industrial boiler](../thermal/industrial_boiler.md), [Steam main](../thermal/steam_main.md), [Steam accumulator](../thermal/steam_accumulator.md), [Resistance furnace](../electrical/resistance_furnace.md)
 
 ## Related
 
-[Heat insulation](../materials/heat_insulation.md), [Iron plate](../materials/iron_plate.md), [Industrial furnace](../thermal/industrial_furnace.md), [Industrial boiler](../thermal/industrial_boiler.md), [Steam main](../thermal/steam_main.md), [Steam accumulator](../thermal/steam_accumulator.md)
+[Heat insulation](../materials/heat_insulation.md), [Iron plate](../materials/iron_plate.md), [Industrial furnace](../thermal/industrial_furnace.md), [Industrial boiler](../thermal/industrial_boiler.md), [Steam main](../thermal/steam_main.md), [Steam accumulator](../thermal/steam_accumulator.md), [Resistance furnace](../electrical/resistance_furnace.md)
 
 [All materials and parts](README.md)

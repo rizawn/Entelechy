@@ -20,10 +20,10 @@ Clean copper from the furnace.
 
 ## Main uses
 
-- Goes into: [Copper plate](../materials/copper_plate.md), [Bronze ingot](../materials/bronze_ingot.md)
+- Goes into: [Copper plate](../materials/copper_plate.md), [Bronze ingot](../materials/bronze_ingot.md), [Copper bar](../materials/copper_bar.md)
 
 ## Related
 
-[Copper ore](../resources/copper_ore.md), [Copper offcut](../materials/wire_offcut.md), [Copper concentrate](../materials/copper_concentrate.md), [Copper plate](../materials/copper_plate.md), [Bronze ingot](../materials/bronze_ingot.md)
+[Copper ore](../resources/copper_ore.md), [Copper offcut](../materials/wire_offcut.md), [Copper concentrate](../materials/copper_concentrate.md), [Copper plate](../materials/copper_plate.md), [Bronze ingot](../materials/bronze_ingot.md), [Copper bar](../materials/copper_bar.md)
 
 [All materials and parts](README.md)

@@ -49,6 +49,8 @@ var terrain: Dictionary = {}
 ## Concrete being made, first part key -> site, and part key -> site key. See Concrete.
 var sites: Dictionary = {}
 var site_cells: Dictionary = {}
+## What moves on the rails, see Trains.
+var trains: Array = []
 ## Lifetime counters that quests read, name -> int.
 var stats: Dictionary = {}
 ## Where water and energy went, name -> litres or joules (PlantSim).
@@ -178,6 +180,7 @@ func to_payload() -> Dictionary:
 		"waypoint": waypoint,
 		"terrain": terrain.keys().map(func(v: Vector2i) -> Array: return [v.x, v.y, terrain[v]]),
 		"sites": Concrete.write(self),
+		"trains": TrainIo.write(self),
 	}
 
 
@@ -453,7 +456,8 @@ static func _read_v5(d: Dictionary, s: GameSession) -> String:
 		if typeof(v) != TYPE_ARRAY or (v as Array).size() != 3 or BuildingIo.cell([v[0], v[1]]) == null or not _number(v[2], 1000.0):
 			return "invalid ground height"
 		s.terrain[Vector2i(int(v[0]), int(v[1]))] = float(v[2])
-	return Concrete.read(d.get("sites", []), s)
+	var why: String = Concrete.read(d.get("sites", []), s)
+	return why if why != "" else TrainIo.read(d.get("trains", []), s)
 
 
 static func _number(v: Variant, limit: float) -> bool:

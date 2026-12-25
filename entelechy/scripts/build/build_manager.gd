@@ -11,7 +11,8 @@ const BOX_HEIGHT: float = 1.2
 ## Machines that are lower or higher than that, for picking.
 static var PICK_TOP: Dictionary = BuildingDB.shared({"conveyor": 0.6, "conveyor_corner": 0.6, "splitter": 0.6, "merger": 0.6, "sorter": 0.6, "water_pipe": 0.6, "steam_pipe": 0.6, "steam_elbow": 0.6, "inclined_conveyor": 2.8, "power_pole": 2.6, "boiler": 1.7, "steam_engine": 1.5,
 	"industrial_boiler": 2.8, "industrial_tank": 2.6, "silo": 3.4, "blast_furnace": 4.0, "steel_furnace": 2.6, "industrial_furnace": 2.6, "industrial_kiln": 2.0, "utility_pole": 4.4,
-	"industrial_press": 2.2, "steam_accumulator": 1.7, "quarry_machine": 1.8, "industrial_drill": 1.8, "steam_drill": 1.7, "concrete_mixer_2": 1.8, "ore_crusher": 1.7, "steam_main": 0.8, "steam_main_junction": 0.8})
+	"industrial_press": 2.2, "steam_accumulator": 1.7, "quarry_machine": 1.8, "industrial_drill": 1.8, "steam_drill": 1.7, "concrete_mixer_2": 1.8, "ore_crusher": 1.7, "steam_main": 0.8, "steam_main_junction": 0.8,
+	"rail": 0.25, "rail_curve": 0.25, "rail_switch": 0.3, "rail_switch_left": 0.3, "rail_buffer": 0.7, "rail_signal": 2.6, "catenary_mast": 3.9, "traction_substation": 1.7})
 ## Machines stand on a stone footing that takes up the unevenness of the ground.
 const FOOTING: String = "res://visuals/models/foundation.glb"
 const FOOTING_HEIGHT: float = 0.12
@@ -24,6 +25,7 @@ var rules: BuildParts = null
 var where: Placement = null
 ## Storey that parts are placed on, 0 for the ground.
 var level: int = 0
+var under_car: Callable = Callable() # track piece -> whether a car stands on it
 var wheel_cells: Dictionary = {} # cells a waterwheel hangs over -> the wheel's own cell
 static var models: MachineModels = MachineModels.new()
 var _ghost: Node3D = null
@@ -69,7 +71,7 @@ func stands_at(cell: Vector2i, feet: float) -> bool:
 	for level_ in BuildParts.LEVELS:
 		var c: Vector2i = BuildingDB.on_storey(cell, level_)
 		c = session.covers.get(c, c)
-		if session.buildings.has(c) and session.buildings[c]["kind"] != "tree_tap":
+		if session.buildings.has(c) and session.buildings[c]["kind"] != "tree_tap" and not Rails.is_track(session.buildings[c]["kind"]):
 			var y: float = base_y(c)
 			if feet < y + BOX_HEIGHT and feet + BuildParts.BODY > y:
 				return true
@@ -217,13 +219,15 @@ func remove(cell: Vector2i) -> Dictionary:
 	if not session.buildings.has(cell):
 		return {"ok": false, "reason": "Nothing to remove here"}
 	var kind: String = session.buildings[cell]["kind"]
+	if Rails.is_track(kind) and under_car.is_valid() and under_car.call(cell):
+		return {"ok": false, "reason": "A car stands on it"}
 	if not session.is_creative():
 		# Refund everything or nothing: a full stack must not silently swallow the refund.
 		var refund: Dictionary = Logistics.contents(session, cell)
 		refund[kind] = int(refund.get(kind, 0)) + 1
 		for c: Vector2i in session.buildings: # cables and hoses that end here come back too
 			for l: Dictionary in session.buildings[c].get("links", []):
-				if l["to"] == cell:
+				if l["to"] == cell and not l.get("burnt", false):
 					refund[l["item"]] = int(refund.get(l["item"], 0)) + int(l["n"])
 		if not session.inventory.fits(refund):
 			return {"ok": false, "reason": "Not enough room in your inventory for the refund (%s)" % ItemDB.cost_text(refund)}
@@ -264,6 +268,10 @@ func remove(cell: Vector2i) -> Dictionary:
 func _replace(kind: String, cell: Vector2i) -> void:
 	if not session.is_creative():
 		session.inventory.add(session.buildings[cell]["kind"], 1)
+	replace(kind, cell)
+
+
+func replace(kind: String, cell: Vector2i) -> void:
 	session.buildings[cell]["kind"] = kind
 	session.dirty = true
 	(nodes[cell] as Node).queue_free()
@@ -324,7 +332,7 @@ func configure(cell: Vector2i, prop: String, value: Variant) -> void:
 
 func _spawn(cell: Vector2i) -> void:
 	var b: Dictionary = session.buildings[cell]
-	if b["kind"] == "waterwheel":
+	if BuildingDB.like(b["kind"]) == "waterwheel":
 		for i in [1, 2, 3]:
 			wheel_cells[cell - BuildingDB.dir_of(b["rot"]) * i] = cell
 	var model: Node3D = models.make(b["kind"])

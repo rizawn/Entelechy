@@ -19,10 +19,10 @@ Soft, white, melts easily.
 
 ## Main uses
 
-- Goes into: [Pyrometer](../instrumentation/thermometer.md), [Bronze ingot](../materials/bronze_ingot.md)
+- Goes into: [Pyrometer](../instrumentation/thermometer.md), [Bronze ingot](../materials/bronze_ingot.md), [Contact set](../materials/contact_tip.md), [Paper capacitor](../electrical/capacitor.md)
 
 ## Related
 
-[Tin ore](../resources/tin_ore.md), [Pyrometer](../instrumentation/thermometer.md), [Bronze ingot](../materials/bronze_ingot.md)
+[Tin ore](../resources/tin_ore.md), [Pyrometer](../instrumentation/thermometer.md), [Bronze ingot](../materials/bronze_ingot.md), [Contact set](../materials/contact_tip.md), [Paper capacitor](../electrical/capacitor.md)
 
 [All materials and parts](README.md)

@@ -12,4 +12,4 @@ Every instrument reads the numbers of the simulation. There is no value that exi
 | Works page | `session.ledger` and a history of ten minutes |
 | Factory page | counters of made, used and stored goods; bottlenecks |
 
-Not built as separate parts: steam flow meter, float valve, ampere meter. The panels show the values.
+Electrical meters came with Era III. Not built as a separate part: steam flow meter. The panels show its value.

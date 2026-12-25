@@ -59,6 +59,8 @@ var bob_phase: float = 0.0 # radians, one step every PI
 var work_spot: Variant = null
 ## Close look (Transform3D) at a workbench, or null. The player keeps standing where they stood.
 var bench_view: Variant = null
+## Feet of someone who sits in a moving car (Vector3), or null.
+var seat: Variant = null
 signal stepped
 signal landed
 signal splashed(into: bool)
@@ -293,6 +295,12 @@ func update_rig(delta: float, move: Vector2, sprint: bool = false, rotate_input:
 
 
 func _update_walk(delta: float, move: Vector2, sprint: bool) -> void:
+	if seat != null:
+		fp_pos = seat
+		speed = 0.0
+		_air = 0.0
+		_eye = 1.12
+		return
 	crouching = input_enabled and Input.is_action_pressed("crouch")
 	crouching = crouching and not swimming
 	var top: float = SWIM_SPEED * (1.3 if sprint else 1.0) if swimming else CROUCH_SPEED if crouching else (SPRINT_SPEED if sprint else WALK_SPEED)

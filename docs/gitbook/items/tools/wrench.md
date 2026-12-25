@@ -19,7 +19,7 @@ Bolts frames and machines together.
 ## Main uses
 
 - Goes into: [Adjustable wrench](../tools/adjustable_wrench.md)
-- Tool for making: [Steel grating](../construction/steel_floor.md), [Steel beam](../construction/steel_beam.md), [Steel column](../construction/steel_column.md), [Steel brace](../construction/steel_brace.md), [Steel stairs](../construction/steel_stairs.md), [Steel ramp](../construction/steel_ramp.md), [Steel railing](../construction/steel_railing.md), [Corrugated wall](../construction/steel_wall.md), [Factory window](../construction/steel_window.md), [Factory roof](../construction/steel_roof.md), [Glass roof](../construction/glass_roof.md), [Steel door](../construction/steel_door.md), [Steel gate](../construction/steel_gate.md), [Steel machine frame](../materials/steel_frame.md) and 18 more
+- Tool for making: [Steel grating](../construction/steel_floor.md), [Steel beam](../construction/steel_beam.md), [Steel column](../construction/steel_column.md), [Steel brace](../construction/steel_brace.md), [Steel stairs](../construction/steel_stairs.md), [Steel ramp](../construction/steel_ramp.md), [Steel railing](../construction/steel_railing.md), [Corrugated wall](../construction/steel_wall.md), [Factory window](../construction/steel_window.md), [Factory roof](../construction/steel_roof.md), [Glass roof](../construction/glass_roof.md), [Steel door](../construction/steel_door.md), [Steel gate](../construction/steel_gate.md), [Steel machine frame](../materials/steel_frame.md) and 65 more
 
 ## Related
 

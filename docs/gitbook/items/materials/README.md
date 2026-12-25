@@ -155,3 +155,47 @@
 | [Industrial stator](industrial_stator.md) | 18 | Standing half of a big dynamo or motor. |
 | [Reinforced cable](reinforced_cable.md) | 18 | Heavy cable: an eighth of the loss of insulated cable. Reaches 16 m between utility poles. |
 
+## Era III, Electrical Revolution
+
+| Item | Stage | What for |
+|---|---|---|
+| [Lead ingot](lead_ingot.md) | 22 | Soft and heavy. A big furnace wins a little of it back out of slag. |
+| [Lead plate](lead_plate.md) | 22 | For sealed battery cells and cable sheaths. |
+| [Insulating varnish](varnish.md) | 22 | Coal tar and latex. A thin skin of it keeps wire from wire. |
+| [Insulating oil](insulating_oil.md) | 24 | Cools a transformer and keeps sparks out of it. |
+| [Magnet wire](magnet_wire.md) | 22 | Copper wire in varnish instead of rubber: twice the turns in the same room. |
+| [Electrical sheet](electrical_sheet.md) | 22 | Thin varnished steel. A field that changes heats it far less than solid iron. |
+| [Insulating paper](insulating_paper.md) | 22 | Fibre sheet soaked in varnish. |
+| [Copper bar](copper_bar.md) | 22 | For busbars and heavy contacts. |
+| [Porcelain insulator](porcelain.md) | 23 | Glazed and ribbed. Stands 3300 volts in the rain. |
+| [Heating wire](heating_wire.md) | 22 | Steel wire on ceramic that glows for years. |
+| [Sealed electrolyte](sealed_electrolyte.md) | 22 | A closed insert for battery cells. Nobody opens it. |
+| [Laminated core](laminated_core.md) | 22 | Stacked electrical sheet for everything that works on alternating current. |
+| [Contact set](contact_tip.md) | 22 | Tinned copper on springs. Opens and closes a million times. |
+| [Spring](steel_spring.md) | 22 | Pulls a contact back when its magnet lets go. |
+| [Electromagnet](electromagnet.md) | 22 | A coil on a core. Pulls as long as current flows. |
+| [Slip rings](slip_rings.md) | 23 | Two bronze rings that lead current in and out of a rotor without turning it round. |
+| [Cage rotor](cage_rotor.md) | 23 | Copper bars in laminated steel. No wire leads to it, the field drags it along. |
+| [Wound stator](wound_stator.md) | 22 | One winding in a laminated ring. |
+| [Three-phase stator](three_phase_stator.md) | 23 | Three windings, a third of a turn apart. Their field walks round by itself. |
+| [Transformer winding](transformer_coil.md) | 23 | Fine wire over coarse wire, paper between them. |
+| [Meter movement](meter_movement.md) | 22 | A tiny coil on a hairspring, with a needle. |
+| [Lamp bulb](lamp_bulb.md) | 22 | A carbon thread in an empty glass. |
+| [Switch box](electrical_enclosure.md) | 22 | Steel box with a door and a rubber seal. |
+| [Railway insulator](railway_insulator.md) | 28 | Porcelain in an iron clamp. Holds a contact wire at 600 V away from its mast. |
+| [Wheelset](wheelset.md) | 28 | Two flanged wheels on one axle. The flanges keep it on the rails. |
+| [Coupler](coupler.md) | 28 | Hook, chain and two buffers. Joins cars when they touch. |
+| [Traction motor](traction_motor.md) | 28 | A direct current motor for 600 V that hangs in a locomotive and turns its axles through a gear. |
+| [Current collector](current_collector.md) | 28 | A sprung frame that presses a copper bow against the wire over the track. |
+| [Drum controller](drum_controller.md) | 28 | Contacts on a drum: each notch takes a part of the resistor out of the motor circuit. |
+| [Ore wagon](ore_wagon.md) | 28 | Carries 200 pieces. Put it on a rail, couple it by running another car against it, or push it by hand. |
+| [Motor kit, 230 V](motor_kit.md) | 26 | A small induction motor with its bracket and gear. Click a machine of the last era with it to give it a motor of its own. |
+| [Motor kit, 400 V](heavy_motor_kit.md) | 26 | The same for the heavy machines, on three phases. |
+| [Control wire](control_wire.md) | 22 | One thin wire from one post to one other: for buttons, relays and lamps. 6 A. |
+| [Three-core cable](three_core_cable.md) | 23 | Three wires in one sheath for 400 V, 40 A. |
+| [Railway feeder cable](railway_cable.md) | 28 | Two heavy cores for 750 V and 80 A, from a traction substation to the rail feeder. |
+| [Contact wire](contact_wire.md) | 28 | Hard grooved copper over the track, for 600 V. Hangs between railway masts and starts at a rail feeder. |
+| [Feeder cable](feeder_cable.md) | 23 | Three heavy cores for 200 A, from a generator to its busbar. |
+| [Overhead line](overhead_line.md) | 24 | Three bare wires between poles, for 3300 V. 24 m between line poles, 40 m between towers. |
+| [Armoured cable](armoured_cable.md) | 24 | Lead sheath and steel tape: lies in the ground between two cable pits, up to 24 m and 3300 V. |
+

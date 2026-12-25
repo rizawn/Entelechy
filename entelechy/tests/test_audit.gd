@@ -54,6 +54,12 @@ func _uses(id: String) -> PackedStringArray:
 		out.append("line")
 	if BuildingDB.INFO.values().any(func(i: Dictionary) -> bool: return i.get("fit") == id):
 		out.append("built into a machine")
+	if EraThreeParts.PARTS.has(id):
+		out.append("mounted on a board")
+	if id == "multimeter":
+		out.append("measures")
+	if Rails.CARS.has(id):
+		out.append("runs on rails")
 	if BuildingDB.DRIVE_GEARS.has(id):
 		out.append("gear of a drive")
 	if PlantUse.BUCKETS.has(id) or id in ["priming_bulb", "assembler_upgrade_kit", "marking_stick", "blueprint_sheet"] or GroundUse.HOES.has(id) or GroundUse.SHOVELS.has(id):
@@ -178,7 +184,7 @@ func _floor(base: int) -> void:
 
 
 func test_every_machine_is_placed_saved_and_taken_away_in_four_directions() -> void:
-	var ground_only: PackedStringArray = ["waterwheel", "tree_tap", "water_intake"] # tried at their own places
+	var ground_only: PackedStringArray = ["waterwheel", "hydro_turbine", "tree_tap", "water_intake"] # tried at their own places
 	for base in 4:
 		_survival()
 		_floor(base)

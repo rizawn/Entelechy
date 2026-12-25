@@ -15,7 +15,7 @@ func operate(cell: Vector2i, kind: String) -> void:
 	var b: Dictionary = i.session.buildings[cell]
 	var at: Vector3 = i.build.model_position(cell)
 	var name_: String = BuildingDB.display_name(kind)
-	if i.plant.operate(cell, kind):
+	if i.plant.operate(cell, kind) or i.rail.operate(cell, kind):
 		return
 	if BuildingDB.is_station(kind):
 		_use_processor(cell, kind)
@@ -128,6 +128,8 @@ func _use_processor(cell: Vector2i, kind: String) -> void:
 func prompt(cell: Vector2i, kind: String) -> String:
 	var b: Dictionary = i.session.buildings[cell]
 	var other: String = i.plant.prompt(cell, kind)
+	if other == "":
+		other = i.rail.prompt(cell, kind)
 	if other != "":
 		return other
 	if BuildingDB.is_station(kind):

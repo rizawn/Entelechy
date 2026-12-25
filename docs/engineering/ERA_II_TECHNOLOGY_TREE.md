@@ -222,3 +222,73 @@ One roof over everything: light, dry, and room to grow.
 
 Opens: Steel grating, Steel beam, Steel column, Steel brace, Steel stairs, Steel ramp, Steel railing, Corrugated wall, Factory window, Factory roof, Glass roof, Steel door, Steel gate
 
+## Stage 22: Direct current (Era III, Electrical Revolution)
+
+Volts push, ohms hold back, amperes are what comes of it. Learn it on a bench before it runs a hall.
+
+- Goal: Build an electrical workstation
+- Goal: Light a lamp on its board from a hand generator or cell
+- Goal: Take 300 W from motors on a 120 V line
+
+Opens: Combination pliers, Screwdriver, Soldering iron, Test meter, Lead ingot, Lead plate, Insulating varnish, Magnet wire, Electrical sheet, Insulating paper, Copper bar, Heating wire, Sealed electrolyte, Laminated core, Contact set, Spring, Electromagnet, Wound stator, Meter movement, Lamp bulb, Switch box, Control wire, Electrical workstation, Direct current generator, Direct current motor, Heavy direct current motor, Terminal strip, Sealed cell, Hand generator, Bench motor, Resistor 10 ohm, Resistor 100 ohm, Rheostat, Indicator lamp 24 V, Toggle switch, Cartridge fuse 5 A, Panel breaker 10 A, Panel voltmeter, Panel ammeter, Two-pole switch, Fuse box, Two-pole breaker, Voltmeter, Ammeter, Wattmeter, Energy meter
+
+## Stage 23: Alternating current (Era III, Electrical Revolution)
+
+Turn the current round a hundred times a second, and a motor needs no brushes any more.
+
+- Goal: Keep an alternator between 47 and 53 Hz with 300 W on it
+- Goal: Take 500 W from induction motors
+- Goal: Run a three-phase motor on all three wires
+
+Opens: Slip rings, Cage rotor, Three-phase stator, Transformer winding, Crimping tool, Three-core cable, Feeder cable, Single-phase alternator, Three-phase alternator, Induction motor, Three-phase motor, Great three-phase motor, Choke, Paper capacitor, Indicator lamp 230 V, Bench transformer, Factory lamp, Ventilation fan, Frequency meter, Power factor meter, Waveform analyzer, Capacitor bank, Three-pole isolator, Three-pole breaker, Porcelain insulator
+
+## Stage 24: Distribution (Era III, Electrical Revolution)
+
+Eight times the volts, an eighth of the amperes, a sixty-fourth of the loss.
+
+- Goal: Send 300 W through a transformer
+- Goal: Bring 1000 W out of a 3300 V line
+- Goal: Set a breaker or fuse again that has opened
+
+Opens: Insulating oil, Overhead line, Armoured cable, Line pole, Transmission tower, Cable pit, Busbar, Earth rod, Control transformer, Lighting transformer, Step-up transformer, Step-down transformer, Pole transformer, Main breaker, Street lamp, Floodlight
+
+## Stage 25: Electromechanical control (Era III, Electrical Revolution)
+
+A small current moves a contact, the contact moves a big one. Now a machine can start another.
+
+- Goal: Wire four components in a control cabinet
+- Goal: Let relays and contactors switch 10 times
+- Goal: Let a float switch start and stop an electric pump by itself
+
+Opens: Solenoid, Buzzer, Selector, Push button, closing, Push button, opening, Relay, Industrial relay, Relay for 230 V, Latching relay, Time relay, Small contactor, Contactor, Contactor for 24 V, Motor overload relay, Emergency stop, Control cabinet, Push buttons, Selector switch, Float switch, Pressure switch, Temperature switch, Speed switch, Limit switch, Solenoid valve, Magnetic steam valve, Signal lamp, Alarm bell, Electric pump
+
+## Stage 26: Electrified industry (Era III, Electrical Revolution)
+
+No line shaft, no steam pipe: each machine gets a cable and stands where the work wants it.
+
+- Goal: Let machines with their own motor work 60 runs
+- Goal: Let an electric assembler make 10 parts
+- Goal: Make 20 runs in an electric furnace
+
+Opens: Motor kit, 230 V, Motor kit, 400 V, Electric crusher, Electric ball mill, Electric rolling mill, Electric lathe, Electric milling machine, Electric drill press, Electric press, Electric saw, Electric wire drawing machine, Electric coil winder, Electric assembler, Electric concrete mixer, Electric pipe former, Electric fastener machine, Electric mining drill, Electric ore washer, Electric conveyor, Electric inserter, Industrial electric pump, High-capacity pump, Forced cooler, Resistance furnace, Electric melting furnace
+
+## Stage 27: Stored energy (Era III, Electrical Revolution)
+
+A boiler needs minutes, a lamp cannot wait. Something has to stand between them.
+
+- Goal: Keep 1000 kJ in batteries
+- Goal: Let a transfer switch go over to its second source
+- Goal: Let a load shedder drop its line and take it back
+
+Opens: Battery bank, Battery rack, Battery charger, Rotary converter, Transfer switch, Load shedder
+
+## Stage 28: Power for a country (Era III, Electrical Revolution)
+
+One station, one line, and trains that bring what it feeds.
+
+- Goal: Take 1000 W from river turbines
+- Goal: Deliver 6000 W at once
+- Goal: Let an electric train deliver 100 pieces
+
+Opens: River turbine, Turbo alternator, Rail, Rail curve, Rail switch, right, Buffer stop, Railway platform, Rail signal, Railway mast, Rail switch, left, Rail feeder, Traction substation, Contact wire, Railway feeder cable, Railway insulator, Wheelset, Coupler, Traction motor, Current collector, Drum controller, Ore wagon, Electric locomotive
+

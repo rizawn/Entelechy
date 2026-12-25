@@ -18,10 +18,10 @@ Silica, ash and lime, melted clear.
 
 ## Main uses
 
-- Goes into: [Factory window](../construction/steel_window.md), [Glass roof](../construction/glass_roof.md), [Pyrometer](../instrumentation/thermometer.md), [Water meter](../instrumentation/water_meter.md), [Tachometer](../instrumentation/tachometer.md)
+- Goes into: [Factory window](../construction/steel_window.md), [Glass roof](../construction/glass_roof.md), [Pyrometer](../instrumentation/thermometer.md), [Water meter](../instrumentation/water_meter.md), [Tachometer](../instrumentation/tachometer.md), [Sealed electrolyte](../materials/sealed_electrolyte.md), [Meter movement](../materials/meter_movement.md), [Lamp bulb](../materials/lamp_bulb.md), [Waveform analyzer](../electrical/waveform_analyzer.md), [Street lamp](../electrical/street_lamp.md)
 
 ## Related
 
-[Silica sand](../resources/silica_sand.md), [Ash](../materials/ash.md), [Crushed limestone](../materials/crushed_limestone.md), [Factory window](../construction/steel_window.md), [Glass roof](../construction/glass_roof.md), [Pyrometer](../instrumentation/thermometer.md), [Water meter](../instrumentation/water_meter.md), [Tachometer](../instrumentation/tachometer.md)
+[Silica sand](../resources/silica_sand.md), [Ash](../materials/ash.md), [Crushed limestone](../materials/crushed_limestone.md), [Factory window](../construction/steel_window.md), [Glass roof](../construction/glass_roof.md), [Pyrometer](../instrumentation/thermometer.md), [Water meter](../instrumentation/water_meter.md), [Tachometer](../instrumentation/tachometer.md), [Sealed electrolyte](../materials/sealed_electrolyte.md), [Meter movement](../materials/meter_movement.md) and 3 more
 
 [All materials and parts](README.md)

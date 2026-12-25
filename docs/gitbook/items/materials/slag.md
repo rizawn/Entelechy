@@ -27,10 +27,10 @@ Glassy waste of a furnace. A crusher makes gravel of it.
 
 ## Main uses
 
-- Goes into: [Gravel](../materials/gravel.md), [Cement powder](../materials/cement.md)
+- Goes into: [Gravel](../materials/gravel.md), [Cement powder](../materials/cement.md), [Lead ingot](../materials/lead_ingot.md)
 
 ## Related
 
-[Copper ore](../resources/copper_ore.md), [Iron ore](../resources/iron_ore.md), [Iron concentrate](../materials/iron_concentrate.md), [Coke](../materials/coke.md), [Crushed limestone](../materials/crushed_limestone.md), [Crushed iron ore](../materials/crushed_iron_ore.md), [Cast iron](../materials/cast_iron.md), [Steel scrap](../materials/steel_scrap.md), [Tin ore](../resources/tin_ore.md), [Copper concentrate](../materials/copper_concentrate.md) and 2 more
+[Copper ore](../resources/copper_ore.md), [Iron ore](../resources/iron_ore.md), [Iron concentrate](../materials/iron_concentrate.md), [Coke](../materials/coke.md), [Crushed limestone](../materials/crushed_limestone.md), [Crushed iron ore](../materials/crushed_iron_ore.md), [Cast iron](../materials/cast_iron.md), [Steel scrap](../materials/steel_scrap.md), [Tin ore](../resources/tin_ore.md), [Copper concentrate](../materials/copper_concentrate.md) and 3 more
 
 [All materials and parts](README.md)

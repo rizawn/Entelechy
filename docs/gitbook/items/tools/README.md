@@ -62,3 +62,13 @@
 | [Survey markers](survey_marker.md) | 14 | Four pegs and a line. Needed to mark out more than 25 cells. |
 | [Crowbar](crowbar.md) | 14 | Takes formwork off, and breaks up concrete. |
 
+## Era III, Electrical Revolution
+
+| Item | Stage | What for |
+|---|---|---|
+| [Combination pliers](pliers.md) | 22 | Take one cable off at a time. A burnt one is lost. |
+| [Screwdriver](screwdriver.md) | 22 | For terminals. Every switch box is closed with it. |
+| [Soldering iron](soldering_iron.md) | 22 | Heated in the fire. Joins fine wire with tin. |
+| [Crimping tool](crimping_tool.md) | 23 | Presses lugs on heavy cable. |
+| [Test meter](multimeter.md) | 22 | Hold it: shows volts between the posts of what you look at, its amperes, and what is wrong with it. |
+

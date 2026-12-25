@@ -26,15 +26,24 @@ A branch point for cable inside a workshop.
 | Output ports | as input, both ways |
 | Energy | none |
 | Buffer | none |
-| Replaced in place by | [Junction box](../power/junction_box.md) |
+| Replaced in place by | [Junction box](../power/junction_box.md), [Cable pit](../electrical/cable_marker.md), [Busbar](../electrical/busbar.md) |
 | Automation | part of a line |
+
+### Electrical
+
+| | |
+|---|---|
+| Posts | 1, 2, 3 |
+| Current | direct and alternating |
 
 ### What its panel says, and what to do
 
-- NO CURRENT
+- NO CURRENT: no source reaches it, or the source stands still
 - LIVE
-- OVERLOAD: the voltage drops for everyone
-- TWO SOURCES: only one dynamo may feed a group of cables
+- OVERLOAD: the voltage drops for everyone. Take a load off or add a source
+- LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it
+- WRONG CURRENT: it needs direct or alternating current
+- BURNT OUT: mend it with a click
 
 ## Main uses
 
