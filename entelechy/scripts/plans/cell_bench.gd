@@ -13,6 +13,8 @@ extends RefCounted
 ##                                     chargers at stops
 ##   unit PORT port 10 STATION         a railway platform with the store STATION: PORT.TRAIN=1  PORT.wagon=iron_ore*9
 ##   unit L lathe                      a machine tool and its job, written as in CncText: L.START=1  L.ALARM?0  L.T1=900
+##   unit D drive                      a motor and what it turns, written as in DriveCore: D.M=1  D.RPM?120~5
+##   In a machine: wire STAND.IN1 C.GO   wire C.BUSY STAND.OUT1      what is wired outside
 ##   unit H oil 50                      a circuit with a tank of 50 litres, unit A air without one, written as in
 ##                                     FluidText: H.PUMP=1  H.CYL.MM?>300  H.P?120~5  H.LOST?0
 ## Controllers with an address talk over a cable as slow as the real one. LINE.net=0 cuts one off, LINE.lose=3 loses
@@ -25,10 +27,12 @@ extends RefCounted
 
 const TOKENS: int = 400
 const LONGEST: float = 3600.0
-const MANY: PackedStringArray = ["cell", "net", "fluid", "job"] # sorts of plans that are made of units
-const KINDS: PackedStringArray = ["plc", "robot", "machine", "store", "bus", "crane", "fleet", "port", "oil", "air", "lathe", "mill", "printer", "gauge"]
+const MANY: PackedStringArray = ["cell", "net", "fluid", "job", "machine"] # sorts of plans that are made of units
+const KINDS: PackedStringArray = ["plc", "robot", "machine", "store", "bus", "crane", "fleet", "port", "oil", "air", "lathe", "mill", "printer", "gauge", "drive"]
 const CNC: PackedStringArray = ["lathe", "mill", "printer", "gauge"]
-const WRITTEN: PackedStringArray = ["plc", "robot", "oil", "air", "lathe", "mill", "printer", "gauge"] # those with lines of their own
+const WRITTEN: PackedStringArray = ["plc", "robot", "oil", "air", "lathe", "mill", "printer", "gauge", "drive"]
+## The stand a machine of one's own is built on: four signals in, four out. It is there without being written.
+const STAND: Array = ["IN1", "IN2", "IN3", "IN4", "OUT1", "OUT2", "OUT3", "OUT4"] # those with lines of their own
 
 var why: String = ""
 var plcs: Dictionary = {} # name -> PlcCore
@@ -41,6 +45,10 @@ var peers: Dictionary = {} # name -> Peer
 var yards: Dictionary = {} # name -> Yard
 var fluids: Dictionary = {} # name -> FluidCore
 var cncs: Dictionary = {} # name -> CncCore
+var drives: Dictionary = {} # name -> DriveCore
+var stand: Dictionary = {} # what lies at the posts of the stand
+var supply: bool = true # whether there is current; what it took lies in used
+var used: float = 0.0 # J since somebody last looked
 
 var _hands: Dictionary = {} # name of a robot -> Hands
 var _taken: Dictionary = {} # place or zone -> robot
@@ -177,8 +185,11 @@ class Shelves extends RefCounted:
 	var fell: Dictionary = {}
 	var power: bool = true
 
-	func energy(_j: float) -> bool:
-		return power
+	func energy(j: float) -> bool:
+		var b: CellBench = bench.get_ref()
+		if power and b.supply:
+			b.used += j
+		return power and b.supply
 
 	func s(place: String) -> Dictionary:
 		return bench.get_ref().stores.get_or_add(place, {"items": {}, "room": 40, "is": ""})
@@ -298,8 +309,10 @@ class Hands extends RefCounted:
 		var b: Dictionary = box(place)
 		return -1 if b.is_empty() else int(b.size() == 1 and b.has(item) and RobotUnit.sound(item))
 
-	func energy(_j: float) -> bool:
-		return power
+	func energy(j: float) -> bool:
+		if power and c().supply:
+			c().used += j
+		return power and c().supply
 
 	func home() -> bool:
 		return switch_
@@ -355,9 +368,11 @@ static func split(sort: String, text: String) -> Dictionary:
 static func faults(sort: String, text: String) -> Array:
 	var all: Dictionary = split(sort, text)
 	var out: Array = all["faults"]
-	var has: Dictionary = {}
+	var has: Dictionary = {"STAND": STAND} if sort == "machine" else {}
 	for u: Array in all["units"]:
 		var found: Array = []
+		if sort == "machine" and not MachineBill.refuses(u).is_empty():
+			out.append([int(u[3]), MachineBill.refuses(u)[1]])
 		match String(u[1]):
 			"plc":
 				var p: PlcText = PlcText.read(u[4])
@@ -380,6 +395,9 @@ static func faults(sort: String, text: String) -> Array:
 			"lathe", "mill", "printer", "gauge":
 				found = CncText.read(u[4], u[1]).faults
 				has[u[0]] = CncCore.TAGS
+			"drive":
+				found = DriveCore.read(u[4]).faults
+				has[u[0]] = DriveCore.TAGS
 			_:
 				if String(u[2]).get_slice(" ", 0).to_int() < 1:
 					found = [[0, "it needs an address: unit %s %s 7" % [u[0], u[1]]]]
@@ -401,8 +419,18 @@ func _init(sort: String, text: String) -> void:
 	var all: Dictionary = split(sort, text)
 	wires = all["wires"]
 	_units = all["units"]
+	if sort == "machine":
+		for t: String in STAND:
+			stand[t] = 0
 	for u: Array in all["units"]:
 		match String(u[1]):
+			"drive":
+				var sh: Shelves = Shelves.new()
+				sh.bench = weakref(self)
+				drives[u[0]] = DriveCore.read(u[4])
+				drives[u[0]].host = sh
+				for place: String in [drives[u[0]].from, drives[u[0]].to] if drives[u[0]].end == "belt" else []:
+					stores.get_or_add(place, {"items": {}, "room": 40, "is": ""})
 			"plc":
 				var core: PlcCore = PlcCore.new(PlcText.read(u[4]))
 				plcs[u[0]] = core
@@ -508,7 +536,7 @@ func kind_at(place: String) -> String:
 # ---------------------------------------------------------------- running
 
 func signal_of(unit: String, tag: String) -> int:
-	if _dark.has(unit):
+	if _dark.has(unit) or not supply and plcs.has(unit):
 		return 0
 	if plcs.has(unit):
 		return plcs[unit].get_(tag)
@@ -518,9 +546,11 @@ func signal_of(unit: String, tag: String) -> int:
 	if fluids.has(unit):
 		var v: Variant = fluids[unit].read_(tag)
 		return int(v) if v != null else 0
-	if cncs.has(unit):
-		var v: Variant = cncs[unit].read_(tag)
+	if cncs.has(unit) or drives.has(unit):
+		var v: Variant = (cncs[unit] if cncs.has(unit) else drives[unit]).read_(tag)
 		return int(v) if v != null else 0
+	if stand.has(tag) and unit == "STAND":
+		return stand[tag]
 	if stores.has(unit):
 		return int(many(stores[unit]["items"]) > 0) if tag == "ANY" else int(many(stores[unit]["items"]) >= int(stores[unit]["room"]))
 	var m: Dictionary = machines[unit]
@@ -543,14 +573,22 @@ func step() -> void:
 			fluids[w[2]].tell(w[3], signal_of(w[0], w[1]))
 		elif cncs.has(w[2]):
 			cncs[w[2]].tell(w[3], signal_of(w[0], w[1]))
+		elif drives.has(w[2]):
+			drives[w[2]].tell(w[3], signal_of(w[0], w[1]))
+		elif w[2] == "STAND":
+			stand[w[3]] = int(signal_of(w[0], w[1]) != 0)
 	for name: String in fluids:
+		_pumps(fluids[name])
 		fluids[name].step()
+	for name: String in drives:
+		drives[name].step()
 	for name: String in cncs:
 		cncs[name].step()
 	_talk()
 	for name: String in plcs:
-		if not _dark.has(name):
+		if not _dark.has(name) and supply:
 			plcs[name].scan(1)
+			used += 0.5
 	for name: String in peers:
 		if peers[name].of is BusCore:
 			peers[name].of.step()
@@ -564,7 +602,8 @@ func step() -> void:
 	for name: String in machines:
 		_machine(name)
 	for name: String in robots:
-		robots[name].step(_hands[name].power)
+		robots[name].step(_hands[name].power and supply)
+		used += 60.0 if supply and robots[name].moving() else 0.0
 
 
 ## What a controller asks of others goes out over the cable and comes back a little later.
@@ -598,6 +637,17 @@ func _talk() -> void:
 					p.talk.hear(m[0], m[2], p)
 
 
+## A pump without current stands, whatever it was told.
+func _pumps(f: FluidCore) -> void:
+	for name: String in f.things:
+		var t: Dictionary = f.things[name]
+		if t["k"] in ["pump", "compressor"]:
+			f.rows[t["row"]][11] = float(t["share"]) * float(t.get("on", 0)) if supply else 0.0
+			used += maxf(float(f.read_(name + ".KW")), 0.0) * 100.0
+		elif t["k"] == "cooler" and supply:
+			used += 25.0
+
+
 func _machine(name: String) -> void:
 	var m: Dictionary = machines[name]
 	var told: Dictionary = {}
@@ -607,7 +657,8 @@ func _machine(name: String) -> void:
 	m["e"]["host"]["halt"] = m["halt"] or told.get("ENABLE", 1) == 0 or told.get("STOP", 0) == 1
 	m["pulse"] = int(m["pulse"]) - 1
 	var by_robot: bool = RecipeDB.RECIPES[m["e"]["recipe"]]["at"] == "assembly_station"
-	m["runs"] = Processing.can_work(m["e"]) and not by_robot
+	m["runs"] = Processing.can_work(m["e"]) and not by_robot and supply
+	used += (240.0 if RecipeDB.RECIPES[m["e"]["recipe"]].has("heat") else 60.0) if m["runs"] else 0.0
 	if m["runs"]:
 		if RecipeDB.RECIPES[m["e"]["recipe"]].has("heat"):
 			m["e"]["joule"] = float(m["e"].get("joule", 0.0)) + 240.0
@@ -656,10 +707,10 @@ func token(w: String) -> String:
 	var word: String = w.substr(name.length() + 1)
 	var unit: String = name.get_slice(".", 0)
 	var tag: String = name.substr(unit.length() + 1) if name.contains(".") else ""
-	if tag == "" and not fluids.has(unit) and not cncs.has(unit) and not yards.has(unit) and not robots.has(unit) and not stores.has(unit) and not machines.has(unit) and not _is_place(unit): # one unit needs no name in front
+	if tag == "" and not fluids.has(unit) and not cncs.has(unit) and not drives.has(unit) and unit != "STAND" and not yards.has(unit) and not robots.has(unit) and not stores.has(unit) and not machines.has(unit) and not _is_place(unit): # one unit needs no name in front
 		tag = unit
 		unit = robots.keys()[0] if not robots.is_empty() else plcs.keys()[0]
-	elif not plcs.is_empty() and not fluids.has(unit) and not cncs.has(unit) and not peers.has(unit) and not robots.has(unit) and not stores.has(unit) and not machines.has(unit) and not _is_place(unit): # the place of a list, like BOOK.2
+	elif not plcs.is_empty() and not fluids.has(unit) and not cncs.has(unit) and not drives.has(unit) and unit != "STAND" and not peers.has(unit) and not robots.has(unit) and not stores.has(unit) and not machines.has(unit) and not _is_place(unit): # the place of a list, like BOOK.2
 		tag = name
 		unit = plcs.keys()[0]
 	if sign_ == "^":
@@ -692,6 +743,14 @@ func put(unit: String, tag: String, word: String) -> String:
 	if fluids.has(unit):
 		var n: Variant = PlcText.value(word) if word.contains("%") else word.to_float() if word.is_valid_float() else null
 		return fluids[unit].tell(tag, float(n)) if n != null else "%s is no number" % word
+	if unit == "STAND" and stand.has(tag):
+		stand[tag] = int(word != "0")
+		return ""
+	if unit == "STAND" and tag == "power":
+		supply = word != "0"
+		return ""
+	if drives.has(unit):
+		return drives[unit].tell(tag, word.to_float()) if word.is_valid_float() else "%s is no number" % word
 	if cncs.has(unit):
 		if tag == "POWER":
 			(cncs[unit].host as Shelves).power = word != "0"
@@ -796,6 +855,11 @@ func asked(unit: String, tag: String, word: String) -> String:
 		if v == null:
 			return "nobody knows %s" % tag
 		return "" if PartCore.near(float(v), word) else "%s of %s is %s, it should be %s" % [tag, unit, String.num(v, 3), word]
+	if unit == "STAND" and stand.has(tag):
+		return "" if PartCore.near(stand[tag], word) else "%s of the stand is %d, it should be %s" % [tag, stand[tag], word]
+	if drives.has(unit):
+		var v: Variant = drives[unit].read_(tag)
+		return "nobody knows %s" % tag if v == null else "" if PartCore.near(float(v), word) else "%s of %s is %s, it should be %s" % [tag, unit, String.num(v, 3), word]
 	if cncs.has(unit):
 		var v: Variant = cncs[unit].read_(tag)
 		if v == null:
@@ -838,9 +902,53 @@ func asked(unit: String, tag: String, word: String) -> String:
 
 ## As if the world was saved here and read again.
 func _save() -> String:
+	var ins: Dictionary = {} # what is wired to a controller comes again by itself, not what a test holds down
+	for name: String in plcs:
+		for t: String in plcs[name].prog.tags:
+			if plcs[name].prog.tags[t]["k"] in ["in", "ok"]:
+				ins[[name, t]] = plcs[name].get_(t)
+	var takes: Dictionary = {}
+	for name: String in cncs:
+		takes[name] = cncs[name].takes
+	var bad: String = again(JSON.parse_string(JSON.stringify(kept())))
+	for k: Array in ins:
+		plcs[k[0]].put(k[1], ins[k])
+	for name: String in takes:
+		cncs[name].takes = takes[name]
+	return bad
+
+
+## Everything that has to be known to go on later.
+func kept() -> Dictionary:
+	var out: Dictionary = {"plc": {}, "robot": {}, "fluid": {}, "cnc": {}, "drive": {}, "yard": {}, "store": {}, "machine": {}, "stand": stand.duplicate()}
+	for name: String in plcs:
+		out["plc"][name] = plcs[name].kept(true)
+	for name: String in robots:
+		out["robot"][name] = robots[name].s
+	for name: String in fluids:
+		out["fluid"][name] = fluids[name].state()
+	for name: String in cncs:
+		out["cnc"][name] = cncs[name].kept()
+	for name: String in drives:
+		out["drive"][name] = drives[name].s
+	for name: String in yards:
+		var core: Object = yards[name].core
+		out["yard"][name] = core.s if core is CraneCore else core.all.map(func(v: Dictionary) -> Dictionary: return FleetCore.write(v)) if core is FleetCore else {}
+	for name: String in stores:
+		out["store"][name] = stores[name]["items"].duplicate()
+	for name: String in machines:
+		var e: Dictionary = machines[name]["e"]
+		out["machine"][name] = {"in": e["in"].duplicate(), "out": e["out"].duplicate(), "done": e["done"], "joule": e.get("joule", 0.0), "sum": e.get("sum", 0)}
+	return out
+
+
+## Takes such a state, out of a file, back. "" or what cannot be read.
+func again(v: Variant) -> String:
+	if not v is Dictionary or not (v as Dictionary).has_all(["plc", "robot", "fluid", "cnc", "drive", "yard", "store", "machine"]):
+		return "the state cannot be read again"
 	for name: String in robots:
 		var old: RobotCore = robots[name]
-		var state: Dictionary = RobotUnit.read_state(JSON.parse_string(JSON.stringify(old.s)), old.prog.arm)
+		var state: Dictionary = RobotUnit.read_state(v["robot"].get(name), old.prog.arm)
 		if state.is_empty():
 			return "the state of %s cannot be read again" % name
 		robots[name] = RobotCore.new(old.prog, _hands[name], state)
@@ -851,33 +959,62 @@ func _save() -> String:
 		var old: FluidCore = fluids[name]
 		var u: Array = _units.filter(func(x: Array) -> bool: return x[0] == name)[0]
 		var fresh: FluidCore = FluidCore.written(u[4], old.air, old.room * 1000.0)
-		if not fresh.again(JSON.parse_string(JSON.stringify(old.state()))):
+		if not fresh.again(v["fluid"].get(name)):
 			return "the circuit %s cannot be read again" % name
 		fresh.host = old.host
 		fluids[name] = fresh
 	for name: String in cncs:
 		var fresh: CncCore = CncCore.new(cncs[name].prog, cncs[name].host)
-		if not fresh.again(JSON.parse_string(JSON.stringify(cncs[name].kept()))):
+		if not fresh.again(v["cnc"].get(name)):
 			return "the machine %s cannot be read again" % name
-		fresh.takes = cncs[name].takes
 		cncs[name] = fresh
+	for name: String in drives:
+		if not drives[name].again(v["drive"].get(name)):
+			return "the drive %s cannot be read again" % name
 	for name: String in yards:
 		var core: Object = yards[name].core
 		if core is CraneCore:
-			var state: Dictionary = CraneCore.read_state(JSON.parse_string(JSON.stringify(core.s)))
+			var state: Dictionary = CraneCore.read_state(v["yard"].get(name))
 			if state.is_empty():
 				return "the state of %s cannot be read again" % name
 			core.s = state.merged(CraneCore.new(null).s)
 		elif core is FleetCore:
-			core.all = core.all.map(func(v: Dictionary) -> Dictionary: return FleetCore.read(JSON.parse_string(JSON.stringify(FleetCore.write(v)))))
-			if core.all.any(func(v: Dictionary) -> bool: return v.is_empty()):
+			if not v["yard"].get(name) is Array or (v["yard"][name] as Array).size() != core.all.size():
+				return "the vehicles of %s cannot be read again" % name
+			core.all = (v["yard"][name] as Array).map(func(x: Variant) -> Dictionary: return FleetCore.read(x))
+			if core.all.any(func(x: Dictionary) -> bool: return x.is_empty()):
 				return "the vehicles of %s cannot be read again" % name
 	for name: String in plcs: # a memory module holds what is to be kept
-		var ins: Dictionary = {}
-		for t: String in plcs[name].prog.tags:
-			if plcs[name].prog.tags[t]["k"] in ["in", "ok"]:
-				ins[t] = plcs[name].get_(t)
-		plcs[name].reset(JSON.parse_string(JSON.stringify(plcs[name].kept(true))))
-		for t: String in ins:
-			plcs[name].put(t, ins[t])
+		plcs[name].reset(v["plc"].get(name))
+	for box: String in v["store"]:
+		if stores.has(box):
+			var bad: String = _box(stores[box]["items"], v["store"][box])
+			if bad != "":
+				return bad
+	for name: String in machines:
+		var m: Variant = v["machine"].get(name)
+		if not m is Dictionary:
+			return "the machine %s cannot be read again" % name
+		var e: Dictionary = machines[name]["e"]
+		for box: String in ["in", "out"]:
+			var bad: String = _box(e[box], m.get(box))
+			if bad != "":
+				return bad
+		e["done"] = maxi(int(m.get("done", 0)), 0)
+		e["joule"] = maxf(float(m.get("joule", 0.0)), 0.0)
+		e["sum"] = maxi(int(m.get("sum", 0)), 0)
+		machines[name]["sum"] = e["sum"]
+	for t: String in stand:
+		stand[t] = int(v.get("stand", {}).get(t, 0) != 0)
+	return ""
+
+
+static func _box(box: Dictionary, v: Variant) -> String:
+	if not v is Dictionary:
+		return "a store cannot be read again"
+	box.clear()
+	for id: Variant in v:
+		if not id is String or not ItemDB.is_item(id) and id != "part" or GameSession._int_in(v[id], 1, 100000) == null:
+			return "a store cannot be read again"
+		box[id] = int(v[id])
 	return ""

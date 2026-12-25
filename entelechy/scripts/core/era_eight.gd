@@ -11,10 +11,12 @@ const HOUSED: Array = ["L", "N", "+", "-", "ON", "READY"]
 const FEELS: Dictionary = {"type": "gadget", "posts": ["+", "-", "OUT"], "gives": [2], "v": 10.0, "w": 0.1, "ohm": 1000.0, "links": 4}
 const COILS: Dictionary = {"type": "gadget", "posts": ["+", "-", "A", "B"], "gives": [], "v": 10.0, "w": 2.0, "ohm": 50.0, "links": 4}
 const ENDS: Dictionary = {"type": "gadget", "posts": ["+", "-", "HOME", "END"], "gives": [2, 3], "v": 10.0, "w": 0.2, "ohm": 500.0, "links": 4}
+const SHOP: Array = ["L", "N", "+", "-", "START", "STOP", "CLAMPED", "RESET", "READY", "RUN", "DONE", "ALARM"]
+const STAND_POSTS: Array = ["L", "N", "+", "-", "IN1", "IN2", "IN3", "IN4", "OUT1", "OUT2", "OUT3", "OUT4"]
 const GRIPS: Dictionary = {"type": "gadget", "posts": ["+", "-", "TIGHT"], "gives": [2], "v": 10.0, "w": 0.2, "ohm": 500.0, "links": 4}
 
 ## Those that take in what a belt brings from behind.
-const FEEDS: PackedStringArray = ["hydraulic_lift", "air_pusher", "air_gate", "air_gripper"]
+const FEEDS: PackedStringArray = ["hydraulic_lift", "air_pusher", "air_gate", "air_gripper", "measuring_station", "machine_stand"]
 
 const MACHINES: Dictionary = {
 	# ---- oil
@@ -65,6 +67,20 @@ const MACHINES: Dictionary = {
 		"role": "Jaws on a sliding arm. Air in G closes them on a piece behind, the arm carries it to the front, and without air they let go, wherever that is."},
 	"air_clamp": {"name": "Air clamp", "group": "Fluid power", "ports": [], "gadget": "fluid", "el": GRIPS, "clamps": true, "fluid": {"of": "air", "ports": ["A", "B"], "text": "cylinder {n} A B 63 20 60 mm\nwall {n} 40 mm"},
 		"role": "Holds light work on the machine in front of it. That machine then works only while the clamp is tight."},
+	# ---- machine tools
+	"cnc_lathe": {"name": "CNC lathe", "group": "Processing", "ports": [], "covers": [Vector2i(0, 1)], "shop": true, "el": {"type": "housing", "posts": SHOP, "v": 400.0, "w": 7500.0, "links": 12},
+		"role": "Cuts round parts out of a bar, step after step as their job says. Tools go in by hand and wear by what they cut. A worn one gives misfit parts, a blunt one breaks. Pour cutting fluid in: dry tools last a third."},
+	"cnc_mill": {"name": "CNC mill", "group": "Processing", "ports": [], "covers": [Vector2i(0, 1)], "shop": true, "el": {"type": "housing", "posts": SHOP, "v": 400.0, "w": 7500.0, "links": 12},
+		"role": "Cuts plates, pockets, holes and gears out of a block. What it cuts comes out as steel scrap. It starts by itself, or on a signal at START when that is wired."},
+	"polymer_printer": {"name": "Polymer printer", "group": "Processing", "ports": [], "shop": true, "el": {"type": "housing", "posts": SHOP, "v": 230.0, "w": 1300.0, "links": 12},
+		"role": "Lays a part down out of wire, layer on layer. It needs no tools and no clamp, and more time. Half a minute without current and the part comes loose."},
+	"measuring_station": {"name": "Measuring station", "group": "Own machines", "ports": [], "shop": true, "el": {"type": "housing", "posts": ["L", "N", "+", "-", "PASS", "REJECT"], "v": 230.0, "w": 500.0, "links": 8},
+		"role": "Feels every piece that comes from behind for two seconds. Good ones go on to the front, others to the right. Click it with a part to say which one is good."},
+	# ---- machines of one's own
+	"machine_bench": {"name": "Machine assembly bench", "group": "Processing", "ports": [], "covers": [Vector2i(0, 1)], "inertia": 1.0, "friction": 0.4, "source": EraThree.LINE, "el": {"type": "motor", "posts": ["L", "N"], "v": 400.0, "w": 1500.0, "rpm": 120.0, "eff": 0.85},
+		"role": "Puts machines together: stands, and every machine whose plan you have closed. What goes in is what is in the plan."},
+	"machine_stand": {"name": "Machine stand", "group": "Own machines", "ports": [0], "inertia": 0.5, "friction": 0.1, "source": EraThree.LINE, "shop": true, "stand": true, "el": {"type": "housing", "posts": STAND_POSTS, "v": 400.0, "w": 12000.0, "links": 14},
+		"role": "Bears a machine of your own. Material comes from behind, what is made leaves to the front and what is bad to the right. Signals go to IN1 to IN4 and come from OUT1 to OUT4. Without a wire at IN1 it is told to run."},
 }
 
 
@@ -80,3 +96,63 @@ static func port(kind: String, n: int) -> Vector3:
 const PORTS: Dictionary = {}
 
 const LIGHTS: Dictionary = {}
+
+## Which phase brings which part of the plans.
+const STAGE_OF: Dictionary = {15: 57, 16: 59, 17: 60, 18: 62}
+const STAGES: Array[Dictionary] = [
+	{"name": "Oil under pressure", "unlocks": ["hydraulic_oil", "hydraulic_hose", "honed_tube", "piston_rod", "hydraulic_cylinder", "gear_pump", "valve_spool", "valve_block", "filter_element", "gas_bladder", "press_frame", "press_die", "clamp_arm",
+			"hydraulic_unit", "relief_manifold", "oil_valve", "flow_regulator", "oil_junction", "oil_filter", "oil_cooler", "oil_accumulator", "hydraulic_press", "hydraulic_lift", "hydraulic_clamp", "hydraulic_motor", "pressure_transmitter", "flow_transmitter",
+			"pressed_panel", "pressed_shell", "bearing_set", "coined_contact"],
+		"why": "A hand can push a pump that lifts a lorry. Oil does not give way: what goes in on one side comes out on the other, slower and stronger.",
+		"goals": [
+			["unit", "Build a hydraulic unit", "placed:hydraulic_unit", 1],
+			["fill", "Pour 6 cans of hydraulic oil", "oil_cans", 6],
+			["power", "Prove a hydraulic power unit", "verified:BP-151", 1],
+			["press", "Prove a hydraulic press", "verified:BP-160", 1],
+			["panels", "Press 20 panels", "made:pressed_panel", 20]]},
+	{"name": "Air that works", "unlocks": ["air_hose", "compressor_head", "air_cylinder", "air_jaws", "silencer", "air_compressor", "air_tank", "air_service_unit", "air_junction", "air_valve", "air_pusher", "air_gate", "air_gripper", "air_clamp"],
+		"why": "Where oil is strong, air is quick, clean and cheap to lose. It pushes, sorts, grips and lets go.",
+		"goals": [
+			["air", "Build an air compressor", "placed:air_compressor", 1],
+			["tank", "Build an air tank", "placed:air_tank", 1],
+			["supply", "Prove an air compressor", "verified:BP-165", 1],
+			["pick", "Prove a pneumatic pick unit", "verified:BP-170", 1],
+			["leak", "Prove how a leak is found", "verified:BP-174", 1]]},
+	{"name": "Made to measure", "unlocks": ["frame_rail", "machine_plate"],
+		"why": "A drawing with numbers on it is a promise. Whoever writes one can say beforehand what will break and what will not fit.",
+		"goals": [
+			["gear", "Prove a gear of your measures", "verified:BP-176", 1],
+			["shaft", "Prove a shaft of your measures", "verified:BP-178", 1],
+			["parts", "Prove 6 plans of parts", "plan:part", 6],
+			["housing", "Prove a bearing housing", "verified:BP-181", 1]]},
+	{"name": "Tools that follow a drawing", "unlocks": ["steel_stock", "bronze_stock", "cutting_fluid", "carbide_insert", "turning_tool", "twist_drill", "end_mill", "gear_cutter", "tool_holder", "tool_magazine", "main_spindle", "machine_bed", "feed_axis", "power_chuck", "misfit_part",
+			"cnc_lathe", "cnc_mill"],
+		"why": "The lathe turns, the cutter moves, and a list of numbers tells both where. The hundredth part is the same as the first, as long as somebody looks at the tool.",
+		"goals": [
+			["lathe", "Build a CNC lathe", "placed:cnc_lathe", 1],
+			["mill", "Build a CNC mill", "placed:cnc_mill", 1],
+			["turned", "Prove a turning job", "verified:BP-191", 1],
+			["change", "Prove a tool change", "verified:BP-198", 1],
+			["made", "Make 30 parts on machine tools", "cnc_parts", 30]]},
+	{"name": "Printed and measured", "unlocks": ["polymer_stock", "print_wire", "print_head", "heated_plate", "measuring_probe", "polymer_printer", "measuring_station"],
+		"why": "Some shapes cannot be cut. And whatever was made, by whichever way: nobody knows whether it is right until it is measured.",
+		"goals": [
+			["printer", "Build a polymer printer", "placed:polymer_printer", 1],
+			["housing", "Prove a printed housing", "verified:BP-202", 1],
+			["inspect", "Prove an inspection routine", "verified:BP-200", 1],
+			["measured", "Measure 50 parts", "measured", 50]]},
+	{"name": "Machines of your own", "unlocks": ["drive_kit", "machine_bench", "machine_stand"],
+		"why": "Nobody sells the machine that is needed here. Motor, screw, frame and a controller: from today on it is drawn, tried on paper and built.",
+		"goals": [
+			["bench", "Build a machine assembly bench", "placed:machine_bench", 1],
+			["unit", "Prove a motor-gearbox unit", "verified:BP-204", 1],
+			["actuator", "Prove a linear actuator", "verified:BP-205", 1],
+			["mounted", "Put a machine of your own on a stand", "machine_mounted", 1]]},
+	{"name": "The precision factory", "unlocks": [],
+		"why": "Oil, air, drawings, tools and machines nobody else has. They make parts for each other now.",
+		"goals": [
+			["cnc", "Prove a CNC machine cell", "verified:BP-209", 1],
+			["cell", "Prove a cell that makes machines", "verified:BP-210", 1],
+			["three", "Have 3 machines of your own at work", "machine_mounted", 3],
+			["made", "Make 100 pieces with machines of your own", "own_machine_made", 100]]},
+]

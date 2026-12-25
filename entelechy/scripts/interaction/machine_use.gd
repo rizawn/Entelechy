@@ -50,13 +50,13 @@ func operate(cell: Vector2i, kind: String) -> void:
 		"workbench":
 			i.machine_opened.emit(cell)
 			return
-		"sorter":
+		"sorter", "measuring_station":
 			var id: String = i.held()
 			if i.session.is_creative(): # no materials in the hand there: step through them
 				var all: Array = ItemDB.ITEMS.keys()
 				id = all[(all.find(b.get("filter", "")) + 1) % all.size()]
 			i.build.configure(cell, "filter", id if id != "" else null)
-			i.toast.emit("Sorter: %s goes ahead" % ItemDB.item_name(id).to_lower() if id != "" else "Sorter: nothing chosen, everything goes to the right", 0)
+			i.toast.emit("%s: %s goes ahead" % [name_, ItemDB.item_name(id).to_lower()] if id != "" else "%s: nothing chosen, %s" % [name_, "everything goes to the right" if kind == "sorter" else "only misfit parts go to the right"], 0)
 		_:
 			i.toast.emit("%s has no direct action" % name_, 0)
 			return
@@ -158,7 +158,7 @@ func prompt(cell: Vector2i, kind: String) -> String:
 			return "[LMB] Next gear   (now %s)" % BuildingDB.GEARBOX_NAMES[int(b.get("gear", 0))]
 		"pulley":
 			return "[LMB] %s" % ("Hang the belt here" if belt_from != null else "Hang or take off a belt")
-		"sorter":
+		"sorter", "measuring_station":
 			return "[LMB] Sort out what you hold   (now %s)" % (ItemDB.item_name(b["filter"]).to_lower() if b.has("filter") else "nothing")
 	return BuildingDB.display_name(kind)
 

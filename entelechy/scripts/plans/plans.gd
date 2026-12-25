@@ -5,7 +5,7 @@ extends RefCounted
 ## design: {kind: "plan", sort, name, of, v, note, text, tests: [{n, x}], revs: [{n, fp, text, tests}], next}
 ## What a machine was given is a copy of its own: later work on the plan does not reach it.
 
-const SORTS: Dictionary = {"plc": "Program of a controller", "robot": "Program of a robot", "cell": "Cell of robots and controllers", "net": "Controllers on one cable", "fluid": "Circuit of oil or air", "part": "Parts made to measure", "job": "Job of a machine tool"}
+const SORTS: Dictionary = {"plc": "Program of a controller", "robot": "Program of a robot", "cell": "Cell of robots and controllers", "net": "Controllers on one cable", "fluid": "Circuit of oil or air", "part": "Parts made to measure", "job": "Job of a machine tool", "machine": "Machine of one's own"}
 ## What a new one of each sort begins with.
 const FIRST: Dictionary = {
 	"plc": "// one line is one rung\nin START 1.1\nout LAMP 2.1\nLAMP = START\n",
@@ -14,6 +14,7 @@ const FIRST: Dictionary = {
 	"fluid": "unit H oil 50\npump PUMP TANK P 20 l/min 200 bar 5.5 kW\nrelief RV P TANK 160 bar\nvalve V P TANK A B\ncylinder CYL A B 63 36 400 mm\n",
 	"part": "gear PINION steel teeth=18 module=2 width=20 bore=15\nshaft IN steel diameter=15 length=100\njoin PINION IN\nturn IN PINION\n",
 	"job": "unit L lathe\nbar steel 32 117\nmake shaft steel diameter=30 length=100\ntool 1 turning_tool\nclamp\nT1\nface 1\nturn 30 104\ncut 100\nrelease\n",
+	"machine": "unit D drive\nmotor M 0.75 kW 1450 rpm\ngearbox 1:10 96 %\nbelt 100 mm 2 m IN OUT\nwire STAND.IN1 D.M\nwire D.RUNS STAND.OUT1\n",
 	"net": "unit HEAD plc 1\nnode IO 7\nswitch ON \"On\"\nIO.OUT1 = ON\nunit IO bus 7\n",
 }
 const TEXT: int = 30000
@@ -38,7 +39,7 @@ static func faults(sort: String, text: String) -> Array:
 	match sort:
 		"plc":
 			return PlcText.read(text).faults
-		"robot", "cell", "net", "fluid", "job":
+		"robot", "cell", "net", "fluid", "job", "machine":
 			return CellBench.faults(sort, text)
 		"part":
 			return PartCore.read(text).faults
@@ -50,7 +51,7 @@ static func try(sort: String, text: String, x: String) -> Dictionary:
 	match sort:
 		"plc":
 			return PlcBench.check(PlcText.read(text), x)
-		"robot", "cell", "net", "fluid", "job":
+		"robot", "cell", "net", "fluid", "job", "machine":
 			return CellBench.check(sort, text, x)
 		"part":
 			return PartCore.check(text, x)
@@ -80,10 +81,17 @@ static func changed(d: Dictionary) -> bool:
 	return last(d).is_empty() or last(d)["fp"] != mark(d["text"]) or last(d)["tests"] != d["tests"]
 
 
+## Things made after the last revision are still in the works. They would change under everybody's hands, so a job or
+## a machine keeps its revision until they are used up; a copy of the plan is free to go on.
+static func held(s: GameSession, id: String) -> bool:
+	var d: Dictionary = s.designs[id]
+	return d["sort"] in ["job", "machine"] and not last(d).is_empty() and changed(d) and Designs.in_use(s, id)
+
+
 ## Closes the draft as a revision when `found`, what examine() said, is good. Its number, 0 when not.
 static func freeze(s: GameSession, id: String, found: Dictionary) -> int:
 	var d: Dictionary = s.designs[id]
-	if not found["ok"]:
+	if not found["ok"] or held(s, id):
 		return 0
 	if not changed(d):
 		return last(d)["n"]
@@ -93,6 +101,8 @@ static func freeze(s: GameSession, id: String, found: Dictionary) -> int:
 	d["next"] = n + 1
 	(d["revs"] as Array).append({"n": n, "fp": mark(d["text"]), "text": d["text"], "tests": (d["tests"] as Array).duplicate(true)})
 	s.dirty = true
+	Designs._register(id, d)
+	RecipeDB.changed()
 	s.count_stat("verified", 1)
 	s.count_stat("plan:" + String(d["sort"]), 1)
 	for official: String in proves(d):

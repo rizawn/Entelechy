@@ -19,11 +19,30 @@ func _means(cell: Vector2i, kind: String) -> String:
 		return "oil"
 	if i.held() == "filter_element" and kind == "oil_filter":
 		return "element"
+	if BuildingDB.INFO[kind].has("shop") and i.sim.plant.boards.runs.has(cell):
+		return _serves(cell, kind)
 	if kind != "storage_rack" or BuildingDB.LINKS.has(i.held()):
 		return ""
 	if i.held() != "":
 		return "fill"
 	return "empty" if WarehouseUnit.bins(i.session.buildings[cell]).any(func(x: Array) -> bool: return int(x[1]) > 0) else ""
+
+
+func _serves(cell: Vector2i, kind: String) -> String:
+	var b: Dictionary = i.session.buildings[cell]
+	var u: ShopUnit = i.sim.plant.boards.runs[cell]
+	var id: String = i.held()
+	if kind == "measuring_station" or BuildingDB.LINKS.has(id):
+		return ""
+	if id == "":
+		return "clear" if u.stopped() else ""
+	if id.begins_with("machine_d") and kind == "machine_stand":
+		return "mount" if not b.has("built") else ""
+	if id == "cutting_fluid" and kind != "polymer_printer":
+		return "wet"
+	if CncText.TOOLS.has(id):
+		return "tool"
+	return "stock" if kind == "machine_stand" and b.has("built") and ShopUnit.wants(b).has(id) else ""
 
 
 func prompt(cell: Vector2i, kind: String) -> String:
@@ -36,6 +55,16 @@ func prompt(cell: Vector2i, kind: String) -> String:
 			return "[LMB] Pour ten litres in"
 		"element":
 			return "[LMB] Put a new filter element in"
+		"clear":
+			return "[LMB] Clear the alarm"
+		"mount":
+			return "[LMB] Put your machine on the stand"
+		"wet":
+			return "[LMB] Pour cutting fluid in"
+		"tool":
+			return "[LMB] Put the tool into the magazine"
+		"stock":
+			return "[LMB] Give it %s" % ItemDB.item_name(i.held()).to_lower()
 		"empty":
 			return "[LMB] Take what lies on the lowest shelf"
 	return "[T] another number   (stop %d)" % int(i.session.buildings[cell].get("stop", 0)) if kind == "agv_stop" else "Take something in your hand to put it on a shelf" if kind == "storage_rack" else ""
@@ -70,6 +99,7 @@ func operate(cell: Vector2i, kind: String) -> bool:
 				i._toast("Does not work: %s" % why, 2)
 				return true
 			i.plant._spend("hydraulic_oil", 1)
+			i.session.count_stat("oil_cans", 1)
 			i.session.dirty = true
 			i.acted.emit("feed", i.build.model_position(cell))
 		"element":
@@ -77,6 +107,28 @@ func operate(cell: Vector2i, kind: String) -> bool:
 				i._toast("The old one is still good", 2)
 				return true
 			i.plant._spend("filter_element", 1)
+			i.session.dirty = true
+			i.acted.emit("feed", i.build.model_position(cell))
+		"clear", "mount", "wet", "tool", "stock":
+			var id: String = i.held()
+			var many: int = 1
+			if _means(cell, kind) == "stock":
+				many = ShopUnit.HOLDS if i.session.is_creative() else mini(ShopUnit.HOLDS, i.session.inventory.count(id))
+			var went: int = 0
+			var no: Variant = null
+			for _k in many:
+				no = i.sim.plant.boards.runs[cell].serve(id)
+				if no != "":
+					break
+				went += 1
+			if went == 0:
+				i._toast("Does not work: %s" % (no if no != null else "it has no use for that now"), 2)
+				return true
+			if id.begins_with("machine_d"):
+				i.session.count_stat("machine_mounted", 1)
+				i.sim.mark_dirty()
+			if id != "":
+				i.plant._spend(id, went)
 			i.session.dirty = true
 			i.acted.emit("feed", i.build.model_position(cell))
 		"empty":

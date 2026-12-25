@@ -260,7 +260,7 @@ func accepts(cell: Vector2i, id: String, from: Vector2i, now: bool, seen: Dictio
 	if BuildingDB.INFO[b["kind"]].has("motion"):
 		return MotionUnit.is_near(cell, b, at) and (not now or MotionUnit.takes(b))
 	if EraEight.FEEDS.has(b["kind"]):
-		return from == BuildingDB.beyond(cell, b, int(b["rot"]) + 2) and (not now or FluidNet.room_for(b))
+		return from == BuildingDB.beyond(cell, b, int(b["rot"]) + 2) and (not now or _feeds(b, id)) and (b["kind"] != "machine_stand" or b.has("built") and ShopUnit.wants(b).has(id))
 	if BuildingDB.is_station(b["kind"]):
 		var e: Dictionary = session.crusher_entry(cell)
 		if Processing.takes(e, id) and (not now or int(e["in"].get(id, 0)) < Processing.feed_limit(e, id)):
@@ -276,6 +276,10 @@ func accepts(cell: Vector2i, id: String, from: Vector2i, now: bool, seen: Dictio
 		if to != from and accepts(to, id, cell, now, seen):
 			return true
 	return false
+
+
+static func _feeds(b: Dictionary, id: String) -> bool:
+	return ShopUnit.room_for(b, id) if BuildingDB.INFO[b["kind"]].has("shop") else FluidNet.room_for(b)
 
 
 ## True when give() would take the piece at this moment.
@@ -308,7 +312,7 @@ func give(cell: Vector2i, id: String, from: Vector2i) -> bool:
 	if BuildingDB.INFO[b["kind"]].has("motion"):
 		return MotionUnit.is_near(cell, b, at) and MotionUnit.put(b, id)
 	if EraEight.FEEDS.has(b["kind"]):
-		if from != BuildingDB.beyond(cell, b, int(b["rot"]) + 2) or not FluidNet.room_for(b):
+		if from != BuildingDB.beyond(cell, b, int(b["rot"]) + 2) or not _feeds(b, id):
 			return false
 		Processing._change(b.get_or_add("feed", {}), id, 1)
 		return true
@@ -369,6 +373,8 @@ static func contents(s: GameSession, cell: Vector2i) -> Dictionary:
 	WarehouseUnit.contents(b, out)
 	if BuildingDB.INFO[b["kind"]].has("fluid"):
 		FluidNet.contents(b, out)
+	if BuildingDB.INFO[b["kind"]].has("shop"):
+		ShopUnit.contents(b, out)
 	if b.get("memory", false) and b["kind"] == "plc_cpu":
 		out["plc_memory"] = 1
 	if b.has("held"):

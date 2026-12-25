@@ -28,12 +28,12 @@ static func recipes() -> Dictionary:
 
 
 static func stages() -> Array[Dictionary]:
-	return EraSix.STAGES + EraSeven.STAGES
+	return EraSix.STAGES + EraSeven.STAGES + EraEight.STAGES
 
 
 ## Phase that brings the plans of a part of the PlanBook.
 static func stage_of(tier: int) -> int:
-	return EraSix.STAGE_OF.merged(EraSeven.STAGE_OF).get(tier, 1)
+	return EraSix.STAGE_OF.merged(EraSeven.STAGE_OF).merged(EraEight.STAGE_OF).get(tier, 1)
 
 
 static func el_of(kind: String) -> Dictionary:
@@ -44,7 +44,7 @@ static func el_of(kind: String) -> Dictionary:
 ## Everything with parts that move or light up: LIGHTS, and the lamp nearly every electronic machine has.
 static func glowing() -> Dictionary:
 	var out: Dictionary = {}
-	var lights: Dictionary = EraSix.LIGHTS.merged(EraSeven.LIGHTS)
+	var lights: Dictionary = EraSix.LIGHTS.merged(EraSeven.LIGHTS).merged(EraEight.LIGHTS)
 	var all: Dictionary = own()
 	for k: String in all:
 		if lights.has(k):

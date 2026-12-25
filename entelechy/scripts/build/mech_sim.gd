@@ -221,7 +221,7 @@ func _gather_inputs() -> void:
 	for cell: Vector2i in _plant_driven:
 		var at: int = (net.node_of[cell] as Vector2i).x * 3
 		if int(BuildingDB.INFO[session.buildings[cell]["kind"]]["source"]) == EraThree.LINE:
-			var line: Vector2 = plant.fluids.line_of(cell) if BuildingDB.INFO[session.buildings[cell]["kind"]].has("fluid") else plant.current.line_of(cell)
+			var line: Vector2 = plant.fluids.line_of(cell) if BuildingDB.INFO[session.buildings[cell]["kind"]].has("fluid") else plant.stand_line(cell) if BuildingDB.INFO[session.buildings[cell]["kind"]].has("stand") else plant.current.line_of(cell)
 			_inputs[at] = line.x
 			_inputs[at + 2] = line.y
 		else:

@@ -49,6 +49,10 @@ static func looks_like(item: String) -> String:
 			return "copper_clad_board"
 		"placed_", "soldered_", "board_":
 			return "motherboard"
+		"part_":
+			return "machine_plate"
+		"machine_":
+			return "machine_stand"
 	return item
 
 
@@ -134,14 +138,16 @@ static func in_use(s: GameSession, id: String) -> bool:
 			return true
 		if (b.get("rack", []) as Array).any(func(x: Variant) -> bool: return x is Dictionary and (has.call(x["made"]))):
 			return true
-		if has.call(b.get("held")) or has.call(b.get("filter")) or has.call(b.get("made")):
+		if ["bins", "feed", "works", "in"].any(func(k: String) -> bool: return b.has(k) and str(b[k]).contains(tail + "\"")):
+			return true
+		if has.call(b.get("built")) or has.call(b.get("held")) or has.call(b.get("filter")) or has.call(b.get("made")):
 			return true
 		if b.has("bread") and (b["bread"].get("parts", []) as Array).any(func(p: Dictionary) -> bool: return has.call(p["k"])):
 			return true
 	for e: Dictionary in s.crushers.values():
 		if has.call(e["recipe"]) or (e.get("queue", []) as Array).any(func(x: Array) -> bool: return has.call(x[0])) or e["in"].keys().any(has) or e["out"].keys().any(has):
 			return true
-	for t: Variant in s.trains:
+	for t: Variant in s.trains + s.vehicles:
 		if str(t).contains(tail + "\""):
 			return true
 	if s.designs[id]["kind"] == "sheet":
@@ -310,6 +316,9 @@ static func _unregister(id: String) -> void:
 	for prefix: String in STEPS.keys() + ["chip_"]:
 		ItemDB.ITEMS.erase(prefix + id)
 		RecipeDB.RECIPES.erase(prefix + id)
+	for prefix: String in ["part_", "machine_"]:
+		ItemDB.ITEMS.erase(prefix + id)
+		RecipeDB.RECIPES.erase(prefix + id)
 	RecipeDB.RECIPES.erase("by_hand_" + id)
 	RecipeDB.RECIPES.erase("make_" + id)
 	RecipeDB.RECIPES.erase("etch_by_hand_" + id)
@@ -325,6 +334,8 @@ static func _register(id: String, d: Dictionary) -> void:
 		ElParts.forget("chip_" + id)
 		ItemDB.ITEMS["chip_" + id] = {"name": d["name"], "group": "component", "desc": "A chip of your own: %d gates, %d pins." % [d["gates"], Chips.pins_of("chip_" + id).size()]}
 		RecipeDB.RECIPES["chip_" + id] = {"in": {"mounted_logic_die": ceili(int(d["gates"]) / 32.0), "ic_package": 1}, "out": {"chip_" + id: 1}, "at": "packaging_press", "load": 14.0, "work": 2, "own": true}
+	elif d["kind"] == "plan":
+		_plan(id, d)
 	elif d.get("lost", false):
 		var step: String = ""
 		for prefix: String in STEPS:
@@ -351,6 +362,26 @@ static func _register(id: String, d: Dictionary) -> void:
 		r["etch_by_hand_" + id] = {"in": {stuff["blank"]: size, "etch_resist": 2, stuff["coat"]: 1}, "out": {"bare_" + id: 1}, "at": "electronics_workbench", "needs": "hand_drill", "own": true}
 		r["by_hand_" + id] = {"in": {"bare_" + id: 1, "solder_wire": 1 + (d["pcb"]["parts"] as Array).size() / 8, "flux": 1}.merged(parts), "out": {"board_" + id: 1}, "at": "electronics_workbench", "needs": "fine_soldering_iron", "own": true}
 	RecipeDB.changed()
+
+
+## What a closed job makes on a machine tool, and the machine that a closed plan becomes at the assembly bench.
+static func _plan(id: String, d: Dictionary) -> void:
+	var rev: Dictionary = Plans.last(d)
+	if rev.is_empty() or not d["sort"] in ["job", "machine"] or not CellBench.faults(d["sort"], rev["text"]).is_empty():
+		return
+	if d["sort"] == "machine":
+		ItemDB.ITEMS["machine_" + id] = {"name": "Machine: %s" % d["name"], "group": "part", "desc": "A machine of your own. Put it on a machine stand."}
+		RecipeDB.RECIPES["machine_" + id] = {"in": MachineBill.of(rev["text"]), "out": {"machine_" + id: 1}, "at": "machine_bench", "load": 60.0, "work": 4, "own": true}
+		return
+	for u: Array in CellBench.split("job", rev["text"])["units"]:
+		if JobBook.AT.has(u[1]):
+			var c: CncText = CncText.read(u[4], u[1])
+			var item: String = JobBook.item_of(c)
+			if item == "part":
+				item = "part_" + id
+				ItemDB.ITEMS[item] = {"name": "Part: %s" % d["name"], "group": "part", "desc": "A part of your own: %s of %s." % [c.part["k"], c.stock["of"]]}
+			RecipeDB.RECIPES["part_" + id] = {"in": c.needs(), "out": {item: 1}, "at": JobBook.AT[u[1]], "text": u[4], "own": true}
+			return
 
 
 # ---------------------------------------------------------------- save

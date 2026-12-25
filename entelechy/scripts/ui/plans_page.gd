@@ -175,7 +175,7 @@ func freeze() -> void:
 	examine()
 	if _found["ok"]:
 		var n: int = Plans.freeze(session, chosen, _found)
-		note = "Revision %d: it passed its tests and never changes again." % n
+		note = "Revision %d: it passed its tests and never changes again." % n if n > 0 else "What was made after the last revision is still in use. Use it up, or bring the text into a new plan"
 		worked.emit("craft")
 	refresh()
 

@@ -492,6 +492,11 @@ func _tap() -> void:
 			session.dirty = true
 
 
+## What a machine of one's own gives a shaft.
+func stand_line(cell: Vector2i) -> Vector2:
+	return (boards.runs[cell] as StandUnit).line() if boards.runs.get(cell) is StandUnit else Vector2.ZERO
+
+
 ## What drives a steam engine right now, 0..1.
 func input_of(cell: Vector2i) -> float:
 	var b: Dictionary = session.buildings[cell]

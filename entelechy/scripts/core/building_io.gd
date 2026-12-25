@@ -91,6 +91,10 @@ static func _read_plant(e: Dictionary, b: Dictionary) -> String:
 		var wrong: String = FluidNet.read(e, b)
 		if wrong != "":
 			return wrong
+	if info.has("shop"):
+		var bad: String = ShopUnit.read(e, b)
+		if bad != "":
+			return bad
 	if e.has("stop"):
 		b["stop"] = GameSession._int_in(e["stop"], 1, 999)
 		if b["stop"] == null or b["kind"] != "agv_stop":
@@ -148,6 +152,8 @@ static func write(b: Dictionary, row: Dictionary) -> void:
 	ElIo.write(b, row)
 	if BuildingDB.INFO[b["kind"]].has("fluid"):
 		FluidNet.write(b, row)
+	if BuildingDB.INFO[b["kind"]].has("shop"):
+		ShopUnit.write(b, row)
 	for k: String in ElGadgets.KEYS if BuildingDB.INFO[b["kind"]].has("gadget") else []:
 		if b.has(k):
 			row[k] = b[k].duplicate() if b[k] is Array else b[k]

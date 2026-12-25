@@ -191,7 +191,7 @@ const ALL: Dictionary = {
 			wire H.JAW.TIGHT M.CLAMPED
 			""",
 		"tests": [["It clamps, cuts and lets go", "STOCK=steel_stock*20 H.PUMP=1 wait=1 M.START^ wait=200 OUT?1 M.GOOD?1 H.JAW.TIGHT?0"], ["No oil: no cut", "STOCK=steel_stock*20 H.PUMP=0 wait=1 M.START^ wait=8 M.ALARM?2 M.SPIN?0"], ["The oil fails in the cut", "STOCK=steel_stock*20 H.PUMP=1 wait=1 M.START^ wait=8 M.SPIN?1 H.PUMP=0 H.RV.SET=5 wait=2 M.ALARM?2 M.SPIN?0 OUT?0"]]},
-	"BP-200": {"name": "CNC inspection routine", "tier": 17, "family": "tools", "sort": "job", "with": ["measuring_station", "measuring_probe", "cnc_lathe", "robot_cartesian"], "purpose": "Every part is felt: good ones go on, bad ones into a bin, and the lathe learns that its tool is worn.",
+	"BP-200": {"name": "CNC inspection routine", "tier": 17, "family": "tools", "sort": "job", "with": ["measuring_station", "measuring_probe", "cnc_lathe"], "purpose": "Every part is felt: good ones go on, bad ones into a bin, and the lathe learns that its tool is worn.",
 		"use": ["Behind every machine tool"], "limits": "A machine does not know that its part is wrong until something measures it. The probe in the machine stops the job at once; the station finds what the probe missed.",
 		"params": {"tol": [10, 2, 50, "Tolerance, hundredths of a mm"]},
 		"text": """

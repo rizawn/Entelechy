@@ -97,6 +97,6 @@ const RECIPES: Dictionary = {
 	"frame_rail": {"in": {"steel_ingot": 1}, "out": {"frame_rail": 3}, "at": "rolling_mill", "load": 55.0},
 	"machine_plate": {"in": {"steel_plate": 1}, "out": {"machine_plate": 1}, "at": "drill_press", "load": 45.0},
 	"drive_kit": {"in": {"motor_kit": 1, "pipe_flange": 1, "contactor": 1}, "out": {"drive_kit": 1}, "at": B, "needs": "wrench"},
-	"machine_stand": {"in": {"frame_rail": 8, "machine_plate": 2, "electrical_enclosure": 1, "steel_bolt": 16}, "out": {"machine_stand": 1}, "at": B, "needs": "adjustable_wrench"},
+	"machine_stand": {"in": {"frame_rail": 8, "machine_plate": 2, "electrical_enclosure": 1, "steel_bolt": 16}, "out": {"machine_stand": 1}, "at": "machine_bench", "load": 40.0, "work": 2},
 	"machine_bench": {"in": {"frame_rail": 6, "machine_plate": 3, "steel_bolt": 12, "crane_mast": 1}, "out": {"machine_bench": 1}, "at": B, "needs": "adjustable_wrench"},
 }
