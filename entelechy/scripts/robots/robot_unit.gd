@@ -6,7 +6,7 @@ extends RefCounted
 ## building: text: its program;  robot: its state, see RobotCore.fresh;  tray: pieces that fell at its foot
 
 ## Words in the names of what weighs next to nothing.
-const LIGHT: PackedStringArray = ["_chip", "_die", "_pins", "connector", "_lens", "_key", "_wafer", "package", "_film", "_foil", "suction", "contact_tip", "_mask", "_disc", "board_", "_board", "encoder"]
+const LIGHT: Array[String] = ["_chip", "_die", "_pins", "connector", "_lens", "_key", "_wafer", "package", "_film", "_foil", "suction", "contact_tip", "_mask", "_disc", "board_", "_board", "encoder"]
 const TALL: Dictionary = {"belt": 0.7, "crate": 0.8, "table": 0.9, "device": 1.3, "machine": 1.7}
 
 var plant: PlantSim = null
@@ -62,6 +62,38 @@ func deploy(text: String) -> String:
 	plant.session.dirty = true
 	plant.session.count_stat("robot_loaded", 1)
 	return ""
+
+
+## Puts a tool from the bag at its flange, or takes the one there off with "". "" or why not.
+func fit_tool(id: String) -> String:
+	if core.s["held"] != "":
+		return "It holds something: let it put that down first"
+	if core.busy() and not b.get("paused", false) and fed():
+		return "Stop it first"
+	var why: String = ElWork.give(plant.session, {core.s["tool"]: 1}) if core.s["tool"] != "" else ""
+	if why != "":
+		return why
+	core.s["tool"] = ""
+	if id != "":
+		why = ElWork.pay(plant.session, {id: 1})
+		if why == "":
+			core.s["tool"] = id
+	plant.session.dirty = true
+	return why
+
+
+## What stands around it: [[cell seen from it, kind, why out of reach], ...], nearest first.
+func around() -> Array:
+	var out: Array = []
+	for c: Vector2i in plant.session.buildings:
+		var far: Vector2i = c - cell
+		if far == Vector2i.ZERO or absi(far.x) > 5 or absi(far.y) > 5:
+			continue
+		var kind: String = plant.session.buildings[c]["kind"]
+		var own: Vector2i = Vector2i(far.x * BuildingDB.dir_of(b["rot"]).x + far.y * BuildingDB.dir_of(b["rot"]).y, far.x * BuildingDB.dir_of(int(b["rot"]) + 1).x + far.y * BuildingDB.dir_of(int(b["rot"]) + 1).y)
+		out.append([own, kind, RobotArm.solve(arm(), Vector3(own.x, own.y, 0.9), 90.0 if from_side(kind) else 0.0).get("why", "")])
+	out.sort_custom(func(x: Array, y: Array) -> bool: return x[0].length_squared() < y[0].length_squared())
+	return out.slice(0, 40)
 
 
 func _others() -> Dictionary:
@@ -325,6 +357,33 @@ func state() -> String:
 	if not fed():
 		return "NO CURRENT: it stands still%s" % (" and holds on to %s" % ItemDB.item_name(core.s["held"]).to_lower() if core.s["held"] != "" else "")
 	return core.state() + (" (stopped by hand)" if b.get("paused", false) else "")
+
+
+## Kilograms of what lies in a crate or on a belt or axis, -1 for a machine that carries nothing.
+static func weight(b_: Dictionary) -> float:
+	var kg: float = 0.0
+	if BuildingDB.is_crate(b_["kind"]):
+		for id: String in Logistics.crate_items(b_):
+			kg += kilos(id) * int(b_["items"][id])
+	elif BuildingDB.MOVERS.has(b_["kind"]):
+		for i: Array in Logistics.items_of(b_):
+			kg += kilos(i[0])
+	elif BuildingDB.INFO[b_["kind"]].has("motion"):
+		for id: String in b_.get("tray", {}):
+			kg += kilos(id) * int(b_["tray"][id])
+		for id: String in b_.get("seats", []):
+			kg += kilos(id) if id != "" else 0.0
+	else:
+		return -1.0
+	return kg
+
+
+## The tool at its flange and what it holds.
+static func contents(s: Dictionary, out: Dictionary) -> void:
+	if s.get("tool", "") != "":
+		out[s["tool"]] = int(out.get(s["tool"], 0)) + 1
+	if s.get("held", "") != "":
+		out[s["held"]] = int(out.get(s["held"], 0)) + int(s["many"])
 
 
 ## A state from an untrusted file, {} when what it holds is not to be believed.

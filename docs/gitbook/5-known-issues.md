@@ -11,7 +11,9 @@
 - **Known limitation:** the page Logic finds a short circuit for a table, not surely the shortest, and only up to a certain number of inputs.
 - **Known limitation:** a hundred controllers that all compute at once take more time than a small PC has. They fall behind and say so; at rest they cost nearly nothing.
 - **Basic:** a pump that is switched off runs on for ten to twenty seconds by its flywheel.
-- **Planned:** more industrial blueprints, for 0.7.5. Sequence controllers, robots and warehouses that run themselves: later than that.
+- **Not tested:** everything since 0.7.0 is built and checked piece by piece without a window. Nobody has played it, and the long tests were not run.
+- **Known limitation:** an arm takes as many pieces as it can lift, up to the number its program names. It feels walls and machines in the way of its tool, not in the way of its elbow.
+- **Known limitation:** a program of a controller is checked against its tests on a bench. A machine that behaves otherwise than the test says is not found by it.
 - **Not supported:** an operating system, files, colour or sound of a computer, radio, variable capacitors, a network outside of the game.
 - **Basic:** the bench has no undo. Taking a part off gives it back.
 - **Known limitation:** loops of shafts are refused.

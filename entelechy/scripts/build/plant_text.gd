@@ -15,6 +15,10 @@ static func diagnose(sim: MechSim, cell: Vector2i) -> String:
 		return sim.logistics.diagnose(cell)
 	if BuildingDB.group(kind) in ["Water", "Steam"] and p.misfit(cell) != "":
 		return "WRONG PORT: " + p.misfit(cell)
+	if BuildingDB.INFO[kind].get("by_robot", false):
+		var e: Dictionary = sim.session.crusher_entry(cell)
+		var why: String = Processing.problem(e)
+		return why if why != "" else "READY: it waits for a robot with an assembly tool"
 	if BuildingDB.is_station(kind):
 		return _station(b, sim.session.crusher_entry(cell))
 	match BuildingDB.like(kind):

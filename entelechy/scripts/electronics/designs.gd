@@ -13,7 +13,7 @@ extends RefCounted
 ## A released board or chip has items and recipes of its own as long as this world is open.
 
 const MOST: int = 200
-const KINDS: PackedStringArray = ["circuit", "board", "chip", "program", "sheet"]
+const KINDS: PackedStringArray = ["circuit", "board", "chip", "program", "sheet", "plan"]
 const CHIP_GATES: int = 64
 const CHIP_PINS: int = 18 # and the two of its supply
 ## Stages of a board: prefix of its item -> name.
@@ -397,6 +397,10 @@ static func read(v: Variant, s: GameSession) -> String:
 				if not raw.get("text") is String or String(raw["text"]).length() > Assembler.TEXT_MAX:
 					return "invalid program in a design"
 				d["text"] = raw["text"]
+			"plan":
+				d = Plans.read(raw)
+				if d.is_empty():
+					return "invalid plan"
 			"sheet":
 				d = SheetDesigns.read(raw)
 				if d.is_empty():

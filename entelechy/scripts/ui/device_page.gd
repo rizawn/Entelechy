@@ -74,6 +74,11 @@ func refresh() -> void:
 			_panel_keys()
 		"rack":
 			_rack()
+		"zone":
+			var n: int = b().get("zone", 1)
+			DeskPage.head(left, "Its number")
+			DeskPage.row(left, [["--", set_value.bind("zone", maxi(n - 10, 1))], ["-", set_value.bind("zone", maxi(n - 1, 1))], [str(n), refresh], ["+", set_value.bind("zone", mini(n + 1, 99))], ["++", set_value.bind("zone", mini(n + 10, 99))]])
+			DeskPage.say(left, "Robots whose programs have a zone with this number go in one after the other.", 12, UiKit.DIM)
 	if note != "":
 		DeskPage.say(side, note, 14, UiKit.WARN)
 	note = ""

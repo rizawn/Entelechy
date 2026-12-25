@@ -5,8 +5,8 @@ extends Node3D
 
 const NEAR: float = 7.0
 const INK: Color = Color(0.55, 1.0, 0.66)
-## kind -> [[middle of a pane, its size]]
-const PANES: Dictionary = {"computer": [[Vector3(0.0, 1.05, 0.092), Vector2(0.42, 0.30)]],
+## kind -> [[middle of a pane, its size, how it is turned]]
+const PANES: Dictionary = {"hmi_panel": [[Vector3(0.082, 1.163, 0.0), Vector2(0.56, 0.33), Vector3(-0.279, PI / 2.0, 0.0)]], "computer": [[Vector3(0.0, 1.05, 0.092), Vector2(0.42, 0.30)]],
 	"monitoring_station": [[Vector3(-0.10, 1.36, -0.180), Vector2(0.40, 0.26)], [Vector3(0.50, 1.36, -0.180), Vector2(0.40, 0.26)], [Vector3(1.10, 1.36, -0.180), Vector2(0.40, 0.26)]]}
 const LINES: int = 8 # of a station's pane
 
@@ -28,7 +28,8 @@ func _init(kind: String) -> void:
 		quad.material = dark
 		var tube: MeshInstance3D = MeshInstance3D.new()
 		tube.mesh = quad
-		tube.position = pane[0] - Vector3(0.0, 0.0, 0.004)
+		var turn: Basis = Basis.from_euler(pane[2]) if (pane as Array).size() > 2 else Basis.IDENTITY
+		tube.transform = Transform3D(turn, pane[0] - turn * Vector3(0.0, 0.0, 0.004))
 		tube.visible = false
 		tube.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		add_child(tube)
@@ -41,7 +42,7 @@ func _init(kind: String) -> void:
 		l.pixel_size = minf(pane[1].x / letter.x, pane[1].y / letter.y)
 		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_LEFT
 		l.vertical_alignment = VERTICAL_ALIGNMENT_TOP
-		l.position = pane[0] + Vector3(-pane[1].x, pane[1].y, 0.0) * 0.5
+		l.transform = Transform3D(turn, pane[0] + turn * Vector3(-pane[1].x, pane[1].y, 0.0) * 0.5)
 		l.visibility_range_end = NEAR
 		l.double_sided = false
 		add_child(l)
@@ -54,11 +55,26 @@ func update(run: Object) -> void:
 		says = [run.screen]
 	elif run is ElStation and run.on:
 		says = _table(run)
+	elif run is PanelUnit and run.on():
+		says = [_panel(run)]
 	for i in _glass.size():
 		_tubes[i].visible = not says.is_empty()
 		var text: String = says[i] if i < says.size() else ""
 		if _glass[i].text != text:
 			_glass[i].text = text
+
+
+static func _panel(run: PanelUnit) -> String:
+	var u: PlcUnit = run.unit()
+	if u == null:
+		return "NO CONNECTION"
+	var out: PackedStringArray = []
+	for w: Array in u.core.prog.screen:
+		var v: Variant = run.value(u, w[1])
+		if out.size() >= LINES or w[0] == "key" or w[0] == "alarm" and v == 0:
+			continue
+		out.append("%-16s %s" % [(w[2] if w[2] != "" else w[1]).left(16), "?" if v == null else "!" if w[0] == "alarm" else str(v) if w[0] in ["show", "set"] else "ON" if v != 0 else "OFF"])
+	return "\n".join(out) if not out.is_empty() else "READY"
 
 
 static func _table(run: ElStation) -> PackedStringArray:

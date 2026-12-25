@@ -187,7 +187,7 @@ func store_of(cell: Vector2i) -> Variant:
 	var b: Dictionary = session.buildings[c]
 	if BuildingDB.is_station(b["kind"]):
 		return session.crusher_entry(c)["out"]
-	return crate_items(b) if BuildingDB.is_crate(b["kind"]) else b.get("tray") if BuildingDB.like(b["kind"]) in ["boiler", "tree_tap"] else null
+	return crate_items(b) if BuildingDB.is_crate(b["kind"]) else b.get("tray") if BuildingDB.like(b["kind"]) in ["boiler", "tree_tap"] or BuildingDB.INFO[b["kind"]].get("motion", "") == "axis" else null
 
 
 ## A machine pushes its products into a mover or crate on its output side.
@@ -246,6 +246,7 @@ static func hand_over(s: GameSession, b: Dictionary, id: String, amount: int) ->
 ## True when `id` can go into `cell`, looking along the movers to what stands at their end.
 ## now: that place must also have room for it, not only a use.
 func accepts(cell: Vector2i, id: String, from: Vector2i, now: bool, seen: Dictionary = {}) -> bool:
+	var at: Vector2i = cell
 	cell = session.covers.get(cell, cell)
 	if not session.buildings.has(cell):
 		if id == "wet_concrete" and Concrete.pour_at(session, cell, 0) > 0:
@@ -256,6 +257,8 @@ func accepts(cell: Vector2i, id: String, from: Vector2i, now: bool, seen: Dictio
 	var b: Dictionary = session.buildings[cell]
 	if BuildingDB.is_crate(b["kind"]):
 		return crate_room(b, id) > 0 or not now
+	if BuildingDB.INFO[b["kind"]].has("motion"):
+		return MotionUnit.is_near(cell, b, at) and (not now or MotionUnit.takes(b))
 	if BuildingDB.is_station(b["kind"]):
 		var e: Dictionary = session.crusher_entry(cell)
 		if Processing.takes(e, id) and (not now or int(e["in"].get(id, 0)) < Processing.feed_limit(e, id)):
@@ -288,6 +291,7 @@ func _has_gap(b: Dictionary) -> bool:
 
 ## Puts one piece into the building at `cell`. False (and nothing changes) when it does not fit.
 func give(cell: Vector2i, id: String, from: Vector2i) -> bool:
+	var at: Vector2i = cell
 	cell = session.covers.get(cell, cell)
 	if not session.buildings.has(cell):
 		return id == "wet_concrete" and Concrete.pour_at(session, cell, 1) > 0
@@ -299,6 +303,8 @@ func give(cell: Vector2i, id: String, from: Vector2i) -> bool:
 		if ItemDB.group(id) != "raw":
 			session.count_stat("stored_auto", 1)
 		return true
+	if BuildingDB.INFO[b["kind"]].has("motion"):
+		return MotionUnit.is_near(cell, b, at) and MotionUnit.put(b, id)
 	if BuildingDB.INFO[b["kind"]].has("fire") and fuel_count(b) == 0 and stoke(b, id, 1) == 1:
 		return true # a cold fire comes before the tray of what is fuel and material in one
 	if BuildingDB.is_station(b["kind"]):
@@ -348,6 +354,13 @@ static func contents(s: GameSession, cell: Vector2i) -> Dictionary:
 	for box: String in ["coals", "tray"]:
 		for id: String in b.get(box, {}):
 			out[id] = int(out.get(id, 0)) + int(b[box][id])
+	if b.has("robot"):
+		RobotUnit.contents(b["robot"], out)
+	for id: String in b.get("seats", []):
+		if id != "":
+			out[id] = int(out.get(id, 0)) + 1
+	if b.get("memory", false):
+		out["plc_memory"] = 1
 	if b.has("held"):
 		out[b["held"]] = int(out.get(b["held"], 0)) + int(b.get("grip", 1))
 	for id: String in b.get("gears", []):

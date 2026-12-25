@@ -65,12 +65,7 @@ static func _takes(p: CircuitNet.Part, i: int) -> void:
 
 
 func load_kg() -> float:
-	var kg: float = 0.0
-	for id: String in b.get("tray", {}):
-		kg += RobotUnit.kilos(id) * int(b["tray"][id])
-	for id: String in b.get("seats", []):
-		kg += RobotUnit.kilos(id) if id != "" else 0.0
-	return kg
+	return RobotUnit.weight(b)
 
 
 ## Whether there was current for a movement of a tenth of a second.
@@ -141,6 +136,11 @@ func _hand_on(x: float) -> void:
 			Processing._change(b["tray"], id, -1)
 			b["sum_out"] = int(b.get("sum_out", 0)) + 1
 			return
+
+
+## Whether a cell is where pieces are put on: the near end of an axis, the side behind a table.
+static func is_near(cell_: Vector2i, b_: Dictionary, at: Vector2i) -> bool:
+	return at == cell_ or BuildingDB.INFO[b_["kind"]]["motion"] == "table" and at == cell_ + BuildingDB.dir_of(int(b_["rot"]) + 1)
 
 
 ## Whether a mover may put a piece on it.

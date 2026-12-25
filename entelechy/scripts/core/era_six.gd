@@ -77,9 +77,18 @@ const LIGHTS: Dictionary = {
 	"zone_marker": {},
 }
 
+## Everything with parts that move or light up: LIGHTS, and the lamp nearly every electronic machine has.
+static func glowing() -> Dictionary:
+	var out: Dictionary = {}
+	for k: String in MACHINES:
+		if LIGHTS.has(k) or MACHINES[k]["group"] == "Electronics" and not MACHINES[k].has("reads"):
+			out[k] = (LIGHTS.get(k, {}) as Dictionary).merged({} if k == "hmi_panel" else {"Glow": Vector3.ZERO})
+	return out
+
+
 ## The phase that brings the plans of a part of the PlanBook, and the first phase of this era.
-const FIRST: int = 45
-const STAGE_OF: Dictionary = {11: 46, 12: 49}
+const FIRST: int = 44
+const STAGE_OF: Dictionary = {11: 45, 12: 48}
 
 const STAGES: Array[Dictionary] = [
 	{"name": "Modular controllers", "unlocks": ["plc_cpu", "plc_supply", "plc_inputs", "plc_outputs", "plc_relays", "plc_analog_in", "plc_analog_out", "plc_counter", "plc_link", "mounting_rail", "module_casing", "backplane_connector",

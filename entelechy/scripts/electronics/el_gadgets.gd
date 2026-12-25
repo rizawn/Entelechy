@@ -98,6 +98,17 @@ func step() -> void:
 				b["lit"] = _bits(p, on, 2, 4)
 			"governor":
 				_governor(c, b, p, on, x, told)
+			"counter":
+				var sums: Array = b.get_or_add("counts", [0, 0, 0, 0])
+				for k in 4 if on else 0:
+					var l: int = level(p, k + 2)
+					if l == 1 and x.get(k, 1) == 0:
+						sums[k] = (int(sums[k]) + 1) % 65536
+						plant.session.dirty = true
+					if l >= 0:
+						x[k] = l
+			"zone":
+				_give(p, on, [plant.boards.reserved.has("zone %d" % int(b.get("zone", 1)))])
 	for c: Vector2i in halted:
 		if not hold.has(c) and plant.session.buildings.has(c):
 			plant.session.buildings[c].erase("halt")
@@ -341,12 +352,34 @@ static func text(plant_: PlantSim, c: Vector2i, b: Dictionary) -> String:
 		"tower":
 			var lit: Array = range(4).filter(func(k: int) -> bool: return int(b.get("lit", 0)) >> k & 1 == 1).map(func(k: int) -> String: return ["green", "yellow", "red", "horn"][k])
 			return supply + ("Dark" if lit.is_empty() else "Shows %s" % ", ".join(lit))
+		"counter":
+			return supply + "Counted %s" % ", ".join((b.get("counts", [0, 0, 0, 0]) as Array).map(func(n: int) -> String: return str(n)))
+		"zone":
+			var who: Variant = plant_.boards.reserved.get("zone %d" % int(b.get("zone", 1)))
+			return supply + "ZONE %d: %s" % [int(b.get("zone", 1)), "free" if who == null else "a robot is in it"]
+		"plc", "screen":
+			var run: Object = plant_.boards.runs.get(c)
+			if run != null:
+				return run.state()
+			var cpu: Array = plant_.boards.runs.keys().filter(func(n: Vector2i) -> bool: return plant_.boards.runs[n] is PlcUnit and (plant_.boards.runs[n].row["all"] as Array).has(c))
+			if cpu.is_empty():
+				return "IN NO ROW: it belongs to the right of a controller processor, side by side and turned the same way"
+			var slot: int = (plant_.boards.runs[cpu[0]].row["slots"] as Array).find(c)
+			return supply + ("MODULE %d of its controller" % (slot + 1) if slot >= 0 else "IN THE ROW of its controller")
 	return "Joins what is led to the same screw"
 
 
 ## What stands at each signal post, for the inspector and the logic probe.
 static func posts(p: CircuitNet.Part) -> PackedStringArray:
 	var out: PackedStringArray = []
+	if p.el.has("relays"):
+		for k in int(p.el["relays"]):
+			out.append("K%d %s" % [k + 1, "closed" if int(p.b.get("rel", 0)) >> k & 1 else "open"])
+		return out
+	if p.kind in ["plc_analog_in", "plc_analog_out"]:
+		for k in range(2, p.told.size()):
+			out.append("%s %.2f V" % [p.el["posts"][k], p.told[k]])
+		return out
 	for k in range(2, (p.el["posts"] as Array).size()):
 		if p.el["posts"][k] == "SPEED":
 			out.append("SPEED %.1f V" % at(p, k))
@@ -358,7 +391,7 @@ static func posts(p: CircuitNet.Part) -> PackedStringArray:
 
 # ---------------------------------------------------------------- save
 
-const KEYS: PackedStringArray = ["mode", "picks", "keys", "springs"]
+const KEYS: PackedStringArray = ["mode", "picks", "keys", "springs", "counts", "zone"]
 
 
 static func read(e: Dictionary, b: Dictionary) -> String:
@@ -369,6 +402,14 @@ static func read(e: Dictionary, b: Dictionary) -> String:
 			if n == null or what != k[1]:
 				return "invalid setting of a device"
 			b[k[0]] = n
+	if e.has("zone"):
+		b["zone"] = GameSession._int_in(e["zone"], 1, 99)
+		if b["zone"] == null or what != "zone":
+			return "invalid number of a zone"
+	if e.has("counts"):
+		if what != "counter" or not e["counts"] is Array or (e["counts"] as Array).size() != 4 or not (e["counts"] as Array).all(func(n: Variant) -> bool: return GameSession._int_in(n, 0, 65535) != null):
+			return "invalid counters"
+		b["counts"] = (e["counts"] as Array).map(func(n: Variant) -> int: return int(n))
 	if e.has("picks"):
 		if what != "reader" or not e["picks"] is Array or (e["picks"] as Array).size() != 3:
 			return "invalid setting of an item reader"

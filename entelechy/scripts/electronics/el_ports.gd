@@ -31,6 +31,10 @@ static func lay(net: CircuitNet, p: CircuitNet.Part) -> void:
 			net._branch(n + 5, n + 6, 10000.0)
 		CircuitNet.GADGET: # its supply, then one branch from each signal to minus
 			net._branch(n, n + 1, p.el["ohm"])
+			if p.el.has("relays"):
+				for i in int(p.el["relays"]):
+					net._branch(n + 2 + 2 * i, n + 3 + 2 * i, CircuitNet.CONTACT_OHM)
+				return
 			for i in range(2, (p.el["posts"] as Array).size()):
 				net._branch(n + i, n + 1, ElGadgets.OHM if (p.el["gives"] as Array).has(i) else ElGadgets.TAKES)
 		CircuitNet.HOUSING:
@@ -45,7 +49,7 @@ static func lay(net: CircuitNet, p: CircuitNet.Part) -> void:
 
 
 static func close(net: CircuitNet, p: CircuitNet.Part, on: bool) -> void:
-	var n: int = 2 if p.type == CircuitNet.SENSOR else (p.el["posts"] as Array).size() - 1 if p.type == CircuitNet.GADGET else 4 if p.type == CircuitNet.DRIVE else 2 + signals(p)
+	var n: int = 2 if p.type == CircuitNet.SENSOR else 1 if p.type == CircuitNet.GADGET and p.el.has("relays") else (p.el["posts"] as Array).size() - 1 if p.type == CircuitNet.GADGET else 4 if p.type == CircuitNet.DRIVE else 2 + signals(p)
 	for i in n:
 		net._close(p.first + i, on)
 	for i in int(p.el.get("relays", 0)):
@@ -71,7 +75,7 @@ static func drive(c: Circuits, p: CircuitNet.Part) -> void:
 				c._source(p.first + int(p.el["gives"][i]) - 1, ElGadgets.OHM, 0.0, p.gives[i], 0.0, -1.0, -1.0)
 		CircuitNet.HOUSING:
 			var bench: bool = BuildingDB.INFO[p.kind].has("bench") and float(p.el["v"]) > 100.0
-			_draw(c, p, 140.0 if bench else LEAST_V)
+			_draw(c, p, 140.0 if bench else float(p.el["v"]) * 0.6 if float(p.el["v"]) > 100.0 else LEAST_V)
 			var has: float = float(p.b.get("heat", 0.0)) / STEP
 			var e: float = (float(p.b.get("lab", {}).get("volts", 0.0)) if p.b.get("lab", {}).get("on", false) else 0.0) if bench else EraFour.GIVES
 			p.cap = minf(float(p.el["w"]), has)
@@ -101,6 +105,13 @@ static func read(c: Circuits, p: CircuitNet.Part) -> float:
 		_book(plant, v.x * i.x, i.x * i.x * ElSensors.OHM)
 		p.va = v.x
 		return 0.0
+	if p.type == CircuitNet.GADGET and p.el.has("relays"):
+		p.amps = 0.0
+		for k in int(p.el["relays"]):
+			var a: float = c._i(p.first + 1 + k).length()
+			plant.count("wire_loss", a * a * CircuitNet.CONTACT_OHM * STEP)
+			p.amps = maxf(p.amps, a)
+		return CONTACT_A
 	if p.type == CircuitNet.GADGET:
 		p.told.resize((p.el["posts"] as Array).size())
 		for i in range(2, p.told.size()):

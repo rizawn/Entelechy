@@ -10,7 +10,8 @@ const LEAST_SOLVES: int = 40
 var plant: PlantSim = null
 var data: DataNet = null
 var gadgets: ElGadgets = null
-var runs: Dictionary = {} # cell -> ElHouse, ElBrain, ElComputer or ElStation
+var runs: Dictionary = {} # cell -> ElHouse, ElBrain, ElComputer, ElStation, PlcUnit, PanelUnit, RobotUnit or MotionUnit
+var reserved: Dictionary = {} # place or zone -> cell of the robot that has it now
 
 var _due: Array = [] # cells whose board has not lived through this step yet
 var _share: int = 1 # so many of them in one tick
@@ -51,6 +52,14 @@ func refresh(cells: Array) -> void:
 			runs[c] = ElComputer.new(plant, c) if is_new else old[c]
 		elif kind == "monitoring_station":
 			runs[c] = ElStation.new(plant, c) if is_new else old[c]
+		elif kind == "plc_cpu":
+			runs[c] = PlcUnit.new(plant, c) if is_new else old[c]
+		elif kind == "hmi_panel":
+			runs[c] = PanelUnit.new(plant, c) if is_new else old[c]
+		elif info.has("robot"):
+			runs[c] = RobotUnit.new(plant, c) if is_new else old[c]
+		elif info.has("motion"):
+			runs[c] = MotionUnit.new(plant, c) if is_new else old[c]
 		if runs.has(c) and not is_new:
 			runs[c].setup()
 	_roofs.clear()

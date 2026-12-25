@@ -11,7 +11,7 @@ const SIDE_MAX: int = 24
 const PIECES_MAX: int = 200
 const PLANS_MAX: int = 60
 const FILE_MAX: int = 4_000_000
-const KEEP: PackedStringArray = ["on", "gear", "limit", "turn", "filter", "drop", "reach", "gears", "set", "board", "bread", "text", "tag", "watch", "mode", "picks", "springs"]
+const KEEP: PackedStringArray = ["on", "gear", "limit", "turn", "filter", "drop", "reach", "gears", "set", "board", "bread", "text", "tag", "watch", "mode", "picks", "springs", "zone"]
 
 
 ## The plan of everything that stands completely between two corners, or {why}.

@@ -22,6 +22,9 @@ var sheet: SheetPage = null
 var tests: TestPage = null
 var logic: LogicPage = null
 var device: DevicePage = null
+var plans: PlansPage = null
+var unit: UnitPage = null
+var screen: PanelPage = null
 
 var _tabs: HBoxContainer = HBoxContainer.new()
 var _title: Label = UiKit.label("", 17, UiKit.ACCENT)
@@ -85,7 +88,13 @@ func _init(w: WorldView, s: GameSession) -> void:
 	tests = TestPage.new(session)
 	logic = LogicPage.new(session)
 	device = DevicePage.new(world, session)
-	_pages = {"Circuit": bench, "Blueprints": designs, "Drawing": sheet, "Tests": tests, "Logic": logic, "Circuit boards": boards, "Library": library, "Program": program, "Measurements": station, "Settings": device}
+	plans = PlansPage.new(session)
+	unit = UnitPage.new(world, session)
+	screen = PanelPage.new(world, session)
+	plans.taken.connect(func(text: String) -> void:
+		show_page("Control")
+		unit.take(text))
+	_pages = {"Circuit": bench, "Blueprints": designs, "Drawing": sheet, "Tests": tests, "Logic": logic, "Circuit boards": boards, "Library": library, "Program": program, "Measurements": station, "Plans": plans, "Control": unit, "Screen": screen, "Settings": device}
 	for name: String in _pages:
 		_pages[name].worked.connect(func(sound: String) -> void: worked.emit(sound))
 		_pages[name].visible = false
@@ -113,10 +122,14 @@ func _b() -> Dictionary:
 func pages_of(kind: String) -> Array:
 	if kind == "monitoring_station":
 		return ["Measurements"]
+	if kind == "plc_cpu" or BuildingDB.INFO[kind].has("robot"):
+		return ["Control", "Plans"]
+	if kind == "hmi_panel":
+		return ["Screen"]
 	if BuildingDB.INFO[kind].has("gadget") or BuildingDB.INFO[kind].has("rack"):
 		return ["Settings"]
 	if kind == "design_desk":
-		return DESK + ["Circuit boards"]
+		return DESK + ["Circuit boards"] + (["Plans"] if session.is_creative() or Quests.tier(session) >= EraSix.FIRST else [])
 	if kind == "computer" or BuildingDB.INFO[kind].has("own"):
 		return ["Program"]
 	var out: Array = ["Circuit"]
@@ -194,6 +207,13 @@ func show_page(name: String) -> void:
 			program.open(cell, _controller() if BuildingDB.INFO[_b()["kind"]].has("bench") else -1)
 		"Measurements":
 			station.open(cell)
+		"Control":
+			unit.open(cell)
+		"Screen":
+			screen.open(cell)
+		"Plans":
+			plans.only = "" if _b()["kind"] == "design_desk" else "robot" if BuildingDB.INFO[_b()["kind"]].has("robot") else "plc"
+			plans.open(plans.chosen if plans.fits(plans.sort()) else "")
 	_bar()
 
 
@@ -266,5 +286,9 @@ func _process(delta: float) -> void:
 		station.show_now()
 	elif page == "Settings":
 		device.show_now()
+	elif page == "Control":
+		unit.show_now()
+	elif page == "Screen":
+		screen.show_now()
 	elif page == "Circuit" and _tabs.get_child_count() != pages_of(_b()["kind"]).size():
 		_bar()

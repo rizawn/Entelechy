@@ -322,7 +322,7 @@ const ALL: Dictionary = {
 			wire LINE.MAY1 ONE.MAY
 			wire LINE.MAY2 TWO.MAY""",
 		"tests": [["Both get their turn", "MINE=copper_plate*3 OTHERS=iron_plate*3 wait=140 MIDDLE?copper_plate*3+iron_plate*3"],
-			["Never both inside", "MINE=copper_plate*3 OTHERS=iron_plate*3 wait=3 TWO.INSIDE?1 ONE.INSIDE?0 LINE.MAY1?0 wait=5 ONE.INSIDE?1 TWO.INSIDE?0 LINE.MAY2?0"]]},
+			["Never both inside", "MINE=copper_plate*3 OTHERS=iron_plate*3 wait=2 ONE.INSIDE?1 TWO.INSIDE?0 LINE.MAY2?0 wait=5 TWO.INSIDE?1 ONE.INSIDE?0 LINE.MAY1?0"]]},
 	"BP-105": {"name": "Robot waypoint sequence", "tier": 12, "family": "robots", "sort": "robot", "with": ["sixaxis_robot", "teach_pendant"], "purpose": "Goes along a row of taught points, straight or the quick way, as often as told.",
 		"use": ["Carrying something around a corner", "Showing what an arm can reach"], "limits": "Between two points it goes the shortest way for its joints; \"line\" goes straight but slower. A point it cannot reach is refused when the program is loaded.",
 		"params": {"times": [3, 1, 99, "Rounds"], "straight": [1, 0, 1, "The last part of the way", ["the quick way", "straight"]]},

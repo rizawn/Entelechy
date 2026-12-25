@@ -3,17 +3,21 @@ extends RefCounted
 ## What electronic machines say about themselves in words, and what a click on them with a tool in the hand means.
 
 const LAB: PackedStringArray = ["computer", "monitoring_station", "design_desk"] # opened like a bench, without being one
-const SETS: PackedStringArray = ["interface", "reader", "panel"] # devices with something to set on them
+const SETS: PackedStringArray = ["interface", "reader", "panel", "zone", "screen"] # devices with something to set on them
 const LOW_V: float = 1.0 / 3.0 # share of the supply below which a post counts as low, above two of them as high
 
 
 ## Whether a click opens the laboratory view (LabView).
 static func opens(kind: String) -> bool:
-	return BuildingDB.INFO[kind].has("bench") or BuildingDB.INFO[kind].has("own") or LAB.has(kind) or SETS.has(BuildingDB.INFO[kind].get("gadget", ""))
+	return BuildingDB.INFO[kind].has("bench") or BuildingDB.INFO[kind].has("own") or BuildingDB.INFO[kind].has("robot") or kind == "plc_cpu" or LAB.has(kind) or SETS.has(BuildingDB.INFO[kind].get("gadget", ""))
 
 
 ## What the hint says about a click with nothing special in the hand.
 static func does(b: Dictionary) -> String:
+	if b["kind"] == "plc_cpu" or BuildingDB.INFO[b["kind"]].has("robot"):
+		return "Look into its program"
+	if b["kind"] == "hmi_panel":
+		return "Stand at the screen"
 	if BuildingDB.INFO[b["kind"]].has("gadget"):
 		return "Press its keys" if b["kind"] == "operator_panel" else "Set it"
 	if b["kind"] == "design_desk":
@@ -39,6 +43,10 @@ static func diagnose(plant: PlantSim, cell: Vector2i, b: Dictionary) -> String:
 		return _house(b, run as ElHouse)
 	if p == null:
 		return "NOT CONNECTED: tie a cable to it"
+	if run is RobotUnit or run is MotionUnit:
+		return run.state()
+	if kind == "plc_supply":
+		return "GIVES 10 V to its row" if float(b.get("heat", 0.0)) > 1.0 else "NO CURRENT: it wants 230 V at L and N"
 	if kind == "design_desk":
 		return "READY" if float(b.get("heat", 0.0)) > 1.0 else "NO CURRENT: it wants 230 V. One can draw on it all the same"
 	if kind == "motor_drive":
@@ -113,6 +121,8 @@ static func lines(plant: PlantSim, cell: Vector2i, out: Array[String]) -> void:
 		return
 	if info.has("gadget"):
 		_gadget(b, p, out)
+		if info.has("data"):
+			_data(plant, cell, out)
 		return
 	if p != null:
 		out.append("%.1f V at L and N, %.1f W taken" % [absf(p.volts), absf(p.watts)])
@@ -124,7 +134,15 @@ static func lines(plant: PlantSim, cell: Vector2i, out: Array[String]) -> void:
 	if info.has("own"):
 		out.append("Posts: %s" % ControllerBook.wiring(info["own"]))
 	if info.has("data") and b["kind"] != "data_hub":
-		out.append("Data address %d%s, %d others on its cable" % [int(b.get("node", 0)), " (%s)" % b["tag"] if b.has("tag") else "", plant.boards.data.others(cell)])
+		_data(plant, cell, out)
+	var unit: RobotUnit = plant.boards.runs.get(cell) as RobotUnit
+	if unit != null:
+		out.append("%s robot, %.0f kg, %d pieces carried" % [RobotArm.KINDS[unit.arm()]["name"], RobotArm.KINDS[unit.arm()]["kg"], int(unit.core.s["sum"])])
+		out.append("At its flange: %s" % (ItemDB.item_name(unit.core.s["tool"]) if unit.core.s["tool"] != "" else "nothing"))
+		if unit.core.s["held"] != "":
+			out.append("Holds %s x %d" % [ItemDB.item_name(unit.core.s["held"]), unit.core.s["many"]])
+	if not (b.get("tray", {}) as Dictionary).is_empty():
+		out.append("%s: %s" % ["Carries" if info.has("motion") else "At its foot", ItemDB.cost_text(b["tray"])])
 	for k in (b.get("rack", []) as Array).size():
 		if b["rack"][k] != null:
 			out.append("Place %d: %s" % [k + 1, ItemDB.item_name(b["rack"][k]["made"])])
@@ -137,6 +155,11 @@ static func lines(plant: PlantSim, cell: Vector2i, out: Array[String]) -> void:
 		for l: String in run.now.keys().slice(0, 6):
 			var name: String = b.get("watch", {}).get(l, {}).get("name", "")
 			out.append("%s: %s" % [name if name != "" else l, run.read(l)])
+
+
+static func _data(plant: PlantSim, cell: Vector2i, out: Array[String]) -> void:
+	var b: Dictionary = plant.session.buildings[cell]
+	out.append("Data address %d%s, %d others on its cable" % [int(b.get("node", 0)), " (%s)" % b["tag"] if b.has("tag") else "", plant.boards.data.others(cell)])
 
 
 static func _gadget(b: Dictionary, p: CircuitNet.Part, out: Array[String]) -> void:
@@ -208,11 +231,15 @@ static func desolder(s: GameSession, b: Dictionary) -> String:
 # ---------------------------------------------------------------- where cables end and what glows
 
 ## kind -> [middle of its row of posts, from there to the last one]
+const ROBOT: Array = [Vector3(-0.34, 0.94, 0.0), Vector3(0.0, 0.0, 0.26)]
 const POSTS: Dictionary = {"electronics_workbench": [Vector3(0.30, 0.885, -0.12), Vector3(0.42, 0.0, 0.0)], "motor_drive": [Vector3(0.0, 1.04, 0.0), Vector3(0.0, 0.0, 0.20)],
 	"computer": [Vector3(1.10, 1.32, -0.24), Vector3(0.0, 0.0, 0.07)], "monitoring_station": [Vector3(1.20, 1.72, -0.30), Vector3(0.0, 0.0, 0.07)], "data_hub": [Vector3(0.0, 1.13, 0.0), Vector3(0.0, 0.0, 0.07)],
 	"design_desk": [Vector3(1.12, 1.27, -0.20), Vector3(0.0, 0.0, 0.07)], "control_rack": [Vector3(0.0, 1.52, 0.0), Vector3(0.0, 0.0, 0.21)],
 	"machine_interface": [Vector3(0.0, 1.04, 0.0), Vector3(0.0, 0.0, 0.14)], "item_reader": [Vector3(0.0, 1.04, 0.0), Vector3(0.0, 0.0, 0.14)], "governor_drive": [Vector3(0.0, 1.04, 0.0), Vector3(0.0, 0.0, 0.14)],
 	"route_gate": [Vector3(-0.24, 1.01, 0.0), Vector3(0.0, 0.0, 0.12)], "operator_panel": [Vector3(-0.08, 1.25, 0.0), Vector3(0.0, 0.0, 0.18)],
+	"hmi_panel": [Vector3(-0.10, 1.48, 0.0), Vector3(0.0, 0.0, 0.15)], "zone_marker": [Vector3(-0.07, 0.95, 0.0), Vector3(0.0, 0.0, 0.06)],
+	"linear_axis": [Vector3(-0.20, 1.02, -0.38), Vector3(0.15, 0.0, 0.0)], "stepper_axis": [Vector3(-0.20, 1.02, -0.38), Vector3(0.15, 0.0, 0.0)], "indexing_table": [Vector3(1.32, 1.02, -0.30), Vector3(0.0, 0.0, 0.12)],
+	"cartesian_robot": ROBOT, "scara_robot": ROBOT, "palletizer_robot": ROBOT, "sixaxis_robot": ROBOT, "gantry_robot": ROBOT, "inspection_robot": ROBOT,
 	"signal_tower": [Vector3(0.05, 1.11, 0.0), Vector3(0.0, 0.0, 0.05)], "signal_terminal": [Vector3(0.0, 0.91, 0.0), Vector3(0.0, 0.0, 0.22)]}
 
 

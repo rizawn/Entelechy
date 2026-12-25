@@ -130,6 +130,10 @@ func refresh(cells: Array) -> void:
 				if EraThree.CABLES.has(l["item"]):
 					held[c] = true
 					held[l["to"]] = true
+	var rows: Array = PlcRack.rows(plant.session, cells)
+	for row: Array in rows:
+		for c: Vector2i in row:
+			held[c] = true
 	for c: Vector2i in cells:
 		var b: Dictionary = plant.session.buildings[c]
 		if BuildingDB.INFO[b["kind"]].has("wire") and (held.has(c) or b.has("board")):
@@ -140,6 +144,10 @@ func refresh(cells: Array) -> void:
 		for l: Dictionary in plant.session.buildings[c].get("links", []):
 			if EraThree.CABLES.has(l["item"]):
 				_add_cable(by_cell[c], by_cell[l["to"]], l)
+	for row: Array in rows: # the modules of a controller hang together by their backplane
+		for c: Vector2i in row.slice(1):
+			for i in 2:
+				join(by_cell[row[0]], i, by_cell[c], PlcRack.plus(by_cell[c].kind) + i, 0.02)
 	plant.trains.wire(self)
 	_w[0] = _nodes
 	_stale = true

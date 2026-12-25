@@ -6,6 +6,12 @@ extends RefCounted
 ## What a machine was given is a copy of its own: later work on the plan does not reach it.
 
 const SORTS: Dictionary = {"plc": "Program of a controller", "robot": "Program of a robot", "cell": "Cell of robots and controllers"}
+## What a new one of each sort begins with.
+const FIRST: Dictionary = {
+	"plc": "// one line is one rung\nin START 1.1\nout LAMP 2.1\nLAMP = START\n",
+	"robot": "arm cartesian\nuse electric_gripper\nplace FROM any 1 -1\nplace TO any 1 1\nhome\nNEXT:\npick FROM any\nput TO\ngo NEXT\n",
+	"cell": "unit LINE plc\nout GO 1.1\nswitch ON \"On\"\nGO = ON\nunit ARM robot\narm cartesian\nuse electric_gripper\nplace FROM any 1 -1\nplace TO any 1 1\ninput GO 1\nhome\nNEXT:\nwait GO\npick FROM any\nput TO\ngo NEXT\nwire LINE.GO ARM.GO\n",
+}
 const TEXT: int = 24000
 const REVS: int = 40
 const TESTS: int = 40

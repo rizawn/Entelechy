@@ -349,6 +349,14 @@ func _show(c: Vector2i, b: Dictionary, node: Node3D, delta: float) -> void:
 				(parts["Key%d" % i] as Node3D).position = Vector3(-0.012, -0.005, 0.0) * float(int(b.get("keys", 0)) >> i & 1)
 		if parts.has("Vane"): # shows where the next piece goes
 			(parts["Vane"] as Node3D).rotation.y = lerp_angle((parts["Vane"] as Node3D).rotation.y, [0.0, 1.1, 0.0, -1.1][int(b.get("route", 0))], minf(delta * 10.0, 1.0))
+	if parts.has("Tool"):
+		ArmView.arm(node, parts, world.sim.plant.boards.runs.get(c) as RobotUnit, delta)
+	elif parts.has("Car"):
+		ArmView.axis(b, parts, delta)
+	elif parts.has("Disc"):
+		ArmView.table(b, parts, delta)
+	if parts.has("Screen"):
+		(parts["Screen"] as Node3D).visible = false # the letters of ScreenDisplay stand in its place
 	if parts.has("Glow"):
 		(parts["Glow"] as Node3D).visible = _lit(c, b)
 	if MachineMotion.LEVERS.has(b["kind"]) and EraThree.el_of(b["kind"]).get("type", "") == "contact":

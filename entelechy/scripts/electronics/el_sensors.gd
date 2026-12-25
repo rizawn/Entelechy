@@ -22,9 +22,10 @@ const SCALES: Dictionary = {
 	"current": ["Current", [10.0, 50.0, 250.0], "A"],
 	"voltage": ["Voltage", [500.0, 50.0, 5000.0], "V"],
 	"flow": ["Flow", [2.0, 10.0], "l/s"],
+	"load": ["Weight", [100.0, 1000.0, 10000.0], "kg"],
 }
 const BEHIND: Dictionary = {"heat": "a furnace, kiln or boiler", "level": "a tank, boiler, crate, battery or silo", "pressure": "a boiler or steam line", "speed": "a turning machine", "position": "a valve, switch, clutch, brake or gearbox",
-	"piece": "a belt, crate or rail", "current": "a machine with a cable", "voltage": "a machine with a cable", "flow": "a pump or a water pipe"}
+	"piece": "a belt, crate or rail", "current": "a machine with a cable", "voltage": "a machine with a cable", "flow": "a pump or a water pipe", "load": "a crate, pallet, belt or axis"}
 
 
 static func full(kind: String, b: Dictionary) -> float:
@@ -68,6 +69,8 @@ static func value(plant: PlantSim, c: Vector2i, what: String) -> float:
 		"current", "voltage":
 			var p: CircuitNet.Part = plant.current.by_cell.get(c)
 			return -1.0 if p == null or p.type in [CircuitNet.SENSOR, CircuitNet.HOUSING] else p.amps if what == "current" else absf(float(b.get("volts", 0.0)))
+		"load":
+			return RobotUnit.weight(b)
 		"flow":
 			return plant.boards.flow(c) if PlantSim.LINES["water"].has(kind) or BuildingDB.INFO[kind].has("lift") else -1.0
 	return Sensors.value(plant, c, what)

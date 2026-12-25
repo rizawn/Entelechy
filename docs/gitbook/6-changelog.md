@@ -1,5 +1,24 @@
 # Changelog
 
+## 0.8.0 The Automation Age (built, not played, not reviewed)
+
+- A modular controller: processor, supply, inputs, outputs, relays, analog modules, counters and a link to a second row. Modules side by side are the backplane.
+- Programs of rungs as text and as a ladder that lights up. Timers, counters, sequences, alarms that must be seen, values that survive a loss of current. An operator screen.
+- Servo axis, stepper axis and an indexing table, wired like any other machine.
+- Six kinds of robots with five tools. Their programs name places, wait for signals, hand over, look at pieces and put things together at an assembly station.
+- 40 plans, BP-071 to BP-110: 25 programs, 15 robot cells, each with tests that anyone can run at the design desk.
+- Seven new stages, 25 machines, 36 parts and tools.
+
+## 0.7.5 Industrial Intelligence (built, not played, not reviewed)
+
+- 40 circuits for industry, BP-031 to BP-070: governors, pumps, relays, sorting, fault memories.
+- A drive for governors and arms that a board can hold. Families and search in the book of blueprints.
+
+## 0.7.0 Materials and Circuits (built, survival play stopped a third of the way)
+
+- 30 official circuits with adjustable values, drawings of your own with tests and revisions, boards made after a drawing.
+- Polymers, resins and layered boards; machine interfaces, gates, readers, operator panels, signal towers.
+
 ## 0.6.0 The Electronic and Digital Age
 
 - Era IV in seven stages: semiconductors, analog electronics, the laboratory, digital logic, boards and chips, the computer, control everywhere.

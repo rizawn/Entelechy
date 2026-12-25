@@ -15,6 +15,16 @@ The request is in `DIRECTIVE.md`, the pack it came with lies beside it unchanged
 
 The names and numbers BP-001 to BP-030 in the catalog are the same as those in the game.
 
+## Rule since 2026-12-25 afternoon
+
+The Founder: build everything up to 1.0.0 first, no playing for tests, review together afterwards on the main PC and only when the Founder says so. So a version is closed here when it is **built**: it compiles, and the small tests of what was just written pass. Gates that need play, long runs, an exported game or a reviewer stay open for all versions and are listed in `docs/review/MAIN_PC_REVIEW.md` at the end.
+
+| Version | Branch | Built |
+|---|---|---|
+| 0.7.0 | `dev/v0.7.0-materials-circuits` | yes |
+| 0.7.5 | `dev/v0.7.5-industrial-intelligence` | yes |
+| 0.8.0 | `dev/v0.8.0-automation` | yes |
+
 ## Order
 
 0.6.0, 0.7.0, 0.7.5, 0.8.0, 0.8.5, 0.9.0, 0.9.5, 1.0.0. One at a time, each on a branch cut from the release before it. Nothing of a later version is written before the gate of the one before it is passed.

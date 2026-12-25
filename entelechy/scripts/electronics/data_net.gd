@@ -2,7 +2,8 @@ class_name DataNet
 extends RefCounted
 ## Data cables. Whoever hangs on one has an address from 1 to 250 and may send single bytes to another address, or
 ## to 0 for all. A byte is good for 60 m of cable, through any number of controllers; a hub with current sends it
-## on as fresh as it came. All that hangs together shares 200 bytes a second.
+## on as fresh as it came. All that hangs together shares 200 bytes a second. Newer machines send frames, see PlcTalk:
+## a frame takes as long as its bytes, and nobody else can speak meanwhile.
 
 const REACH: float = 60.0
 const RATE: int = 20 # bytes in one step, for each net
@@ -18,6 +19,8 @@ var _waiting: Dictionary = {} # cell -> [[to, byte]]
 var _reach: Dictionary = {} # cell -> cells it reaches
 var _hubs: Dictionary = {} # cell -> had current
 var _turn: int = 0
+var _debt: Dictionary = {} # net -> bytes of a long frame that are still on their way
+var used: Dictionary = {} # net -> share of what it can carry, over the last seconds
 
 
 func _init(e: Electronics) -> void:
@@ -30,7 +33,9 @@ func refresh(cells: Array) -> void:
 	_net_of.clear()
 	_reach.clear()
 	_hubs.clear()
-	var used: Dictionary = {}
+	var taken: Dictionary = {}
+	_debt.clear()
+	used.clear()
 	var fresh: Array = []
 	for c: Vector2i in cells:
 		if not BuildingDB.INFO[all[c]["kind"]].has("data"):
@@ -39,14 +44,14 @@ func refresh(cells: Array) -> void:
 		if all[c]["kind"] == "data_hub":
 			_hubs[c] = powered(c)
 		elif int(all[c].get("node", 0)) > 0:
-			used[int(all[c]["node"])] = true
+			taken[int(all[c]["node"])] = true
 		else:
 			fresh.append(c)
 	for c: Vector2i in fresh:
 		var n: int = 1
-		while used.has(n) and n < ADDRESSES:
+		while taken.has(n) and n < ADDRESSES:
 			n += 1
-		used[n] = true
+		taken[n] = true
 		all[c]["node"] = n
 	for c: Vector2i in _next_to.keys():
 		for l: Dictionary in all[c].get("links", []):
@@ -109,6 +114,9 @@ func step() -> void:
 			_reach.clear()
 	var all: Dictionary = boards.plant.session.buildings
 	var left: Dictionary = {}
+	for net: Vector2i in _debt.keys():
+		left[net] = RATE - int(_debt[net])
+		_debt.erase(net)
 	var cells: Array = boards.runs.keys()
 	_turn += 1
 	for i in cells.size():
@@ -123,12 +131,15 @@ func step() -> void:
 		var sent: int = 0
 		while not queue.is_empty() and int(left.get(net, RATE)) > 0:
 			var x: Array = queue.pop_front()
-			left[net] = int(left.get(net, RATE)) - 1
+			left[net] = int(left.get(net, RATE)) - (PlcTalk.size_of(x[1]) if x[1] is Dictionary else 1)
 			var found: bool = false
 			for n: Vector2i in reach(c):
 				if boards.runs.has(n) and (x[0] == 0 or all[n].get("node", 0) == x[0]):
-					boards.runs[n].hear(int(all[c]["node"]), x[1])
 					found = true
+					if not x[1] is Dictionary:
+						boards.runs[n].hear(int(all[c]["node"]), x[1])
+					elif boards.runs[n].has_method("hear_frame"):
+						boards.runs[n].hear_frame(int(all[c]["node"]), x[1])
 			if found:
 				sent += 1
 				lost.erase(c)
@@ -136,3 +147,17 @@ func step() -> void:
 				lost[c] = x[0]
 		if sent > 0:
 			boards.plant.session.count_stat("bytes_sent", sent)
+	for net: Vector2i in left:
+		if int(left[net]) < 0:
+			_debt[net] = -int(left[net])
+	for net: Vector2i in _net_of.values():
+		used[net] = lerpf(used.get(net, 0.0), (RATE - int(left.get(net, RATE))) / float(RATE), 0.02)
+
+
+## How full the cable of a machine is, 0 to 1.
+func busy(c: Vector2i) -> float:
+	return clampf(used.get(_net_of.get(c), 0.0), 0.0, 1.0)
+
+
+func has(c: Vector2i) -> bool:
+	return _next_to.has(c)

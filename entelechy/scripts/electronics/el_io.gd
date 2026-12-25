@@ -2,7 +2,7 @@ class_name ElIo
 extends RefCounted
 ## Saving what is electronic in a machine, and strict reading of it from an untrusted file.
 
-const KEYS: PackedStringArray = ["bread", "made", "live", "lab", "tools", "core", "rel", "duty", "node", "tag", "text", "cpu", "slots", "rack", "screen", "up", "watch", "log"]
+const KEYS: PackedStringArray = ["bread", "made", "live", "lab", "tools", "core", "rel", "duty", "node", "tag", "text", "cpu", "slots", "rack", "screen", "up", "watch", "log", "robot", "was", "kept", "memory", "peer", "counted", "x", "off", "homed", "jam", "seats", "bolt"]
 const TAG: int = 24 # signs in the name of a device
 
 
@@ -39,6 +39,27 @@ static func read(e: Dictionary, b: Dictionary) -> String:
 		var bad: String = _bench(e, b)
 		if bad != "":
 			return bad
+	if b["kind"] == "plc_cpu" or info.has("robot"):
+		for k: String in ["text", "was"]:
+			if e.get(k) is String and String(e[k]).length() <= PlcText.TEXT_MAX:
+				b[k] = String(e[k])
+	if b["kind"] == "plc_cpu":
+		b["memory"] = e.get("memory") == true
+		b["kept"] = {}
+		for name: Variant in e["kept"] if e.get("kept") is Dictionary else {}:
+			if name is String and GameSession._int_in(e["kept"][name], -PlcText.BIG, PlcText.BIG) != null and (b["kept"] as Dictionary).size() < 200:
+				b["kept"][name] = int(e["kept"][name])
+	if b["kind"] == "hmi_panel" and GameSession._int_in(e.get("peer"), 1, DataNet.ADDRESSES) != null:
+		b["peer"] = int(e["peer"])
+	if info.has("robot") and e.has("robot"):
+		b["robot"] = RobotUnit.read_state(e["robot"], info["robot"])
+		if (b["robot"] as Dictionary).is_empty():
+			return "invalid robot"
+		b["counted"] = int(b["robot"]["sum"])
+	if info.has("motion"):
+		var wrong: String = MotionUnit.read(e, b)
+		if wrong != "":
+			return wrong
 	if info.has("own") or b["kind"] == "computer":
 		if e.get("text") is String and String(e["text"]).length() <= Assembler.TEXT_MAX:
 			b["text"] = String(e["text"])
