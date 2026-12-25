@@ -70,7 +70,7 @@ func _uses(id: String) -> PackedStringArray:
 		out.append("in an electronics housing")
 	if id in ["multimeter", "logic_probe"]:
 		out.append("measures")
-	if RobotText.TOOLS.has(id) or CncText.TOOLS.has(id):
+	if RobotText.TOOLS.has(id) or CncText.TOOLS.has(id) or id == DrillUnit.CROWN:
 		out.append("held by a robot or a machine tool")
 	if id in ["hydraulic_oil", "cutting_fluid", "guided_vehicle", "filter_element"]:
 		out.append("put into a machine")

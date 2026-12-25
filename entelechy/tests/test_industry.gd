@@ -184,13 +184,13 @@ func test_automatic_line_runs_stops_and_conserves_items() -> void:
 	check(int(session.stats.get("made_by_water", 0)) > 5, "counted as water power")
 	var watts: Dictionary = sim.readings(o)["source"]
 	check(watts["power"] > 70.0 and watts["power"] <= watts["peak"] + 0.5, "%.0f of %.0f W" % [watts["power"], watts["peak"]])
-	eq(sim.diagnose(j + side * 2), "RUNNING", "crusher runs")
+	eq(sim.diagnose(j + side * 2), "PROCESSING", "crusher runs")
 	# An open clutch stops both machines, not the wheel.
 	bm.configure(o + fwd * 3, "on", false)
 	_run(20.0)
 	eq(sim.rpm_of(saw), 0.0, "saw stands")
 	check(absf(sim.rpm_of(o)) > 4.0, "wheel turns on")
-	check(sim.diagnose(saw).begins_with("NO POWER"), sim.diagnose(saw))
+	check(sim.diagnose(saw).begins_with("WAITING FOR POWER"), sim.diagnose(saw))
 	# Closed again it goes on by itself, until the input is used up.
 	bm.configure(o + fwd * 3, "on", true)
 	_run(320.0)

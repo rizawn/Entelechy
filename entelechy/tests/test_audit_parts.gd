@@ -228,6 +228,11 @@ func test_every_drill_on_every_deposit() -> void:
 			if r["vein"] in ["rock", "ore"]: # stands where one was cleared
 				s.depleted[p[1]] = 0
 				cm.get_chunk(WorldGen.chunk_of(p[0])).resources.erase(p[1])
+			if BuildingDB.INFO[at].has("base"): # the large ones stand on concrete
+				var g: Vector2i = Vector2i(floori(p[0].x), floori(p[0].z))
+				var y: float = cm.gen.cell_height(g) + 0.3
+				for k in 49:
+					bm.add_part("reinforced_foundation", g + Vector2i(k % 7 - 3, k / 7 - 3), 0, 0, y)
 			for rot in 4:
 				if c == null and bm.check_place(at, Vector2i(floori(p[0].x), floori(p[0].z)), rot)["ok"]:
 					c = _put(at, floori(p[0].x), floori(p[0].z), rot)

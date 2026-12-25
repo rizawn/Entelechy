@@ -11,7 +11,7 @@ const BOX_HEIGHT: float = 1.2
 ## Machines that are lower or higher than that, for picking.
 static var PICK_TOP: Dictionary = BuildingDB.shared({"conveyor": 0.6, "conveyor_corner": 0.6, "splitter": 0.6, "merger": 0.6, "sorter": 0.6, "water_pipe": 0.6, "steam_pipe": 0.6, "steam_elbow": 0.6, "inclined_conveyor": 2.8, "power_pole": 2.6, "boiler": 1.7, "steam_engine": 1.5,
 	"industrial_boiler": 2.8, "industrial_tank": 2.6, "silo": 3.4, "blast_furnace": 4.0, "steel_furnace": 2.6, "industrial_furnace": 2.6, "industrial_kiln": 2.0, "utility_pole": 4.4,
-	"industrial_press": 2.2, "steam_accumulator": 1.7, "quarry_machine": 1.8, "industrial_drill": 1.8, "steam_drill": 1.7, "concrete_mixer_2": 1.8, "ore_crusher": 1.7, "steam_main": 0.8, "steam_main_junction": 0.8,
+	"industrial_press": 2.2, "steam_accumulator": 1.7, "quarry_machine": 1.8, "industrial_drill": 1.8, "steam_drill": 1.7, "steam_piston_drill": 1.7, "reinforced_drill": 1.7, "dc_drill": 1.7, "geared_drill": 1.7, "precision_drill": 1.8, "smart_drill": 1.8, "plc_drill": 1.9, "multi_drill": 1.8, "hydraulic_drill": 2.4, "cnc_rig": 2.3, "extraction_station": 2.2, "concrete_mixer_2": 1.8, "ore_crusher": 1.7, "steam_main": 0.8, "steam_main_junction": 0.8,
 	"rail": 0.25, "rail_curve": 0.25, "rail_switch": 0.3, "rail_switch_left": 0.3, "rail_buffer": 0.7, "rail_signal": 2.6, "catenary_mast": 3.9, "traction_substation": 1.7})
 ## Machines stand on a stone footing that takes up the unevenness of the ground.
 const FOOTING: String = "res://visuals/models/foundation.glb"
@@ -274,6 +274,8 @@ func _replace(kind: String, cell: Vector2i) -> void:
 
 
 func replace(kind: String, cell: Vector2i) -> void:
+	if BuildingDB.digs(kind) and BuildingDB.digs(session.buildings[cell]["kind"]):
+		_take_over(kind, cell)
 	session.buildings[cell]["kind"] = kind
 	session.dirty = true
 	(nodes[cell] as Node).queue_free()
@@ -282,6 +284,19 @@ func replace(kind: String, cell: Vector2i) -> void:
 	_refresh_visibility()
 	buildings_changed.emit()
 	cell_changed.emit(cell)
+
+
+## A better drill goes on with the field and with what lay in the old one. Wires stay where the posts are the same.
+func _take_over(kind: String, cell: Vector2i) -> void:
+	var b: Dictionary = session.buildings[cell]
+	var old: Dictionary = session.crusher_entry(cell)
+	var vein: String = RecipeDB.RECIPES[old["recipe"]]["vein"]
+	session.crushers.erase(cell)
+	b["kind"] = kind
+	var now: Dictionary = session.crusher_entry(cell)
+	now["recipe"] = RecipeDB.at(kind).filter(func(id: String) -> bool: return RecipeDB.RECIPES[id]["vein"] == vein)[0]
+	now["out"] = old["out"]
+	now["sum"] = old.get("sum", 0)
 
 
 ## Rebuilds a mechanical assembler into a steam assembler on its own place. What was inside comes back.
@@ -384,6 +399,18 @@ func show_preview(kind: String, cell: Vector2i, rot: int, valid: bool) -> void:
 	_ghost.visible = true
 	var mat: StandardMaterial3D = _ghost_material(valid)
 	_apply_overlay(_ghost, mat)
+
+
+## An arrow over what is in the hand, green where it leads into something.
+func point(cell: Vector2i, rot: int, joined: bool) -> void:
+	var a: MeshInstance3D = _ghost.get_node_or_null("Arrow")
+	if a == null:
+		a = LineUse.arrow()
+		a.name = "Arrow"
+		a.top_level = true
+		_ghost.add_child(a)
+	LineUse.aim(a, model_position(cell), rot)
+	(a.material_override as StandardMaterial3D).albedo_color = Color(0.4, 1.0, 0.5) if joined else Color(1.0, 0.72, 0.2)
 
 
 func hide_preview() -> void:

@@ -6,7 +6,7 @@ extends RefCounted
 const WINDOW: int = 3600 # ticks, one minute
 const SAMPLES: int = 60 # of ten seconds
 const BOOKS: Dictionary = {"steam made": "boiled", "steam used": "steam_used", "current made": "current_made", "current used": "current_used"}
-const PLANT_FAULTS: PackedStringArray = ["LOW WATER", "NO FUEL", "OVERLOAD", "NO STEAM"]
+const PLANT_FAULTS: PackedStringArray = ["LOW WATER", "NO FUEL", "OVERLOAD", "NO STEAM", "WAITING FOR FLUID"]
 
 var sim: MechSim = null
 var _runs: Dictionary = {} # cell -> PackedInt64Array of the ticks at which runs finished

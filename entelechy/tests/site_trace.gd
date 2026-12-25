@@ -6,11 +6,14 @@ extends SceneTree
 func _initialize() -> void:
 	var a: PackedStringArray = OS.get_cmdline_user_args()
 	var id: String = a[0].get_slice("@", 0)
-	var v: Dictionary = PlanBook.values(id, SiteText._given(a[0].get_slice("@", 1).split(",")))
+	var v: Dictionary = {} if id.ends_with(".gd") else PlanBook.values(id, SiteText._given(a[0].get_slice("@", 1).split(",")))
 	var x: String = a[1] if a.size() > 1 else ""
-	if x.length() < 3:
+	var own: GDScript = load(a[0]) if a[0].ends_with(".gd") else null # a works that only a test has: its LINE and FULL
+	if own != null:
+		x = own.FULL + x
+	elif x.length() < 3:
 		x = PlanBook.tests(id, v)[x.to_int()]["x"]
-	var b: SiteBench = SiteBench.new(PlanBook.text(id, v))
+	var b: SiteBench = SiteBench.new(PlanBook.text(id, v) if own == null else own.LINE)
 	if b.why != "":
 		print(b.why)
 		quit()

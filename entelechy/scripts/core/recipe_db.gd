@@ -253,16 +253,9 @@ static var _by_item: Dictionary = {}
 
 
 static func _all() -> Dictionary:
-	var out: Dictionary = BRIDGE.merged(EraTwoRecipes.RECIPES).merged(EraThreeRecipes.all()).merged(EraFourRecipes.all()).merged(EraFiveRecipes.all()).merged(LateEras.recipes())
+	var out: Dictionary = BRIDGE.merged(EraTwoRecipes.RECIPES).merged(EraThreeRecipes.all()).merged(EraFourRecipes.all()).merged(EraFiveRecipes.all()).merged(LateEras.recipes()).merged(Drills.RECIPES).merged(Belts.RECIPES)
 	out.merge(EraSixRecipes.for_robots(out))
-	for id: String in out.keys().filter(func(r: String) -> bool: return out[r].has("vein")):
-		var r: Dictionary = out[id]
-		for kind: String in EraTwoRecipes.DIGGERS:
-			var d: Array = EraTwoRecipes.DIGGERS[kind]
-			if (d[3] as Array).is_empty() or (d[3] as Array).has(r["vein"]):
-				var item: String = (r["out"] as Dictionary).keys()[0]
-				out[id.replace("drill_", kind + "_")] = {"in": {}, "out": {item: int(r["out"][item]) * int(d[0])}, "at": kind,
-					"load": float(r["load"]) * float(d[1]), "work": maxi(1, int(int(r["work"]) * float(d[2]))), "vein": r["vein"]}
+	Drills.add_recipes(out)
 	return out
 
 

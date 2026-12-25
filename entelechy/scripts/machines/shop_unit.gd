@@ -8,7 +8,7 @@ extends NetUnit
 
 const FIRST: int = EraFour.FIRST_SIGNAL
 const HOLDS: int = 20 # pieces of a kind that wait before a machine of one's own
-const KEYS: PackedStringArray = ["bits", "cool", "cnc", "feed", "built", "works", "owe"]
+const KEYS: PackedStringArray = ["bits", "cool", "cnc", "feed", "built", "works", "owe", "want", "held_off", "slow_on", "resting"]
 
 
 ## Whether anything is wired to a signal post, and whether it carries a signal.
@@ -153,10 +153,17 @@ static func read(e: Dictionary, b: Dictionary) -> String:
 			if not GameSession._number(e[k], 1.0e7) or float(e[k]) < 0.0:
 				return "invalid %s" % k
 			b[k] = float(e[k])
+	if e.has("want"):
+		b["want"] = GameSession._int_in(e["want"], -1, 1_000_000)
+		if b["want"] == null:
+			return "invalid order of a drill"
+	for k: String in ["held_off", "slow_on", "resting"]:
+		if e.get(k) == true:
+			b[k] = true
 	if e.get("bits") is Dictionary:
 		b["bits"] = {}
 		for t: Variant in e["bits"]:
-			if not t is String or not CncText.TOOLS.has(t) or not GameSession._number(e["bits"][t], 1.0) or float(e["bits"][t]) < 0.0:
+			if not t is String or not (CncText.TOOLS.has(t) or t == DrillUnit.CROWN) or not GameSession._number(e["bits"][t], 1.0) or float(e["bits"][t]) < 0.0:
 				return "invalid tool in a machine"
 			b["bits"][t] = float(e["bits"][t])
 	if e.get("cnc") is Dictionary and e["cnc"].get("recipe") is String and e["cnc"].get("core") is Dictionary:

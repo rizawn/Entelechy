@@ -32,7 +32,7 @@ func fine(id: String) -> bool:
 
 func state() -> String:
 	if not on():
-		return "NO CURRENT: it wants 230 V"
+		return "WAITING FOR POWER: it wants 230 V"
 	var feed: Dictionary = b.get("feed", {})
 	if feed.is_empty():
 		return "READY: nothing comes from behind"

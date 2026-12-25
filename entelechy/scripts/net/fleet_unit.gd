@@ -140,7 +140,7 @@ func charge(stop: int, kj: float) -> float:
 
 func state() -> String:
 	if not on():
-		return "NO CURRENT: it wants 230 V"
+		return "WAITING FOR POWER: it wants 230 V"
 	if lanes.is_empty():
 		return "NO LANES: put it beside a lane or a stop"
 	if other:

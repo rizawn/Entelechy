@@ -158,7 +158,7 @@ func step() -> void:
 
 func state() -> String:
 	if not powered:
-		return "NO CURRENT"
+		return "WAITING FOR POWER"
 	var load_: String = "" if s["id"] == "" else ", carries %d %s" % [s["n"], ItemDB.item_name(s["id"])]
 	if s["hold"] != 0:
 		return "HELD by its controller" + load_

@@ -9,7 +9,8 @@ const LEAST_SOLVES: int = 40
 
 ## Machines that only live on the data cable.
 static var UNITS: Dictionary = {"bus_node": BusUnit, "stacker_crane": WarehouseUnit, "agv_control": FleetUnit, "freight_port": PortUnit, "plc_port": NetPort, "control_station": StationUnit,
-	"cnc_lathe": ToolUnit, "cnc_mill": ToolUnit, "polymer_printer": ToolUnit, "measuring_station": GaugeUnit, "machine_stand": StandUnit}
+	"cnc_lathe": ToolUnit, "cnc_mill": ToolUnit, "polymer_printer": ToolUnit, "measuring_station": GaugeUnit, "machine_stand": StandUnit,
+	"smart_drill": DrillUnit, "plc_drill": DrillUnit, "multi_drill": DrillUnit, "cnc_rig": DrillUnit, "extraction_station": DrillUnit}
 
 var plant: PlantSim = null
 var data: DataNet = null

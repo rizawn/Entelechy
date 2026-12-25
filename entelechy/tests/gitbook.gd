@@ -16,14 +16,14 @@ const ERAS: PackedStringArray = ["Era I, Mechanical Age", "Era 1.5, Steambridge"
 const SIDES: PackedStringArray = ["front", "right", "back", "left"]
 ## What the panel of a machine says, by what the machine is.
 const STATES: Dictionary = {
-	"station": ["RUNNING", "WAITING: a material is missing, it says which", "STOPPED: output full. Collect it or lead it away", "BLOCKED: what stands ahead cannot take more"],
-	"shaft": ["NO POWER: no source reaches it", "TOO SLOW: under 5 rpm", "STALLED: the load needs more torque than the source gives", "HELD: a brake is applied"],
+	"station": ["PROCESSING", "WAITING FOR INPUT: a material is missing, it says which", "OUTPUT BLOCKED: full. Collect it or lead it away", "OUTPUT BLOCKED: what stands ahead cannot take more"],
+	"shaft": ["WAITING FOR POWER: no source reaches it", "INSUFFICIENT TORQUE: too slow, under 5 rpm", "INSUFFICIENT TORQUE: the load needs more torque than the source gives", "HELD: a brake is applied"],
 	"fire": ["NO FUEL", "HEATING UP", "DAMPER CLOSED"],
 	"boiler": ["LOW WATER: the fire is held back", "NO FUEL", "HEATING THE WATER", "STEAM: with the pressure", "HELD BACK: full pressure"],
-	"steam": ["NO STEAM: connect it to a steam line"],
+	"steam": ["WAITING FOR FLUID: no steam. Connect it to a steam line"],
 	"water": ["NEEDS WATER: lead water to its side or pour a bucket in"],
 	"digs": ["USED UP: this patch has nothing left. Move the drill"],
-	"wire": ["NO CURRENT: no source reaches it, or the source stands still", "LIVE", "OVERLOAD: the voltage drops for everyone. Take a load off or add a source", "LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it", "WRONG CURRENT: it needs direct or alternating current", "BURNT OUT: mend it with a click"]}
+	"wire": ["WAITING FOR POWER: no source reaches it, or the source stands still", "LIVE", "OVERLOAD: the voltage drops for everyone. Take a load off or add a source", "LOW VOLTAGE: a shorter or thicker cable, or a transformer nearer to it", "WRONG CURRENT: it needs direct or alternating current", "BURNT OUT: mend it with a click"]}
 
 ## What a part runs on, by its type, where it does not take both.
 const CURRENTS: Dictionary = {"dc_motor": "direct", "dynamo": "makes direct current", "battery": "direct", "motor": "alternating, one phase", "motor3": "alternating, three phases",

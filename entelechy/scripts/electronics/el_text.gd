@@ -50,23 +50,23 @@ static func diagnose(plant: PlantSim, cell: Vector2i, b: Dictionary) -> String:
 	if run is RobotUnit or run is MotionUnit or run is NetUnit or run is StationUnit or run is PanelUnit:
 		return run.state()
 	if kind == "plc_supply":
-		return "GIVES 10 V to its row" if float(b.get("heat", 0.0)) > 1.0 else "NO CURRENT: it wants 230 V at L and N"
+		return "GIVES 10 V to its row" if float(b.get("heat", 0.0)) > 1.0 else "WAITING FOR POWER: it wants 230 V at L and N"
 	if kind == "agv_charger":
-		return "NO CURRENT: it wants 400 V at L and N" if float(b.get("heat", 0.0)) < 1.0 else "CHARGES a vehicle" if b.get("gives", false) else "READY: a vehicle charges at the stop beside it"
+		return "WAITING FOR POWER: it wants 400 V at L and N" if float(b.get("heat", 0.0)) < 1.0 else "CHARGES a vehicle" if b.get("gives", false) else "READY: a vehicle charges at the stop beside it"
 	if kind == "design_desk":
-		return "READY" if float(b.get("heat", 0.0)) > 1.0 else "NO CURRENT: it wants 230 V. One can draw on it all the same"
+		return "READY" if float(b.get("heat", 0.0)) > 1.0 else "WAITING FOR POWER: it wants 230 V. One can draw on it all the same"
 	if kind == "motor_drive":
 		if float(b.get("heat", 0.0)) < 1.0:
-			return "NO CURRENT: it wants 230 V at L and N"
+			return "WAITING FOR POWER: it wants 230 V at L and N"
 		var duty: float = b.get("duty", 0.0)
 		return "WAITING: no signal at S" if absf(duty) < 0.01 else "DRIVING: %.0f %%%s, %.0f W" % [absf(duty) * 100.0, " backwards" if duty < 0.0 else "", p.va]
 	if kind == "data_hub":
-		return "NO CURRENT: it wants 230 V" if not data.powered(cell) else "JOINS %d machines" % data.reach(cell).size()
+		return "WAITING FOR POWER: it wants 230 V" if not data.powered(cell) else "JOINS %d machines" % data.reach(cell).size()
 	if data.same_address(cell):
 		return "ADDRESS TAKEN TWICE: another machine on this cable is number %d too" % int(b.get("node", 0))
 	if run is ElStation:
 		if not run.on:
-			return "NO CURRENT: it wants 230 V"
+			return "WAITING FOR POWER: it wants 230 V"
 		return "HEARS NOTHING: no controller sends anything" if run.now.is_empty() else "SHOWS %d lines" % run.now.size()
 	if run is ElComputer:
 		if not b.get("on", true):
@@ -74,7 +74,7 @@ static func diagnose(plant: PlantSim, cell: Vector2i, b: Dictionary) -> String:
 		if ElComputer.missing(b) != "":
 			return ElComputer.missing(b)
 		if not run.on:
-			return "NO CURRENT: it wants 230 V"
+			return "WAITING FOR POWER: it wants 230 V"
 	elif run is ElBrain and not run.fed():
 		return "NO SUPPLY: it wants 12 to 60 V at L and N"
 	if run == null:
@@ -109,7 +109,7 @@ static func _house(b: Dictionary, run: ElHouse) -> String:
 	if bench and not ElHouse.lab_of(b)["on"]:
 		return "SWITCHED OFF"
 	if not run.fed():
-		return "NO CURRENT: it wants 230 V at L and N" if bench else "NO SUPPLY: it wants 12 to 60 V at L and N"
+		return "WAITING FOR POWER: it wants 230 V at L and N" if bench else "NO SUPPLY: it wants 12 to 60 V at L and N"
 	if run.c.behind > 0.05:
 		return "RUNS BEHIND: it swings faster than can be followed, so it lives at %d %% of its pace" % roundi(100.0 * (1.0 - run.c.behind))
 	return "WORKS"
@@ -240,7 +240,9 @@ static func desolder(s: GameSession, b: Dictionary) -> String:
 const ROBOT: Array = [Vector3(-0.34, 0.94, 0.0), Vector3(0.0, 0.0, 0.26)]
 const STRIP2: Array = [Vector3(-0.34, 1.04, 0.0), Vector3(0.0, 0.0, 0.10)]
 const STRIP3: Array = [Vector3(-0.40, 1.14, 0.0), Vector3(0.0, 0.0, 0.13)]
-const POSTS: Dictionary = {"hydraulic_unit": STRIP3, "air_compressor": STRIP3, "oil_valve": STRIP2, "oil_cooler": STRIP2, "hydraulic_press": STRIP2, "hydraulic_lift": STRIP2, "hydraulic_clamp": STRIP2,
+const DRILL: Array = [Vector3(-1.38, 1.30, 0.0), Vector3(0.0, 0.0, 0.32)]
+const POSTS: Dictionary = {"smart_drill": DRILL, "plc_drill": DRILL, "multi_drill": DRILL, "cnc_rig": [Vector3(-1.38, 1.30, 0.5), Vector3(0.0, 0.0, 0.32)], "extraction_station": [Vector3(-2.38, 1.30, 0.0), Vector3(0.0, 0.0, 0.32)],
+	"hydraulic_unit": STRIP3, "air_compressor": STRIP3, "oil_valve": STRIP2, "oil_cooler": STRIP2, "hydraulic_press": STRIP2, "hydraulic_lift": STRIP2, "hydraulic_clamp": STRIP2,
 	"pressure_transmitter": STRIP2, "flow_transmitter": STRIP2, "air_valve": STRIP2, "air_pusher": STRIP2, "air_gate": STRIP2, "air_gripper": STRIP2, "air_clamp": STRIP2,
 	"cnc_lathe": [Vector3(-0.36, 1.80, 0.0), Vector3(0.0, 0.0, 0.32)], "cnc_mill": [Vector3(-0.36, 1.80, 0.0), Vector3(0.0, 0.0, 0.32)], "polymer_printer": [Vector3(-0.36, 1.50, 0.0), Vector3(0.0, 0.0, 0.32)],
 	"measuring_station": [Vector3(-0.36, 1.40, -0.10), Vector3(0.0, 0.0, 0.13)], "machine_stand": [Vector3(-0.42, 1.53, 0.0), Vector3(0.0, 0.0, 0.32)],

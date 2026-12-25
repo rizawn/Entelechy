@@ -189,7 +189,7 @@ const ELECTRIFIED: Dictionary = {
 	"electric_concrete_mixer": ["concrete_mixer_2", "Electric concrete mixer", 400.0, 1200.0, 150.0, "Double batches on a building site that has no steam."],
 	"electric_pipe_former": ["pipe_former", "Electric pipe former", 230.0, 900.0, 180.0, "Rolls plate into tube."],
 	"electric_fastener_machine": ["fastener_machine", "Electric fastener machine", 230.0, 600.0, 180.0, "Bolts, nuts and washers without end."],
-	"electric_drill": ["industrial_drill", "Electric mining drill", 400.0, 1600.0, 150.0, "Goes where no steam pipe would reach."],
+	"electric_drill": ["industrial_drill", "Electric mining drill", 400.0, 2400.0, 240.0, "Goes where no steam pipe would reach."],
 	"electric_ore_washer": ["ore_washer", "Electric ore washer", 230.0, 400.0, 180.0, "Washes ore. Lead a water pipe to its side."],
 	"electric_conveyor": ["fast_conveyor", "Electric conveyor", 230.0, 250.0, 120.0, "A drum with a motor inside. Pulls the belts in front of it and behind it along, eight in all."],
 }
@@ -229,6 +229,8 @@ static func el_of(kind: String) -> Dictionary:
 			_el[k] = EraFour.el_of(k)
 		for k: String in EraFive.MACHINES:
 			_el[k] = EraFive.el_of(k)
+		for k: String in Drills.MACHINES:
+			_el[k] = Drills.MACHINES[k].get("el", {})
 		for k: String in LateEras.own():
 			_el[k] = LateEras.el_of(k)
 	return _el.get(kind, {})

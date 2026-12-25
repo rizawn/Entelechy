@@ -382,8 +382,8 @@ func state(t: Dictionary, car: Dictionary) -> String:
 	for c: Dictionary in t["cars"]:
 		var p: CircuitNet.Part = part_of(c)
 		if p != null:
-			return "NO CURRENT: no wire above it" if not c.get("under", false) else "NO CURRENT: the rails have no feeder" if not c.get("bonded", false) \
-				else "NO CURRENT: the wire is dead" if absf(p.volts) < 20.0 else "TOO STEEP: level the ground under the track" if steep else "TOO HEAVY: it does not get going"
+			return "WAITING FOR POWER: no wire above it" if not c.get("under", false) else "WAITING FOR POWER: the rails have no feeder" if not c.get("bonded", false) \
+				else "WAITING FOR POWER: the wire is dead" if absf(p.volts) < 20.0 else "TOO STEEP: level the ground under the track" if steep else "TOO HEAVY: it does not get going"
 	return "STANDING"
 
 

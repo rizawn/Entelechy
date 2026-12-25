@@ -217,7 +217,7 @@ func keep() -> void:
 
 func state() -> String:
 	if not fed():
-		return "NO CURRENT: it wants 230 V at L and N"
+		return "WAITING FOR POWER: it wants 230 V at L and N"
 	if b.get("jam", false):
 		return "TOO HEAVY: %.0f kg, it moves %.0f" % [load_kg(), info["kg"]]
 	if info["motion"] == "table":

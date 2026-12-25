@@ -501,6 +501,15 @@
    "description": "Model \"cnc mill\", built by source/bake_forma.py"
   },
   {
+   "file": "models/cnc_rig.glb",
+   "bytes": 349964,
+   "sha256": "26075cc6860c2c80e47d9e1d89dffc33e7b487af6934b1dfab4dbea37dd3a5a5",
+   "source": "source/drills.forma",
+   "source_bytes": 21217,
+   "source_sha256": "e247bb33cd95aa3b10a12083f9a4a6868733c46b65e76ff73336b2aed4054803",
+   "description": "Model \"cnc rig\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/component_feeder.glb",
    "bytes": 372052,
    "sha256": "ac7cbaf64e171a652a707e526e37fd8750f19ad272a75d222e36bfce6bea1f43",
@@ -859,6 +868,15 @@
    "description": "Model \"data hub\", built by source/bake_forma.py"
   },
   {
+   "file": "models/dc_drill.glb",
+   "bytes": 313020,
+   "sha256": "c5b32a578c939658136782aaea4a128a9360c28859693b7ec063685c89b7fae3",
+   "source": "source/drills.forma",
+   "source_bytes": 21217,
+   "source_sha256": "e247bb33cd95aa3b10a12083f9a4a6868733c46b65e76ff73336b2aed4054803",
+   "description": "Model \"dc drill\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/dc_generator.glb",
    "bytes": 259456,
    "sha256": "b56d4aef5ab385f1a8b3cae5f1bd77e8829523787b6b861a95bf62eb3c0f63bb",
@@ -1109,6 +1127,15 @@
    "source_bytes": 20920,
    "source_sha256": "9049964fa2aa88cf2a623efe2f65751e88e47e677016d10bc62f3f40e7cfe566",
    "description": "Model \"energy meter\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/extraction_station.glb",
+   "bytes": 572200,
+   "sha256": "a18763c5d114dfbbe8d9149ec9071018a6eb8aa918699b8e02f1aa6797620446",
+   "source": "source/drills.forma",
+   "source_bytes": 21217,
+   "source_sha256": "e247bb33cd95aa3b10a12083f9a4a6868733c46b65e76ff73336b2aed4054803",
+   "description": "Model \"extraction station\", built by source/bake_forma.py"
   },
   {
    "file": "models/factory_lamp.glb",
@@ -1408,6 +1435,15 @@
    "description": "v0.3.0 industry part \"gearbox\", built by source/bake_forma.py"
   },
   {
+   "file": "models/geared_drill.glb",
+   "bytes": 345380,
+   "sha256": "412e373e5e9e053d6b6780bc2e4969e4a1beea5afce621952414878d4be597bd",
+   "source": "source/drills.forma",
+   "source_bytes": 21217,
+   "source_sha256": "e247bb33cd95aa3b10a12083f9a4a6868733c46b65e76ff73336b2aed4054803",
+   "description": "Model \"geared drill\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/gears.glb",
    "bytes": 446204,
    "sha256": "706958358268499be2f34b5ffa57ab75e6853c9a443434235b0b695af7ad463a",
@@ -1532,6 +1568,15 @@
    "description": "Model \"heat exchanger\", built by source/bake_forma.py"
   },
   {
+   "file": "models/heavy_conveyor.glb",
+   "bytes": 245264,
+   "sha256": "470a674901a11b5243101607d90232a6d87a111000deb50e752d23a601a5e970",
+   "source": "source/drills.forma",
+   "source_bytes": 21217,
+   "source_sha256": "e247bb33cd95aa3b10a12083f9a4a6868733c46b65e76ff73336b2aed4054803",
+   "description": "Model \"heavy conveyor\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/heavy_dc_motor.glb",
    "bytes": 115676,
    "sha256": "b962e8f8c7d306b7559f92475fe8289a6ccb22c4963405639d0a16d361b2e9a1",
@@ -1584,6 +1629,15 @@
    "source_bytes": 26511,
    "source_sha256": "7fba10b6297f68b217478d4e85c95e70459abf304f2f01c6c0d70e3ae7c7e31a",
    "description": "Model \"hydraulic clamp\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/hydraulic_drill.glb",
+   "bytes": 242204,
+   "sha256": "1850c136970dbfc70e785c164b999eef34f42cffcecb317bf93e0a04cd77b40e",
+   "source": "source/drills.forma",
+   "source_bytes": 21217,
+   "source_sha256": "e247bb33cd95aa3b10a12083f9a4a6868733c46b65e76ff73336b2aed4054803",
+   "description": "Model \"hydraulic drill\", built by source/bake_forma.py"
   },
   {
    "file": "models/hydraulic_lift.glb",
@@ -2075,6 +2129,15 @@
    "description": "Model \"motor drive\", built by source/bake_forma.py"
   },
   {
+   "file": "models/multi_drill.glb",
+   "bytes": 334248,
+   "sha256": "c9336bc98d7d9de5548d7c4db7ad5209b687d3706be90d62a9cb6c08796c2fa4",
+   "source": "source/drills.forma",
+   "source_bytes": 21217,
+   "source_sha256": "e247bb33cd95aa3b10a12083f9a4a6868733c46b65e76ff73336b2aed4054803",
+   "description": "Model \"multi drill\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/oil_accumulator.glb",
    "bytes": 111500,
    "sha256": "154cd60be6ecded8a447fb2c18faeaeb4e205c381b0a91c6a5b94395e966cb8a",
@@ -2273,6 +2336,15 @@
    "description": "Model \"plc cpu\", built by source/bake_forma.py"
   },
   {
+   "file": "models/plc_drill.glb",
+   "bytes": 284312,
+   "sha256": "982095e40fa02bf0423517b539cc62478d201251a3c749f840835e0e461bdda0",
+   "source": "source/drills.forma",
+   "source_bytes": 21217,
+   "source_sha256": "e247bb33cd95aa3b10a12083f9a4a6868733c46b65e76ff73336b2aed4054803",
+   "description": "Model \"plc drill\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/plc_inputs.glb",
    "bytes": 231276,
    "sha256": "01c16a53f3db1756969b238ad5e736cabfd8ff50359d441bb8a3ee4aa8b5a31c",
@@ -2415,6 +2487,24 @@
    "source_bytes": 11703,
    "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
    "description": "Model \"precast slab\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/precision_conveyor.glb",
+   "bytes": 122356,
+   "sha256": "e6d87b0fa36ece362bfac9e8be5e7ae4d23e05ea3eb0e497c9aac8fc71244168",
+   "source": "source/drills.forma",
+   "source_bytes": 21217,
+   "source_sha256": "e247bb33cd95aa3b10a12083f9a4a6868733c46b65e76ff73336b2aed4054803",
+   "description": "Model \"precision conveyor\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/precision_drill.glb",
+   "bytes": 288116,
+   "sha256": "d63ded4284441af3e3ffa0163c712bc57f4adc59d438a3f9403078f134fec230",
+   "source": "source/drills.forma",
+   "source_bytes": 21217,
+   "source_sha256": "e247bb33cd95aa3b10a12083f9a4a6868733c46b65e76ff73336b2aed4054803",
+   "description": "Model \"precision drill\", built by source/bake_forma.py"
   },
   {
    "file": "models/precision_lathe.glb",
@@ -2606,6 +2696,24 @@
    "description": "Model \"ramp stone\", built by source/bake_forma.py"
   },
   {
+   "file": "models/rapid_conveyor.glb",
+   "bytes": 163180,
+   "sha256": "362971897788c1236df5661be93edaf8f342d7830a8284a3d9ee1cf54fb5a1a4",
+   "source": "source/drills.forma",
+   "source_bytes": 21217,
+   "source_sha256": "e247bb33cd95aa3b10a12083f9a4a6868733c46b65e76ff73336b2aed4054803",
+   "description": "Model \"rapid conveyor\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/rapid_corner.glb",
+   "bytes": 47204,
+   "sha256": "cd9de42aec16fb05f7977a9209ef3ac62f87a0e0e73981308159d500e94f61ff",
+   "source": "source/drills.forma",
+   "source_bytes": 21217,
+   "source_sha256": "e247bb33cd95aa3b10a12083f9a4a6868733c46b65e76ff73336b2aed4054803",
+   "description": "Model \"rapid corner\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/reflow_oven.glb",
    "bytes": 104128,
    "sha256": "2385c8e7c30804e9514f5ddf4e154aeeae70b1afbe6f8970795c7634bbe2ad93",
@@ -2631,6 +2739,15 @@
    "source_bytes": 11703,
    "source_sha256": "a5aaeae67659d69a93c6024a035c9715131b4103a0532d5d2420266770913d69",
    "description": "Model \"reinforced column\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/reinforced_drill.glb",
+   "bytes": 241336,
+   "sha256": "47cf9571a7268c13afaeb08e1a822698942d147ccd449bbdda7b31e0911bf45a",
+   "source": "source/drills.forma",
+   "source_bytes": 21217,
+   "source_sha256": "e247bb33cd95aa3b10a12083f9a4a6868733c46b65e76ff73336b2aed4054803",
+   "description": "Model \"reinforced drill\", built by source/bake_forma.py"
   },
   {
    "file": "models/reinforced_foundation.glb",
@@ -2915,6 +3032,15 @@
    "description": "Model \"small motor\", built by source/bake_forma.py"
   },
   {
+   "file": "models/smart_drill.glb",
+   "bytes": 236104,
+   "sha256": "94e26b2e0665b9bd779a28ef4a92aec6acda4c9eb6abe29998919db6ba466078",
+   "source": "source/drills.forma",
+   "source_bytes": 21217,
+   "source_sha256": "e247bb33cd95aa3b10a12083f9a4a6868733c46b65e76ff73336b2aed4054803",
+   "description": "Model \"smart drill\", built by source/bake_forma.py"
+  },
+  {
    "file": "models/solder_station.glb",
    "bytes": 151724,
    "sha256": "9194ebf7fbd1dbb27e0c91dab1e2a1f8b05fb29ebac0867182442e363a15f244",
@@ -3129,6 +3255,15 @@
    "source_bytes": 38124,
    "source_sha256": "76a8c2a32eb112093116acfc15a1a44e036e398a13afedc60a6b000e39424e93",
    "description": "Model \"steam pipe\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/steam_piston_drill.glb",
+   "bytes": 107632,
+   "sha256": "0c15fdfaa4a109751565700bdb5a14ab52aa29eb0481b391871edb63631dd119",
+   "source": "source/drills.forma",
+   "source_bytes": 21217,
+   "source_sha256": "e247bb33cd95aa3b10a12083f9a4a6868733c46b65e76ff73336b2aed4054803",
+   "description": "Model \"steam piston drill\", built by source/bake_forma.py"
   },
   {
    "file": "models/steam_pump.glb",
@@ -5239,6 +5374,11 @@
    "sha256": "50c87792f98b78859306f7c45542cf3a859a83069b45a43823957e8cdcd6adc0"
   },
   {
+   "file": "icons/cnc_rig.png",
+   "bytes": 17155,
+   "sha256": "c6326a839320c720735882b8a90cd8fe6df01a421aeb042a61c4b5b5bb5dd5a0"
+  },
+  {
    "file": "icons/coal.png",
    "bytes": 26926,
    "sha256": "d9d4fd51b9dfaf711bc645de5da938a07c9c9ae1d4de07dd658cd72e77c51a9c"
@@ -5634,6 +5774,11 @@
    "sha256": "2978a58b01faf8aff3f4d322f63c0bc5f4f44d27e5a98437f65f6dedf2c6845b"
   },
   {
+   "file": "icons/crown_body.png",
+   "bytes": 25253,
+   "sha256": "ae7a7a18ccd42fc20e32bdb4239750b5127d8db6d3733e3096cca5c15cc7840d"
+  },
+  {
    "file": "icons/crucible.png",
    "bytes": 25812,
    "sha256": "f493f848f0a4dacfaaa7f3045ad4b8cb940afe7add2e38b422f59292c5f174cb"
@@ -5722,6 +5867,11 @@
    "file": "icons/data_hub.png",
    "bytes": 12970,
    "sha256": "43b9cf5bd85202cea0e87c84c8ca9fc1bde3495e384f081036d86e170e09277f"
+  },
+  {
+   "file": "icons/dc_drill.png",
+   "bytes": 24557,
+   "sha256": "16eb4b6ad6f05acbb495425130483eced108d7e5351619207315a60804bdeaf2"
   },
   {
    "file": "icons/dc_generator.png",
@@ -6074,6 +6224,11 @@
    "sha256": "14d10ec1815d9743775f49ec686876ddcbb5eace44e0c08633a78b33557c3a6d"
   },
   {
+   "file": "icons/extraction_station.png",
+   "bytes": 26605,
+   "sha256": "43951e19868e45f29f7a42c587f3970b9fd06e5ff34e286b2e059d93cdb201b5"
+  },
+  {
    "file": "icons/factory_lamp.png",
    "bytes": 4742,
    "sha256": "36b734b1f8d75879f07c13accb0017805de4bb2553b263c950c98a9e711a6e02"
@@ -6374,6 +6529,11 @@
    "sha256": "7c2cf9c996100a80db9d3d1fcc555c6f9a47a60a3cd0deb16facb1773731b075"
   },
   {
+   "file": "icons/geared_drill.png",
+   "bytes": 26162,
+   "sha256": "425d989f1de79d50d3a819d8aabbc666854c5c38a5165cd85d0fab28fb9c9da3"
+  },
+  {
    "file": "icons/gears.png",
    "bytes": 26821,
    "sha256": "39302f1d04c46cc0b396a40a5a48ca3855d8826409de5bbb4d6d093707870d67"
@@ -6617,6 +6777,11 @@
    "file": "icons/hydraulic_cylinder.png",
    "bytes": 14268,
    "sha256": "2a5ae0e1db6722771f8e24a7d2db7faca5fdbddf49501d8e20ccd0451a717da6"
+  },
+  {
+   "file": "icons/hydraulic_drill.png",
+   "bytes": 21557,
+   "sha256": "efcacd3c55839d88c988cb3411432ca17fca865e2d6d670b0fa00361fb0b0e81"
   },
   {
    "file": "icons/hydraulic_hose.png",
@@ -7514,6 +7679,11 @@
    "sha256": "2c8a1c43c12bc0f4acf57252ace2e5bad93bc8d03e84aa03be8bc2192127f4d8"
   },
   {
+   "file": "icons/multi_drill.png",
+   "bytes": 23819,
+   "sha256": "66bf4a19a9cbe97a855c223389a9875b92816ef7726e13f178e12fbdf5b54670"
+  },
+  {
    "file": "icons/multimeter.png",
    "bytes": 12496,
    "sha256": "38da9d97246e54ffc41cce38de3c4a14371822194d66e74d9f06a77010d54e3f"
@@ -7779,6 +7949,11 @@
    "sha256": "2fa252c4e44b093d0e44d2cc7bf57944c91c9ae64927cb6182d3745afadbb713"
   },
   {
+   "file": "icons/plc_drill.png",
+   "bytes": 26123,
+   "sha256": "a8122e08380d0b4ccefc70d4fdb04da749715ea5281d0393fa41db417552fdfd"
+  },
+  {
    "file": "icons/plc_inputs.png",
    "bytes": 14140,
    "sha256": "0e1ae9970022c3d73683e594084f9d34aade1c427a626863c482199de373abba"
@@ -7962,6 +8137,11 @@
    "file": "icons/precision_cutter.png",
    "bytes": 9960,
    "sha256": "e4025466f5e9e2ea646c8a25d2c544fb2e1a01f28eed498d170ab95ff5d6b716"
+  },
+  {
+   "file": "icons/precision_drill.png",
+   "bytes": 21845,
+   "sha256": "14db41d38ea981ea74ad6e8f32d7dde8a86670234968ad84e8b7b4916a8d331f"
   },
   {
    "file": "icons/precision_gear.png",
@@ -8294,6 +8474,11 @@
    "sha256": "fb66a2341c0cdbe19908092bfa5073cd6d122dec4db0398f8e1ce431215090b2"
   },
   {
+   "file": "icons/reinforced_drill.png",
+   "bytes": 19831,
+   "sha256": "b00cd62b747c14116c52d38ee5739359f741af2e05f5b7f90895a9d1d8b363cb"
+  },
+  {
    "file": "icons/reinforced_foundation.png",
    "bytes": 23605,
    "sha256": "f84808c9c05754630024e191e9d6d20bdbe2a3e85ac37ee36c17b65569453c30"
@@ -8412,6 +8597,11 @@
    "file": "icons/robot_link.png",
    "bytes": 14167,
    "sha256": "c4c0fa2763236d3d345ca20129092cc8146149a7bb5f2de3ea37ef6ec30b3a6c"
+  },
+  {
+   "file": "icons/rock_crown.png",
+   "bytes": 24834,
+   "sha256": "56b63d78f9bd06ae1237192f53d00b8f41a5f4306d72ced7cd3d43441fe0a9b2"
   },
   {
    "file": "icons/rod.png",
@@ -8674,6 +8864,11 @@
    "sha256": "9fe367c2e0dde3a958400892befb343892d912c290eee8a91842404a5fa87ce4"
   },
   {
+   "file": "icons/smart_drill.png",
+   "bytes": 24539,
+   "sha256": "d0d677021b84ff108d31800ffafc0a254c41f01e138feaa4e29544ab922b816b"
+  },
+  {
    "file": "icons/soil.png",
    "bytes": 19945,
    "sha256": "4ff313b27ba2d4f1000b9920ac50d7365458367cb8b5c2149195f373f35ff20d"
@@ -8842,6 +9037,11 @@
    "file": "icons/steam_pipe.png",
    "bytes": 11406,
    "sha256": "725f2c8c4897b5d260d795bf763cb9c8d80f0956793cf535ed07aa10816daf7f"
+  },
+  {
+   "file": "icons/steam_piston_drill.png",
+   "bytes": 12939,
+   "sha256": "8733683438a563a43715eae4d217933ddb0df79ab12f041238a519acbd7434b2"
   },
   {
    "file": "icons/steam_pump.png",
@@ -10767,6 +10967,15 @@
    "source_bytes": 27866,
    "source_sha256": "1f091676b39caa16fac6fb62ae0e94b2e5a76051b1eda698241e00a0533b9378",
    "description": "Model \"crowbar\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/crown_body.glb",
+   "bytes": 105936,
+   "sha256": "9ac3d6c3dada9a6ac54e8972bd8f3f3e3231f460cf41609284c8f88b02f7d6bb",
+   "source": "source/drills.forma",
+   "source_bytes": 21217,
+   "source_sha256": "e247bb33cd95aa3b10a12083f9a4a6868733c46b65e76ff73336b2aed4054803",
+   "description": "Model \"crown body\", built by source/bake_forma.py"
   },
   {
    "file": "models/items/crucible.glb",
@@ -13791,6 +14000,15 @@
    "source_bytes": 13678,
    "source_sha256": "c85c871ae4c1b0348cc8819ae591b2352e22275a753e5442caf870dfcc1d87e9",
    "description": "Model \"robot link\", built by source/bake_forma.py"
+  },
+  {
+   "file": "models/items/rock_crown.glb",
+   "bytes": 117668,
+   "sha256": "257cb7a1a68b59f77deeb653719f7a6fca232d13acc1ffc5a9511051fac28875",
+   "source": "source/drills.forma",
+   "source_bytes": 21217,
+   "source_sha256": "e247bb33cd95aa3b10a12083f9a4a6868733c46b65e76ff73336b2aed4054803",
+   "description": "Model \"rock crown\", built by source/bake_forma.py"
   },
   {
    "file": "models/items/rod.glb",

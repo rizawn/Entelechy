@@ -28,6 +28,11 @@ func copy_hovered() -> void:
 		i.build_rot = int(it["rot"])
 
 
+func remember(some: Array) -> void:
+	built.append_array(some)
+	built = built.slice(-maxi(UNDO_MAX, some.size()))
+
+
 ## Takes back the last thing built, with everything it holds, as removing it by hand would.
 func undo_build() -> void:
 	while not built.is_empty():
@@ -55,9 +60,7 @@ func place() -> void:
 		i._toast(String(r["reason"]), 2)
 		return
 	i._last_cell = i._target_cell
-	built.append([BuildParts.key_of(kind, i._target_cell, i.build_rot, i.build.level) if BuildingDB.is_structure(kind) else i._target_cell, kind])
-	if built.size() > UNDO_MAX:
-		built.pop_front()
+	remember([[BuildParts.key_of(kind, i._target_cell, i.build_rot, i.build.level) if BuildingDB.is_structure(kind) else i._target_cell, kind]])
 	i._toast("Placed %s" % BuildingDB.display_name(kind), 1)
 	i.acted.emit("place", i.build.model_position(i._target_cell) if not BuildingDB.is_structure(kind) else Vector3(i._target_cell.x + 0.5, i.build.base_y(i._target_cell) + i.build.level * BuildParts.STOREY, i._target_cell.y + 0.5))
 	i.state_changed.emit()
@@ -98,6 +101,10 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 	var ground: Vector2i = BuildManager.cell_of(hit)
 	i._target_cell = ground if part else BuildingDB.on_storey(ground, i.build.level)
 	i._has_target = true
+	if i.line.from != null:
+		i._highlight_building(null)
+		i.line.pick()
+		return
 	var check: Dictionary = i.build.check_place(kind, i._target_cell, i.build_rot)
 	i._place_ok = bool(check["ok"])
 	i._place_reason = String(check["reason"])
@@ -120,4 +127,8 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 		head += "   (river %.1f m/s here)" % absf(MechSim.wheel_flow(i.chunks.gen, i._target_cell, i.build_rot))
 	elif BuildingDB.digs(kind) and i._place_ok:
 		head += "   (%s)" % i.build.where.ore_text(i._target_cell) if i.build.where.ore_text(i._target_cell) != "" else ""
+	if BuildingDB.MOVERS.has(kind) and i._place_ok:
+		var j: Array = i.sim.logistics.joins(i._target_cell, kind, i.build_rot)
+		head += "   (%s)" % j[1]
+		i.build.point(i._target_cell, i.build_rot, j[0])
 	i.prompt = "%s   [R] rotate (facing %s)   [B/Esc] stop%s" % [head, BuildingDB.DIR_NAMES[i.build_rot], "   storey %d" % (i.build.level + 1) if i.build.level > 0 else ""]

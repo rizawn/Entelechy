@@ -86,7 +86,7 @@ const MACHINES: Dictionary = {
 
 ## Where a hose ends on a machine, in its own frame: ports sit in a row on its left side.
 static func port(kind: String, n: int) -> Vector3:
-	var info: Dictionary = MACHINES[kind]
+	var info: Dictionary = BuildingDB.INFO[kind]
 	var row: Array = PORTS.get(kind, [0.42, 0.30])
 	var many: int = maxi((info["fluid"]["ports"] as Array).size() - 1, 1)
 	return Vector3(row[1] * (n - many * 0.5) / many * 1.4 if (info["fluid"]["ports"] as Array).size() > 1 else 0.0, row[0], -0.36)

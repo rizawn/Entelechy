@@ -7,7 +7,7 @@ extends RefCounted
 ## Each phase of the bridge ends with a record at the research desk. Eras IV and V are announced, not playable.
 
 ## goal: [id, text, stat or "live", needed amount]
-static var TIERS: Array[Dictionary] = FIRST_TIERS + EraTwo.STAGES + EraThree.STAGES + EraFour.STAGES + EraFive.STAGES + LateEras.stages()
+static var TIERS: Array[Dictionary] = Drills.with_stages(FIRST_TIERS + EraTwo.STAGES + EraThree.STAGES + EraFour.STAGES + EraFive.STAGES + LateEras.stages())
 const FIRST_TIERS: Array[Dictionary] = [
 	{"name": "Primitive workshop", "unlocks": ["workbench", "crank", "shaft", "crusher", "load", "foundation", "post", "wall_log", "fence", "gate", "floor_stone", "ramp_stone"],
 		"why": "Hands and raw materials. A crank turns muscle into rotation.",

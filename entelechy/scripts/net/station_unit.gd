@@ -23,4 +23,4 @@ func step(dt: float) -> void:
 
 
 func state() -> String:
-	return "NO CURRENT: it wants 230 V" if not fed() else super.state()
+	return "WAITING FOR POWER: it wants 230 V" if not fed() else super.state()

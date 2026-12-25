@@ -6,6 +6,7 @@ const AXIS := Vector3(0.0, 0.5, 0.0)
 const PLANET_R := 0.216
 const MOTOR_OUT: float = 0.52 # how far from the middle of its cell the motor of an electric machine sits
 
+const BORE: Dictionary = {"Spin_Main": [1.0, AXIS], "Spin_Rod": [0.8, Vector3.ZERO, false, "y"]}
 ## kind -> { spin group name: [ratio, pivot, follows the input half?, axis if not "x"] }
 static var SPIN: Dictionary = BuildingDB.shared({
 	"crank": {"Spin_Main": [1.0, AXIS]},
@@ -71,6 +72,14 @@ static var SPIN: Dictionary = BuildingDB.shared({
 	"industrial_drill": {"Spin_Main": [1.0, AXIS], "Spin_Rod": [0.8, Vector3.ZERO, false, "y"]},
 	"quarry_machine": {"Spin_Main": [1.0, AXIS], "Spin_Side": [-1.0, Vector3(0.24, 0.60, 0.0), false, "z"]},
 	"steam_drill": {"Spin_Main": [1.0, Vector3.ZERO, false, "y"]},
+	"reinforced_drill": {"Spin_Main": [1.0, Vector3.ZERO, false, "y"]},
+	"dc_drill": BORE, "geared_drill": BORE, "precision_drill": BORE,
+	"smart_drill": {"Spin_Rod": [1.0, Vector3.ZERO, false, "y"]},
+	"plc_drill": {"Spin_Rod": [1.0, Vector3.ZERO, false, "y"]},
+	"multi_drill": {"Spin_H1": [1.0, Vector3.ZERO, false, "y"], "Spin_H2": [1.0, Vector3(0.0, 0.0, -1.0), false, "y"], "Spin_H3": [1.0, Vector3(0.0, 0.0, 1.0), false, "y"]},
+	"hydraulic_drill": {"Spin_Rod": [0.5, Vector3(-0.5, 0.0, 0.5), false, "y"]},
+	"cnc_rig": {"Spin_Rod": [1.0, Vector3(-0.5, 0.0, 0.5), false, "y"]},
+	"extraction_station": {"Spin_H1": [1.0, Vector3(0.0, 0.0, -1.0), false, "y"], "Spin_H2": [-1.0, Vector3(0.0, 0.0, 1.0), false, "y"], "Spin_H3": [-1.0, Vector3(-2.0, 0.0, -1.0), false, "y"], "Spin_H4": [1.0, Vector3(-2.0, 0.0, 1.0), false, "y"]},
 	"steam_pump": {"Spin_Main": [1.0, Vector3(0.0, 0.80, 0.24), false, "z"]},
 	"steel_gears": {"Spin_In": [1.0, AXIS, true], "Spin_Out": [1.0, AXIS]},
 	"hydro_turbine": {"Spin_Main": [1.0, AXIS], "Spin_Low": [1.0, Vector3(-2.1, -1.05, 0.0), false, "z"]},
@@ -100,6 +109,7 @@ const PUMPS: PackedStringArray = ["electric_pump", "electric_industrial_pump", "
 ## turn, falls back at once?]
 static var ROCKS: Dictionary = BuildingDB.shared({
 	"sifter": [Vector3.ZERO, Vector3(0.022, 0.0, 0.0), 1.0, false],
+	"steam_piston_drill": [Vector3.ZERO, Vector3(0.0, 0.16, 0.0), 1.0, true],
 	"trip_hammer": [Vector3(0.07, 0.69, 0.40), Vector3(0.2, 0.0, 0.0), 4.0, true],
 	"assembler": [Vector3.ZERO, Vector3(0.0, 0.09, 0.0), 1.0, true],
 	"steam_crank": [Vector3.ZERO, Vector3(0.0, 0.075, 0.0), 1.0, false],

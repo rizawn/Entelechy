@@ -128,6 +128,7 @@ static func trial(build: BuildManager, plan: Dictionary, at: Vector2i) -> Dictio
 	var order: Array = []
 	var heights: Dictionary = {}
 	var reason: String = ""
+	var had: Dictionary = {} # what a better machine of the plan takes the place of
 	var moved: bool = true
 	while moved and not left.is_empty(): # what stands on something else waits for it
 		moved = false
@@ -151,6 +152,8 @@ static func trial(build: BuildManager, plan: Dictionary, at: Vector2i) -> Dictio
 				build.rules.index(key)
 			else:
 				heights[n] = build.base_y(cell)
+				if s.buildings.has(cell):
+					had[cell] = s.buildings[cell]
 				s.buildings[cell] = {"kind": p["kind"], "rot": p["rot"]}
 				for c: Vector2i in BuildingDB.cells_of(cell, p).slice(1): # one machine more, not the whole world again
 					s.covers[c] = cell
@@ -167,6 +170,7 @@ static func trial(build: BuildManager, plan: Dictionary, at: Vector2i) -> Dictio
 			build.rules.unindex(key)
 		else:
 			s.buildings.erase(cell)
+	s.buildings.merge(had)
 	s.index_covers()
 	return {"ok": reason == "", "reason": reason, "order": order, "y": heights, "stands": range(pieces.size()).filter(func(n: int) -> bool: return pieces[n].get("stands", false))}
 

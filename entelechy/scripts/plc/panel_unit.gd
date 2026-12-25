@@ -152,7 +152,7 @@ func keep() -> void:
 
 func state() -> String:
 	if not on():
-		return "NO SUPPLY: put it into the row of a controller or lead 10 V to it" if b["kind"] == "hmi_panel" else "NO CURRENT: it wants 230 V"
+		return "NO SUPPLY: put it into the row of a controller or lead 10 V to it" if b["kind"] == "hmi_panel" else "WAITING FOR POWER: it wants 230 V"
 	var u: PlcUnit = unit()
 	if u == null:
 		return "NOBODY TO SHOW: it stands in no row and no controller hangs on its data cable"

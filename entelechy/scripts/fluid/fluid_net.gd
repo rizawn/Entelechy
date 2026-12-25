@@ -416,7 +416,7 @@ func say(c: Vector2i) -> String:
 	match k:
 		"pump", "compressor":
 			if float(b.get("heat", 0.0)) <= HOUSE_LEAST and not b.get("on", false):
-				return "NO CURRENT: it wants 400 V"
+				return "WAITING FOR POWER: it wants 400 V"
 			if k == "pump" and int(core.read_(n + ".DRY")) == 1:
 				return "RUNS DRY: too little oil in its tank"
 			if not b.get("on", false):

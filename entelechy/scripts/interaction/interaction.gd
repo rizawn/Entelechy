@@ -46,6 +46,7 @@ var _hl_node: MeshInstance3D = null
 var _ui_hover_fn: Callable = Callable()
 var use: MachineUse = MachineUse.new(self)
 var hand: BuildUse = BuildUse.new(self)
+var line: LineUse = LineUse.new(self)
 var plant: PlantUse = PlantUse.new(self)
 var plans: PlanUse = PlanUse.new(self)
 var site: SiteUse = SiteUse.new(self)
@@ -93,6 +94,7 @@ func select_slot(i: int) -> void:
 	use.belt_from = null
 	plant.link_from = null
 	plans.cancel()
+	line.stop()
 	site.cancel()
 	ground.hide()
 	selected = i
@@ -135,6 +137,9 @@ func _sync_hand() -> void:
 
 
 func cancel_build() -> bool:
+	if line.from != null:
+		line.stop()
+		return true
 	if plans.cancel() or site.cancel():
 		return true
 	if use.belt_from != null or plant.link_from != null:
@@ -165,6 +170,9 @@ func rotate_build() -> void:
 	if not plans.plan.is_empty():
 		plans.turn()
 		return
+	if line.from != null:
+		line.other_way = not line.other_way
+		return
 	build_rot = (build_rot + 1) % 4
 	state_changed.emit()
 
@@ -181,9 +189,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			use_hovered()
 		else:
 			_down = true
-			primary_press()
+			_drop_stale_hover()
+			if plans.active() or site.active() or not line.begin():
+				primary_press()
 	elif event.is_action_released("interact"):
 		_down = false
+		line.end()
 		release_primary()
 	elif rig.first_person and event.is_action_pressed("use"):
 		use_hovered()
@@ -242,7 +253,7 @@ func _process(delta: float) -> void:
 	if not enabled:
 		return
 	_update_hover()
-	if _down and build_kind != "" and _has_target and _place_ok and _target_cell != _last_cell:
+	if _down and line.from == null and build_kind != "" and _has_target and _place_ok and _target_cell != _last_cell:
 		hand.place()
 	elif _down and build_kind == "" and _gather_cd <= 0.0:
 		if hover.get("type") == "resource":

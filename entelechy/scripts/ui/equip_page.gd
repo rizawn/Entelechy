@@ -60,6 +60,8 @@ func refresh() -> void:
 		_fleet(run())
 	elif run() is PortUnit:
 		_port(run())
+	elif run() is DrillUnit:
+		_drill(run())
 	else:
 		_node(run())
 	if note != "":
@@ -103,6 +105,19 @@ func _cell(grid: GridContainer, text: Callable) -> void:
 	l.clip_text = true
 	grid.add_child(l)
 	_cells.append([l, text])
+
+
+func _drill(u: DrillUnit) -> void:
+	DeskPage.head(left, "Told by hand")
+	DeskPage.row(left, [["Let it work", func() -> void: _by_hand([["ENABLE", 1]])], ["Let it stand", func() -> void: _by_hand([["ENABLE", 0]])]])
+	DeskPage.row(left, [["Full speed", func() -> void: _by_hand([["SLOW", 0]])], ["Half speed", func() -> void: _by_hand([["SLOW", 1]])]])
+	_number("Pieces", "many", 1_000_000, 10)
+	DeskPage.row(left, [["Bring up so many", func() -> void: _by_hand([["N_WANT", _asks["many"]]])], ["As many as there are", func() -> void: _by_hand([["N_WANT", -1]])]])
+	DeskPage.say(left, "It rests %s. [T] in front of it changes that." % Drills.STORES[int(b().get("set", 0)) % Drills.STORES.size()], 12, UiKit.DIM)
+	DeskPage.head(_table, "What it tells over the data cable")
+	for x: Array in [["N_RATE", "pieces a minute"], ["N_WANT", "pieces still asked for, -1 for all there are"], ["N_MADE", "pieces brought up in all"], ["N_LEFT", "pieces left in the ground that it reaches"], ["N_STOCK", "pieces in the store ahead, -1 when there is none"], ["N_HEADS", "heads at work"], ["N_STATE", "state, 0 to 7"], ["ENABLE", "0 lets it stand"], ["SLOW", "1 is half speed"], ["RUN", ""], ["READY", ""], ["FAULT", ""], ["FULL", ""]]:
+		var l: Label = DeskPage.say(_table, "", 14)
+		_cells.append([l, func() -> String: return "%s  %s   %s" % [x[0], u.tag(x[0]), x[1]]])
 
 
 # ---------------------------------------------------------------- crane

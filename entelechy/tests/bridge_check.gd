@@ -214,7 +214,7 @@ func _phase_d() -> void:
 	await view(boil, 6.0, 320, 20, "d_boiler")
 	use(crank)
 	await machines(30.0)
-	check("steam.drives_the_old_machines", say(mill) == "RUNNING" and say(saw) == "RUNNING", "%s / %s / %s" % [say(mill), say(saw), say(crank)])
+	check("steam.drives_the_old_machines", say(mill) == "PROCESSING" and say(saw) == "PROCESSING", "%s / %s / %s" % [say(mill), say(saw), say(crank)])
 	print("BRIDGE steam crank with 2 machines and belts: %.1f rpm, %.1f W" % [absf(w.sim.rpm_of(crank)), float(w.sim.readings(crank)["source"]["own"])])
 	await view(at(4, 3), 9.0, 20, 32, "d_steam_line")
 	await make("load", 2)

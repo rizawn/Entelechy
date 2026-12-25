@@ -31,9 +31,31 @@ func replaces(kind: String, cell: Vector2i) -> bool:
 	if not BuildingDB.is_kind(kind) or not session.buildings.has(cell):
 		return false
 	var old: Dictionary = session.buildings[cell]
+	if BuildingDB.digs(kind) and BuildingDB.digs(old["kind"]):
+		return _not_better(kind, cell) == ""
+	if Belts.better(kind, old["kind"]):
+		return true
 	return BuildingDB.like(kind) == old["kind"] and kind != old["kind"] \
 		and BuildingDB.cells_of(cell, old) == BuildingDB.cells_of(cell, {"kind": kind, "rot": old["rot"]}) \
 		and BuildingDB.INFO[kind].get("ports", []) == BuildingDB.INFO[old["kind"]].get("ports", [])
+
+
+## Why this drill cannot take the place of the one that stands there; "" when it can.
+func _not_better(kind: String, cell: Vector2i) -> String:
+	var old: Dictionary = session.buildings[cell]
+	var vein: String = RecipeDB.RECIPES[session.crusher_entry(cell)["recipe"]]["vein"]
+	var name_: String = BuildingDB.display_name(kind).to_lower()
+	if Drills.tier(old["kind"]) == 0 or Drills.tier(kind) <= Drills.tier(old["kind"]):
+		return "The %s here is no lesser drill" % BuildingDB.display_name(old["kind"]).to_lower()
+	if not RecipeDB.at(kind).any(func(id: String) -> bool: return RecipeDB.RECIPES[id]["vein"] == vein):
+		return "A %s works ore-bearing ground, not a cleared deposit" % name_
+	var size: int = BuildingDB.INFO[kind].get("covers", []).size() + 1
+	if BuildingDB.cells_of(cell, old) != BuildingDB.cells_of(cell, {"kind": kind, "rot": old["rot"]}):
+		return "A %s stands on %d cells, this one on %d. Take the old one away and place it anew" % [name_, size, BuildingDB.cells_of(cell, old).size()]
+	if EraThree.el_of(kind).get("posts", []) != EraThree.el_of(old["kind"]).get("posts", []) and session.buildings.values().any(func(b: Dictionary) -> bool:
+		return (b.get("links", []) as Array).any(func(l: Dictionary) -> bool: return is_same(b, old) or l["to"] == cell)):
+		return "Take the cables off first: a %s has other posts" % name_
+	return ""
 
 
 ## Placement rules of a machine; `free` skips the check of the player's stock (blueprints pay at once).
@@ -42,13 +64,17 @@ func machine(kind: String, cell: Vector2i, rot: int, free: bool = false) -> Dict
 		return _no("Unknown machine")
 	if rot < 0 or rot > 3:
 		return _no("Bad rotation")
-	if replaces(kind, cell) and not free:
+	if replaces(kind, cell):
 		var need: int = BuildingDB.INFO[kind].get("base", 0)
 		if rules.bears(BuildingDB.ground(cell), BuildingDB.storey_of(cell)) < need:
 			return _no("Needs %s under every cell" % BuildParts.CLASSES[need])
+		if free: # part of a plan: it is paid later, and there the direction matters
+			return {"ok": true, "reason": ""} if int(session.buildings[cell]["rot"]) == rot else _no("The %s here points another way" % BuildingDB.display_name(session.buildings[cell]["kind"]).to_lower())
 		if not session.is_creative() and session.inventory.count(kind) > 1 and not session.inventory.fits({session.buildings[cell]["kind"]: 1}): # the last one frees its own slot
 			return _no("No room in your inventory for the old one")
 		return _stock(kind)
+	if BuildingDB.digs(kind) and session.buildings.has(cell) and BuildingDB.digs(session.buildings[cell]["kind"]):
+		return _no(_not_better(kind, cell))
 	if session.buildings.size() >= BuildingDB.MAX_BUILDINGS:
 		return _no("Building limit reached")
 	var cells: Array[Vector2i] = BuildingDB.cells_of(cell, {"kind": kind, "rot": rot})
@@ -116,7 +142,7 @@ func _special(kind: String, cell: Vector2i, rot: int, cells: Array[Vector2i]) ->
 		if vein == "":
 			return "Nothing to drill here. Stand it on coloured, ore-bearing ground, or on the place of a cleared rock or ore deposit."
 		var f: Dictionary = Fields.at(chunks.gen, BuildingDB.ground(cell))
-		if not f.is_empty() and Fields.within(f, chunks.depleted, BuildingDB.INFO[kind].get("depth", 1)) <= 0:
+		if not f.is_empty() and Fields.within(f, chunks.depleted, Drills.depth(kind)) <= 0:
 			return "This field holds nothing more that this drill can reach: %s" % Fields.stock(f, chunks.depleted)
 		if not RecipeDB.at(kind).any(func(id: String) -> bool: return RecipeDB.RECIPES[id]["vein"] == vein):
 			return "It cannot dig this. It breaks stone, limestone and gravel."

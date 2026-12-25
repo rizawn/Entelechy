@@ -275,7 +275,3 @@ const RECIPES: Dictionary = {
 	"concrete_stairs": {"in": {"wet_concrete": 2}, "out": {"concrete_stairs": 1}, "at": "site"},
 	"concrete_ramp": {"in": {"wet_concrete": 2}, "out": {"concrete_ramp": 1}, "at": "site"},
 }
-
-## Bigger drills dig what the rock drill digs: kind -> [times the pieces, times the load, times the work, only these].
-const DIGGERS: Dictionary = {"steam_drill": [1, 1.0, 0.5, []], "industrial_drill": [2, 4.0, 0.5, []],
-	"quarry_machine": [3, 4.0, 0.5, ["rock", "limestone", "gravel_patch"]]}

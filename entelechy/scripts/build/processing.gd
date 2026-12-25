@@ -26,15 +26,20 @@ static func feed_limit(e: Dictionary, id: String) -> int:
 	return clampi(int(recipe_of(e)["in"].get(id, 0)) * 2, BuildingDB.FEED_MAX, most(e, id))
 
 
+## Pieces of one kind that find room in a machine.
+static func limit(e: Dictionary) -> int:
+	return BuildingDB.INFO.get((e.get("host", {}) as Dictionary).get("kind", ""), {}).get("holds", BUFFER_MAX)
+
+
 ## The largest pile of one thing inside a machine.
 static func most(e: Dictionary, id: String) -> int:
-	return maxi(BUFFER_MAX, int(recipe_of(e)["in"].get(id, 0)))
+	return maxi(limit(e), int(recipe_of(e)["in"].get(id, 0)))
 
 
 static func has_room(e: Dictionary) -> bool:
 	var out: Dictionary = recipe_of(e)["out"]
 	for id: String in out:
-		if int(e["out"].get(id, 0)) + int(out[id]) > BUFFER_MAX:
+		if int(e["out"].get(id, 0)) + int(out[id]) > limit(e):
 			return false
 	return true
 
@@ -166,13 +171,13 @@ static func problem(e: Dictionary) -> String:
 		return "USED UP: this patch has nothing left. Move the drill to another one."
 	if not has_room(e):
 		for id: String in recipe_of(e)["out"]:
-			if int(e["out"].get(id, 0)) + int(recipe_of(e)["out"][id]) > BUFFER_MAX:
-				return "STOPPED: output full, %d of %d %s. Collect it or lead it away." % [e["out"][id], BUFFER_MAX, ItemDB.item_name(id).to_lower()]
+			if int(e["out"].get(id, 0)) + int(recipe_of(e)["out"][id]) > limit(e):
+				return "OUTPUT BLOCKED: full, %d of %d %s. Collect it or lead it away." % [e["out"][id], limit(e), ItemDB.item_name(id).to_lower()]
 	if not has_water(e):
-		return "WAITING: needs %d litres of water for a run. Pour a bucket in or lead a pipe to it." % int(recipe_of(e)["litres"])
+		return "WAITING FOR FLUID: needs %d litres of water for a run. Pour a bucket in or lead a pipe to it." % int(recipe_of(e)["litres"])
 	var missing: Dictionary = {}
 	var need: Dictionary = recipe_of(e)["in"]
 	for id: String in need:
 		if int(e["in"].get(id, 0)) < int(need[id]):
 			missing[id] = int(need[id]) - int(e["in"].get(id, 0))
-	return "" if missing.is_empty() else "WAITING: needs %s" % ItemDB.cost_text(missing)
+	return "" if missing.is_empty() else "WAITING FOR INPUT: needs %s" % ItemDB.cost_text(missing)

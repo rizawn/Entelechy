@@ -96,7 +96,7 @@ func state() -> String:
 	if bench == null:
 		return "EMPTY: put a machine of your own on it"
 	if float(b.get("heat", 0.0)) <= 20.0 and float(b.get("owe", 0.0)) > 0.0 or not on():
-		return "NO CURRENT: it wants 400 V, and as much as its motors take"
+		return "WAITING FOR POWER: it wants 400 V, and as much as its motors take"
 	for name: String in bench.cncs:
 		if int(bench.cncs[name].s["alarm"]) > 1:
 			return "%s: %s. Click it to clear the alarm" % [name, bench.cncs[name].state()]

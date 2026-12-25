@@ -40,7 +40,7 @@ static func diagnose(sim: MechSim, cell: Vector2i) -> String:
 			if not bool(seen.get("joined", false)):
 				return "NOT CONNECTED: it needs water behind it and a pipe, tank or boiler in front"
 			if kind == "steam_pump":
-				return "PUMPING" if float(seen.get("flow", 0.0)) > 0.0 else "NO STEAM: lead steam to its side" if PlantSim.pressure(b) < 0.02 else "WAITING: no water behind it, or no room in front"
+				return "PUMPING" if float(seen.get("flow", 0.0)) > 0.0 else "WAITING FOR FLUID: no steam. Lead steam to its side" if PlantSim.pressure(b) < 0.02 else "WAITING: no water behind it, or no room in front"
 			return "PUMPING" if float(seen.get("flow", 0.0)) > 0.0 else "IDLE: hold the interact button to pump"
 		"water_valve", "siphon_valve", "steam_valve":
 			if PlantSim.shut(b):
@@ -88,12 +88,12 @@ static func _station(b: Dictionary, e: Dictionary) -> String:
 	if why != "":
 		return why
 	if BuildingDB.INFO[b["kind"]].has("watts"):
-		return "RUNNING" if float(b.get("steam", 0.0)) >= float(BuildingDB.INFO[b["kind"]]["watts"]) else "NO STEAM: connect it to a steam line"
+		return "PROCESSING" if float(b.get("steam", 0.0)) >= float(BuildingDB.INFO[b["kind"]]["watts"]) else "WAITING FOR FLUID: no steam. Connect it to a steam line"
 	if BuildingDB.INFO[b["kind"]].has("wire") and float(b.get("fuel", 0.0)) < 500.0:
-		return "NO CURRENT: its wire glows only with %.0f V on it" % EraThree.el_of(b["kind"])["v"]
+		return "WAITING FOR POWER: its wire glows only with %.0f V on it" % EraThree.el_of(b["kind"])["v"]
 	if float(b.get("fuel", 0.0)) <= 0.0 and Logistics.fuel_count(b) == 0 and float(b.get("heat", 0.0)) < 100000.0 * PlantSim.size_of(b):
-		return "NO FUEL: click it with %s" % _fuels(b["kind"])
-	return "RUNNING" if float(b.get("heat", 0.0)) >= 100000.0 * PlantSim.size_of(b) else "HEATING UP"
+		return "WAITING FOR INPUT: no fuel. Click it with %s" % _fuels(b["kind"])
+	return "PROCESSING" if float(b.get("heat", 0.0)) >= 100000.0 * PlantSim.size_of(b) else "HEATING UP"
 
 
 static func _fuels(kind: String) -> String:

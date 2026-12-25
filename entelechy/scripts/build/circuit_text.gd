@@ -47,9 +47,9 @@ static func diagnose(c: Circuits, cell: Vector2i, b: Dictionary) -> String:
 			return "%s: %.0f %% full" % ["EMPTY" if full < 0.5 else "CHARGING" if p.watts > 0.5 else "GIVING" if p.watts < -0.5 else "WAITING", full]
 	var net: Dictionary = c.island(cell)
 	if net["source"] == "":
-		return "NO CURRENT: no source reaches it"
+		return "WAITING FOR POWER: no source reaches it"
 	if float(net["cap"]) < 1.0:
-		return "NO CURRENT: the %s stands still" % EraThree.name_of(net["source"]).to_lower()
+		return "WAITING FOR POWER: the %s stands still" % EraThree.name_of(net["source"]).to_lower()
 	if p.type in [CircuitNet.DC_MOTOR, CircuitNet.MOTOR, CircuitNet.MOTOR3]:
 		if p.lame:
 			return "PHASE MISSING: it needs all three wires"
@@ -161,7 +161,7 @@ static func setting(kind: String, b: Dictionary) -> String:
 	if BuildingDB.INFO.has(kind) and BuildingDB.INFO[kind].has("reads"):
 		return "up to %s" % ElSensors.show(BuildingDB.INFO[kind]["reads"], ElSensors.full(kind, b))
 	if BuildingDB.INFO.has(kind) and BuildingDB.INFO[kind].has("sets"):
-		return ("%s %s" % [BuildingDB.INFO[kind]["sets"][k % (BuildingDB.INFO[kind]["sets"] as Array).size()], BuildingDB.INFO[kind].get("unit", "")]).strip_edges()
+		return ("%s %s" % [BuildingDB.INFO[kind]["sets"][k % (BuildingDB.INFO[kind]["sets"] as Array).size()], BuildingDB.INFO[kind]["unit"] if BuildingDB.INFO[kind].get("unit") is String else ""]).strip_edges()
 	if el.has("steps"):
 		return "%.0f ohm" % el["steps"][k % (el["steps"] as Array).size()]
 	if el.has("sets"):

@@ -12,7 +12,7 @@ var corner: Variant = null # first marked corner
 var _at: Vector2i = Vector2i.ZERO
 var _seen: Array = [] # what the ghost shows: [plan, corner, machines, parts]
 var _trial: Dictionary = {}
-var _lack: Dictionary = {} # what the bag has not got of it
+var lack: Dictionary = {} # what the bag has not got of it
 var _ghost: Node3D = null
 var _frame: MeshInstance3D = null
 
@@ -71,13 +71,19 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 		i.prompt = "[LMB] First corner of the plan" if corner == null else "[LMB] Second corner: %d x %d cells   [Esc] stop" % [size.x, size.y]
 		return
 	_at = cell - Vector2i(plan["w"], plan["d"]) / 2
-	var now: Array = [plan, _at, i.session.buildings.size(), i.session.structures.size(), i.session.inventory.slots.hash()]
+	preview(plan, _at)
+	i.prompt = "%s   [R] turn   [Esc] stop" % ("Cannot build: " + String(_trial["reason"]) if not _trial["ok"] else "[LMB] Build %s" % plan["name"] if lack.is_empty() else "[LMB] Build what your bag holds of it. Still missing %s" % _some(lack))
+
+
+## Hangs a plan in the air and says whether it can stand there; `lack` is what the bag has not got of it.
+func preview(p: Dictionary, at: Vector2i) -> Dictionary:
+	var now: Array = [p, at, i.session.buildings.size(), i.session.structures.size(), i.session.inventory.slots.hash()]
 	if now != _seen:
-		_trial = Blueprints.trial(i.build, plan, _at)
-		_lack = Blueprints.missing(i.session, Blueprints.rest(i.session, plan, _at))
-		_show_ghost()
+		_trial = Blueprints.trial(i.build, p, at)
+		lack = Blueprints.missing(i.session, Blueprints.rest(i.session, p, at))
+		_show_ghost(p, at)
 		_seen = now
-	i.prompt = "%s   [R] turn   [Esc] stop" % ("Cannot build: " + String(_trial["reason"]) if not _trial["ok"] else "[LMB] Build %s" % plan["name"] if _lack.is_empty() else "[LMB] Build what your bag holds of it. Still missing %s" % _some(_lack))
+	return _trial
 
 
 ## The beginning of a long list.
@@ -96,8 +102,7 @@ func click() -> void:
 		if not r["ok"]:
 			i._toast(String(r["reason"]), 2)
 			return
-		i.hand.built.append_array(r["built"])
-		i.hand.built = i.hand.built.slice(-maxi(BuildUse.UNDO_MAX, (r["built"] as Array).size()))
+		i.hand.remember(r["built"])
 		i.acted.emit("place", Vector3(_at.x + 0.5, i.build.base_y(_at), _at.y + 0.5))
 		if r["waits"] > 0: # the plan stays in the air, right where it is
 			i._toast("Built %d pieces of %s, %d pieces and cables are still to come. Bring them and place the plan here again." % [(r["built"] as Array).size(), plan["name"], r["waits"]], 1)
@@ -150,13 +155,13 @@ func _show_frame(a: Vector2i, b: Vector2i) -> void:
 	_frame.position = Vector3(lo.x + size.x * 0.5, i.build.base_y(b) + 0.15, lo.y + size.y * 0.5)
 
 
-func _show_ghost() -> void:
-	var fresh: bool = _ghost == null or _seen.is_empty() or _seen[0] != plan
+func _show_ghost(shown: Dictionary, at: Vector2i) -> void:
+	var fresh: bool = _ghost == null or _seen.is_empty() or _seen[0] != shown
 	if fresh:
 		hide()
 		_ghost = Node3D.new()
 		i.build.add_child(_ghost)
-	var pieces: Array = plan["pieces"]
+	var pieces: Array = shown["pieces"]
 	for n in pieces.size():
 		var p: Dictionary = pieces[n]
 		if fresh:
@@ -164,7 +169,7 @@ func _show_ghost() -> void:
 			made.rotation.y = -int(p["rot"]) * PI * 0.5
 			_ghost.add_child(made)
 		var model: Node3D = _ghost.get_child(n)
-		var c: Vector2i = _at + Vector2i(p["x"], p["z"])
+		var c: Vector2i = at + Vector2i(p["x"], p["z"])
 		model.visible = not (_trial["stands"] as Array).has(n)
 		model.position = Vector3(c.x + 0.5, _trial["y"].get(n, i.build.base_y(c) + int(p["level"]) * BuildParts.STOREY), c.y + 0.5)
 		BuildManager._apply_overlay(model, BuildManager._ghost_material((_trial["y"] as Dictionary).has(n)))

@@ -64,11 +64,11 @@ const MACHINES: Dictionary = {
 		"role": "Puts three kinds of parts together: bearings, frames, shafts, belts, cages and rotors."},
 	# ---- mining
 	"steam_drill": {"name": "Steam drill", "group": "Processing", "ports": [], "digs": true, "steam": ALL, "joules": 8000.0, "watts": 600.0,
-		"role": "Drills an open patch with steam alone, no shaft needed. Shows what the patch still holds."},
+		"holds": 120, "role": "A steel bit that turns by steam alone, no shaft needed. Takes hard ore from the surface."},
 	"industrial_drill": {"name": "Industrial drill", "group": "Processing", "ports": [2], "digs": true, "inertia": 10.0, "friction": 3.0, "covers": [Vector2i(-1, 0)],
-		"role": "Two heads, four pieces a run. Its front cell has to reach the patch."},
+		"holds": 150, "role": "Two heads on a line shaft, down to the intermediate layer. Its front cell has to stand on the ore."},
 	"quarry_machine": {"name": "Quarry machine", "group": "Processing", "ports": [2], "digs": true, "inertia": 12.0, "friction": 3.0, "covers": [Vector2i(-1, 0)],
-		"role": "Breaks stone, limestone and gravel, six pieces a run. Not for ore."},
+		"holds": 150, "role": "Breaks stone, limestone and gravel, much at a time. Not for ore."},
 	# ---- steam and water
 	"industrial_boiler": {"like": "boiler", "name": "Industrial boiler", "group": "Steam", "ports": [], "fire": true, "scale": 6, "covers": BLOCK, "water": [3], "litres": 120.0, "steam": [0], "joules": 480000.0, "flow": 6, "base": 3,
 		"burns": ["coal", "coke", "charcoal"], "role": "Six small boilers in one: 14 400 W of steam. Water goes in at the side, steam leaves at the front. Needs a heavy foundation."},
@@ -238,7 +238,7 @@ const STAGES: Array[Dictionary] = [
 	{"name": "Mining and transport", "unlocks": ["drill_head", "steam_drill", "industrial_drill", "quarry_machine", "fast_conveyor", "fast_corner", "bulk_inserter", "steel_crate", "silo"],
 		"why": "A blast furnace eats more than two hands can carry.",
 		"goals": [
-			["steam_drill", "Let steam drills work 30 runs, 2 pieces each", "worked:steam_drill", 30],
+			["steam_drill", "Let steam drills work 30 runs", "worked:steam_drill", 30],
 			["big", "Let an industrial drill or a quarry machine work 20 runs", "worked:big_drill", 20],
 			["store", "Let the line put 1000 products into crates by itself", "stored_auto", 1000]]},
 	{"name": "Factory halls", "unlocks": ["steel_floor", "steel_beam", "steel_column", "steel_brace", "steel_stairs", "steel_ramp", "steel_railing", "steel_wall", "steel_window", "steel_roof", "glass_roof", "steel_door", "steel_gate"],

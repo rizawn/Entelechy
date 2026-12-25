@@ -176,7 +176,7 @@ func test_a_machine_of_ones_own() -> void:
 	eq(int(Logistics.crate_items(s.buildings[ahead]).get("copper_plate", 0)), 5, "it carries what it is given: %s" % u.state())
 	eq(int(Logistics.contents(s, stand).get(id, 0)), 1, "who takes the stand away gets the machine back")
 	_live({stand: 0.0}, 2.0)
-	check(u.state().begins_with("NO CURRENT"), "without current it stands: %s" % u.state())
+	check(u.state().begins_with("WAITING FOR POWER"), "without current it stands: %s" % u.state())
 	var other: GameSession = _again()
 	check(other != null and other.buildings[stand].get("built", "") == id, "it is saved with its stand")
 

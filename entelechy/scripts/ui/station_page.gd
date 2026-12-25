@@ -191,7 +191,7 @@ func _line_settings() -> void:
 func show_now() -> void:
 	if st() == null:
 		return
-	_state.text = "" if st().on else "NO CURRENT: it wants 230 V at L and N"
+	_state.text = "" if st().on else "WAITING FOR POWER: it wants 230 V at L and N"
 	_state.add_theme_color_override("font_color", UiKit.WARN)
 	if st().on and st().now.is_empty() and _shown.is_empty():
 		_state.text = "Nothing came yet. A controller sends with OUT 12; the program \"Tell the readings\" does that."

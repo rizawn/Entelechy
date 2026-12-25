@@ -140,9 +140,9 @@ func _network() -> void:
 		await _frames(1)
 		txt = app.hud.inspector_text()
 		pct = _crushing_pct(txt)
-		if pct >= 15 and pct <= 85 and txt.contains("RUNNING"):
+		if pct >= 15 and pct <= 85 and txt.contains("PROCESSING"):
 			break
-	check("crusher.progress_shown", pct >= 1 and pct <= 99 and txt.contains("RUNNING"), txt.replace("\n", " | "))
+	check("crusher.progress_shown", pct >= 1 and pct <= 99 and txt.contains("PROCESSING"), txt.replace("\n", " | "))
 	facts["inspector_crusher"] = txt
 	await _shot("08_operating_crusher")
 	_aim_building(row_cells[2])

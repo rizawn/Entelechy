@@ -143,7 +143,7 @@ func diagnose(c: Vector2i) -> String:
 				return "NO SOURCE: nothing stands %d cells ahead" % int(b.get("reach", 2))
 			if not logistics.session.buildings.has(logistics.session.covers.get(target(c, b), target(c, b))):
 				return "NO TARGET: nothing stands to the %s" % DROP_NAMES[int(b.get("drop", 2))]
-			return "WAITING: nothing ahead that the target can use now"
+			return "WAITING FOR INPUT: nothing ahead that the target can use now"
 		PLACE:
-			return "BLOCKED: the target cannot take the %s" % ItemDB.item_name(b["held"]).to_lower()
+			return "OUTPUT BLOCKED: the target cannot take the %s" % ItemDB.item_name(b["held"]).to_lower()
 	return "MOVING"

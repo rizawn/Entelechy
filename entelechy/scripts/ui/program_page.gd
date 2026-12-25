@@ -260,7 +260,7 @@ func show_now() -> void:
 	if it.run() is ElComputer:
 		why = ElComputer.missing(it.b())
 		if why == "" and not it.alive():
-			why = "NO CURRENT: it wants 230 V at L and N" if it.b().get("on", true) else "SWITCHED OFF"
+			why = "WAITING FOR POWER: it wants 230 V at L and N" if it.b().get("on", true) else "SWITCHED OFF"
 	elif not it.alive():
 		why = "NO SUPPLY"
 	var state: String = why if why != "" else Processor.STOPS[c.stopped()] if c.stopped() != 0 else "Stopped by hand" if it.held() else "Runs"

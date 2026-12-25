@@ -114,8 +114,8 @@ const STEAM_AGE: Dictionary = {
 		"role": "Grinds stone blocks flat and copper edges sharp."},
 	"lathe": {"name": "Lathe", "group": "Processing", "ports": [2], "inertia": 1.0, "friction": 0.6,
 		"role": "Turns rods, gear blanks and pegs. Makes twice as much of a timber as a workbench."},
-	"drill": {"name": "Rock drill", "group": "Processing", "ports": [2], "inertia": 1.2, "friction": 1.0,
-		"role": "Drills deep under a cleared rock or ore deposit. Slow, but it never tires."},
+	"drill": {"name": "Shaft drill", "group": "Processing", "ports": [2], "inertia": 1.2, "friction": 1.0,
+		"role": "The first drill: a shaft turns it, whatever turns the shaft. It takes ore from the surface of a field, or works on under a cleared rock or ore deposit, slowly and without end."},
 	"assembler": {"name": "Mechanical assembler", "group": "Processing", "ports": [2], "inertia": 2.5, "friction": 1.0,
 		"role": "Cams and fingers put parts together: walls, frames, gears, crates, shafts, conveyors."},
 	"crate_small": {"name": "Small crate", "group": "Logistics", "ports": [],
@@ -205,7 +205,7 @@ const ASH_J: float = 1500000.0
 ## Gears a custom transmission takes -> teeth.
 const DRIVE_GEARS: Dictionary = {"gear_wood": 12, "iron_gear": 16, "gear_large": 24}
 const GROUPS: PackedStringArray = ["Power", "Transmission", "Control", "Processing", "Logistics", "Water", "Steam", "Electric", "Switchgear", "Automation", "Meters", "Electronics", "Fluid power", "Own machines", "Railway", "Concrete", "Structure", "Walls", "Roof", "Access"]
-const MOVERS: PackedStringArray = ["hopper", "chute", "conveyor", "conveyor_corner", "inclined_conveyor", "fast_conveyor", "fast_corner", "electric_conveyor", "splitter", "merger", "sorter", "route_gate"]
+const MOVERS: PackedStringArray = ["hopper", "chute", "conveyor", "conveyor_corner", "inclined_conveyor", "fast_conveyor", "fast_corner", "electric_conveyor", "rapid_conveyor", "rapid_corner", "precision_conveyor", "heavy_conveyor", "splitter", "merger", "sorter", "route_gate"]
 const MAX_CHUTES: int = 3
 
 ## Workshop parts live in their own layer (session.structures) and share a cell with a machine.
@@ -292,7 +292,7 @@ static func digs(kind: String) -> bool:
 
 
 static func _all() -> Dictionary:
-	return LateEras.machines(EraFive.with_machines(EraFour.with_machines(EraThree.with_machines(STEAM_AGE.merged(EraTwo.MACHINES)))))
+	return Drills.with_machines(LateEras.machines(EraFive.with_machines(EraFour.with_machines(EraThree.with_machines(STEAM_AGE.merged(EraTwo.MACHINES))))))
 
 
 ## A table by kind, with the entry of an older machine also under the newer ones that are like it.

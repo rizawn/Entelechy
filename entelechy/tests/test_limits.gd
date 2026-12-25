@@ -51,7 +51,7 @@ func test_an_arm_loses_nothing_when_things_are_taken_away() -> void:
 	check(bm.remove(to)["ok"], "the target goes")
 	_run(4.0)
 	eq(total.call(), 3, "without a target it keeps the piece")
-	check(PlantText.diagnose(sim, arm).begins_with("BLOCKED"), PlantText.diagnose(sim, arm))
+	check(PlantText.diagnose(sim, arm).begins_with("OUTPUT BLOCKED"), PlantText.diagnose(sim, arm))
 	check(bm.remove(from)["ok"], "the source goes, its pieces come back")
 	eq(total.call(), 3, "nothing lost")
 	check(bm.remove(arm)["ok"], "the arm goes with its piece")

@@ -81,7 +81,7 @@ func test_runs_are_atomic_and_conserve_material() -> void:
 	e["in"] = {"timber": 90, "nails": 90}
 	e["out"] = {"frame": Processing.BUFFER_MAX - 1}
 	eq(Processing.step(s, e, 60.0, 3000), 1, "one more fits")
-	check(Processing.problem(e).contains("output full"), Processing.problem(e))
+	check(Processing.problem(e).contains("OUTPUT BLOCKED"), Processing.problem(e))
 	eq(e["in"], {"timber": 88, "nails": 88}, "a full machine uses nothing")
 
 
@@ -216,7 +216,7 @@ func test_a_measured_chain_starves_blocks_stops_and_grows() -> void:
 	eq(Logistics.crate_total(s.buildings[logs]) + _total("wood"), 0, "the logs are used up")
 	eq(_total("timber") + _total("wall"), 6, "every log is a timber or a wall")
 	_run(240.0)
-	check(said.call().contains("assembler waits for timber. It comes from the sawmill: WAITING: needs 1 wood"), "starved from upstream: " + said.call())
+	check(said.call().contains("assembler waits for timber. It comes from the sawmill: WAITING FOR INPUT: needs 1 wood"), "starved from upstream: " + said.call())
 	Logistics.crate_items(s.buildings[logs])["wood"] = 80
 	_run(90.0)
 	var rpm: float = absf(sim.rpm_of(one))

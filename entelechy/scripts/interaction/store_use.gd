@@ -34,12 +34,16 @@ func _serves(cell: Vector2i, kind: String) -> String:
 	var id: String = i.held()
 	if kind == "measuring_station" or BuildingDB.LINKS.has(id):
 		return ""
+	if id == "cutting_fluid" and BuildingDB.digs(kind):
+		return ""
 	if id == "":
 		return "clear" if u.stopped() else ""
 	if id.begins_with("machine_d") and kind == "machine_stand":
 		return "mount" if not b.has("built") else ""
 	if id == "cutting_fluid" and kind != "polymer_printer":
 		return "wet"
+	if BuildingDB.digs(kind):
+		return "crown" if kind == "cnc_rig" and id == DrillUnit.CROWN else ""
 	if CncText.TOOLS.has(id):
 		return "tool"
 	return "stock" if kind == "machine_stand" and b.has("built") and ShopUnit.wants(b).has(id) else ""
@@ -61,6 +65,8 @@ func prompt(cell: Vector2i, kind: String) -> String:
 			return "[LMB] Put your machine on the stand"
 		"wet":
 			return "[LMB] Pour cutting fluid in"
+		"crown":
+			return "[LMB] Screw the rock crown on"
 		"tool":
 			return "[LMB] Put the tool into the magazine"
 		"stock":
@@ -109,7 +115,7 @@ func operate(cell: Vector2i, kind: String) -> bool:
 			i.plant._spend("filter_element", 1)
 			i.session.dirty = true
 			i.acted.emit("feed", i.build.model_position(cell))
-		"clear", "mount", "wet", "tool", "stock":
+		"clear", "mount", "wet", "tool", "crown", "stock":
 			var id: String = i.held()
 			var many: int = 1
 			if _means(cell, kind) == "stock":

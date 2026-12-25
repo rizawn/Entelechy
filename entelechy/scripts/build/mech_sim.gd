@@ -284,7 +284,7 @@ func _dig(cell: Vector2i) -> bool:
 
 ## How many layers of the ground a drill reaches.
 func depth_of(cell: Vector2i) -> int:
-	return BuildingDB.INFO[session.buildings[cell]["kind"]].get("depth", 1)
+	return Drills.depth(session.buildings[cell]["kind"])
 
 
 func _note_patch(cell: Vector2i) -> void:
@@ -300,6 +300,8 @@ func _note_patch(cell: Vector2i) -> void:
 ## Turns a machine works with, rpm. Steam moves an assembler without a shaft.
 func speed_of(cell: Vector2i) -> float:
 	var info: Dictionary = BuildingDB.INFO[session.buildings[cell]["kind"]]
+	if info.has("shop") and info.has("digs"):
+		return (plant.boards.runs[cell] as DrillUnit).turns if plant.boards.runs.get(cell) is DrillUnit else 0.0
 	if not info.has("watts"):
 		return rpm_of(cell)
 	var b: Dictionary = session.buildings[cell]
@@ -319,7 +321,7 @@ func finished(cell: Vector2i, runs: int) -> void:
 	var out: Dictionary = Processing.recipe_of(session.crushers[cell])["out"]
 	var by: Array = source_kinds(cell).map(func(k: String) -> String: return "small_motor" if int(BuildingDB.INFO[k]["source"]) == EraThree.LINE else BuildingDB.like(k))
 	session.count_stat("worked:" + kind, runs)
-	if kind in ["industrial_drill", "quarry_machine", "electric_drill"]:
+	if kind == "quarry_machine" or Drills.tier(kind) >= 5:
 		session.count_stat("worked:big_drill", runs)
 	if EraThree.ELECTRIFIED.has(kind):
 		session.count_stat("worked:electric", runs)

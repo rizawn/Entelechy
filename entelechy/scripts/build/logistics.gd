@@ -10,16 +10,15 @@ extends RefCounted
 const TICKS: int = 6
 const FULL: int = 1000
 const GAP: int = 250
-const CAPACITY: Dictionary = {"hopper": 1, "chute": 4, "conveyor": 4, "conveyor_corner": 4, "inclined_conveyor": 10, "splitter": 1, "merger": 1, "sorter": 1, "fast_conveyor": 4, "fast_corner": 4, "electric_conveyor": 4, "route_gate": 1}
-
-## Position units per turn and tenth of a second * 60 where it is not 100.
-const SPEEDS: Dictionary = {"inclined_conveyor": 33.0, "fast_conveyor": 200.0, "electric_conveyor": 200.0, "fast_corner": 200.0}
+const CAPACITY: Dictionary = {"hopper": 1, "chute": 4, "conveyor": 4, "conveyor_corner": 4, "inclined_conveyor": 10, "splitter": 4, "merger": 4, "sorter": 4, "fast_conveyor": 4, "fast_corner": 4, "electric_conveyor": 4, "route_gate": 1,
+	"rapid_conveyor": 4, "rapid_corner": 4, "precision_conveyor": 4, "heavy_conveyor": 4}
 
 var session: GameSession = null
 var arms: Arms = null
 var _movers: Array[Vector2i] = []
 var _feeders: Array[Vector2i] = []
 var _speeds: Dictionary = {} # cell -> position units in the last step
+var _over: int = -1 # units the piece that is handed on has left in this step, -1 when it waited at the edge
 
 
 func _init(s: GameSession) -> void:
@@ -45,13 +44,19 @@ func refresh() -> void:
 ## speed_fn(cell) -> rpm of a conveyor's drive shaft.
 func step(speed_fn: Callable) -> void:
 	for c: Vector2i in session.crushers:
-		_eject(c)
+		for _n in BuildingDB.INFO[session.buildings[c]["kind"]].get("gives", 1):
+			_eject(c)
+	var swift: Array[Vector2i] = [] # hand on more than one piece in a step, so they move in two halves, all together
 	for c: Vector2i in _movers:
 		var b: Dictionary = session.buildings[c]
 		_speeds[c] = 0 if b.get("halt", false) else _speed(c, b, speed_fn)
-		_move(c, b, _speeds[c])
+		if _speeds[c] > gap_of(b):
+			swift.append(c)
+		_move(c, b, _speeds[c] if _speeds[c] <= gap_of(b) else _speeds[c] / 2)
 		if b["kind"] == "hopper" and items_of(b).is_empty():
 			_draw(c, b)
+	for c: Vector2i in swift:
+		_move(c, session.buildings[c], _speeds[c] - _speeds[c] / 2)
 	for c: Vector2i in _feeders:
 		_hand_on(c)
 	if arms != null:
@@ -99,15 +104,17 @@ func _speed(c: Vector2i, b: Dictionary, speed_fn: Callable) -> int:
 		"hopper":
 			return 100
 		"splitter", "merger", "sorter":
-			return 250
+			return 500
 		"route_gate":
 			return 125
 		"chute":
 			return 100 if chutes_before(c, b) < BuildingDB.MAX_CHUTES else 0
-	var rpm: float = float(speed_fn.call(c))
-	if rpm < 5.0:
-		return 0
-	return clampi(int(rpm / 60.0 * (100.0 if not SPEEDS.has(b["kind"]) else SPEEDS[b["kind"]])), 0, gap_of(b))
+	return Belts.units(b["kind"], float(speed_fn.call(c)))
+
+
+## Pieces a minute that a mover carries at the speed it has now.
+func carries(c: Vector2i) -> float:
+	return speed_now(c) * 600.0 / gap_of(session.buildings[c])
 
 
 func chutes_before(c: Vector2i, b: Dictionary) -> int:
@@ -148,21 +155,31 @@ func _move(c: Vector2i, b: Dictionary, speed: int) -> void:
 		return
 	session.dirty = true
 	var limit: int = FULL
+	var past: int = int(items[0][1]) + speed - FULL
+	if past >= 0:
+		items[0][1] = FULL
+		if _hand_over(c, b, items[0][0], past):
+			items.pop_front()
+			limit = mini(FULL + past - gap_of(b), FULL) # the next one follows at its distance
 	for it: Array in items:
 		it[1] = maxi(int(it[1]), mini(int(it[1]) + speed, limit))
 		limit = int(it[1]) - gap_of(b)
-	if int(items[0][1]) < FULL:
-		return
-	for to: Vector2i in outs(c, b, items[0][0]):
-		if give(to, String(items[0][0]), c):
-			items.pop_front()
+
+
+func _hand_over(c: Vector2i, b: Dictionary, id: String, past: int) -> bool:
+	for to: Vector2i in outs(c, b, id):
+		_over = past
+		var went: bool = give(to, id, c)
+		_over = -1
+		if went:
 			b["sum_out"] = int(b.get("sum_out", 0)) + 1
 			if b["kind"] == "route_gate":
 				session.count_stat("gate_moves", 1)
 			if b["kind"] == "splitter":
 				var side: int = posmod(BuildingDB.DIRS.find(to - c) - int(b["rot"]), 4)
 				b["turn"] = ([0, 1, 3].find(side) + 1) % 3
-			return
+			return true
+	return false
 
 
 ## Hopper: fetch one piece the machine ahead can use.
@@ -331,17 +348,22 @@ func give(cell: Vector2i, id: String, from: Vector2i) -> bool:
 		return false
 	if not accepts(cell, id, from, false): # never a piece the machine at the end could not use
 		return false
-	items_of(b).append([id, 0])
+	var before: Array = items_of(b) # what is left of its way in this step, as far as there is room
+	var way: int = _over if _over >= 0 else 0 if before.is_empty() else speed_now(cell)
+	before.append([id, clampi(way, 0, FULL if before.is_empty() else int(before[-1][1]) - gap_of(b))])
 	return true
 
 
-## A merger takes from its sides in turn: whoever came last waits while another one is ready.
+## A merger takes from its sides in turn: the next one around that is ready.
 func _my_turn(cell: Vector2i, b: Dictionary, from: Vector2i) -> bool:
 	var side: int = BuildingDB.DIRS.find(from - cell)
-	if int(b.get("turn", -1)) == side:
-		for d in 4:
+	if b.has("turn"):
+		for k in range(1, 4):
+			var d: int = (int(b["turn"]) + k) % 4
+			if d == side:
+				break
 			var n: Vector2i = cell + BuildingDB.DIRS[d]
-			if d != side and session.buildings.has(n) and BuildingDB.MOVERS.has(session.buildings[n]["kind"]):
+			if session.buildings.has(n) and BuildingDB.MOVERS.has(session.buildings[n]["kind"]):
 				var waiting: Array = items_of(session.buildings[n])
 				if not waiting.is_empty() and int(waiting[0][1]) >= FULL and outs(n, session.buildings[n], waiting[0][0]).has(cell):
 					return false
@@ -428,21 +450,53 @@ func diagnose(cell: Vector2i) -> String:
 		var size: int = int(b.get("limit", BuildingDB.CRATES[b["kind"]]))
 		return "FULL: %d of %d" % [crate_total(b), size] if crate_total(b) >= size else "READY: %d of %d" % [crate_total(b), size]
 	if b["kind"] == "chute" and chutes_before(cell, b) >= BuildingDB.MAX_CHUTES:
-		return "STOPPED: the slope ran out. Use a conveyor after %d chutes." % BuildingDB.MAX_CHUTES
+		return "FAULT: the slope ran out. Use a conveyor after %d chutes." % BuildingDB.MAX_CHUTES
 	var items: Array = items_of(b)
 	if b.get("halt", false):
 		return "HELD: a machine interface keeps it still"
 	if b["kind"] == "route_gate" and int(b.get("route", 0)) == 0:
 		return "WAITING: ROUTE is 0, no board has told it where to" if not items.is_empty() else "EMPTY"
 	var next: Array[Vector2i] = outs(cell, b, items[0][0] if not items.is_empty() else "")
-	if next.is_empty() or not session.buildings.has(next[0]):
+	var ahead: Vector2i = session.covers.get(next[0], next[0]) if not next.is_empty() else cell
+	if next.is_empty() or not session.buildings.has(ahead):
 		return "OPEN END: nothing %s to receive items" % ("to the right" if not next.is_empty() and next[0] != cell + BuildingDB.dir_of(b["rot"]) else "ahead")
 	if not items.is_empty() and int(items[0][1]) >= FULL:
-		return "BLOCKED: %s ahead cannot take more %s" % [
-			BuildingDB.display_name(session.buildings[next[0]]["kind"]).to_lower(), ItemDB.item_name(items[0][0]).to_lower()]
+		return "OUTPUT BLOCKED: %s ahead cannot take more %s" % [
+			BuildingDB.display_name(session.buildings[ahead]["kind"]).to_lower(), ItemDB.item_name(items[0][0]).to_lower()]
 	if b["kind"] == "hopper" and items.is_empty():
 		var back: Vector2i = cell - BuildingDB.dir_of(b["rot"])
 		if not session.buildings.has(back) or not (BuildingDB.is_crate(session.buildings[back]["kind"]) or BuildingDB.is_station(session.buildings[back]["kind"])):
 			return "NO SOURCE: needs a crate or machine behind it"
-		return "WAITING: nothing behind it that the machine ahead can use"
+		return "WAITING FOR INPUT: nothing behind it that the machine ahead can use"
+	if speed_now(cell) == 0:
+		return "WAITING FOR POWER: the belt stands still"
 	return "MOVING" if not items.is_empty() else "EMPTY"
+
+
+## What a mover of this kind would be joined to at a free cell, in words: [does it lead somewhere, text].
+func joins(cell: Vector2i, kind: String, rot: int) -> Array:
+	var b: Dictionary = {"kind": kind, "rot": rot}
+	var to: Vector2i = BuildingDB.ahead_of(cell, b)
+	var ahead: Vector2i = session.covers.get(to, to)
+	var takes: bool = false
+	var text: String = "nothing ahead yet"
+	if session.buildings.has(ahead):
+		var a: Dictionary = session.buildings[ahead]
+		var i: Dictionary = BuildingDB.INFO[a["kind"]]
+		if BuildingDB.MOVERS.has(a["kind"]):
+			takes = BuildingDB.ahead_of(ahead, a) != cell
+		elif EraEight.FEEDS.has(a["kind"]):
+			takes = cell == BuildingDB.beyond(ahead, a, int(a["rot"]) + 2)
+		else:
+			takes = BuildingDB.is_crate(a["kind"]) or BuildingDB.is_station(a["kind"]) or i.has("fire") or i.has("motion")
+		text = ("leads into the %s" if takes else "the %s takes nothing from this side") % BuildingDB.display_name(a["kind"]).to_lower()
+	var givers: Array = []
+	for d in 4:
+		var n: Vector2i = cell + BuildingDB.DIRS[d]
+		n = session.covers.get(n, n)
+		if n == ahead or not session.buildings.has(n) or givers.has(n):
+			continue
+		var g: Dictionary = session.buildings[n]
+		if (BuildingDB.MOVERS.has(g["kind"]) or BuildingDB.is_station(g["kind"])) and BuildingDB.ahead_of(n, g) == cell or kind == "hopper" and d == (rot + 2) % 4 and store_of(n) != null:
+			givers.append(n)
+	return [takes, text + (", takes from the " + " and the ".join(givers.map(func(n: Vector2i) -> String: return BuildingDB.display_name(session.buildings[n]["kind"]).to_lower())) if not givers.is_empty() else "")]

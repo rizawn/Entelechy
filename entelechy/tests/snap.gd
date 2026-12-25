@@ -1,6 +1,6 @@
 extends "res://tests/career_kit.gd"
 ## Pictures of a new creative world from anywhere, for looking at a change of the visuals. Needs a window.
-##   Godot --path entelechy -s res://tests/snap.gd -- <folder> [seed=42] [plan=BP-220@x,z] [run=seconds] [dusk] [bare] [big] name:x,z,distance,yaw,pitch ...
+##   Godot --path entelechy -s res://tests/snap.gd -- <folder> [seed=42] [plan=BP-220@x,z] [run=seconds] [dusk] [bare] [ore] [big] [kind@x,z,rot ...] name:x,z,distance,yaw,pitch ...
 ## `bare` leaves out everything that is written over the picture.
 
 func _initialize() -> void:
@@ -38,6 +38,15 @@ func _run() -> void:
 		var plan: Dictionary = SiteText.read(PlanBook.text(id, PlanBook.values(id, {})).get_slice("\ntrial\n", 0)).plan(id)
 		var built: Dictionary = Blueprints.build_all(w.build, plan, at, true)
 		print("SNAP plan %s x %s: %s" % [plan["w"], plan["d"], built.get("reason", "")])
+	for a: String in args.slice(1): # single machines, each on a floor of its own strength
+		if a.contains("@") and not a.contains("="):
+			var p: PackedStringArray = a.get_slice("@", 1).split(",")
+			var c: Vector2i = Vector2i(int(p[0]), int(p[1]))
+			await go(Vector3(c.x, 0, c.y))
+			var y: float = w.build.base_y(c) + 0.15
+			for d: Vector2i in BuildingDB.cells_of(c, {"kind": a.get_slice("@", 0), "rot": int(p[2])}):
+				w.build.add_part("reinforced_foundation", d, 0, 0, y)
+			print("SNAP ", a, " ", w.build.place(a.get_slice("@", 0), c, int(p[2]))["reason"])
 	if opt.has("bare"):
 		app.hud.visible = false
 	if opt.has("ore"): # the mining view

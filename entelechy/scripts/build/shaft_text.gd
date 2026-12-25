@@ -23,7 +23,7 @@ static func _held_by(sim: MechSim, cell: Vector2i) -> String:
 				seen[n] = true
 				todo.append(n)
 	if not source and clutch:
-		return "NO POWER: a clutch on this line is open"
+		return "WAITING FOR POWER: a clutch on this line is open"
 	return "HELD: a brake on this line is applied" if brake else ""
 
 
@@ -47,9 +47,9 @@ static func diagnose(sim: MechSim, cell: Vector2i) -> String:
 		if sim._out[(sim.net.node_of[cell] as Vector2i).x * MechSim.OUT + 5] == 2.0:
 			return "OPPOSED: two power sources push this line in opposite directions. Turn one of them around or put a gear pair between them."
 		if not src.is_empty() and float(src["demand"]) > float(src["stall"]):
-			return "STALLED: the load needs %.0f N·m at the %s, which gives at most %.0f N·m" % [
+			return "INSUFFICIENT TORQUE: the load needs %.0f N·m at the %s, which gives at most %.0f N·m" % [
 				src["demand"], BuildingDB.display_name(src["kind"]).to_lower(), src["stall"]]
-		return "STALLED: too much load behind this point"
+		return "INSUFFICIENT TORQUE: too much load behind this point"
 	if bool(r["slipping"]):
 		return "SLIPPING: more torque asked than this coupling can hold"
 	if BuildingDB.like(kind) == "clutch" and not b.get("on", true):
@@ -58,17 +58,17 @@ static func diagnose(sim: MechSim, cell: Vector2i) -> String:
 		if sim.net.hints.has(cell):
 			return "NOT CONNECTED: " + String(sim.net.hints[cell])
 		if src.is_empty():
-			return "NO POWER: no source reaches this machine" if not (sim.net.joined[cell] as Array).is_empty() else "NOT CONNECTED"
+			return "WAITING FOR POWER: no source reaches this machine" if not (sim.net.joined[cell] as Array).is_empty() else "NOT CONNECTED"
 		var held: String = _held_by(sim, cell)
 		if held != "":
 			return held
 		if src["kind"] == "crank" and float(src["input"]) == 0.0:
-			return "IDLE: nobody is turning the crank"
+			return "WAITING FOR POWER: nobody is turning the crank"
 		if BuildingDB.like(src["kind"]) == "waterwheel" and absf(float(src["input"])) < BuildingDB.WHEEL_MIN_FLOW:
-			return "IDLE: the water here does not flow"
+			return "WAITING FOR POWER: the water here does not flow"
 		if int(BuildingDB.INFO[src["kind"]]["source"]) >= BuildingDB.SOURCE_STEAM_CRANK and float(src["input"]) < 0.02:
-			return "NO CURRENT: the motor on this line gets no voltage" if BuildingDB.INFO[src["kind"]].get("wire", false) else "NO STEAM: the steam machine on this line gets none"
+			return "WAITING FOR POWER: the motor on this line gets no voltage" if BuildingDB.INFO[src["kind"]].get("wire", false) else "WAITING FOR FLUID: the steam machine on this line gets none"
 		return "IDLE"
 	if BuildingDB.is_station(kind) and absf(float(r["rpm"])) < RecipeDB.MIN_RPM:
-		return "TOO SLOW: needs at least 5 rpm"
-	return "RUNNING"
+		return "INSUFFICIENT TORQUE: too slow, it needs at least 5 rpm"
+	return "PROCESSING" if BuildingDB.is_station(kind) else "RUNNING"

@@ -62,7 +62,7 @@ func _draw_all() -> void:
 		g.add_child(UiKit.label("%s, %s" % [BuildingDB.display_name(s.buildings[c]["kind"]), RecipeDB.title(s.crushers[c]["recipe"]).to_lower()], 13))
 		g.add_child(UiKit.label("%.1f / %.1f" % [panel.sim.stats.measured(c), panel.sim.stats.possible(c)], 13, UiKit.DIM))
 		var state: String = panel.sim.diagnose(c)
-		var l: Label = UiKit.label(state, 13, UiKit.GOOD if state == "RUNNING" else UiKit.WARN)
+		var l: Label = UiKit.label(state, 13, UiKit.GOOD if state in ["RUNNING", "PROCESSING"] else UiKit.WARN)
 		l.clip_text = true
 		l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		l.tooltip_text = state

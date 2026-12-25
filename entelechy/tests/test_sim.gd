@@ -54,7 +54,7 @@ func test_undriven_line_stays_still() -> void:
 	_run(0.5)
 	eq(sim.fault_of(Vector2i(-6, 0)), "", "the line is sound")
 	eq(sim.rpm_of(Vector2i(-5, 0)), 0.0, "no motion without a driver")
-	check(sim.diagnose(Vector2i(-6, 0)).begins_with("IDLE"), "and the inspector says so")
+	check(sim.diagnose(Vector2i(-6, 0)).begins_with("WAITING FOR POWER"), "and the inspector says so")
 
 
 func test_line_spins_up_with_inertia_and_runs_down() -> void:
@@ -161,7 +161,7 @@ func test_overload_stalls_and_says_why() -> void:
 	_crank()
 	_run(3.0)
 	eq(sim.rpm_of(Vector2i(-6, 0)), 0.0, "48 N*m holds the crank still")
-	check(sim.diagnose(Vector2i(-6, 0)).begins_with("STALLED"), sim.diagnose(Vector2i(-6, 0)))
+	check(sim.diagnose(Vector2i(-6, 0)).begins_with("INSUFFICIENT TORQUE"), sim.diagnose(Vector2i(-6, 0)))
 	eq(sim.lamp_state(Vector2i(-6, 0)), "stalled", "lamp")
 
 

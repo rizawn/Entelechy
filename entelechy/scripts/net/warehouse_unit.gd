@@ -149,5 +149,5 @@ func energy(j: float) -> bool:
 
 func state() -> String:
 	if not on():
-		return "NO CURRENT: it wants 400 V"
+		return "WAITING FOR POWER: it wants 400 V"
 	return "NO RAILS: lay crane rails ahead of it, racks on both sides of them" if metres == 0 else core.state()

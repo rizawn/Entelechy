@@ -36,18 +36,18 @@ func _phase_e() -> void:
 	hand("")
 	use(tools[1], 5) # one log is cut by the swing of a motor that turns already
 	await machines(20.0)
-	check("motor.too_weak_is_named", say(tools[1]).begins_with("STALLED"), say(tools[1]))
+	check("motor.too_weak_is_named", say(tools[1]).begins_with("INSUFFICIENT TORQUE"), say(tools[1]))
 	for c: Vector2i in tools.slice(1, 3):
 		await go(w.build.model_position(c))
 		recipe(c, "shingle") # thin boards need less torque than logs
 	for i in 4:
 		await go(w.build.model_position(tools[i]))
 		use(tools[i], 10)
-	await until(60.0, func() -> bool: return tools.all(func(c: Vector2i) -> bool: return say(c) == "RUNNING"))
+	await until(60.0, func() -> bool: return tools.all(func(c: Vector2i) -> bool: return say(c) == "PROCESSING"))
 	var net: Dictionary = w.sim.plant.current.island(meter)
 	print("BRIDGE four motors and a lamp: wanted %.0f W, given %.0f W, used %.0f W, motors %s rpm, %s" % [net["wanted"], net["given"], net["used"],
 		motors.map(func(c: Vector2i) -> int: return int(absf(w.sim.rpm_of(c)))), tools.map(say)])
-	check("motors.drive_four_machines", tools.all(func(c: Vector2i) -> bool: return say(c) == "RUNNING"), tools.map(say))
+	check("motors.drive_four_machines", tools.all(func(c: Vector2i) -> bool: return say(c) == "PROCESSING"), tools.map(say))
 	await view(at(10, 3), 9.0, 330, 35, "e_current")
 	await machines(60.0)
 	# Too much on purpose: brakes on every shaft.
@@ -155,11 +155,11 @@ func _phase_f() -> void:
 	await go(w.build.model_position(goods))
 	stock(goods, "insulated_cable", -int(Logistics.crate_items(s.buildings[goods]).get("insulated_cable", 0)))
 	remove(goods)
-	await until(400.0, func() -> bool: return not say(asm).begins_with("RUNNING"))
+	await until(400.0, func() -> bool: return not say(asm).begins_with("PROCESSING"))
 	var made: int = int(s.stats.get("assembled:insulated_cable", 0))
 	var why: String = say(asm)
 	await machines(60.0)
-	check("line.stops_by_name", int(s.stats.get("assembled:insulated_cable", 0)) == made and not why.begins_with("RUNNING"), why)
+	check("line.stops_by_name", int(s.stats.get("assembled:insulated_cable", 0)) == made and not why.begins_with("PROCESSING"), why)
 	place("crate", goods, 0)
 	# Far away and back: the world unloads and comes back as it was.
 	await go(w.build.model_position(goods) + Vector3(600, 0, 0))

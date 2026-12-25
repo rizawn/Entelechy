@@ -29,7 +29,7 @@ static var HOOKS: Dictionary = BuildingDB.shared({"power_pole": Vector3(0.05, 2.
 	"rail_signal": Vector3(0.05, 1.33, 0.0), "rail_feeder": Vector3(0.0, 1.30, -0.10), "traction_substation": [Vector3(-0.18, 1.60, -0.36), Vector3(0.66, 1.60, -0.36)],
 	"electrical_workstation": Vector3(0.5, 0.90, 0.32), "control_cabinet": Vector3(0.0, 1.66, -0.10), "electric_inserter": Vector3(-0.22, 0.44, -0.18), "electric_pump": Vector3(0.0, 0.98, 0.0),
 	"electric_industrial_pump": Vector3(0.0, 0.81, -0.24), "high_capacity_pump": Vector3(0.0, 1.01, 0.98), "resistance_furnace": Vector3(0.0, 1.15, 0.0), "electric_arc_furnace": Vector3(-1.32, 2.17, 0.5)}
-	.merged(_motor_hooks()))
+	.merged({"dc_drill": Vector3(-1.05, 0.94, 0.0), "geared_drill": Vector3(-1.08, 0.96, 0.0), "precision_drill": Vector3(-1.16, 1.07, 0.0)}).merged(_motor_hooks()))
 const STAND: Vector3 = Vector3(0.0, 1.22, 0.0) # switchgear and meters on their stand
 ## Overhead line: a place for each of its three wires.
 const OVERHEAD: Dictionary = {"distribution_pole": [Vector3(0.02, 5.04, -0.64), Vector3(0.02, 5.04, 0.0), Vector3(0.02, 5.04, 0.64)],
@@ -45,13 +45,13 @@ const HOOK: Vector3 = Vector3(0.0, 0.45, 0.0)
 const LINES: Dictionary = {"water_hose": ["ent_rubber", 0.03, 0.05], "steam_hose": ["ent_cloth", 0.045, 0.04], "insulated_cable": ["ent_rubber", 0.012, 0.05], "reinforced_cable": ["ent_rubber", 0.026, 0.035],
 	"sensor_cable": ["ent_rubber", 0.009, 0.05], "data_cable": ["ent_paint_red", 0.008, 0.05], "hydraulic_hose": ["ent_rubber", 0.022, 0.04], "air_hose": ["ent_glass_dark", 0.012, 0.05], "control_wire": ["ent_paint_red", 0.007, 0.05], "three_core_cable": ["ent_rubber", 0.020, 0.04], "feeder_cable": ["ent_rubber", 0.038, 0.03], "overhead_line": ["ent_copper", 0.014, 0.02], "contact_wire": ["ent_copper", 0.010, 0.002], "railway_cable": ["ent_rubber", 0.030, 0.03]}
 ## Belts and trays a machine can dock to with a lip.
-const DOCKS: PackedStringArray = ["conveyor", "conveyor_corner", "inclined_conveyor", "splitter", "merger", "sorter", "fast_conveyor", "fast_corner"]
+const DOCKS: PackedStringArray = ["conveyor", "conveyor_corner", "inclined_conveyor", "splitter", "merger", "sorter", "fast_conveyor", "fast_corner", "rapid_conveyor", "rapid_corner", "precision_conveyor", "heavy_conveyor"]
 ## Where vapour leaves a machine, in its own frame.
 static var VENTS: Dictionary = BuildingDB.shared({"steam_crank": Vector3(-0.22, 1.45, 0.0), "steam_engine": Vector3(-0.87, 1.5, 0.0), "steam_converter": Vector3(-1.87, 1.5, 0.0),
 	"steam_assembler": Vector3(-0.5, 2.05, 0.5), "steam_exhaust": Vector3(0.0, 1.4, 0.0), "steam_relief": Vector3(0.0, 0.75, 0.18),
 	"boiler": Vector3(-0.16, 2.2, 0.0), "stone_furnace": Vector3(0.0, 1.65, 0.0), "brick_kiln": Vector3(0.0, 1.45, 0.0), "charcoal_kiln": Vector3(0.0, 1.0, 0.0),
 	"industrial_boiler": Vector3(-1.16, 2.9, 0.5), "industrial_engine": Vector3(-1.24, 1.85, 0.0), "steam_turbine": Vector3(-0.80, 1.35, 0.0), "industrial_kiln": Vector3(-1.15, 2.4, 0.0),
-	"industrial_furnace": Vector3(-0.5, 2.95, 0.5), "blast_furnace": Vector3(-0.5, 3.45, 0.5), "steel_furnace": Vector3(-0.2, 2.2, 0.5), "foundry": Vector3(-0.98, 2.6, 0.0), "steam_drill": Vector3(0.0, 1.65, 0.0),
+	"industrial_furnace": Vector3(-0.5, 2.95, 0.5), "blast_furnace": Vector3(-0.5, 3.45, 0.5), "steel_furnace": Vector3(-0.2, 2.2, 0.5), "foundry": Vector3(-0.98, 2.6, 0.0), "steam_drill": Vector3(0.0, 1.65, 0.0), "steam_piston_drill": Vector3(0.0, 1.66, 0.0), "reinforced_drill": Vector3(0.0, 1.62, 0.0),
 	"curing_chamber": Vector3(-0.20, 1.46, -0.20), "polymer_processor": Vector3(-1.02, 1.08, -0.14)})
 
 var world: WorldView = null
@@ -323,10 +323,14 @@ func _show(c: Vector2i, b: Dictionary, node: Node3D, delta: float) -> void:
 			(parts["Needle"] as Node3D).rotation.x = lerpf(1.4, -1.4, minf(absf(world.sim.rpm_of(c)) / 400.0, 1.0))
 		"water_meter":
 			(parts["Needle"] as Node3D).rotation.z = lerpf(2.1, -2.1, minf(float(world.sim.plant.seen.get(c, {}).get("flow", 0.0)) / 4.0, 1.0))
-		"steam_drill":
+		"steam_drill", "steam_piston_drill", "reinforced_drill":
 			var digs: bool = world.sim.speed_of_steam(c) > 0.0
 			_turn(c, node, delta * 6.0 if digs else 0.0)
 			BuildManager.models.set_state(node, "running" if digs else "idle")
+		"smart_drill", "plc_drill", "multi_drill", "cnc_rig", "extraction_station":
+			var rpm: float = world.sim.speed_of(c)
+			_turn(c, node, delta * rpm * TAU / 60.0)
+			BuildManager.models.set_state(node, "running" if rpm > 0.0 else "idle")
 		"steam_pump":
 			var lifts: bool = float(world.sim.plant.seen.get(c, {}).get("flow", 0.0)) > 0.0
 			_turn(c, node, delta * 5.0 if lifts else 0.0)
@@ -458,7 +462,7 @@ func _works(c: Vector2i, b: Dictionary) -> bool:
 			return absf(world.sim.rpm_of(c)) > 5.0 and float(b.get("steam", 0.0)) > 50.0
 		"steam_converter":
 			return float(world.sim.plant.seen.get(c, {}).get("given", 0.0)) > 1.0
-		"steam_assembler", "steam_drill":
+		"steam_assembler", "steam_drill", "steam_piston_drill", "reinforced_drill":
 			return world.sim.speed_of_steam(c) > 0.0
 		"steam_pump":
 			return float(world.sim.plant.seen.get(c, {}).get("flow", 0.0)) > 0.0

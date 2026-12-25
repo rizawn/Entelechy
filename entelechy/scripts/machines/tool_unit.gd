@@ -99,7 +99,7 @@ func lacks() -> Array:
 
 func state() -> String:
 	if not on():
-		return "NO CURRENT: it wants %d V" % int(EraThree.el_of(b["kind"])["v"])
+		return "WAITING FOR POWER: it wants %d V" % int(EraThree.el_of(b["kind"])["v"])
 	var c: CncCore = core
 	if int(c.s["at"]) < 0 and int(c.s["alarm"]) == 0:
 		if not lacks().is_empty():

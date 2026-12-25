@@ -26,11 +26,18 @@ static func describe(s: GameSession, sim: MechSim, cell: Vector2i) -> Dictionary
 		if not (rec["in"] as Dictionary).is_empty():
 			lines.append("In: " + _buffer(rec["in"], e["in"]))
 		lines.append("Out: " + _buffer(rec["out"], e["out"]))
-		lines.append("This run: %d%%   %.1f runs a minute" % [int(Processing.progress(e) * 100.0), RecipeDB.rate(e["recipe"], 60.0 if BuildingDB.INFO[kind].has("watts") else sim.rpm_of(cell))])
+		lines.append("This run: %d%%   %.1f runs a minute" % [int(Processing.progress(e) * 100.0), RecipeDB.rate(e["recipe"], 60.0 if BuildingDB.INFO[kind].has("watts") else sim.rpm_of(cell) if BuildingDB.turns(kind) else sim.speed_of(cell))])
+		var ahead: Vector2i = BuildingDB.ahead_of(cell, b)
+		if BuildingDB.MOVERS.has(s.buildings.get(ahead, {}).get("kind", "")): # the narrow place of a line is seen from the machine
+			var makes: float = float((rec["out"] as Dictionary).values().reduce(func(a: int, n: int) -> int: return a + n, 0)) * RecipeDB.rate(e["recipe"], 60.0 if BuildingDB.INFO[kind].has("watts") else sim.speed_of(cell))
+			if makes > sim.logistics.carries(ahead) * 1.02:
+				lines.append("Narrow place: it makes %.0f a minute, the %s ahead takes %.0f" % [makes, BuildingDB.display_name(s.buildings[ahead]["kind"]).to_lower(), sim.logistics.carries(ahead)])
 		if BuildingDB.digs(kind) and b.has("vein"):
 			var vein: String = rec["vein"]
 			var runs: int = sim.build.chunks.left(b["vein"], vein)
 			var pace: float = sim.stats.measured(cell)
+			if Drills.tier(kind) > 0:
+				lines.append("Drill of tier %d: %.0f a minute at its proper speed on normal ore, %.1f now. Holds %d" % [Drills.tier(kind), Drills.rate(kind), pace * (rec["out"] as Dictionary).values()[0], Processing.limit(e)])
 			if Fields.is_id(b["vein"]):
 				_field(lines, sim, cell, pace)
 				return {"title": BuildingDB.display_name(kind), "lines": lines, "state": state, "graph": BuildingDB.turns(kind) and sim.fault_of(cell) == ""}
@@ -45,6 +52,7 @@ static func describe(s: GameSession, sim: MechSim, cell: Vector2i) -> Dictionary
 		if b.has("filter"):
 			lines.append("Ahead: %s, the rest to the right" % ItemDB.item_name(b["filter"]).to_lower())
 		lines.append("Carries: %s" % (", ".join(names) if not names.is_empty() else "nothing"))
+		lines.append("Takes %.0f a minute at this speed%s" % [sim.logistics.carries(cell), ", %.0f at 60 rpm, at most %.0f" % [Belts.RATES[kind][0] * 600.0 / Logistics.gap_of(b), Belts.RATES[kind][1] * 600.0 / Logistics.gap_of(b)] if Belts.RATES.has(kind) else ""])
 	return {"title": BuildingDB.display_name(kind), "lines": lines, "state": state,
 		"graph": BuildingDB.turns(kind) and sim.fault_of(cell) == ""}
 
@@ -59,7 +67,9 @@ static func _field(lines: Array[String], sim: MechSim, cell: Vector2i, pace: flo
 	var at: int = Fields.working(f, gone, depth)
 	lines.append("Ground: %s" % Fields.title(f))
 	for k in Fields.LAYERS.size():
-		if int(f["store"][k]) > 0:
+		if int(f["store"][k]) > 0 and k >= depth and not BuildingDB.INFO[sim.session.buildings[cell]["kind"]].has("probe"):
+			lines.append("  %s layer: out of reach of this drill, and only a precision drill can tell what it holds" % Fields.LAYERS[k])
+		elif int(f["store"][k]) > 0:
 			lines.append("  %s layer: %s of %s left%s" % [Fields.LAYERS[k], Fields.many(Fields.left(f, gone, k)), Fields.many(f["store"][k]), "" if k < depth else ", out of reach of this drill"])
 	if at < 0:
 		return
