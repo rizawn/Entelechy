@@ -11,6 +11,7 @@ var failed: int = 0
 var passed: int = 0
 var hits: int = 0
 var machine_seconds: float = 0.0
+var watch: Callable = Callable() # looks at the machines once a second while they run
 var f: Vector2i # away from the river, along the wheel's shaft
 var d: Vector2i # beside it
 var r: int = 0
@@ -42,6 +43,8 @@ func machines(seconds: float) -> void:
 	for i in int(seconds * 12.0): # five ticks at a time, as many as one drawn frame may run
 		w.sim.advance(MechSim.TICK * 5.0)
 		if i % 12 == 11:
+			if watch.is_valid():
+				watch.call()
 			w._quest_clock = 0.0
 			w._process(0.0)
 	await frames(2)
@@ -50,6 +53,10 @@ func machines(seconds: float) -> void:
 func shot(name_: String) -> void:
 	if DisplayServer.get_name() == "headless":
 		return
+	if root.size != Vector2i(1280, 720): # somebody moved the window
+		root.mode = Window.MODE_WINDOWED
+		root.size = Vector2i(1280, 720)
+		await frames(10)
 	await frames(3)
 	await RenderingServer.frame_post_draw
 	root.get_texture().get_image().save_jpg(out.path_join(name_ + ".jpg"), 0.9)

@@ -35,10 +35,10 @@ Shows how full a line is, its height of pressure and how much passes.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Flow sensor](../electronics/flow_sensor.md)
 
 ## Related
 
-[Water pipe](../fluids/water_pipe.md), [Machined gear](../materials/steel_gear.md), [Glass pane](../materials/glass_pane.md)
+[Water pipe](../fluids/water_pipe.md), [Machined gear](../materials/steel_gear.md), [Glass pane](../materials/glass_pane.md), [Flow sensor](../electronics/flow_sensor.md)
 
 [All instrumentation](README.md)

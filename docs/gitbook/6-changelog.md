@@ -1,5 +1,63 @@
 # Changelog
 
+## 0.8.5 Networks and Logistics (built, not played, not reviewed)
+
+- Fieldbus nodes far from their controller, a second network port for gateways, a control station that runs programs without any module, a wall display.
+- Programs know lists, names of things and pages of a screen with bars, curves and columns.
+- A warehouse: racks with numbered shelves and a stacker crane that takes jobs by number, so none is done twice.
+- Guided vehicles on lanes in the floor, with stops, chargers and a control that keeps them apart.
+- A freight port that tells a controller what a train carries and holds it until it may leave.
+- 40 plans, BP-111 to BP-150. Five new stages, 12 machines, 10 parts.
+- A cable with more cores than a machine has posts for no longer stops the game.
+
+## 0.8.0 The Automation Age (built, not played, not reviewed)
+
+- A modular controller: processor, supply, inputs, outputs, relays, analog modules, counters and a link to a second row. Modules side by side are the backplane.
+- Programs of rungs as text and as a ladder that lights up. Timers, counters, sequences, alarms that must be seen, values that survive a loss of current. An operator screen.
+- Servo axis, stepper axis and an indexing table, wired like any other machine.
+- Six kinds of robots with five tools. Their programs name places, wait for signals, hand over, look at pieces and put things together at an assembly station.
+- 40 plans, BP-071 to BP-110: 25 programs, 15 robot cells, each with tests that anyone can run at the design desk.
+- Seven new stages, 25 machines, 36 parts and tools.
+
+## 0.7.5 Industrial Intelligence (built, not played, not reviewed)
+
+- 40 circuits for industry, BP-031 to BP-070: governors, pumps, relays, sorting, fault memories.
+- A drive for governors and arms that a board can hold. Families and search in the book of blueprints.
+
+## 0.7.0 Materials and Circuits (built, survival play stopped a third of the way)
+
+- 30 official circuits with adjustable values, drawings of your own with tests and revisions, boards made after a drawing.
+- Polymers, resins and layered boards; machine interfaces, gates, readers, operator panels, signal towers.
+
+## 0.6.0 The Electronic and Digital Age
+
+- Era IV in seven stages: semiconductors, analog electronics, the laboratory, digital logic, boards and chips, the computer, control everywhere.
+- A second solver in the core for boards: capacitors, coils, diodes, transistors and amplifiers over time, together with logic gates on one board.
+- 39 components and 33 packaged circuits. Every chip is the gates on its page, nothing else.
+- An electronics workbench with breadboard, drawing, circuit boards and a library with 26 circuits. It says in words what is wrong.
+- Laboratory supply, multimeter, oscilloscope, generator, counter, component tester, logic analyzer.
+- Circuit boards of your own: design, copper by hand or by itself, made by hand or by seven machines in a line.
+- Silicon from sand to the die, and chips with patterns: 19 new machines, one of them a fourth assembler.
+- The E8, a computer that runs real instructions: assembler, step by step, registers and memory to look at.
+- Microcontroller, three controllers, ten sensors, motor drive, data cables, hub and monitoring station. A pump that a program starts and stops.
+- The planner counts current, steam, coal and water next to shaft power.
+- Saves move to format 7; the original is kept.
+
+## 0.5.0 The Electrical Revolution
+
+- Era III in seven stages: direct current, alternating current, distribution, control, electrified industry, stored energy, power for a country.
+- One circuit solver in the core for all of it: volts, ohms, amperes, frequency and power factor of every cable. The 48 V parts of earlier versions run on it too.
+- Electrical workstation and control cabinet: mount components on a board and wire them post by post.
+- Generators, alternators, motors for direct current, one and three phases; transformers up to 3300 V; poles, towers, buried cable, busbars.
+- Fuses, breakers, overload relays, relays, contactors, switches for level, pressure, heat, speed and pieces.
+- 17 machines with a motor of their own, motor kits that convert older ones in place, electric furnaces, inserters and conveyors. The third assembler.
+- Batteries, chargers, transfer switch, load shedder. River turbine and turbo alternator.
+- An electric railway: rails, switches, contact wire, substation, locomotive, wagon, platforms, automatic runs, signals.
+- Nine meters, a test meter for the hand, and a setting for how much electrical help the game gives.
+- Saves move to a new format; the original is kept.
+- Sounds for transformers, contactors, bells and trains.
+- The game draws with Vulkan. Direct3D 12, used before, could stop the picture on Intel Iris Xe graphics.
+
 ## 0.4.0 The Industrial Revolution
 
 - Era II in eight stages, 208 new definitions: 62 machines and network parts, 40 construction parts, 106 materials, parts and tools.

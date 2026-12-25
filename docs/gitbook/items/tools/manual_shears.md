@@ -18,7 +18,7 @@ Cut plate on the workbench.
 
 ## Main uses
 
-- Tool for making: [Copper strip](../materials/copper_strip.md), [Thermal gasket](../materials/thermal_gasket.md)
+- Tool for making: [Copper strip](../materials/copper_strip.md), [Thermal gasket](../materials/thermal_gasket.md), [Electrical sheet](../materials/electrical_sheet.md), [Lead frame](../materials/lead_frame.md)
 
 ## Related
 

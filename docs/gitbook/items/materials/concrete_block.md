@@ -18,10 +18,10 @@ Cast in a machine, laid with mortar.
 
 ## Main uses
 
-- Goes into: [Block wall](../construction/block_wall.md)
+- Goes into: [Block wall](../construction/block_wall.md), [Cable pit](../electrical/cable_marker.md)
 
 ## Related
 
-[Wet concrete](../materials/wet_concrete.md), [Block wall](../construction/block_wall.md)
+[Wet concrete](../materials/wet_concrete.md), [Block wall](../construction/block_wall.md), [Cable pit](../electrical/cable_marker.md)
 
 [All materials and parts](README.md)

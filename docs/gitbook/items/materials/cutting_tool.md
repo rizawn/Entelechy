@@ -19,10 +19,10 @@ Hardened edge for lathes, saws and mills.
 
 ## Main uses
 
-- Goes into: [Drill head](../materials/drill_head.md), [Precision lathe](../manufacturing/precision_lathe.md), [Milling machine](../manufacturing/milling_machine.md), [Drill press](../manufacturing/drill_press.md), [Industrial saw](../manufacturing/industrial_saw.md), [Fastener machine](../manufacturing/fastener_machine.md), [Quarry machine](../mining/quarry_machine.md)
+- Goes into: [Drill head](../materials/drill_head.md), [Precision lathe](../manufacturing/precision_lathe.md), [Milling machine](../manufacturing/milling_machine.md), [Drill press](../manufacturing/drill_press.md), [Industrial saw](../manufacturing/industrial_saw.md), [Fastener machine](../manufacturing/fastener_machine.md), [Quarry machine](../mining/quarry_machine.md), [Hand drill](../tools/hand_drill.md), [Wafer saw](../manufacturing/wafer_saw.md), [Die saw](../manufacturing/die_saw.md)
 
 ## Related
 
-[Steel plate](../materials/steel_plate.md), [Drill head](../materials/drill_head.md), [Precision lathe](../manufacturing/precision_lathe.md), [Milling machine](../manufacturing/milling_machine.md), [Drill press](../manufacturing/drill_press.md), [Industrial saw](../manufacturing/industrial_saw.md), [Fastener machine](../manufacturing/fastener_machine.md), [Quarry machine](../mining/quarry_machine.md)
+[Steel plate](../materials/steel_plate.md), [Drill head](../materials/drill_head.md), [Precision lathe](../manufacturing/precision_lathe.md), [Milling machine](../manufacturing/milling_machine.md), [Drill press](../manufacturing/drill_press.md), [Industrial saw](../manufacturing/industrial_saw.md), [Fastener machine](../manufacturing/fastener_machine.md), [Quarry machine](../mining/quarry_machine.md), [Hand drill](../tools/hand_drill.md), [Wafer saw](../manufacturing/wafer_saw.md) and 1 more
 
 [All materials and parts](README.md)

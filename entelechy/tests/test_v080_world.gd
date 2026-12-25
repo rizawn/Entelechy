@@ -1,0 +1,167 @@
+extends "res://tests/era5_case.gd"
+## 0.8.0 in the world: a controller with its row, an axis, a table, robots that carry and build, and all of it saved.
+
+
+func _feed(c: Vector2i) -> void: # as if its cable brought what it needs
+	s.buildings[c]["heat"] = 300.0
+
+
+func _live(cells: Array, seconds: float) -> void:
+	for _i in roundi(seconds * 10.0):
+		for c: Vector2i in cells:
+			_feed(c)
+		_go(0.1)
+
+
+func test_a_row_becomes_one_controller() -> void:
+	_pad(-6, -6, 6, 6)
+	var sup: Vector2i = _put("plc_supply", 0, -1)
+	var cpu: Vector2i = _put("plc_cpu", 0, 0)
+	var ins: Vector2i = _put("plc_inputs", 0, 1)
+	var outs: Vector2i = _put("plc_outputs", 0, 2)
+	var rel: Vector2i = _put("plc_relays", 0, 3)
+	var pan: Vector2i = _put("hmi_panel", 0, 4)
+	sim.refresh()
+	eq(PlcRack.row(s, cpu)["slots"], [ins, outs, rel], "three modules with channels")
+	var u: PlcUnit = sim.plant.boards.runs[cpu]
+	eq(u.deploy("key GO \"Go\"\nswitch AUTO \"Auto\"\nout A 2.1\nout K 3.2\nkeep num N\nA = AUTO\nK = AUTO\nN = N + 1 if rise(AUTO)\nshow N \"Times\""), "", "it takes a program")
+	_live([sup], 2.0)
+	check(u.runs(), u.state())
+	(sim.plant.boards.runs[pan] as PanelUnit).say("AUTO", 1)
+	_live([sup], 1.0)
+	eq(u.core.get_("A"), 1, "the screen in its row reaches it")
+	near(ElGadgets.at(sim.plant.current.by_cell[outs], 2), 10.0, 0.6, "10 V stand at its first output")
+	eq(int(s.buildings[rel].get("rel", 0)), 2, "the second contact is closed")
+	check(u.deploy("out A 2.1\nA = !A") != "", "nothing is changed while it runs")
+	s.buildings[cpu]["paused"] = true
+	_live([sup], 0.5)
+	eq(int(s.buildings[rel].get("rel", 0)), 0, "stopped, everything is off")
+	check(u.deploy("out A 1.1\nA = !A") == "", "stopped it takes a new one")
+	s.buildings[cpu].erase("paused")
+	_live([sup], 0.5)
+	check(u.state().begins_with("WRONG MODULE"), u.state())
+	s.buildings[sup]["heat"] = 0.0
+	_go(1.0)
+	check(not u.runs(), "without current it stands")
+
+
+func test_controllers_speak_over_a_cable() -> void:
+	_pad(-6, -6, 6, 6)
+	var cells: Array = []
+	var units: Array = []
+	for x: int in [-3, 3]:
+		cells.append(_put("plc_supply", x, -1))
+		_put("plc_cpu", x, 0)
+	sim.refresh()
+	var a: Vector2i = Vector2i(-3, 0)
+	var b: Vector2i = Vector2i(3, 0)
+	s.buildings[a]["links"] = [{"to": b, "item": "data_cable", "n": 6, "fill": 0.0}]
+	bm.buildings_changed.emit()
+	sim.refresh()
+	for c: Vector2i in [a, b]:
+		units.append(sim.plant.boards.runs[c])
+	eq(units[0].deploy("node OTHER %d\nnum GOT\nbit THERE\nGOT = OTHER.N_LEVEL\nTHERE = valid(OTHER)" % int(s.buildings[b]["node"])), "", "one asks")
+	eq(units[1].deploy("set N_LEVEL 0..100 = 42 \"Level\"\nbit X\nX = N_LEVEL > 1"), "", "one has it")
+	_live(cells, 4.0)
+	eq(units[0].core.get_("GOT"), 42, "and gets it: %s" % units[0].state())
+	eq(units[0].core.get_("THERE"), 1, "it knows that the other is there")
+	s.buildings[b]["paused"] = true
+	_live(cells, 4.0)
+	eq(units[0].core.get_("THERE"), 0, "and when it is not")
+
+
+func test_a_robot_carries_and_is_saved() -> void:
+	_pad(-6, -6, 6, 6)
+	var r: Vector2i = _put("cartesian_robot", 0, 0)
+	var from: Vector2i = _put("crate", 2, -1)
+	var to: Vector2i = _put("fixture_table", 2, 1)
+	s.buildings[from]["items"] = {"copper_plate": 6}
+	s.buildings[r]["links"] = [{"to": _put("wall_terminal", -2, 0), "item": "insulated_cable", "n": 2, "fill": 0.0}]
+	bm.buildings_changed.emit()
+	sim.refresh()
+	var u: RobotUnit = sim.plant.boards.runs[r]
+	eq(u.deploy("arm cartesian\nuse electric_gripper\nplace A crate 2 -1\nplace B any 2 1\nhome\nN:\npick A any\nput B\ngo N"), "", "it takes a program")
+	check(u.deploy("arm scara\nhome").contains("scara"), "but not one for another arm")
+	u.deploy("arm cartesian\nuse electric_gripper\nplace A crate 2 -1\nplace B any 2 1\nhome\nN:\npick A any\nput B\ngo N")
+	u.core.s["tool"] = "electric_gripper"
+	_live([r], 14.0)
+	var n: int = int(s.buildings[to].get("items", {}).get("copper_plate", 0))
+	check(n >= 1, "it carries: %s" % u.state())
+	var sum: Callable = func(x: GameSession) -> int: return int(x.buildings[from]["items"].get("copper_plate", 0)) + int(x.buildings[to].get("items", {}).get("copper_plate", 0)) + (int(x.buildings[r]["robot"]["many"]) if x.buildings[r]["robot"]["held"] != "" else 0)
+	eq(sum.call(s), 6, "nothing is lost or made")
+	while u.core.s["held"] == "":
+		_live([r], 0.1)
+	var again: GameSession = _again()
+	check(again != null, "it can be saved while it holds something")
+	if again != null:
+		eq(sum.call(again), 6, "and all is there after loading")
+		eq(again.buildings[r]["robot"]["held"], "copper_plate", "in its hand too")
+	_live([r], 60.0)
+	eq(int(s.buildings[to]["items"]["copper_plate"]), 4, "the table holds four")
+	check(int(Logistics.contents(s, r).get("electric_gripper", 0)) == 1 and int(Logistics.contents(s, r).get("copper_plate", 0)) == 1, "taken down it gives back tool and piece")
+
+
+func _again() -> GameSession:
+	var r: Dictionary = GameSession.from_payload(JSON.parse_string(JSON.stringify(s.to_payload())))
+	check(r.get("ok", false), str(r.get("reason", "")))
+	return r.get("session")
+
+
+func test_an_axis_and_a_table() -> void:
+	_pad(-6, -6, 10, 6)
+	var a: Vector2i = _put("linear_axis", 0, 0)
+	var to: Vector2i = _put("crate", 4, 0)
+	sim.refresh()
+	var m: MotionUnit = sim.plant.boards.runs[a]
+	check(sim.logistics.give(a, "copper_plate", a), "a piece is put on")
+	check(not sim.logistics.give(a + Vector2i(2, 0), "copper_plate", a), "but only at its near end")
+	var p: CircuitNet.Part = CircuitNet.Part.new()
+	for _i in 7:
+		p.posts.append(ElPost.new())
+	p.posts[0].volts = 9.0
+	p.posts[1].volts = 10.0
+	for _i in 200:
+		_feed(a)
+		m._axis(p)
+	eq(int(s.buildings[to].get("items", {}).get("copper_plate", 0)), 1, "it is handed on at the far end: %s" % m.state())
+	var t: Vector2i = _put("indexing_table", 0, 3)
+	var out: Vector2i = _put("crate", 2, 3)
+	sim.refresh()
+	var tm: MotionUnit = sim.plant.boards.runs[t]
+	check(sim.logistics.give(t, "steel_plate", t), "the table takes one from behind")
+	check(not sim.logistics.give(t, "steel_plate", t), "and has no second place there")
+	for k in 120:
+		p.posts[0].volts = 10.0
+		p.posts[1].volts = 0.0 if float(s.buildings[t].get("x", 0.0)) < 2.0 else 10.0
+		if float(s.buildings[t].get("x", 0.0)) >= 2.0:
+			p.posts[0].volts = 0.0
+		_feed(t)
+		tm._table(p)
+	eq(int(s.buildings[out].get("items", {}).get("steel_plate", 0)), 1, "two quarters on it is in front: %s" % tm.state())
+
+
+func test_the_lists_hold_together() -> void:
+	for id: String in EraSixRecipes.all():
+		var r: Dictionary = RecipeDB.RECIPES[id]
+		check(BuildingDB.INFO.has(r["at"]), "%s is made somewhere" % id)
+		for side: String in ["in", "out"]:
+			for item: String in r[side]:
+				check(ItemDB.is_item(item), "%s: there is %s" % [id, item])
+	for kind: String in EraSix.MACHINES:
+		check(RecipeDB.RECIPES.has(kind), "%s can be made" % kind)
+	for id: String in EraSixItems.ITEMS:
+		check(RecipeDB.RECIPES.has(id), "%s can be made" % id)
+	var free: Dictionary = {}
+	for t: Dictionary in EraSix.STAGES:
+		for id: String in t["unlocks"]:
+			check(ItemDB.is_item(id), "%s is unlocked and exists" % id)
+			check(not free.has(id), "%s once" % id)
+			free[id] = true
+	for id: String in EraSix.MACHINES.keys() + EraSixItems.ITEMS.keys():
+		check(free.has(id), "%s belongs to a phase" % id)
+	check(RecipeDB.at("assembly_station").size() > 100, "a robot can put together what the assemblers do")
+	eq(Quests.TIERS[EraSix.FIRST]["name"], "Modular controllers", "the first phase of the era")
+	for id: String in PlanBook.all():
+		for item: String in PlanBook.of(id)["with"]:
+			check(ItemDB.is_item(item), "%s names %s" % [id, item])
+		check(BlueprintBook.FAMILIES.has(PlanBook.of(id)["family"]), "%s has a family" % id)

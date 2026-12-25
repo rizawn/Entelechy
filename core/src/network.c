@@ -12,11 +12,18 @@ static double clamp_d(double x, double lo, double hi) { return x < lo ? lo : (x 
 
 /* ---- Sources: torque = t0 - k * w ------------------------------------------ */
 
-static void source_line(int32_t kind, double input, double *t0, double *k)
+static void source_line(int32_t kind, double input, double line_k, double *t0, double *k)
 {
     *t0 = 0.0;
     *k = 0.0;
-    if (kind == MECH_SOURCE_CRANK && input != 0.0) {
+    if (kind == MECH_SOURCE_LINE) {
+        *t0 = input;
+        *k = line_k;
+    } else if (kind == MECH_SOURCE_RIVER) {
+        const double v = fabs(input);
+        *t0 = 2.0 * MECH_RIVER_CP * MECH_WATER_DENSITY * MECH_RIVER_AREA_M2 * v * v / MECH_RIVER_FREE;
+        *k = 2.0 * MECH_RIVER_CP * MECH_WATER_DENSITY * MECH_RIVER_AREA_M2 * v / (MECH_RIVER_FREE * MECH_RIVER_FREE);
+    } else if (kind == MECH_SOURCE_CRANK && input != 0.0) {
         *t0 = (input > 0.0 ? 1.0 : -1.0) * MECH_CRANK_TORQUE_NM;
         *k = MECH_CRANK_TORQUE_NM / MECH_CRANK_FREE_RAD_S;
     } else if (kind == MECH_SOURCE_WHEEL) {
@@ -24,7 +31,7 @@ static void source_line(int32_t kind, double input, double *t0, double *k)
                             fabs(input) * MECH_WHEEL_RADIUS_M;
         *t0 = push * input;
         *k = push * MECH_WHEEL_RADIUS_M;
-    } else if (kind >= MECH_SOURCE_STEAM_CRANK && input > 0.0) {
+    } else if (kind >= MECH_SOURCE_STEAM_CRANK && kind <= MECH_SOURCE_INDUSTRIAL_MOTOR && input > 0.0) {
         static const double watt[6] = {200.0, 480.0, 45.0, 2400.0, 4500.0, 750.0};
         static const double rpm[6] = {150.0, 240.0, 150.0, 240.0, 600.0, 300.0}; /* free speed; best at half of it */
         const double w0 = rpm[kind - MECH_SOURCE_STEAM_CRANK] * MECH_TWO_PI / 60.0;
@@ -37,7 +44,7 @@ void mech_source_curve(int32_t kind, double input, double *stall_nm, double *fre
                        double *peak_w)
 {
     double t0, k;
-    source_line(kind, input, &t0, &k);
+    source_line(kind, input, 0.0, &t0, &k);
     const double free = k > 0.0 ? fabs(t0) / k : 0.0;
     *stall_nm = fabs(t0);
     *free_rad_s = free;
@@ -55,7 +62,7 @@ static mech_net_status check_defs(const mech_node_def *n, int32_t nc, const mech
             n[i].friction > MECH_NET_MAX_LOAD || !finite_d(n[i].drag) || n[i].drag < 0.0 ||
             n[i].drag > MECH_NET_MAX_LOAD || !finite_d(n[i].omega) || fabs(n[i].omega) > 1e6 ||
             !finite_d(n[i].angle) || n[i].source < MECH_SOURCE_NONE ||
-            n[i].source > MECH_SOURCE_INDUSTRIAL_MOTOR) {
+            n[i].source > MECH_SOURCE_RIVER) {
             return MECH_NET_ERR_NODE;
         }
     }
@@ -134,6 +141,7 @@ mech_net_status mech_net_build(mech_net *net, const mech_node_def *nodes, int32_
     int32_t *root_source = net->order; /* free until the walk below; -1 = none yet */
     for (int32_t i = 0; i < node_count; ++i) {
         net->node[i] = nodes[i];
+        net->line_k[i] = 0.0;
         net->net_of[i] = i;
         net->status[i] = MECH_NET_OK;
         net->parent[i] = net->up_edge[i] = net->section[i] = -1;
@@ -330,7 +338,7 @@ static void find_pushes(mech_net *net, const double *source)
     for (int32_t i = 0; i < net->node_count; ++i) {
         if (net->status[i] == MECH_NET_OK && net->node[i].source != MECH_SOURCE_NONE) {
             double t0, k;
-            source_line(net->node[i].source, source[i], &t0, &k);
+            source_line(net->node[i].source, source[i], net->line_k[i], &t0, &k);
             if (t0 != 0.0) {
                 net->push[net->line[i]] |= (t0 > 0.0) == (net->sense[i] > 0) ? 1 : 2;
             }
@@ -355,7 +363,7 @@ static void one_tick(mech_net *net, const double *source, const double *load)
         net->slope[s] += n->drag * r * r / e;
         if (n->source != MECH_SOURCE_NONE) {
             double t0, k;
-            source_line(n->source, source[i], &t0, &k);
+            source_line(n->source, source[i], net->line_k[i], &t0, &k);
             const double w = net->speed[s] * r;
             if ((n->source != MECH_SOURCE_WHEEL && t0 * (t0 - k * w) <= 0.0) ||
                 net->push[net->line[i]] == 3) {
@@ -480,8 +488,10 @@ mech_net_status mech_net_step(mech_net *net, const double *source, const double 
         return MECH_NET_ERR_INPUT;
     }
     for (int32_t i = 0; i < net->node_count; ++i) {
-        if (!finite_d(source[i]) || fabs(source[i]) > MECH_MAX_FLOW_M_S || !finite_d(load[i]) ||
-            load[i] < 0.0 || load[i] > MECH_NET_MAX_LOAD) {
+        const double most = net->node[i].source == MECH_SOURCE_LINE ? MECH_NET_MAX_LOAD : MECH_MAX_FLOW_M_S;
+        if (!finite_d(source[i]) || fabs(source[i]) > most || !finite_d(load[i]) ||
+            load[i] < 0.0 || load[i] > MECH_NET_MAX_LOAD || !finite_d(net->line_k[i]) || net->line_k[i] < 0.0 ||
+            net->line_k[i] > 1e9) {
             return MECH_NET_ERR_INPUT;
         }
     }

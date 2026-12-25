@@ -18,10 +18,10 @@ Steel teeth for rock.
 
 ## Main uses
 
-- Goes into: [Steam drill](../mining/steam_drill.md), [Industrial drill](../mining/industrial_drill.md), [Quarry machine](../mining/quarry_machine.md)
+- Goes into: [Steam drill](../mining/steam_drill.md), [Industrial drill](../mining/industrial_drill.md), [Quarry machine](../mining/quarry_machine.md), [Board drill](../manufacturing/pcb_drill.md)
 
 ## Related
 
-[Steel ingot](../materials/steel_ingot.md), [Steel rod](../materials/steel_rod.md), [Cutting tool](../materials/cutting_tool.md), [Steam drill](../mining/steam_drill.md), [Industrial drill](../mining/industrial_drill.md), [Quarry machine](../mining/quarry_machine.md)
+[Steel ingot](../materials/steel_ingot.md), [Steel rod](../materials/steel_rod.md), [Cutting tool](../materials/cutting_tool.md), [Steam drill](../mining/steam_drill.md), [Industrial drill](../mining/industrial_drill.md), [Quarry machine](../mining/quarry_machine.md), [Board drill](../manufacturing/pcb_drill.md)
 
 [All materials and parts](README.md)

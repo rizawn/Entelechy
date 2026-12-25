@@ -26,7 +26,7 @@ Two heads, four pieces a run. Its front cell has to reach the patch.
 | Output ports | goods at the front |
 | Energy | shaft: every recipe below says its torque; friction 3.0 N·m on top |
 | Buffer | 20 pieces of each material from belts and arms |
-| Replaced in place by | none |
+| Replaced in place by | [Electric mining drill](../manufacturing/electric_drill.md) |
 | Automation | belts dock to it by themselves, arms reach it |
 
 ### Recipes
@@ -58,10 +58,10 @@ Two heads, four pieces a run. Its front cell has to reach the patch.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric mining drill](../manufacturing/electric_drill.md)
 
 ## Related
 
-[Steel machine frame](../materials/steel_frame.md), [Drill head](../materials/drill_head.md), [Machined gear](../materials/steel_gear.md), [Industrial bearing](../materials/industrial_bearing.md), [Machine casing](../materials/machine_casing.md)
+[Steel machine frame](../materials/steel_frame.md), [Drill head](../materials/drill_head.md), [Machined gear](../materials/steel_gear.md), [Industrial bearing](../materials/industrial_bearing.md), [Machine casing](../materials/machine_casing.md), [Electric mining drill](../manufacturing/electric_drill.md)
 
 [All mining](README.md)

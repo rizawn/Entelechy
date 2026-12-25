@@ -18,10 +18,10 @@ Thickened latex.
 
 ## Main uses
 
-- Goes into: [Rubber sheet](../materials/rubber_sheet.md)
+- Goes into: [Rubber sheet](../materials/rubber_sheet.md), [Flexible polymer](../materials/flexible_polymer.md), [Refined rubber](../materials/refined_rubber.md)
 
 ## Related
 
-[Raw latex](../resources/latex.md), [Rubber sheet](../materials/rubber_sheet.md)
+[Raw latex](../resources/latex.md), [Rubber sheet](../materials/rubber_sheet.md), [Flexible polymer](../materials/flexible_polymer.md), [Refined rubber](../materials/refined_rubber.md)
 
 [All materials and parts](README.md)

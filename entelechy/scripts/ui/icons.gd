@@ -7,7 +7,8 @@ const DIR: String = "res://visuals/icons/"
 static var _cache: Dictionary = {}
 
 
-static func of(id: String) -> Texture2D:
+static func of(item: String) -> Texture2D:
+	var id: String = Designs.looks_like(item)
 	if not _cache.has(id):
 		_cache[id] = load(DIR + id + ".png") if ResourceLoader.exists(DIR + id + ".png") else null
 	return _cache[id]

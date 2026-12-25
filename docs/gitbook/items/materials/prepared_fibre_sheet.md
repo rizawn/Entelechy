@@ -18,10 +18,10 @@ Pressed plant fibre to draw on.
 
 ## Main uses
 
-- Goes into: [Blueprint sheet](../materials/blueprint_sheet.md), [Measuring tape](../instrumentation/measuring_tape.md), [Cement sack](../materials/cement_sack.md)
+- Goes into: [Blueprint sheet](../materials/blueprint_sheet.md), [Measuring tape](../instrumentation/measuring_tape.md), [Cement sack](../materials/cement_sack.md), [Insulating paper](../materials/insulating_paper.md)
 
 ## Related
 
-[Plant fibre](../resources/plant_fiber.md), [Blueprint sheet](../materials/blueprint_sheet.md), [Measuring tape](../instrumentation/measuring_tape.md), [Cement sack](../materials/cement_sack.md)
+[Plant fibre](../resources/plant_fiber.md), [Blueprint sheet](../materials/blueprint_sheet.md), [Measuring tape](../instrumentation/measuring_tape.md), [Cement sack](../materials/cement_sack.md), [Insulating paper](../materials/insulating_paper.md)
 
 [All materials and parts](README.md)

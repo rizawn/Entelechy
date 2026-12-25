@@ -115,6 +115,19 @@ func test_machines_are_heard_only_while_they_turn() -> void:
 	var w: WorldView = _start_first_person()
 	w.sound._machines()
 	eq(w.sound._voices.size(), 0, "silence without machines")
+	var at: Vector3 = w.rig.camera.global_position
+	var rail: Vector2i = Vector2i(floori(at.x) + 3, floori(at.z))
+	w.session.buildings[rail] = {"kind": "rail", "rot": 0}
+	w.sim.plant.trains.refresh()
+	var t: Dictionary = w.sim.plant.trains.put("ore_wagon", rail)
+	w.sound._machines()
+	eq(w.sound._voices.size(), 0, "a wagon that stands is silent")
+	t["v"] = 1.0
+	w.sound._machines()
+	eq(w.sound._voices.keys(), [t["cars"][0]["id"]], "and heard while it rolls")
+	var before: int = w.sound.get_child_count()
+	w.sim.switched.emit(rail)
+	eq(w.sound.get_child_count(), before + 1, "a contactor clacks")
 
 
 func test_grass_keeps_out_of_machines() -> void:

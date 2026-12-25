@@ -26,7 +26,7 @@ Power source: the river. Stands on the bank with the wheel over flowing water. S
 | Output ports | as input, both ways |
 | Energy | it is a power source, see the description |
 | Buffer | none |
-| Replaced in place by | none |
+| Replaced in place by | [River turbine](../power/hydro_turbine.md) |
 | Automation | part of a line |
 
 ### What its panel says, and what to do

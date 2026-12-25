@@ -18,7 +18,7 @@ Guides a wire into its rubber sleeve.
 
 ## Main uses
 
-- Tool for making: [Insulated cable](../materials/insulated_cable.md), [Reinforced cable](../materials/reinforced_cable.md)
+- Tool for making: [Insulated cable](../materials/insulated_cable.md), [Reinforced cable](../materials/reinforced_cable.md), [Magnet wire](../materials/magnet_wire.md), [Control wire](../materials/control_wire.md), [Three-core cable](../materials/three_core_cable.md)
 
 ## Related
 
