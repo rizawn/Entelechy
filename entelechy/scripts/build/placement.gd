@@ -114,7 +114,10 @@ func _special(kind: String, cell: Vector2i, rot: int, cells: Array[Vector2i]) ->
 	if BuildingDB.digs(kind):
 		var vein: String = vein_at(cell)
 		if vein == "":
-			return "Nothing to drill here. Stand it on an open patch, or on the place of a cleared rock or ore deposit."
+			return "Nothing to drill here. Stand it on coloured, ore-bearing ground, or on the place of a cleared rock or ore deposit."
+		var f: Dictionary = Fields.at(chunks.gen, BuildingDB.ground(cell))
+		if not f.is_empty() and Fields.within(f, chunks.depleted, BuildingDB.INFO[kind].get("depth", 1)) <= 0:
+			return "This field holds nothing more that this drill can reach: %s" % Fields.stock(f, chunks.depleted)
 		if not RecipeDB.at(kind).any(func(id: String) -> bool: return RecipeDB.RECIPES[id]["vein"] == vein):
 			return "It cannot dig this. It breaks stone, limestone and gravel."
 	match BuildingDB.like(kind):
@@ -236,8 +239,11 @@ func _platform_held(from: Vector2i, level: int, without: Vector3i) -> bool:
 
 # ---------------------------------------------------------------- what lies under a machine
 
-## Resource a drill reaches here: an open patch, or a cleared older deposit. "" for nothing.
+## Resource a drill reaches here: a field of ore, an open patch, or a cleared older deposit. "" for nothing.
 func vein_at(cell: Vector2i) -> String:
+	var f: Dictionary = Fields.at(chunks.gen, BuildingDB.ground(cell))
+	if not f.is_empty():
+		return f["kind"]
 	var id: String = vein_id(cell, Array(Deposits.PATCHES))
 	if id != "":
 		return chunks.get_resource(id)["kind"]
@@ -247,8 +253,17 @@ func vein_at(cell: Vector2i) -> String:
 	return ""
 
 
-## Id of the nearest standing resource of one of these kinds on this cell, "" for none.
+## What a drill would stand on, for the hint while it is placed.
+func ore_text(cell: Vector2i) -> String:
+	var f: Dictionary = Fields.at(chunks.gen, BuildingDB.ground(cell))
+	return "" if f.is_empty() else "%s: %s" % [Fields.title(f), Fields.stock(f, chunks.depleted)]
+
+
+## Id of the field, or else of the nearest standing resource, of one of these kinds on this cell, "" for none.
 func vein_id(cell: Vector2i, kinds: Array) -> String:
+	var f: Dictionary = Fields.at(chunks.gen, BuildingDB.ground(cell), kinds[0]) if kinds.size() == 1 else Fields.at(chunks.gen, BuildingDB.ground(cell))
+	if not f.is_empty() and kinds.has(f["kind"]):
+		return f["id"]
 	for r: Dictionary in _around(cell, 2.0):
 		if kinds.has(r["kind"]) and int(chunks.depleted.get(r["id"], 1)) > 0:
 			return r["id"]

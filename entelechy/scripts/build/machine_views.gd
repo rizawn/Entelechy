@@ -12,12 +12,13 @@ const OVERLAY_COLORS: Dictionary = {"running": Color(0.25, 0.95, 0.40), "idle": 
 	"stalled": Color(1.0, 0.25, 0.18), "invalid": Color(1.0, 0.25, 0.75)}
 
 var world: WorldView = null
-const OVERLAYS: PackedStringArray = ["", "Shafts", "Steam", "Water", "Current"]
+const OVERLAYS: PackedStringArray = ["", "Shafts", "Steam", "Water", "Current", "Ore fields"]
 var overlay: int = 0 # index in OVERLAYS
 
 var _belts: Dictionary = {} # pulley cell -> MeshInstance3D
 var _cargo: Dictionary = {} # mover cell -> Array[MeshInstance3D]
 var _lines: MeshInstance3D = MeshInstance3D.new()
+var _ore: OreOverlay = OreOverlay.new()
 var _meshes: Dictionary = {}
 var _clock: float = 0.0
 
@@ -33,6 +34,9 @@ func setup(w: WorldView) -> void:
 	_lines.material_override = m
 	_lines.visible = false
 	add_child(_lines)
+	_ore.world = w
+	_ore.visible = false
+	add_child(_ore)
 	world.build.buildings_changed.connect(_refresh_belts)
 	_refresh_belts()
 
@@ -41,6 +45,7 @@ func setup(w: WorldView) -> void:
 func toggle_overlay() -> String:
 	overlay = (overlay + 1) % OVERLAYS.size()
 	_lines.visible = overlay > 0
+	_ore.visible = OVERLAYS[overlay] == "Ore fields"
 	_clock = 0.0
 	return "Lines hidden" if overlay == 0 else "%s shown (N for the next)" % OVERLAYS[overlay]
 
@@ -188,6 +193,9 @@ func _dress(mi: MeshInstance3D, id: String) -> void:
 func _draw_overlay() -> void:
 	var im: ImmediateMesh = _lines.mesh
 	im.clear_surfaces()
+	if _ore.visible:
+		_ore.draw(im)
+		return
 	var marks: Dictionary = PlantLines.of(world.sim.plant, ["", "", "steam", "water", "wire"][overlay]) if overlay > 1 else {}
 	if overlay == 1:
 		for cell: Vector2i in world.sim.net.node_of:

@@ -26,6 +26,20 @@ func flow(_x: float, z: float) -> Vector2:
 	return Vector2(1.9 * (1.0 - 0.35 * off * off), 0.0) if kind == "river" and off < 1.0 else Vector2.ZERO
 
 
+## Under every patch of the plan lies a field of ordinary ore.
+func fields_in(c: Vector2i) -> Array[Dictionary]:
+	var out: Array[Dictionary] = []
+	for n in patches.size():
+		var at: Vector2 = Vector2(patches[n][1] + 0.5, patches[n][2] + 0.5)
+		if WorldGen.chunk_of(Vector3(at.x, 0.0, at.y)) == c:
+			out.append({"id": GameSession.resource_id(c, Fields.FIRST + n * Fields.PER_CHUNK), "kind": patches[n][0], "pos": at, "r": 3.0, "class": "seam", "quality": 1.0, "store": [20000, 0, 0], "turn": 0.0})
+	return out
+
+
+func ragged(_x: float, _z: float) -> float:
+	return 0.0
+
+
 func chunk_resources(c: Vector2i) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for n in patches.size():

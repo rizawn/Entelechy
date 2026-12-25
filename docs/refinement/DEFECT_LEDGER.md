@@ -15,3 +15,5 @@ Status: FIXED (changed, with a test that fails on the old code), OPEN, NOT OURS.
 | A-08 | First import may crash the editor | Godot 4.7.2 | none, the setup script tries again | | NOT OURS |
 | A-09 | 18 files longer than 500 lines | | | | OPEN |
 | A-10 | `LICENSE.txt` is not in the branch | it was never committed and is not on the server PC either | has to be copied from the main PC by the Founder | | OPEN, needs the file |
+| R-01 | Limestone, gravel, tin, silica and fireclay looked like bushes | `WorldAssets.variant` knew only the first five patches, the rest fell through to the bushes | every patch takes the model with its name | `test_every_patch_shows_its_mineral`, picture from above | FIXED |
+| R-02 | The same five minerals were never on the map | the list of the map was older than they are | all ten are on the map, with the size of the field and what is left | seen in the code; pictures of the mining view | FIXED |

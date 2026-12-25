@@ -23,7 +23,7 @@ const SUITES: PackedStringArray = [
 	"res://tests/test_era2_civil.gd", "res://tests/test_era2_recipes.gd", "res://tests/test_era2_heat.gd", "res://tests/test_era2_power.gd", "res://tests/test_era2_works.gd",
 	"res://tests/test_era3_dc.gd", "res://tests/test_era3_ac.gd", "res://tests/test_era3_control.gd", "res://tests/test_era3_use.gd", "res://tests/test_rail.gd", "res://tests/test_era3_works.gd",
 	"res://tests/test_era4_circuits.gd", "res://tests/test_era4_logic.gd", "res://tests/test_era4_world.gd", "res://tests/test_era4_work.gd", "res://tests/test_era4_audit.gd", "res://tests/test_era4_together.gd", "res://tests/test_era4_lab.gd", "res://tests/test_era5_sheets.gd", "res://tests/test_era5_world.gd", "res://tests/test_era5_control.gd", "res://tests/test_era5_water.gd",
-	"res://tests/test_era5_custom.gd", "res://tests/test_era5_rules.gd", "res://tests/test_era5_book.gd", "res://tests/test_era5_stress.gd", "res://tests/test_logic_table.gd", "res://tests/test_v075_world.gd", "res://tests/test_v080_world.gd", "res://tests/test_v085_world.gd", "res://tests/test_v090_world.gd", "res://tests/test_v095_whole.gd", "res://tests/test_v100_works.gd", "res://tests/test_refinement.gd",
+	"res://tests/test_era5_custom.gd", "res://tests/test_era5_rules.gd", "res://tests/test_era5_book.gd", "res://tests/test_era5_stress.gd", "res://tests/test_logic_table.gd", "res://tests/test_v075_world.gd", "res://tests/test_v080_world.gd", "res://tests/test_v085_world.gd", "res://tests/test_v090_world.gd", "res://tests/test_v095_whole.gd", "res://tests/test_v100_works.gd", "res://tests/test_refinement.gd", "res://tests/test_fields.gd",
 	"res://tests/test_audit.gd", "res://tests/test_audit_parts.gd", "res://tests/test_audit_water.gd", "res://tests/test_audit_stress.gd",
 ]
 

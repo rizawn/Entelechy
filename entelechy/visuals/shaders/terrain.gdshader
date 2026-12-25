@@ -25,6 +25,7 @@ uniform vec3 river = vec3(0.0); // WorldGen.river_uniform()
 
 varying vec3 wpos;
 varying vec3 wnrm;
+varying vec4 ore; // colour of the mineral and how much of it lies open, see Fields.paint()
 
 float meander(float z) { // as in water.gdshader
 	return 700.0 * (sin(z / 2900.0 + river.x) - sin(river.x)) + smoothstep(60.0, 300.0, abs(z)) * (60.0 * sin(z / 310.0 + river.x) + 22.0 * sin(z / 97.0 + river.y));
@@ -33,6 +34,7 @@ float meander(float z) { // as in water.gdshader
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = NORMAL;
+	ore = vec4(pow(CUSTOM0.rgb, vec3(2.2)), CUSTOM0.a);
 }
 
 struct Acc { vec3 col; vec3 nrm; float rough; float ao; float w; };
@@ -125,12 +127,27 @@ void fragment() {
 	vec3 col = a.col / a.w;
 	// Macro variation: large patches of lighter, darker and warmer ground.
 	col *= mix(0.78, 1.22, m1) * mix(0.88, 1.12, m2) * mix(vec3(0.94, 1.0, 0.94), vec3(1.08, 1.0, 0.9), m3);
+	float lumps = 0.0;
+	if (ore.a > 0.01) {
+		// Broken mineral in the ground: lumps stand out of the soil, fewer towards the ragged edge.
+		vec4 s1 = texture(albedo_tex, vec3(wpos.xz * 0.75, 5.0));
+		vec4 s2 = texture(albedo_tex, vec3(wpos.zx * 0.21, 4.0));
+		float broad = texture(macro_tex, wpos.xz * 0.11).r;
+		float grain = mix(s1.a, s2.a, 0.45);
+		lumps = smoothstep(0.46, 0.60, ore.a * 0.60 + (grain - 0.5) * 0.8 * (1.0 - far * 0.6) + (broad - 0.5) * 0.9);
+		vec3 host = mix(s1.rgb, s2.rgb, 0.4);
+		float light = dot(host, vec3(0.333)) / 0.22;
+		// The mineral sits in ordinary rock, richer in one place than in the next.
+		vec3 vein = mix(host * 0.8, ore.rgb * mix(clamp(light, 0.35, 2.2), 1.0, far * 0.7), mix(0.45, 0.95, smoothstep(0.3, 0.7, broad + (s2.a - 0.5) * 0.4)));
+		vec3 stained = col * mix(vec3(0.75), ore.rgb * 1.6 + 0.3, 0.55);
+		col = mix(mix(col, stained, ore.a * 0.85), vein, lumps * mix(0.96, 0.85, far));
+	}
 	float canopy = 0.92 * smoothstep(tree_end * 0.45, tree_end, dist);
 	col = mix(col, vec3(0.043, 0.056, 0.017) * mix(0.5, 1.5, m2), canopy * mix(0.7, 1.0, smoothstep(0.0, 0.5, w.r))
-		* (1.0 - rock) * (1.0 - sand) * (1.0 - smoothstep(60.0, 85.0, wpos.y)));
+		* (1.0 - ore.a) * (1.0 - rock) * (1.0 - sand) * (1.0 - smoothstep(60.0, 85.0, wpos.y)));
 	float wet = 1.0 - smoothstep(0.0, 0.7, above);
 	ALBEDO = col * mix(1.0, 0.5, wet);
-	ROUGHNESS = mix(clamp(a.rough / a.w, 0.55, 1.0), 0.35, wet);
+	ROUGHNESS = mix(mix(clamp(a.rough / a.w, 0.55, 1.0), 0.62, lumps), 0.35, wet);
 	SPECULAR = 0.3;
 	AO = mix(1.0, a.ao / a.w, 0.8);
 	vec3 nd = a.nrm / a.w * mix(0.9, 0.35, far);

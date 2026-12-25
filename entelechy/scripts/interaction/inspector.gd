@@ -31,6 +31,9 @@ static func describe(s: GameSession, sim: MechSim, cell: Vector2i) -> Dictionary
 			var vein: String = rec["vein"]
 			var runs: int = sim.build.chunks.left(b["vein"], vein)
 			var pace: float = sim.stats.measured(cell)
+			if Fields.is_id(b["vein"]):
+				_field(lines, sim, cell, pace)
+				return {"title": BuildingDB.display_name(kind), "lines": lines, "state": state, "graph": BuildingDB.turns(kind) and sim.fault_of(cell) == ""}
 			lines.append("Patch: %s, %d runs left%s" % [ItemDB.item_name(ItemDB.RESOURCES[vein]["item"]).to_lower(), runs, ", about %.0f minutes at this pace" % (runs / pace) if pace > 0.0 else ""])
 	elif BuildingDB.is_crate(kind):
 		for id: String in Logistics.crate_items(b):
@@ -44,6 +47,28 @@ static func describe(s: GameSession, sim: MechSim, cell: Vector2i) -> Dictionary
 		lines.append("Carries: %s" % (", ".join(names) if not names.is_empty() else "nothing"))
 	return {"title": BuildingDB.display_name(kind), "lines": lines, "state": state,
 		"graph": BuildingDB.turns(kind) and sim.fault_of(cell) == ""}
+
+
+## The ore below a drill, layer by layer, and how long it lasts.
+static func _field(lines: Array[String], sim: MechSim, cell: Vector2i, pace: float) -> void:
+	var f: Dictionary = sim.build.chunks.field(sim.session.buildings[cell]["vein"])
+	if f.is_empty():
+		return
+	var gone: Dictionary = sim.session.depleted
+	var depth: int = sim.depth_of(cell)
+	var at: int = Fields.working(f, gone, depth)
+	lines.append("Ground: %s" % Fields.title(f))
+	for k in Fields.LAYERS.size():
+		if int(f["store"][k]) > 0:
+			lines.append("  %s layer: %s of %s left%s" % [Fields.LAYERS[k], Fields.many(Fields.left(f, gone, k)), Fields.many(f["store"][k]), "" if k < depth else ", out of reach of this drill"])
+	if at < 0:
+		return
+	var each: int = (RecipeDB.RECIPES[sim.session.crusher_entry(cell)["recipe"]]["out"] as Dictionary).values()[0]
+	lines.append("Works in the %s layer%s" % [Fields.LAYERS[at], ", lasts about %s at this pace" % _time(Fields.within(f, gone, depth) / (pace * each)) if pace > 0.0 else ""])
+
+
+static func _time(minutes: float) -> String:
+	return "%.0f minutes" % minutes if minutes < 120.0 else "%.0f hours" % (minutes / 60.0)
 
 
 static func _turning(lines: Array[String], kind: String, b: Dictionary, r: Dictionary) -> void:

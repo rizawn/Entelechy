@@ -43,6 +43,8 @@ var version: int = VERSION
 ## list is for the patches that came with v0.4.0.
 var no_deposits: Dictionary = {}
 var no_deposits_2: Dictionary = {}
+var no_fields: Dictionary = {} # chunks of a world from before v1.0.1 that stay as they were
+var worked: Dictionary = {} # Fields.used() of those that were dug in; never changed, only replaced, for threads read it
 ## Ground the player reshaped: grid vertex -> height. Shared with GameSession.terrain. Only the main
 ## thread changes it, and only while no chunk is being computed (ChunkManager.reshape).
 var edits: Dictionary = {}
@@ -54,6 +56,8 @@ var _rocky: FastNoiseLite = FastNoiseLite.new()
 var _soil: FastNoiseLite = FastNoiseLite.new()
 var _range: FastNoiseLite = FastNoiseLite.new()
 var _ridge: FastNoiseLite = FastNoiseLite.new()
+var _fields: Dictionary = {} # chunk -> its fields, asked for by several threads
+var _lock: Mutex = Mutex.new()
 var _phase: Vector2 = Vector2.ZERO # river meander
 
 
@@ -93,6 +97,10 @@ func untouched() -> WorldGen:
 	var g: WorldGen = WorldGen.new(world_seed, version)
 	g.no_deposits = no_deposits
 	g.no_deposits_2 = no_deposits_2
+	g.no_fields = no_fields
+	g.worked = worked
+	g._fields = _fields
+	g._lock = _lock
 	return g
 
 
@@ -299,8 +307,34 @@ func chunk_resources(c: Vector2i) -> Array[Dictionary]:
 					"pos": Vector3(x, height(x, z), z), "scale": sc, "yaw": yaw,
 				})
 				break
+	var fields: Array[Dictionary] = []
+	if not no_fields.has(c):
+		fields = Fields.near(self, origin, origin + Vector2(CHUNK_SIZE, CHUNK_SIZE))
+	if not fields.is_empty(): # nothing grows on ore; the numbers of the others stay
+		out = out.filter(func(r: Dictionary) -> bool: return not fields.any(func(f: Dictionary) -> bool: return Fields.inside(self, f, r["pos"].x, r["pos"].z) > -0.08))
 	out.append_array(Deposits.of_chunk(self, c, placed))
 	return out
+
+
+## Ore in the ground of a chunk, see Fields.
+func fields_in(c: Vector2i) -> Array[Dictionary]:
+	_lock.lock()
+	var known: Variant = _fields.get(c)
+	_lock.unlock()
+	if known != null:
+		return known
+	var now: Array[Dictionary] = Fields.of(self, c)
+	_lock.lock()
+	if _fields.size() > 20000:
+		_fields.clear()
+	_fields[c] = now
+	_lock.unlock()
+	return now
+
+
+## -1 to 1, for edges that nobody drew with a compass.
+func ragged(x: float, z: float) -> float:
+	return clampf(_detail.get_noise_2d(x * 0.8, z * 0.8) * 1.3 + _hills.get_noise_2d(x * 4.0, z * 4.0) * 0.6, -1.0, 1.0)
 
 
 func _clear_of(placed: Array[Vector2], x: float, z: float) -> bool:

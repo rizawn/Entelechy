@@ -118,4 +118,6 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 	var head: String = "[LMB] Place %s" % BuildingDB.display_name(kind) if i._place_ok else "Cannot place: %s" % i._place_reason
 	if kind == "waterwheel" and i._place_ok:
 		head += "   (river %.1f m/s here)" % absf(MechSim.wheel_flow(i.chunks.gen, i._target_cell, i.build_rot))
+	elif BuildingDB.digs(kind) and i._place_ok:
+		head += "   (%s)" % i.build.where.ore_text(i._target_cell) if i.build.where.ore_text(i._target_cell) != "" else ""
 	i.prompt = "%s   [R] rotate (facing %s)   [B/Esc] stop%s" % [head, BuildingDB.DIR_NAMES[i.build_rot], "   storey %d" % (i.build.level + 1) if i.build.level > 0 else ""]

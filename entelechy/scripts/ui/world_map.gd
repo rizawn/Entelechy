@@ -14,7 +14,7 @@ const ZOOMS: Array[float] = [0.25, 0.5, 1.0, 2.0, 4.0, 8.0, 16.0, 32.0, 64.0, 12
 const COLORS: Array[Color] = [Color("d9a441"), Color("f07a6a"), Color("7cc47f"), Color("6fb0e6"), Color("c792e0"), Color("ebe6dc")]
 const PANEL_W: float = 300.0
 ## Deposits the player has come near.
-const DEPOSITS: Dictionary = {"coal": Color("6c6c74"), "iron_ore": Color("a8583a"), "copper_ore": Color("4fae8c"), "clay": Color("b9785a"), "sand": Color("e0cd92"), "latex_tree": Color("f4f4ee")}
+const DEPOSITS: Dictionary = {"coal": Color("6c6c74"), "iron_ore": Color("a8583a"), "copper_ore": Color("4fae8c"), "clay": Color("b9785a"), "sand": Color("e0cd92"), "limestone": Color("c9c4ad"), "gravel_patch": Color("8a8782"), "tin_ore": Color("7f8fa8"), "silica": Color("f0ead8"), "fireclay": Color("c49a6c"), "latex_tree": Color("f4f4ee")}
 
 var world: WorldView = null
 var session: GameSession = null
@@ -207,10 +207,12 @@ func _draw() -> void:
 		var at: Vector2 = to_screen(Vector2(c) * WorldGen.CHUNK_SIZE)
 		if at.x < PANEL_W - 20.0 or at.x > size.x or at.y < -20.0 or at.y > size.y:
 			continue
-		var spot: Array = _spot(c)
-		if not spot.is_empty():
-			draw_circle(to_screen(spot[1]), 6.5, UiKit.BG)
-			draw_circle(to_screen(spot[1]), 5.0, DEPOSITS[spot[0]])
+		for spot: Array in _spot(c):
+			var r: float = maxf(spot[2] / ZOOMS[zoom], 5.0)
+			draw_circle(to_screen(spot[1]), r + 1.5, UiKit.BG)
+			draw_circle(to_screen(spot[1]), r, DEPOSITS[spot[0]])
+			if spot[3] != "" and ZOOMS[zoom] <= 0.5:
+				_text(get_theme_default_font(), to_screen(spot[1]) + Vector2(r + 5.0, 5.0), spot[3], UiKit.TEXT)
 	var dot: float = maxf(1.0 / ZOOMS[zoom], 3.0)
 	for c: Vector2i in session.buildings:
 		var p: Vector2 = to_screen(Vector2(c))
@@ -232,12 +234,19 @@ func _draw() -> void:
 	draw_polyline([here + ahead * 13.0, here + ahead.rotated(2.5) * 10.0, here + ahead.rotated(-2.5) * 10.0, here + ahead * 13.0], UiKit.BG, 1.5, true)
 
 
-## Kind and middle of the deposit in a chunk as far as it is not used up, [] for none.
+## [kind, middle, radius, text] of the fields and older patches of a chunk that still hold something.
 func _spot(c: Vector2i) -> Array:
+	var out: Array = []
+	var fields: Array[Dictionary] = world.gen.fields_in(c)
+	for f: Dictionary in fields:
+		if Fields.used(f, session.depleted) < 1.0:
+			out.append([f["kind"], f["pos"], f["r"], "%s  %s" % [Fields.title(f), Fields.stock(f, session.depleted)]])
 	if not _spots.has(c):
-		_spots[c] = world.gen.chunk_resources(c).filter(func(r: Dictionary) -> bool: return DEPOSITS.has(r["kind"]))
-	var left: Array = (_spots[c] as Array).filter(func(r: Dictionary) -> bool: return int(session.depleted.get(r["id"], 1)) > 0)
-	return [left[0]["kind"], Vector2(left[0]["pos"].x, left[0]["pos"].z)] if not left.is_empty() else []
+		_spots[c] = world.gen.chunk_resources(c).filter(func(r: Dictionary) -> bool: return DEPOSITS.has(r["kind"]) and not fields.any(func(f: Dictionary) -> bool: return f["kind"] == r["kind"]))
+	for r: Dictionary in _spots[c]:
+		if int(session.depleted.get(r["id"], 1)) > 0 and not out.any(func(o: Array) -> bool: return o[0] == r["kind"]):
+			out.append([r["kind"], Vector2(r["pos"].x, r["pos"].z), 0.0, ""])
+	return out
 
 
 func _text(font: Font, at: Vector2, text: String, color: Color) -> void:

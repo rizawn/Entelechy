@@ -4,8 +4,9 @@ extends RefCounted
 ## overlay on the terrain recipe: the older resources keep their order and ids, deposits are
 ## numbered from FIRST on. Worlds from before v0.3.6 get none where the player already was. The
 ## patches of Era II are a second layer with numbers of its own, for worlds from before v0.4.0 likewise.
+## Since v1.0.1 they are the loose pieces on a field of ore, see Fields, and there are fewer and larger places.
 
-const VERSION: int = 2
+const VERSION: int = 3
 const FIRST: int = 1000
 const KINDS: PackedStringArray = ["coal", "iron_ore", "copper_ore", "clay", "sand", "latex_tree"]
 const FIRST_2: int = 2000
@@ -34,7 +35,8 @@ static func kind_of(gen: WorldGen, c: Vector2i) -> String:
 	if maxi(absi(c.x), absi(c.y)) < HOME:
 		return ""
 	var h: int = gen.chunk_seed(c) ^ 0x5DEECE66D
-	return KINDS[(h >> 20) % KINDS.size()] if (h >> 8) % 1000 < CHANCE * 1000.0 else ""
+	var kind: String = KINDS[(h >> 20) % KINDS.size()] if (h >> 8) % 1000 < CHANCE * 1000.0 else ""
+	return kind if kind == "latex_tree" or gen.no_fields.has(c) or (h >> 32) % 2 == 0 else ""
 
 
 ## The same for the second layer.
@@ -52,7 +54,7 @@ static func kind_2_of(gen: WorldGen, c: Vector2i) -> String:
 				if maxi(absi(x), absi(z)) == HOME_2:
 					n += 1
 	var h: int = gen.chunk_seed(c) ^ 0x3C6EF372FE94
-	return KINDS_2[(h >> 20) % KINDS_2.size()] if (h >> 8) % 1000 < CHANCE * 1000.0 else ""
+	return KINDS_2[(h >> 20) % KINDS_2.size()] if (h >> 8) % 1000 < CHANCE * 1000.0 and (gen.no_fields.has(c) or (h >> 32) % 2 == 0) else ""
 
 
 ## Entries like those of WorldGen.chunk_resources; `placed` are the spots already taken.
@@ -73,21 +75,24 @@ static func _patch(gen: WorldGen, c: Vector2i, placed: Array[Vector2], kind: Str
 	rng.seed = gen.chunk_seed(c) ^ salt
 	var origin: Vector2 = WorldGen.chunk_origin(c)
 	var best: Array[Vector2] = []
+	var field: Dictionary = Fields._make(gen, c, 0 if first == FIRST else 1, kind) if is_patch(kind) and not gen.no_fields.has(c) else {}
 	for _try in 8: # the spot where most of the patch finds room
 		var mid: Vector2 = origin + Vector2(rng.randf_range(6.5, 25.5), rng.randf_range(6.5, 25.5))
+		if not field.is_empty():
+			mid = field["pos"]
 		var spots: Array[Vector2] = []
 		for _n in PIECES * 4:
 			if spots.size() == PIECES:
 				break
-			var p: Vector2 = mid + Vector2.from_angle(rng.randf() * TAU) * sqrt(rng.randf()) * SPREAD
-			if gen._clear_of(placed, p.x, p.y) and gen._clear_of(spots, p.x, p.y) and _fits(gen, kind, p):
+			var p: Vector2 = mid + Vector2.from_angle(rng.randf() * TAU) * sqrt(rng.randf()) * (SPREAD if field.is_empty() else float(field["r"]) * 0.8)
+			if (Fields.inside(gen, field, p.x, p.y) > 0.15 if not field.is_empty() else gen._clear_of(placed, p.x, p.y)) and gen._clear_of(spots, p.x, p.y) and _fits(gen, kind, p):
 				spots.append(p)
 		if spots.size() > best.size():
 			best = spots
 	for i in best.size():
 		out.append({"id": GameSession.resource_id(c, first + i), "kind": kind, "index": first + i,
 			"pos": Vector3(best[i].x, gen.height(best[i].x, best[i].y), best[i].y),
-			"scale": rng.randf_range(0.9, 1.2), "yaw": rng.randf_range(0.0, TAU)})
+			"scale": rng.randf_range(0.9, 1.2) if field.is_empty() else rng.randf_range(0.45, 0.7), "yaw": rng.randf_range(0.0, TAU)})
 	return out
 
 
@@ -116,6 +121,8 @@ static func touched(s: GameSession) -> Array:
 				out[c + Vector2i(x, z)] = true
 	mark.call(Vector2i.ZERO, 1)
 	mark.call(WorldGen.chunk_of(s.focus), 2)
+	for c: Vector2i in s.found:
+		mark.call(c, 1)
 	for id: String in s.depleted:
 		mark.call(Vector2i(int(id.get_slice(":", 0)), int(id.get_slice(":", 1))), 1)
 	for cell: Vector2i in s.buildings:

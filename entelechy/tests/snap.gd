@@ -40,6 +40,13 @@ func _run() -> void:
 		print("SNAP plan %s x %s: %s" % [plan["w"], plan["d"], built.get("reason", "")])
 	if opt.has("bare"):
 		app.hud.visible = false
+	if opt.has("ore"): # the mining view
+		for x in range(-9, 10):
+			for z in range(-9, 10):
+				if not w.gen.fields_in(Vector2i(x, z)).is_empty():
+					s.found[Vector2i(x, z)] = true
+		while w.views.overlay != MachineViews.OVERLAYS.find("Ore fields"):
+			w.views.toggle_overlay()
 	if opt.has("dusk"):
 		w.sky.sun.rotation_degrees.x = -19.0
 		w.sky.sun.light_color = Color(1.0, 0.62, 0.32)

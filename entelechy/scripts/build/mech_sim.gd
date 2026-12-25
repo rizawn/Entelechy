@@ -41,6 +41,7 @@ var _flow: Dictionary = {} # waterwheel cell -> water speed driving it forward, 
 var _driven: Dictionary = {} # crank cell -> true while held
 var _drivers: Dictionary = {} # network id -> node indices of its sources
 var _plant_driven: Array[Vector2i] = [] # steam and electric sources
+var _rich: Dictionary = {} # drill -> quality of its ore
 var _loaded: Array[Vector2i] = [] # machines that can resist
 var _lamps: Dictionary = {} # cell -> what its lamp shows
 var _views: Array[Array] = [] # [cell, model, output index of the input half, of the output half, posed once?]
@@ -168,13 +169,15 @@ func _rebuild() -> void:
 	_drivers.clear()
 	_plant_driven.clear()
 	_loaded.clear()
+	_rich.clear()
 	_lamps.clear()
 	for cell: Vector2i in net.node_of:
 		var kind: String = BuildingDB.like(session.buildings[cell]["kind"])
 		if kind in ["load", "brake", "conveyor", "conveyor_corner", "inclined_conveyor", "small_dynamo", "beam_water_pump"] or BuildingDB.is_station(kind):
 			_loaded.append(cell)
-			if session.buildings[cell].has("vein"):
-				_note_patch(cell)
+	for cell: Vector2i in session.crushers:
+		if session.buildings[cell].has("vein"):
+			_note_patch(cell)
 	for i in net.cell_of_node.size():
 		_out[i * OUT] = net.nodes[i * 6 + 4]
 		_out[i * OUT + 1] = net.nodes[i * 6 + 5]
@@ -255,20 +258,42 @@ func _process_machines() -> void:
 		var e: Dictionary = session.crushers[cell]
 		if BuildingDB.INFO[session.buildings[cell]["kind"]].has("fire"):
 			continue # PlantSim heats those
-		var runs: int = Processing.step(session, e, speed_of(cell), 1, _dig.bind(cell) if session.buildings[cell].has("vein") else Callable())
+		var runs: int = Processing.step(session, e, speed_of(cell) * float(_rich.get(cell, 1.0)), 1, _dig.bind(cell) if session.buildings[cell].has("vein") else Callable())
 		if runs > 0:
 			finished(cell, runs)
 
 
 ## A drill takes what it brings up out of the open patch below it, and stops when that is used up.
 func _dig(cell: Vector2i) -> bool:
-	var ok: bool = build.chunks.draw(session.buildings[cell]["vein"])
+	var id: String = session.buildings[cell]["vein"]
+	var ok: bool = false
+	if Fields.is_id(id):
+		var e: Dictionary = session.crusher_entry(cell)
+		var out: Dictionary = Processing.recipe_of(e)["out"]
+		var item: String = out.keys()[0]
+		var got: int = build.chunks.dig(id, int(out[item]), depth_of(cell))
+		ok = got == int(out[item])
+		if not ok and got > 0: # the last pieces are less than a run
+			Processing._change(e["out"], item, got)
+			e["sum"] = int(e.get("sum", 0)) + got
+	else:
+		ok = build.chunks.draw(id)
 	_note_patch(cell)
 	return ok
 
 
+## How many layers of the ground a drill reaches.
+func depth_of(cell: Vector2i) -> int:
+	return BuildingDB.INFO[session.buildings[cell]["kind"]].get("depth", 1)
+
+
 func _note_patch(cell: Vector2i) -> void:
 	var id: String = session.buildings[cell]["vein"]
+	if Fields.is_id(id):
+		var f: Dictionary = build.chunks.field(id)
+		_rich[cell] = f.get("quality", 1.0)
+		session.crusher_entry(cell)["spent"] = f.is_empty() or Fields.within(f, session.depleted, depth_of(cell)) <= 0
+		return
 	session.crusher_entry(cell)["spent"] = build.chunks.left(id, RecipeDB.RECIPES[session.crusher_entry(cell)["recipe"]]["vein"]) <= 0
 
 

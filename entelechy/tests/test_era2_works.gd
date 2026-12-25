@@ -4,7 +4,11 @@ extends "res://tests/plant_case.gd"
 
 ## Stands this drill on the nearest patch it accepts.
 func _any_patch(kind: String) -> Vector2i:
-	_world(GameSession.create_new(42, GameSession.MODE_CREATIVE), false)
+	var old: GameSession = GameSession.create_new(42, GameSession.MODE_CREATIVE)
+	for x in range(-9, 10):
+		for z in range(-9, 10):
+			old.deposits["skip_3"].append([x, z])
+	_world(old, false)
 	var veins: Array = RecipeDB.at(kind).map(func(id: String) -> String: return RecipeDB.RECIPES[id]["vein"])
 	for z in range(-3, 4):
 		for x in range(-3, 4):
@@ -21,6 +25,7 @@ func _any_patch(kind: String) -> Vector2i:
 	return Vector2i.ZERO
 
 
+## The patches of worlds from before v1.0.1; the fields that came after them are in test_fields.
 func test_drills_take_from_the_patch_and_stop() -> void:
 	for kind: String in ["steam_drill", "industrial_drill", "quarry_machine"]:
 		var c: Vector2i = _any_patch(kind)

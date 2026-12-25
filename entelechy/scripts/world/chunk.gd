@@ -17,6 +17,7 @@ var stumps: Array[Vector3] = []
 
 ## Everything heavy about a chunk, as plain data. Touches no nodes, so it may run on a
 ## worker thread.
+const ORE_FORMAT: int = Mesh.ARRAY_CUSTOM_RGBA8_UNORM << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT
 static var tree_end: float = 1024.0 # FarTerrain.tree_end()
 
 
@@ -94,6 +95,7 @@ func regrade(gen: WorldGen, lo: Vector2i, hi: Vector2i) -> void:
 			verts[z * n + x] = Vector3(x, h, z)
 			norms[z * n + x] = Vector3(gen.height(at.x - 1, at.y) - gen.height(at.x + 1, at.y), 2.0, gen.height(at.x, at.y - 1) - gen.height(at.x, at.y + 1)).normalized()
 			cols[z * n + x] = gen.ground_weights(at.x, at.y, h)
+	_ore(fresh, Vector2(origin), WorldGen.STEP, n, gen)
 	fresh[Mesh.ARRAY_VERTEX] = verts
 	fresh[Mesh.ARRAY_NORMAL] = norms
 	fresh[Mesh.ARRAY_COLOR] = cols
@@ -143,7 +145,39 @@ static func _terrain_arrays(origin: Vector2, gen: WorldGen) -> Array:
 	arrays[Mesh.ARRAY_NORMAL] = norms
 	arrays[Mesh.ARRAY_COLOR] = cols
 	arrays[Mesh.ARRAY_INDEX] = grid_indices(n)
+	_ore(arrays, origin, WorldGen.STEP, n, gen)
 	return arrays
+
+
+## Colour and share of ore at every vertex, for terrain.gdshader; bare ground below it. Nothing where there is none.
+static func _ore(arrays: Array, origin: Vector2, step: float, n: int, gen: WorldGen) -> void:
+	var fields: Array[Dictionary] = Fields.near(gen, origin, origin + Vector2.ONE * step * (n - 1))
+	arrays[Mesh.ARRAY_CUSTOM0] = null
+	if fields.is_empty():
+		return
+	var cols: PackedColorArray = arrays[Mesh.ARRAY_COLOR]
+	var ore: PackedByteArray = PackedByteArray()
+	ore.resize(n * n * 4)
+	var any: bool = false
+	for iz in n:
+		for ix in n:
+			var c: Color = Fields.paint(gen, fields, origin.x + ix * step, origin.y + iz * step)
+			if c.a > 0.0:
+				any = true
+				var k: int = iz * n + ix
+				ore.encode_u32(k * 4, c.to_abgr32())
+				cols[k].b = maxf(cols[k].b, c.a)
+				cols[k].r *= 1.0 - c.a
+	if any:
+		arrays[Mesh.ARRAY_COLOR] = cols
+		arrays[Mesh.ARRAY_CUSTOM0] = ore
+
+
+## The ground again after a drill has taken a tenth more of a field.
+func repaint(gen: WorldGen) -> void:
+	terrain = terrain.duplicate()
+	_ore(terrain, WorldGen.chunk_origin(coord), WorldGen.STEP, WorldGen.VERTS, gen)
+	terrain_instance.mesh = _terrain_mesh(terrain)
 
 
 static func grid_indices(n: int) -> PackedInt32Array:
@@ -162,7 +196,7 @@ static func grid_indices(n: int) -> PackedInt32Array:
 
 func _terrain_mesh(arrays: Array) -> ArrayMesh:
 	var mesh: ArrayMesh = ArrayMesh.new()
-	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays)
+	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, arrays, [], {}, ORE_FORMAT)
 	mesh.surface_set_material(0, WorldAssets.ground_material())
 	mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, _skirt(arrays, WorldGen.VERTS, 4))
 	mesh.surface_set_material(1, WorldAssets.ground_material())

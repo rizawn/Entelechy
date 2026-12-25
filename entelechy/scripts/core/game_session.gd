@@ -28,7 +28,7 @@ var covers: Dictionary = {}
 ## "cx:cz:index" -> remaining gather hits (0 = exhausted). Absent = untouched.
 var depleted: Dictionary = {}
 ## Open patches (Deposits): {version, skip: [[chunk x, chunk z], ...], skip_2: the same for the second layer}.
-var deposits: Dictionary = {"version": Deposits.VERSION, "skip": [], "skip_2": []}
+var deposits: Dictionary = {"version": Deposits.VERSION, "skip": [], "skip_2": [], "skip_3": []}
 ## Every processing machine: Vector2i cell -> what it works on, see Processing.
 var crushers: Dictionary = {}
 var focus: Vector3 = Vector3.ZERO
@@ -81,6 +81,8 @@ func make_gen() -> WorldGen:
 		gen.no_deposits[Vector2i(c[0], c[1])] = true
 	for c: Array in deposits["skip_2"]:
 		gen.no_deposits_2[Vector2i(c[0], c[1])] = true
+	for c: Array in deposits["skip_3"]:
+		gen.no_fields[Vector2i(c[0], c[1])] = true
 	gen.edits = terrain
 	return gen
 
@@ -266,7 +268,7 @@ static func from_payload(data: Variant) -> Dictionary:
 	for key: Variant in dep:
 		if typeof(key) != TYPE_STRING or not _valid_resource_id(key):
 			return _bad("invalid resource id")
-		var hits: Variant = _int_in(dep[key], 0, 99)
+		var hits: Variant = _int_in(dep[key], 0, Fields.MOST if Fields.is_id(key) else 99)
 		if hits == null:
 			return _bad("invalid remaining hits")
 		s.depleted[key] = hits
@@ -450,13 +452,16 @@ static func _read_v5(d: Dictionary, s: GameSession) -> String:
 	if not d.has("deposits"): # a world from before v0.3.6
 		s.deposits["skip"] = Deposits.touched(s)
 		s.deposits["skip_2"] = s.deposits["skip"].duplicate(true)
+		s.deposits["skip_3"] = s.deposits["skip"].duplicate(true)
 	else:
 		var dep: Variant = d["deposits"]
 		if typeof(dep) != TYPE_DICTIONARY or _int_in(dep.get("version"), 1, Deposits.VERSION) == null or typeof(dep.get("skip")) != TYPE_ARRAY:
 			return "invalid deposits"
 		if not dep.has("skip_2"): # a world from before v0.4.0
 			dep["skip_2"] = Deposits.touched(s)
-		for list: String in ["skip", "skip_2"]:
+		if not dep.has("skip_3"): # a world from before v1.0.1 keeps the patches it knows
+			dep["skip_3"] = Deposits.touched(s)
+		for list: String in ["skip", "skip_2", "skip_3"]:
 			if typeof(dep[list]) != TYPE_ARRAY:
 				return "invalid deposits"
 			for c: Variant in dep[list]:

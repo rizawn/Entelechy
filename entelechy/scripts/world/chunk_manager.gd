@@ -14,6 +14,7 @@ signal reshaped(coord: Vector2i)
 var gen: WorldGen = WorldGen.new()
 ## Shared with GameSession.depleted: resource id -> remaining hits.
 var depleted: Dictionary = {}
+var _fields: Dictionary = {}
 var render_distance: int = 4
 var max_builds_per_update: int = 2
 var chunks: Dictionary = {}
@@ -31,6 +32,14 @@ var _jobs: Dictionary = {} # Vector2i -> {task: int, out: Dictionary}
 func setup(generator: WorldGen, depleted_ref: Dictionary, distance: int) -> void:
 	gen = generator
 	depleted = depleted_ref
+	_fields.clear()
+	var worked: Dictionary = {}
+	for id: String in depleted:
+		if Fields.is_id(id):
+			var f: Dictionary = Fields.find(gen, id)
+			if not f.is_empty():
+				worked[f["id"]] = Fields.used(f, depleted)
+	gen.worked = worked
 	set_render_distance(distance)
 
 
@@ -316,7 +325,7 @@ func blocks_cell(cell: Vector2i, on_patch: bool = false) -> bool:
 	for id: String in chunk.resources:
 		var r: Dictionary = chunk.resources[id]
 		var def: Dictionary = ItemDB.RESOURCES[r["kind"]]
-		if on_patch and Deposits.is_patch(r["kind"]):
+		if Deposits.is_patch(r["kind"]) and (on_patch or float(r["scale"]) < 0.8): # loose pieces on a field are in nobody's way
 			continue
 		var p: Vector3 = r["pos"]
 		var reach: float = float(def["block_radius"]) * float(r["scale"]) + 0.5
@@ -343,6 +352,35 @@ func gather(id: String) -> Dictionary:
 		resource_exhausted.emit(c)
 	return {"ok": true, "item": def["item"], "amount": int(def["per_hit"]),
 		"remaining": remaining, "kind": kind}
+
+
+## The field with this number, {} for none. Fields do not change, so each is worked out once.
+func field(id: String) -> Dictionary:
+	if not _fields.has(id):
+		_fields[id] = Fields.find(gen, id)
+	return _fields[id]
+
+
+## Takes ore out of a field and shows it on the ground every tenth of the way. The answer is how much there was.
+func dig(id: String, n: int, depth: int) -> int:
+	var f: Dictionary = field(id)
+	if f.is_empty():
+		return 0
+	var got: int = Fields.take(f, depleted, n, depth)
+	_show_worked(f)
+	return got
+
+
+func _show_worked(f: Dictionary) -> void:
+	var gone: float = Fields.used(f, depleted)
+	if float(gen.worked.get(f["id"], 0.0)) == gone:
+		return
+	var now: Dictionary = gen.worked.duplicate()
+	now[f["id"]] = gone
+	gen.worked = now
+	for c: Vector2i in chunks:
+		if (WorldGen.chunk_origin(c) + Vector2(16, 16)).distance_to(f["pos"]) < 45.0:
+			(chunks[c] as Chunk).repaint(gen)
 
 
 ## A drill takes one hit from a resource, loaded or not. False when nothing is left.

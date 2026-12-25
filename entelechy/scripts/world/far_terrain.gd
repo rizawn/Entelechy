@@ -168,6 +168,8 @@ static func compute(key: Vector3i, gen: WorldGen, trees: bool, out: Dictionary) 
 	arrays[Mesh.ARRAY_NORMAL] = n
 	arrays[Mesh.ARRAY_COLOR] = c
 	arrays[Mesh.ARRAY_INDEX] = Chunk.grid_indices(SIDE)
+	if key.z <= 1: # further away a field is smaller than a triangle
+		Chunk._ore(arrays, Vector2(ox, oz), step, SIDE, gen)
 	out["terrain"] = arrays
 	out["skirt"] = Chunk._skirt(arrays, SIDE, 4)
 	if not trees:
@@ -202,7 +204,7 @@ func _spawn(key: Vector3i, out: Dictionary) -> void:
 	mi.position = Vector3(t.x * s, 0, t.y * s)
 	var mesh: ArrayMesh = ArrayMesh.new()
 	for part: String in ["terrain", "skirt"]:
-		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, out[part])
+		mesh.add_surface_from_arrays(Mesh.PRIMITIVE_TRIANGLES, out[part], [], {}, Chunk.ORE_FORMAT)
 		mesh.surface_set_material(mesh.get_surface_count() - 1, l["mat"])
 	mi.mesh = mesh
 	mi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
