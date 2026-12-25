@@ -369,7 +369,8 @@ func _show(c: Vector2i, b: Dictionary, node: Node3D, delta: float) -> void:
 		for k in WarehouseUnit.SHELVES:
 			(parts["Bin%d" % k] as Node3D).visible = int(WarehouseUnit.bins(b)[k][1]) > 0
 	if parts.has("Tool"):
-		ArmView.arm(node, parts, world.sim.plant.boards.runs.get(c) as RobotUnit, delta)
+		if world.sim.plant.boards.runs.get(c) is RobotUnit: # not yet in the frame it was built in
+			ArmView.arm(node, parts, world.sim.plant.boards.runs[c], delta)
 	elif parts.has("Car"):
 		ArmView.axis(b, parts, delta)
 	elif parts.has("Disc"):

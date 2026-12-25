@@ -163,13 +163,21 @@ func _share() -> float:
 	return RobotUnit.kilos(s["held"]) * int(s["many"]) / float(RobotArm.KINDS[prog.arm]["kg"]) if s["held"] != "" else 0.0
 
 
-## Begins to go there. False when it cannot, with a fault.
-func _to(j: Array, except: String, slower: float = 1.0) -> bool:
+## What the tool would meet on its way from where it is to these joints, "" for nothing.
+func in_the_way(j: Array, except: String = "") -> String:
 	for i in range(1, 9):
 		var what: String = cell.blocked(RobotArm.place(prog.arm, RobotArm.between(s["j"], j, i / 9.0)), except)
 		if what != "":
-			fault("%s stands in the way" % what)
-			return false
+			return what
+	return ""
+
+
+## Begins to go there. False when it cannot, with a fault.
+func _to(j: Array, except: String, slower: float = 1.0) -> bool:
+	var what: String = in_the_way(j, except)
+	if what != "":
+		fault("%s stands in the way" % what)
+		return false
 	s["from"] = (s["j"] as Array).duplicate()
 	s["to"] = j
 	s["t"] = 0.0

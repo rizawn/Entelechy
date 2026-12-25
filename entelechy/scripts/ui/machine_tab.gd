@@ -6,6 +6,8 @@ var panel: InventoryPanel = null
 var _live: Label = null
 var _bar: ProgressBar = null
 var _boxes: Array[ItemSlot] = []
+var _view: PartView = null # the job of a machine tool
+var _at: int = -2 # step that is shown
 
 
 func _init(p: InventoryPanel) -> void:
@@ -19,6 +21,11 @@ func _process(_delta: float) -> void:
 	var e: Dictionary = panel.session.crushers[panel.machine]
 	_bar.value = Processing.progress(e)
 	_live.text = "%s\n%s" % [panel.sim.diagnose(panel.machine), panel.sim.stats.line(panel.machine)]
+	var run: ToolUnit = panel.sim.plant.boards.runs.get(panel.machine) as ToolUnit
+	if _view != null and run != null and int(run.core.s["at"]) != _at:
+		_at = run.core.s["at"]
+		if _at >= 0:
+			_view.show_job(run.core.prog, _at)
 	for slot: ItemSlot in _boxes:
 		var n: int = int(e[slot.address[0]].get(slot.address[1], 0))
 		if n != slot.count:
@@ -75,6 +82,14 @@ func refresh() -> String:
 	_live.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_live.custom_minimum_size = Vector2(panel.text_width(), 40)
 	add_child(_live)
+	_view = null
+	if r.has("job") or r.has("text"):
+		_view = PartView.new()
+		_view.custom_minimum_size.y = 300.0
+		add_child(_view)
+		var j: Dictionary = ShopUnit.job_of(e["recipe"])
+		_at = -2
+		_view.show_job(CncText.read(j["text"], j["machine"]), 0)
 	StorageTab.carried(self, panel)
 	return "%s. Shift-click your items to load it, click its output to take it." % BuildingDB.display_name(kind)
 

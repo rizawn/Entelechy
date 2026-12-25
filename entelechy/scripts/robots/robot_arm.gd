@@ -85,6 +85,32 @@ static func place(kind: String, j: Array) -> Vector3:
 	return Vector3(flat * cos(deg_to_rad(j[0])), flat * sin(deg_to_rad(j[0])), float(k["foot"]) + k["links"][0] * sin(s) + k["links"][1] * sin(e) + k["links"][2] * sin(t))
 
 
+## Its joints as places, from the foot to the tool, for drawing. The last one is where the tool is.
+static func bones(kind: String, j: Array) -> PackedVector3Array:
+	var k: Dictionary = KINDS[kind]
+	match kind:
+		"cartesian", "gantry":
+			var top: float = float(k["joints"][2][2]) + 0.3
+			return [Vector3(0, 0, top), Vector3(j[0], 0, top), Vector3(j[0], j[1], top), Vector3(j[0], j[1], j[2])]
+		"scara":
+			var top: float = float(k["joints"][2][2]) + 0.2
+			var a: float = deg_to_rad(j[0])
+			var elbow: Vector3 = Vector3(k["links"][0] * cos(a), k["links"][0] * sin(a), top)
+			var tool_: Vector3 = place(kind, j)
+			return [Vector3.ZERO, Vector3(0, 0, top), elbow, Vector3(tool_.x, tool_.y, top), tool_]
+	var s: float = deg_to_rad(j[1])
+	var e: float = s - deg_to_rad(j[2])
+	var out: PackedVector3Array = [Vector3.ZERO, Vector3(0, 0, k["foot"])]
+	var flat: float = k["links"][0] * cos(s)
+	var up: float = float(k["foot"]) + k["links"][0] * sin(s)
+	for _i in 2:
+		out.append(Vector3(flat * cos(deg_to_rad(j[0])), flat * sin(deg_to_rad(j[0])), up))
+		flat += k["links"][1] * cos(e)
+		up += k["links"][1] * sin(e)
+	out.append(place(kind, j))
+	return out
+
+
 static func home(kind: String) -> Array:
 	return (KINDS[kind]["home"] as Array).duplicate()
 

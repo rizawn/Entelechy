@@ -18,6 +18,9 @@ var _find: LineEdit = null
 var _name: LineEdit = null
 var _code: CodeEdit = CodeEdit.new()
 var _test: CodeEdit = CodeEdit.new()
+var _view: PartView = PartView.new()
+var _seen: bool = false # the drawing stands where the text is
+var _unit: String = "" # the machine tool whose job is shown
 var _said: Label = UiKit.label("", 13)
 var _found: Dictionary = {} # what examine() said last
 var _at_test: int = -1
@@ -54,6 +57,7 @@ func _init(s: GameSession) -> void:
 			d()["tests"][_at_test]["x"] = x
 			session.dirty = true)
 	middle.add_child(_code)
+	middle.add_child(_view)
 	middle.add_child(_test)
 	middle.add_child(BenchView._wrapped(_said))
 
@@ -98,6 +102,7 @@ func open(id: String) -> void:
 	_found = {}
 	_sure = ""
 	_at_test = -1
+	_view._step = 0
 	_show_text()
 	refresh()
 
@@ -301,7 +306,10 @@ func refresh() -> void:
 		chosen = ""
 	fill()
 	DeskPage.empty(side, [_name])
-	_code.visible = chosen != ""
+	_view.visible = chosen != "" and _seen and sort() in ["part", "job"]
+	_code.visible = chosen != "" and not _view.visible
+	if _view.visible:
+		_draw_part()
 	_test.visible = chosen != "" and _at_test >= 0 and _at_test < tests().size()
 	_said.text = ""
 	if chosen == "":
@@ -311,6 +319,39 @@ func refresh() -> void:
 	if note != "":
 		DeskPage.say(side, note, 14, UiKit.WARN)
 	note = ""
+
+
+## The jobs of a plan: name -> CncText. Blank lines keep the numbers of the lines.
+static func jobs(text_: String) -> Dictionary:
+	var out: Dictionary = {}
+	var rows: PackedStringArray = text_.split("\n")
+	var name: String = ""
+	var on: String = ""
+	var from: int = 0
+	for i in rows.size() + 1:
+		var w: PackedStringArray = rows[i].get_slice("//", 0).strip_edges().split(" ", false) if i < rows.size() else PackedStringArray(["unit"])
+		if not w.is_empty() and w[0] == "unit" or w.size() > 1 and w[0] in ["wire", "place"] and w[1] != "":
+			if name != "" and on in ["lathe", "mill", "printer"]:
+				out[name] = CncText.read("\n".repeat(from) + "\n".join(rows.slice(from, i)), on)
+			name = w[1] if w.size() > 2 else ""
+			on = w[2] if w.size() > 2 else ""
+			from = i + 1
+	return out
+
+
+func _draw_part() -> void:
+	if sort() == "part":
+		_view.show_parts(text())
+		return
+	var all: Dictionary = jobs(text())
+	if not all.has(_unit):
+		_unit = all.keys()[0] if not all.is_empty() else ""
+	if all.size() > 1:
+		DeskPage.row(side, all.keys().map(func(n: String) -> Array: return [n, func() -> void:
+			_unit = n
+			refresh(), n == _unit]))
+	if _unit != "":
+		_view.show_job(all[_unit])
 
 
 func _facts() -> void:
@@ -332,7 +373,9 @@ func _facts() -> void:
 			DeskPage.say(side, "Began as %s, %s" % [d()["of"], PlanBook.of(d()["of"])["name"]], 12, UiKit.DIM)
 		var last: Dictionary = Plans.last(d())
 		DeskPage.say(side, "Revision %d%s" % [last["n"], ", changed since" if Plans.changed(d()) else ""] if not last.is_empty() else "A draft: no revision yet", 12, UiKit.DIM)
-	DeskPage.row(side, [["Take a copy to work on" if official() else "Copy", copy], ["Try it", examine]] + ([] if official() else [["Close a revision", freeze], ["Delete", remove]]))
+	DeskPage.row(side, [["Take a copy to work on" if official() else "Copy", copy], ["Try it", examine]] + ([["The text" if _seen else "The drawing" if sort() == "part" else "The way of the tool", func() -> void:
+		_seen = not _seen
+		refresh()]] if sort() in ["part", "job"] else []) + ([] if official() else [["Close a revision", freeze], ["Delete", remove]]))
 	if only != "" and sort() == only:
 		DeskPage.row(side, [["Take it over into this machine", func() -> void:
 			if official() and not PlanBook.unlocked(session, chosen):

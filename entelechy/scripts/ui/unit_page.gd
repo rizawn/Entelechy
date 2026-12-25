@@ -9,12 +9,13 @@ var cell: Vector2i = Vector2i.ZERO
 
 var _code: CodeEdit = CodeEdit.new()
 var _rungs: RungPanel = RungPanel.new()
+var _teach: RobotTeach = RobotTeach.new()
 var _said: Label = UiKit.label("", 13)
 var _help: Label = UiKit.label("", 12, UiKit.DIM)
 var _live: Label = UiKit.label("", 14)
 var _values: Label = UiKit.label("", 13)
 var _head: HFlowContainer = HFlowContainer.new()
-var _look: String = "Text" # or "Ladder", "Blocks"
+var _look: String = "Text" # or "Ladder", "Blocks"; "Teach" for a robot
 var _line: int = -1
 
 
@@ -29,10 +30,11 @@ func _init(w: WorldView, s: GameSession) -> void:
 	_code.highlight_current_line = true
 	_code.syntax_highlighter = colours()
 	middle.add_child(_code)
-	_rungs.changed.connect(func(text: String) -> void:
-		_code.text = text
-		_said.text = "Not loaded yet: this is only written here.")
-	middle.add_child(_rungs)
+	for x: Array in [[_rungs, _rungs.changed], [_teach, _teach.taught]]:
+		(x[1] as Signal).connect(func(text: String) -> void:
+			_code.text = text
+			_said.text = "Not loaded yet: this is only written here.")
+		middle.add_child(x[0])
 	middle.add_child(BenchView._wrapped(_help))
 	middle.add_child(BenchView._wrapped(_said))
 	_code.caret_changed.connect(func() -> void: _help.text = LineHelp.say(sort(), _code.get_line(_code.get_caret_line())))
@@ -116,17 +118,20 @@ func refresh() -> void:
 				hold(true)
 			run().one_scan()
 			show_now()))
-		for look: String in ["Text", "Ladder", "Blocks"]:
-			var l: Button = InventoryPanel.small_button(look, func() -> void:
-				_look = look
-				refresh())
-			l.toggle_mode = true
-			l.button_pressed = _look == look
-			_head.add_child(l)
+	for look: String in ["Text", "Teach"] if is_robot() else ["Text", "Ladder", "Blocks"]:
+		var l: Button = InventoryPanel.small_button(look, func() -> void:
+			_look = look
+			refresh())
+		l.toggle_mode = true
+		l.button_pressed = _look == look
+		_head.add_child(l)
 	_head.add_child(InventoryPanel.small_button("Keep as a plan", keep))
-	_code.visible = _look == "Text" or is_robot()
+	_code.visible = _look == "Text"
 	_help.visible = _code.visible
-	_rungs.visible = not _code.visible
+	_teach.visible = _look == "Teach"
+	_rungs.visible = not _code.visible and not _teach.visible
+	if _teach.visible:
+		_teach.show_robot(run(), _code.text)
 	if _rungs.visible:
 		_rungs.show_text(_code.text, run().core if _code.text == b().get("text", "") else null, _look == "Blocks")
 	DeskPage.head(side, "Now")

@@ -76,7 +76,7 @@ static func line_of(r: Dictionary) -> String:
 		"up", "down":
 			return "%s %s if %s to %s%s" % [r["name"], r["k"], words(r["if"]), words(r["most"]), "" if (r["reset"] as Dictionary).is_empty() else " reset if " + words(r["reset"])]
 		"alarm":
-			return "alarm %s if %s%s" % [r["name"], words(r["if"]), "" if r.get("says", "") == "" else " \"%s\"" % r["says"]]
+			return "alarm %s if %s%s" % [r["name"], words(r["if"]), ("" if r.get("says", "") == "" else " \"%s\"" % r["says"]) + ("" if not r.has("at") else ScreenEdit.words(r["at"]))]
 	return ""
 
 

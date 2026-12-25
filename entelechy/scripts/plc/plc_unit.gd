@@ -50,6 +50,8 @@ func load_(text: String) -> void:
 
 ## A new program. "" or why not.
 func deploy(text: String) -> String:
+	if arrange(text):
+		return ""
 	if not b.get("paused", false) and good():
 		return "Stop it first: a program is not changed while machines run by it"
 	var p: PlcText = PlcText.read(text)
@@ -63,6 +65,17 @@ func deploy(text: String) -> String:
 	plant.session.dirty = true
 	plant.session.count_stat("plc_loaded", 1)
 	return ""
+
+
+## A text whose orders and names are the same, as when only its screen was arranged: the machines run on.
+func arrange(text: String) -> bool:
+	var p: PlcText = PlcText.read(text)
+	if not good() or not p.good() or p.code != core.prog.code or p.tags != core.prog.tags:
+		return false
+	b["text"] = text
+	core.prog = p
+	plant.session.dirty = true
+	return true
 
 
 func good() -> bool:

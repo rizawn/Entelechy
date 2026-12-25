@@ -22,6 +22,8 @@ extends RefCounted
 ##   sum(STOCK) most(STOCK) least(STOCK)     item IRON iron_plate    the number a kind of thing goes by on a cable
 ##   page "Water"   bar LEVEL 0..1000 "Tank"   trend A, B "words" (of one unit)   plot PAST "words"   show X "words" in "%"
 ## A program that begins with PROGRAM is structured text, see StText.
+## "at 3 2 4 1" behind the words of anything a screen shows: it stands there on the glass, column and row, so wide and
+## so high, of 12 columns and 10 rows (see ScreenEdit). Without it one stands below the other.
 ## Numbers: 50% is 500, 5s is 50 (tenths). valid(X) tells whether a reading or node can be trusted.
 ## Known without saying: FIRST, MATH, SECOND, SCAN, ACK.
 
@@ -180,6 +182,7 @@ func _text() -> String:
 func _declares() -> bool:
 	var word: String = _w[0]
 	_at = 1
+	var had: int = screen.size()
 	match word:
 		"in", "out":
 			var name: String = _name()
@@ -257,7 +260,7 @@ func _declares() -> bool:
 			var name: String = _name()
 			if name != "":
 				_tag(name, word, "b", {"init": 0})
-				screen.append([word, name, _text()])
+				screen.append([word, name, _text(), {"line": _line}])
 		"set":
 			var name: String = _name()
 			var range_: PackedStringArray = String(_w[_at]).split("..") if _more() else PackedStringArray()
@@ -267,7 +270,7 @@ func _declares() -> bool:
 				return true
 			var start: int = _number() if _is("=") else range_[0].to_int()
 			_tag(name, "set", "n", {"lo": range_[0].to_int(), "hi": range_[1].to_int(), "init": clampi(start, range_[0].to_int(), range_[1].to_int())})
-			screen.append(["set", name, _text()])
+			screen.append(["set", name, _text(), {"line": _line}])
 		"show", "lamp":
 			screen.append([word, _w[_at] if _more() else "", ""])
 			_at += 1
@@ -277,9 +280,19 @@ func _declares() -> bool:
 				screen[-1][3]["unit"] = _text()
 		_:
 			return false
+	if screen.size() > had and screen[-1][0] != "page" and _is("at"):
+		screen[-1][3]["at"] = _spot()
 	if _more():
 		_bad("nothing is expected after \"%s\"" % _w[_at - 1])
 	return true
+
+
+## Column, row, width and height on the glass.
+func _spot() -> Rect2i:
+	var r: Rect2i = Rect2i(_number(), _number(), _number(), _number())
+	if not Rect2i(1, 1, ScreenEdit.WIDE, ScreenEdit.HIGH).encloses(r) or r.size.x < 1 or r.size.y < 1:
+		_bad("the glass has %d columns and %d rows: at COLUMN ROW WIDTH HEIGHT" % [ScreenEdit.WIDE, ScreenEdit.HIGH])
+	return r
 
 
 ## list NAME 8 = 1 2 3: the rest begins with nothing.
@@ -356,10 +369,11 @@ func _foresee() -> void:
 		_tag(next, "alarm", "b")
 		_tag(next + ".new", "part", "b")
 		size += 1
-		var says: String = String(_w[-1]).trim_prefix("\"").trim_suffix("\"") if String(_w[-1]).begins_with("\"") else next
+		var quoted: Array = _w.filter(func(w: String) -> bool: return w.begins_with("\""))
+		var says: String = String(quoted[-1]).trim_prefix("\"").trim_suffix("\"") if not quoted.is_empty() else next
 		if says.length() > ALARM_LONG:
 			_bad("the text of an alarm has at most %d letters, this has %d" % [ALARM_LONG, says.length()])
-		screen.append(["alarm", next, says.left(ALARM_LONG)])
+		screen.append(["alarm", next, says.left(ALARM_LONG), {"line": _line}])
 	elif name == "sequence" and next != "":
 		_tag(next, "sequence", "n")
 		_tag(next + ".time", "part", "n")
@@ -377,6 +391,11 @@ func _rung() -> void:
 			var e: Dictionary = _when("if")
 			rungs.append({"line": _line, "k": "alarm", "name": _w[1] if _w.size() > 1 else "", "if": e, "says": String(_w[_at]).trim_prefix("\"").trim_suffix("\"") if _more() else ""})
 			_text()
+			if _is("at"):
+				rungs[-1]["at"] = _spot()
+				for x: Array in screen:
+					if x[0] == "alarm" and x[1] == rungs[-1]["name"]:
+						x[3]["at"] = rungs[-1]["at"]
 			return
 		"sequence":
 			_at = 2
