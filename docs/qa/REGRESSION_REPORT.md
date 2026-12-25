@@ -19,7 +19,7 @@ Last run of every suite before the release build. Written by `entelechy/tests/au
 | test_era3_control.gd | 10 | 0 |
 | test_era3_dc.gd | 9 | 0 |
 | test_era3_use.gd | 10 | 0 |
-| test_era3_works.gd | 10 | 0 |
+| test_era3_works.gd | 11 | 0 |
 | test_era4_audit.gd | 4 | 0 |
 | test_era4_circuits.gd | 13 | 0 |
 | test_era4_lab.gd | 1 | 0 |
@@ -42,4 +42,4 @@ Last run of every suite before the release build. Written by `entelechy/tests/au
 | test_streaming.gd | 8 | 0 |
 | test_view.gd | 10 | 0 |
 | test_world.gd | 9 | 0 |
-| **Sum** | **392** | **0** |
+| **Sum** | **393** | **0** |

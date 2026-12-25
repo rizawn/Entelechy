@@ -1,7 +1,5 @@
 # v0.6.0 The Electronic and Digital Age | release report
 
-> **Draft, 2026-12-25.** No exe of 0.6.0 exists yet. What is said below about the exported game, steps 69 to 74 of the survival play and the last full run is what the release still has to show, not what was seen.
-
 **ERA IV — RELEASE CANDIDATE**, 2026-12-25. Every step of the survival scenario was carried out by script, and the exported game passed. Not RELEASE VERIFIED, see the end.
 
 Words used below: *tested* means by script. *Seen* means a picture was looked at. *Played* means used in the survival play, by script. Nothing here was played by a person.
@@ -25,15 +23,35 @@ Words used below: *tested* means by script. *Seen* means a picture was looked at
 | 15 | Water after the electronics | No change in how water flows, all older tests pass; a pump started and stopped by a program. `V060_WATER_REGRESSION_REPORT.md` |
 | 16 | Energy | Boards drink from the power network and the energy between them is booked. A board at rest pays as well (D-032) |
 | 17 | Saves | Format 7. Worlds with every machine of 0.4.0 and 0.5.0 converted, originals kept. `V060_SAVE_MIGRATION_REPORT.md` |
-| 18 | Tests | `run_tests.gd` 392 of 392, model check 771 of 771, smoke run 76, play check 41, founder check 59, laboratory 48, native 12 of 12 in Debug and Release. `V060_TEST_REPORT.md` |
+| 18 | Tests | `run_tests.gd` 393 of 393, model check 771 of 771, smoke run 76, play check 41, founder check 59, laboratory 48, native 12 of 12 in Debug and Release. `V060_TEST_REPORT.md` |
 | 19 | Survival play | 74 of 74 steps, going on from the world 0.5.0 was finished with, seed 42. `V060_SURVIVAL_ACCEPTANCE.md` |
-| 20 | Exported exe | EXE_ROW |
+| 20 | Exported exe | Exported again after D-037 and played in two worlds: opened, played for 90 s, saved, closed, started again, played on. 28 of 28 checks passed, no error in the log, Vulkan. The first exe failed three checks: one was D-037, two asked a world without material for production. `data/v060_exe.txt` |
 | 21 | Performance | On an Intel Iris Xe, Laptop: 55 frames a second with 21 machines, 29 with 630. High is not playable there. `V060_PERFORMANCE_REPORT.md` |
 | 22 | Defects | 36 found up to now, 35 closed, 1 open and accepted (D-010). In this version D-022 to D-035 and D-037; D-036 belongs to 0.7.0 |
 | 23 | Player's book | Source in `docs/gitbook`, 768 pages, 15 219 links, none broken. **Not published** |
 | 24 | Pictures | 12 in `docs/releases/v0.6.0`, each looked at. `V060_VISUAL_VALIDATION.md` |
 | 25 | Put off | Files, colour and sound of the computer, radio, rails in a plan. `V060_KNOWN_ISSUES.md` |
 | 26 | Files | `builds/windows/v0.6.0/`, `V060_RELEASE_MANIFEST.md` |
+
+## Gates of the Genesis roadmap
+
+The roadmap that arrived on 2026-12-25 (`docs/plans/genesis/qa/RELEASE_GATES.md`) asks for thirteen gates.
+
+| Gate | State | Shown by |
+|---|---|---|
+| G0 Preservation | passed | Everything in git, no history rewritten; copy of the old saves; `docs/migration` |
+| G1 Architecture | passed | `docs/engineering`, `docs/plans/era4` |
+| G2 Native | passed | 12 of 12 in Debug and Release, `V060_NATIVE_TEST_REPORT.md` |
+| G3 Content | passed | 768 of 768 ids, `docs/qa/ITEM_FUNCTIONAL_AUDIT.csv` |
+| G4 Blueprints | does not apply | Official blueprints begin with 0.7.0. The 26 circuits of the library are tested in `test_era4_circuits` |
+| G5 Nothing out of nothing | passed | Books of energy, water and goods in the suites; no way round the recipes gains anything |
+| G6 Water | passed | `V060_WATER_REGRESSION_REPORT.md` |
+| G7 Survival | passed, by script | `V060_SURVIVAL_ACCEPTANCE.md` |
+| G8 Saves | passed | `V060_SAVE_MIGRATION_REPORT.md`; the exe closed and started again |
+| G9 Performance | passed | `V060_PERFORMANCE_REPORT.md` |
+| G10 Presentation | passed on one PC | Vulkan on Iris Xe; no other graphics card was tried |
+| G11 Independent review | **open** | No finding of the reviewer has come in (`docs/review`). None is claimed |
+| G12 Release | passed: exact exe with hashes, started clean, played, saved and opened again; book and manifest are there |
 
 ## Coverage and success are two things
 
@@ -49,6 +67,7 @@ A test that passes says that the thing does what the test asks. It does not say 
 ## Why not RELEASE VERIFIED
 
 - No person has played it.
+- The independent review has not taken place (gate 11).
 - It ran on one PC only, with integrated graphics. It was never started on an NVIDIA or AMD card.
 - Not every placeable piece was used in the survival play; some only in tests.
 - The electronics were not compared with a professional circuit simulator.

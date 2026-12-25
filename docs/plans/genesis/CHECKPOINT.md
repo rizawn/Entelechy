@@ -7,8 +7,8 @@ The request is in `DIRECTIVE.md`, the pack it came with lies beside it unchanged
 | Version | The pack says | Found |
 |---|---|---|
 | 0.5.0 | code exists, not verified | closed: 323 tests, survival play, exe loaded, saved and opened again (`docs/reports/V050_RELEASE_REPORT.md`) |
-| 0.6.0 | plan | built; last full run, audit, export and test of the exe are open. **Earliest unfinished release** |
-| 0.7.0 | plan | built, commit `d0e6475` on `dev/v0.7.0-materials-circuits`: 30 of 30 core blueprints, 71 new definitions. Survival play, full run and export are open |
+| 0.6.0 | plan | closed 2026-12-25 13:30, release candidate: 393 of 393 tests, 768 of 768 ids, exe played in two worlds; no review, no person has played it (`docs/reports/V060_RELEASE_REPORT.md`) |
+| 0.7.0 | plan | built, commit `d0e6475` on `dev/v0.7.0-materials-circuits`: 30 of 30 core blueprints, 71 new definitions. Survival play, full run and export are open. **Earliest unfinished release** |
 | 0.7.5 and later | not begun | not begun |
 
 `docs/review/sentinel` does not exist. No independent review has come in for any version: pending, not done.

@@ -49,7 +49,7 @@ Logs: `C:\IzoLabs\EntelechyCache\qa\era4` and `era4b` on the build PC. They are 
 | 66 Expanded with a plan | done | phase 8: 6 machines drawn as a plan and built a second time; the copy knew its recipe |
 | 67 Power cut | done | phase 8: the computer goes dark and loses its data memory; with current again it starts from its program memory and computes `055` again; 4 programs kept; the station hears its controllers again |
 | 68 Save | done | phase 8, 9: 369 machines, not one different after loading; stage, 3 designs, 4 programs the same |
-| 69 to 74 The exported game: leave, start again, load, production, programs, water | EXE_RESULT |
+| 69 to 74 The exported game: leave, start again, load, production, programs, water | passed: the end of this play and its state after phase 9 of Era III, each opened, played, saved, closed and opened again by the exe. The mines of the last world are worked out, so production was shown in the other one. `data/v060_exe.txt` |
 
 ## What failed on the way
 

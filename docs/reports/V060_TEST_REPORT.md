@@ -5,7 +5,7 @@ All automatic, on one PC: Core i7-1165G7, Iris Xe, Windows 11, Vulkan, Godot 4.7
 | What | Passed | Failed |
 |---|---|---|
 | Native programs, Debug and Release (`V060_NATIVE_TEST_REPORT.md`) | 12 of 12 each | 0 |
-| `run_tests.gd`, 51 runs of suites | 392 | 0 |
+| `run_tests.gd`, 51 runs of suites | 393 | 0 |
 | `visual_check.gd`: every model, icon, moving part | 771 | 0 |
 | `smoke_run.gd`: the first minutes of survival, seven window sizes | 76 | 0 |
 | `play_check.gd`: injected keys and mouse in a real window | 41 | 0 |
@@ -14,7 +14,7 @@ All automatic, on one PC: Core i7-1165G7, Iris Xe, Windows 11, Vulkan, Godot 4.7
 | `era4_check.gd`, `era4_control.gd`, phases 1 to 9 in survival | every check of the last run of each phase | 0 |
 | Every registered id (`docs/qa/FULL_ITEM_FUNCTIONAL_AUDIT.md`) | 768 | 0 |
 | Saves: worlds with every machine of 0.4.0, 0.5.0 and 0.6.0, one played world of 0.5.0 (`V060_SAVE_MIGRATION_REPORT.md`) | 4 | 0 |
-| The exported game (`V060_RELEASE_REPORT.md`, row on the exe) | EXE | 0 |
+| The exported game (`V060_RELEASE_REPORT.md`, row on the exe) | 28 of 28, in two worlds | 0 |
 
 "Last run" matters: phases of the survival play failed before they passed. What failed, and whether the game or the script was at fault, is in `V060_SURVIVAL_ACCEPTANCE.md`.
 

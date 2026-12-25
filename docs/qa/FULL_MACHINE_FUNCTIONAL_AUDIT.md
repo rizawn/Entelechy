@@ -166,7 +166,7 @@ Written by `entelechy/tests/audit_report.gd` from the results of the last run of
 | `cable_marker` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_1; test_a_street_lamp_at_the_end_of_towers_and_a_buried_cable |
 | `busbar` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_currents_do_not_mix; test_a_second_alternator_joins_only_in_step; test_no_machine_feeds_itself; test_the_automatic_pump_fills_a_tank_by_itself; test_transfer_switch_and_load_shedder |
 | `grounding_rod` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_4; test_a_long_line_at_3300_volts_loses_far_less; test_a_street_lamp_at_the_end_of_towers_and_a_buried_cable; survival play |
-| `control_transformer` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_0; test_control_and_lighting_voltage; test_the_automatic_pump_fills_a_tank_by_itself; test_button_selector_contactor_and_bell_on_24_volts; test_a_river_feeds_a_computer_that_fills_a_tank; test_a_signal_without_current_stops_the_train |
+| `control_transformer` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_0; test_control_and_lighting_voltage; test_the_automatic_pump_fills_a_tank_by_itself; test_button_selector_contactor_and_bell_on_24_volts; test_what_holds_itself_still_holds_after_loading; test_a_river_feeds_a_computer_that_fills_a_tank |
 | `lighting_transformer` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_1; test_currents_do_not_mix; test_control_and_lighting_voltage; test_overload_relay_and_emergency_stop_open_a_contactor; test_transfer_switch_and_load_shedder; test_electrified_machines_furnace_and_arm_work_on_current |
 | `step_up_transformer` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_2; test_a_long_line_at_3300_volts_loses_far_less; test_a_street_lamp_at_the_end_of_towers_and_a_buried_cable; survival play |
 | `step_down_transformer` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_2; test_a_long_line_at_3300_volts_loses_far_less; survival play |
@@ -182,9 +182,9 @@ Written by `entelechy/tests/audit_report.gd` from the results of the last run of
 | `transfer_switch` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_4; test_transfer_switch_and_load_shedder; survival play |
 | `load_shedder` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_0; test_transfer_switch_and_load_shedder; test_load_shedder_lets_a_motor_start; survival play |
 | `contactor` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_1; test_the_automatic_pump_fills_a_tank_by_itself; test_overload_relay_and_emergency_stop_open_a_contactor; test_a_plan_carries_boards_and_posts; survival play |
-| `control_contactor` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_button_selector_contactor_and_bell_on_24_volts |
+| `control_contactor` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_button_selector_contactor_and_bell_on_24_volts; test_what_holds_itself_still_holds_after_loading |
 | `control_cabinet` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_4; test_a_relay_holds_itself_until_the_stop_button; test_the_automatic_pump_fills_a_tank_by_itself; test_everything_on_a_board_survives_a_save; test_a_plan_carries_boards_and_posts; test_a_board_from_a_broken_file_is_refused |
-| `push_button_station` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_0; test_button_selector_contactor_and_bell_on_24_volts |
+| `push_button_station` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_0; test_button_selector_contactor_and_bell_on_24_volts; test_what_holds_itself_still_holds_after_loading |
 | `selector_station` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_1; test_button_selector_contactor_and_bell_on_24_volts |
 | `float_switch` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_the_automatic_pump_fills_a_tank_by_itself; test_each_switch_works_at_its_point_and_lets_go_below_it; survival play |
 | `pressure_switch` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_4; test_solenoid_valve_and_sensors; test_each_switch_works_at_its_point_and_lets_go_below_it |
@@ -194,7 +194,7 @@ Written by `entelechy/tests/audit_report.gd` from the results of the last run of
 | `solenoid_valve` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd_1; test_audit.gd_4; test_solenoid_valve_and_sensors |
 | `steam_solenoid_valve` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd_0; test_audit.gd_0; test_a_magnetic_steam_valve_keeps_the_pressure |
 | `signal_lamp` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_1; test_control_and_lighting_voltage |
-| `alarm_bell` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_button_selector_contactor_and_bell_on_24_volts |
+| `alarm_bell` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_button_selector_contactor_and_bell_on_24_volts; test_what_holds_itself_still_holds_after_loading |
 | `voltmeter` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_4; test_series_batteries_make_96_volts; survival play |
 | `ammeter` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_0; survival play |
 | `wattmeter` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_1; test_a_street_lamp_at_the_end_of_towers_and_a_buried_cable |
