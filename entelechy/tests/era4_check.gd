@@ -267,16 +267,12 @@ sum = 0x800
 func _phase_6() -> void:
 	await prove("alu", ElExamples.lay("alu"))
 	await prove("memory", ElExamples.lay("memory"))
-	await make("processor_chip", 1)
-	await make("ram_chip", 1)
-	await make("rom_chip", 1)
+	var chips: Dictionary = {"processor_chip": 1, "ram_chip": 1, "rom_chip": 1}
+	await have_ready(chips) # each one stays in the bag while the next is made
 	check("chips.for_a_computer", have("processor_chip") > 0 and have("ram_chip") > 0 and have("rom_chip") > 0, "processor, memory, program memory")
-	for id: String in ["processor_chip", "ram_chip", "rom_chip"]:
-		kept[id] = int(kept.get(id, 0)) + 1
 	await own("computer")
 	var pc: Vector2i = e4(PLACES["computer"])
-	for id: String in ["processor_chip", "ram_chip", "rom_chip"]:
-		kept[id] = int(kept[id]) - 1
+	let_go(chips)
 	var v: LabView = await sit(pc)
 	for id: String in ["processor_chip", "ram_chip", "rom_chip"]:
 		v.program._socket(ElWork.fit(s, s.buildings[pc], id))

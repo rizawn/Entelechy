@@ -52,6 +52,7 @@ var site_cells: Dictionary = {}
 ## What moves on the rails, see Trains.
 var trains: Array = []
 ## Lifetime counters that quests read, name -> int.
+const COUNTERS: int = 20000 # kinds of them a save may hold; every item counts under several names
 var stats: Dictionary = {}
 ## Where water and energy went, name -> litres or joules (PlantSim).
 var ledger: Dictionary = {}
@@ -366,7 +367,7 @@ static func _read_v3(d: Dictionary, s: GameSession) -> String:
 			return "invalid machine speed"
 		s.spin[k] = Vector2(float(v[0]), float(v[1]))
 	var st: Variant = d.get("stats", {})
-	if typeof(st) != TYPE_DICTIONARY or (st as Dictionary).size() > 1000:
+	if typeof(st) != TYPE_DICTIONARY or (st as Dictionary).size() > COUNTERS:
 		return "stats is not an object"
 	for k: Variant in st:
 		if typeof(k) != TYPE_STRING or _int_in(st[k], 0, 9_000_000_000_000) == null:
