@@ -106,8 +106,16 @@ func state() -> String:
 			return "NO TOOL: this job wants %s. Click it with one in the hand" % ", ".join(lacks().map(func(t: String) -> String: return ItemDB.item_name(t).to_lower()))
 		var why: String = Processing.problem(e())
 		if why != "":
-			return why
+			return why + (_blank() if why.begins_with("WAITING FOR INPUT") else "")
 	return c.state() + (". Click it to clear the alarm" if int(c.s["alarm"]) > 0 else "")
+
+
+## What the job is cut from, said when there is too little of it.
+func _blank() -> String:
+	var k: Dictionary = core.prog.stock
+	if float(k.get("l", 0.0)) <= 0.0:
+		return ""
+	return ". The job is cut from a %s of %.0f x %s%.0f mm" % [["block", "bar"][int(k["round"])], k["w"], "" if k["round"] else "%.0f x " % k["h"], k["l"]]
 
 
 func stopped() -> bool:

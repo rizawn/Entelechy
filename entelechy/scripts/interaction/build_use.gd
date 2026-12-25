@@ -5,6 +5,7 @@ extends RefCounted
 const UNDO_MAX: int = 50
 
 var i: Interaction = null
+var copied: Dictionary = {} # settings of the machine that was taken last, see MachineSettings
 var built: Array = [] # what undo takes back: [machine cell or part key, kind]
 
 
@@ -24,8 +25,23 @@ func copy_hovered() -> void:
 		it = i.session.structures[i.hover["part"]]
 	elif i.session.buildings.has(i.hover.get("cell")):
 		it = i.session.buildings[i.hover["cell"]]
+		copied = MachineSettings.of(i.session, i.hover["cell"])
+		if MachineSettings.fits(it["kind"], copied):
+			i._toast("Its settings are taken as well: [H] sets another one like it", 0)
 	if not it.is_empty() and i.select_build(it["kind"]):
 		i.build_rot = int(it["rot"])
+
+
+## Sets the machine the player looks at like the one taken last.
+func paste_hovered() -> void:
+	var cell: Variant = i.hover.get("machine", i.hover.get("cell"))
+	if copied.is_empty():
+		i._toast("Look at a machine and take it into the hand first (G)", 0)
+	elif i.session.buildings.has(cell):
+		var r: Dictionary = MachineSettings.give(i.build, i.sim.plant, cell, copied)
+		i._toast(r["reason"], 1 if r["ok"] else 2)
+		if r["ok"]:
+			i.acted.emit("switch", i.build.model_position(cell))
 
 
 func remember(some: Array) -> void:
@@ -61,7 +77,12 @@ func place() -> void:
 		return
 	i._last_cell = i._target_cell
 	remember([[BuildParts.key_of(kind, i._target_cell, i.build_rot, i.build.level) if BuildingDB.is_structure(kind) else i._target_cell, kind]])
-	i._toast("Placed %s" % BuildingDB.display_name(kind), 1)
+	var like: String = ""
+	if not BuildingDB.is_structure(kind) and copied.get("kind", "") == kind and MachineSettings.fits(kind, copied):
+		i.sim.refresh()
+		var given: Dictionary = MachineSettings.give(i.build, i.sim.plant, i._target_cell, copied)
+		like = ". " + given["reason"]
+	i._toast("Placed %s%s" % [BuildingDB.display_name(kind), like], 1)
 	i.acted.emit("place", i.build.model_position(i._target_cell) if not BuildingDB.is_structure(kind) else Vector3(i._target_cell.x + 0.5, i.build.base_y(i._target_cell) + i.build.level * BuildParts.STOREY, i._target_cell.y + 0.5))
 	i.state_changed.emit()
 

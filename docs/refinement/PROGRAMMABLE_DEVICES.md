@@ -538,6 +538,16 @@ Fills a tank up to one mark and does not begin again before it has sunk to the o
 - When something is missing: A broken sensor or a cut wire: the pump stands and the alarm comes. Without current it stands as well.
 - Tried for: Between the marks all stays; The sensor breaks; Not switched on
 
+### ST-P4 — Keep a tank full, in structured text
+
+The same as "Keep a tank full", written with IF and names under VAR. It counts how often the pump has started as well. *With a condition.*
+
+- Needs: A controller with its supply, an analog input and a relay module; A level sensor at 1.1
+- Gives: 2.1 PUMP to the contactor of a pump
+- Settings: Begin below, % 5 to 80, usually 30; Stop at, % 20 to 95, usually 90
+- When something is missing: A broken sensor or a cut wire: the pump stands and the alarm comes. Without current it stands as well.
+- Tried for: Between the marks all stays; The sensor breaks; Not switched on
+
 ### ST-S2 — Left and right in turn
 
 Sends one piece to the left, the next to the right. *With a condition.*

@@ -542,4 +542,13 @@ func _curve(s: int) -> PackedFloat64Array:
 ## One line saying what a machine is doing and, when it is not working, exactly why.
 func diagnose(cell: Vector2i) -> String:
 	refresh()
-	return ShaftText.diagnose(self, cell) if net.node_of.has(cell) else PlantText.diagnose(self, cell)
+	var text: String = ShaftText.diagnose(self, cell) if net.node_of.has(cell) else PlantText.diagnose(self, cell)
+	if text.begins_with("OUTPUT BLOCKED") and session.crushers.has(cell): # and where it is stuck
+		var to: Vector2i = BuildingDB.ahead_of(cell, session.buildings[cell])
+		to = session.covers.get(to, to)
+		if session.buildings.has(to) and to != cell:
+			var name_: String = BuildingDB.display_name(session.buildings[to]["kind"]).to_lower()
+			text += " In front of it is the %s%s." % [name_, ": " + logistics.diagnose(to) if BuildingDB.MOVERS.has(session.buildings[to]["kind"]) or BuildingDB.is_crate(session.buildings[to]["kind"]) else ""]
+		else:
+			text += " Nothing stands in front of it to take it."
+	return text

@@ -166,3 +166,11 @@ static func hoses_at(buildings: Dictionary, cell: Vector2i) -> Array:
 			if FluidNet.HOSES.has(l["item"]) and (c == cell or l["to"] == cell):
 				out.append([l["item"], l["to"] if c == cell else c])
 	return out
+
+
+## Whether a cable or wire hangs on this post, from this side or from the other.
+static func wired(buildings: Dictionary, c: Vector2i, post: int) -> bool:
+	for l: Dictionary in buildings[c].get("links", []):
+		if int(l.get("a", 0)) == post:
+			return true
+	return buildings.keys().any(func(o: Vector2i) -> bool: return (buildings[o].get("links", []) as Array).any(func(l: Dictionary) -> bool: return l["to"] == c and int(l.get("b", 0)) == post))

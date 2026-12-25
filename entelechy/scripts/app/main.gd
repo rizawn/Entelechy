@@ -159,6 +159,7 @@ func _begin_world(s: GameSession) -> void:
 	ui.move_child(hud, menu.get_index() + 1)
 	world.start(session, hud.pointer_over_ui)
 	hud.bind(session, world.interaction, world.rig, _debug_text)
+	hud.views = world.views
 	map = WorldMap.new(world, session)
 	map.toggled.connect(func(open: bool) -> void: world.set_panel_open(open))
 	ui.add_child(map)
@@ -340,7 +341,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		elif event.is_action_pressed("journal"):
 			hud.open_tab("Journal")
 		elif event.is_action_pressed("net_overlay"):
-			hud.show_toast(world.views.toggle_overlay(), 0)
+			hud.show_toast(world.views.toggle_overlay(-1 if event is InputEventKey and event.shift_pressed else 1), 0)
 		elif event.is_action_pressed("debug_overlay"):
 			hud.toggle_debug()
 		elif event.is_action_pressed("quick_save"):

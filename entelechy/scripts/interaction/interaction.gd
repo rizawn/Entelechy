@@ -214,6 +214,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		hand.undo_build()
 	elif event.is_action_pressed("copy") and (rig.first_person or event is InputEventKey):
 		hand.copy_hovered()
+	elif event.is_action_pressed("paste"):
+		hand.paste_hovered()
 	elif event.is_action_pressed("configure"):
 		var cell: Variant = hover.get("cell")
 		if session.buildings.has(cell):

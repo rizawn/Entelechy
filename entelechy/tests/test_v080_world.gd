@@ -36,6 +36,17 @@ func test_a_row_becomes_one_controller() -> void:
 	s.buildings[cpu]["paused"] = true
 	_live([sup], 0.5)
 	eq(int(s.buildings[rel].get("rel", 0)), 0, "stopped, everything is off")
+	check(u.deploy("in S 1.2\nout A 2.1\nA = S") == "", "one with an input")
+	s.buildings[cpu].erase("paused")
+	_live([sup], 0.5)
+	check(u.state().begins_with("SENSOR MISSING") and u.state().contains("module 1 channel 2, S"), u.state())
+	s.buildings[ins]["links"] = [{"to": outs, "item": "insulated_cable", "a": 3, "b": 2, "n": 1, "fill": 0.0}]
+	bm.buildings_changed.emit()
+	sim.refresh()
+	_live([sup], 0.5)
+	check(u.state().begins_with("RUNS"), "wired: " + u.state())
+	s.buildings[cpu]["paused"] = true
+	_live([sup], 0.5)
 	check(u.deploy("out A 1.1\nA = !A") == "", "stopped it takes a new one")
 	s.buildings[cpu].erase("paused")
 	_live([sup], 0.5)

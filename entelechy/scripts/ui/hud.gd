@@ -26,6 +26,7 @@ var session: GameSession = null
 var interaction: Interaction = null
 var rig: CameraRig = null
 var debug_text_fn: Callable = Callable()
+var views: MachineViews = null # whose lines the bar above the hotbar chooses
 
 var crafting_open: bool = false
 var debug_open: bool = false
@@ -37,6 +38,8 @@ var toast_log: PackedStringArray = []
 
 var _blockers: Array[Control] = []
 var _top: PanelContainer = null
+var _lines: HFlowContainer = HFlowContainer.new()
+var _lines_of: int = 0
 var _picked: Label = null # name of the item just selected
 var _picked_time: float = 0.0
 var _last_pick: String = "\u0001"
@@ -123,6 +126,10 @@ func _build_bottom() -> void:
 	_picked.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	_picked.add_theme_color_override("font_shadow_color", Color(0, 0, 0, 0.9))
 	_bottom.add_child(_picked)
+	_lines.alignment = FlowContainer.ALIGNMENT_CENTER
+	_lines.visible = false
+	_blockers.append(_lines)
+	_bottom.add_child(_lines)
 	var p: PanelContainer = _panel(&"HudPanel")
 	p.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
 	_bottom.add_child(p)
@@ -385,7 +392,23 @@ func _fit(c: Control, pos: Vector2, w: float = -1.0) -> void:
 	c.size = Vector2(maxf(m.x, w), m.y)
 
 
+## Which lines are shown (N): a key for each of them, as long as any are.
+func _choose_lines() -> void:
+	if views == null or views.overlay == _lines_of:
+		return
+	_lines_of = views.overlay
+	_lines.visible = _lines_of > 0
+	InventoryPanel.clear(_lines)
+	for n in range(1, MachineViews.OVERLAYS.size() + 1) if _lines_of > 0 else []:
+		var b: Button = InventoryPanel.small_button(MachineViews.OVERLAYS[n] if n < MachineViews.OVERLAYS.size() else "Hide", func() -> void: views.choose_overlay(n % MachineViews.OVERLAYS.size()))
+		b.toggle_mode = true
+		b.button_pressed = n == _lines_of
+		b.add_theme_font_size_override("font_size", 12)
+		_lines.add_child(b)
+
+
 func _layout() -> void:
+	_choose_lines()
 	var vs: Vector2 = view_size()
 	_hotbar.fit_width(vs.x - 2.0 * MARGIN - 28.0)
 	# Bottom band: prompt + hotbar, full width.

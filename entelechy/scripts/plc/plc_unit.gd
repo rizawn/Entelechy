@@ -153,6 +153,22 @@ func _look() -> void:
 			core.vals[x[2]] = talk.get_(core.prog.nodes[x[0]], x[1])
 
 
+## Inputs of the program that nothing speaks on: no wire on the screw, no signal between 1 and 9 V, a node that is silent.
+func unheard() -> PackedStringArray:
+	var out: PackedStringArray = []
+	for name: String in core.prog.tags:
+		var t: Dictionary = core.prog.tags[name]
+		if t["k"] == "node" and core.vals[t["i"]] == 0:
+			out.append("no answer from %s, address %d" % [name, core.prog.nodes[name]])
+		elif t["k"] == "in" and t["how"] != "count" and fits(t) == "":
+			var c: Vector2i = module(t["slot"])
+			if not Ports.wired(plant.session.buildings, c, int(t["ch"]) + 1):
+				out.append("nothing is wired to module %d channel %d, %s" % [t["slot"], t["ch"], name])
+			elif t["how"] == "analog" and core.vals[t["ok"]] == 0:
+				out.append("%s gives no signal at module %d channel %d" % [name, t["slot"], t["ch"]])
+	return out
+
+
 func module(slot: int) -> Variant:
 	return row["slots"][slot - 1] if slot >= 1 and slot <= (row["slots"] as Array).size() else null
 
@@ -264,4 +280,7 @@ func state() -> String:
 			var why: String = fits(core.prog.tags[name])
 			if why != "":
 				return "WRONG MODULE for %s: %s" % [name, why]
+	var none: PackedStringArray = unheard()
+	if row["why"] == "" and not none.is_empty():
+		return "SENSOR MISSING: %s. The program runs on without" % "; ".join(none)
 	return row["why"] if row["why"] != "" else "RUNS: %d rungs, a round every %.1f s, %d modules" % [core.prog.rungs.size(), scan_steps() * 0.1, (row["slots"] as Array).size()]

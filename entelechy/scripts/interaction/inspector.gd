@@ -27,6 +27,7 @@ static func describe(s: GameSession, sim: MechSim, cell: Vector2i) -> Dictionary
 			lines.append("In: " + _buffer(rec["in"], e["in"]))
 		lines.append("Out: " + _buffer(rec["out"], e["out"]))
 		lines.append("This run: %d%%   %.1f runs a minute" % [int(Processing.progress(e) * 100.0), RecipeDB.rate(e["recipe"], 60.0 if BuildingDB.INFO[kind].has("watts") else sim.rpm_of(cell) if BuildingDB.turns(kind) else sim.speed_of(cell))])
+		lines.append(rates(sim, cell))
 		var ahead: Vector2i = BuildingDB.ahead_of(cell, b)
 		if BuildingDB.MOVERS.has(s.buildings.get(ahead, {}).get("kind", "")): # the narrow place of a line is seen from the machine
 			var makes: float = float((rec["out"] as Dictionary).values().reduce(func(a: int, n: int) -> int: return a + n, 0)) * RecipeDB.rate(e["recipe"], 60.0 if BuildingDB.INFO[kind].has("watts") else sim.speed_of(cell))
@@ -57,6 +58,17 @@ static func describe(s: GameSession, sim: MechSim, cell: Vector2i) -> Dictionary
 		lines.append("Takes %.0f a minute at this speed%s" % [sim.logistics.carries(cell), ", %.0f at 60 rpm, at most %.0f" % [Belts.RATES[kind][0] * 600.0 / Logistics.gap_of(b), Belts.RATES[kind][1] * 600.0 / Logistics.gap_of(b)] if Belts.RATES.has(kind) else ""])
 	return {"title": BuildingDB.display_name(kind), "lines": lines, "state": state,
 		"graph": BuildingDB.turns(kind) and sim.fault_of(cell) == ""}
+
+
+## What it took and gave in the last minute, how busy that was, and the power it asks for.
+static func rates(sim: MechSim, cell: Vector2i) -> String:
+	var rec: Dictionary = Processing.recipe_of(sim.session.crusher_entry(cell))
+	var did: float = sim.stats.measured(cell)
+	var can: float = sim.stats.possible(cell)
+	var sides: PackedStringArray = []
+	for side: String in ["in", "out"]:
+		sides.append(", ".join((rec[side] as Dictionary).keys().map(func(id: String) -> String: return "%.1f %s" % [did * int(rec[side][id]), ItemDB.item_name(id).to_lower()])))
+	return "Last minute: %s%s, %d%% busy%s" % ["" if sides[0] == "" else sides[0] + " to ", sides[1], roundi(100.0 * minf(did / maxf(can, 0.001), 1.0)), sim.stats.costs(cell)]
 
 
 ## What an excavator still has to do.
