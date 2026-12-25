@@ -206,5 +206,43 @@ Defects of the game found while building and auditing 0.4.0, and the ones the au
 - **Changed:** `entelechy/scripts/core/game_session.gd`: up to 20 000.
 - **Retest:** `test_save :: test_a_world_that_counted_everything_opens_again`: refused before the change, opens after it.
 
+## D-030 Latches made of gate chips forgot what they held as soon as anything was built or set anywhere
+- **Found by:** the reservoir control of 0.7.0 in the world: the same board that passed on the bench stood with its outputs at 5 V after a valve far from it had been closed.
+- **Expected:** building, wiring or setting another machine does not reach a board. **Actual:** every such change lays all boards out anew. Volts and the insides of the chips were carried over, the levels at the pins of the chips were not. Two gates that hold each other over their pins then saw each other as unknown and stayed so for good. Flip-flop, counter and memory chips kept what they held.
+- **Changed:** `entelechy/scripts/electronics/el_circuit.gd`: the levels at the pins and the beat of clock modules are carried over too.
+- **Retest:** `test_era4_circuits :: test_a_change_elsewhere_leaves_memories_alone`: every example board and a latch of two NAND gates, laid out anew while they run. It fails without the change.
+
+## D-031 The end of the last stage was called the end of Era III
+- **Found by:** the survival play, phase 7: after stage 35 the corner of the screen said "Era III complete".
+- **Changed:** `entelechy/scripts/ui/hud_text.gd`: "Every stage is done." It names no era any more.
+- **Retest:** read in the source and in the log of the play; `test_ui`.
+
+## D-032 A board on which nothing changed lived without current and could not burn
+- **Found by:** measuring a hundred controllers for 0.7.0.
+- **Expected:** a lamp on a board takes its power as long as it burns, and a part with a fifth too much heat dies after some seconds. **Actual:** half a second after everything stood still the housing stopped working the board out, and with that it also stopped booking what the board takes. A lamp in a housing burnt on for ever after its cable was cut, and a resistor that was a little overloaded never burnt out.
+- **Cause:** `ElHouse.step` left before the energy was booked; `ElHouse._rests` did not look at parts that were getting hot. The boards of the workbench were not concerned, they never rest.
+- **Changed:** `entelechy/scripts/electronics/el_house.gd`, `el_circuit.gd`: a board at rest pays each step what it took last; one with a hot part, a motor, a battery of its own, a program or a clock never rests; warmth and light wake it. Boards with relays may rest now, which they did not before. A board that is too fast for its share of time says "RUNS BEHIND" and how much, which was only said on the workbench.
+- **Retest:** `test_era4_world :: test_a_quiet_board_is_no_free_lamp`: fails before the change with 8.3 J still in the store after 25 s, passes after it. `test_era4_circuits`, `test_era4_world` complete.
+
+## D-033 Works with idle motors were called overloaded
+- **Found by:** the trial of the survival play of 0.7.0: "OVERLOAD: 18000 W asked for, 17000 W available" stood on every machine while the line held 357 to 369 of 400 V.
+- **Expected:** the word stands where more is taken than the source can give. **Actual:** the watts asked for were the sum of what stands on the plates. A motor that turns freely takes a small part of that, so works with enough motors were overloaded for good, also at night.
+- **Measured:** four induction motors turning freely on one alternator of 1500 W: plates 7059 W, given 39 W, and one lamp beside them said OVERLOAD.
+- **Changed:** `entelechy/scripts/build/circuit_net.gd`: `over` is true when more is asked for than there is and the sources give more than nine tenths of what they can, or the voltage at the machine is under six tenths. `circuit_text.gd` uses it. The watts and volts themselves were right and did not change.
+- **Retest:** `test_era3_ac :: test_only_a_real_overload_is_called_one`: motors running freely are none, six floodlights on the same alternator are one.
+
+## D-034 The meter cut its sentences off
+- **Found by:** looking at the pictures of 0.6.0: "Clip a probe to the board, then touch..." ran out of the display of the multimeter at the workbench.
+- **Expected:** a reading is large, a sentence can be read to its end. **Actual:** both were drawn at size 30 in one line.
+- **Changed:** `entelechy/scripts/ui/instruments.gd`: what does not fit in one line is drawn smaller, in up to three lines.
+- **Retest:** `test_era4_lab`, `lab_check.gd` in a window, looked at in a picture.
+
+## D-035 Half of the wall of the industrial tank stood in the ground
+- **Found by:** looking at the pictures of 0.5.0 and 0.6.0: the two upper hoops hung in the air above the wall.
+- **Expected:** a tank of 2.4 m with four hoops around it. **Actual:** the wall went from 1.09 m under the ground to 1.29 m above it, since 0.4.0. The amount of water, the ports and the room the tank takes were right.
+- **Cause:** the pipe of the model is placed by its middle, and it was given the height of its foot. A look at all models for parts under the ground found no other of this kind.
+- **Changed:** `entelechy/visuals/source/era2_power.forma`, `visuals/models/industrial_tank.glb`.
+- **Retest:** `visual_check.gd :: feature.tank_wall_stands`, looked at in a picture.
+
 ## Faults of test scripts, corrected
-Hammer put into a crate before use; a fuel that was also an ingredient burnt; the sand of the foundry made from its own waste without end; a click too many that fed the next run; dictionaries compared by their order; a hose expected to lift water to a pump. In each case the game was right and the script was changed, never a limit of the game. The benchmark of the electrical works read its lamps right after sixty steps of the current without the shafts, when the alternators had run empty, and reported 0 W; in play they had 50 W the whole time (2026-12-25). Phase E of Era 1.5 gave a small motor one log to show that it is too weak for the saw. Since 0.5.0 a motor that already turns cuts that one log by its swing, and stalls at the second; the script now gives five (2026-12-25). Phase A of Era III asked for 200 pieces in a crate after a larger one was put over it; making the larger one had taken nine out of it. The script now compares before and after (2026-12-25).
+Hammer put into a crate before use; a fuel that was also an ingredient burnt; the sand of the foundry made from its own waste without end; a click too many that fed the next run; dictionaries compared by their order; a hose expected to lift water to a pump. In each case the game was right and the script was changed, never a limit of the game. The benchmark of the electrical works read its lamps right after sixty steps of the current without the shafts, when the alternators had run empty, and reported 0 W; in play they had 50 W the whole time (2026-12-25). Phase E of Era 1.5 gave a small motor one log to show that it is too weak for the saw. Since 0.5.0 a motor that already turns cuts that one log by its swing, and stalls at the second; the script now gives five (2026-12-25). Phase A of Era III asked for 200 pieces in a crate after a larger one was put over it; making the larger one had taken nine out of it. The script now compares before and after (2026-12-25). Phase 7 of Era IV emptied 120 litres out of a tank of 187 and waited for a level that needs more; and it put a data hub into a crate and then wanted to place it from its hand (2026-12-25). Phase 8 of Era IV: the cable for a sensor was to be made at an assembler that was cut off from the current at that moment; 60 resistors were made for a crate that has to be eight tenths full; the yard of crates grew over a machine that was at work and took its load with it; parts for the assembler of the line went to the machine and its product was looked for there, though arms had taken both to the crates (2026-12-25).
