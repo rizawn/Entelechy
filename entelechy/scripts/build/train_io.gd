@@ -52,6 +52,8 @@ static func read(list: Variant, s: GameSession) -> String:
 				car["items"] = {}
 				for id: String in items:
 					car["items"][id] = int(items[id])
+				if Rails.CARS[car["kind"]].has("only") and (car["items"] as Dictionary).keys() != [Rails.CARS[car["kind"]]["only"]]:
+					return "a mixer wagon holds wet concrete only"
 				if Trains.load_of(car) > int(Rails.CARS[car["kind"]].get("holds", 0)):
 					return "a wagon holds too much"
 			for prop: String in ["heat", "hot"]:

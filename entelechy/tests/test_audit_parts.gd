@@ -41,13 +41,14 @@ func test_every_store_holds_what_it_says() -> void:
 		_pad(-2, -2, 6, 6)
 		var c: Vector2i = _put(kind, 2, 2)
 		var b: Dictionary = s.buildings[c]
-		var room: int = Logistics.crate_room(b, "ore")
+		var what: String = BuildingDB.INFO[kind].get("only", "ore")
+		var room: int = Logistics.crate_room(b, what)
 		s.inventory.slots.fill(null)
-		b["items"] = {"ore": room - 1}
-		var last: bool = Logistics.crate_room(b, "ore") == 1
+		b["items"] = {what: room - 1}
+		var last: bool = Logistics.crate_room(b, what) == 1
 		var one_kind: bool = Logistics.crate_room(b, "wood") == 0
 		_reload()
-		note("functional", kind, room == BuildingDB.CRATES[kind] and last and one_kind == (kind in ["bin", "silo"]) and Logistics.crate_total(s.buildings[c]) == room - 1,
+		note("functional", kind, room == BuildingDB.CRATES[kind] and last and one_kind == (kind in ["bin", "silo"] or what != "ore") and Logistics.crate_total(s.buildings[c]) == room - 1,
 			"%d of %d, only one kind: %s" % [room, BuildingDB.CRATES[kind], one_kind])
 
 
@@ -214,7 +215,7 @@ func test_every_drill_on_every_deposit() -> void:
 				(places.get_or_add(r["kind"], []) as Array).append([r["pos"], r["id"]])
 	var jobs: Array = [] # [recipe, machine]
 	for id: String in RecipeDB.RECIPES:
-		if RecipeDB.RECIPES[id].has("vein"):
+		if RecipeDB.RECIPES[id].get("vein", "earth") != "earth": # excavators: test_ground
 			for kind: String in BuildingDB.INFO:
 				if BuildingDB.like(kind) == RecipeDB.RECIPES[id]["at"]: # the electric one too
 					jobs.append([id, kind])

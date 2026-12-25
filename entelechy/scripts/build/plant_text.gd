@@ -15,6 +15,8 @@ static func diagnose(sim: MechSim, cell: Vector2i) -> String:
 		return p.fluids.say(cell)
 	if BuildingDB.INFO[kind].has("shop") and p.boards.runs.has(cell):
 		return p.boards.runs[cell].state()
+	if BuildingDB.INFO[kind].has("pours"):
+		return p.pouring.state(cell)
 	if BuildingDB.group(kind) == "Logistics":
 		return sim.logistics.diagnose(cell)
 	if BuildingDB.group(kind) in ["Water", "Steam"] and p.misfit(cell) != "":

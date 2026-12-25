@@ -106,8 +106,11 @@ func untouched() -> WorldGen:
 
 ## Height of the ground as it is now.
 func height(x: float, z: float, grain: float = 0.0) -> float:
-	if edits.is_empty() or grain > 1.0:
+	if edits.is_empty():
 		return raw(x, z, grain)
+	if grain > 1.0: # the coarse land far away: what was dug there shows on its grid points
+		var at: Vector2i = Vector2i(roundi(x), roundi(z))
+		return edits[at] if grain <= 16.0 and edits.has(at) else raw(x, z, grain)
 	var v: Vector2i = Vector2i(floori(x), floori(z))
 	var fx: float = x - v.x
 	var fz: float = z - v.y

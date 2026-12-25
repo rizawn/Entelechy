@@ -42,6 +42,7 @@ var _driven: Dictionary = {} # crank cell -> true while held
 var _drivers: Dictionary = {} # network id -> node indices of its sources
 var _plant_driven: Array[Vector2i] = [] # steam and electric sources
 var _rich: Dictionary = {} # drill -> quality of its ore
+var _ground: Dictionary = {} # excavator -> what Earthworks.survey found before it
 var _loaded: Array[Vector2i] = [] # machines that can resist
 var _lamps: Dictionary = {} # cell -> what its lamp shows
 var _views: Array[Array] = [] # [cell, model, output index of the input half, of the output half, posed once?]
@@ -170,6 +171,7 @@ func _rebuild() -> void:
 	_plant_driven.clear()
 	_loaded.clear()
 	_rich.clear()
+	_ground.clear()
 	_lamps.clear()
 	for cell: Vector2i in net.node_of:
 		var kind: String = BuildingDB.like(session.buildings[cell]["kind"])
@@ -178,6 +180,8 @@ func _rebuild() -> void:
 	for cell: Vector2i in session.crushers:
 		if session.buildings[cell].has("vein"):
 			_note_patch(cell)
+		elif BuildingDB.INFO[session.buildings[cell]["kind"]].has("levels"): # it looks at its ground again
+			session.crushers[cell]["spent"] = false
 	for i in net.cell_of_node.size():
 		_out[i * OUT] = net.nodes[i * 6 + 4]
 		_out[i * OUT + 1] = net.nodes[i * 6 + 5]
@@ -258,7 +262,7 @@ func _process_machines() -> void:
 		var e: Dictionary = session.crushers[cell]
 		if BuildingDB.INFO[session.buildings[cell]["kind"]].has("fire"):
 			continue # PlantSim heats those
-		var runs: int = Processing.step(session, e, speed_of(cell) * float(_rich.get(cell, 1.0)), 1, _dig.bind(cell) if session.buildings[cell].has("vein") else Callable())
+		var runs: int = Processing.step(session, e, speed_of(cell) * float(_rich.get(cell, 1.0)), 1, _dig.bind(cell) if session.buildings[cell].has("vein") else _shift.bind(cell) if Processing.recipe_of(e).get("vein") == "earth" else Callable())
 		if runs > 0:
 			finished(cell, runs)
 
@@ -282,6 +286,41 @@ func _dig(cell: Vector2i) -> bool:
 	return ok
 
 
+## What an excavator has before it, see Earthworks.survey.
+func ground_of(cell: Vector2i) -> Dictionary:
+	if not _ground.has(cell):
+		var b: Dictionary = session.buildings[cell]
+		var at: Array = Earthworks.square(cell, b)
+		_ground[cell] = Earthworks.survey(build, at[0], at[1], Earthworks.level_of(build, cell), BuildingDB.INFO[b["kind"]]["levels"][1])
+	return _ground[cell]
+
+
+## A run of an excavator: earth off the high places, into the low ones when it can fill. False when nothing is left.
+func _shift(cell: Vector2i) -> bool:
+	var e: Dictionary = session.crusher_entry(cell)
+	var many: int = Processing.recipe_of(e)["out"]["soil"]
+	var work: Dictionary = ground_of(cell)
+	var fills: bool = BuildingDB.INFO[session.buildings[cell]["kind"]].has("fills")
+	var got: float = Earthworks.cut(build, work, many)
+	var full: bool = got >= many - 0.001
+	var out: Dictionary = e["out"]
+	var had: int = int(out.get("soil", 0)) + (many if full else floori(got + 0.001)) # a part of a cubic metre at the very end is nobody's
+	if fills:
+		had -= ceili(Earthworks.fill(build, work, mini(many, had)) - 0.001)
+	if full:
+		out["soil"] = had - many # Processing.finish puts them on top
+		session.count_stat("levelled_m3", many)
+		return true
+	session.count_stat("levelled_m3", floori(got + 0.001))
+	out["soil"] = clampi(had, 0, Processing.limit(e))
+	if had <= 0:
+		out.erase("soil")
+	e["spent"] = work["cut"].is_empty() and (not fills or had <= 0 or work["low"].is_empty())
+	if not e["spent"]: # it goes on filling with what it holds
+		e["done"] = maxi(int(e["done"]) - RecipeDB.work(e["recipe"]), 0)
+	return false
+
+
 ## How many layers of the ground a drill reaches.
 func depth_of(cell: Vector2i) -> int:
 	return Drills.depth(session.buildings[cell]["kind"])
@@ -300,7 +339,7 @@ func _note_patch(cell: Vector2i) -> void:
 ## Turns a machine works with, rpm. Steam moves an assembler without a shaft.
 func speed_of(cell: Vector2i) -> float:
 	var info: Dictionary = BuildingDB.INFO[session.buildings[cell]["kind"]]
-	if info.has("shop") and info.has("digs"):
+	if info.has("shop") and (info.has("digs") or info.has("levels")):
 		return (plant.boards.runs[cell] as DrillUnit).turns if plant.boards.runs.get(cell) is DrillUnit else 0.0
 	if not info.has("watts"):
 		return rpm_of(cell)

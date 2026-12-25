@@ -17,6 +17,7 @@ static var LOOPS: Dictionary = BuildingDB.shared({"gears": "gears_loop", "gearbo
 	"industrial_saw": "saw_loop", "precision_lathe": "saw_loop", "milling_machine": "saw_loop", "drill_press": "saw_loop", "ore_washer": "water_loop", "rolling_mill": "gears_loop", "steel_gears": "gears_loop",
 	"industrial_press": "gears_loop", "industrial_assembler": "gears_loop", "wire_mill": "belt_loop", "pipe_former": "gears_loop", "fastener_machine": "gears_loop", "winding_machine": "belt_loop",
 	"block_machine": "gears_loop", "steam_drill": "chuff_loop", "steam_piston_drill": "chuff_loop", "reinforced_drill": "chuff_loop", "dc_drill": "crusher_loop", "geared_drill": "crusher_loop", "precision_drill": "crusher_loop", "hydraulic_drill": "crusher_loop",
+	"steam_excavator": "chuff_loop", "electric_excavator": "crusher_loop", "grading_rig": "crusher_loop", "earthmover": "crusher_loop",
 	"smart_drill": "crusher_loop", "plc_drill": "crusher_loop", "multi_drill": "crusher_loop", "cnc_rig": "crusher_loop", "extraction_station": "crusher_loop", "steam_pump": "chuff_loop", "alarm_bell": "bell_loop",
 	"wafer_saw": "saw_loop", "die_saw": "saw_loop", "pcb_drill": "saw_loop", "wafer_polisher": "fine_loop", "pcb_printer": "fine_loop", "component_placer": "fine_loop", "board_tester": "fine_loop",
 	"pattern_projector": "fine_loop", "die_bonder": "fine_loop", "chip_tester": "fine_loop", "packaging_press": "gears_loop", "laminator": "gears_loop", "electronics_assembler": "gears_loop",
@@ -35,7 +36,7 @@ const CONTACTS: Dictionary = {
 	"bush": ["rustle", 3, -6.0], "place": ["tap", 3, -4.0], "remove": ["tap", 3, -7.0],
 	"craft": ["tap", 3, -6.0], "operate": ["tap", 3, -5.0], "feed": ["stones", 3, -4.0], "collect": ["stones", 3, -8.0],
 	"coal": ["mine", 3, -5.0], "iron_ore": ["mine", 3, -4.0], "copper_ore": ["mine", 3, -4.0], "clay": ["stones", 3, -5.0], "sand": ["stones", 3, -7.0],
-	"limestone": ["mine", 3, -4.0], "tin_ore": ["mine", 3, -4.0], "gravel_patch": ["stones", 3, -5.0], "silica": ["stones", 3, -7.0], "fireclay": ["stones", 3, -5.0], "dig": ["stones", 3, -5.0],
+	"limestone": ["mine", 3, -4.0], "tin_ore": ["mine", 3, -4.0], "gravel_patch": ["stones", 3, -5.0], "silica": ["stones", 3, -7.0], "fireclay": ["stones", 3, -5.0], "dig": ["stones", 3, -5.0], "blast": ["mine", 3, 6.0],
 	"switch": ["click", 3, -9.0], "latex_tree": ["chop", 3, 0.0], "pour": ["pour", 2, -3.0], "fill": ["pour", 2, -5.0],
 }
 

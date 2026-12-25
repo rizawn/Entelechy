@@ -9,7 +9,7 @@ func test_every_device_has_three() -> void:
 	var must: PackedStringArray = ["plc_cpu", "control_station", "wall_display", "hmi_panel", "machine_interface", "route_gate", "stacker_crane", "agv_control", "freight_port", "rail_signal", "cnc_lathe", "cnc_mill", "polymer_printer", "machine_stand"]
 	must.append_array(BRAINS)
 	for kind: String in BuildingDB.INFO:
-		if BuildingDB.INFO[kind].has("robot") or kind in ["smart_drill", "plc_drill", "multi_drill", "cnc_rig", "extraction_station"]:
+		if BuildingDB.INFO[kind].has("robot") or kind in ["smart_drill", "plc_drill", "multi_drill", "cnc_rig", "extraction_station", "grading_rig", "earthmover", "concrete_pump"]:
 			must.append(kind)
 	for kind: String in must:
 		check(Starters.at(kind).size() >= 3, "%s: %d programs" % [kind, Starters.at(kind).size()])
@@ -19,6 +19,7 @@ func test_every_device_has_three() -> void:
 
 
 func test_every_one_says_what_it_is() -> void:
+	eq(Starters.all().size(), StartersBoards.ALL.size() + StartersPlc.ALL.size() + StartersRobots.ALL.size() + StartersTools.ALL.size(), "no two have the same number")
 	for id: String in Starters.all():
 		var e: Dictionary = Starters.of(id)
 		for k: String in ["name", "lang", "level", "for", "does", "needs", "gives", "fails", "tests"]:

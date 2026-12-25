@@ -30,6 +30,8 @@ func _process(delta: float) -> void:
 		v["car"]["shown"] = node.transform
 		for x: Node3D in v["axles"]:
 			x.rotation.z = -lerpf(v["was"], v["turn"], share) / WHEEL
+		if v["drum"] != null: # geared down from the axle
+			(v["drum"] as Node3D).rotation.x = lerpf(v["was"], v["turn"], share) / WHEEL * 0.1
 
 
 func _follow(trains: Trains) -> void:
@@ -70,4 +72,11 @@ func _make(car: Dictionary, at: Transform3D) -> Dictionary:
 		part.reparent(pivot, false)
 		part.position = -pivot.position
 		axles.append(pivot)
-	return {"node": node, "from": at, "to": at, "turn": 0.0, "was": 0.0, "axles": axles, "load": body.get_node_or_null("Load"), "car": car}
+	var drum: Node3D = null
+	if body.has_node("Drum"):
+		drum = Node3D.new()
+		drum.position.y = 1.18
+		body.add_child(drum)
+		body.get_node("Drum").reparent(drum, false)
+		(drum.get_child(0) as Node3D).position.y = -1.18
+	return {"drum": drum, "node": node, "from": at, "to": at, "turn": 0.0, "was": 0.0, "axles": axles, "load": body.get_node_or_null("Load"), "car": car}

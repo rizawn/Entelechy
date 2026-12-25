@@ -49,6 +49,15 @@ func refresh() -> String:
 		start.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
 		start.tooltip_text = "Programs to begin with"
 		add_child(start)
+	if BuildingDB.INFO[kind].has("sets"):
+		var sets: Array = BuildingDB.INFO[kind]["sets"]
+		var keys: HBoxContainer = HBoxContainer.new()
+		add_child(keys)
+		keys.add_child(UiKit.label("Set: %s" % sets[int(s.buildings[panel.machine].get("set", 0)) % sets.size()], 14))
+		for by: int in [-1, 1]:
+			keys.add_child(InventoryPanel.small_button("+" if by > 0 else "-", func() -> void:
+				panel.sim.build.configure(panel.machine, "set", posmod(int(s.buildings[panel.machine].get("set", 0)) + by, sets.size()))
+				panel._changed()))
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 6)
 	add_child(row)

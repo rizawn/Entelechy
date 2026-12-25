@@ -39,7 +39,7 @@ const WHEEL_SPACING: int = 4
 const WHEEL_MIN_FLOW: float = 0.3
 
 ## What a storage building holds. A bin takes one kind of item only.
-const CRATES: Dictionary = {"crate_small": 60, "crate": 200, "bin": 400, "crate_large": 600, "steel_crate": 1200, "silo": 4000, "rail_station": 400, "component_feeder": 1200, "pallet": 160, "fixture_table": 4, "tool_rack": 8}
+static var CRATES: Dictionary = SiteWork.CRATES.merged({"crate_small": 60, "crate": 200, "bin": 400, "crate_large": 600, "steel_crate": 1200, "silo": 4000, "rail_station": 400, "component_feeder": 1200, "pallet": 160, "fixture_table": 4, "tool_rack": 8})
 ## How many pieces of each input movers put into a machine before they wait (hands may add more).
 const FEED_MAX: int = 20
 
@@ -195,7 +195,7 @@ const STEAM_AGE: Dictionary = {
 }
 const ALL: Array = [0, 1, 2, 3, "sides"]
 ## Cables and hoses that are hung between two machines: item -> what both ends need, reach in cells.
-static var LINKS: Dictionary = {"water_hose": "water", "steam_hose": "steam", "data_cable": "data", "hydraulic_hose": "oil", "air_hose": "air"}.merged(EraThree.CABLES.keys().reduce(func(all: Dictionary, id: String) -> Dictionary: return all.merged({id: "wire"}), {}))
+static var LINKS: Dictionary = {"water_hose": "water", "steam_hose": "steam", "data_cable": "data", "hydraulic_hose": "oil", "air_hose": "air", "concrete_hose": "concrete"}.merged(EraThree.CABLES.keys().reduce(func(all: Dictionary, id: String) -> Dictionary: return all.merged({id: "wire"}), {}))
 const LINK_MAX: int = 8
 const SPAN_MAX: int = 40 # between two transmission towers
 ## Joules in one piece of fuel, and how many pieces a firebox holds.

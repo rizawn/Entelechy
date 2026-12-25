@@ -20,6 +20,7 @@ var _levels: Array[Dictionary] = [] # {size, tiles, mat, mask, tex, dirty}
 var _plain: WorldGen = null # threads read this one, never the ground the player digs in
 var _jobs: Dictionary = {} # Vector3i(x, z, level) -> {task, out}
 var _patches: Dictionary = {} # chunk -> its open patch as seen from far away
+var _moved: Dictionary = {} # loaded chunks whose ground was changed since the far land was made
 var _stale: Dictionary = {} # tiles of level 1 where something was felled; the old one stays until the new one is there
 var _centre: Vector3i = Vector3i(1 << 30, 0, 0)
 
@@ -52,10 +53,19 @@ func setup(cm: ChunkManager) -> void:
 			_mark(0, c, on)
 			if is_instance_valid(_patches.get(c)):
 				(_patches[c] as Node3D).visible = not on)
-	cm.resource_exhausted.connect(func(c: Vector2i) -> void:
-		_free_tile(0, Vector2i(floori(c.x / 4.0), floori(c.y / 4.0)))
-		_stale[Vector2i(floori(c.x / 16.0), floori(c.y / 16.0))] = true
-		_centre.x = 1 << 30)
+	cm.reshaped.connect(func(c: Vector2i) -> void: _moved[c] = true)
+	cm.chunk_unloaded.connect(func(c: Vector2i) -> void:
+		if _moved.erase(c): # from now on the far land shows it
+			_plain = null
+			_renew(c))
+	cm.resource_exhausted.connect(_renew)
+
+
+## The tiles above this chunk are made again.
+func _renew(c: Vector2i) -> void:
+	_free_tile(0, Vector2i(floori(c.x / 4.0), floori(c.y / 4.0)))
+	_stale[Vector2i(floori(c.x / 16.0), floori(c.y / 16.0))] = true
+	_centre.x = 1 << 30
 
 
 static func tile_size(level: int) -> int:
@@ -137,6 +147,7 @@ func _start(key: Vector3i, trees: bool) -> void:
 	var out: Dictionary = {}
 	if _plain == null:
 		_plain = chunks.gen.untouched()
+		_plain.edits = chunks.gen.edits.duplicate()
 	var g: WorldGen = _plain
 	_jobs[key] = {"task": WorkerThreadPool.add_task(func() -> void: FarTerrain.compute(key, g, trees, out)), "out": out}
 

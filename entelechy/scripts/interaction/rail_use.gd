@@ -87,7 +87,7 @@ func pick(origin: Vector3, dir: Vector3, limit: float) -> bool:
 				continue
 			var back: Transform3D = pose.affine_inverse()
 			var long: float = Trains.length_of(car)
-			var hit: Variant = AABB(Vector3(-long * 0.5, 0.1, -0.6), Vector3(long, 1.2 if car["kind"] == "ore_wagon" else 2.3, 1.2)).intersects_ray(back * origin, back.basis * dir.normalized())
+			var hit: Variant = AABB(Vector3(-long * 0.5, 0.1, -0.6), Vector3(long, 2.3 if Trains.pulls({"cars": [car]}) else 1.2 if car["kind"] == "ore_wagon" else 1.9, 1.2)).intersects_ray(back * origin, back.basis * dir.normalized())
 			if hit != null and (pose * (hit as Vector3)).distance_to(origin) < best:
 				best = (pose * (hit as Vector3)).distance_to(origin)
 				found = car
@@ -99,15 +99,15 @@ func pick(origin: Vector3, dir: Vector3, limit: float) -> bool:
 	if found["kind"] == "electric_locomotive":
 		i.prompt = "[LMB] %s   [T] %s   [X] take off" % ["Mend the motor" if found.get("tripped", false) else "Drive", "stop the automatic run" if t["auto"] else "let it run by itself"]
 	else:
-		var load_: String = _cargo()
+		var load_: String = _cargo(found["kind"])
 		i.prompt = "%s%s   [X] take off" % ["[LMB] Load %s" % ItemDB.item_name(load_).to_lower() if load_ != "" else "[LMB] Push", "   [T] uncouple" if t["cars"].size() > 1 else ""]
 	return true
 
 
 ## What the player holds that belongs into a wagon.
-func _cargo() -> String:
+func _cargo(kind: String) -> String:
 	var id: String = i.held()
-	return id if ItemDB.ITEMS.has(id) and ItemDB.ITEMS[id]["group"] in ["raw", "material", "part"] else ""
+	return id if Rails.CARS[kind].get("only", id) == id and ItemDB.ITEMS.has(id) and ItemDB.ITEMS[id]["group"] in ["raw", "material", "part"] else ""
 
 
 func click(id: int) -> void:
@@ -131,8 +131,8 @@ func click(id: int) -> void:
 		_trains().train_of(id)["auto"] = false
 		i.build.hide_preview()
 		i._toast("W and S change the notch, Space the brake, R the direction, E gets out", 0)
-	elif _cargo() != "":
-		var what: String = _cargo()
+	elif _cargo(car["kind"]) != "":
+		var what: String = _cargo(car["kind"])
 		var n: int = mini(HANDFUL if i.session.is_creative() else mini(HANDFUL, i.session.inventory.count(what)), int(Rails.CARS[car["kind"]]["holds"]) - Trains.load_of(car))
 		if n <= 0:
 			i._toast("The wagon is full", 2)

@@ -9,6 +9,8 @@ const CUT: String = "A cut wire reads low: it does not start. Without current ev
 const SILENT: String = "Does the device not answer, nothing is ordered and the alarm says so. "
 const CPU: Dictionary = {"plc_cpu": {}}
 const DRILLS: Dictionary = {"plc_cpu": {}, "smart_drill": {}, "plc_drill": {}, "multi_drill": {}, "cnc_rig": {}, "extraction_station": {}}
+const DIGGERS: Dictionary = {"plc_cpu": {}, "grading_rig": {}, "earthmover": {}}
+const PUMP: Dictionary = {"plc_cpu": {}, "concrete_pump": {}}
 
 const ALL: Dictionary = {
 	# ------------------------------------------------ the controller by itself
@@ -109,6 +111,107 @@ const ALL: Dictionary = {
 			alarm SILENT if !valid(DRILL) "The drill does not answer"
 			""",
 		"tests": [["So many and no more", "DRILL.N_MADE=40 GO^ DRILL.ENABLE?1 DRILL.N_MADE={40+lot-1} BUSY?1 DRILL.N_MADE={40+lot} BUSY?0 DRILL.ENABLE?0 MADE?{lot}"], ["Another lot", "GO^ DRILL.N_MADE={lot} BUSY?0 GO^ BUSY?1 MADE?0 DRILL.N_MADE={lot*2} BUSY?0"], ["A silence in between", "GO^ DRILL=~ DRILL.ENABLE?0 DRILL=1 BUSY?1 DRILL.ENABLE?1"]]},
+	# ------------------------------------------------ ground and concrete
+	"ST-G1": {"name": "Level a square", "lang": "plc", "level": 1, "for": DIGGERS, "does": "Lets an excavator cut and fill until its square is level, and says how much is still to do.",
+		"needs": [CABLE, "The level set at the excavator, or from here"], "gives": ["ENABLE and N_SET of the excavator"], "fails": SILENT + "It stops by itself at its level and never goes below it.",
+		"params": {"at": [5, 1, 250, "Address of the excavator"], "set": [0, 0, 8, "Level: 0 its foot, 1 to 4 below, 5 to 8 above"]},
+		"text": """
+			node DIGGER {at}
+			switch DIG "Dig"
+			set TO 0..8 = {set} "Level"        // 0 at its foot; 1, 2, 3, 4 are 0.5, 1, 2, 3 m below it; 5 to 8 as much above
+			DIGGER.N_SET = TO
+			DIGGER.ENABLE = DIG & valid(DIGGER)
+			show DIGGER.N_LEFT "Still above the level" in "m3"
+			lamp DIGGER.RUN "Digs"
+			bit LEVEL
+			LEVEL = valid(DIGGER) & DIGGER.N_LEFT <= 0
+			lamp LEVEL "All is level"
+			alarm SILENT if !valid(DIGGER) "The excavator does not answer"
+			""",
+		"tests": [["On and off", "DIGGER.N_LEFT=90 DIG=1 DIGGER.ENABLE?1 DIGGER.N_SET?{set} LEVEL?0 DIG=0 DIGGER.ENABLE?0"], ["Done", "DIG=1 DIGGER.N_LEFT=0 LEVEL?1"], ["It does not answer", "DIG=1 DIGGER=~ SILENT?1 DIGGER.ENABLE?0"]]},
+	"ST-G2": {"name": "Dig while the soil has a place", "lang": "plc", "level": 2, "for": DIGGERS, "does": "Rests while the store in front of the excavator is full, so that no soil is tipped away, and goes on when there is room.",
+		"needs": [CABLE, "A crate at the end of the belt in front of the excavator"], "gives": ["ENABLE of the excavator"], "fails": SILENT + "No crate at the end of the belt: it does not dig, for nobody could count.",
+		"params": {"at": [5, 1, 250, "Address of the excavator"], "low": [100, 0, 4000, "Go on at"], "high": [400, 10, 5000, "Rest at"]}, "rule": [["low<high", "The lower mark has to be the lower one"]],
+		"text": """
+			node DIGGER {at}
+			switch AUTO "Runs by itself"
+			set LOW 0..5000 = {low} "Go on at"
+			set HIGH 1..5000 = {high} "Rest at"
+			bit DIG
+			DIG set if AUTO & valid(DIGGER) & DIGGER.N_STOCK >= 0 & DIGGER.N_STOCK <= LOW
+			DIG reset if !AUTO | !valid(DIGGER) | DIGGER.N_STOCK < 0 | DIGGER.N_STOCK >= HIGH
+			DIGGER.ENABLE = DIG
+			show DIGGER.N_STOCK "Soil in the store"
+			lamp DIG "Digs"
+			alarm SILENT if !valid(DIGGER) "The excavator does not answer"
+			alarm NO_STORE if valid(DIGGER) & DIGGER.N_STOCK < 0 "No crate at the end of its belt"
+			""",
+		"tests": [["Between the marks", "AUTO=1 DIGGER.N_STOCK={low} DIG?1 DIGGER.N_STOCK={high-1} DIG?1 DIGGER.N_STOCK={high} DIG?0 DIGGER.N_STOCK={low+1} DIG?0 DIGGER.N_STOCK={low} DIG?1"], ["No crate", "AUTO=1 DIGGER.N_STOCK=-1 DIG?0 NO_STORE?1"], ["It does not answer", "AUTO=1 DIGGER.N_STOCK=0 DIG?1 DIGGER=~ DIG?0 SILENT?1"]]},
+	"ST-G3": {"name": "Slowly at the end", "lang": "plc", "level": 3, "for": DIGGERS, "does": "Digs at full speed as long as there is much to do, goes to half speed for the last part, and spares current.",
+		"needs": [CABLE], "gives": ["ENABLE and SLOW of the excavator"], "fails": SILENT + "Without current it stands and goes on by itself afterwards.",
+		"params": {"at": [5, 1, 250, "Address of the excavator"], "last": [60, 1, 5000, "Half speed for the last m3"]},
+		"text": """
+			node DIGGER {at}
+			switch DIG "Dig"
+			set LAST 1..5000 = {last} "Half speed for the last"
+			DIGGER.ENABLE = DIG & valid(DIGGER) & DIGGER.N_LEFT > 0
+			DIGGER.SLOW = DIGGER.N_LEFT <= LAST
+			show DIGGER.N_LEFT "Still above the level" in "m3"
+			show DIGGER.N_RATE "Now" in "m3 a minute"
+			lamp DIGGER.RUN "Digs"
+			alarm SILENT if !valid(DIGGER) "The excavator does not answer"
+			""",
+		"tests": [["Fast, then slow, then done", "DIG=1 DIGGER.N_LEFT={last+1} DIGGER.ENABLE?1 DIGGER.SLOW?0 DIGGER.N_LEFT={last} DIGGER.SLOW?1 DIGGER.ENABLE?1 DIGGER.N_LEFT=0 DIGGER.ENABLE?0"], ["Not switched on", "DIGGER.N_LEFT=50 DIGGER.ENABLE?0"], ["It does not answer", "DIG=1 DIGGER.N_LEFT=50 DIGGER.ENABLE?1 DIGGER=~ DIGGER.ENABLE?0 SILENT?1"]]},
+	"ST-F1": {"name": "Pump concrete", "lang": "plc", "level": 1, "for": PUMP, "does": "Lets a concrete pump work while there is formwork to fill, and says what is missing when it stands.",
+		"needs": [CABLE], "gives": ["ENABLE of the pump"], "fails": SILENT + "No formwork left: the pump waits by itself and nothing is lost.",
+		"params": {"at": [5, 1, 250, "Address of the pump"]},
+		"text": """
+			node PUMP {at}
+			switch POUR "Pour"
+			PUMP.ENABLE = POUR & valid(PUMP)
+			show PUMP.N_STOCK "In its hopper"
+			lamp PUMP.RUN "Pumps"
+			alarm SILENT if !valid(PUMP) "The pump does not answer"
+			alarm NO_HOSE if PUMP.FAULT "No hose leads to a pouring boom"
+			alarm NO_ROOM if PUMP.FULL "No formwork takes any more"
+			""",
+		"tests": [["On and off", "PUMP.ENABLE?0 POUR=1 PUMP.ENABLE?1 POUR=0 PUMP.ENABLE?0"], ["It does not answer", "POUR=1 PUMP=~ SILENT?1 PUMP.ENABLE?0"], ["What is wrong", "PUMP.FAULT=1 NO_HOSE?1 PUMP.FULL=1 NO_ROOM?1"]]},
+	"ST-F2": {"name": "Pump whole loads", "lang": "plc", "level": 2, "for": PUMP, "does": "Waits until the hopper of the pump holds a good load, pumps it out and waits for the next, so the pump does not start for every piece.",
+		"needs": [CABLE], "gives": ["ENABLE of the pump"], "fails": SILENT + "What is in the hopper stays there.",
+		"params": {"at": [5, 1, 250, "Address of the pump"], "load": [40, 2, 80, "Begin with"]},
+		"text": """
+			node PUMP {at}
+			switch AUTO "Runs by itself"
+			set LOAD 2..80 = {load} "Begin with"
+			bit GO
+			GO set if AUTO & valid(PUMP) & PUMP.N_STOCK >= LOAD
+			GO reset if !AUTO | !valid(PUMP) | PUMP.N_STOCK <= 0
+			PUMP.ENABLE = GO
+			show PUMP.N_STOCK "In its hopper"
+			lamp GO "Pumps"
+			alarm SILENT if !valid(PUMP) "The pump does not answer"
+			""",
+		"tests": [["A load at a time", "AUTO=1 PUMP.N_STOCK={load-1} GO?0 PUMP.N_STOCK={load} GO?1 PUMP.N_STOCK=1 GO?1 PUMP.N_STOCK=0 GO?0"], ["It does not answer", "AUTO=1 PUMP.N_STOCK={load} GO?1 PUMP=~ GO?0 SILENT?1"], ["Not switched on", "PUMP.N_STOCK={load} GO?0"]]},
+	"ST-F3": {"name": "Pour so many", "lang": "plc", "level": 3, "for": PUMP, "does": "Pumps as many pieces as a floor needs, counts what really went through, and stops.",
+		"needs": [CABLE], "gives": ["ENABLE of the pump", "MADE, what went through for this floor"], "fails": SILENT + "It counts on after a silence. With a memory module the pour goes on after a power cut.",
+		"params": {"at": [5, 1, 250, "Address of the pump"], "lot": [50, 1, 10000, "Pieces"]},
+		"text": """
+			node PUMP {at}
+			set LOT 1..10000 = {lot} "Pieces"
+			key GO "Pour them"
+			keep num BEGAN              // what the counter of the pump showed at the beginning
+			keep num MADE
+			keep bit BUSY
+			BEGAN = PUMP.N_MADE if rise(GO) & valid(PUMP)
+			BUSY set if rise(GO) & valid(PUMP)
+			MADE = PUMP.N_MADE - BEGAN if BUSY & valid(PUMP)
+			BUSY reset if MADE >= LOT
+			PUMP.ENABLE = BUSY & valid(PUMP)
+			show MADE "Poured" in "pieces"
+			lamp BUSY "Pumps"
+			alarm SILENT if !valid(PUMP) "The pump does not answer"
+			""",
+		"tests": [["So many and no more", "PUMP.N_MADE=40 GO^ PUMP.ENABLE?1 PUMP.N_MADE={40+lot-1} BUSY?1 PUMP.N_MADE={40+lot} BUSY?0 PUMP.ENABLE?0 MADE?{lot}"], ["Another floor", "GO^ PUMP.N_MADE={lot} BUSY?0 GO^ BUSY?1 MADE?0 PUMP.N_MADE={lot*2} BUSY?0"], ["A silence in between", "GO^ PUMP=~ PUMP.ENABLE?0 PUMP=1 BUSY?1 PUMP.ENABLE?1"]]},
 	# ------------------------------------------------ machines
 	"ST-M1": {"name": "Work while there is work", "lang": "plc", "level": 1, "for": {"plc_cpu": {}, "machine_interface": {}}, "does": "Lets a machine work while it has material and room.",
 		"needs": [WIRED, "INPUT, SPACE and FAULT of a machine interface at 1.1, 1.2 and 1.3"], "gives": ["2.1 GO to its ENABLE"], "fails": CUT + "Told to stop, the machine finishes the run it is in and takes nothing new.",

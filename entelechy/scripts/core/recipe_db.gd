@@ -253,9 +253,10 @@ static var _by_item: Dictionary = {}
 
 
 static func _all() -> Dictionary:
-	var out: Dictionary = BRIDGE.merged(EraTwoRecipes.RECIPES).merged(EraThreeRecipes.all()).merged(EraFourRecipes.all()).merged(EraFiveRecipes.all()).merged(LateEras.recipes()).merged(Drills.RECIPES).merged(Belts.RECIPES)
+	var out: Dictionary = BRIDGE.merged(EraTwoRecipes.RECIPES).merged(EraThreeRecipes.all()).merged(EraFourRecipes.all()).merged(EraFiveRecipes.all()).merged(LateEras.recipes()).merged(Drills.RECIPES).merged(Belts.RECIPES).merged(SiteWork.RECIPES)
 	out.merge(EraSixRecipes.for_robots(out))
 	Drills.add_recipes(out)
+	SiteWork.add_recipes(out)
 	return out
 
 

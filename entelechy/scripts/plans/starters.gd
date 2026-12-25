@@ -19,7 +19,7 @@ const LEVELS: PackedStringArray = ["", "First steps", "With a condition", "Sever
 ## Changes when a language changes so that older texts mean something else. A text with another number is not offered.
 const LANGS: Dictionary = {"asm": 1, "plc": 1, "robot": 1, "job": 1, "machine": 1}
 ## Where a device gets its orders when it has no text of its own.
-const ORDERED: Dictionary = {"smart_drill": "over the data cable", "plc_drill": "over the data cable", "multi_drill": "over the data cable", "cnc_rig": "over the data cable", "extraction_station": "over the data cable",
+const ORDERED: Dictionary = {"smart_drill": "over the data cable", "plc_drill": "over the data cable", "multi_drill": "over the data cable", "cnc_rig": "over the data cable", "extraction_station": "over the data cable", "grading_rig": "over the data cable", "earthmover": "over the data cable", "concrete_pump": "over the data cable",
 	"stacker_crane": "over the data cable", "agv_control": "over the data cable", "freight_port": "over the data cable", "rail_signal": "through the outputs of a controller", "route_gate": "through the outputs of a controller",
 	"machine_interface": "through the outputs of a controller", "hmi_panel": "from the controller of its row", "wall_display": "from the control station it hangs on"}
 

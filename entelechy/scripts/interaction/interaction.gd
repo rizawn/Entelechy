@@ -51,6 +51,7 @@ var plant: PlantUse = PlantUse.new(self)
 var plans: PlanUse = PlanUse.new(self)
 var site: SiteUse = SiteUse.new(self)
 var ground: GroundUse = GroundUse.new(self)
+var level: LevelUse = LevelUse.new(self)
 var rail: RailUse = RailUse.new(self)
 var store: StoreUse = StoreUse.new(self)
 
@@ -96,6 +97,7 @@ func select_slot(i: int) -> void:
 	plans.cancel()
 	line.stop()
 	site.cancel()
+	level.cancel()
 	ground.hide()
 	selected = i
 	build_kind = held() if not again and BuildingDB.is_placeable(held()) else ""
@@ -140,7 +142,7 @@ func cancel_build() -> bool:
 	if line.from != null:
 		line.stop()
 		return true
-	if plans.cancel() or site.cancel():
+	if plans.cancel() or site.cancel() or level.cancel():
 		return true
 	if use.belt_from != null or plant.link_from != null:
 		use.belt_from = null
@@ -305,6 +307,8 @@ func primary_press() -> void:
 		ground.gather(String(hover["id"]))
 	elif t == "ground":
 		ground.work(hover["cell"])
+	elif t == "level":
+		level.click()
 	elif t == "site":
 		site.use(hover["key"])
 	elif t == "building":
@@ -356,6 +360,9 @@ func remove_hovered() -> void:
 		cell = hover["cell"]
 	if hover.get("type") == "site":
 		site.give_up(hover["key"])
+		return
+	if hover.get("type") == "level":
+		level.cancel()
 		return
 	if hover.has("car"):
 		rail.take(hover["car"])
@@ -437,6 +444,11 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 		return
 	if build_kind != "":
 		hand.pick(origin, dir)
+		return
+	if level.works(held()):
+		build.hide_preview()
+		_clear_highlights()
+		level.pick(origin, dir)
 		return
 	build.hide_preview()
 	plans.hide()

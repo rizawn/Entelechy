@@ -38,6 +38,8 @@ static func most(e: Dictionary, id: String) -> int:
 
 static func has_room(e: Dictionary) -> bool:
 	var out: Dictionary = recipe_of(e)["out"]
+	if recipe_of(e).get("vein") == "earth": # what finds no room is tipped away
+		return true
 	for id: String in out:
 		if int(e["out"].get(id, 0)) + int(out[id]) > limit(e):
 			return false
@@ -87,7 +89,7 @@ static func finish(e: Dictionary) -> void:
 	for id: String in r["in"]:
 		_change(e["in"], id, -int(r["in"][id]))
 	for id: String in r["out"]:
-		_change(e["out"], id, int(r["out"][id]))
+		_change(e["out"], id, int(r["out"][id]) if r.get("vein") != "earth" else clampi(limit(e) - int(e["out"].get(id, 0)), 0, int(r["out"][id])))
 		e["sum"] = int(e.get("sum", 0)) + int(r["out"][id]) # for whoever counts along, see ElGadgets
 	if e.has("left"):
 		e["left"] = int(e["left"]) - 1
@@ -167,6 +169,8 @@ static func problem(e: Dictionary) -> String:
 		return "DESIGN MISSING: nobody knows how to make this board. Read in the file of its design."
 	if int(e.get("left", 1)) <= 0:
 		return "NO ORDER: open it and tell it which board and how many"
+	if e.get("spent", false) and recipe_of(e)["vein"] == "earth":
+		return "LEVEL: nothing here stands above it any more. Open it to set another level."
 	if e.get("spent", false):
 		return "USED UP: this patch has nothing left. Move the drill to another one."
 	if not has_room(e):

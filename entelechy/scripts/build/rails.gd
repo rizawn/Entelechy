@@ -20,6 +20,7 @@ const REACH: float = 0.55 # how far beside its middle a collector still touches 
 ## What runs on it: metres between couplings, kg empty, pieces it holds.
 const CARS: Dictionary = {
 	"ore_wagon": {"length": 2.6, "axle": 0.75, "mass": 800.0, "holds": 200},
+	"mixer_wagon": {"length": 3.2, "axle": 0.85, "mass": 1500.0, "holds": 120, "only": "wet_concrete", "pours": [4.0, 0.25]},
 	"electric_locomotive": {"length": 3.2, "axle": 0.85, "mass": 2000.0, "el": {"type": "dc_motor", "posts": ["+", "-"], "v": 600.0, "w": 6000.0, "rpm": 600.0, "eff": 0.88}},
 }
 

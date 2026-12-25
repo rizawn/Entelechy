@@ -354,6 +354,25 @@ func gather(id: String) -> Dictionary:
 		"remaining": remaining, "kind": kind}
 
 
+## All that grows and lies in a chunk and has not been taken, loaded or not.
+func growth(c: Vector2i) -> Array:
+	var chunk: Chunk = get_chunk(c)
+	if chunk != null:
+		return chunk.resources.keys().map(func(id: String) -> Dictionary: return {"id": id, "kind": chunk.resources[id]["kind"], "pos": chunk.resources[id]["pos"]})
+	return gen.chunk_resources(c).filter(func(r: Dictionary) -> bool: return int(depleted.get(r["id"], 1)) > 0)
+
+
+## One of them is gone at once, with all that was still in it.
+func clear(id: String) -> void:
+	var c: Vector2i = _chunk_of_id(id)
+	var chunk: Chunk = get_chunk(c)
+	if chunk != null and chunk.resources.has(id):
+		chunk.resources[id]["remaining"] = 1
+		chunk.hit(id)
+	depleted[id] = 0
+	resource_exhausted.emit(c)
+
+
 ## The field with this number, {} for none. Fields do not change, so each is worked out once.
 func field(id: String) -> Dictionary:
 	if not _fields.has(id):

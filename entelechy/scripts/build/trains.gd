@@ -283,7 +283,7 @@ func wagons_at(station: Vector2i) -> Array:
 	for t: Dictionary in session.trains:
 		if absf(float(t["v"])) < 0.05:
 			for car: Dictionary in t["cars"]:
-				if car["kind"] == "ore_wagon" and rails.stations.any(func(x: Array) -> bool: return x[0] == station and rails.point(rails.middle(x[1])).distance_to(rails.point(car["at"])) <= 0.6):
+				if Rails.CARS[car["kind"]].has("holds") and rails.stations.any(func(x: Array) -> bool: return x[0] == station and rails.point(rails.middle(x[1])).distance_to(rails.point(car["at"])) <= 0.6):
 					out.append(car)
 	return out
 
@@ -301,9 +301,16 @@ func _wants(car: Dictionary, station: Vector2i) -> bool:
 ## empty, or when nothing has come for five seconds and it does not go away empty.
 func _serve(t: Dictionary) -> void:
 	for car: Dictionary in t["cars"]:
-		if car["kind"] != "ore_wagon":
+		var info: Dictionary = Rails.CARS[car["kind"]]
+		if not info.has("holds"):
 			continue
 		var at: Vector3 = rails.point(car["at"])
+		car.erase("pours")
+		if info.has("pours") and absf(float(t["v"])) < 0.05:
+			var key: Variant = plant.pouring.let_run(int(car["id"]), car.get("items", {}), at, info["pours"][0], info["pours"][1], STEP)
+			if key != null:
+				car["pours"] = key
+				t["idle"] = 0.0
 		for x: Array in rails.stations:
 			if rails.point(rails.middle(x[1])).distance_to(at) > 0.6:
 				continue
@@ -330,7 +337,9 @@ func _load(car: Dictionary, station: Vector2i) -> bool:
 	var store: Dictionary = Logistics.crate_items(session.buildings[station])
 	if store.is_empty() or load_of(car) >= int(Rails.CARS[car["kind"]]["holds"]):
 		return false
-	var ids: Array = store.keys()
+	var ids: Array = store.keys().filter(func(id: String) -> bool: return Rails.CARS[car["kind"]].get("only", id) == id)
+	if ids.is_empty():
+		return false
 	ids.sort()
 	Processing._change(store, ids[0], -1)
 	Processing._change(car.get_or_add("items", {}), ids[0], 1)
@@ -374,6 +383,8 @@ func state(t: Dictionary, car: Dictionary) -> String:
 	for c: Dictionary in t["cars"]:
 		if said.get(_key(c), "") != "":
 			return said[_key(c)]
+	if car.has("pours") and session.sites.has(car["pours"]):
+		return "POURING: %d of %d in the formwork" % [session.sites[car["pours"]]["poured"], Concrete.wet_needed(session.sites[car["pours"]])]
 	if absf(float(t["v"])) > 0.05:
 		return "RUNNING by itself" if t["auto"] else "RUNNING"
 	if int(t["notch"]) == 0 or t["brake"]:

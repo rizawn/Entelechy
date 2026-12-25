@@ -1,6 +1,7 @@
 extends "res://tests/career_kit.gd"
 ## Pictures of a new creative world from anywhere, for looking at a change of the visuals. Needs a window.
 ##   Godot --path entelechy -s res://tests/snap.gd -- <folder> [seed=42] [plan=BP-220@x,z] [run=seconds] [dusk] [bare] [ore] [big] [kind@x,z,rot ...] name:x,z,distance,yaw,pitch ...
+## hill=side finds a slope that wide: every place then counts from its corner; `cut` levels it with charges first.
 ## `bare` leaves out everything that is written over the picture.
 
 func _initialize() -> void:
@@ -38,10 +39,28 @@ func _run() -> void:
 		var plan: Dictionary = SiteText.read(PlanBook.text(id, PlanBook.values(id, {})).get_slice("\ntrial\n", 0)).plan(id)
 		var built: Dictionary = Blueprints.build_all(w.build, plan, at, true)
 		print("SNAP plan %s x %s: %s" % [plan["w"], plan["d"], built.get("reason", "")])
+	var from: Vector2i = Vector2i.ZERO
+	if opt.has("hill"):
+		var side: int = int(opt["hill"])
+		var most: float = 0.0
+		for z in range(-160, 161, 8):
+			for x in range(-160, 161, 8):
+				var hs: Array = range(9).map(func(k: int) -> float: return w.gen.height(x + side * (k % 3) / 2, z + side * (k / 3) / 2))
+				if hs.min() > w.gen.water_level() + 1.0 and hs.max() - hs.min() > most and hs.max() - hs.min() < 6.0:
+					most = hs.max() - hs.min()
+					from = Vector2i(x, z)
+		await go(Vector3(from.x, 0, from.y))
+		print("SNAP slope of %.1f m at %s" % [most, from])
+		if opt.has("cut"):
+			var y: float = INF
+			for k in (side + 1) * (side + 1):
+				y = minf(y, w.gen.height(from.x + k % (side + 1), from.y + k / (side + 1)))
+			var plan: Dictionary = Earthworks.survey(w.build, from, from + Vector2i(side - 1, side - 1), y, Earthworks.CHARGE_DEEP)
+			print("SNAP charges took %.0f m3 away" % Earthworks.cut(w.build, plan, INF))
 	for a: String in args.slice(1): # single machines, each on a floor of its own strength
 		if a.contains("@") and not a.contains("="):
 			var p: PackedStringArray = a.get_slice("@", 1).split(",")
-			var c: Vector2i = Vector2i(int(p[0]), int(p[1]))
+			var c: Vector2i = Vector2i(int(p[0]), int(p[1])) + from
 			await go(Vector3(c.x, 0, c.y))
 			var y: float = w.build.base_y(c) + 0.15
 			for d: Vector2i in BuildingDB.cells_of(c, {"kind": a.get_slice("@", 0), "rot": int(p[2])}):
@@ -67,6 +86,8 @@ func _run() -> void:
 	for a: String in args.slice(1):
 		if a.contains(":"):
 			var v: PackedFloat64Array = a.get_slice(":", 1).split_floats(",")
+			v[0] += from.x
+			v[1] += from.y
 			await go(Vector3(v[0], 0, v[1]))
 			w.rig.focus.y = w.gen.height(v[0], v[1]) + 0.6
 			w.rig.distance = v[2]

@@ -8,7 +8,7 @@ extends NetUnit
 
 const FIRST: int = EraFour.FIRST_SIGNAL
 const HOLDS: int = 20 # pieces of a kind that wait before a machine of one's own
-const KEYS: PackedStringArray = ["bits", "cool", "cnc", "feed", "built", "works", "owe", "want", "held_off", "slow_on", "resting"]
+const KEYS: PackedStringArray = ["pumped", "bits", "cool", "cnc", "feed", "built", "works", "owe", "want", "held_off", "slow_on", "resting"]
 
 
 ## Whether anything is wired to a signal post, and whether it carries a signal.
@@ -157,6 +157,10 @@ static func read(e: Dictionary, b: Dictionary) -> String:
 		b["want"] = GameSession._int_in(e["want"], -1, 1_000_000)
 		if b["want"] == null:
 			return "invalid order of a drill"
+	if e.has("pumped"):
+		b["pumped"] = GameSession._int_in(e["pumped"], 0, 1_000_000_000)
+		if b["pumped"] == null:
+			return "invalid count of a pump"
 	for k: String in ["held_off", "slow_on", "resting"]:
 		if e.get(k) == true:
 			b[k] = true

@@ -20,7 +20,7 @@ static func own() -> Dictionary:
 
 
 static func items() -> Dictionary:
-	return EraSixItems.ITEMS.merged(EraSevenItems.ITEMS).merged(EraEightItems.ITEMS).merged(Drills.ITEMS)
+	return EraSixItems.ITEMS.merged(EraSevenItems.ITEMS).merged(EraEightItems.ITEMS).merged(Drills.ITEMS).merged(SiteWork.ITEMS)
 
 
 static func recipes() -> Dictionary:

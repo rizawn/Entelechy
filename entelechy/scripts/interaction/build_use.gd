@@ -127,6 +127,11 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 		head += "   (river %.1f m/s here)" % absf(MechSim.wheel_flow(i.chunks.gen, i._target_cell, i.build_rot))
 	elif BuildingDB.digs(kind) and i._place_ok:
 		head += "   (%s)" % i.build.where.ore_text(i._target_cell) if i.build.where.ore_text(i._target_cell) != "" else ""
+	elif BuildingDB.INFO.get(kind, {}).has("levels"):
+		var sq: Array = Earthworks.square(i._target_cell, {"kind": kind, "rot": i.build_rot})
+		var size: Vector2i = sq[1] - sq[0] + Vector2i.ONE
+		i.ground.frame(Vector3(sq[0].x + size.x * 0.5, i.build.base_y(i._target_cell), sq[0].y + size.y * 0.5), Vector3(size.x, 0.12, size.y), i._place_ok)
+		head += "   (levels the plate behind it, %d x %d cells)" % [size.x, size.y]
 	if BuildingDB.MOVERS.has(kind) and i._place_ok:
 		var j: Array = i.sim.logistics.joins(i._target_cell, kind, i.build_rot)
 		head += "   (%s)" % j[1]

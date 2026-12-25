@@ -76,6 +76,8 @@ func _uses(id: String) -> PackedStringArray:
 		out.append("put into a machine")
 	if PartCore.STUFF.values().any(func(x: Array) -> bool: return x.has(id)) or id == "drive_kit":
 		out.append("what own parts and machines are made of")
+	if id == "blasting_charge":
+		out.append("levels the ground")
 	if id == "misfit_part":
 		out.append("waste that has to be sorted out")
 	if id == "desoldering_pump":

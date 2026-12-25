@@ -32,6 +32,8 @@ static func describe(s: GameSession, sim: MechSim, cell: Vector2i) -> Dictionary
 			var makes: float = float((rec["out"] as Dictionary).values().reduce(func(a: int, n: int) -> int: return a + n, 0)) * RecipeDB.rate(e["recipe"], 60.0 if BuildingDB.INFO[kind].has("watts") else sim.speed_of(cell))
 			if makes > sim.logistics.carries(ahead) * 1.02:
 				lines.append("Narrow place: it makes %.0f a minute, the %s ahead takes %.0f" % [makes, BuildingDB.display_name(s.buildings[ahead]["kind"]).to_lower(), sim.logistics.carries(ahead)])
+		if BuildingDB.INFO[kind].has("levels"):
+			_ground(lines, sim, cell)
 		if BuildingDB.digs(kind) and b.has("vein"):
 			var vein: String = rec["vein"]
 			var runs: int = sim.build.chunks.left(b["vein"], vein)
@@ -55,6 +57,20 @@ static func describe(s: GameSession, sim: MechSim, cell: Vector2i) -> Dictionary
 		lines.append("Takes %.0f a minute at this speed%s" % [sim.logistics.carries(cell), ", %.0f at 60 rpm, at most %.0f" % [Belts.RATES[kind][0] * 600.0 / Logistics.gap_of(b), Belts.RATES[kind][1] * 600.0 / Logistics.gap_of(b)] if Belts.RATES.has(kind) else ""])
 	return {"title": BuildingDB.display_name(kind), "lines": lines, "state": state,
 		"graph": BuildingDB.turns(kind) and sim.fault_of(cell) == ""}
+
+
+## What an excavator still has to do.
+static func _ground(lines: Array[String], sim: MechSim, cell: Vector2i) -> void:
+	var w: Dictionary = sim.ground_of(cell)
+	var kind: String = sim.session.buildings[cell]["kind"]
+	var left: float = 0.0
+	for v: Vector2i in w["cut"]:
+		left += sim.build.chunks.gen.height(v.x, v.y) - float(w["cut"][v])
+	var pace: float = sim.stats.measured(cell) * float(BuildingDB.INFO[kind]["shift"][0])
+	lines.append("Level %.2f m, %s. Open it to set another" % [w["y"], SiteWork.LEVELS[int(sim.session.buildings[cell].get("set", 0)) % SiteWork.LEVELS.size()]])
+	lines.append("%d x %d cells behind it: %.0f m3 to take away%s%s" % [BuildingDB.INFO[kind]["levels"][0], BuildingDB.INFO[kind]["levels"][0], left, ", %d places to fill" % w["low"].size() if BuildingDB.INFO[kind].has("fills") else "", ", about %.0f minutes" % maxf(left / pace, 1.0) if pace > 0.0 and left > 0.0 else ""])
+	if LevelUse.remarks(w) != "":
+		lines.append(LevelUse.remarks(w).strip_edges())
 
 
 ## The ore below a drill, layer by layer, and how long it lasts.

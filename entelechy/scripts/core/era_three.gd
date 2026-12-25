@@ -231,6 +231,8 @@ static func el_of(kind: String) -> Dictionary:
 			_el[k] = EraFive.el_of(k)
 		for k: String in Drills.MACHINES:
 			_el[k] = Drills.MACHINES[k].get("el", {})
+		for k: String in SiteWork.MACHINES:
+			_el[k] = SiteWork.MACHINES[k].get("el", {})
 		for k: String in LateEras.own():
 			_el[k] = LateEras.el_of(k)
 	return _el.get(kind, {})

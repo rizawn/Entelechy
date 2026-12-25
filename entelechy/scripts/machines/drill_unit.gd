@@ -28,6 +28,15 @@ func e() -> Dictionary:
 	return plant.session.crusher_entry(cell)
 
 
+## Speed at which it gives its rate, and what a run brings up.
+func rpm() -> float:
+	return Drills.TIERS[b["kind"]][4]
+
+
+func pieces() -> int:
+	return Drills.TIERS[b["kind"]][1]
+
+
 func step(dt: float) -> void:
 	_clock -= 1
 	if _clock <= 0:
@@ -46,7 +55,7 @@ func step(dt: float) -> void:
 				working = n
 				break
 		code = 1 if working > 0 else 2
-		turns = float(Drills.TIERS[b["kind"]][4]) * working / all * (0.5 if slow else 1.0)
+		turns = rpm() * working / all * (0.5 if slow else 1.0)
 	_count()
 	shows(3, [code == 0 or code == 1, code == 1, code == 7, code == 3 or code == 6, _pulse > 0])
 
@@ -64,7 +73,7 @@ func _why() -> int:
 		return 5
 	if not Processing.has_room(x):
 		return 3
-	var most: int = LIMITS[int(b.get("set", 0)) % LIMITS.size()]
+	var most: int = LIMITS[int(b.get("set", 0)) % LIMITS.size()] if BuildingDB.digs(b["kind"]) else 0
 	if most > 0 and stock >= 0:
 		if stock >= most:
 			b["resting"] = true
@@ -149,7 +158,7 @@ func tag(name: String) -> Variant:
 			var f: Dictionary = plant.sim.build.chunks.field(b.get("vein", ""))
 			return Fields.within(f, plant.session.depleted, Drills.depth(b["kind"])) if not f.is_empty() else 0
 		"N_RATE":
-			return roundi(plant.sim.stats.measured(cell) * float(Drills.TIERS[b["kind"]][1]))
+			return roundi(plant.sim.stats.measured(cell) * pieces())
 		"N_STOCK":
 			return stock
 		"N_STATE":

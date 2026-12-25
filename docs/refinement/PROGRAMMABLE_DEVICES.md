@@ -332,6 +332,26 @@ Lets a drill dig while there is ore, current and room, and says what is missing 
 - When something is missing: Does the device not answer, nothing is ordered and the alarm says so. Is the belt full the drill waits by itself; is the ground used up it says so.
 - Tried for: On and off; It does not answer; What is wrong
 
+### ST-F1 — Pump concrete
+
+Lets a concrete pump work while there is formwork to fill, and says what is missing when it stands. *First steps.*
+
+- Needs: A controller with its supply on the same data cable, and the address set at the device with [T]
+- Gives: ENABLE of the pump
+- Settings: Address of the pump 1 to 250, usually 5
+- When something is missing: Does the device not answer, nothing is ordered and the alarm says so. No formwork left: the pump waits by itself and nothing is lost.
+- Tried for: On and off; It does not answer; What is wrong
+
+### ST-G1 — Level a square
+
+Lets an excavator cut and fill until its square is level, and says how much is still to do. *First steps.*
+
+- Needs: A controller with its supply on the same data cable, and the address set at the device with [T]; The level set at the excavator, or from here
+- Gives: ENABLE and N_SET of the excavator
+- Settings: Address of the excavator 1 to 250, usually 5; Level: 0 its foot, 1 to 4 below, 5 to 8 above 0 to 8, usually 0
+- When something is missing: Does the device not answer, nothing is ordered and the alarm says so. It stops by itself at its level and never goes below it.
+- Tried for: On and off; Done; It does not answer
+
 ### ST-H1 — Keys and lamps
 
 A page with two keys and a lamp: what a panel is for. *First steps.*
@@ -425,6 +445,26 @@ Digs until the store in front of the drill has enough, and begins again when it 
 - Needs: A controller with its supply on the same data cable, and the address set at the device with [T]; A crate at the end of the belt in front of the drill
 - Gives: ENABLE of the drill
 - Settings: Address of the drill 1 to 250, usually 5; Begin again at 0 to 4000, usually 50; Enough 10 to 5000, usually 150
+- When something is missing: Does the device not answer, nothing is ordered and the alarm says so. No crate at the end of the belt: it does not dig, for nobody could count.
+- Tried for: Between the marks; No crate; It does not answer
+
+### ST-F2 — Pump whole loads
+
+Waits until the hopper of the pump holds a good load, pumps it out and waits for the next, so the pump does not start for every piece. *With a condition.*
+
+- Needs: A controller with its supply on the same data cable, and the address set at the device with [T]
+- Gives: ENABLE of the pump
+- Settings: Address of the pump 1 to 250, usually 5; Begin with 2 to 80, usually 40
+- When something is missing: Does the device not answer, nothing is ordered and the alarm says so. What is in the hopper stays there.
+- Tried for: A load at a time; It does not answer; Not switched on
+
+### ST-G2 — Dig while the soil has a place
+
+Rests while the store in front of the excavator is full, so that no soil is tipped away, and goes on when there is room. *With a condition.*
+
+- Needs: A controller with its supply on the same data cable, and the address set at the device with [T]; A crate at the end of the belt in front of the excavator
+- Gives: ENABLE of the excavator
+- Settings: Address of the excavator 1 to 250, usually 5; Go on at 0 to 4000, usually 100; Rest at 10 to 5000, usually 400
 - When something is missing: Does the device not answer, nothing is ordered and the alarm says so. No crate at the end of the belt: it does not dig, for nobody could count.
 - Tried for: Between the marks; No crate; It does not answer
 
@@ -546,6 +586,26 @@ Brings up as many pieces as you ask for, counts what really came, and stops. *Se
 - When something is missing: Does the device not answer, nothing is ordered and the alarm says so. It counts on after a silence. A run that has begun is finished, so a few more than asked for can come. With a memory module the lot goes on after a power cut.
 - Tried for: So many and no more; Another lot; A silence in between
 
+### ST-F3 — Pour so many
+
+Pumps as many pieces as a floor needs, counts what really went through, and stops. *Several things together.*
+
+- Needs: A controller with its supply on the same data cable, and the address set at the device with [T]
+- Gives: ENABLE of the pump; MADE, what went through for this floor
+- Settings: Address of the pump 1 to 250, usually 5; Pieces 1 to 10000, usually 50
+- When something is missing: Does the device not answer, nothing is ordered and the alarm says so. It counts on after a silence. With a memory module the pour goes on after a power cut.
+- Tried for: So many and no more; Another floor; A silence in between
+
+### ST-G3 — Slowly at the end
+
+Digs at full speed as long as there is much to do, goes to half speed for the last part, and spares current. *Several things together.*
+
+- Needs: A controller with its supply on the same data cable, and the address set at the device with [T]
+- Gives: ENABLE and SLOW of the excavator
+- Settings: Address of the excavator 1 to 250, usually 5; Half speed for the last m3 1 to 5000, usually 60
+- When something is missing: Does the device not answer, nothing is ordered and the alarm says so. Without current it stands and goes on by itself afterwards.
+- Tried for: Fast, then slow, then done; Not switched on; It does not answer
+
 ### ST-K3 — Fetch by kind
 
 Fetches so many plates to place 1, wherever in the racks they lie. *Several things together.*
@@ -587,7 +647,7 @@ Two workshops call, one vehicle brings each of them a load out of the depot, in 
 
 ## Smart drill
 
-Looks along its belt into the crate at the end. [T] tells it when to rest; it goes on by itself when half of that is gone.
+Looks along its belt into the crate at the end. Open it to say when it shall rest; it goes on by itself when half of that is gone.
 
 | | |
 |---|---|
@@ -794,6 +854,132 @@ Brings up as many pieces as you ask for, counts what really came, and stops. *Se
 - Settings: Address of the drill 1 to 250, usually 5; Pieces 1 to 100000, usually 100
 - When something is missing: Does the device not answer, nothing is ordered and the alarm says so. It counts on after a silence. A run that has begun is finished, so a few more than asked for can come. With a memory module the lot goes on after a power cut.
 - Tried for: So many and no more; Another lot; A silence in between
+
+## Grading rig
+
+Cuts and fills: earth from the high places of 21 by 21 cells goes into the low ones. A controller sets level and speed over the data cable.
+
+| | |
+|---|---|
+| Stable id | `grading_rig` |
+| Program | Rungs of the modular controller, over the data cable |
+| Posts | L, N, +, -, ENABLE, SLOW, RESET, READY, RUN, FAULT, FULL, PULSE |
+| Data cable | yes, by its address |
+| Technology | The operator |
+
+### ST-G1 — Level a square
+
+Lets an excavator cut and fill until its square is level, and says how much is still to do. *First steps.*
+
+- Needs: A controller with its supply on the same data cable, and the address set at the device with [T]; The level set at the excavator, or from here
+- Gives: ENABLE and N_SET of the excavator
+- Settings: Address of the excavator 1 to 250, usually 5; Level: 0 its foot, 1 to 4 below, 5 to 8 above 0 to 8, usually 0
+- When something is missing: Does the device not answer, nothing is ordered and the alarm says so. It stops by itself at its level and never goes below it.
+- Tried for: On and off; Done; It does not answer
+
+### ST-G2 — Dig while the soil has a place
+
+Rests while the store in front of the excavator is full, so that no soil is tipped away, and goes on when there is room. *With a condition.*
+
+- Needs: A controller with its supply on the same data cable, and the address set at the device with [T]; A crate at the end of the belt in front of the excavator
+- Gives: ENABLE of the excavator
+- Settings: Address of the excavator 1 to 250, usually 5; Go on at 0 to 4000, usually 100; Rest at 10 to 5000, usually 400
+- When something is missing: Does the device not answer, nothing is ordered and the alarm says so. No crate at the end of the belt: it does not dig, for nobody could count.
+- Tried for: Between the marks; No crate; It does not answer
+
+### ST-G3 — Slowly at the end
+
+Digs at full speed as long as there is much to do, goes to half speed for the last part, and spares current. *Several things together.*
+
+- Needs: A controller with its supply on the same data cable, and the address set at the device with [T]
+- Gives: ENABLE and SLOW of the excavator
+- Settings: Address of the excavator 1 to 250, usually 5; Half speed for the last m3 1 to 5000, usually 60
+- When something is missing: Does the device not answer, nothing is ordered and the alarm says so. Without current it stands and goes on by itself afterwards.
+- Tried for: Fast, then slow, then done; Not switched on; It does not answer
+
+## Earthmover
+
+Moves a hill: 600 cubic metres a minute, 31 by 31 cells, up to 60 m deep. Cuts, fills, and stops when all is level.
+
+| | |
+|---|---|
+| Stable id | `earthmover` |
+| Program | Rungs of the modular controller, over the data cable |
+| Posts | L, N, +, -, ENABLE, SLOW, RESET, READY, RUN, FAULT, FULL, PULSE |
+| Data cable | yes, by its address |
+| Technology | The precision factory |
+
+### ST-G1 — Level a square
+
+Lets an excavator cut and fill until its square is level, and says how much is still to do. *First steps.*
+
+- Needs: A controller with its supply on the same data cable, and the address set at the device with [T]; The level set at the excavator, or from here
+- Gives: ENABLE and N_SET of the excavator
+- Settings: Address of the excavator 1 to 250, usually 5; Level: 0 its foot, 1 to 4 below, 5 to 8 above 0 to 8, usually 0
+- When something is missing: Does the device not answer, nothing is ordered and the alarm says so. It stops by itself at its level and never goes below it.
+- Tried for: On and off; Done; It does not answer
+
+### ST-G2 — Dig while the soil has a place
+
+Rests while the store in front of the excavator is full, so that no soil is tipped away, and goes on when there is room. *With a condition.*
+
+- Needs: A controller with its supply on the same data cable, and the address set at the device with [T]; A crate at the end of the belt in front of the excavator
+- Gives: ENABLE of the excavator
+- Settings: Address of the excavator 1 to 250, usually 5; Go on at 0 to 4000, usually 100; Rest at 10 to 5000, usually 400
+- When something is missing: Does the device not answer, nothing is ordered and the alarm says so. No crate at the end of the belt: it does not dig, for nobody could count.
+- Tried for: Between the marks; No crate; It does not answer
+
+### ST-G3 — Slowly at the end
+
+Digs at full speed as long as there is much to do, goes to half speed for the last part, and spares current. *Several things together.*
+
+- Needs: A controller with its supply on the same data cable, and the address set at the device with [T]
+- Gives: ENABLE and SLOW of the excavator
+- Settings: Address of the excavator 1 to 250, usually 5; Half speed for the last m3 1 to 5000, usually 60
+- When something is missing: Does the device not answer, nothing is ordered and the alarm says so. Without current it stands and goes on by itself afterwards.
+- Tried for: Fast, then slow, then done; Not switched on; It does not answer
+
+## Concrete pump
+
+Presses wet concrete through a hose to a pouring boom, 4 pieces a second. Only concrete: water runs through it without use.
+
+| | |
+|---|---|
+| Stable id | `concrete_pump` |
+| Program | Rungs of the modular controller, over the data cable |
+| Posts | L, N, +, -, ENABLE, SLOW, RESET, READY, RUN, FAULT, FULL, PULSE |
+| Data cable | yes, by its address |
+| Technology | Electrified industry |
+
+### ST-F1 — Pump concrete
+
+Lets a concrete pump work while there is formwork to fill, and says what is missing when it stands. *First steps.*
+
+- Needs: A controller with its supply on the same data cable, and the address set at the device with [T]
+- Gives: ENABLE of the pump
+- Settings: Address of the pump 1 to 250, usually 5
+- When something is missing: Does the device not answer, nothing is ordered and the alarm says so. No formwork left: the pump waits by itself and nothing is lost.
+- Tried for: On and off; It does not answer; What is wrong
+
+### ST-F2 — Pump whole loads
+
+Waits until the hopper of the pump holds a good load, pumps it out and waits for the next, so the pump does not start for every piece. *With a condition.*
+
+- Needs: A controller with its supply on the same data cable, and the address set at the device with [T]
+- Gives: ENABLE of the pump
+- Settings: Address of the pump 1 to 250, usually 5; Begin with 2 to 80, usually 40
+- When something is missing: Does the device not answer, nothing is ordered and the alarm says so. What is in the hopper stays there.
+- Tried for: A load at a time; It does not answer; Not switched on
+
+### ST-F3 — Pour so many
+
+Pumps as many pieces as a floor needs, counts what really went through, and stops. *Several things together.*
+
+- Needs: A controller with its supply on the same data cable, and the address set at the device with [T]
+- Gives: ENABLE of the pump; MADE, what went through for this floor
+- Settings: Address of the pump 1 to 250, usually 5; Pieces 1 to 10000, usually 50
+- When something is missing: Does the device not answer, nothing is ordered and the alarm says so. It counts on after a silence. With a memory module the pour goes on after a power cut.
+- Tried for: So many and no more; Another floor; A silence in between
 
 ## Machine interface
 

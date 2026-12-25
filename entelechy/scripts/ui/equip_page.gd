@@ -60,8 +60,12 @@ func refresh() -> void:
 		_fleet(run())
 	elif run() is PortUnit:
 		_port(run())
+	elif run() is EarthUnit:
+		_earth(run())
 	elif run() is DrillUnit:
 		_drill(run())
+	elif run() is PumpUnit:
+		_pump(run())
 	else:
 		_node(run())
 	if note != "":
@@ -113,9 +117,42 @@ func _drill(u: DrillUnit) -> void:
 	DeskPage.row(left, [["Full speed", func() -> void: _by_hand([["SLOW", 0]])], ["Half speed", func() -> void: _by_hand([["SLOW", 1]])]])
 	_number("Pieces", "many", 1_000_000, 10)
 	DeskPage.row(left, [["Bring up so many", func() -> void: _by_hand([["N_WANT", _asks["many"]]])], ["As many as there are", func() -> void: _by_hand([["N_WANT", -1]])]])
-	DeskPage.say(left, "It rests %s. [T] in front of it changes that." % Drills.STORES[int(b().get("set", 0)) % Drills.STORES.size()], 12, UiKit.DIM)
+	_setting("Rests")
+	_tells(u, [["N_RATE", "pieces a minute"], ["N_WANT", "pieces still asked for, -1 for all there are"], ["N_MADE", "pieces brought up in all"], ["N_LEFT", "pieces left in the ground that it reaches"], ["N_STOCK", "pieces in the store ahead, -1 when there is none"], ["N_HEADS", "heads at work"], ["N_STATE", "state, 0 to 7"], ["ENABLE", "0 lets it stand"], ["SLOW", "1 is half speed"], ["RUN", ""], ["READY", ""], ["FAULT", ""], ["FULL", ""]])
+
+
+func _earth(u: EarthUnit) -> void:
+	DeskPage.head(left, "Told by hand")
+	DeskPage.row(left, [["Let it work", func() -> void: _by_hand([["ENABLE", 1]])], ["Let it stand", func() -> void: _by_hand([["ENABLE", 0]])]])
+	DeskPage.row(left, [["Full speed", func() -> void: _by_hand([["SLOW", 0]])], ["Half speed", func() -> void: _by_hand([["SLOW", 1]])]])
+	_setting("Levels")
+	_number("m3", "many", 1_000_000, 10)
+	DeskPage.row(left, [["Move so many", func() -> void: _by_hand([["N_WANT", _asks["many"]]])], ["Until it is level", func() -> void: _by_hand([["N_WANT", -1]])]])
+	_tells(u, [["N_RATE", "m3 a minute"], ["N_WANT", "m3 still asked for, -1 until it is level"], ["N_MADE", "soil given in all"], ["N_LEFT", "m3 that still stand above the level"], ["N_SET", "level, 0 to %d" % (SiteWork.LIFTS.size() - 1)], ["N_STOCK", "soil in the store ahead, -1 when there is none"], ["N_STATE", "state, 0 to 7"], ["ENABLE", "0 lets it stand"], ["SLOW", "1 is half speed"], ["RUN", ""], ["READY", ""], ["FAULT", ""]])
+
+
+func _pump(u: PumpUnit) -> void:
+	DeskPage.head(left, "Told by hand")
+	DeskPage.row(left, [["Let it work", func() -> void: _by_hand([["ENABLE", 1]])], ["Let it stand", func() -> void: _by_hand([["ENABLE", 0]])]])
+	DeskPage.row(left, [["Full speed", func() -> void: _by_hand([["SLOW", 0]])], ["Half speed", func() -> void: _by_hand([["SLOW", 1]])]])
+	_number("Pieces", "many", 100_000, 10)
+	DeskPage.row(left, [["Pump so many", func() -> void: _by_hand([["N_WANT", _asks["many"]]])], ["All there is", func() -> void: _by_hand([["N_WANT", -1]])]])
+	_tells(u, [["N_WANT", "pieces still asked for, -1 for all there are"], ["N_STOCK", "pieces in its hopper"], ["N_MADE", "pieces pumped in all"], ["N_STATE", "state, 0 to 7"], ["ENABLE", "0 lets it stand"], ["SLOW", "1 is half speed"], ["RUN", ""], ["READY", ""], ["FAULT", "1 without a hose"], ["FULL", "1 when no formwork takes any more"]])
+
+
+## The setting a machine keeps, with keys to change it.
+func _setting(words: String) -> void:
+	var sets: Array = BuildingDB.INFO[b()["kind"]]["sets"]
+	var turn: Callable = func(by: int) -> void:
+		plant.sim.build.configure(cell, "set", posmod(int(b().get("set", 0)) + by, sets.size()))
+		worked.emit("switch")
+		refresh()
+	DeskPage.row(left, [["-", turn.bind(-1)], ["%s %s" % [words, sets[int(b().get("set", 0)) % sets.size()]], turn.bind(1)], ["+", turn.bind(1)]])
+
+
+func _tells(u: NetUnit, list: Array) -> void:
 	DeskPage.head(_table, "What it tells over the data cable")
-	for x: Array in [["N_RATE", "pieces a minute"], ["N_WANT", "pieces still asked for, -1 for all there are"], ["N_MADE", "pieces brought up in all"], ["N_LEFT", "pieces left in the ground that it reaches"], ["N_STOCK", "pieces in the store ahead, -1 when there is none"], ["N_HEADS", "heads at work"], ["N_STATE", "state, 0 to 7"], ["ENABLE", "0 lets it stand"], ["SLOW", "1 is half speed"], ["RUN", ""], ["READY", ""], ["FAULT", ""], ["FULL", ""]]:
+	for x: Array in list:
 		var l: Label = DeskPage.say(_table, "", 14)
 		_cells.append([l, func() -> String: return "%s  %s   %s" % [x[0], u.tag(x[0]), x[1]]])
 

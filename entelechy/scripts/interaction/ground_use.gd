@@ -18,6 +18,7 @@ func _init(interaction: Interaction) -> void:
 
 
 func hide() -> void:
+	i.level.hide()
 	if _frame != null and is_instance_valid(_frame):
 		_frame.queue_free()
 	_frame = null
@@ -76,21 +77,31 @@ func pick(origin: Vector3, dir: Vector3) -> void:
 		i.prompt = "[LMB] Take this height for the hoe: %.2f m   (uneven by %.2f m%s)" % [here, i.chunks.gen.cell_relief(cell), ", set to %.2f m" % level_y if level_y != null else ""]
 	else:
 		i.prompt = "[Hold LMB] Dig %.2f m   (ground %.2f m)" % [STEP, here]
-	if _frame == null:
+	frame(Vector3(cell.x + 0.5, _aim(cell) if HOES.has(id) else here, cell.y + 0.5), Vector3(2 * r + 1, 0.06, 2 * r + 1), true)
+
+
+## A plate where the work would be done.
+func frame(at: Vector3, size: Vector3, ok: bool) -> void:
+	if _frame == null or not is_instance_valid(_frame):
 		_frame = MeshInstance3D.new()
 		_frame.mesh = BoxMesh.new()
-		_frame.material_override = BuildManager._ghost_material(true)
 		_frame.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 		i.build.add_child(_frame)
-	_frame.scale = Vector3(2 * r + 1, 0.06, 2 * r + 1)
-	_frame.position = Vector3(cell.x + 0.5, _aim(cell) if HOES.has(id) else here, cell.y + 0.5)
+	_frame.material_override = BuildManager._ghost_material(ok)
+	_frame.scale = size
+	_frame.position = at
+
+
+## Whether a level is at hand that keeps its height.
+func has_level() -> bool:
+	return i.session.is_creative() or i.session.inventory.count("spirit_level") + i.session.inventory.count("laser_level") > 0
 
 
 ## Height the hoe works to: the one the spirit level was set to while it is in the bag and near, else
 ## that of the cell in the middle.
 func _aim(cell: Vector2i) -> float:
 	var here: float = i.chunks.gen.cell_height(cell)
-	return level_y if level_y != null and absf(level_y - here) <= FAR and (i.session.is_creative() or i.session.inventory.count("spirit_level") > 0) else here
+	return level_y if level_y != null and absf(level_y - here) <= FAR and has_level() else here
 
 
 ## One stroke on a cell. True when the ground changed.
@@ -150,7 +161,7 @@ static func problem(build: BuildManager, to: Dictionary) -> String:
 		if absf(float(to[v]) - gen.height(v.x, v.y)) < 0.005:
 			continue
 		var nature: float = gen.raw(v.x, v.y)
-		if absf(float(to[v]) - nature) > FAR + 0.001:
+		if absf(float(to[v]) - nature) > maxf(FAR, absf(gen.height(v.x, v.y) - nature)) + 0.001: # where a machine went further, a hand may not
 			return "At most %.1f m %s the ground as nature made it" % [FAR, "above" if float(to[v]) > nature else "below"]
 		if minf(nature, float(to[v])) < gen.water_level() + 0.2:
 			return "Too close to the water"

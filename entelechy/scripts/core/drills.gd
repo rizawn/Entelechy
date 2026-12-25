@@ -46,7 +46,7 @@ const MACHINES: Dictionary = {
 	"precision_drill": {"name": "Precision drill", "group": "Processing", "ports": [], "digs": true, "covers": BEHIND, "inertia": 14.0, "friction": 1.4, "source": EraThree.LINE, "wire": true, "holds": 250, "probe": true,
 		"el": {"type": "motor3", "posts": EraThree.PHASES, "v": 400.0, "w": 3000.0, "rpm": 150.0, "eff": 0.9}, "role": "Measures while it drills: load, speed and what lies in the layers it does not reach. Needs no program."},
 	"smart_drill": {"name": "Smart drill", "group": "Processing", "ports": [], "digs": true, "covers": BEHIND, "shop": true, "holds": 300, "probe": true, "sets": STORES,
-		"el": {"type": "housing", "posts": SIGNALS, "v": 400.0, "w": 3500.0, "links": 14}, "role": "Looks along its belt into the crate at the end. [T] tells it when to rest; it goes on by itself when half of that is gone."},
+		"el": {"type": "housing", "posts": SIGNALS, "v": 400.0, "w": 3500.0, "links": 14}, "role": "Looks along its belt into the crate at the end. Open it to say when it shall rest; it goes on by itself when half of that is gone."},
 	"plc_drill": {"name": "Controlled drill", "group": "Processing", "ports": [], "digs": true, "covers": BEHIND, "shop": true, "unit": true, "data": true, "holds": 300, "probe": true, "sets": STORES,
 		"el": {"type": "housing", "posts": SIGNALS, "v": 400.0, "w": 4500.0, "links": 14}, "role": "Made for a controller: ENABLE and SLOW tell it what to do, RUN, FAULT, FULL and a pulse for every load tell what it does. Without wires it just works."},
 	"multi_drill": {"name": "Multi-head drill", "group": "Processing", "ports": [], "digs": true, "covers": [Vector2i(-1, 0), Vector2i(0, -1), Vector2i(-1, -1), Vector2i(0, 1), Vector2i(-1, 1)], "base": 1, "shop": true, "unit": true, "data": true, "holds": 400, "probe": true, "sets": STORES,
@@ -102,7 +102,7 @@ static func rate(kind: String) -> float:
 
 
 static func with_machines(older: Dictionary) -> Dictionary:
-	var out: Dictionary = EraSix.merged(older.merged(Belts.MACHINES), MACHINES)
+	var out: Dictionary = EraSix.merged(older.merged(Belts.MACHINES), MACHINES.merged(SiteWork.MACHINES))
 	out["hydraulic_drill"]["oil"] = true # which hoses fit, see BuildingDB.LINKS
 	return out
 
@@ -112,7 +112,7 @@ static func with_stages(stages: Array[Dictionary]) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for s: Dictionary in stages:
 		var more: Dictionary = s.duplicate()
-		more["unlocks"] = Array(s["unlocks"]) + OPENS.get(s["name"], []) + Belts.OPENS.get(s["name"], [])
+		more["unlocks"] = Array(s["unlocks"]) + OPENS.get(s["name"], []) + Belts.OPENS.get(s["name"], []) + SiteWork.OPENS.get(s["name"], [])
 		out.append(more)
 	return out
 

@@ -78,6 +78,9 @@ static var SPIN: Dictionary = BuildingDB.shared({
 	"plc_drill": {"Spin_Rod": [1.0, Vector3.ZERO, false, "y"]},
 	"multi_drill": {"Spin_H1": [1.0, Vector3.ZERO, false, "y"], "Spin_H2": [1.0, Vector3(0.0, 0.0, -1.0), false, "y"], "Spin_H3": [1.0, Vector3(0.0, 0.0, 1.0), false, "y"]},
 	"hydraulic_drill": {"Spin_Rod": [0.5, Vector3(-0.5, 0.0, 0.5), false, "y"]},
+	"electric_excavator": {"Spin_Wheel": [0.15, Vector3(-1.0, 0.62, 0.0), false, "z"]},
+	"grading_rig": {"Spin_Drum": [0.5, Vector3(-1.10, 0.34, 0.5), false, "z"]},
+	"earthmover": {"Spin_Wheel": [0.1, Vector3(-1.72, 0.86, 0.0), false, "z"]},
 	"cnc_rig": {"Spin_Rod": [1.0, Vector3(-0.5, 0.0, 0.5), false, "y"]},
 	"extraction_station": {"Spin_H1": [1.0, Vector3(0.0, 0.0, -1.0), false, "y"], "Spin_H2": [-1.0, Vector3(0.0, 0.0, 1.0), false, "y"], "Spin_H3": [-1.0, Vector3(-2.0, 0.0, -1.0), false, "y"], "Spin_H4": [1.0, Vector3(-2.0, 0.0, 1.0), false, "y"]},
 	"steam_pump": {"Spin_Main": [1.0, Vector3(0.0, 0.80, 0.24), false, "z"]},
@@ -109,6 +112,7 @@ const PUMPS: PackedStringArray = ["electric_pump", "electric_industrial_pump", "
 ## turn, falls back at once?]
 static var ROCKS: Dictionary = BuildingDB.shared({
 	"sifter": [Vector3.ZERO, Vector3(0.022, 0.0, 0.0), 1.0, false],
+	"steam_excavator": [Vector3(-0.72, 0.72, 0.0), Vector3(0.0, 0.0, -0.22), 0.3, false],
 	"steam_piston_drill": [Vector3.ZERO, Vector3(0.0, 0.16, 0.0), 1.0, true],
 	"trip_hammer": [Vector3(0.07, 0.69, 0.40), Vector3(0.2, 0.0, 0.0), 4.0, true],
 	"assembler": [Vector3.ZERO, Vector3(0.0, 0.09, 0.0), 1.0, true],

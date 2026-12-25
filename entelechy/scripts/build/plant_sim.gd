@@ -31,6 +31,7 @@ var sim: MechSim = null
 var session: GameSession = null
 var current: Circuits = Circuits.new(self)
 var trains: Trains = null
+var pouring: Pouring = null
 var boards: Electronics = null
 var fluids: FluidNet = null
 ## Joules a machine has drawn from its store since the last step (shaft work, not yet converted).
@@ -51,6 +52,7 @@ func _init(s: MechSim) -> void:
 	sim = s
 	session = s.session
 	trains = Trains.new(self)
+	pouring = Pouring.new(self)
 	boards = Electronics.new(self)
 	fluids = FluidNet.new(self)
 
@@ -95,6 +97,7 @@ func refresh() -> void:
 			_taps.append(c)
 	heat.refresh(cells)
 	trains.refresh()
+	pouring.refresh()
 	current.refresh(cells)
 	boards.refresh(cells)
 	fluids.refresh(cells)
@@ -244,6 +247,7 @@ func step() -> void:
 	_flow("water")
 	_flow("steam")
 	trains.step()
+	pouring.step(STEP)
 	boards.step()
 	fluids.step()
 	current.step()

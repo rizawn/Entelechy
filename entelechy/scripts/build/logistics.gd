@@ -239,6 +239,8 @@ static func crate_total(b: Dictionary) -> int:
 ## How many more of `id` a crate takes from movers (its own limit) or by hand (its size).
 static func crate_room(b: Dictionary, id: String, by_hand: bool = false) -> int:
 	var size: int = BuildingDB.CRATES[b["kind"]]
+	if BuildingDB.INFO[b["kind"]].get("only", id) != id:
+		return 0
 	if BuildingDB.like(b["kind"]) == "bin" and not crate_items(b).is_empty() and not crate_items(b).has(id):
 		return 0
 	return maxi((size if by_hand else mini(size, int(b.get("limit", size)))) - crate_total(b), 0)
