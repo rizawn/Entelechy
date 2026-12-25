@@ -3,7 +3,7 @@ extends Control
 ## Title screen: Continue, New world (name, seed, mode), Worlds, Settings, Exit.
 
 signal continue_pressed
-signal new_game_pressed(world_seed: int, mode: String, world_name: String)
+signal new_game_pressed(world_seed: int, mode: String, world_name: String, setup: Dictionary)
 signal settings_pressed
 signal exit_pressed
 
@@ -13,6 +13,8 @@ var _main_box: VBoxContainer = null
 var _new_box: VBoxContainer = null
 var _seed_edit: LineEdit = null
 var _mode: OptionButton = null
+var _about: Label = null # what the mode is
+var _setup: VBoxContainer = null # what it lets one choose
 var _name_edit: LineEdit = null
 var worlds: WorldsList = WorldsList.new()
 var version_label: Label = null
@@ -154,23 +156,35 @@ func _build_new_box(parent: Control) -> void:
 	_new_box.visible = false
 	parent.add_child(_new_box)
 	_new_box.add_child(UiKit.title("New game"))
-	_new_box.add_child(UiKit.label("Name", 14, UiKit.DIM))
+	var two: GridContainer = GridContainer.new() # side by side, so that the longest page fits a small window
+	two.columns = 2
+	two.add_theme_constant_override("h_separation", 12)
+	_new_box.add_child(two)
+	two.add_child(UiKit.label("Name", 14, UiKit.DIM))
+	two.add_child(UiKit.label("World seed: number or any text", 14, UiKit.DIM))
 	_name_edit = LineEdit.new()
-	_name_edit.custom_minimum_size = Vector2(320, 36)
+	_name_edit.custom_minimum_size = Vector2(214, 36)
 	_name_edit.max_length = GameSession.NAME_MAX
 	_name_edit.placeholder_text = "World"
-	_new_box.add_child(_name_edit)
-	_new_box.add_child(UiKit.label("World seed (number or any text, empty = random)", 14, UiKit.DIM))
+	two.add_child(_name_edit)
 	_seed_edit = LineEdit.new()
-	_seed_edit.custom_minimum_size = Vector2(320, 36)
+	_seed_edit.custom_minimum_size = Vector2(214, 36)
 	_seed_edit.max_length = 24
 	_seed_edit.placeholder_text = "random"
-	_new_box.add_child(_seed_edit)
+	two.add_child(_seed_edit)
 	_new_box.add_child(UiKit.label("Mode", 14, UiKit.DIM))
 	_mode = OptionButton.new()
-	_mode.add_item("Survival: gather and craft everything", 0)
-	_mode.add_item("Creative: machines cost nothing", 1)
+	for m: String in WorldRules.NAMES:
+		_mode.add_item(WorldRules.NAMES[m])
+	_mode.item_selected.connect(func(_n: int) -> void: _show_mode())
 	_new_box.add_child(_mode)
+	_about = UiKit.label("", 13, UiKit.DIM)
+	_about.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	_about.custom_minimum_size = Vector2(440, 0)
+	_new_box.add_child(_about)
+	_setup = VBoxContainer.new()
+	_new_box.add_child(_setup)
+	_show_mode()
 	var row: HBoxContainer = HBoxContainer.new()
 	row.add_theme_constant_override("separation", 10)
 	_new_box.add_child(row)
@@ -189,7 +203,7 @@ func set_save_info(info: Dictionary) -> void:
 	_continue.disabled = state != "ok"
 	match state:
 		"ok":
-			var bits: String = "%s: seed %d, %s mode, %d min played" % [String(info["name"]), int(info["seed"]), String(info["mode"]), int(info["minutes"])]
+			var bits: String = "%s: seed %d, %s, %d min played" % [String(info["name"]), int(info["seed"]), WorldRules.title(info["mode"]).to_lower(), int(info["minutes"])]
 			if bool(info.get("backup", false)):
 				bits += ". Recovered from the backup file"
 			_info.text = bits
@@ -222,6 +236,47 @@ func _show_new() -> void:
 	_name_edit.grab_focus()
 
 
+func mode_now() -> String:
+	return WorldRules.NAMES.keys()[_mode.selected]
+
+
+## The list of challenges, or one line for every rule.
+func _show_mode() -> void:
+	_about.text = WorldRules.TEXTS[mode_now()]
+	InventoryPanel.clear(_setup)
+	if mode_now() == GameSession.MODE_CHALLENGE:
+		_choice("Challenge", "id", Challenges.LIST.values().map(func(c: Dictionary) -> String: return c["name"]), Challenges.LIST.keys(), 0).item_selected.connect(func(n: int) -> void: _about.text = Challenges.LIST.values()[n]["text"])
+		_about.text = Challenges.LIST.values()[0]["text"]
+	if mode_now() == GameSession.MODE_CUSTOM:
+		for k: String in WorldRules.OPTIONS:
+			var o: Array = WorldRules.OPTIONS[k]
+			_choice(o[0], k, (o[1] as Dictionary).values(), (o[1] as Dictionary).keys(), (o[1] as Dictionary).keys().find(o[2]))
+
+
+func _choice(text: String, key: String, words: Array, values: Array, now: int) -> OptionButton:
+	var row: HBoxContainer = HBoxContainer.new()
+	_setup.add_child(row)
+	var l: Label = UiKit.label(text, 14, UiKit.DIM)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(l)
+	var o: OptionButton = OptionButton.new()
+	for w: String in words:
+		o.add_item(w)
+	o.select(now)
+	o.set_meta("key", key)
+	o.set_meta("values", values)
+	row.add_child(o)
+	return o
+
+
+func setup_now() -> Dictionary:
+	var out: Dictionary = {}
+	for row: Node in _setup.get_children():
+		var o: OptionButton = row.get_child(1)
+		out[o.get_meta("key")] = o.get_meta("values")[o.selected]
+	return out
+
+
 ## Digits become the seed itself; any other text is hashed so the same words give the same world.
 static func parse_seed(text: String, rng: RandomNumberGenerator) -> int:
 	var t: String = text.strip_edges()
@@ -235,6 +290,5 @@ static func parse_seed(text: String, rng: RandomNumberGenerator) -> int:
 func _start_new() -> void:
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.randomize()
-	var mode: String = GameSession.MODE_CREATIVE if _mode.selected == 1 else GameSession.MODE_SURVIVAL
 	var called: String = _name_edit.text.strip_edges()
-	new_game_pressed.emit(parse_seed(_seed_edit.text, rng), mode, called if called != "" else "World")
+	new_game_pressed.emit(parse_seed(_seed_edit.text, rng), mode_now(), called if called != "" else "World", setup_now())

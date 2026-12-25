@@ -160,6 +160,9 @@ func _process(delta: float) -> void:
 			_quest_clock = 0.5
 			_look_around()
 			var news: PackedStringArray = Quests.update(session, sim)
+			var won: String = Challenges.watch(sim, 0.5)
+			if won != "":
+				news.append(won)
 			for line: String in news:
 				toast.emit(line, 1)
 			if not news.is_empty():

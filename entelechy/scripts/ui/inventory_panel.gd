@@ -12,7 +12,7 @@ signal craft_requested(recipe: String, times: int)
 signal said(text: String)
 signal templates_asked
 
-const TABS: PackedStringArray = ["Inventory", "Recipes", "Storage", "Machine", "Factory", "Planner", "Plans", "Works", "Journal"]
+const TABS: PackedStringArray = ["Inventory", "Recipes", "Storage", "Machine", "Factory", "Planner", "Plans", "Works", "Fixtures", "Journal"]
 
 var tab: String = "Inventory"
 var crate: Variant = null # cell of the opened crate
@@ -64,7 +64,7 @@ func _init() -> void:
 	box.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	_scroll.add_child(box)
 	pages = {"Inventory": InventoryTab.new(self), "Recipes": RecipesTab.new(self), "Storage": StorageTab.new(self),
-		"Machine": MachineTab.new(self), "Factory": FactoryTab.new(self), "Planner": PlannerTab.new(self), "Plans": PlansTab.new(self), "Works": WorksTab.new(self), "Journal": JournalTab.new(self)}
+		"Machine": MachineTab.new(self), "Factory": FactoryTab.new(self), "Planner": PlannerTab.new(self), "Plans": PlansTab.new(self), "Works": WorksTab.new(self), "Fixtures": FixturesTab.new(self), "Journal": JournalTab.new(self)}
 	for t: String in TABS:
 		box.add_child(pages[t])
 
@@ -120,13 +120,13 @@ func refresh(s: GameSession) -> void:
 		crate = null
 	if machine != null and not session.buildings.has(machine):
 		machine = null
-	if (tab == "Storage" and crate == null) or (tab == "Machine" and machine == null):
+	if (tab == "Storage" and crate == null) or (tab == "Machine" and machine == null) or (tab == "Fixtures" and s.mode != GameSession.MODE_LAB):
 		tab = "Inventory"
 	if not carry.is_empty() and _held(carry["from"]) != carry["id"]:
 		carry = {}
 	for t: String in TABS:
 		(_tab_buttons[t] as Button).set_pressed_no_signal(t == tab)
-		(_tab_buttons[t] as Button).visible = (t != "Storage" or crate != null) and (t != "Machine" or machine != null)
+		(_tab_buttons[t] as Button).visible = (t != "Storage" or crate != null) and (t != "Machine" or machine != null) and (t != "Fixtures" or s.mode == GameSession.MODE_LAB)
 		(pages[t] as Control).visible = t == tab
 	_note.text = pages[tab].call("refresh")
 	_note.visible = _note.text != ""

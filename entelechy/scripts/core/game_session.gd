@@ -5,6 +5,9 @@ extends RefCounted
 
 const MODE_SURVIVAL: String = "survival"
 const MODE_CREATIVE: String = "creative"
+const MODE_LAB: String = "laboratory"
+const MODE_CHALLENGE: String = "challenge"
+const MODE_CUSTOM: String = "custom"
 const SEED_MAX: int = 999_999_999_999
 const COORD_LIMIT: int = 1_000_000
 const POS_LIMIT: float = 10_000_000.0
@@ -18,6 +21,8 @@ var world_seed: int = 1
 ## Terrain recipe this world was made with (WorldGen.VERSION for new worlds).
 var world_version: int = WorldGen.VERSION
 var mode: String = MODE_SURVIVAL
+var rules: Dictionary = WorldRules.usual() # differ from the usual in custom worlds only
+var challenge: Dictionary = {} # {id, held, done} in a challenge, see Challenges
 var inventory: Inventory = Inventory.new()
 ## Vector2i cell -> {kind: String, rot: int} plus, where they apply: on: bool (clutch, brake),
 ## gear: int (gearbox), link: Vector2i (belt), items (crates, movers; see Logistics), limit: int
@@ -84,19 +89,28 @@ func make_gen() -> WorldGen:
 	for c: Array in deposits["skip_3"]:
 		gen.no_fields[Vector2i(c[0], c[1])] = true
 	gen.edits = terrain
+	gen.level = mode == MODE_LAB
+	gen.ore = rules["ore"]
 	return gen
 
 
 func is_creative() -> bool:
-	return mode == MODE_CREATIVE
+	return mode in [MODE_CREATIVE, MODE_LAB]
 
 
-static func create_new(seed_value: int, mode_value: String) -> GameSession:
+## `setup`: the rules of a custom world, or {"id": ...} of a challenge.
+static func create_new(seed_value: int, mode_value: String, setup: Dictionary = {}) -> GameSession:
 	var s: GameSession = GameSession.new()
 	s.world_seed = clampi(seed_value, 0, SEED_MAX)
-	s.mode = mode_value if mode_value == MODE_CREATIVE else MODE_SURVIVAL
+	s.mode = mode_value if WorldRules.NAMES.has(mode_value) else MODE_SURVIVAL
 	s.dirty = true
 	Designs.open(s)
+	if s.mode == MODE_CUSTOM:
+		var own: Variant = WorldRules.read(setup)
+		s.rules = own if own != null else WorldRules.usual()
+		WorldRules.know(s, int(s.rules["start"]))
+	if s.mode == MODE_CHALLENGE:
+		Challenges.open(s, setup.get("id", Challenges.LIST.keys()[0]))
 	return s
 
 
@@ -167,6 +181,8 @@ func to_payload() -> Dictionary:
 		"seed": world_seed,
 		"world_version": world_version,
 		"mode": mode,
+		"rules": rules.duplicate(),
+		"challenge": challenge.duplicate(),
 		"name": world_name,
 		"slots": inventory.slots.duplicate(true),
 		"buildings": blds,
@@ -218,9 +234,19 @@ static func from_payload(data: Variant) -> Dictionary:
 	s.world_version = ver_v
 
 	var mode_v: Variant = d.get("mode")
-	if typeof(mode_v) != TYPE_STRING or (mode_v != MODE_SURVIVAL and mode_v != MODE_CREATIVE):
+	if typeof(mode_v) != TYPE_STRING or not WorldRules.NAMES.has(mode_v):
 		return _bad("unknown game mode")
 	s.mode = mode_v
+	if s.mode == MODE_CUSTOM:
+		var own_rules: Variant = WorldRules.read(d.get("rules", {}))
+		if own_rules == null:
+			return _bad("unknown rules")
+		s.rules = own_rules
+	if s.mode == MODE_CHALLENGE:
+		var task: Variant = Challenges.read(d.get("challenge"))
+		if task == null:
+			return _bad("unknown challenge")
+		s.challenge = task
 
 	var own: String = Designs.read(d.get("designs"), s) # items in the world may come from them
 	if own != "":
@@ -251,6 +277,8 @@ static func from_payload(data: Variant) -> Dictionary:
 		var prop_err: String = BuildingIo.read(e, s.buildings[cell])
 		if prop_err != "":
 			return _bad(prop_err)
+		if s.mode != MODE_LAB:
+			s.buildings[cell].erase("fixture")
 	for cell: Vector2i in s.buildings:
 		if s.buildings[cell].has("link") and not s.buildings.has(s.buildings[cell]["link"]):
 			return _bad("belt leads to a missing pulley")

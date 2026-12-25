@@ -137,7 +137,7 @@ static func worlds(dir: String = DEFAULT_PATH.get_base_dir()) -> Array[Dictionar
 		var r: Dictionary = load_game(path)
 		if r["ok"]:
 			var s: GameSession = r["session"]
-			w.merge({"state": "ok", "name": s.world_name, "seed": s.world_seed, "mode": s.mode, "minutes": int(s.play_seconds / 60.0),
+			w.merge({"state": "ok", "name": s.world_name, "seed": s.world_seed, "mode": s.mode, "task": s.challenge.duplicate(), "rules": WorldRules.words(s.rules), "minutes": int(s.play_seconds / 60.0),
 				"stage": Quests.tier(s), "backup": r["used_backup"], "version": int(_read_file(path).get("version", VERSION))}, true)
 		else:
 			w["error"] = r["error"]

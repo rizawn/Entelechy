@@ -10,6 +10,7 @@ signal acted(action: String, pos: Vector3)
 signal felled(pos: Vector3)
 ## The player opened a storage crate, a machine or a workbench.
 signal crate_opened(cell: Vector2i)
+signal fixture_opened(cell: Variant)
 signal machine_opened(cell: Vector2i)
 signal board_opened(cell: Vector2i)
 
@@ -214,6 +215,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		hand.undo_build()
 	elif event.is_action_pressed("copy") and (rig.first_person or event is InputEventKey):
 		hand.copy_hovered()
+	elif event.is_action_pressed("fixture") and session.mode == GameSession.MODE_LAB:
+		fixture_opened.emit(hover.get("machine", hover.get("cell")))
 	elif event.is_action_pressed("paste"):
 		hand.paste_hovered()
 	elif event.is_action_pressed("configure"):

@@ -192,6 +192,9 @@ func bind(s: GameSession, inter: Interaction, camera_rig: CameraRig, debug_fn: C
 	_craft_panel.sim = interaction.sim
 	_craft_panel.plan_use = interaction.plans
 	_craft_panel.site_use = interaction.site
+	interaction.fixture_opened.connect(func(cell: Variant) -> void:
+		(_craft_panel.pages["Fixtures"] as FixturesTab).cell = cell
+		open_tab("Fixtures"))
 	session.inventory.changed.connect(refresh_inventory)
 	# No interaction.toast connection here: Main routes toasts via WorldView (single path).
 	interaction.state_changed.connect(refresh_inventory)
@@ -283,7 +286,7 @@ func refresh_inventory() -> void:
 	if session == null:
 		return
 	var cam: String = "First person" if rig.first_person else "Engineering camera"
-	_mode_label.text = "%s  [V]    %s mode%s" % [cam, "Creative" if session.is_creative() else "Survival",
+	_mode_label.text = "%s  [V]    %s%s" % [cam, WorldRules.title(session.mode) + (": nothing here leaves this world" if session.mode == GameSession.MODE_LAB else ""),
 		"    (debug hidden: window too small)" if debug_suppressed else ""]
 	_refresh_slots()
 	if crafting_open:

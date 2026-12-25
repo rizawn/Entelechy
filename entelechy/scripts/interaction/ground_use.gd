@@ -33,7 +33,7 @@ func gather(id: String) -> void:
 	var def: Dictionary = ItemDB.RESOURCES[src["kind"]]
 	var tool: Dictionary = ItemDB.TOOLS.get(i.held(), {"for": [], "wait": 0.0})
 	var fitting: bool = (tool["for"] as Array).has(src["kind"])
-	var got: Dictionary = {def["item"]: int(def["per_hit"])}
+	var got: Dictionary = {def["item"]: int(def["per_hit"]) * int(i.session.rules["hand"])}
 	got.merge(def["extra"])
 	if not i.session.inventory.fits(got):
 		i._gather_cd = ItemDB.BARE_HANDS_WAIT

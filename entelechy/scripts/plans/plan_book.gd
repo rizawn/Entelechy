@@ -80,6 +80,8 @@ static func tests_of(e: Dictionary, v: Dictionary) -> Array:
 
 ## A whole works may be built as soon as its machines may.
 static func unlocked(s: GameSession, id: String) -> bool:
+	if s.mode == GameSession.MODE_CHALLENGE and of(id)["sort"] == "site":
+		return false # there a layout of one's own is what counts
 	return lacks(s, id).is_empty() if of(id)["sort"] == "site" else s.is_creative() or Quests.tier(s) >= LateEras.stage_of(of(id)["tier"])
 
 

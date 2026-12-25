@@ -48,6 +48,8 @@ var worked: Dictionary = {} # Fields.used() of those that were dug in; never cha
 ## Ground the player reshaped: grid vertex -> height. Shared with GameSession.terrain. Only the main
 ## thread changes it, and only while no chunk is being computed (ChunkManager.reshape).
 var edits: Dictionary = {}
+var level: bool = false # a laboratory: flat to the river, nothing grows and nothing lies there
+var ore: float = 1.0 # how much the fields hold against the usual
 var _base: FastNoiseLite = FastNoiseLite.new()
 var _hills: FastNoiseLite = FastNoiseLite.new()
 var _detail: FastNoiseLite = FastNoiseLite.new()
@@ -99,6 +101,8 @@ func untouched() -> WorldGen:
 	g.no_deposits_2 = no_deposits_2
 	g.no_fields = no_fields
 	g.worked = worked
+	g.level = level
+	g.ore = ore
 	g._fields = _fields
 	g._lock = _lock
 	return g
@@ -131,7 +135,7 @@ func raw(x: float, z: float, grain: float = 0.0) -> float:
 		h += _relief(x, z)
 	var d: float = sqrt(x * x + z * z)
 	var t: float = smoothstep(FLAT_R, BLEND_R, d)
-	h = lerpf(PLATEAU_H, h, t)
+	h = lerpf(PLATEAU_H, h, 0.0 if level else t)
 	if version >= 3:
 		var off: float = absf(_river_offset(x, z))
 		if off < RIVER_HALF + TERRACE_W + RIVER_BLEND:
@@ -264,6 +268,8 @@ func chunk_seed(c: Vector2i) -> int:
 ## without bumping the save version.
 ## Each entry: {id, kind, index, pos: Vector3, scale: float, yaw: float}
 func chunk_resources(c: Vector2i) -> Array[Dictionary]:
+	if level:
+		return []
 	var rng: RandomNumberGenerator = RandomNumberGenerator.new()
 	rng.seed = chunk_seed(c)
 	var origin: Vector2 = chunk_origin(c)

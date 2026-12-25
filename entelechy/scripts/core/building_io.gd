@@ -46,6 +46,10 @@ static func read(e: Dictionary, b: Dictionary) -> String:
 				(b["items"] as Array).append([String(it[0]), int(it[1])])
 		else:
 			return "items in a machine that holds none"
+	if e.has("fixture"):
+		b["fixture"] = Fixtures.read(e["fixture"], b["kind"])
+		if b["fixture"] == null:
+			return "unknown test fixture"
 	for prop: Array in [["limit", 1, 9999], ["turn", 0, 3]]:
 		if e.has(prop[0]):
 			b[prop[0]] = GameSession._int_in(e[prop[0]], prop[1], prop[2])
@@ -144,7 +148,7 @@ static func _read_plant(e: Dictionary, b: Dictionary) -> String:
 ## Everything of a building that is not its place, as plain JSON values.
 static func write(b: Dictionary, row: Dictionary) -> void:
 	for prop: String in ["on", "gear", "items", "limit", "turn", "filter", "water", "steam", "heat", "fuel", "burnt", "volts", "charge", "hot", "wait", "push", "sum", "in", "set", "cycle", "ooze",
-			"fit", "tripped", "drop", "reach", "phase", "grip", "coals", "tray", "held", "gears", "vein", "job", "sheet", "scrap", "bins", "stop"]:
+			"fit", "tripped", "drop", "reach", "phase", "grip", "coals", "tray", "held", "gears", "vein", "job", "sheet", "scrap", "bins", "stop", "fixture"]:
 		if b.has(prop):
 			row[prop] = b[prop].duplicate(true) if b[prop] is Dictionary or b[prop] is Array else b[prop]
 	if row.get("held") is bool:

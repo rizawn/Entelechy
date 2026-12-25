@@ -80,6 +80,8 @@ static func value(plant: PlantSim, c: Vector2i, what: String) -> float:
 static func volts(plant: PlantSim, cell: Vector2i, b: Dictionary, supply: float) -> float:
 	if supply < LEAST_V:
 		return 0.0
+	if b.has("fixture"):
+		return volts_for(int(b["fixture"]["p"]) / 100.0)
 	var at: Variant = target(plant, cell, b)
 	return 0.0 if at == null else volts_for(value(plant, at, BuildingDB.INFO[b["kind"]]["reads"]) / full(b["kind"], b))
 

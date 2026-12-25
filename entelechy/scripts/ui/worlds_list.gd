@@ -46,8 +46,11 @@ static func describe(w: Dictionary) -> String:
 	var when: String = Time.get_datetime_string_from_unix_time(int(w["time"]) + int(Time.get_time_zone_from_system()["bias"]) * 60, true).left(16)
 	if w["state"] != "ok":
 		return "Damaged: %s\n%s" % [w["error"], when]
-	var stage: String = "Creative" if w["mode"] == GameSession.MODE_CREATIVE else \
-		"Survival, " + Quests.place_name(w["stage"])
+	var stage: String = WorldRules.title(w["mode"])
+	if w["mode"] in [GameSession.MODE_SURVIVAL, GameSession.MODE_CUSTOM]:
+		stage += ", " + Quests.place_name(w["stage"]) + ("" if w["rules"] == "" else " (%s)" % w["rules"])
+	elif w["mode"] == GameSession.MODE_CHALLENGE:
+		stage += ": %s%s" % [Challenges.LIST[w["task"]["id"]]["name"], ", done " + Challenges.result(w["task"]) if float(w["task"]["done"]) > 0.0 else ""]
 	var text: String = "%s\nSeed %d   %d min played   last %s" % [stage, w["seed"], w["minutes"], when]
 	if w["backup"]:
 		text += "\nThe main file is damaged; its backup will be used."

@@ -113,10 +113,10 @@ func _save_info() -> Dictionary:
 
 
 ## With a name the world gets a file of its own; without one it uses save_path (tests).
-func new_game(world_seed: int, mode: String, world_name: String = "") -> void:
+func new_game(world_seed: int, mode: String, world_name: String = "", setup: Dictionary = {}) -> void:
 	if not native_ok():
 		return
-	var s: GameSession = GameSession.create_new(world_seed, mode)
+	var s: GameSession = GameSession.create_new(world_seed, mode, setup)
 	if world_name != "":
 		s.world_name = world_name
 		save_path = SaveManager.free_path(world_name, save_path.get_base_dir())

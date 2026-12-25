@@ -96,7 +96,7 @@ func _count() -> void:
 	if int(b.get("want", -1)) > 0:
 		b["want"] = maxi(int(b["want"]) - made, 0)
 	if (b.get("bits", {}) as Dictionary).has(CROWN):
-		b["bits"][CROWN] = float(b["bits"][CROWN]) + made / CROWN_LIFE
+		b["bits"][CROWN] = float(b["bits"][CROWN]) + made / CROWN_LIFE * float(plant.session.rules["wear"])
 		if float(b["bits"][CROWN]) >= 1.0:
 			b["bits"].erase(CROWN)
 

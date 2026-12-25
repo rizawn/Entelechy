@@ -18,6 +18,7 @@ const ALARMS: PackedStringArray = ["", "NO MATERIAL", "NOT CLAMPED", "TOOL MISSI
 var prog: CncText = null
 var item: String = "" # what a good one is called
 var host: Object = null
+var wear: float = 1.0 # a rule of the world
 var tools: Dictionary = {} # number -> wear 0 to 1. One that is not here is missing
 var s: Dictionary = {}
 var takes: Dictionary = {"START": 0, "STOP": 0, "GUARD": 1, "CLAMPED": -1}
@@ -94,7 +95,7 @@ func step(dt: float = 0.1) -> void:
 		var t: int = s["piece"].get("tool", 0)
 		if tools.has(t) and s.get("cm3", 0.0) > 0.0:
 			var cm3: float = float(s["cm3"]) * share
-			tools[t] = float(tools[t]) + cm3 * WEAR[prog.stock["of"]] * (DRY if float(s["cool"]) <= 0.0 else 1.0)
+			tools[t] = float(tools[t]) + cm3 * wear * WEAR[prog.stock["of"]] * (DRY if float(s["cool"]) <= 0.0 else 1.0)
 			s["cool"] = maxf(float(s["cool"]) - cm3, 0.0)
 			s["chips"] = float(s["chips"]) + cm3
 			if float(tools[t]) >= 1.0:

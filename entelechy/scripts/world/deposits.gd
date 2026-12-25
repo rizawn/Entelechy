@@ -25,7 +25,7 @@ static func is_patch(kind: String) -> bool:
 
 ## The kind a chunk carries, "" for most.
 static func kind_of(gen: WorldGen, c: Vector2i) -> String:
-	if gen.no_deposits.has(c):
+	if gen.level or gen.no_deposits.has(c):
 		return ""
 	if maxi(absi(c.x), absi(c.y)) == HOME: # sixteen chunks around the start, every kind twice
 		var ring: int = (c.x + HOME) * 5 + c.y + HOME
@@ -42,7 +42,7 @@ static func kind_of(gen: WorldGen, c: Vector2i) -> String:
 ## The same for the second layer.
 static func kind_2_of(gen: WorldGen, c: Vector2i) -> String:
 	var ring: int = maxi(absi(c.x), absi(c.y))
-	if gen.no_deposits_2.has(c) or ring < HOME_2:
+	if gen.level or gen.no_deposits_2.has(c) or ring < HOME_2:
 		return ""
 	if ring == HOME_2: # twenty-four chunks, every kind three times
 		var n: int = 0

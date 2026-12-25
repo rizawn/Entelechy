@@ -27,6 +27,7 @@ const BINDINGS: Array = [
 	[&"build_undo", "Take back the last thing built", "Z", [KEY_Z], []],
 	[&"copy", "Take what you look at into the hand to build more", "Middle mouse (first person) / G", [KEY_G], [MOUSE_BUTTON_MIDDLE]],
 	[&"paste", "Set the machine you look at like the one taken last", "H", [KEY_H], []],
+	[&"fixture", "Laboratory: make a test fixture of the machine", "K", [KEY_K], []],
 	[&"configure", "Open the machine: recipe, contents, output", "T", [KEY_T], []],
 	[&"remove", "Remove building under cursor", "X / Delete", [KEY_X, KEY_DELETE], []],
 	[&"hotbar_1", "Hotbar slot 1", "1", [KEY_1], []],

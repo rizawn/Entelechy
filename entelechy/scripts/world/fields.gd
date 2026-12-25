@@ -12,7 +12,7 @@ const FIRST: int = 3000
 const PER_CHUNK: int = 10 # numbers of one field
 const REACH: float = 20.0 # metres a field may stretch from its middle, below the side of a chunk
 const LAYERS: PackedStringArray = ["surface", "intermediate", "deep"]
-const MOST: int = 6_000_000 # in one layer
+const MOST: int = 30_000_000 # in one layer, in a world with five times the ore
 ## Class -> [least and most radius, least and most of what is near the surface, part of that in the first layer, chance and least and most of the deep layer].
 const CLASSES: Dictionary = {
 	"seam": [5.5, 7.0, 10_000, 30_000, 1.0, 0.0, 0, 0],
@@ -82,6 +82,9 @@ static func _make(gen: WorldGen, c: Vector2i, n: int, kind: String) -> Dictionar
 	var top: int = int(near_top * float(x[4])) / 100 * 100
 	var deep: int = rng.randi_range(x[6], x[7]) / 1000 * 1000 if rng.randf() < float(x[5]) else 0
 	var good_: float = rng.randf()
+	near_top = int(near_top * gen.ore)
+	top = int(top * gen.ore)
+	deep = int(deep * gen.ore)
 	return {"id": GameSession.resource_id(c, FIRST + n * PER_CHUNK), "kind": kind, "pos": best, "r": r, "class": cls,
 		"quality": 1.0 if home else 1.5 if good_ < 0.25 or cls == "rich" and good_ < 0.5 else 0.5 if good_ > 0.75 and cls != "rich" else 1.0,
 		"store": [top, near_top - top, deep], "turn": rng.randf_range(0.0, 100.0)}

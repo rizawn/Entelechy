@@ -22,6 +22,7 @@ func _load() -> void:
 	recipe = e()["recipe"]
 	var j: Dictionary = job_of(recipe)
 	core = CncCore.new(CncText.read(j["text"], j["machine"]), self)
+	core.wear = plant.session.rules["wear"]
 	core.item = (RecipeDB.RECIPES[recipe]["out"] as Dictionary).keys()[0]
 	if b.get("cnc", {}).get("recipe", "") == recipe:
 		core.again(b["cnc"]["core"])

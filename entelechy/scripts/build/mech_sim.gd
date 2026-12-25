@@ -142,6 +142,8 @@ func _tick() -> void:
 	for cell: Vector2i in plant.loads: # what a dynamo's shaft really received
 		if BuildingDB.like(session.buildings[cell]["kind"]) == "small_dynamo":
 			plant.drawn[cell] = float(plant.drawn.get(cell, 0.0)) + absf(float(plant.loads[cell]) * _out[(net.node_of[cell] as Vector2i).x * OUT]) * TICK
+	if session.mode == GameSession.MODE_LAB and ticks_run % 6 == 0:
+		Fixtures.step(self)
 	if ticks_run % PlantSim.TICKS == 3:
 		plant.step()
 	else:
@@ -254,7 +256,7 @@ func load_of(cell: Vector2i) -> float:
 		"conveyor", "conveyor_corner", "inclined_conveyor":
 			return 0.4 * (b.get("items", []) as Array).size()
 	var e: Dictionary = session.crushers.get(cell, {})
-	return float(Processing.recipe_of(e)["load"]) if not e.is_empty() and Processing.can_work(e) else 0.0
+	return float(Processing.recipe_of(e)["load"]) * float(session.rules["load"]) if not e.is_empty() and Processing.can_work(e) else 0.0
 
 
 func _process_machines() -> void:
@@ -542,6 +544,8 @@ func _curve(s: int) -> PackedFloat64Array:
 ## One line saying what a machine is doing and, when it is not working, exactly why.
 func diagnose(cell: Vector2i) -> String:
 	refresh()
+	if session.buildings[cell].has("fixture"):
+		return Fixtures.say(session.buildings[cell])
 	var text: String = ShaftText.diagnose(self, cell) if net.node_of.has(cell) else PlantText.diagnose(self, cell)
 	if text.begins_with("OUTPUT BLOCKED") and session.crushers.has(cell): # and where it is stuck
 		var to: Vector2i = BuildingDB.ahead_of(cell, session.buildings[cell])

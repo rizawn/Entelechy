@@ -14,6 +14,13 @@ func refresh() -> String:
 	InventoryPanel.clear(self)
 	var s: GameSession = panel.session
 	var now: int = Quests.tier(s)
+	if not s.challenge.is_empty():
+		_text(Challenges.LIST[s.challenge["id"]]["name"], UiKit.ACCENT, 17)
+		_text(Challenges.LIST[s.challenge["id"]]["text"], UiKit.TEXT)
+		_text(Challenges.text(panel.sim).get_slice("\n", 0) if float(s.challenge["done"]) > 0.0 else "\n".join(Challenges.text(panel.sim).split("\n").slice(1)), UiKit.GOOD if float(s.challenge["done"]) > 0.0 else UiKit.DIM)
+		return WorldRules.TEXTS[s.mode]
+	if WorldRules.words(s.rules) != "":
+		_text("Rules of this world: %s." % WorldRules.words(s.rules), UiKit.DIM)
 	for t in range(1, Quests.TIERS.size() + 1):
 		var era: int = Quests.ENDS.find(t - 1) + 1
 		if t == 1 or era > 0:
@@ -30,7 +37,7 @@ func refresh() -> String:
 		"Several power sources may push one line if they turn it the same way. Shafts in a closed loop lock it.",
 		"Aim at a machine to see what it does and why it stands still. N shows shafts, steam, water and current in colour, one after the other."]:
 		_text(line, UiKit.DIM)
-	return "Creative: everything is open. The goals count in survival worlds." if s.is_creative() else "Finish the goals of a stage to open what stands under it. Click a picture for its recipe."
+	return "%s: everything is open. The goals count in survival worlds." % WorldRules.title(s.mode) if s.is_creative() else "Finish the goals of a stage to open what stands under it. Click a picture for its recipe."
 
 
 func _stage(t: int, now: int) -> Control:

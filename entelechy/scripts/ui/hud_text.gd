@@ -42,6 +42,8 @@ static func patch_debug_text(text: String, static_bytes: int = -1) -> String:
 
 ## Stage, its open goals and their progress: the short form of the journal.
 static func quest_text(session: GameSession, sim: MechSim) -> String:
+	if not session.challenge.is_empty():
+		return Challenges.text(sim)
 	var t: int = Quests.tier(session)
 	if t > Quests.TIERS.size():
 		return "Every stage is done. The journal (J) shows the roadmap."
