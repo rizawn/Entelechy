@@ -69,10 +69,10 @@ func _parts(id: String) -> Array:
 
 func _read(dir: String) -> void:
 	for run: String in DirAccess.get_directories_at(dir):
-		for line: String in FileAccess.get_file_as_string(dir.path_join(run).path_join("log")).split("\n"):
+		for line: String in FileAccess.get_file_as_string(dir.path_join(run).path_join("log.txt")).split("\n"):
 			if line.begins_with("PASS  ") or line.begins_with("FAIL  "):
 				tests[line.get_slice(" :: ", 1).get_slice(" ", 0).strip_edges()] = line.begins_with("PASS")
-		var at: String = dir.path_join(run).path_join("u/Godot/app_userdata/Entelechy/book")
+		var at: String = dir.path_join(run).path_join("Roaming/Godot/app_userdata/Entelechy/book")
 		for x: String in Array(DirAccess.get_files_at(at)).filter(func(n: String) -> bool: return n.begins_with("BP-")) if DirAccess.dir_exists_absolute(at) else []:
 			book[x.trim_suffix(".json")] = JSON.parse_string(FileAccess.get_file_as_string(at.path_join(x)))
 
