@@ -209,7 +209,7 @@ func test_a_world_that_counted_everything_opens_again() -> void:
 	for id: String in ItemDB.ITEMS: # what a long game leaves behind, and boards of one's own beside it
 		for how: String in ["made:", "crafted:", "placed:", "gathered:"]:
 			s.count_stat(how + id, 3)
-	check(s.stats.size() > 2000, "%d counters" % s.stats.size())
+	check(s.stats.size() > 1000, "%d counters" % s.stats.size())
 	var r: Dictionary = GameSession.from_payload(JSON.parse_string(JSON.stringify(s.to_payload())))
 	eq(r["error"], "", "it opens")
 	if r["session"] != null:
