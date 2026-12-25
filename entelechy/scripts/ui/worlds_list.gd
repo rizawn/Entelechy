@@ -14,7 +14,7 @@ var _doomed: String = ""
 
 func _init() -> void:
 	add_theme_constant_override("separation", 10)
-	add_child(UiKit.label("Worlds", 22))
+	add_child(UiKit.title("Worlds"))
 	var scroll: ScrollContainer = ScrollContainer.new()
 	scroll.custom_minimum_size = Vector2(440, 330)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
@@ -58,6 +58,7 @@ static func describe(w: Dictionary) -> String:
 
 func _row(w: Dictionary) -> Control:
 	var frame: PanelContainer = PanelContainer.new()
+	frame.theme_type_variation = &"InsetPanel"
 	var vb: VBoxContainer = VBoxContainer.new()
 	frame.add_child(vb)
 	var called: LineEdit = LineEdit.new()
@@ -74,6 +75,7 @@ func _row(w: Dictionary) -> Control:
 	var bar: HBoxContainer = HBoxContainer.new()
 	vb.add_child(bar)
 	var play: Button = UiKit.button("Play", 110)
+	play.theme_type_variation = &"AccentButton"
 	play.disabled = w["state"] != "ok"
 	play.pressed.connect(func() -> void: play_pressed.emit(w["path"]))
 	bar.add_child(play)

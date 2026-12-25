@@ -1,5 +1,5 @@
 {
- "manifest": "Entelechy visuals, audio and UI theme (1.0.0)",
+ "manifest": "Entelechy visuals, audio and UI theme (1.0.1)",
  "author": "Prism (OpenBot agent) for the Entelechy project",
  "created": "2026-12-22",
  "origin": "Machines, items, icons, trees, shaders, terrain and synthesised sounds are original work. Third-party sources, all CC0 1.0 unless stated, are listed under third_party.",
@@ -3965,8 +3965,8 @@
  },
  "ui_theme": {
   "file": "theme.tres",
-  "bytes": 29989,
-  "sha256": "394e53b7625fbded4cac99c6c96bfa302226e68be0b4c94a23ea46a55515475b",
+  "bytes": 36258,
+  "sha256": "b0ad510b0b984cb6ce41434d104dd2798cda605578edcbc37eaae1ebc99fee8a",
   "generator": "tools/theme_builder.gd (via tools/build_visuals.gd)",
   "fonts": "OS SystemFont fallbacks only (Bahnschrift, Segoe UI, Noto Sans, DejaVu Sans, Arial; mono Consolas, Cascadia Mono, DejaVu Sans Mono). No font files bundled or redistributed.",
   "contrast": "12 text/background pairs, WCAG minimum 4.61:1 (tests/visual_check.gd)"
@@ -3988,7 +3988,7 @@
    "sha256": "d3c7cc73a9c31a4abe75ce7e6af414c8a53fb520b4ed18858a1069f7bc62a8c0"
   }
  ],
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "third_party": [
   {
    "asset": "Aerial Grass Rock",
@@ -15245,8 +15245,8 @@
   },
   {
    "file": "textures/menu_backdrop.jpg",
-   "bytes": 596381,
-   "sha256": "25cbf612b603f26cb75da8178737c394dbb5bdea63c4c53079bd28094cb8cb4d"
+   "bytes": 500442,
+   "sha256": "82c26bc10712427fe7e1d87a5957b090e4716632ff9c996a6fbbe35d77dd0485"
   },
   {
    "file": "textures/rock_01_albedo.jpg",
@@ -15317,6 +15317,76 @@
    "file": "textures/terrain_normal.png",
    "bytes": 24431390,
    "sha256": "a24a8f88a5da7f3ee0c49ce16a74e874ae3189dcce66e723d65b8b38076d568e"
+  },
+  {
+   "file": "textures/ui/hot.png",
+   "bytes": 139025,
+   "sha256": "3c6098e30736e5d82f8ec037d01d96c6c67b54f13d2e0d687a8a969ff6d55db3"
+  },
+  {
+   "file": "textures/ui/hot_down.png",
+   "bytes": 124255,
+   "sha256": "2d0083b71a294cc6890b97c4d7bd6439a3a7cf6d7e06ca49e17f50e2a96b2ad8"
+  },
+  {
+   "file": "textures/ui/hot_hover.png",
+   "bytes": 144001,
+   "sha256": "6b1de66b25663011a5a3726068ed917f2a68024a4038c0c9e1edb9adfa5500a4"
+  },
+  {
+   "file": "textures/ui/key.png",
+   "bytes": 95718,
+   "sha256": "5b68ade2e8fdcf58d8ac3fc9d27c43cff10a75ca9afe4ac41419b9305769b576"
+  },
+  {
+   "file": "textures/ui/key_down.png",
+   "bytes": 82070,
+   "sha256": "b6f00fe016ec2cbe96825772ed93e69fa9aa2c54e1d27e9c70282e97b7ea0812"
+  },
+  {
+   "file": "textures/ui/key_hover.png",
+   "bytes": 111335,
+   "sha256": "b8752e429140deb6a91252168306905e1437ecfb087d36cc236813786715d89c"
+  },
+  {
+   "file": "textures/ui/key_off.png",
+   "bytes": 63159,
+   "sha256": "047c99e4c82fb6ef611d94e129017497deeebe1e60e505850ed6f559e8939085"
+  },
+  {
+   "file": "textures/ui/knob.png",
+   "bytes": 174,
+   "sha256": "8b55ae2a6101a80d44aa77ea0dd7393fa5070d633ff08266064e3fda7dc35342"
+  },
+  {
+   "file": "textures/ui/knob_hot.png",
+   "bytes": 174,
+   "sha256": "d16b6767113bf3b2e69bbaa4ebb5296de7d286fe03ebd092e2a45b23b880a72b"
+  },
+  {
+   "file": "textures/ui/paint.png",
+   "bytes": 184992,
+   "sha256": "b6dddd9bfa526716fe2486a6f6586d25131c05241dd3d1c99c35b7976750dd68"
+  },
+  {
+   "file": "textures/ui/plate.png",
+   "bytes": 102141,
+   "sha256": "841647c41b434e72f2fde98f2d03db412ba0d34bb7fe8e81b065982b434f2d36"
+  },
+  {
+   "file": "textures/ui/plate_dark.png",
+   "bytes": 83828,
+   "sha256": "181549f88f0f8b7d7630037f0caae5ca2c9c6a91e720600b3b15e280cfe25634"
+  },
+  {
+   "file": "textures/ui/switch_off.png",
+   "bytes": 248,
+   "sha256": "2ba8d15e79fa7f7b921c1a1fdbb9a34b9a937a2276e4f383d0b7d4892cd8c86a"
+  },
+  {
+   "file": "textures/ui/switch_on.png",
+   "bytes": 240,
+   "sha256": "5b062e0880c1be776fae9c96ec4811a83bd7c888577295338b491e672a8556b1"
   }
  ],
  "item_models": "models/items/*.glb are baked from the *.forma sheets by source/bake_forma.py, original work"

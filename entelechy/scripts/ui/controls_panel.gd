@@ -14,14 +14,14 @@ func _init() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	theme = UiKit.theme()
 	visible = false
-	var parts: Array = UiKit.centered_panel(560)
+	var parts: Array = UiKit.centered_panel(720)
 	var root: Control = parts[0]
 	var vb: VBoxContainer = parts[1]
 	add_child(root)
 	UiKit.dim_background(self, 0.7)
-	vb.add_child(UiKit.label("Controls", 26, UiKit.ACCENT))
+	vb.add_child(UiKit.title("Controls"))
 	var scroll: ScrollContainer = ScrollContainer.new()
-	scroll.custom_minimum_size = Vector2(520, 300)
+	scroll.custom_minimum_size = Vector2(680, 400)
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	vb.add_child(scroll)
 	_rows = GridContainer.new()

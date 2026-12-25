@@ -155,7 +155,7 @@ func copy_of(official: String, v_: Dictionary = {}) -> String:
 			v.designs.set_value(k, 1 if int(v.designs.values[k]) < int(v_[k]) else -1)
 	v.designs.copy()
 	var id: String = v.sheet.id
-	if not check("copy.%s" % official, v.page == "Drawing" and s.designs.has(id), v.designs.note):
+	if not check("copy.%s" % official, v.page == "Circuit drawings" and s.designs.has(id), v.designs.note):
 		return ""
 	return id
 

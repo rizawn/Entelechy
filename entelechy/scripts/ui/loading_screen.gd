@@ -12,14 +12,22 @@ func _init() -> void:
 	mouse_filter = Control.MOUSE_FILTER_STOP
 	theme = UiKit.theme()
 	var bg: ColorRect = ColorRect.new()
-	bg.color = Color(0.05, 0.06, 0.07)
+	bg.color = UiKit.BG.darkened(0.3)
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	var parts: Array = UiKit.centered_panel(420)
+	var gear: MenuArt = MenuArt.make(MenuArt.Kind.GEAR, Vector2(420, 420))
+	gear.speed = 0.5
+	gear.modulate.a = 0.5
+	gear.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	gear.offset_left = -300.0
+	gear.offset_top = -300.0
+	add_child(gear)
+	var parts: Array = UiKit.centered_panel(480)
 	var root: Control = parts[0]
 	var vb: VBoxContainer = parts[1]
 	add_child(root)
-	vb.add_child(UiKit.label("Loading world", 24, UiKit.ACCENT))
+	vb.add_child(MenuArt.make(MenuArt.Kind.NAME, Vector2(MenuArt.name_width("ENTELECHY", 58.0), 58), "ENTELECHY"))
+	vb.add_child(UiKit.title("Loading world"))
 	_text = UiKit.label("", 14, UiKit.DIM)
 	vb.add_child(_text)
 	_bar = ProgressBar.new()

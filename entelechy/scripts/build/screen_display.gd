@@ -104,7 +104,7 @@ static func lines(run: PanelUnit, u: PlcUnit, page: Array, most: int) -> PackedS
 				if out.size() < most:
 					out.append("[" + "#".repeat(roundi(part * 22.0)) + ".".repeat(22 - roundi(part * 22.0)) + "]")
 			"alarm":
-				out.append("! " + words.left(22))
+				out.append("! " + (words if words.length() <= 22 else words.left(19).strip_edges() + "...")) # the page of the panel has all of it
 			"show", "set", "trend":
 				out.append("%-16s %s" % [words.left(16), PanelUnit.show(u.core.prog, w, v)])
 			_:

@@ -6,7 +6,6 @@ const Machines := preload("res://visuals/machines.gd")
 const Lib := preload("res://visuals/material_library.gd")
 ## WCAG pairs over the shipped palette (UiKit mirrors theme.tres; tools/theme_builder.gd is
 ## not part of the integrated game, so the pairs live here).
-const ACCENT_HI := Color("e8b85a")
 const ATLAS_KINDS: PackedStringArray = ["crank", "shaft", "gears", "load", "crusher"]
 const EPS := 0.002
 const AXIS_MESHES: Dictionary = {
@@ -63,7 +62,7 @@ func _api_checks() -> void:
 		var m: Node3D = mv.make(kind)
 		_ok("api.%s_has_model" % kind, m != null and m.get_child_count() > 0)
 		if m != null:
-			if BuildingDB.turns(kind) and BuildingDB.like(kind) != "conveyor_corner": # the belt drags a corner along, it has no shaft
+			if BuildingDB.turns(kind) and not BuildingDB.like(kind) in ["conveyor_corner", "machine_bench"]: # the belt drags a corner along, a bench has no shaft
 				var pivots: Array = m.get_meta("spin_pivots", [])
 				var rest: Array = pivots.map(func(p: Node3D) -> Basis: return p.basis)
 				var head: Node3D = m.get_meta("rock") if m.has_meta("rock") else null # goes up and down, its shaft is inside
@@ -271,7 +270,7 @@ func _theme_checks() -> void:
 		[UiKit.TEXT, UiKit.PANEL, "text/panel"], [UiKit.TEXT, UiKit.PANEL_HI, "text/button"],
 		[UiKit.DIM, UiKit.PANEL, "dim/panel"], [UiKit.DIM, UiKit.BG, "dim/bg"],
 		[UiKit.ACCENT, UiKit.PANEL, "accent/panel"], [UiKit.ON_ACCENT, UiKit.ACCENT, "on_accent/accent"],
-		[UiKit.ON_ACCENT, ACCENT_HI, "on_accent/accent_hover"], [UiKit.GOOD, UiKit.PANEL, "good/panel"],
+		[UiKit.ON_ACCENT, UiKit.ACCENT_HI, "on_accent/accent_hover"], [UiKit.GOOD, UiKit.PANEL, "good/panel"],
 		[UiKit.WARN, UiKit.PANEL, "warn/panel"], [UiKit.BAD, UiKit.PANEL, "bad/panel"],
 		[UiKit.TEXT, UiKit.PANEL_LO, "text/field"], [UiKit.TEXT_OFF, UiKit.PANEL_LO, "disabled/field"]]
 	for pair: Array in pairs:
@@ -281,10 +280,13 @@ func _theme_checks() -> void:
 			worst_name = pair[2]
 	_ok("theme.wcag_contrast_4_5", worst >= 4.5, "min %.2f:1 (%s) over %d pairs" % [worst, worst_name, pairs.size()])
 	var lbl := th.get_color("font_color", "Label")
-	var pnl := (th.get_stylebox("panel", "PanelContainer") as StyleBoxFlat).bg_color
+	var pic := (th.get_stylebox("panel", "PanelContainer") as StyleBoxTexture).texture.get_image()
+	pic.decompress()
+	pic.resize(1, 1, Image.INTERPOLATE_LANCZOS)
+	var pnl := pic.get_pixel(0, 0) # what the rust and the grain of the plate come to
 	_ok("theme.saved_colours_contrast", UiKit.contrast(lbl, pnl) >= 7.0, "%.2f:1" % UiKit.contrast(lbl, pnl))
 	var drift := _rgb_dist(lbl, UiKit.TEXT) + _rgb_dist(pnl, UiKit.PANEL)
-	_ok("theme.uikit_palette_matches", drift < 0.02, "label %s vs %s, panel %s vs %s" % [lbl.to_html(false), UiKit.TEXT.to_html(false), pnl.to_html(false), UiKit.PANEL.to_html(false)])
+	_ok("theme.uikit_palette_matches", drift < 0.12, "label %s vs %s, panel %s vs %s" % [lbl.to_html(false), UiKit.TEXT.to_html(false), pnl.to_html(false), UiKit.PANEL.to_html(false)])
 
 
 func _rgb_dist(a: Color, b: Color) -> float:

@@ -126,8 +126,10 @@ func raw(x: float, z: float, grain: float = 0.0) -> float:
 		if off < RIVER_HALF + TERRACE_W + RIVER_BLEND:
 			var half: float = maxf(RIVER_HALF, minf(grain, 32.0) * 0.6)
 			h = lerpf(TERRACE_Y, h, smoothstep(half + TERRACE_W, half + TERRACE_W + RIVER_BLEND, off))
-			var bed: float = RIVER_BED - minf(grain, 32.0) * 0.4
-			if grain > 1.0 and grain < 8.0: # an even slope two cells wide with its water edge at `half`: no saw teeth on the 4 m mesh
+			var bed: float = RIVER_BED - grain * 0.4
+			if grain >= 8.0:
+				return h # too coarse for a bed: terrain.gdshader paints the water, see `paint_river`
+			if grain > 1.0: # an even slope two cells wide with its water edge at `half`: no saw teeth on the 4 m mesh
 				bed -= grain
 				h = lerpf(bed, h, clampf((off - half) / (2.0 * grain) + (WATER_Y - bed) / (TERRACE_Y - bed), 0.0, 1.0))
 			else:

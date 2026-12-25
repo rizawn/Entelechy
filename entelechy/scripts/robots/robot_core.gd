@@ -14,7 +14,7 @@ extends RefCounted
 const DT: float = 0.1
 const AT_ONCE: int = 64 # lines without a movement in one step
 const GRIP: float = 0.3
-const DARK: float = 0.5 # so long without current and it does not know any more where it is
+const DARK: float = 0.5 # so long without current and it does not know any more where it is; one that has not been home yet has nothing to lose and only waits
 const VACUUM: float = 2.0 # so long a vacuum lasts without current
 const SLOW: float = 3.0 # so much slower it looks for home
 ## tool -> [kilograms, pieces at once]
@@ -99,6 +99,8 @@ func state() -> String:
 		return "FAULT: %s" % s["fault"]
 	if not s["go"]:
 		return "STOPPED"
+	if s["dark"] > 0.0:
+		return "WAITING FOR POWER"
 	var o: Array = prog.ops[s["at"]]
 	return "DONE" if o[0] == "stop" else "%s%s" % [String(o[0]).to_upper(), " " + str(o[1]) if o.size() > 1 and o[1] is String else ""]
 
@@ -110,7 +112,7 @@ func step(power: bool) -> void:
 		if s["dark"] >= VACUUM and s["held"] != "" and s["tool"] == "vacuum_gripper":
 			cell.drops(s["held"], s["many"])
 			s.merge({"held": "", "many": 0, "lost": true}, true)
-		if s["dark"] >= DARK and s["fault"] == "":
+		if s["dark"] >= DARK and s["fault"] == "" and s["homed"]:
 			s["homed"] = false
 			fault("the current was gone")
 		_keep()

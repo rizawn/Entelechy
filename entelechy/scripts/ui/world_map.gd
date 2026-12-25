@@ -161,7 +161,9 @@ static func paint(gen: WorldGen, key: Vector3i) -> Image:
 		for i in SIDE:
 			var h: float = hs[j * row + i]
 			var c: Color
-			if h < water:
+			if h >= water and gen.river_distance(ox + i * step, oz + j * step) < step * 0.5: # a grid this coarse has no river bed
+				c = Color(0.16, 0.34, 0.45)
+			elif h < water:
 				c = Color(0.20, 0.40, 0.50).lerp(Color(0.07, 0.18, 0.28), clampf((water - h) / 8.0, 0.0, 1.0))
 			else:
 				var w: Color = gen.ground_weights(ox + i * step, oz + j * step, h)

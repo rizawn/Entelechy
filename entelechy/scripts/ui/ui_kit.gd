@@ -7,16 +7,18 @@ const THEME_PATH: String = "res://visuals/theme.tres"
 
 ## Palette: identical to the colours baked into res://visuals/theme.tres, so labels that
 ## override their colour in code stay consistent with themed controls (checked by visual_check).
-const BG: Color = Color("1b1e21")
-const PANEL: Color = Color("24282c")
-const PANEL_HI: Color = Color("2e3338")
-const PANEL_LO: Color = Color("1f2326")
-const EDGE: Color = Color("454c52")
-const TEXT: Color = Color("ebe6dc")
-const DIM: Color = Color("b7b0a3")
-const TEXT_OFF: Color = Color("8f8a80")
-const ACCENT: Color = Color("d9a441")
-const ON_ACCENT: Color = Color("1b1e21")
+const BG: Color = Color("171411")
+const PANEL: Color = Color("2a2521")
+const PANEL_HI: Color = Color("3a332d")
+const PANEL_LO: Color = Color("1d1916")
+const EDGE: Color = Color("5d4d40")
+const TEXT: Color = Color("efe6d8")
+const DIM: Color = Color("bfb19e")
+const TEXT_OFF: Color = Color("938677")
+const ACCENT: Color = Color("e2893a") # rust and glowing iron
+const ACCENT_HI: Color = Color("f6b25e")
+const TECH: Color = Color("7fd0c8") # the glass of an instrument
+const ON_ACCENT: Color = Color("17110b")
 const GOOD: Color = Color("7cc47f")
 const WARN: Color = Color("e6b04a")
 const BAD: Color = Color("f07a6a")
@@ -108,6 +110,46 @@ static func label(text: String, size: int = 16, color: Color = TEXT) -> Label:
 	l.add_theme_color_override("font_color", color)
 	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return l
+
+
+## A line in the narrow letters of the theme, see bake_theme.gd: HeaderLabel, TechLabel, ...
+static func styled(text: String, variation: StringName, size: int = 0) -> Label:
+	var l: Label = Label.new()
+	l.text = text
+	l.theme_type_variation = variation
+	if size > 0:
+		l.add_theme_font_size_override("font_size", size)
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	return l
+
+
+## Title of a menu: the words, and below them the stripes of a danger zone.
+static func title(text: String) -> VBoxContainer:
+	var vb: VBoxContainer = VBoxContainer.new()
+	vb.add_theme_constant_override("separation", 6)
+	vb.add_child(styled(text.to_upper(), &"HeaderLabel", 30))
+	vb.add_child(MenuArt.make(MenuArt.Kind.STRIPES, Vector2(0, 8)))
+	return vb
+
+
+## A large key of a menu.
+static func key(text: String, min_width: float = 300.0) -> Button:
+	var b: Button = button(text, min_width)
+	b.theme_type_variation = &"MenuKey"
+	b.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	b.custom_minimum_size.y = 46.0
+	return b
+
+
+## Which card draws the game, and what to do when it is the slower one of the PC.
+static func card_text() -> String:
+	return "%s, %s" % [RenderingServer.get_video_adapter_name(), RenderingServer.get_current_rendering_driver_name().capitalize()] if DisplayServer.get_name() != "headless" else "no picture"
+
+
+static func card_hint() -> String:
+	if RenderingServer.get_video_adapter_type() != RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU:
+		return ""
+	return "This is the graphics unit inside the processor. If the PC also has a graphics card, the game did not get it: install the driver of the card again, or choose the card for Entelechy in the graphics settings of Windows."
 
 
 static func button(text: String, min_width: float = 220.0) -> Button:

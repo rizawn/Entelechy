@@ -1763,7 +1763,7 @@ const ALL: Dictionary = {
 			["Parts run out and come", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 PARTS=housing_casting*2+bronze_bushing*2+lubricant*2 RODS=steel_rod*1 CPU.BATCH=4 CPU.START^ wait=150 GOODS?steel_shaft*2 CPU.WAITS?1 RODS=steel_rod*1 wait=80 GOODS?steel_shaft*4 CPU.WAITS?0 CPU.LEFT?0"],
 			["The current goes in the middle of an order", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 PARTS=housing_casting*3+bronze_bushing*3+lubricant*3 RODS=steel_rod*3 CPU.BATCH=6 CPU.START^ wait=50 POWER:BREAKER.on=0 wait=20 save POWER:BREAKER.on=1 wait=220 GOODS?steel_shaft*6 CPU.LEFT?0"]]},
 	"BP-240": {"name": "Robotic PCB assembly line", "tier": 19, "family": "robots", "sort": "site", "with": ["scara_robot", "assembly_station", "tool_rack", "vacuum_gripper", "assembly_tool", "plc_cpu"], "purpose": "An arm lays every part on its board, changes its tool and solders it. Boards fall in on one side and leave on the other.",
-		"use": ["Input boards for controllers", "Other boards after a change of the program and of the bench"], "limits": "It makes input boards. What it lays on the board is gone from the box it came from. When a part is missing it waits with the board half done, calls, and goes on when the part is there; nothing is thrown away. When the current comes back the arm stands until somebody clicks it.",
+		"use": ["Input boards for controllers", "Other boards after a change of the program and of the bench"], "limits": "It makes input boards. What it lays on the board is gone from the box it came from. When a part is missing it waits with the board half done, calls, and goes on when the part is there; nothing is thrown away. The arm begins by itself when it gets current for the first time. After a loss of current at work it stands and keeps its piece until somebody clicks it.",
 		"text": """
 			put crate BLANKS 4 0
 			put hopper - 4 1 south
@@ -1861,11 +1861,11 @@ const ALL: Dictionary = {
 			cable reinforced_cable POWER:BUS "L1-L2" T230 "400 V"
 			cable reinforced_cable T230 "230 V" MAINS line
 			""",
-		"tests": [["Every part once", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 ARM.RESET=1 BLANKS=copper_clad_board*2 CHIPS=isolator_chip*8 GATES=ic_schmitt*4 PASTE=solder_paste*3 wait=200 OUT?input_board*2 CHIPS?0 GATES?0 PASTE?solder_paste*1 BLANKS?0 BOARDS?0 CPU.LACKS?0"],
-			["A part is missing and comes", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 ARM.RESET=1 BLANKS=copper_clad_board*1 CHIPS=isolator_chip*3 GATES=ic_schmitt*2 PASTE=solder_paste*1 wait=60 OUT?0 CPU.LACKS?1 CHIPS=isolator_chip*1 wait=60 OUT?input_board*1 CPU.LACKS?0"],
-			["The current goes with a part in the hand", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 ARM.RESET=1 BLANKS=copper_clad_board*1 CHIPS=isolator_chip*4 GATES=ic_schmitt*2 PASTE=solder_paste*1 wait=14 MAINS.on=0 wait=10 save MAINS.on=1 wait=3 ARM.RESET=1 wait=100 OUT?input_board*1 CHIPS?0 GATES?0 PASTE?0"]]},
+		"tests": [["Every part once", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 BLANKS=copper_clad_board*2 CHIPS=isolator_chip*8 GATES=ic_schmitt*4 PASTE=solder_paste*3 wait=200 OUT?input_board*2 CHIPS?0 GATES?0 PASTE?solder_paste*1 BLANKS?0 BOARDS?0 CPU.LACKS?0"],
+			["A part is missing and comes", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 BLANKS=copper_clad_board*1 CHIPS=isolator_chip*3 GATES=ic_schmitt*2 PASTE=solder_paste*1 wait=60 OUT?0 CPU.LACKS?1 CHIPS=isolator_chip*1 wait=60 OUT?input_board*1 CPU.LACKS?0"],
+			["The current goes with a part in the hand", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 BLANKS=copper_clad_board*1 CHIPS=isolator_chip*4 GATES=ic_schmitt*2 PASTE=solder_paste*1 wait=14 MAINS.on=0 wait=10 save MAINS.on=1 wait=3 ARM.RESET=1 wait=100 OUT?input_board*1 CHIPS?0 GATES?0 PASTE?0"]]},
 	"BP-241": {"name": "Robotic machine tending cell", "tier": 19, "family": "robots", "sort": "site", "with": ["sixaxis_robot", "heavy_gripper", "electric_press", "machine_interface"], "purpose": "An arm loads a press, waits outside while it works, and lays what it made into a box.",
-		"use": ["Mounting rails through the night"], "limits": "The arm holds the press while it reaches in and stays out while it runs. When the box is full it waits with the pieces in its hand and the press gets no more. When the current comes back the arm stands until somebody clicks it.",
+		"use": ["Mounting rails through the night"], "limits": "The arm holds the press while it reaches in and stays out while it runs. When the box is full it waits with the pieces in its hand and the press gets no more. The arm begins by itself when it gets current for the first time. After a loss of current at work it stands and keeps its piece until somebody clicks it.",
 		"params": {"batch": [2, 1, 10, "Sheets at a time"]},
 		"text": """
 			fill heavy_foundation 5 3 6 4
@@ -1890,8 +1890,8 @@ const ALL: Dictionary = {
 			site POWER BP-224 0 7
 			cable feeder_cable POWER:BUS BUS
 			""",
-		"tests": [["Loads, works, empties", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 ARM.RESET=1 SHEETS=steel_sheet*4 wait=250 OUT?mounting_rail*16 SHEETS?0 RAW?0 PRESS?0"],
-			["The current goes with the arm in the press", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 ARM.RESET=1 SHEETS=steel_sheet*2 wait=12 POWER:BREAKER.on=0 wait=10 save POWER:BREAKER.on=1 wait=3 ARM.RESET=1 wait=200 OUT?mounting_rail*8 PRESS?0"]]},
+		"tests": [["Loads, works, empties", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 SHEETS=steel_sheet*4 wait=250 OUT?mounting_rail*16 SHEETS?0 RAW?0 PRESS?0"],
+			["The current goes with the arm in the press", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 SHEETS=steel_sheet*2 wait=12 POWER:BREAKER.on=0 wait=10 save POWER:BREAKER.on=1 wait=3 ARM.RESET=1 wait=200 OUT?mounting_rail*8 PRESS?0"]]},
 	"BP-250": {"name": "Genesis integrated industrial campus", "tier": 19, "family": "production", "sort": "site", "with": ["turbo_alternator", "steel_furnace", "electric_locomotive", "guided_vehicle", "stacker_crane", "plc_cpu", "control_station", "machine_stand"], "purpose": "One works out of all the others: ore comes by rail, turns into plate, frames and stock, and vehicles, cranes and controllers carry it from one hall to the next.",
 		"use": ["The last great work of a world", "Parts of it, one after the other, as you can pay for them"], "limits": "Build it in this order: power station, railway, steel works, workshop, warehouse, then the vehicle between them. It wants level ground, as there is where a world begins; water comes by pipe or by hand. Coal, coke, limestone, bolts and girders still have to be brought. A locomotive with its wagon is put on the rails by hand and set to run by itself. Twelve kilowatts carry it when not every machine works at once.",
 		"params": {"least": [20, 5, 200, "Pieces of ore that are worth a train"]},

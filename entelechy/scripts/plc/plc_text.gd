@@ -36,6 +36,7 @@ const CELLS: int = 4000 # values of a program
 const WIDE: int = 65536 # a list is given to the processor as its place and WIDE times its length
 const MODULE: Dictionary = {"in": ["inputs"], "out": ["outputs", "relays"], "in analog": ["analog_in"], "out analog": ["analog_out"], "out signal": ["analog_out"], "in count": ["counter"]}
 const OWN: Dictionary = {"FIRST": "b", "MATH": "b", "SECOND": "b", "SCAN": "n", "ACK": "b"}
+const ALARM_LONG: int = 120 # letters
 const KEYWORDS: PackedStringArray = ["in", "out", "bit", "num", "keep", "node", "list", "item", "page", "bar", "trend", "plot", "add", "shift", "drop", "clear", "key", "switch", "set", "show", "lamp", "alarm", "sequence", "step", "if", "on", "off", "pulse", "up", "down", "to", "reset", "do", "then", "when", "fail", "after", "stop", "and", "or", "not", "mod", "end"]
 
 var tags: Dictionary = {} # name -> {k, t, i, ...}: kind, "b" or "n", place among the values
@@ -346,7 +347,10 @@ func _foresee() -> void:
 		_tag(next, "alarm", "b")
 		_tag(next + ".new", "part", "b")
 		size += 1
-		screen.append(["alarm", next, String(_w[-1]).trim_prefix("\"").trim_suffix("\"").left(40) if String(_w[-1]).begins_with("\"") else next])
+		var says: String = String(_w[-1]).trim_prefix("\"").trim_suffix("\"") if String(_w[-1]).begins_with("\"") else next
+		if says.length() > ALARM_LONG:
+			_bad("the text of an alarm has at most %d letters, this has %d" % [ALARM_LONG, says.length()])
+		screen.append(["alarm", next, says.left(ALARM_LONG)])
 	elif name == "sequence" and next != "":
 		_tag(next, "sequence", "n")
 		_tag(next + ".time", "part", "n")

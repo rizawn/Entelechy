@@ -53,7 +53,7 @@ func _yard() -> void:
 func _blueprints() -> void:
 	lab.open(desk)
 	await seconds(0.4)
-	check("desk.pages", lab.pages_of("design_desk") == ["Blueprints", "Drawing", "Tests", "Logic", "Circuit boards"], str(lab.pages_of("design_desk")))
+	check("desk.pages", lab.pages_of("design_desk") == ["Blueprints", "Circuit drawings", "Tests", "Logic", "Circuit boards", "Plans"], str(lab.pages_of("design_desk")))
 	check("desk.first", lab.page == "Blueprints", lab.page)
 	await shot("desk_empty")
 	check("book.open", await press("001  NAND"), "NAND is in the list")
@@ -72,7 +72,7 @@ func _blueprints() -> void:
 	check("book.marked", s.shelf["fav"] == ["BP-002"], str(s.shelf))
 	check("book.copy", await press("Take a copy to work on"), "")
 	await frames(6)
-	check("draw.open", lab.page == "Drawing" and lab.sheet.has_sheet(), lab.page)
+	check("draw.open", lab.page == "Circuit drawings" and lab.sheet.has_sheet(), lab.page)
 
 
 ## Where a pin is on the screen.
@@ -151,7 +151,7 @@ func _logic() -> void:
 	await shot("logic_majority")
 	check("logic.draw", await press("Draw it"), "")
 	await frames(4)
-	check("logic.drawn", lab.page == "Drawing" and (lab.sheet.edit.s()["parts"] as Array).size() == 5, "%d gates" % (lab.sheet.edit.s()["parts"] as Array).size())
+	check("logic.drawn", lab.page == "Circuit drawings" and (lab.sheet.edit.s()["parts"] as Array).size() == 5, "%d gates" % (lab.sheet.edit.s()["parts"] as Array).size())
 	await shot("logic_drawn")
 
 

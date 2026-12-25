@@ -168,7 +168,7 @@ func _breadboard() -> void:
 	var lamp: Dictionary = lab.bench.house().c.seen[1]
 	check("led.lights", lamp["a"] > 0.002, lamp)
 	await shot("led")
-	await press("Drawing")
+	await press("As a schematic")
 	await seconds(0.3)
 	await shot("led_drawing")
 	await press("Breadboard")
@@ -205,7 +205,7 @@ func _drawing() -> void:
 	lab.bench.probes[1] = [3, 0]
 	await seconds(3.0)
 	await shot("blinker")
-	await press("Drawing")
+	await press("As a schematic")
 	await seconds(0.4)
 	await shot("blinker_drawing")
 	for t: String in ["digital_multimeter", "logic_analyzer", "component_tester", "frequency_counter"]:

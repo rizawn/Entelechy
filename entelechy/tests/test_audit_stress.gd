@@ -257,7 +257,7 @@ func test_one_hour_of_factory_work() -> void:
 
 # ---------------------------------------------------------------- the world kept for later checks
 
-const FIXTURE: String = "res://../docs/qa/fixture/qa_world_070.json"
+const FIXTURE: String = "res://../docs/qa/fixture/qa_world_101.json"
 const OLDER: Dictionary = {5: "res://../docs/qa/fixture/qa_world.json", 6: "res://../docs/qa/fixture/qa_world_050.json", 7: "res://../docs/qa/fixture/qa_world_060.json"} # as 0.4.0, 0.5.0 and 0.6.0 wrote them
 
 

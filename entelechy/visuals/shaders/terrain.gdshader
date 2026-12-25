@@ -17,8 +17,18 @@ uniform sampler2D own_mask : filter_nearest, repeat_enable, hint_default_black; 
 uniform float own_cell = 32.0;
 uniform vec4 mask_info = vec4(32.0, 64.0, 0.0, 0.0); // cell size, mask width
 
+// Tiles too coarse for a river bed have the water painted on, never thinner than a point of the picture.
+// The finest far tiles have a bed, but only close by is it wider than its sandy edge.
+uniform float paint_river = 0.0; // half its width, 0 = the tile has real water
+uniform float paint_from = 0.0; // metres a point of the picture must cover
+uniform vec3 river = vec3(0.0); // WorldGen.river_uniform()
+
 varying vec3 wpos;
 varying vec3 wnrm;
+
+float meander(float z) { // as in water.gdshader
+	return 700.0 * (sin(z / 2900.0 + river.x) - sin(river.x)) + smoothstep(60.0, 300.0, abs(z)) * (60.0 * sin(z / 310.0 + river.x) + 22.0 * sin(z / 97.0 + river.y));
+}
 
 void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
@@ -124,5 +134,20 @@ void fragment() {
 	SPECULAR = 0.3;
 	AO = mix(1.0, a.ao / a.w, 0.8);
 	vec3 nd = a.nrm / a.w * mix(0.9, 0.35, far);
+	if (paint_river > 0.0 && river.z > 0.5) {
+		float k = round((wpos.x - 150.0) / 6000.0);
+		float z = wpos.z + k * 5171.0;
+		float bend = (meander(z + 4.0) - meander(z - 4.0)) / 8.0;
+		float off = abs(wpos.x - 150.0 - k * 6000.0 - meander(z)) / sqrt(1.0 + bend * bend);
+		float point = max(length(dFdx(wpos.xz)), length(dFdy(wpos.xz)));
+		float water = 1.0 - smoothstep(-0.5, 0.5, (off - max(paint_river, 0.8 * point)) / max(point, 0.5));
+		water *= smoothstep(paint_from * 0.5, paint_from, point + 0.0001);
+		ALBEDO = mix(ALBEDO, vec3(0.012, 0.035, 0.037), water);
+		ROUGHNESS = mix(ROUGHNESS, 0.16, water);
+		SPECULAR = mix(SPECULAR, 0.55, water);
+		AO = mix(AO, 1.0, water);
+		n = normalize(mix(n, vec3(0.0, 1.0, 0.0), water));
+		nd *= 1.0 - water;
+	}
 	NORMAL = normalize((VIEW_MATRIX * vec4(normalize(n + nd), 0.0)).xyz);
 }

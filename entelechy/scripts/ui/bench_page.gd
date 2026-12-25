@@ -144,7 +144,7 @@ func refresh() -> void:
 	stock.fill()
 	InventoryPanel.clear(_views)
 	var made: bool = b().has("made")
-	for x: Array in [["Circuit board" if made else "Breadboard", false], ["Drawing", true]]:
+	for x: Array in [["Circuit board" if made else "Breadboard", false], ["As a schematic", true]]:
 		var t: Button = InventoryPanel.small_button(x[0], func() -> void:
 			drawing = x[1]
 			drop()

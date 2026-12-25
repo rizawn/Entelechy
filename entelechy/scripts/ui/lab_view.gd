@@ -6,7 +6,7 @@ extends Control
 signal toggled(open: bool)
 signal worked(sound: String)
 
-const DESK: Array = ["Blueprints", "Drawing", "Tests", "Logic"] # what a drawing goes through before it is a board
+const DESK: Array = ["Blueprints", "Circuit drawings", "Tests", "Logic"] # what a drawing goes through before it is a board
 
 var world: WorldView = null
 var session: GameSession = null
@@ -99,7 +99,7 @@ func _init(w: WorldView, s: GameSession) -> void:
 	plans.placed.connect(func(plan: Dictionary) -> void:
 		close()
 		world.interaction.plans.start(plan))
-	_pages = {"Equipment": equip, "Circuit": bench, "Blueprints": designs, "Drawing": sheet, "Tests": tests, "Logic": logic, "Circuit boards": boards, "Library": library, "Program": program, "Measurements": station, "Plans": plans, "Control": unit, "Screen": screen, "Settings": device}
+	_pages = {"Equipment": equip, "Circuit": bench, "Blueprints": designs, "Circuit drawings": sheet, "Tests": tests, "Logic": logic, "Circuit boards": boards, "Library": library, "Program": program, "Measurements": station, "Plans": plans, "Control": unit, "Screen": screen, "Settings": device}
 	for name: String in _pages:
 		_pages[name].worked.connect(func(sound: String) -> void: worked.emit(sound))
 		_pages[name].visible = false
@@ -208,7 +208,7 @@ func show_page(name: String) -> void:
 			library.refresh()
 		"Blueprints":
 			designs.open(designs.chosen if designs.chosen != "" else sheet.id)
-		"Drawing":
+		"Circuit drawings":
 			sheet.open(sheet.id)
 		"Tests":
 			tests.open(sheet.id)
@@ -252,7 +252,7 @@ func _bar() -> void:
 ## Opens a drawing for work.
 func draw_design(id: String) -> void:
 	sheet.id = id
-	show_page("Drawing")
+	show_page("Circuit drawings")
 
 
 func make_board() -> void:
@@ -278,7 +278,7 @@ func _input(event: InputEvent) -> void:
 			get_viewport().gui_release_focus()
 			get_viewport().set_input_as_handled()
 		return
-	var done: bool = page == "Circuit" and bench.key(event) or page == "Circuit boards" and boards.key(event) or page == "Drawing" and sheet.key(event)
+	var done: bool = page == "Circuit" and bench.key(event) or page == "Circuit boards" and boards.key(event) or page == "Circuit drawings" and sheet.key(event)
 	if not done and event.pressed and not event.echo and event.physical_keycode in [KEY_ESCAPE, KEY_E, KEY_TAB]:
 		close()
 		done = true

@@ -361,8 +361,8 @@ func keep() -> void:
 func state() -> String:
 	if not core.prog.good():
 		return "NO PROGRAM: click it to write one" if b.get("text", "") == "" else "PROGRAM WITH MISTAKES: line %d, %s" % core.prog.faults[0]
-	if not fed():
-		return "NO CURRENT: it stands still%s" % (" and holds on to %s" % ItemDB.item_name(core.s["held"]).to_lower() if core.s["held"] != "" else "")
+	if not fed() and core.s["fault"] == "":
+		return "WAITING FOR POWER: it stands still%s" % (" and holds on to %s" % ItemDB.item_name(core.s["held"]).to_lower() if core.s["held"] != "" else "")
 	return core.state() + (" (stopped by hand)" if b.get("paused", false) else "")
 
 

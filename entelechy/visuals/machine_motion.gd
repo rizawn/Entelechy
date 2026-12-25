@@ -91,6 +91,8 @@ static var SPIN: Dictionary = BuildingDB.shared({
 	"pattern_projector": {"Spin_Rod": [0.25, Vector3(0.12, 0.0, 0.0), false, "y"]},
 	"die_bonder": {"Spin_Side": [0.25, Vector3(-0.10, 1.18, 0.0), false, "z"]},
 	"fibre_loom": {"Spin_Side": [0.1, Vector3(0.30, 0.60, 0.0), false, "z"]},
+	"hydraulic_motor": {"Spin_Main": [1.0, AXIS]},
+	"machine_stand": {"Spin_Main": [1.0, AXIS]},
 	"foil_mill": {"Spin_Side": [1.0, Vector3(0.14, 0.785, 0.0), false, "z"]},
 })
 const PUMPS: PackedStringArray = ["electric_pump", "electric_industrial_pump", "high_capacity_pump"] # they have no beam

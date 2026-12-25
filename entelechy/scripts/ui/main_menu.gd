@@ -28,66 +28,111 @@ func _init() -> void:
 	bg.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
-	var shade: ColorRect = ColorRect.new()
-	shade.color = Color(UiKit.BG.darkened(0.25), 0.88)
-	shade.set_anchors_preset(Control.PRESET_LEFT_WIDE)
-	shade.offset_right = 500.0
-	add_child(shade)
-	var strip: ColorRect = ColorRect.new()
-	strip.color = Color(UiKit.ACCENT, 0.9)
-	strip.set_anchors_preset(Control.PRESET_LEFT_WIDE)
-	strip.custom_minimum_size = Vector2(6, 0)
-	strip.offset_right = 6.0
+	add_child(_shade())
+	var strip: MenuArt = MenuArt.make(MenuArt.Kind.STRIPES, Vector2(0, 14))
+	strip.set_anchors_preset(Control.PRESET_TOP_WIDE)
+	strip.offset_bottom = 14.0
 	add_child(strip)
-	var cc: CenterContainer = CenterContainer.new()
-	cc.set_anchors_preset(Control.PRESET_LEFT_WIDE)
-	cc.offset_right = 500.0
-	add_child(cc)
-	var outer: VBoxContainer = VBoxContainer.new()
-	outer.add_theme_constant_override("separation", 14)
-	cc.add_child(outer)
-	outer.add_child(UiKit.label("ENTELECHY", 56, UiKit.ACCENT))
-	outer.add_child(UiKit.label("Build machines. Turn the crank. Crush the ore.", 16, UiKit.DIM))
+	var gear: MenuArt = MenuArt.make(MenuArt.Kind.GEAR, Vector2(330, 330))
+	gear.speed = 0.12
+	gear.modulate.a = 0.55
+	gear.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
+	gear.offset_left = -150.0
+	gear.offset_top = -190.0
+	add_child(gear)
+	var column: VBoxContainer = VBoxContainer.new()
+	column.set_anchors_preset(Control.PRESET_LEFT_WIDE)
+	column.offset_left = 48.0
+	column.offset_top = 44.0
+	column.offset_right = 548.0
+	column.offset_bottom = -30.0
+	column.add_theme_constant_override("separation", 8)
+	add_child(column)
+	column.add_child(MenuArt.make(MenuArt.Kind.NAME, Vector2(MenuArt.name_width("ENTELECHY", 72.0), 72), "ENTELECHY"))
+	column.add_child(UiKit.styled("YOU DON'T UNLOCK TECHNOLOGY. YOU ENGINEER IT.", &"TechLabel", 15))
 	var gap: Control = Control.new()
-	gap.custom_minimum_size = Vector2(0, 18)
-	outer.add_child(gap)
+	gap.custom_minimum_size = Vector2(0, 10)
+	column.add_child(gap)
+	var plate: PanelContainer = PanelContainer.new()
+	plate.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	column.add_child(plate)
+	var outer: VBoxContainer = VBoxContainer.new()
+	outer.custom_minimum_size = Vector2(400, 0)
+	plate.add_child(outer)
 	_main_box = VBoxContainer.new()
-	_main_box.add_theme_constant_override("separation", 10)
+	_main_box.add_theme_constant_override("separation", 8)
 	outer.add_child(_main_box)
-	_continue = UiKit.button("Continue")
-	_continue.pressed.connect(func() -> void: continue_pressed.emit())
-	_main_box.add_child(_continue)
+	_continue = _entry("Continue", func() -> void: continue_pressed.emit())
 	_info = UiKit.label("", 14, UiKit.DIM)
+	_info.autowrap_mode = TextServer.AUTOWRAP_WORD
 	_main_box.add_child(_info)
-	var ng: Button = UiKit.button("New Game")
-	ng.pressed.connect(_show_new)
-	_main_box.add_child(ng)
-	var ws: Button = UiKit.button("Worlds")
-	ws.pressed.connect(show_worlds)
-	_main_box.add_child(ws)
-	var st: Button = UiKit.button("Settings")
-	st.pressed.connect(func() -> void: settings_pressed.emit())
-	_main_box.add_child(st)
-	var ctl: Button = UiKit.button("Controls")
-	ctl.pressed.connect(open_controls)
-	_main_box.add_child(ctl)
-	var ex: Button = UiKit.button("Exit")
-	ex.pressed.connect(func() -> void: exit_pressed.emit())
-	_main_box.add_child(ex)
+	_entry("New game", _show_new)
+	_entry("Worlds", show_worlds)
+	_entry("Settings", func() -> void: settings_pressed.emit())
+	var ctl: Button = _entry("Controls", open_controls)
+	_entry("Exit", func() -> void: exit_pressed.emit())
 	_build_new_box(outer)
 	worlds.visible = false
 	worlds.back_pressed.connect(show_main)
 	outer.add_child(worlds)
-	version_label = UiKit.label(UiKit.version_text(), 13)
-	version_label.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
-	version_label.grow_horizontal = Control.GROW_DIRECTION_BEGIN
-	version_label.grow_vertical = Control.GROW_DIRECTION_BEGIN
-	version_label.offset_right = -14.0
-	version_label.offset_bottom = -10.0
-	add_child(version_label)
+	add_child(_instruments())
 	controls = ControlsPanel.new()
 	add_child(controls)
 	controls.closed.connect(func() -> void: ctl.grab_focus())
+
+
+func _entry(text: String, act: Callable) -> Button:
+	var b: Button = UiKit.key(text, 400)
+	b.pressed.connect(act)
+	_main_box.add_child(b)
+	return b
+
+
+## Smoke over the picture, thick on the left where the menu stands.
+func _shade() -> TextureRect:
+	var g: Gradient = Gradient.new()
+	g.colors = [Color(UiKit.BG, 0.97), Color(UiKit.BG, 0.72), Color(Color("3a1d0c"), 0.12), Color(UiKit.BG, 0.45)]
+	g.offsets = [0.0, 0.36, 0.68, 1.0]
+	var tex: GradientTexture2D = GradientTexture2D.new()
+	tex.gradient = g
+	tex.fill_to = Vector2(1.0, 0.12)
+	var r: TextureRect = TextureRect.new()
+	r.texture = tex
+	r.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	r.set_anchors_preset(Control.PRESET_FULL_RECT)
+	return r
+
+
+## The plate at the lower right: true frames a second on the dial, the version and the card that draws.
+func _instruments() -> PanelContainer:
+	var p: PanelContainer = PanelContainer.new()
+	p.set_anchors_preset(Control.PRESET_BOTTOM_RIGHT)
+	p.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	p.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	p.offset_right = -24.0
+	p.offset_bottom = -22.0
+	var row: HBoxContainer = HBoxContainer.new()
+	row.add_theme_constant_override("separation", 14)
+	p.add_child(row)
+	var dial: MenuArt = MenuArt.make(MenuArt.Kind.GAUGE, Vector2(92, 92), "FPS")
+	row.add_child(dial)
+	var vb: VBoxContainer = VBoxContainer.new()
+	vb.alignment = BoxContainer.ALIGNMENT_CENTER
+	row.add_child(vb)
+	version_label = UiKit.label(UiKit.version_text(), 14)
+	vb.add_child(version_label)
+	vb.add_child(UiKit.styled(UiKit.card_text(), &"TechLabel"))
+	if UiKit.card_hint() != "":
+		var hint: Label = UiKit.label(UiKit.card_hint(), 12, UiKit.WARN)
+		hint.autowrap_mode = TextServer.AUTOWRAP_WORD
+		hint.custom_minimum_size = Vector2(330, 0)
+		vb.add_child(hint)
+	var beat: Timer = Timer.new()
+	beat.wait_time = 0.25
+	beat.autostart = true
+	beat.timeout.connect(func() -> void: dial.show_value(lerpf(dial.value, Engine.get_frames_per_second() / 120.0, 0.5)))
+	p.add_child(beat)
+	return p
 
 
 func open_controls() -> void:
@@ -108,7 +153,7 @@ func _build_new_box(parent: Control) -> void:
 	_new_box.add_theme_constant_override("separation", 10)
 	_new_box.visible = false
 	parent.add_child(_new_box)
-	_new_box.add_child(UiKit.label("New game", 22))
+	_new_box.add_child(UiKit.title("New game"))
 	_new_box.add_child(UiKit.label("Name", 14, UiKit.DIM))
 	_name_edit = LineEdit.new()
 	_name_edit.custom_minimum_size = Vector2(320, 36)
@@ -130,6 +175,7 @@ func _build_new_box(parent: Control) -> void:
 	row.add_theme_constant_override("separation", 10)
 	_new_box.add_child(row)
 	var go: Button = UiKit.button("Start", 150)
+	go.theme_type_variation = &"AccentButton"
 	go.pressed.connect(_start_new)
 	row.add_child(go)
 	var back: Button = UiKit.button("Back", 150)

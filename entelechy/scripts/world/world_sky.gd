@@ -60,6 +60,9 @@ func setup(water_level: float, river: Vector3 = Vector3.ZERO) -> void:
 	we.environment = env
 	add_child(we)
 	WorldAssets.ground_material().set_shader_parameter("water_level", water_level)
+	WorldAssets.ground_material().set_shader_parameter("river", river)
+	WorldAssets.ground_material().set_shader_parameter("paint_river", 4.5) # its shallow bed looks like a road from the air
+	WorldAssets.ground_material().set_shader_parameter("paint_from", 0.6)
 	if water_level > -1000.0:
 		_make_water(water_level, river)
 	apply_settings()

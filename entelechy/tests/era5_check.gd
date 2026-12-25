@@ -184,7 +184,7 @@ func _phase_3() -> void:
 	var found: Dictionary = await examine(id)
 	app.lab.tests.close_revision()
 	check("fault.found", not found["ok"] and SheetDesigns.last(s.designs[id]).is_empty(), "the tests say: %s; and it is not closed: %s" % ["; ".join((found["tests"] as Array).filter(func(t: Dictionary) -> bool: return not t["ok"]).map(func(t: Dictionary) -> String: return String(t["why"]))).left(200), app.lab.tests.note])
-	app.lab.show_page("Drawing")
+	app.lab.show_page("Circuit drawings")
 	var p: SheetPage = app.lab.sheet
 	var gate: int = (p.edit.s()["parts"] as Array).find_custom(func(x: Dictionary) -> bool: return x["k"] == "g:xor")
 	p.edit.hang([gate, "B"], "DOWN")
@@ -251,7 +251,7 @@ func _phase_4() -> void:
 	# a second revision: a third switch turns the whole light off
 	v = await sit(desk5())
 	v.sheet.id = id
-	v.show_page("Drawing")
+	v.show_page("Circuit drawings")
 	var p: SheetPage = v.sheet
 	var port: int = p.edit.add_port("in", 2, 30)
 	p.edit.rename(p.edit.s()["ports"][port]["n"], "MAIN")
