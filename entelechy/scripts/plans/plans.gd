@@ -5,14 +5,15 @@ extends RefCounted
 ## design: {kind: "plan", sort, name, of, v, note, text, tests: [{n, x}], revs: [{n, fp, text, tests}], next}
 ## What a machine was given is a copy of its own: later work on the plan does not reach it.
 
-const SORTS: Dictionary = {"plc": "Program of a controller", "robot": "Program of a robot", "cell": "Cell of robots and controllers"}
+const SORTS: Dictionary = {"plc": "Program of a controller", "robot": "Program of a robot", "cell": "Cell of robots and controllers", "net": "Controllers on one cable"}
 ## What a new one of each sort begins with.
 const FIRST: Dictionary = {
 	"plc": "// one line is one rung\nin START 1.1\nout LAMP 2.1\nLAMP = START\n",
 	"robot": "arm cartesian\nuse electric_gripper\nplace FROM any 1 -1\nplace TO any 1 1\nhome\nNEXT:\npick FROM any\nput TO\ngo NEXT\n",
 	"cell": "unit LINE plc\nout GO 1.1\nswitch ON \"On\"\nGO = ON\nunit ARM robot\narm cartesian\nuse electric_gripper\nplace FROM any 1 -1\nplace TO any 1 1\ninput GO 1\nhome\nNEXT:\nwait GO\npick FROM any\nput TO\ngo NEXT\nwire LINE.GO ARM.GO\n",
+	"net": "unit HEAD plc 1\nnode IO 7\nswitch ON \"On\"\nIO.OUT1 = ON\nunit IO bus 7\n",
 }
-const TEXT: int = 24000
+const TEXT: int = 30000
 const REVS: int = 40
 const TESTS: int = 40
 
@@ -34,7 +35,7 @@ static func faults(sort: String, text: String) -> Array:
 	match sort:
 		"plc":
 			return PlcText.read(text).faults
-		"robot", "cell":
+		"robot", "cell", "net":
 			return CellBench.faults(sort, text)
 	return [[0, "nobody can read this"]]
 
@@ -44,7 +45,7 @@ static func try(sort: String, text: String, x: String) -> Dictionary:
 	match sort:
 		"plc":
 			return PlcBench.check(PlcText.read(text), x)
-		"robot", "cell":
+		"robot", "cell", "net":
 			return CellBench.check(sort, text, x)
 	return {"ok": false, "why": "nobody can try this", "rows": 0}
 

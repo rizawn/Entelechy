@@ -8,7 +8,7 @@ extends RefCounted
 
 const EVERY: int = 4 # steps between two questions
 const STALE: int = 20 # steps
-const MOST: int = 24 # names in one question
+const MOST: int = 40 # names in one question
 
 var asks: Dictionary = {} # address -> {name: true}
 var tells: Dictionary = {} # address -> {name: number}

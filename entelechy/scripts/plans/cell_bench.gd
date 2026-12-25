@@ -7,6 +7,13 @@ extends RefCounted
 ##   unit LINE plc [address] | robot | machine recipe_id | store [room]     then its program, up to the next unit
 ##   wire LINE.START ARM.READY        a signal from one to another. A machine gives RUN, INPUT, SPACE, DONE and takes
 ##                                    ENABLE and STOP; a store gives ANY and FULL
+##   unit IO bus 7                     a fieldbus node at address 7: IO.IN1=70%  IO.IN1=~  IO.OUT1?1
+##   unit CRANE crane 8 12 1=INBOX 2=OUTBOX    a crane at address 8 with 12 places; 1 and 2 are the stores of those names
+##   unit AGV fleet 9 2 1-2 2-3:20 3=DOCK 1=CHARGE    two vehicles, lanes between stops with their metres, stores and
+##                                     chargers at stops
+##   unit PORT port 10 STATION         a railway platform with the store STATION: PORT.TRAIN=1  PORT.wagon=iron_ore*9
+## Controllers with an address talk over a cable as slow as the real one. LINE.net=0 cuts one off, LINE.lose=3 loses
+## the next three frames for it.
 ## Robots know places by name, so two that write FEEDER mean the same one.
 ##
 ## Tests: LINE.GO=1  LINE.GO^  wait=5  LINE.PUMP?1  FEEDER=copper_plate*3  BENCH?copper_plate*2  BENCH?0  BENCH.room=2
@@ -23,10 +30,130 @@ var stores: Dictionary = {} # name -> {items, room, is}
 var machines: Dictionary = {} # name -> {e: entry of Processing, halt, runs, pulse, due}
 var wires: Array = [] # [from, tag, to, tag]
 var time: float = 0.0
-var texts: Dictionary = {}
+var peers: Dictionary = {} # name -> Peer
+var yards: Dictionary = {} # name -> Yard
 
 var _hands: Dictionary = {} # name of a robot -> Hands
 var _taken: Dictionary = {} # place or zone -> robot
+
+
+## Whoever has an address on the cable of the bench.
+class Peer extends RefCounted:
+	var bench: WeakRef = null
+	var name: String = ""
+	var a: int = 0
+	var of: Object = null # a node, crane or fleet that knows its own tags; null for a controller
+	var talk: PlcTalk = PlcTalk.new()
+	var net: bool = true
+	var lose: int = 0
+
+	func core() -> PlcCore:
+		return bench.get_ref().plcs[name]
+
+	func tag(t: String) -> Variant:
+		return of.tag(t) if of != null else 1 if t == "RUNS" else core().get_(t) if core().prog.tags.has(t) else null
+
+	func put_tag(t: String, v: int) -> bool:
+		if of != null:
+			return of.put_tag(t, v)
+		if not PlcTalk.may_write(core().prog, t):
+			return false
+		var k: Dictionary = core().prog.tags[t]
+		core().put(t, clampi(v, k.get("lo", -PlcText.BIG), k.get("hi", PlcText.BIG)) if k["t"] == "n" else int(v != 0))
+		return true
+
+
+## The racks, lanes or rails that a crane, a fleet or a platform has on the bench.
+class Yard extends RefCounted:
+	var bench: WeakRef = null
+	var n: int = 0
+	var at: Dictionary = {} # place or stop -> name of a store
+	var bins: Dictionary = {} # place -> {id: n}
+	var lanes: Dictionary = {} # [a, b] -> metres
+	var shut: Array = []
+	var chargers: Dictionary = {}
+	var power: bool = true
+	var wagon: Dictionary = {}
+	var train: int = 0
+	var core: Object = null
+
+	func box(place: int) -> Dictionary:
+		return bench.get_ref().stores.get_or_add(at[place], {"items": {}, "room": 40, "is": ""})["items"] if at.has(place) else bins.get_or_add(place, {})
+
+	func places() -> int:
+		return n
+
+	func is_rack(place: int) -> bool:
+		return not at.has(place)
+
+	func look(place: int) -> Array:
+		if place < 1 or place > n:
+			return []
+		var b: Dictionary = box(place)
+		return [b.keys()[0] if not b.is_empty() else "", CellBench.many(b), (int(bench.get_ref().stores[at[place]]["room"]) if at.has(place) else WarehouseUnit.BIN) - CellBench.many(b)]
+
+	func take(place: int, many: int) -> Variant: # a crane takes a lot, a vehicle asks for a kind and gets one
+		var b: Dictionary = box(place)
+		if core is FleetCore:
+			for id: String in b.keys():
+				if many == 0 or PlcText.code_of(id) == many:
+					Processing._change(b, id, -1)
+					return id
+			return ""
+		if b.is_empty():
+			return []
+		var id: String = b.keys()[0]
+		var got: int = mini(many, int(b[id]))
+		Processing._change(b, id, -got)
+		return [id, got]
+
+	func give(place: int, id: String, many: int = 1) -> Variant:
+		if core is FleetCore and not at.has(place):
+			return false
+		var b: Dictionary = box(place)
+		if not at.has(place) and not b.is_empty() and not b.has(id):
+			return 0
+		var went: int = clampi(look(place)[2] if core is CraneCore else int(bench.get_ref().stores[at[place]]["room"]) - CellBench.many(b), 0, many)
+		if went > 0:
+			Processing._change(b, id, went)
+		return went > 0 if core is FleetCore else went
+
+	func energy(_j: float) -> bool:
+		return power
+
+	func way(a: int, b: int) -> Array:
+		var key: Array = [mini(a, b), maxi(a, b)]
+		if not lanes.has(key) or shut.has(key):
+			return []
+		var out: Array = range(1, int(lanes[key])).map(func(k: int) -> Vector2i: return Vector2i(key[0] * 1000 + key[1], k))
+		if a > b:
+			out.reverse()
+		return out + [Vector2i(b, -1)]
+
+	func charge(stop: int, kj: float) -> float:
+		return kj if chargers.has(stop) and power else 0.0
+
+	func now() -> Dictionary:
+		var b: Dictionary = box(1)
+		return {"train": train, "cargo": CellBench.many(wagon) * train, "room": (200 - CellBench.many(wagon)) * train, "stock": CellBench.many(b), "free": int(bench.get_ref().stores[at[1]]["room"]) - CellBench.many(b), "item": PlcText.code_of(wagon.keys()[0]) if not wagon.is_empty() and train == 1 else 0}
+
+	func say(_hold: int, _go: int, _mode: int) -> void:
+		pass
+
+	## A wagon at the platform: ten pieces a second, and it leaves when it is let go or has nothing left to do.
+	func rail() -> void:
+		if train == 0:
+			return
+		var from: Dictionary = wagon if core.mode == 1 else box(1)
+		var to: Dictionary = box(1) if core.mode == 1 else wagon
+		var x: Dictionary = now()
+		var can: bool = not from.is_empty() and int(x["free"] if core.mode == 1 else x["room"]) > 0
+		if can:
+			var id: String = from.keys()[0]
+			Processing._change(from, id, -1)
+			Processing._change(to, id, 1)
+		if core.hold == 0 and (core.go == 1 or not can):
+			train = 0
 
 
 ## What a robot of the cell can touch.
@@ -146,15 +273,15 @@ static func many(box: Dictionary) -> int:
 
 ## [[name, kind, extra, first line, text], ...] and the wires of a plan, or one unit for a plain program.
 static func split(sort: String, text: String) -> Dictionary:
-	if sort != "cell":
+	if not sort in ["cell", "net"]:
 		return {"units": [["ARM" if sort == "robot" else "PLC", sort, "", 0, text]], "wires": [], "faults": []}
 	var out: Dictionary = {"units": [], "wires": [], "faults": []}
 	var rows: PackedStringArray = text.split("\n")
 	for n in rows.size():
 		var w: PackedStringArray = rows[n].get_slice("//", 0).strip_edges().split(" ", false)
 		if w.size() > 2 and w[0] == "unit":
-			if not w[2] in ["plc", "robot", "machine", "store"] or not w[1].is_valid_ascii_identifier() or out["units"].any(func(u: Array) -> bool: return u[0] == w[1]):
-				out["faults"].append([n + 1, "write it like: unit LINE plc, robot, machine or store; every name once"])
+			if not w[2] in ["plc", "robot", "machine", "store", "bus", "crane", "fleet", "port"] or not w[1].is_valid_ascii_identifier() or out["units"].any(func(u: Array) -> bool: return u[0] == w[1]):
+				out["faults"].append([n + 1, "write it like: unit LINE plc, robot, machine, store, bus, crane, fleet or port; every name once"])
 			out["units"].append([w[1], w[2], " ".join(w.slice(3)), n + 1, ""])
 		elif w.size() == 3 and w[0] == "wire" and w[1].contains(".") and w[2].contains("."):
 			out["wires"].append([w[1].get_slice(".", 0), w[1].substr(w[1].find(".") + 1), w[2].get_slice(".", 0), w[2].substr(w[2].find(".") + 1), n + 1])
@@ -190,6 +317,9 @@ static func faults(sort: String, text: String) -> Array:
 				has[u[0]] = ["RUN", "INPUT", "SPACE", "DONE", "ENABLE", "STOP"]
 			"store":
 				has[u[0]] = ["ANY", "FULL"]
+			_:
+				if String(u[2]).get_slice(" ", 0).to_int() < 1:
+					found = [[0, "it needs an address: unit %s %s 7" % [u[0], u[1]]]]
 		for f: Array in found:
 			out.append([int(f[0]) + int(u[3]), f[1]])
 	for w: Array in all["wires"]:
@@ -212,9 +342,14 @@ func _init(sort: String, text: String) -> void:
 			"plc":
 				var core: PlcCore = PlcCore.new(PlcText.read(u[4]))
 				plcs[u[0]] = core
-				texts[u[0]] = [String(u[2]).to_int()]
+				_peer(u[0], String(u[2]).to_int(), null)
+				for f: String in core.prog.far:
+					var x: Array = core.prog.far[f]
+					(peers[u[0]].talk.tells if x[3] else peers[u[0]].talk.asks).get_or_add(core.prog.nodes.get(x[0], 0), {})[x[1]] = 0
+				for name: String in core.prog.nodes:
+					peers[u[0]].talk.asks.get_or_add(core.prog.nodes[name], {})
 				for name: String in core.prog.tags:
-					if core.prog.tags[name]["k"] == "ok" or core.prog.tags[name]["k"] == "node":
+					if core.prog.tags[name]["k"] == "ok":
 						core.put(name, 1)
 			"robot":
 				var h: Hands = Hands.new()
@@ -227,6 +362,58 @@ func _init(sort: String, text: String) -> void:
 				machines[u[0]] = {"e": entry(u[2]), "halt": false, "runs": false, "pulse": 0, "sum": 0}
 			"store":
 				stores[u[0]] = {"items": {}, "room": maxi(String(u[2]).to_int(), 1) if u[2] != "" else 40, "is": ""}
+			"bus":
+				_peer(u[0], String(u[2]).to_int(), BusCore.new())
+				peers[u[0]].of.id = peers.size()
+			_:
+				_yard(u)
+
+
+func _peer(name: String, a: int, of: Object) -> void:
+	var p: Peer = Peer.new()
+	p.bench = weakref(self)
+	p.name = name
+	p.a = a
+	p.of = of
+	peers[name] = p
+
+
+func _yard(u: Array) -> void:
+	var w: PackedStringArray = String(u[2]).split(" ", false)
+	var y: Yard = Yard.new()
+	y.bench = weakref(self)
+	for x: String in w.slice(1):
+		if x.contains("="):
+			if x.get_slice("=", 1) == "CHARGE":
+				y.chargers[x.to_int()] = true
+			else:
+				y.at[x.get_slice("=", 0).to_int()] = x.get_slice("=", 1)
+				stores.get_or_add(x.get_slice("=", 1), {"items": {}, "room": 40, "is": ""})
+		elif x.contains("-"):
+			var a: int = x.get_slice("-", 0).to_int()
+			var b: int = x.get_slice("-", 1).get_slice(":", 0).to_int()
+			y.lanes[[mini(a, b), maxi(a, b)]] = maxi(x.get_slice(":", 1).to_int(), 1) if x.contains(":") else 5
+		elif x.is_valid_int():
+			y.n = x.to_int()
+		else:
+			y.at[1] = x
+			stores.get_or_add(x, {"items": {}, "room": 40, "is": ""})
+	match String(u[1]):
+		"crane":
+			y.core = CraneCore.new(y)
+		"fleet":
+			y.core = FleetCore.new()
+			for k in y.n:
+				y.core.all.append(FleetCore.fresh(k + 1, Vector2i(k + 1, -1)))
+			y.core.host = y
+		"port":
+			y.core = PortCore.new()
+			y.core.host = y
+			if not y.at.has(1):
+				y.at[1] = u[0] + "_STORE"
+				stores[u[0] + "_STORE"] = {"items": {}, "room": 40, "is": ""}
+	yards[u[0]] = y
+	_peer(u[0], w[0].to_int() if not w.is_empty() else 0, y.core)
 
 
 static func entry(recipe: String) -> Dictionary:
@@ -265,32 +452,54 @@ func step() -> void:
 	for w: Array in wires:
 		if plcs.has(w[2]):
 			plcs[w[2]].put(w[3], signal_of(w[0], w[1]))
+	_talk()
 	for name: String in plcs:
-		_talk(name)
 		plcs[name].scan(1)
+	for name: String in peers:
+		if peers[name].of is BusCore:
+			peers[name].of.step()
+	for name: String in yards:
+		if yards[name].core is PortCore:
+			yards[name].rail()
+		else:
+			if yards[name].core is CraneCore:
+				yards[name].core.powered = yards[name].power
+			yards[name].core.step()
 	for name: String in machines:
 		_machine(name)
 	for name: String in robots:
 		robots[name].step(_hands[name].power)
 
 
-## What a controller asks of another by its address goes there and comes back.
-func _talk(name: String) -> void:
-	var p: PlcText = plcs[name].prog
-	for f: String in p.far:
-		var x: Array = p.far[f]
-		var to: String = ""
-		for other: String in texts:
-			if texts[other][0] == p.nodes[x[0]] and other != name:
-				to = other
-		plcs[name].put(x[0], int(to != "" and plcs[name].get_(x[0]) != 0) if to == "" else 1)
-		if to == "" or not plcs[to].prog.tags.has(x[1]):
-			continue
-		if x[3]:
-			if PlcTalk.may_write(plcs[to].prog, x[1]):
-				plcs[to].put(x[1], plcs[name].vals[x[2]])
-		else:
-			plcs[name].vals[x[2]] = plcs[to].get_(x[1])
+## What a controller asks of others goes out over the cable and comes back a little later.
+func _talk() -> void:
+	for name: String in plcs:
+		var p: Peer = peers[name]
+		var core: PlcCore = plcs[name]
+		for n: String in core.prog.nodes:
+			core.put(n, int(p.talk.alive(core.prog.nodes[n])))
+		for f: String in core.prog.far:
+			var x: Array = core.prog.far[f]
+			var a: int = core.prog.nodes[x[0]]
+			if x[3]:
+				p.talk.tells[a][x[1]] = core.vals[x[2]]
+			elif (p.talk.known.get(a, {}) as Dictionary).has(x[1]):
+				core.vals[x[2]] = p.talk.get_(a, x[1])
+	var mail: Array = []
+	for name: String in peers:
+		for m: Array in peers[name].talk.post():
+			if peers[name].net and peers[name].a > 0:
+				mail.append([peers[name].a, m[0], m[1]])
+	var all: Array = peers.values()
+	if int(time * 10.0) % 2 == 1: # nobody is always first
+		all.reverse()
+	for m: Array in mail:
+		for p: Peer in all:
+			if p.net and p.a == m[1]:
+				if p.lose > 0:
+					p.lose -= 1
+				else:
+					p.talk.hear(m[0], m[2], p)
 
 
 func _machine(name: String) -> void:
@@ -351,9 +560,12 @@ func token(w: String) -> String:
 	var word: String = w.substr(name.length() + 1)
 	var unit: String = name.get_slice(".", 0)
 	var tag: String = name.substr(unit.length() + 1) if name.contains(".") else ""
-	if tag == "" and not robots.has(unit) and not stores.has(unit) and not machines.has(unit) and not _is_place(unit): # one unit needs no name in front
+	if tag == "" and not yards.has(unit) and not robots.has(unit) and not stores.has(unit) and not machines.has(unit) and not _is_place(unit): # one unit needs no name in front
 		tag = unit
 		unit = robots.keys()[0] if not robots.is_empty() else plcs.keys()[0]
+	elif not plcs.is_empty() and not peers.has(unit) and not robots.has(unit) and not stores.has(unit) and not machines.has(unit) and not _is_place(unit): # the place of a list, like BOOK.2
+		tag = name
+		unit = plcs.keys()[0]
 	if sign_ == "^":
 		for _i in maxi(word.to_int(), 1):
 			var bad: String = put(unit, tag, "1")
@@ -377,6 +589,12 @@ func _is_place(name: String) -> bool:
 
 
 func put(unit: String, tag: String, word: String) -> String:
+	if peers.has(unit) and tag in ["net", "lose"]:
+		peers[unit].net = word != "0" if tag == "net" else peers[unit].net
+		peers[unit].lose = word.to_int() if tag == "lose" else peers[unit].lose
+		return ""
+	if yards.has(unit) or peers.has(unit) and peers[unit].of != null:
+		return _put_yard(unit, tag, word)
 	if plcs.has(unit):
 		return PlcBench._put(plcs[unit], tag, word)
 	if robots.has(unit):
@@ -431,9 +649,46 @@ static func _fill(box: Dictionary, word: String) -> String:
 	return ""
 
 
+func _put_yard(unit: String, tag: String, word: String) -> String:
+	if peers[unit].of is BusCore:
+		var k: int = BusCore._way(tag, "IN")
+		if k < 0:
+			return "%s takes no %s" % [unit, tag]
+		var bus: BusCore = peers[unit].of
+		bus.ok[k] = int(word != "~")
+		if word != "~":
+			bus.ins[k] = 1000 if word == "1" else int(PlcText.value(word))
+		return ""
+	var y: Yard = yards[unit]
+	match tag:
+		"power":
+			y.power = word != "0"
+		"TRAIN":
+			y.train = word.to_int()
+		"wagon":
+			return _fill(y.wagon, word)
+		"block": # a lane that nobody can use, like 1-2, or 0 for none
+			y.shut = [] if word == "0" else [[mini(word.get_slice("-", 0).to_int(), word.get_slice("-", 1).to_int()), maxi(word.get_slice("-", 0).to_int(), word.get_slice("-", 1).to_int())]]
+		_:
+			if tag.begins_with("batt") and y.core is FleetCore:
+				y.core.all[tag.substr(4).to_int() - 1]["kj"] = FleetCore.FULL * int(PlcText.value(word)) / 1000.0
+			elif tag.begins_with("deck") and y.core is FleetCore:
+				return _fill(y.core.all[tag.substr(4).to_int() - 1]["items"], word)
+			elif tag.is_valid_int() and tag.to_int() >= 1 and tag.to_int() <= y.n and y.core is CraneCore:
+				return _fill(y.box(tag.to_int()), word)
+			else:
+				return "%s takes no %s" % [unit, tag]
+	return ""
+
+
 func asked(unit: String, tag: String, word: String) -> String:
+	if peers.has(unit) and peers[unit].of != null:
+		var v: Variant = peers[unit].of.tag(tag)
+		if v != null:
+			var want: int = PlcText.code_of(word) if ItemDB.is_item(word) else int(PlcText.value(word.trim_prefix("<").trim_prefix(">"))) if PlcText.value(word.trim_prefix("<").trim_prefix(">")) != null else -1
+			return "" if (int(v) < want if word.begins_with("<") else int(v) > want if word.begins_with(">") else int(v) == want) else "%s of %s is %d, it should be %s%s" % [tag, unit, v, word, " (%s)" % yards[unit].core.state() if yards.has(unit) and yards[unit].core is CraneCore else ""]
 	if plcs.has(unit):
-		return PlcBench._asked(plcs[unit], tag, word) if plcs[unit].prog.tags.has(tag) else "nobody knows %s" % tag
+		return PlcBench._asked(plcs[unit], tag, word) if plcs[unit].place(tag) >= 0 else "nobody knows %s" % tag
 	if robots.has(unit):
 		var r: RobotCore = robots[unit]
 		var got: String = ""
@@ -452,7 +707,7 @@ func asked(unit: String, tag: String, word: String) -> String:
 					return "nobody knows %s" % tag
 				got = str(signal_of(unit, tag))
 		return "" if got == word else "%s of %s is %s, it should be %s (%s)" % [tag, unit, got, word, r.state()]
-	var box: Dictionary = machines[unit]["e"]["out" if tag != "in" else "in"] if machines.has(unit) else (stores.get(unit, {}) as Dictionary).get("items", {})
+	var box: Dictionary = (yards[unit].wagon if tag == "wagon" else yards[unit].core.all[tag.substr(4).to_int() - 1]["items"] if tag.begins_with("deck") else yards[unit].box(tag.to_int())) if yards.has(unit) else machines[unit]["e"]["out" if tag != "in" else "in"] if machines.has(unit) else (stores.get(unit, {}) as Dictionary).get("items", {})
 	if word.begins_with(">") or word.is_valid_int():
 		var least: int = word.trim_prefix(">").to_int()
 		return "" if (many(box) > least if word.begins_with(">") else many(box) == least) else "%s holds %d, it should be %s" % [unit, many(box), word]
@@ -474,4 +729,23 @@ func _save() -> String:
 		_taken.clear()
 	for name: String in robots:
 		robots[name].again()
+	for name: String in yards:
+		var core: Object = yards[name].core
+		if core is CraneCore:
+			var state: Dictionary = CraneCore.read_state(JSON.parse_string(JSON.stringify(core.s)))
+			if state.is_empty():
+				return "the state of %s cannot be read again" % name
+			core.s = state.merged(CraneCore.new(null).s)
+		elif core is FleetCore:
+			core.all = core.all.map(func(v: Dictionary) -> Dictionary: return FleetCore.read(JSON.parse_string(JSON.stringify(FleetCore.write(v)))))
+			if core.all.any(func(v: Dictionary) -> bool: return v.is_empty()):
+				return "the vehicles of %s cannot be read again" % name
+	for name: String in plcs: # a memory module holds what is to be kept
+		var ins: Dictionary = {}
+		for t: String in plcs[name].prog.tags:
+			if plcs[name].prog.tags[t]["k"] in ["in", "ok"]:
+				ins[t] = plcs[name].get_(t)
+		plcs[name].reset(JSON.parse_string(JSON.stringify(plcs[name].kept(true))))
+		for t: String in ins:
+			plcs[name].put(t, ins[t])
 	return ""

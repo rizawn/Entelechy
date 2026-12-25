@@ -30,7 +30,11 @@ func reset(keep: Dictionary) -> void:
 	_clock = 0
 	for name: String in prog.tags:
 		var t: Dictionary = prog.tags[name]
-		if keep.has(name) and (t.get("keep", false) or t["k"] in ["set", "switch"]):
+		if t["k"] == "list":
+			var from: Array = keep[name] if t["keep"] and keep.get(name) is Array else t["start"]
+			for k in mini(from.size(), t["n"]):
+				vals[int(t["i"]) + k] = clampi(int(from[k]), -P.BIG, P.BIG)
+		elif keep.has(name) and not keep[name] is Array and (t.get("keep", false) or t["k"] in ["set", "switch"]):
 			vals[t["i"]] = clampi(int(keep[name]), t.get("lo", -P.BIG), t.get("hi", P.BIG))
 		elif t.has("init"):
 			vals[t["i"]] = int(t["init"])
@@ -41,13 +45,25 @@ func kept(all: bool) -> Dictionary:
 	var out: Dictionary = {}
 	for name: String in prog.tags:
 		var t: Dictionary = prog.tags[name]
-		if t["k"] in ["set", "switch"] or all and t.get("keep", false):
+		if t["k"] == "list":
+			if all and t["keep"]:
+				out[name] = Array(vals.slice(t["i"], int(t["i"]) + int(t["n"])))
+		elif t["k"] in ["set", "switch"] or all and t.get("keep", false):
 			out[name] = vals[t["i"]]
 	return out
 
 
 func get_(name: String) -> int:
-	return vals[prog.tags[name]["i"]] if prog.tags.has(name) else 0
+	return vals[place(name)] if place(name) >= 0 else 0
+
+
+## Where a name has its value: STOCK.3 is the third of a list. -1 for a name nobody knows.
+func place(name: String) -> int:
+	if prog.tags.has(name):
+		return prog.tags[name]["i"]
+	var l: Dictionary = prog.tags.get(name.get_slice(".", 0), {})
+	var k: int = name.get_slice(".", 1).to_int()
+	return int(l["i"]) + k - 1 if l.get("k", "") == "list" and k >= 1 and k <= int(l["n"]) else -1
 
 
 func put(name: String, v: int) -> void:
@@ -75,6 +91,11 @@ func _fit(x: int) -> int:
 		vals[prog.tags["MATH"]["i"]] = 1
 		return clampi(x, -P.BIG, P.BIG)
 	return x
+
+
+func _bad() -> int:
+	vals[prog.tags["MATH"]["i"]] = 1
+	return 0
 
 
 ## Works a piece of a program and gives what is left: a yes, a no or a number.
@@ -205,6 +226,59 @@ func _work(dt: int, code: PackedInt64Array) -> void:
 					vals[x + 1] = 0
 				vals[x + 2] = s[n]
 				vals[x] = s[n]
+			P.AT:
+				s[n - 1] = vals[x % P.WIDE + s[n - 1] - 1] if s[n - 1] >= 1 and s[n - 1] <= x / P.WIDE else _bad()
+			P.FIND, P.COUNT, P.SUM, P.MOST, P.LEAST:
+				var i: int = x % P.WIDE
+				var l: PackedInt64Array = vals.slice(i, i + x / P.WIDE)
+				match code[at]:
+					P.FIND:
+						s[n - 1] = l.find(s[n - 1]) + 1
+					P.COUNT:
+						s[n - 1] = l.count(s[n - 1])
+					_:
+						var y: int = l[0]
+						for k in range(1, l.size()):
+							y = y + l[k] if code[at] == P.SUM else maxi(y, l[k]) if code[at] == P.MOST else mini(y, l[k])
+						s[n] = _fit(y)
+						n = mini(n + 1, DEEP)
+			P.BOTH:
+				n -= 1
+				var got: int = 0
+				for k in x / P.WIDE % P.WIDE:
+					if vals[x % P.WIDE + k] == s[n - 1] and vals[x / P.WIDE / P.WIDE + k] == s[n]:
+						got = k + 1
+						break
+				s[n - 1] = got
+			P.INTO:
+				n -= 2
+				if s[n + 1] >= 1 and s[n + 1] <= x / P.WIDE:
+					vals[x % P.WIDE + s[n + 1] - 1] = s[n]
+				else:
+					_bad()
+			P.ADDS:
+				n -= 1
+				var free: int = vals.find(0, x % P.WIDE)
+				if free >= 0 and free < x % P.WIDE + x / P.WIDE:
+					vals[free] = s[n]
+				else:
+					_bad()
+			P.SHIFT:
+				n -= 1
+				for k in range(x % P.WIDE + x / P.WIDE - 1, x % P.WIDE, -1):
+					vals[k] = vals[k - 1]
+				vals[x % P.WIDE] = s[n]
+			P.DROP:
+				n -= 1
+				if s[n] >= 1 and s[n] <= x / P.WIDE:
+					for k in range(x % P.WIDE + s[n] - 1, x % P.WIDE + x / P.WIDE - 1):
+						vals[k] = vals[k + 1]
+					vals[x % P.WIDE + x / P.WIDE - 1] = 0
+				else:
+					_bad()
+			P.CLEAR:
+				for k in x / P.WIDE:
+					vals[x % P.WIDE + k] = 0
 			P.SEQ: # state, time in it, fault
 				n -= 3
 				if s[n + 2] != 0:

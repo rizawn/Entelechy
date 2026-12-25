@@ -51,7 +51,7 @@ static func check(p: PlcText, text: String) -> Dictionary:
 		elif w.contains("?"):
 			rows += 1
 			var name: String = w.get_slice("?", 0)
-			if not p.tags.has(name):
+			if core.place(name) < 0:
 				why = "nobody knows %s" % name
 			else:
 				why = _asked(core, name, w.get_slice("?", 1))
@@ -78,7 +78,7 @@ static func _put(core: PlcCore, name: String, word: String) -> String:
 		if t.has("ok"):
 			core.vals[t["ok"]] = 0
 		return ""
-	var x: Variant = PlcText.value(word)
+	var x: Variant = PlcText.code_of(word) if ItemDB.is_item(word) else PlcText.value(word)
 	if x == null:
 		return "%s is no number" % word
 	core.put(name, clampi(int(x), t.get("lo", -PlcText.BIG), t.get("hi", PlcText.BIG)))
@@ -91,10 +91,10 @@ static func _asked(core: PlcCore, name: String, word: String) -> String:
 	var got: int = core.get_(name)
 	var p: PlcText = core.prog
 	for r: Dictionary in p.rungs:
-		if r["k"] == "sequence" and r["name"] == name and not PlcText.value(word.trim_prefix("<").trim_prefix(">")) is int:
+		if r["k"] == "sequence" and r["name"] == name and p.tags.has(name) and not PlcText.value(word.trim_prefix("<").trim_prefix(">")) is int:
 			var at: int = (r["steps"] as Array).find_custom(func(s: Dictionary) -> bool: return s["name"] == word) + 1
 			return "" if got == at and (at > 0 or word == "rest") else "%s is at %s, it should be %s" % [name, "rest" if got == 0 else r["steps"][got - 1]["name"], word]
-	var x: Variant = PlcText.value(word.trim_prefix("<").trim_prefix(">"))
+	var x: Variant = PlcText.code_of(word) if ItemDB.is_item(word) else PlcText.value(word.trim_prefix("<").trim_prefix(">"))
 	if x == null:
 		return "%s is no number" % word
 	var ok: bool = got < int(x) if word.begins_with("<") else got > int(x) if word.begins_with(">") else absi(got - int(x)) <= (5 if word.ends_with("%") else 0)

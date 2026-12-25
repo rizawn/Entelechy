@@ -16,19 +16,27 @@ extends RefCounted
 ##   alarm HIGH if LEVEL > 90% "Too full"  HIGH.new until ACK;  ACK is the key on the panel
 ##   sequence MIX if GO stop if HALT reset if CLEAR
 ##   step FILL do VALVE, LAMP then STIR when LEVEL > 80% fail after 20s
+##   list STOCK 8    keep list NEXT 4 = 1 2 3    numbers in a row, from place 1:  STOCK[N] = 5 if A    N = STOCK[3]
+##   STOCK add X if A (first free place)   STOCK shift X if A (in front, the rest moves on)   STOCK drop if A (the
+##   first goes)   STOCK drop N if A   STOCK clear if A     find(STOCK, 5) find(ITEM, X, STATE, 0) count(STOCK, 0)
+##   sum(STOCK) most(STOCK) least(STOCK)     item IRON iron_plate    the number a kind of thing goes by on a cable
+##   page "Water"   bar LEVEL 0..1000 "Tank"   trend A, B "words" (of one unit)   plot PAST "words"   show X "words" in "%"
 ## Numbers: 50% is 500, 5s is 50 (tenths). valid(X) tells whether a reading or node can be trusted.
 ## Known without saying: FIRST, MATH, SECOND, SCAN, ACK.
 
-enum {PUSH, LOAD, AND, OR, NOT, LT, LE, GT, GE, EQ, NE, ADD, SUB, MUL, DIV, MOD, NEG, MIN, MAX, ABS, RISE, FALL, STORE, SET, RESET, TON, TOF, TP, CTU, CTD, SKIP, SEQ, NEXT, LATE, ALARM, STORE_BIT}
+enum {PUSH, LOAD, AND, OR, NOT, LT, LE, GT, GE, EQ, NE, ADD, SUB, MUL, DIV, MOD, NEG, MIN, MAX, ABS, RISE, FALL, STORE, SET, RESET, TON, TOF, TP, CTU, CTD, SKIP, SEQ, NEXT, LATE, ALARM, STORE_BIT, AT, FIND, BOTH, COUNT, SUM, MOST, LEAST, INTO, ADDS, SHIFT, DROP, CLEAR}
 
 const LINES: int = 400
 const TEXT_MAX: int = 24000
 const ORDERS: int = 6000
 const TAGS: int = 300
 const BIG: int = 2147483647
+const LONG: int = 256 # places of a list
+const CELLS: int = 4000 # values of a program
+const WIDE: int = 65536 # a list is given to the processor as its place and WIDE times its length
 const MODULE: Dictionary = {"in": ["inputs"], "out": ["outputs", "relays"], "in analog": ["analog_in"], "out analog": ["analog_out"], "out signal": ["analog_out"], "in count": ["counter"]}
 const OWN: Dictionary = {"FIRST": "b", "MATH": "b", "SECOND": "b", "SCAN": "n", "ACK": "b"}
-const KEYWORDS: PackedStringArray = ["in", "out", "bit", "num", "keep", "node", "key", "switch", "set", "show", "lamp", "alarm", "sequence", "step", "if", "on", "off", "pulse", "up", "down", "to", "reset", "do", "then", "when", "fail", "after", "stop", "and", "or", "not", "mod", "end"]
+const KEYWORDS: PackedStringArray = ["in", "out", "bit", "num", "keep", "node", "list", "item", "page", "bar", "trend", "plot", "add", "shift", "drop", "clear", "key", "switch", "set", "show", "lamp", "alarm", "sequence", "step", "if", "on", "off", "pulse", "up", "down", "to", "reset", "do", "then", "when", "fail", "after", "stop", "and", "or", "not", "mod", "end"]
 
 var tags: Dictionary = {} # name -> {k, t, i, ...}: kind, "b" or "n", place among the values
 var rungs: Array = [] # [{line, k, name, tree ...}] in the order they are worked
@@ -46,6 +54,7 @@ var _written: Dictionary = {}
 var _seqs: Array = []
 var _does: Dictionary = {} # what steps switch on -> [places of the steps]
 static var _lexer: RegEx = null
+static var _codes: Dictionary = {}
 
 
 static func read(text: String) -> PlcText:
@@ -93,6 +102,8 @@ func _read(text: String) -> void:
 			_bad("%s is switched by a step and by a rung" % name)
 	if tags.size() > TAGS:
 		_bad("more than %d names" % TAGS)
+	if size > CELLS:
+		_bad("more than %d values" % CELLS)
 	if good():
 		_build()
 		if code.size() > ORDERS * 2:
@@ -106,7 +117,7 @@ func _bad(why: String) -> void:
 
 static func _words(row: String) -> Array:
 	if _lexer == null:
-		_lexer = RegEx.create_from_string("\"[^\"]*\"|//.*|[A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z0-9_]+)?|\\d+\\.\\.\\d+|\\d+(?:\\.\\d+)?(?:min|ms|s|%)?|<=|>=|==|!=|[-+*/<>()!&|=,]|\\S")
+		_lexer = RegEx.create_from_string("\"[^\"]*\"|//.*|[A-Za-z_][A-Za-z0-9_]*(?:\\.[A-Za-z0-9_]+)?|\\d+\\.\\.\\d+|\\d+(?:\\.\\d+)?(?:min|ms|s|%)?|<=|>=|==|!=|[-+*/<>()!&|=,\\[\\]]|\\S")
 	var out: Array = []
 	for m: RegExMatch in _lexer.search_all(row):
 		if m.get_string().begins_with("//"):
@@ -182,6 +193,9 @@ func _declares() -> bool:
 			if keep:
 				type = _w[_at] if _more() else ""
 				_at += 1
+				if type == "list":
+					_list(true)
+					return true
 			if not type in ["bit", "num"]:
 				_bad("write it like: keep num TOTAL")
 				return true
@@ -191,6 +205,37 @@ func _declares() -> bool:
 				start = _number()
 			if name != "":
 				_tag(name, "var", "b" if type == "bit" else "n", {"keep": keep, "init": start})
+		"list":
+			_list(false)
+			return true
+		"item":
+			var name: String = _name()
+			var id: String = _w[_at] if _more() else ""
+			_at += 1
+			if not ItemDB.is_item(id):
+				_bad("there is no thing %s" % id)
+			_tag(name, "item", "n", {"init": code_of(id), "id": id})
+		"page":
+			screen.append(["page", "", _text(), {}])
+		"plot":
+			screen.append(["plot", _name(), _text(), {"line": _line}])
+		"bar":
+			screen.append(["bar", _w[_at] if _more() else "", "", {"line": _line}])
+			_at += 1
+			var range_: PackedStringArray = String(_w[_at]).split("..") if _more() else PackedStringArray()
+			_at += 1
+			if range_.size() != 2 or not range_[0].is_valid_int() or not range_[1].is_valid_int() or range_[0].to_int() >= range_[1].to_int():
+				_bad("write it like: bar LEVEL 0..1000 \"words\"")
+				return true
+			screen[-1][2] = _text()
+			screen[-1][3].merge({"lo": range_[0].to_int(), "hi": range_[1].to_int()})
+		"trend":
+			screen.append(["trend", _w[_at] if _more() else "", "", {"line": _line}])
+			_at += 1
+			if _is(","):
+				screen[-1][3]["with"] = _w[_at] if _more() else ""
+				_at += 1
+			screen[-1][2] = _text()
 		"node":
 			var name: String = _name()
 			var a: int = _number()
@@ -217,12 +262,48 @@ func _declares() -> bool:
 			screen.append([word, _w[_at] if _more() else "", ""])
 			_at += 1
 			screen[-1][2] = _text()
-			screen[-1].append(_line)
+			screen[-1].append({"line": _line})
+			if _is("in"):
+				screen[-1][3]["unit"] = _text()
 		_:
 			return false
 	if _more():
 		_bad("nothing is expected after \"%s\"" % _w[_at - 1])
 	return true
+
+
+## list NAME 8 = 1 2 3: the rest begins with nothing.
+func _list(keep: bool) -> void:
+	var name: String = _name()
+	var n: int = _number()
+	if n < 1 or n > LONG:
+		_bad("a list has 1 to %d places" % LONG)
+		return
+	var start: Array = []
+	if _is("="):
+		while _more() and start.size() < n:
+			start.append(_number())
+	if _more():
+		_bad("nothing is expected after \"%s\"" % _w[_at - 1])
+	if name != "":
+		_tag(name, "list", "l", {"keep": keep, "n": n, "start": start})
+		size += n - 1
+
+
+## The number a kind of thing goes by: the same in every works, never 0.
+static func code_of(id: String) -> int:
+	var h: int = 2166136261
+	for c: int in id.to_utf8_buffer():
+		h = ((h ^ c) * 16777619) & 0xffffffff
+	return (h & 0x3fffffff) | 1
+
+
+## And back, "" for a number that means nothing.
+static func item_of(code_: int) -> String:
+	if _codes.is_empty():
+		for id: String in ItemDB.ids():
+			_codes[code_of(id)] = id
+	return _codes.get(code_, "")
 
 
 func _number() -> int:
@@ -305,6 +386,9 @@ func _rung() -> void:
 		_bad("nobody knows %s" % name)
 		return
 	var t: Dictionary = tags[name]
+	if t["t"] == "l":
+		_of_list(name, t)
+		return
 	var word: String = _w[1] if _w.size() > 1 else ""
 	_at = 2
 	match word:
@@ -341,6 +425,31 @@ func _rung() -> void:
 			rungs.append({"line": _line, "k": word, "name": name, "if": e, "most": most, "reset": r})
 		_:
 			_bad("after %s comes = or set, reset, on, off, pulse, up, down" % name)
+
+
+func _of_list(name: String, t: Dictionary) -> void:
+	var r: Dictionary = {"line": _line, "k": "", "name": name, "if": {}}
+	if _is("["):
+		r["at"] = _num(_sum())
+		if not _is("]") or not _is("="):
+			_bad("write it like: %s[N] = 5 if A" % name)
+			return
+		r["k"] = "put"
+		r["of"] = _num(_sum())
+	elif _is("add") or _is("shift"):
+		r["k"] = _w[_at - 1]
+		r["of"] = _num(_sum())
+	elif _is("drop") or _is("clear"):
+		r["k"] = _w[_at - 1]
+		if r["k"] == "drop" and _more() and _w[_at] != "if":
+			r["at"] = _num(_sum())
+	else:
+		_bad("after a list comes [N] = or add, shift, drop, clear")
+		return
+	if _more() or r["k"] != "put":
+		r["if"] = _when("if")
+	r["span"] = int(t["i"]) + WIDE * int(t["n"])
+	rungs.append(r)
 
 
 func _step() -> void:
@@ -380,12 +489,25 @@ func _end_of_sequences() -> void:
 			_line = s["line"]
 			if s["then"] != "" and s["then"] != "end" and not q["steps"].any(func(o: Dictionary) -> bool: return o["name"] == s["then"]):
 				_bad("%s has no step %s" % [q["name"], s["then"]])
+	var units: Dictionary = {}
 	for x: Array in screen:
-		_line = x[3] if x.size() > 3 else _line
+		if x.size() > 3 and x[3].has("unit"):
+			units[x[1]] = x[3]["unit"]
+	for x: Array in screen:
+		_line = x[3].get("line", _line) if x.size() > 3 else _line
+		if x[0] == "page":
+			continue
+		if x[0] == "trend" and x[3].has("with"):
+			if not tags.has(x[3]["with"]) or tags[x[3]["with"]]["t"] != "n":
+				_bad("nobody knows a number %s" % x[3]["with"])
+			elif units.get(x[1], "") != units.get(x[3]["with"], ""):
+				_bad("%s is in \"%s\" and %s in \"%s\": such two have no common scale" % [x[1], units.get(x[1], ""), x[3]["with"], units.get(x[3]["with"], "")])
 		if not tags.has(x[1]) and String(x[1]).contains("."):
 			_far(x[1], false)
 		if not tags.has(x[1]):
 			_bad("nobody knows %s" % x[1])
+		elif (tags[x[1]]["t"] == "l") != (x[0] == "plot"):
+			_bad("a list is shown with plot, all else is not")
 
 
 ## "if ..." or "when ...": a yes or no.
@@ -468,6 +590,8 @@ func _one() -> Dictionary:
 	var x: Variant = value(w)
 	if x != null:
 		return {"op": PUSH, "t": "n", "x": int(x), "w": w}
+	if w in ["find", "count", "sum", "most", "least"] and _is("("):
+		return _over(w)
 	if w in ["rise", "fall", "valid", "min", "max", "abs"] and _is("("):
 		var e: Dictionary = {}
 		if w == "valid":
@@ -490,7 +614,47 @@ func _one() -> Dictionary:
 	if not tags.has(w) or tags[w]["k"] == "node":
 		_bad("nobody knows %s" % w)
 		return {}
+	if tags[w]["t"] == "l":
+		if not _is("["):
+			_bad("%s is a list: write %s[1] for its first place" % [w, w])
+			return {}
+		var e: Dictionary = {"op": AT, "t": "n", "a": _num(_sum()), "x": int(tags[w]["i"]) + WIDE * int(tags[w]["n"]), "w": w}
+		if not _is("]"):
+			_bad("a ] is missing")
+		return e
 	return {"op": LOAD, "t": tags[w]["t"], "x": tags[w]["i"], "w": w}
+
+
+## What is asked of a whole list: find(L, 5), find(L, 5, M, 0), count(L, 5), sum(L), most(L), least(L).
+func _over(what: String) -> Dictionary:
+	var l: Dictionary = _list_here()
+	if l.is_empty():
+		return {}
+	var span: int = int(l["i"]) + WIDE * int(l["n"])
+	var out: Dictionary = {"op": {"find": FIND, "count": COUNT, "sum": SUM, "most": MOST, "least": LEAST}[what], "t": "n", "x": span, "w": "%s(%s" % [what, _w[_at - 1]]}
+	if what in ["find", "count"]:
+		if not _is(","):
+			_bad("%s needs a list and a number" % what)
+		out["a"] = _num(_sum())
+		if what == "find" and _is(","):
+			var m: Dictionary = _list_here()
+			if m.is_empty() or m["n"] != l["n"]:
+				_bad("both lists have to be of one length")
+				return {}
+			if not _is(","):
+				_bad("find needs a number for the second list too")
+			out.merge({"op": BOTH, "b": _num(_sum()), "x": span + WIDE * WIDE * int(m["i"])}, true)
+	if not _is(")"):
+		_bad("a ) is missing")
+	return out
+
+
+func _list_here() -> Dictionary:
+	var name: String = _name()
+	if not tags.has(name) or tags[name]["t"] != "l":
+		_bad("%s is no list" % name)
+		return {}
+	return tags[name]
 
 
 ## valid(LEVEL), valid(MILL): whether what it tells is fresh and can be.
@@ -551,6 +715,21 @@ func _build() -> void:
 				code.append_array([ALARM, t["i"]])
 			"sequence":
 				_sequence(r)
+			"put", "add", "shift", "drop", "clear":
+				var from: int = 0
+				if not (r["if"] as Dictionary).is_empty():
+					_tree(r["if"])
+					code.append_array([SKIP, 0])
+					from = code.size()
+				if r.has("of"):
+					_tree(r["of"])
+				if r.has("at"):
+					_tree(r["at"])
+				elif r["k"] == "drop":
+					code.append_array([PUSH, 1])
+				code.append_array([{"put": INTO, "add": ADDS, "shift": SHIFT, "drop": DROP, "clear": CLEAR}[r["k"]], r["span"]])
+				if from > 0:
+					code[from - 1] = code.size()
 	for name: String in _does:
 		code.append_array([PUSH, 0])
 		for step: String in _does[name]:
@@ -603,6 +782,12 @@ static func word(e: Dictionary) -> String:
 			return "-" + word(e["a"])
 		ABS:
 			return "abs(%s)" % word(e["a"])
+		AT:
+			return "%s[%s]" % [e["w"], word(e["a"])]
+		SUM, MOST, LEAST:
+			return e["w"] + ")"
+		FIND, COUNT, BOTH:
+			return "%s, %s)" % [e["w"], word(e["a"])]
 	if not e.has("b"):
 		return "?"
 	return "%s %s %s" % [word(e["a"]), {AND: "&", OR: "|", LT: "<", LE: "<=", GT: ">", GE: ">=", EQ: "=", NE: "is not", ADD: "+", SUB: "-", MUL: "x", DIV: "/", MOD: "mod", MIN: "min", MAX: "max"}[int(e["op"])], word(e["b"])]

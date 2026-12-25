@@ -131,13 +131,17 @@ static func nearest(kind: String, word: String) -> int:
 
 ## Everything in braces worked out, everything in square brackets as often as it says.
 static func fill(row: String, v: Dictionary) -> String:
-	while row.contains("["):
-		var a: int = row.find("[")
+	var at: int = 0
+	while row.find("[", at) >= 0:
+		var a: int = row.find("[", at)
 		var b: int = row.find("]", a)
 		if b < 0:
 			break
 		var inner: String = row.substr(a + 1, b - a - 1)
 		var head: String = inner.get_slice(" ", 0)
+		if not head.contains("<"): # the place of a list
+			at = b
+			continue
 		var often: PackedStringArray = []
 		for i in clampi(number(head.get_slice("<", 1), v), 0, 256):
 			often.append(fill(inner.substr(head.length() + 1), v.merged({head.get_slice("<", 0): i}, true)))

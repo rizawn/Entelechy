@@ -49,6 +49,8 @@ static func read(e: Dictionary, b: Dictionary) -> String:
 		for name: Variant in e["kept"] if e.get("kept") is Dictionary else {}:
 			if name is String and GameSession._int_in(e["kept"][name], -PlcText.BIG, PlcText.BIG) != null and (b["kept"] as Dictionary).size() < 200:
 				b["kept"][name] = int(e["kept"][name])
+			elif name is String and e["kept"][name] is Array and (e["kept"][name] as Array).size() <= PlcText.LONG and (e["kept"][name] as Array).all(func(x: Variant) -> bool: return GameSession._int_in(x, -PlcText.BIG, PlcText.BIG) != null) and (b["kept"] as Dictionary).size() < 200:
+				b["kept"][name] = (e["kept"][name] as Array).map(func(x: Variant) -> int: return int(x))
 	if b["kind"] == "hmi_panel" and GameSession._int_in(e.get("peer"), 1, DataNet.ADDRESSES) != null:
 		b["peer"] = int(e["peer"])
 	if info.has("robot") and e.has("robot"):
