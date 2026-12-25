@@ -299,9 +299,12 @@ func finished(cell: Vector2i, runs: int) -> void:
 	elif kind in ["resistance_furnace", "electric_arc_furnace"]:
 		session.count_stat("worked:electric_furnace", runs)
 	stats.finished(cell, runs)
+	if session.crushers[cell].has("left"):
+		Orders.finished(session, session.crushers[cell], runs)
 	for id: String in out:
 		var made: int = runs * int(out[id])
 		session.count_stat("made:" + id, made)
+		Designs.counted(session, id, made)
 		if kind in ["assembler", "steam_assembler", "industrial_assembler", "electric_assembler"]:
 			session.count_stat("assembled:" + id, made)
 		for how: Array in [["waterwheel", "made_by_water"], ["steam_crank", "made_by_steam"], ["steam_engine", "made_by_steam"], ["small_motor", "made_by_current"]]:

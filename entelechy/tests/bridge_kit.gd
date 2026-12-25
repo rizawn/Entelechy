@@ -311,6 +311,11 @@ func everything() -> Dictionary:
 		for k: String in b.keys():
 			if (b[k] is Dictionary or b[k] is Array) and b[k].is_empty():
 				b.erase(k) # an empty crate is saved without a list
+		b.erase("took") # what it draws at this moment: a reading, not kept
+		b.erase("lit") # the lamps of a panel follow their wires a tenth of a second after loading
+		for k: String in ["rel", "route"]: # no contact closed, no way chosen: a save leaves that out
+			if int(b.get(k, 0)) == 0:
+				b.erase(k)
 		if b.has("board"):
 			b["board"] = Board.copy(b["board"]) # without the readings of its meters
 		for l: Dictionary in b.get("links", []):

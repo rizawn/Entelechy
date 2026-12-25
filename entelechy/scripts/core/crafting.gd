@@ -46,6 +46,7 @@ static func craft(session: GameSession, id: String, at: Array = RecipeDB.BENCHES
 	for item: String in r["out"]:
 		inv.add(item, int(r["out"][item]))
 		session.count_stat("crafted:" + item, int(r["out"][item]))
+		Designs.counted(session, item, int(r["out"][item]))
 	session.dirty = true
 	return c
 

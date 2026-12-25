@@ -138,7 +138,7 @@ func _drive() -> void:
 				var e: float = float(p.el["v"]) * (0.9 + 0.2 * has / full)
 				p.cap = minf(float(p.el["amps"]) * e, has / STEP)
 				_source(p.first, p.el["ohm"], 0.0, e, 0.0, p.cap / e, minf(float(p.el["amps"]) * 0.5, (full - has) / STEP / e))
-			SENSOR, HOUSING, DRIVE:
+			SENSOR, HOUSING, DRIVE, GADGET:
 				ElPorts.drive(self, p)
 			TRAFO, TRAFO3:
 				var f: float = maxf(p.zone.hz, 5.0) / 50.0
@@ -307,7 +307,7 @@ func _read() -> void:
 				p.b["volts"] = absf(p.volts)
 			METER:
 				_read_meter(p)
-			SENSOR, HOUSING, DRIVE:
+			SENSOR, HOUSING, DRIVE, GADGET:
 				rated = ElPorts.read(self, p)
 		p.b["volts"] = absf(p.volts)
 		_wear(p, rated)

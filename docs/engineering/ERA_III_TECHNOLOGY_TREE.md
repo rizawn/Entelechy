@@ -377,3 +377,86 @@ A thinking part costs less than a relay now. Put one into every machine.
 
 Opens: Microcontroller, Serial interface, Data cable, Data hub, Sensor controller, Pump controller, Industrial controller, Motor drive, Monitoring station
 
+## Stage 36: Materials engineering (Era V, Advanced Materials and Circuit Design)
+
+A circuit is only as good as what holds it, insulates it and carries its heat away.
+
+- Goal: Make 12 polymer pellets
+- Goal: Weave 6 glass cloth
+- Goal: Roll 12 fine copper foil
+- Goal: Alloy 6 solder without lead
+- Goal: Press 4 clad boards of a new kind
+
+Opens: Polymer processor, Resin reactor, Curing chamber, Fibre loom, Foil mill, Composite press, Solder works, Polymer feedstock, Polymer pellets, Flexible polymer, Rigid polymer, Insulating polymer, Heat-proof polymer, Polymer sheet, Polymer casing, Refined rubber, Electrical rubber, Reinforced insulation, Cable jacket, Heat-proof cable jacket, Insulating sleeve, Sealing gasket, Resin feedstock, Industrial resin, Cured resin, Encapsulating resin, Board resin, Protective coating, Cleaning fluid, Glass cloth, Resin paper board, Reinforced board, Heat-proof board, Metal core board, Copper-clad paper board, Copper-clad reinforced board, Copper-clad heat-proof board, Copper-clad metal core board, Fine copper foil, Refined tin, Solder alloy, Ceramic powder, Dense ceramic, Insulating film, Thermal pad, Heat sink blank, Heat sink
+
+## Stage 37: Logic from one gate (Era V, Advanced Materials and Circuit Design)
+
+One gate is enough. Everything that can be decided from yes and no can be built of NAND.
+
+- Goal: Build a design desk
+- Goal: Prove a NAND made of transistors
+- Goal: Prove a NOT
+- Goal: Prove an AND
+- Goal: Prove an OR
+- Goal: Prove an XOR
+
+Opens: Design desk, Low-drop diode, Surge diode, Board fuse, Cooled power transistor, Cooled power MOSFET, Cooled voltage regulator
+
+## Stage 38: Circuit design (Era V, Advanced Materials and Circuit Design)
+
+Draw it once, prove it once, use it a hundred times.
+
+- Goal: Begin a drawing of your own
+- Goal: Close 3 revisions that passed their tests
+- Goal: Use a proved drawing as a module in another and prove that one too
+- Goal: Prove a half adder
+
+Opens: Connector pins, Edge connector, Sealed casing
+
+## Stage 39: Board engineering (Era V, Advanced Materials and Circuit Design)
+
+From a drawing to a shelf full of boards that are all alike.
+
+- Goal: Make a board from one of your revisions
+- Goal: Let the industrial electronics assembler finish an order of 5 boards or more
+- Goal: Make 10 boards from drawings
+- Goal: Let a board from a drawing work in a housing
+
+Opens: Component feeder, Industrial electronics assembler, Electronics enclosure, Bus cable, Signal terminal
+
+## Stage 40: Logic systems (Era V, Advanced Materials and Circuit Design)
+
+A circuit that remembers can count, wait and take turns.
+
+- Goal: Prove a comparator of four bits
+- Goal: Prove a latch
+- Goal: Prove a register
+- Goal: Prove a counter
+- Goal: Prove a clock divider
+- Goal: Prove an input conditioner
+
+Opens: Operator panel, Panel key, Coloured lens, Signal tower
+
+## Stage 41: Industrial control (Era V, Advanced Materials and Circuit Design)
+
+Now it leaves the desk and gets a pump, a boiler and a belt to look after.
+
+- Goal: Prove a relay driver
+- Goal: Let a board of gates or amplifiers start and stop a pump by the level of a tank
+- Goal: Let a board start and stop a machine through its interface 4 times
+- Goal: Let a board drive a motor through a motor drive
+- Goal: Let two boards work at once in one plant
+
+Opens: Machine interface, Item reader, Control rack, Backplane
+
+## Stage 42: Industrial intelligence (Era V, Advanced Materials and Circuit Design)
+
+Boards that build boards. The works look after themselves, and you look after the works.
+
+- Goal: Make 20 boards in the industrial electronics assembler
+- Goal: Let a board stop a machine after a batch
+- Goal: Send 30 pieces through route gates told by a board
+- Goal: Keep 5 boards from drawings at work at once
+
+Opens: Route gate
+

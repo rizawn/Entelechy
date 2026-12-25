@@ -139,6 +139,39 @@ func test_everything_can_be_made_from_the_wild() -> void:
 		check(known.has(id), "%s can be made" % id)
 
 
+## Everything has a least price in things that were gathered, each recipe charged in full to every single thing it
+## makes. If some way round gave more than it took, prices would fall for ever.
+func test_no_way_round_the_recipes_makes_goods() -> void:
+	var price: Dictionary = {}
+	for id: String in RecipeDB.RECIPES:
+		if (RecipeDB.RECIPES[id]["in"] as Dictionary).is_empty(): # drills: they take time and tools
+			for o: String in RecipeDB.RECIPES[id]["out"]:
+				price[o] = 1.0
+	for res: String in ItemDB.RESOURCES:
+		for o: String in [ItemDB.RESOURCES[res]["item"]] + (ItemDB.RESOURCES[res].get("extra", {}) as Dictionary).keys():
+			price[o] = 1.0
+	for o: String in ["latex", "ash", "half_bucket", "filled_bucket", "wire_offcut", "soil"]:
+		price[o] = 1.0
+	var rounds: int = 0
+	var fell: bool = true
+	while fell and rounds < 100:
+		fell = false
+		rounds += 1
+		for id: String in RecipeDB.RECIPES:
+			var r: Dictionary = RecipeDB.RECIPES[id]
+			if (r["in"] as Dictionary).is_empty() or not price.has_all((r["in"] as Dictionary).keys()):
+				continue
+			var cost: float = 0.0
+			for i: String in r["in"]:
+				cost += float(price[i]) * int(r["in"][i])
+			for o: String in r["out"]:
+				if cost / int(r["out"][o]) < float(price.get(o, INF)) * 0.999999 and int(r["in"].get(o, 0)) < int(r["out"][o]):
+					price[o] = cost / int(r["out"][o])
+					fell = true
+	check(rounds < 100, "prices come to rest, after %d rounds" % rounds)
+	check(price.values().all(func(x: float) -> bool: return x > 0.0), "and nothing is free")
+
+
 func test_crafting_is_all_or_nothing() -> void:
 	var s: GameSession = GameSession.create_new(1, GameSession.MODE_SURVIVAL)
 	Quests.grant_legacy(s)

@@ -178,7 +178,7 @@ static func with_machines(older: Dictionary) -> Dictionary:
 			out[kind]["el"] = SENSOR
 		out[kind]["wire"] = true
 		if out[kind]["group"] == "Electronics":
-			out[kind]["span"] = 16
+			out[kind]["span"] = 24 # a bus cable goes so far; the others end sooner by themselves
 	return out
 
 
@@ -193,6 +193,8 @@ static func owns(id: String) -> bool:
 
 ## Where a cable with so many cores ends on a housing: [[name, [posts]]].
 static func ways_of(posts: Array, cores: int) -> Array:
+	if cores == 5:
+		return EraFive.bus_ways(posts, FIRST_SIGNAL, mini(posts.size(), FIRST_RELAY), 3)
 	var out: Array = [["supply L N", [0, 1]], ["+ and -", [2, 3]]] if cores == 2 else []
 	for i in range(FIRST_SIGNAL, mini(posts.size(), FIRST_RELAY)):
 		out.append(["sensor at %s" % posts[i], [2, 3, i]] if cores == 3 else ["%s and -" % posts[i], [i, 3]])

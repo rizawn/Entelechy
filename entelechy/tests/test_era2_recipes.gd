@@ -18,6 +18,8 @@ func _make(c: Vector2i, id: String) -> float:
 	var b: Dictionary = s.buildings[c]
 	var set_to: Dictionary = Processing.set_recipe(s, c, id)
 	check(set_to["ok"], "%s can be chosen: %s" % [id, set_to["reason"]])
+	if Orders.takes(b["kind"]):
+		eq(Orders.add(s, c, id, 1), "", "%s can be ordered" % id)
 	var e: Dictionary = s.crusher_entry(c)
 	for item: String in r["in"]:
 		eq(Processing.put(e, item, int(r["in"][item])), int(r["in"][item]), "%s takes %s" % [id, item])

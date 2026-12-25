@@ -19,10 +19,10 @@ A beam that writes on glass.
 
 ## Main uses
 
-- Goes into: [Computer](../electronics/computer.md), [Monitoring station](../electronics/monitoring_station.md)
+- Goes into: [Computer](../electronics/computer.md), [Monitoring station](../electronics/monitoring_station.md), [Design desk](../electronics/design_desk.md)
 
 ## Related
 
-[Clear glass](../materials/electronic_glass.md), [Electromagnet](../materials/electromagnet.md), [Heating wire](../materials/heating_wire.md), [Copper foil](../materials/copper_foil.md), [Computer](../electronics/computer.md), [Monitoring station](../electronics/monitoring_station.md)
+[Clear glass](../materials/electronic_glass.md), [Electromagnet](../materials/electromagnet.md), [Heating wire](../materials/heating_wire.md), [Copper foil](../materials/copper_foil.md), [Computer](../electronics/computer.md), [Monitoring station](../electronics/monitoring_station.md), [Design desk](../electronics/design_desk.md)
 
 [All electronics and computers](README.md)

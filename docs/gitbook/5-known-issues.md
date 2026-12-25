@@ -7,6 +7,11 @@
 - **Known limitation:** the game does not model earth faults or electric shock. An earth rod is a building rule for 3300 V.
 - **Known limitation:** electronics leave out noise, change with temperature and the capacitance of junctions. A board that swings faster than the game can follow says so.
 - **Known limitation:** the processor of a computer is not worked out gate by gate. You build its parts from gates as tasks; the machine itself runs instructions.
+- **Known limitation:** a drawing is judged at 10 V and at 20 degrees unless its test says otherwise. Drift and noise do not exist.
+- **Known limitation:** the page Logic finds a short circuit for a table, not surely the shortest, and only up to a certain number of inputs.
+- **Known limitation:** a hundred controllers that all compute at once take more time than a small PC has. They fall behind and say so; at rest they cost nearly nothing.
+- **Basic:** a pump that is switched off runs on for ten to twenty seconds by its flywheel.
+- **Planned:** more industrial blueprints, for 0.7.5. Sequence controllers, robots and warehouses that run themselves: later than that.
 - **Not supported:** an operating system, files, colour or sound of a computer, radio, variable capacitors, a network outside of the game.
 - **Basic:** the bench has no undo. Taking a part off gives it back.
 - **Known limitation:** loops of shafts are refused.

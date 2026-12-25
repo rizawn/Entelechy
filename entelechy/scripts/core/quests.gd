@@ -7,7 +7,7 @@ extends RefCounted
 ## Each phase of the bridge ends with a record at the research desk. Eras IV and V are announced, not playable.
 
 ## goal: [id, text, stat or "live", needed amount]
-static var TIERS: Array[Dictionary] = FIRST_TIERS + EraTwo.STAGES + EraThree.STAGES + EraFour.STAGES
+static var TIERS: Array[Dictionary] = FIRST_TIERS + EraTwo.STAGES + EraThree.STAGES + EraFour.STAGES + EraFive.STAGES
 const FIRST_TIERS: Array[Dictionary] = [
 	{"name": "Primitive workshop", "unlocks": ["workbench", "crank", "shaft", "crusher", "load", "foundation", "post", "wall_log", "fence", "gate", "floor_stone", "ramp_stone"],
 		"why": "Hands and raw materials. A crank turns muscle into rotation.",
@@ -111,7 +111,9 @@ const ERA_TWO: int = 21
 ## Last phase of Era III.
 const ERA_THREE: int = 28
 ## Where one era ends and the next begins.
-const ENDS: Array = [ERA_ONE, BRIDGE, ERA_TWO, ERA_THREE]
+## Last phase of Era IV.
+const ERA_FOUR: int = 35
+const ENDS: Array = [ERA_ONE, BRIDGE, ERA_TWO, ERA_THREE, ERA_FOUR]
 
 const ERAS: Array[Dictionary] = [
 	{"name": "Era I: Mechanical industry", "text": "Rotation, gears, water power and the first automatic line."},
@@ -119,13 +121,16 @@ const ERAS: Array[Dictionary] = [
 	{"name": "Era II: Industrial Revolution", "text": "Concrete, steel, kilowatts and machines that make machines."},
 	{"name": "Era III: Electrical Revolution", "text": "Generators, motors, transformers, relays, batteries and an electric railway, on the steam you have."},
 	{"name": "Era IV: Electronic and digital age", "text": "Silicon, transistors, chips, circuit boards, a computer you program yourself and controllers in every machine."},
+	{"name": "Era V: Advanced materials and programmable circuits", "text": "New boards and insulation, logic from single gates, circuits you draw, prove, make by the dozen and set to work."},
 ]
 
 
 ## "Era I, stage 3 of 7", "Era 1.5, phase A", "Era II, stage 1 of 8", "Era III, phase A" or "Era IV, phase A".
 static func place_name(t: int) -> String:
 	if t > TIERS.size():
-		return "Era IV complete"
+		return "Era V complete"
+	if t > ERA_FOUR:
+		return "Era V, phase %s" % "ABCDEFG"[t - ERA_FOUR - 1]
 	if t > ERA_THREE:
 		return "Era IV, phase %s" % "ABCDEFG"[t - ERA_THREE - 1]
 	if t > ERA_TWO:
@@ -260,6 +265,8 @@ static func _live(id: String, s: GameSession, sim: MechSim) -> int:
 		return best
 	if id == "steam":
 		return int(s.buildings.keys().any(func(c: Vector2i) -> bool: return s.buildings[c]["kind"] == "boiler" and PlantSim.pressure(s.buildings[c]) > 0.5))
+	if EraFiveGoals.IDS.has(id):
+		return EraFiveGoals.have(id, s, sim)
 	if EraFourGoals.IDS.has(id):
 		return EraFourGoals.have(id, s, sim)
 	if CircuitGoals.IDS.has(id):

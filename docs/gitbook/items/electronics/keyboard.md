@@ -19,10 +19,10 @@
 
 ## Main uses
 
-- Goes into: [Computer](../electronics/computer.md)
+- Goes into: [Computer](../electronics/computer.md), [Design desk](../electronics/design_desk.md)
 
 ## Related
 
-[Contact set](../materials/contact_tip.md), [Spring](../materials/steel_spring.md), [Moulding resin](../materials/moulding_resin.md), [Encoder chip](../chips/ic_encoder.md), [Register chip, 8 bits](../chips/ic_register_8.md), [Computer](../electronics/computer.md)
+[Contact set](../materials/contact_tip.md), [Spring](../materials/steel_spring.md), [Moulding resin](../materials/moulding_resin.md), [Encoder chip](../chips/ic_encoder.md), [Register chip, 8 bits](../chips/ic_register_8.md), [Computer](../electronics/computer.md), [Design desk](../electronics/design_desk.md)
 
 [All electronics and computers](README.md)

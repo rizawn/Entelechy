@@ -19,10 +19,10 @@ One diode without its legs.
 
 ## Main uses
 
-- Goes into: [Signal diode](../components/signal_diode.md), [Rectifier diode](../components/rectifier_diode.md), [Power diode](../components/power_diode.md), [Zener diode](../components/zener_diode.md), [Light-emitting diode](../components/led.md), [Photodiode](../components/photodiode.md)
+- Goes into: [Signal diode](../components/signal_diode.md), [Rectifier diode](../components/rectifier_diode.md), [Power diode](../components/power_diode.md), [Zener diode](../components/zener_diode.md), [Light-emitting diode](../components/led.md), [Photodiode](../components/photodiode.md), [Low-drop diode](../materials/schottky_diode.md), [Surge diode](../materials/surge_diode.md)
 
 ## Related
 
-[Junction wafer](../materials/junction_wafer.md), [Signal diode](../components/signal_diode.md), [Rectifier diode](../components/rectifier_diode.md), [Power diode](../components/power_diode.md), [Zener diode](../components/zener_diode.md), [Light-emitting diode](../components/led.md), [Photodiode](../components/photodiode.md)
+[Junction wafer](../materials/junction_wafer.md), [Signal diode](../components/signal_diode.md), [Rectifier diode](../components/rectifier_diode.md), [Power diode](../components/power_diode.md), [Zener diode](../components/zener_diode.md), [Light-emitting diode](../components/led.md), [Photodiode](../components/photodiode.md), [Low-drop diode](../materials/schottky_diode.md), [Surge diode](../materials/surge_diode.md)
 
 [All materials and parts](README.md)

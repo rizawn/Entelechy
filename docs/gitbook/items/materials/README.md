@@ -259,3 +259,62 @@
 | [Large breadboard](breadboard_large.md) | 31 | 63 columns: a counter with its display. |
 | [Laboratory breadboard](breadboard_lab.md) | 31 | 110 columns. Its rails are cut in the middle, for two supplies. |
 
+## Era V, Advanced Materials and Circuit Design
+
+| Item | Stage | What for |
+|---|---|---|
+| [Polymer feedstock](polymer_precursor.md) | 36 | What the polymer processor makes of tar and charcoal before it becomes anything useful. |
+| [Polymer pellets](polymer_pellets.md) | 36 | Small beads that melt and set again. The start of every polymer part. |
+| [Flexible polymer](flexible_polymer.md) | 36 | Bends a thousand times without a crack. For cable jackets. |
+| [Rigid polymer](rigid_polymer.md) | 36 | Stiff and tough. For casings and connectors. |
+| [Insulating polymer](insulation_polymer.md) | 36 | Keeps current in, even as a thin film. |
+| [Heat-proof polymer](heat_polymer.md) | 36 | Stays hard beside a hot transistor. |
+| [Polymer sheet](polymer_sheet.md) | 36 | Flat stock, clear or coloured. |
+| [Polymer casing](polymer_casing.md) | 36 | A moulded box that needs no paint and no earth wire. |
+| [Refined rubber](refined_rubber.md) | 36 | Cleaned and even. Lasts longer than what comes straight from the tree. |
+| [Electrical rubber](electrical_rubber.md) | 36 | Rubber with insulating polymer in it. |
+| [Reinforced insulation](reinforced_insulation.md) | 36 | Electrical rubber on glass cloth. For what gets hot and is pulled at. |
+| [Cable jacket](cable_jacket.md) | 36 | A soft hose of polymer that signal cable is drawn into. |
+| [Heat-proof cable jacket](heat_cable_jacket.md) | 36 | For cable that leads past ovens and into machines. |
+| [Insulating sleeve](insulating_sleeve.md) | 36 | Slips over a soldered joint, so that it touches nothing. |
+| [Sealing gasket](sealing_gasket.md) | 36 | Keeps damp and dust out of a casing. |
+| [Resin feedstock](resin_precursor.md) | 36 | Runny and sticky. The resin reactor makes the rest of it. |
+| [Industrial resin](industrial_resin.md) | 36 | Sets hard once and never melts again. |
+| [Cured resin](cured_resin.md) | 36 | Hard blocks that can be sawn and drilled. |
+| [Encapsulating resin](encapsulation_resin.md) | 36 | Dense and black. Goes around chips in place of moulding resin, and more of it at once. |
+| [Board resin](substrate_resin.md) | 36 | Soaks into cloth and holds copper. |
+| [Protective coating](protective_coating.md) | 36 | A clear skin over a finished board. Boards for heavy work get it instead of the green coat. |
+| [Cleaning fluid](cleaning_fluid.md) | 36 | Takes flux and finger marks off a board before it is coated. |
+| [Glass cloth](glass_cloth.md) | 36 | Threads of glass, woven close. |
+| [Ceramic powder](ceramic_powder.md) | 36 | Clay and quartz, ground together. Fills polymer and resin, or is fired. |
+| [Dense ceramic](dense_ceramic.md) | 36 | Insulates like glass and leads heat nearly as well as metal. |
+| [Resin paper board](paper_board.md) | 36 | Paper soaked in resin: a cheap board for small circuits. |
+| [Reinforced board](reinforced_substrate.md) | 36 | Three layers of glass cloth. Large boards do not sag on it. |
+| [Heat-proof board](heat_substrate.md) | 36 | Glass, ceramic and heat-proof polymer. |
+| [Metal core board](metal_substrate.md) | 36 | A copper plate under a thin film. Leads the heat of its parts away. |
+| [Copper-clad paper board](clad_paper_board.md) | 36 | One layer of copper on resin paper, for small and cool circuits. |
+| [Copper-clad reinforced board](clad_reinforced_board.md) | 36 | Two layers of copper, for the largest boards. |
+| [Copper-clad heat-proof board](clad_heat_board.md) | 36 | Two layers of copper. Its parts may get hotter. |
+| [Copper-clad metal core board](clad_metal_board.md) | 36 | One layer of copper above a plate that cools it. |
+| [Fine copper foil](fine_copper_foil.md) | 36 | Even to a hundredth of a millimetre, so that thin tracks come out whole. |
+| [Refined tin](refined_tin.md) | 36 | Tin that flows like water when it melts. |
+| [Solder alloy](solder_alloy.md) | 36 | Tin with a little copper in it. Holds better than tin and lead. |
+| [Insulating film](insulating_film.md) | 36 | Thinner than paper and good for 1000 V. |
+| [Thermal pad](thermal_pad.md) | 36 | Fills the gap between a hot part and its heat sink. |
+| [Heat sink blank](heat_sink_blank.md) | 36 | A pressed block of copper that wants its fins cut. |
+| [Heat sink](heat_sink.md) | 36 | Fins that give heat to the air. |
+| [Connector pins](connector_pins.md) | 38 | Tinned springs that a board is pushed into. |
+| [Edge connector](edge_connector.md) | 38 | Holds a board by its edge and joins its screws to what is behind. |
+| [Backplane](backplane.md) | 41 | A board of nothing but lines and four edge connectors. |
+| [Sealed casing](sealed_casing.md) | 38 | A polymer casing with a gasket: damp stays outside. |
+| [Electronics enclosure](electronics_enclosure.md) | 39 | Sealed, with a heat sink through its wall. |
+| [Panel key](panel_key.md) | 40 | A key with a clean click, for operator panels. |
+| [Coloured lens](coloured_lens.md) | 40 | Green, yellow and red. |
+| [Bus cable](bus_cable.md) | 39 | Four signals and minus in one jacket. 60 V, 1 A, 24 m from one device to the next. |
+| [Cooled power transistor](cooled_transistor.md) | 37 | A power transistor on a heat sink: 15 A and 100 W. |
+| [Cooled power MOSFET](cooled_mosfet.md) | 37 | A power MOSFET on a heat sink: 40 A and 150 W. |
+| [Cooled voltage regulator](cooled_regulator.md) | 37 | 5, 9 or 12 V and up to 3 A, on a heat sink that takes 45 W. |
+| [Low-drop diode](schottky_diode.md) | 37 | Keeps only a third of a volt for itself. 3 A, and 40 V backwards. |
+| [Surge diode](surge_diode.md) | 37 | Backwards it opens at 15 or 24 V and swallows what a coil throws back: 10 W. |
+| [Board fuse](board_fuse.md) | 37 | A thin wire of a tenth of an ohm. Burns through a little above 1 A, before anything dearer does. |
+

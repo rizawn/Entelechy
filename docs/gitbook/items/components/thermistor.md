@@ -37,10 +37,10 @@
 
 ## Main uses
 
-- Goes into: [Soldering oven](../thermal/reflow_oven.md), [Wafer furnace](../thermal/wafer_furnace.md), [Temperature sensor](../electronics/temperature_sensor.md)
+- Goes into: [Soldering oven](../thermal/reflow_oven.md), [Wafer furnace](../thermal/wafer_furnace.md), [Temperature sensor](../electronics/temperature_sensor.md), [Resin reactor](../thermal/resin_reactor.md), [Curing chamber](../thermal/curing_chamber.md), [Solder works](../thermal/solder_station.md)
 
 ## Related
 
-[Crushed iron ore](../materials/crushed_iron_ore.md), [Component leads](../materials/component_lead.md), [Clear glass](../materials/electronic_glass.md), [Soldering oven](../thermal/reflow_oven.md), [Wafer furnace](../thermal/wafer_furnace.md), [Temperature sensor](../electronics/temperature_sensor.md)
+[Crushed iron ore](../materials/crushed_iron_ore.md), [Component leads](../materials/component_lead.md), [Clear glass](../materials/electronic_glass.md), [Soldering oven](../thermal/reflow_oven.md), [Wafer furnace](../thermal/wafer_furnace.md), [Temperature sensor](../electronics/temperature_sensor.md), [Resin reactor](../thermal/resin_reactor.md), [Curing chamber](../thermal/curing_chamber.md), [Solder works](../thermal/solder_station.md)
 
 [All electronic components](README.md)

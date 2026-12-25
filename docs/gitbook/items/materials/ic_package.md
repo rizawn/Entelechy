@@ -8,7 +8,7 @@ Two halves of resin and a row of legs on each side.
 | Era | Era IV, Electronic and Digital Age |
 | Category | Parts |
 | Required research | Stage 33, Boards and chips |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Curing chamber |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Two halves of resin and a row of legs on each side.
 
 - Electronics workbench: 2 [Moulding resin](../materials/moulding_resin.md), 1 [Lead frame](../materials/lead_frame.md) → 2 [Chip package](../materials/ic_package.md)
 - Electronics assembler: 2 [Moulding resin](../materials/moulding_resin.md), 1 [Lead frame](../materials/lead_frame.md) → 4 [Chip package](../materials/ic_package.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Curing chamber: 1 [Encapsulating resin](../materials/encapsulation_resin.md), 1 [Lead frame](../materials/lead_frame.md) → 3 [Chip package](../materials/ic_package.md) (15 kJ of fire, 4.8 runs a minute in a hot fire)
 
 ## Main uses
 
@@ -23,6 +24,6 @@ Two halves of resin and a row of legs on each side.
 
 ## Related
 
-[Moulding resin](../materials/moulding_resin.md), [Lead frame](../materials/lead_frame.md), [Data memory chip](../electronics/ram_chip.md), [Program memory chip](../electronics/rom_chip.md), [Microcontroller](../chips/microcontroller.md), [Inverter chip](../chips/ic_inverter.md), [Schmitt inverter chip](../chips/ic_schmitt.md), [AND chip](../chips/ic_and.md), [OR chip](../chips/ic_or.md), [NAND chip](../chips/ic_nand.md) and 25 more
+[Moulding resin](../materials/moulding_resin.md), [Lead frame](../materials/lead_frame.md), [Encapsulating resin](../materials/encapsulation_resin.md), [Data memory chip](../electronics/ram_chip.md), [Program memory chip](../electronics/rom_chip.md), [Microcontroller](../chips/microcontroller.md), [Inverter chip](../chips/ic_inverter.md), [Schmitt inverter chip](../chips/ic_schmitt.md), [AND chip](../chips/ic_and.md), [OR chip](../chips/ic_or.md) and 26 more
 
 [All materials and parts](README.md)

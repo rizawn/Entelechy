@@ -1,6 +1,6 @@
 # Era III: recipes
 
-Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit by hand. 190 entries.
+Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit by hand. 191 entries.
 
 | Id | Stage | Where | In | Out | Work |
 |---|---|---|---|---|---|
@@ -194,3 +194,4 @@ Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit 
 | `electric_drill` | 26 | Workbench | 1 industrial drill, 1 motor kit, 400 v, 2 steel bolts | 1 electric mining drill | - |
 | `electric_ore_washer` | 26 | Workbench | 1 ore washer, 1 motor kit, 230 v, 2 steel bolts | 1 electric ore washer | - |
 | `electric_conveyor` | 26 | Workbench | 2 industrial conveyor, 1 motor kit, 230 v, 2 steel bolts | 1 electric conveyor | - |
+| `feeder_cable_heat` | 23 | Workbench | 3 copper bar, 1 heat-proof cable jacket | 4 feeder cable | - |

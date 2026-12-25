@@ -8,7 +8,7 @@ Takes the skin off old metal, so that solder wets it.
 | Era | Era IV, Electronic and Digital Age |
 | Category | Materials |
 | Required research | Stage 31, The laboratory |
-| Workstation | Electronics workbench, Electronics assembler |
+| Workstation | Electronics workbench, Electronics assembler, Solder works |
 | Stack in a bag slot | 200 |
 | Status | Available in current release |
 
@@ -16,6 +16,7 @@ Takes the skin off old metal, so that solder wets it.
 
 - Electronics workbench: 1 [Raw latex](../resources/latex.md), 1 [Coal tar](../materials/coal_tar.md) → 6 [Flux](../materials/flux.md)
 - Electronics assembler: 1 [Raw latex](../resources/latex.md), 1 [Coal tar](../materials/coal_tar.md) → 9 [Flux](../materials/flux.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Solder works: 1 [Resin feedstock](../materials/resin_precursor.md) → 8 [Flux](../materials/flux.md) (8 kJ of fire, 9.0 runs a minute in a hot fire)
 
 ## Main uses
 
@@ -23,6 +24,6 @@ Takes the skin off old metal, so that solder wets it.
 
 ## Related
 
-[Raw latex](../resources/latex.md), [Coal tar](../materials/coal_tar.md), [Solder wire](../materials/solder_wire.md), [Solder paste](../materials/solder_paste.md)
+[Raw latex](../resources/latex.md), [Coal tar](../materials/coal_tar.md), [Resin feedstock](../materials/resin_precursor.md), [Solder wire](../materials/solder_wire.md), [Solder paste](../materials/solder_paste.md)
 
 [All materials and parts](README.md)

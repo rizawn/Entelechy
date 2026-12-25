@@ -124,6 +124,29 @@ static void test_oscillator(void)
     NEAR(edges, 2.0 * 4.0 / 0.1386, 3.0);
 }
 
+/* Two NAND gates that hold each other, switched on with nothing to tell them which way: alike as they are they
+   used to change places for ever. */
+static void test_latch_at_power_on(void)
+{
+    fresh(6); /* 0 minus, 1 plus, 2 set, 3 reset, 4 Q, 5 not Q */
+    part(ANA_SOURCE, 1, 0, 5.0, 0.05);
+    const int32_t set = part(ANA_SOURCE, 2, 0, 5.0, 100.0), reset = part(ANA_SOURCE, 3, 0, 5.0, 100.0);
+    chip(DIG_NAND, 2, 5, 4, 0.3, 0.7);
+    chip(DIG_NAND, 3, 4, 5, 0.3, 0.7);
+    brd_new(&c, &s);
+    CHECK(go(0.1) == BRD_OK);
+    CHECK((sv[4] > 4.0) != (sv[5] > 4.0));
+    CHECK(r.solves < 200);
+    for (int k = 0; k < 4; ++k) { /* and does what it is told afterwards */
+        const int32_t one = k & 1 ? set : reset;
+        p[one].p[0] = 0.0;
+        CHECK(go(0.01) == BRD_OK);
+        p[one].p[0] = 5.0;
+        CHECK(go(0.01) == BRD_OK);
+        CHECK((sv[4] > 4.0) == (k & 1) && (sv[5] > 4.0) == !(k & 1));
+    }
+}
+
 static void test_clock_and_counter(void)
 {
     /* a clock of 20 Hz and a chip with a divider by two */
@@ -338,6 +361,7 @@ int main(void)
 {
     test_one_gate();
     test_oscillator();
+    test_latch_at_power_on();
     test_clock_and_counter();
     test_power_supply();
     test_multivibrator();

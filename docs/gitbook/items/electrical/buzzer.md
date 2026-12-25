@@ -27,10 +27,10 @@
 
 ## Main uses
 
-- Goes into: [Alarm bell](../electrical/alarm_bell.md)
+- Goes into: [Alarm bell](../electrical/alarm_bell.md), [Signal tower](../electronics/signal_tower.md)
 
 ## Related
 
-[Electromagnet](../materials/electromagnet.md), [Spring](../materials/steel_spring.md), [Steel sheet](../materials/steel_sheet.md), [Alarm bell](../electrical/alarm_bell.md)
+[Electromagnet](../materials/electromagnet.md), [Spring](../materials/steel_spring.md), [Steel sheet](../materials/steel_sheet.md), [Alarm bell](../electrical/alarm_bell.md), [Signal tower](../electronics/signal_tower.md)
 
 [All electrical](README.md)

@@ -39,10 +39,10 @@ Inside: 34 gates.
 
 ## Main uses
 
-- Goes into: [Sensor controller](../electronics/sensor_controller.md), [Pump controller](../electronics/motor_controller.md), [Industrial controller](../electronics/industrial_controller.md), [Monitoring station](../electronics/monitoring_station.md)
+- Goes into: [Sensor controller](../electronics/sensor_controller.md), [Pump controller](../electronics/motor_controller.md), [Industrial controller](../electronics/industrial_controller.md), [Monitoring station](../electronics/monitoring_station.md), [Industrial electronics assembler](../manufacturing/industrial_electronics_assembler.md)
 
 ## Related
 
-[Mounted processor die](../materials/mounted_processor_die.md), [Mounted memory die](../materials/mounted_memory_die.md), [Chip package](../materials/ic_package.md), [Sensor controller](../electronics/sensor_controller.md), [Pump controller](../electronics/motor_controller.md), [Industrial controller](../electronics/industrial_controller.md), [Monitoring station](../electronics/monitoring_station.md)
+[Mounted processor die](../materials/mounted_processor_die.md), [Mounted memory die](../materials/mounted_memory_die.md), [Chip package](../materials/ic_package.md), [Sensor controller](../electronics/sensor_controller.md), [Pump controller](../electronics/motor_controller.md), [Industrial controller](../electronics/industrial_controller.md), [Monitoring station](../electronics/monitoring_station.md), [Industrial electronics assembler](../manufacturing/industrial_electronics_assembler.md)
 
 [All integrated circuits](README.md)

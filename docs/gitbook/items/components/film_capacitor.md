@@ -16,6 +16,8 @@
 
 - Electronics workbench: 1 [Insulating paper](../materials/insulating_paper.md), 1 [Tin foil](../materials/tin_foil.md), 4 [Component leads](../materials/component_lead.md) → 4 [Film capacitor](../components/film_capacitor.md) (needs a [Flush cutter](../tools/precision_cutter.md) in the bag)
 - Electronics assembler: 1 [Insulating paper](../materials/insulating_paper.md), 1 [Tin foil](../materials/tin_foil.md), 4 [Component leads](../materials/component_lead.md) → 8 [Film capacitor](../components/film_capacitor.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Electronics workbench: 1 [Insulating film](../materials/insulating_film.md), 1 [Tin foil](../materials/tin_foil.md), 6 [Component leads](../materials/component_lead.md) → 6 [Film capacitor](../components/film_capacitor.md) (needs a [Flush cutter](../tools/precision_cutter.md) in the bag)
+- Electronics assembler: 1 [Insulating film](../materials/insulating_film.md), 1 [Tin foil](../materials/tin_foil.md), 6 [Component leads](../materials/component_lead.md) → 9 [Film capacitor](../components/film_capacitor.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
 
 ## Component
 
@@ -43,6 +45,6 @@
 
 ## Related
 
-[Insulating paper](../materials/insulating_paper.md), [Tin foil](../materials/tin_foil.md), [Component leads](../materials/component_lead.md), [Adjustable clock](../chips/clock_module.md), [Function generator](../electronics/function_generator.md), [Proximity sensor](../electronics/proximity_sensor.md)
+[Insulating paper](../materials/insulating_paper.md), [Tin foil](../materials/tin_foil.md), [Component leads](../materials/component_lead.md), [Insulating film](../materials/insulating_film.md), [Adjustable clock](../chips/clock_module.md), [Function generator](../electronics/function_generator.md), [Proximity sensor](../electronics/proximity_sensor.md)
 
 [All electronic components](README.md)

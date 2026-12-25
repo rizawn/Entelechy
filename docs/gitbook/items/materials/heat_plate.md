@@ -19,10 +19,10 @@ Copper that carries the heat of a transistor away.
 
 ## Main uses
 
-- Goes into: [Ceramic chip package](../materials/ceramic_package.md), [Power diode](../components/power_diode.md), [Power transistor](../components/power_transistor.md), [Power MOSFET](../components/power_mosfet.md), [Voltage regulator](../components/voltage_regulator.md), [Driver, four ways](../components/line_driver.md), [Motor bridge](../components/motor_bridge.md)
+- Goes into: [Ceramic chip package](../materials/ceramic_package.md), [Power diode](../components/power_diode.md), [Power transistor](../components/power_transistor.md), [Power MOSFET](../components/power_mosfet.md), [Voltage regulator](../components/voltage_regulator.md), [Driver, four ways](../components/line_driver.md), [Motor bridge](../components/motor_bridge.md), [Metal core board](../materials/metal_substrate.md)
 
 ## Related
 
-[Copper bar](../materials/copper_bar.md), [Ceramic chip package](../materials/ceramic_package.md), [Power diode](../components/power_diode.md), [Power transistor](../components/power_transistor.md), [Power MOSFET](../components/power_mosfet.md), [Voltage regulator](../components/voltage_regulator.md), [Driver, four ways](../components/line_driver.md), [Motor bridge](../components/motor_bridge.md)
+[Copper bar](../materials/copper_bar.md), [Ceramic chip package](../materials/ceramic_package.md), [Power diode](../components/power_diode.md), [Power transistor](../components/power_transistor.md), [Power MOSFET](../components/power_mosfet.md), [Voltage regulator](../components/voltage_regulator.md), [Driver, four ways](../components/line_driver.md), [Motor bridge](../components/motor_bridge.md), [Metal core board](../materials/metal_substrate.md)
 
 [All materials and parts](README.md)

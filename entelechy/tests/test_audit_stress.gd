@@ -257,8 +257,8 @@ func test_one_hour_of_factory_work() -> void:
 
 # ---------------------------------------------------------------- the world kept for later checks
 
-const FIXTURE: String = "res://../docs/qa/fixture/qa_world_060.json"
-const OLDER: Dictionary = {5: "res://../docs/qa/fixture/qa_world.json", 6: "res://../docs/qa/fixture/qa_world_050.json"} # as 0.4.0 and 0.5.0 wrote them
+const FIXTURE: String = "res://../docs/qa/fixture/qa_world_070.json"
+const OLDER: Dictionary = {5: "res://../docs/qa/fixture/qa_world.json", 6: "res://../docs/qa/fixture/qa_world_050.json", 7: "res://../docs/qa/fixture/qa_world_060.json"} # as 0.4.0, 0.5.0 and 0.6.0 wrote them
 
 
 ## Every machine and part there is, a crate with every item, and a factory at work. Built once and kept;
@@ -354,6 +354,10 @@ func test_a_world_of_0_4_0_moves_on() -> void:
 
 func test_a_world_of_0_5_0_moves_on() -> void:
 	_moves_on(6)
+
+
+func test_a_world_of_0_6_0_moves_on() -> void:
+	_moves_on(7)
 
 
 func _moves_on(version: int) -> void:

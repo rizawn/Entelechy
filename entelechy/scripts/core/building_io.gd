@@ -56,6 +56,8 @@ static func read(e: Dictionary, b: Dictionary) -> String:
 			return "sorter set to an unknown item"
 		b["filter"] = e["filter"]
 	var bench: String = Bench.read(e, b)
+	if bench == "" and BuildingDB.INFO[b["kind"]].has("gadget"):
+		bench = ElGadgets.read(e, b)
 	if bench == "":
 		bench = ElIo.read(e, b)
 	return bench if bench != "" else _read_plant(e, b)
@@ -132,6 +134,9 @@ static func write(b: Dictionary, row: Dictionary) -> void:
 	if row.get("held") is bool:
 		row.erase("held")
 	ElIo.write(b, row)
+	for k: String in ElGadgets.KEYS if BuildingDB.INFO[b["kind"]].has("gadget") else []:
+		if b.has(k):
+			row[k] = b[k].duplicate() if b[k] is Array else b[k]
 	if b.has("board"):
 		row["board"] = Board.copy(b["board"])
 	if b.has("link"):
@@ -162,6 +167,9 @@ static func read_work(e: Dictionary, into: Dictionary, kind: String) -> String:
 	if typeof(recipe) != TYPE_STRING or not RecipeDB.at(kind).has(recipe):
 		return "machine works on an unknown recipe"
 	into["recipe"] = recipe
+	var bad: String = Orders.read(e, into, kind)
+	if bad != "":
+		return bad
 	var r: Dictionary = RecipeDB.RECIPES[recipe]
 	var done: Variant = GameSession._int_in(e.get("done", 0), 0, 1000)
 	if done == null:
@@ -178,8 +186,10 @@ static func read_work(e: Dictionary, into: Dictionary, kind: String) -> String:
 		if typeof(e.get(side)) != TYPE_DICTIONARY:
 			return "machine buffer is not an object"
 		for id: Variant in e[side]:
-			var n: Variant = GameSession._int_in(e[side][id], 1, Processing.BUFFER_MAX)
-			if n == null or not ((r[side] as Dictionary).has(id) or (side == "out" and id == "ash" and BuildingDB.INFO[kind].has("fire"))):
+			if r.has("lost") and id is String and ItemDB.is_item(id):
+				r[side][id] = 1 # what lies in it was right once
+			var n: Variant = GameSession._int_in(e[side][id], 1, Processing.most(into, id) if id is String else 0)
+			if n == null or not ((r[side] as Dictionary).has(id) or (side == "out" and id == "ash" and BuildingDB.INFO[kind].has("fire")) or (side == "out" and Orders.takes(kind) and id is String and ItemDB.is_item(id))):
 				return "machine buffer out of range"
 			into[side][String(id)] = n
 	return ""

@@ -13,13 +13,14 @@
 #define PATIENT 1e-7    /* a step longer than this is rather shortened than thought over for long */
 #define HASTY 10
 #define SETTLE 64       /* times that chips may answer each other within one step */
+#define TOGETHER 12     /* so often all at once; after that one after the other, as no two gates are quite alike */
 #define EVENTS 20000
 
 static ana_part g_w[ANA_MAX_PARTS];
 static double g_v[ANA_MAX_NODES], g_keep[ANA_MAX_NODES];
 static ana_state g_s[ANA_MAX_PARTS];
 static ana_flow g_f[ANA_MAX_PARTS];
-static uint8_t g_out[DIG_MAX_NETS], g_net[DIG_MAX_NETS], g_fed[BRD_MAX_CHIPS];
+static uint8_t g_out[DIG_MAX_NETS], g_net[DIG_MAX_NETS], g_fed[BRD_MAX_CHIPS], g_woke[BRD_MAX_CHIPS];
 static int32_t g_first[BRD_MAX_CHIPS]; /* first inner part of each chip: supply, two for each input, two for each output */
 static int32_t g_solves;
 
@@ -138,8 +139,9 @@ static ana_status attempt(const brd_circuit *c, const brd_state *s, double *dt)
     }
 }
 
-/* Lets the gates answer the levels. Returns how many outputs changed. */
-static int32_t think(const brd_circuit *c, brd_state *s, int *restless)
+/* Lets the gates answer the levels. Returns how many outputs changed. With `single` it is the first one only,
+   and *more says whether another one wanted to: two gates that wait for each other come to rest that way. */
+static int32_t think(const brd_circuit *c, brd_state *s, int *restless, int single, int *more)
 {
     int32_t changed = 0;
     memset(g_out, DIG_Z, (size_t)c->logic.nets);
@@ -161,7 +163,9 @@ static int32_t think(const brd_circuit *c, brd_state *s, int *restless)
         ana_part *w = &g_w[g_first[i] + 1 + 2 * h->ins];
         for (int32_t k = 0; k < h->outs; ++k) {
             const uint8_t y = g_fed[i] ? g_net[c->pins[h->out + k].net] : DIG_Z;
-            if (y != s->level[h->out + k]) {
+            if (y != s->level[h->out + k] && single && changed) {
+                *more = 1;
+            } else if (y != s->level[h->out + k]) {
                 s->level[h->out + k] = y;
                 s->debt[i] += g_fed[i] ? h->joule : 0.0;
                 drive(&w[2 * k], y, h->ohm);
@@ -276,6 +280,7 @@ brd_status brd_run(const brd_circuit *c, brd_state *s, double seconds, int32_t b
             for (int32_t i = 0; i < c->chip_count; ++i) {
                 const uint8_t fed = (uint8_t)(supply(&c->chips[i], g_v) >= c->chips[i].least);
                 power |= fed != g_fed[i];
+                g_woke[i] = fed && !g_fed[i];
                 g_fed[i] = fed;
             }
             if (!(moved || power || first)) {
@@ -285,14 +290,18 @@ brd_status brd_run(const brd_circuit *c, brd_state *s, double seconds, int32_t b
             for (int32_t i = 0; i < c->chip_count; ++i) {
                 const brd_chip *h = &c->chips[i];
                 memcpy(&s->level[h->in], &heard[h->in], (size_t)h->ins);
+                for (int32_t k = h->in; g_woke[i] && k < h->in + h->ins; ++k) { /* a wire is empty before there is current */
+                    s->level[k] = s->level[k] == DIG_X ? DIG_L : s->level[k];
+                }
             }
-            const int32_t changed = think(c, s, &restless);
+            int more = 0;
+            const int32_t changed = think(c, s, &restless, answers >= TOGETHER, &more);
             out.switched += changed;
             if (!changed) {
                 break;
             }
             a = attempt(c, s, &dt);
-            moved = a == ANA_OK && listen(c, g_v, s->level, heard);
+            moved = a == ANA_OK && (listen(c, g_v, s->level, heard) || more);
         }
         restless |= answers == SETTLE;
         if (a != ANA_OK) {

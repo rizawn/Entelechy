@@ -18,10 +18,10 @@ Ground as fine as flour, so that it reacts. The start of silicon and of clear gl
 
 ## Main uses
 
-- Goes into: [Quartz crucible](../materials/quartz_crucible.md), [Industrial silicon](../materials/industrial_silicon.md), [Clear glass](../materials/electronic_glass.md), [N-channel MOSFET](../components/nmos_transistor.md), [P-channel MOSFET](../components/pmos_transistor.md), [Power MOSFET](../components/power_mosfet.md)
+- Goes into: [Quartz crucible](../materials/quartz_crucible.md), [Industrial silicon](../materials/industrial_silicon.md), [Clear glass](../materials/electronic_glass.md), [N-channel MOSFET](../components/nmos_transistor.md), [P-channel MOSFET](../components/pmos_transistor.md), [Power MOSFET](../components/power_mosfet.md), [Board resin](../materials/substrate_resin.md), [Ceramic powder](../materials/ceramic_powder.md)
 
 ## Related
 
-[Washed quartz](../materials/washed_quartz.md), [Quartz crucible](../materials/quartz_crucible.md), [Industrial silicon](../materials/industrial_silicon.md), [Clear glass](../materials/electronic_glass.md), [N-channel MOSFET](../components/nmos_transistor.md), [P-channel MOSFET](../components/pmos_transistor.md), [Power MOSFET](../components/power_mosfet.md)
+[Washed quartz](../materials/washed_quartz.md), [Quartz crucible](../materials/quartz_crucible.md), [Industrial silicon](../materials/industrial_silicon.md), [Clear glass](../materials/electronic_glass.md), [N-channel MOSFET](../components/nmos_transistor.md), [P-channel MOSFET](../components/pmos_transistor.md), [Power MOSFET](../components/power_mosfet.md), [Board resin](../materials/substrate_resin.md), [Ceramic powder](../materials/ceramic_powder.md)
 
 [All materials and parts](README.md)

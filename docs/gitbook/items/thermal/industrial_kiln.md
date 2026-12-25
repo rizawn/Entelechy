@@ -39,6 +39,7 @@ Burns raw mix to clinker, and fires bricks, insulators and coke by the load. Fou
 - 4 [Fireclay](../resources/fireclay.md), 2 [Silica sand](../resources/silica_sand.md) → 6 [Porcelain insulator](../materials/porcelain.md) (110 kJ of fire, 5.2 runs a minute in a hot fire)
 - 4 [Quartz powder](../materials/quartz_powder.md), 1 [Fireclay](../resources/fireclay.md) → 2 [Quartz crucible](../materials/quartz_crucible.md) (120 kJ of fire, 4.8 runs a minute in a hot fire)
 - 4 [Crushed iron ore](../materials/crushed_iron_ore.md), 2 [Clay](../resources/clay.md) → 10 [Ferrite core](../materials/ferrite_core.md) (100 kJ of fire, 5.8 runs a minute in a hot fire)
+- 2 [Ceramic powder](../materials/ceramic_powder.md) → 2 [Dense ceramic](../materials/dense_ceramic.md) (80 kJ of fire, 7.2 runs a minute in a hot fire)
 
 ### What its panel says, and what to do
 

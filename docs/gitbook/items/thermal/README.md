@@ -45,3 +45,13 @@
 | [Soldering oven](reflow_oven.md) | 33 | Melts the solder of a whole board at once. |
 | [Wafer furnace](wafer_furnace.md) | 33 | Grows a skin of glass on a polished wafer. Only where that skin is opened later does anything reach the silicon. |
 
+## Era V, Advanced Materials and Circuit Design
+
+| Item | Stage | What for |
+|---|---|---|
+| [Polymer processor](polymer_processor.md) | 36 | A closed vessel and a heated screw. Makes polymer out of tar and coal, and gives it the kind that is asked for: soft, stiff, insulating or heat-proof. |
+| [Resin reactor](resin_reactor.md) | 36 | A closed kettle with a stirrer. Resin for boards, for coats and for what goes around a chip. |
+| [Curing chamber](curing_chamber.md) | 36 | Even warmth for hours. Resin and polymer come out of it hard and in shape. |
+| [Composite press](composite_press.md) | 36 | Hot plates that press cloth, resin and copper into one board. Each kind of board stands something the others do not. |
+| [Solder works](solder_station.md) | 36 | Cleans tin, alloys it and makes wire and paste of it, without lead. |
+

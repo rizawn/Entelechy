@@ -3,7 +3,7 @@ extends RefCounted
 ## One file per world with integrity checking. All worlds lie in one folder; the single save of
 ## the versions before v0.3.5 ("world.json") is simply one of them.
 ##
-## File layout (JSON): {"format": "entelechy-save", "version": 7, "checksum": sha256(payload),
+## File layout (JSON): {"format": "entelechy-save", "version": 8, "checksum": sha256(payload),
 ##                      "payload": "<JSON text of GameSession.to_payload()>"}
 ## The payload is stored as a string so the checksum covers the exact bytes written
 ## (re-serialising parsed numbers would change "5" into "5.0").
@@ -18,7 +18,8 @@ const FORMAT: String = "entelechy-save"
 ## added water, steam, current, benches, blueprints and deposits. Version 5 (v0.4.0) added reshaped
 ## ground, concrete sites and the second layer of deposits. Version 6 (v0.5.0) added boards, posts and trains.
 ## Version 7 (v0.6.0) added electronics: circuits, processors, designs, data cables and histories.
-const VERSION: int = 7
+## Version 8 (v0.7.0) added drawings with revisions, racks, orders, and devices that read and hold machines.
+const VERSION: int = 8
 const OLDEST_VERSION: int = 1
 const DEFAULT_PATH: String = "user://saves/world.json"
 const MAX_BYTES: int = 32 * 1024 * 1024

@@ -42,10 +42,10 @@ Holds 5, 9 or 12 V at OUT up to 1.5 A, as long as IN is 2 V higher. What is too 
 
 ## Main uses
 
-- Goes into: [Computer supply](../electronics/computer_supply.md), [Electronics housing](../electronics/electronics_housing.md)
+- Goes into: [Computer supply](../electronics/computer_supply.md), [Electronics housing](../electronics/electronics_housing.md), [Cooled voltage regulator](../materials/cooled_regulator.md)
 
 ## Related
 
-[Transistor die](../materials/transistor_die.md), [Ceramic plate](../materials/ceramic_substrate.md), [Lead frame](../materials/lead_frame.md), [Bonding wire](../materials/bonding_wire.md), [Cooling plate](../materials/heat_plate.md), [Computer supply](../electronics/computer_supply.md), [Electronics housing](../electronics/electronics_housing.md)
+[Transistor die](../materials/transistor_die.md), [Ceramic plate](../materials/ceramic_substrate.md), [Lead frame](../materials/lead_frame.md), [Bonding wire](../materials/bonding_wire.md), [Cooling plate](../materials/heat_plate.md), [Computer supply](../electronics/computer_supply.md), [Electronics housing](../electronics/electronics_housing.md), [Cooled voltage regulator](../materials/cooled_regulator.md)
 
 [All electronic components](README.md)

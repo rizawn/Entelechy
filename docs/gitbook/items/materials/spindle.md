@@ -18,10 +18,10 @@ Turned true. The heart of a machine tool.
 
 ## Main uses
 
-- Goes into: [Milling machine](../manufacturing/milling_machine.md), [Drill press](../manufacturing/drill_press.md), [Winding machine](../manufacturing/winding_machine.md), [Industrial assembler](../manufacturing/industrial_assembler.md), [Wafer saw](../manufacturing/wafer_saw.md), [Wafer polisher](../manufacturing/wafer_polisher.md), [Die saw](../manufacturing/die_saw.md), [Board printer](../manufacturing/pcb_printer.md), [Board drill](../manufacturing/pcb_drill.md)
+- Goes into: [Milling machine](../manufacturing/milling_machine.md), [Drill press](../manufacturing/drill_press.md), [Winding machine](../manufacturing/winding_machine.md), [Industrial assembler](../manufacturing/industrial_assembler.md), [Wafer saw](../manufacturing/wafer_saw.md), [Wafer polisher](../manufacturing/wafer_polisher.md), [Die saw](../manufacturing/die_saw.md), [Board printer](../manufacturing/pcb_printer.md), [Board drill](../manufacturing/pcb_drill.md), [Fibre loom](../manufacturing/fibre_loom.md)
 
 ## Related
 
-[Steel rod](../materials/steel_rod.md), [Milling machine](../manufacturing/milling_machine.md), [Drill press](../manufacturing/drill_press.md), [Winding machine](../manufacturing/winding_machine.md), [Industrial assembler](../manufacturing/industrial_assembler.md), [Wafer saw](../manufacturing/wafer_saw.md), [Wafer polisher](../manufacturing/wafer_polisher.md), [Die saw](../manufacturing/die_saw.md), [Board printer](../manufacturing/pcb_printer.md), [Board drill](../manufacturing/pcb_drill.md)
+[Steel rod](../materials/steel_rod.md), [Milling machine](../manufacturing/milling_machine.md), [Drill press](../manufacturing/drill_press.md), [Winding machine](../manufacturing/winding_machine.md), [Industrial assembler](../manufacturing/industrial_assembler.md), [Wafer saw](../manufacturing/wafer_saw.md), [Wafer polisher](../manufacturing/wafer_polisher.md), [Die saw](../manufacturing/die_saw.md), [Board printer](../manufacturing/pcb_printer.md), [Board drill](../manufacturing/pcb_drill.md) and 1 more
 
 [All materials and parts](README.md)

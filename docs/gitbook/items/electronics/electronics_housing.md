@@ -51,10 +51,10 @@ Takes a finished board or a breadboard out of the laboratory. 12 to 60 V at L an
 
 ## Main uses
 
-- Goes into: [Sensor controller](../electronics/sensor_controller.md), [Pump controller](../electronics/motor_controller.md), [Industrial controller](../electronics/industrial_controller.md)
+- Goes into: [Sensor controller](../electronics/sensor_controller.md), [Pump controller](../electronics/motor_controller.md), [Industrial controller](../electronics/industrial_controller.md), [Control rack](../electronics/control_rack.md)
 
 ## Related
 
-[Switch box](../materials/electrical_enclosure.md), [Terminal strip](../electrical/terminal_strip.md), [Rectifier diode](../components/rectifier_diode.md), [Voltage regulator](../components/voltage_regulator.md), [Reservoir capacitor](../components/reservoir_capacitor.md), [Sensor controller](../electronics/sensor_controller.md), [Pump controller](../electronics/motor_controller.md), [Industrial controller](../electronics/industrial_controller.md)
+[Switch box](../materials/electrical_enclosure.md), [Terminal strip](../electrical/terminal_strip.md), [Rectifier diode](../components/rectifier_diode.md), [Voltage regulator](../components/voltage_regulator.md), [Reservoir capacitor](../components/reservoir_capacitor.md), [Sensor controller](../electronics/sensor_controller.md), [Pump controller](../electronics/motor_controller.md), [Industrial controller](../electronics/industrial_controller.md), [Control rack](../electronics/control_rack.md)
 
 [All electronics and computers](README.md)

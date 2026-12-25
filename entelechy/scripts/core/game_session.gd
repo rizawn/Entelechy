@@ -52,6 +52,7 @@ var site_cells: Dictionary = {}
 ## What moves on the rails, see Trains.
 var trains: Array = []
 ## Lifetime counters that quests read, name -> int.
+const COUNTERS: int = 20000 # kinds of them a save may hold; every item counts under several names
 var stats: Dictionary = {}
 ## Where water and energy went, name -> litres or joules (PlantSim).
 var ledger: Dictionary = {}
@@ -59,6 +60,8 @@ var ledger: Dictionary = {}
 var goals: Dictionary = {}
 ## Circuits, boards, chips and programs of the player, see Designs.
 var designs: Dictionary = {}
+## The library on the desk: ids of blueprints and designs that are marked, and of those opened last, newest first.
+var shelf: Dictionary = {"fav": [], "recent": []}
 ## Creative worlds: what the nine hotbar slots build (item ids, "" = empty).
 var hotbar: PackedStringArray = ["crank", "shaft", "gears", "load", "crusher", "", "", "", ""]
 ## Marked places on the map: [{name, x, z, color}], and the one that is followed (-1 for none).
@@ -112,6 +115,8 @@ func crusher_entry(cell: Vector2i) -> Dictionary:
 		var st: PackedInt64Array = PackedInt64Array()
 		st.resize(CRUSHER_STATE_SIZE)
 		crushers[cell] = {"state": st, "recipe": RecipeDB.at(buildings[cell]["kind"])[0], "done": 0, "in": {}, "out": {}, "host": buildings[cell]}
+		if BuildingDB.INFO[buildings[cell]["kind"]].has("orders"):
+			crushers[cell]["left"] = 0
 	return crushers[cell]
 
 
@@ -152,7 +157,9 @@ func to_payload() -> Dictionary:
 	for c: Vector2i in cells:
 		if crushers.has(c):
 			var e: Dictionary = crushers[c]
-			crs.append({"x": c.x, "z": c.y, "state": Array(e["state"]), "recipe": e["recipe"], "done": e["done"], "in": e["in"].duplicate(), "out": e["out"].duplicate(), "joule": e.get("joule", 0.0)})
+			var row: Dictionary = {"x": c.x, "z": c.y, "state": Array(e["state"]), "recipe": e["recipe"], "done": e["done"], "in": e["in"].duplicate(), "out": e["out"].duplicate(), "joule": e.get("joule", 0.0)}
+			Orders.write(e, row)
+			crs.append(row)
 	return {
 		"seed": world_seed,
 		"world_version": world_version,
@@ -183,6 +190,7 @@ func to_payload() -> Dictionary:
 		"sites": Concrete.write(self),
 		"trains": TrainIo.write(self),
 		"designs": Designs.write(self),
+		"shelf": shelf.duplicate(true),
 	}
 
 
@@ -213,6 +221,8 @@ static func from_payload(data: Variant) -> Dictionary:
 	var own: String = Designs.read(d.get("designs"), s) # items in the world may come from them
 	if own != "":
 		return _bad(own)
+	SheetDesigns.read_shelf(d.get("shelf"), s)
+	Designs.find_lost(s, [d.get("buildings"), d.get("crushers"), d.get("inventory"), d.get("trains"), d.get("hotbar")])
 
 	var bl: Variant = d.get("buildings")
 	if typeof(bl) != TYPE_ARRAY:
@@ -366,7 +376,7 @@ static func _read_v3(d: Dictionary, s: GameSession) -> String:
 			return "invalid machine speed"
 		s.spin[k] = Vector2(float(v[0]), float(v[1]))
 	var st: Variant = d.get("stats", {})
-	if typeof(st) != TYPE_DICTIONARY or (st as Dictionary).size() > 1000:
+	if typeof(st) != TYPE_DICTIONARY or (st as Dictionary).size() > COUNTERS:
 		return "stats is not an object"
 	for k: Variant in st:
 		if typeof(k) != TYPE_STRING or _int_in(st[k], 0, 9_000_000_000_000) == null:

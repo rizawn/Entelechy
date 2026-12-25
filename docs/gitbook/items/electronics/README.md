@@ -42,3 +42,15 @@
 | [Monitoring station](monitoring_station.md) | 35 | Shows and records what controllers send it over the data cable, and sends them orders. |
 | [Data hub](data_hub.md) | 35 | Joins up to 16 data cables and makes every message fresh again: a cable run is good for 60 m, behind a hub it starts anew. |
 
+## Era V, Advanced Materials and Circuit Design
+
+| Item | Stage | What for |
+|---|---|---|
+| [Design desk](design_desk.md) | 37 | Draw circuits, test them, keep them as modules and lay out boards. Paper costs nothing: components are only needed for what is built. |
+| [Control rack](control_rack.md) | 41 | Four boards on one backplane. Line 1 to 12 joins the same screw of every board; any screw can be led to another line or to none. The relay modules of all boards share K1 to K4 in order. |
+| [Machine interface](machine_interface.md) | 41 | Stands against a machine or belt. ENABLE and STOP decide whether it may work; RUN, FAULT, INPUT, SPACE and DONE tell how it does. A key on it: automatic, by hand or off. |
+| [Item reader](item_reader.md) | 41 | Looks at the piece on a belt or in a route gate behind it. Choose three things: CLASS tells as a number which of them it is, 0 for anything else. MOVE is high while the belt runs, SPACE while there is room ahead. |
+| [Operator panel](operator_panel.md) | 40 | Four keys and four lamps for a board. Each key either stays or springs back. |
+| [Signal tower](signal_tower.md) | 40 | Three lamps on a pole and a horn, each lit by a signal. To be seen across a hall. |
+| [Signal terminal](signal_terminal.md) | 39 | Eight screws that join what is led to them. Splits a bus cable into its lines and brings lines together. For signals, not for power. |
+

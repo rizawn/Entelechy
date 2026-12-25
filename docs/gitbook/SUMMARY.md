@@ -2,7 +2,7 @@
 
 * [Entelechy](README.md)
 * [Getting started](1-getting-started.md)
-* [Blueprints](2-blueprints.md)
+* [Plans of works](2-blueprints.md)
 * [Performance settings](3-performance-settings.md)
 * [Research](4-research.md)
 * [Known issues](5-known-issues.md)
@@ -14,66 +14,83 @@
 * [Era 1.5: Steambridge](eras/2-steambridge.md)
 * [Era II: the Industrial Revolution](eras/3-industrial-revolution.md)
 * [Era III: the Electrical Revolution](eras/4-electrical-revolution.md)
-* [Era IV: the Electronic and Digital Age](eras/5-electronic-digital-age.md)
+* [Era IV: the Electronic and Digital Age](eras/5-electronic-digital-age.md)
+* [Era V: Advanced Materials and Circuit Design](eras/6-advanced-materials-circuits.md)
 * [Technology tree](eras/9-all-stages.md)
 
 ## Engineering guides
 
-* [Site preparation](guides/01-site-preparation.md)
-* [Making cement](guides/02-cement.md)
-* [Mixing concrete](guides/03-concrete.md)
-* [Wooden formwork](guides/04-formwork.md)
-* [Reinforcement](guides/05-reinforcement.md)
-* [Pouring](guides/06-pouring.md)
-* [Curing](guides/07-curing.md)
-* [Foundation load classes](guides/08-load-classes.md)
-* [Building in storeys](guides/09-storeys.md)
-* [Thermal engineering](guides/10-thermal.md)
-* [Power generation](guides/11-power.md)
-* [Metallurgy](guides/12-metallurgy.md)
-* [Manufacturing](guides/13-manufacturing.md)
-* [Mining](guides/14-mining.md)
-* [Logistics](guides/15-logistics.md)
-* [Fluid engineering](guides/16-fluids.md)
-* [Infrastructure](guides/17-infrastructure.md)
-* [Transportation](guides/18-transportation.md)
-* [Instrumentation](guides/19-instrumentation.md)
-* [Direct current engineering](guides/20-direct-current.md)
-* [Alternating current engineering](guides/21-alternating-current.md)
-* [Electrical materials and components](guides/22-electrical-materials.md)
-* [The electrical workstation](guides/23-electrical-workstation.md)
-* [Generators](guides/24-generators.md)
-* [Motors](guides/25-motors.md)
-* [Transformers](guides/26-transformers.md)
-* [Power distribution](guides/27-distribution.md)
-* [Electrical protection](guides/28-protection.md)
-* [Electromechanical control](guides/29-electromechanical-control.md)
-* [Industrial electrification](guides/30-industrial-electrification.md)
-* [Energy storage](guides/31-energy-storage.md)
-* [Hydroelectric generation](guides/32-hydroelectric.md)
-* [The electric railway](guides/33-electric-railway.md)
-* [Electrical instruments](guides/34-electrical-instrumentation.md)
-* [Electrical troubleshooting](guides/35-electrical-troubleshooting.md)
-* [Electrical glossary](guides/36-electrical-glossary.md)
-* [Semiconductor engineering](guides/37-semiconductor-engineering.md)
-* [Silicon manufacturing](guides/38-silicon-manufacturing.md)
-* [Diodes](guides/39-diodes.md)
-* [Transistors](guides/40-transistors.md)
-* [Resistors, capacitors, coils](guides/41-passive-components.md)
-* [Analog electronics](guides/42-analog-electronics.md)
-* [Electronic instruments](guides/43-electronic-instruments.md)
-* [Electronics workbench](guides/44-electronics-workbench.md)
-* [Breadboards](guides/45-breadboards.md)
-* [Circuit design](guides/46-circuit-design.md)
-* [Digital logic](guides/47-digital-logic.md)
-* [Circuit boards](guides/48-circuit-boards.md)
-* [Integrated circuits](guides/49-integrated-circuits.md)
-* [Computer architecture](guides/50-computer-architecture.md)
-* [Assembly programming](guides/51-assembly-programming.md)
-* [Embedded systems](guides/52-embedded-systems.md)
-* [Industrial data cables](guides/53-industrial-data.md)
-* [Smart factories](guides/54-smart-factories.md)
-* [Electronics troubleshooting](guides/55-electronics-troubleshooting.md)
+* [Site preparation](guides/01-site-preparation.md)
+* [Making cement](guides/02-cement.md)
+* [Mixing concrete](guides/03-concrete.md)
+* [Wooden formwork](guides/04-formwork.md)
+* [Reinforcement](guides/05-reinforcement.md)
+* [Pouring](guides/06-pouring.md)
+* [Curing](guides/07-curing.md)
+* [Foundation load classes](guides/08-load-classes.md)
+* [Building in storeys](guides/09-storeys.md)
+* [Thermal engineering](guides/10-thermal.md)
+* [Power generation](guides/11-power.md)
+* [Metallurgy](guides/12-metallurgy.md)
+* [Manufacturing](guides/13-manufacturing.md)
+* [Mining](guides/14-mining.md)
+* [Logistics](guides/15-logistics.md)
+* [Fluid engineering](guides/16-fluids.md)
+* [Infrastructure](guides/17-infrastructure.md)
+* [Transportation](guides/18-transportation.md)
+* [Instrumentation](guides/19-instrumentation.md)
+* [Direct current engineering](guides/20-direct-current.md)
+* [Alternating current engineering](guides/21-alternating-current.md)
+* [Electrical materials and components](guides/22-electrical-materials.md)
+* [The electrical workstation](guides/23-electrical-workstation.md)
+* [Generators](guides/24-generators.md)
+* [Motors](guides/25-motors.md)
+* [Transformers](guides/26-transformers.md)
+* [Power distribution](guides/27-distribution.md)
+* [Electrical protection](guides/28-protection.md)
+* [Electromechanical control](guides/29-electromechanical-control.md)
+* [Industrial electrification](guides/30-industrial-electrification.md)
+* [Energy storage](guides/31-energy-storage.md)
+* [Hydroelectric generation](guides/32-hydroelectric.md)
+* [The electric railway](guides/33-electric-railway.md)
+* [Electrical instruments](guides/34-electrical-instrumentation.md)
+* [Electrical troubleshooting](guides/35-electrical-troubleshooting.md)
+* [Electrical glossary](guides/36-electrical-glossary.md)
+* [Semiconductor engineering](guides/37-semiconductor-engineering.md)
+* [Silicon manufacturing](guides/38-silicon-manufacturing.md)
+* [Diodes](guides/39-diodes.md)
+* [Transistors](guides/40-transistors.md)
+* [Resistors, capacitors, coils](guides/41-passive-components.md)
+* [Analog electronics](guides/42-analog-electronics.md)
+* [Electronic instruments](guides/43-electronic-instruments.md)
+* [Electronics workbench](guides/44-electronics-workbench.md)
+* [Breadboards](guides/45-breadboards.md)
+* [Circuit design](guides/46-circuit-design.md)
+* [Digital logic](guides/47-digital-logic.md)
+* [Circuit boards](guides/48-circuit-boards.md)
+* [Integrated circuits](guides/49-integrated-circuits.md)
+* [Computer architecture](guides/50-computer-architecture.md)
+* [Assembly programming](guides/51-assembly-programming.md)
+* [Embedded systems](guides/52-embedded-systems.md)
+* [Industrial data cables](guides/53-industrial-data.md)
+* [Smart factories](guides/54-smart-factories.md)
+* [Electronics troubleshooting](guides/55-electronics-troubleshooting.md)
+* [Advanced industrial materials](guides/56-advanced-industrial-materials.md)
+* [Polymer engineering](guides/57-polymer-engineering.md)
+* [Electronics manufacturing materials](guides/58-electronics-manufacturing-materials.md)
+* [NAND logic fundamentals](guides/59-nand-logic-fundamentals.md)
+* [Boolean logic](guides/60-boolean-logic.md)
+* [Sequential logic](guides/61-sequential-logic.md)
+* [Circuit design at the desk](guides/62-circuit-design-at-the-desk.md)
+* [Module design](guides/63-module-design.md)
+* [The blueprint library](guides/64-blueprint-library.md)
+* [Board design](guides/65-board-design.md)
+* [Board manufacturing](guides/66-board-manufacturing.md)
+* [Industrial interfaces](guides/67-industrial-interfaces.md)
+* [Industrial control](guides/68-industrial-control.md)
+* [Water automation](guides/69-water-automation.md)
+* [Electronics factories](guides/70-electronics-factories.md)
+* [Troubleshooting circuits and controls](guides/71-circuit-troubleshooting.md)
 
 ## Tutorials
 
@@ -97,20 +114,74 @@
 * [Electrifying a factory](tutorials/18-electrifying-a-factory.md)
 * [A battery bank as backup](tutorials/19-battery-bank.md)
 * [A power station](tutorials/20-power-station.md)
-* [First transistor circuit](tutorials/21-first-transistor.md)
-* [First light-emitting diode](tutorials/22-first-led.md)
-* [First regulated power supply](tutorials/23-regulated-supply.md)
-* [First breadboard](tutorials/24-first-breadboard.md)
-* [Building logic gates](tutorials/25-logic-gates.md)
-* [Arithmetic circuits](tutorials/26-arithmetic.md)
-* [Building a register](tutorials/27-registers.md)
-* [Your first circuit board](tutorials/28-circuit-board.md)
-* [Making integrated circuits](tutorials/29-making-chips.md)
-* [Assembling a computer](tutorials/30-assembling-a-computer.md)
-* [First assembly program](tutorials/31-first-assembly-program.md)
-* [Programming a microcontroller](tutorials/32-microcontroller.md)
-* [An automatic water pump by program](tutorials/33-pump-by-program.md)
-* [Watching a factory](tutorials/34-factory-monitoring.md)
+* [First transistor circuit](tutorials/21-first-transistor.md)
+* [First light-emitting diode](tutorials/22-first-led.md)
+* [First regulated power supply](tutorials/23-regulated-supply.md)
+* [First breadboard](tutorials/24-first-breadboard.md)
+* [Building logic gates](tutorials/25-logic-gates.md)
+* [Arithmetic circuits](tutorials/26-arithmetic.md)
+* [Building a register](tutorials/27-registers.md)
+* [Your first circuit board](tutorials/28-circuit-board.md)
+* [Making integrated circuits](tutorials/29-making-chips.md)
+* [Assembling a computer](tutorials/30-assembling-a-computer.md)
+* [First assembly program](tutorials/31-first-assembly-program.md)
+* [Programming a microcontroller](tutorials/32-microcontroller.md)
+* [An automatic water pump by program](tutorials/33-pump-by-program.md)
+* [Watching a factory](tutorials/34-factory-monitoring.md)
+* [NAND from four MOSFETs](tutorials/35-nand-construction.md)
+* [NOT from a NAND](tutorials/36-not-from-nand.md)
+* [AND from NAND](tutorials/37-and-from-nand.md)
+* [OR from NAND](tutorials/38-or-from-nand.md)
+* [XOR from four NANDs](tutorials/39-xor-from-nand.md)
+* [Truth tables](tutorials/40-truth-tables.md)
+* [A half adder](tutorials/41-half-adder.md)
+* [A full adder](tutorials/42-full-adder.md)
+* [A comparator](tutorials/43-comparator.md)
+* [A latch](tutorials/44-latch.md)
+* [A register](tutorials/45-register.md)
+* [A counter](tutorials/46-counter.md)
+* [From an idea to a board at work](tutorials/47-a-board-of-your-own.md)
+* [An automatic water tank](tutorials/48-automatic-water-tank.md)
+* [Water from one reservoir to another](tutorials/49-reservoir-transfer.md)
+* [A boiler under supervision](tutorials/50-boiler-monitoring.md)
+* [A cooling controller](tutorials/51-cooling-controller.md)
+* [Motor control](tutorials/52-motor-control.md)
+* [Finding a jam on a belt](tutorials/53-conveyor-jam.md)
+* [Sorting by kind](tutorials/54-item-sorting.md)
+* [Production by the batch](tutorials/55-production-batch.md)
+
+## Blueprint library
+
+* [BP-001 NAND](blueprints/core/bp-001-nand.md)
+* [BP-002 Inverter](blueprints/core/bp-002-inverter.md)
+* [BP-003 AND](blueprints/core/bp-003-and.md)
+* [BP-004 OR](blueprints/core/bp-004-or.md)
+* [BP-005 XOR](blueprints/core/bp-005-xor.md)
+* [BP-006 Half adder](blueprints/core/bp-006-half-adder.md)
+* [BP-007 Full adder](blueprints/core/bp-007-full-adder.md)
+* [BP-008 Comparator](blueprints/core/bp-008-comparator.md)
+* [BP-009 Selector, 2 to 1](blueprints/core/bp-009-selector-2-to-1.md)
+* [BP-010 Decoder, 2 to 4](blueprints/core/bp-010-decoder-2-to-4.md)
+* [BP-011 Set-reset latch](blueprints/core/bp-011-set-reset-latch.md)
+* [BP-012 D flip-flop](blueprints/core/bp-012-d-flip-flop.md)
+* [BP-013 Register](blueprints/core/bp-013-register.md)
+* [BP-014 Counter](blueprints/core/bp-014-counter.md)
+* [BP-015 Clock divider](blueprints/core/bp-015-clock-divider.md)
+* [BP-016 Input conditioner](blueprints/core/bp-016-input-conditioner.md)
+* [BP-017 Regulated supply](blueprints/core/bp-017-regulated-supply.md)
+* [BP-018 Threshold with hysteresis](blueprints/core/bp-018-threshold-with-hysteresis.md)
+* [BP-019 Sensor to number](blueprints/core/bp-019-sensor-to-number.md)
+* [BP-020 Relay driver](blueprints/core/bp-020-relay-driver.md)
+* [BP-021 Direction control](blueprints/core/bp-021-direction-control.md)
+* [BP-022 Pulse width motor control](blueprints/core/bp-022-pulse-width-motor-control.md)
+* [BP-023 Protection monitor](blueprints/core/bp-023-protection-monitor.md)
+* [BP-024 Water level control](blueprints/core/bp-024-water-level-control.md)
+* [BP-025 Reservoir transfer](blueprints/core/bp-025-reservoir-transfer.md)
+* [BP-026 Boiler supervisor](blueprints/core/bp-026-boiler-supervisor.md)
+* [BP-027 Cooling control](blueprints/core/bp-027-cooling-control.md)
+* [BP-028 Jam detector](blueprints/core/bp-028-jam-detector.md)
+* [BP-029 Sorter control](blueprints/core/bp-029-sorter-control.md)
+* [BP-030 Batch control](blueprints/core/bp-030-batch-control.md)
 
 ## Reference
 
@@ -367,6 +438,60 @@
   * [Breadboard](items/materials/breadboard.md)
   * [Large breadboard](items/materials/breadboard_large.md)
   * [Laboratory breadboard](items/materials/breadboard_lab.md)
+  * [Polymer feedstock](items/materials/polymer_precursor.md)
+  * [Polymer pellets](items/materials/polymer_pellets.md)
+  * [Flexible polymer](items/materials/flexible_polymer.md)
+  * [Rigid polymer](items/materials/rigid_polymer.md)
+  * [Insulating polymer](items/materials/insulation_polymer.md)
+  * [Heat-proof polymer](items/materials/heat_polymer.md)
+  * [Polymer sheet](items/materials/polymer_sheet.md)
+  * [Polymer casing](items/materials/polymer_casing.md)
+  * [Refined rubber](items/materials/refined_rubber.md)
+  * [Electrical rubber](items/materials/electrical_rubber.md)
+  * [Reinforced insulation](items/materials/reinforced_insulation.md)
+  * [Cable jacket](items/materials/cable_jacket.md)
+  * [Heat-proof cable jacket](items/materials/heat_cable_jacket.md)
+  * [Insulating sleeve](items/materials/insulating_sleeve.md)
+  * [Sealing gasket](items/materials/sealing_gasket.md)
+  * [Resin feedstock](items/materials/resin_precursor.md)
+  * [Industrial resin](items/materials/industrial_resin.md)
+  * [Cured resin](items/materials/cured_resin.md)
+  * [Encapsulating resin](items/materials/encapsulation_resin.md)
+  * [Board resin](items/materials/substrate_resin.md)
+  * [Protective coating](items/materials/protective_coating.md)
+  * [Cleaning fluid](items/materials/cleaning_fluid.md)
+  * [Glass cloth](items/materials/glass_cloth.md)
+  * [Ceramic powder](items/materials/ceramic_powder.md)
+  * [Dense ceramic](items/materials/dense_ceramic.md)
+  * [Resin paper board](items/materials/paper_board.md)
+  * [Reinforced board](items/materials/reinforced_substrate.md)
+  * [Heat-proof board](items/materials/heat_substrate.md)
+  * [Metal core board](items/materials/metal_substrate.md)
+  * [Copper-clad paper board](items/materials/clad_paper_board.md)
+  * [Copper-clad reinforced board](items/materials/clad_reinforced_board.md)
+  * [Copper-clad heat-proof board](items/materials/clad_heat_board.md)
+  * [Copper-clad metal core board](items/materials/clad_metal_board.md)
+  * [Fine copper foil](items/materials/fine_copper_foil.md)
+  * [Refined tin](items/materials/refined_tin.md)
+  * [Solder alloy](items/materials/solder_alloy.md)
+  * [Insulating film](items/materials/insulating_film.md)
+  * [Thermal pad](items/materials/thermal_pad.md)
+  * [Heat sink blank](items/materials/heat_sink_blank.md)
+  * [Heat sink](items/materials/heat_sink.md)
+  * [Connector pins](items/materials/connector_pins.md)
+  * [Edge connector](items/materials/edge_connector.md)
+  * [Backplane](items/materials/backplane.md)
+  * [Sealed casing](items/materials/sealed_casing.md)
+  * [Electronics enclosure](items/materials/electronics_enclosure.md)
+  * [Panel key](items/materials/panel_key.md)
+  * [Coloured lens](items/materials/coloured_lens.md)
+  * [Bus cable](items/materials/bus_cable.md)
+  * [Cooled power transistor](items/materials/cooled_transistor.md)
+  * [Cooled power MOSFET](items/materials/cooled_mosfet.md)
+  * [Cooled voltage regulator](items/materials/cooled_regulator.md)
+  * [Low-drop diode](items/materials/schottky_diode.md)
+  * [Surge diode](items/materials/surge_diode.md)
+  * [Board fuse](items/materials/board_fuse.md)
 * [Tools](items/tools/README.md)
   * [Stone axe](items/tools/stone_axe.md)
   * [Stone pickaxe](items/tools/stone_pickaxe.md)
@@ -530,6 +655,11 @@
   * [Board finisher](items/thermal/pcb_finisher.md)
   * [Soldering oven](items/thermal/reflow_oven.md)
   * [Wafer furnace](items/thermal/wafer_furnace.md)
+  * [Polymer processor](items/thermal/polymer_processor.md)
+  * [Resin reactor](items/thermal/resin_reactor.md)
+  * [Curing chamber](items/thermal/curing_chamber.md)
+  * [Composite press](items/thermal/composite_press.md)
+  * [Solder works](items/thermal/solder_station.md)
 * [Power](items/power/README.md)
   * [Hand crank](items/power/crank.md)
   * [Waterwheel](items/power/waterwheel.md)
@@ -628,6 +758,9 @@
   * [Pattern projector](items/manufacturing/pattern_projector.md)
   * [Die bonder](items/manufacturing/die_bonder.md)
   * [Wafer tester](items/manufacturing/chip_tester.md)
+  * [Fibre loom](items/manufacturing/fibre_loom.md)
+  * [Foil mill](items/manufacturing/foil_mill.md)
+  * [Industrial electronics assembler](items/manufacturing/industrial_electronics_assembler.md)
 * [Mining](items/mining/README.md)
   * [Rock drill](items/mining/drill.md)
   * [Steam drill](items/mining/steam_drill.md)
@@ -652,6 +785,8 @@
   * [Bulk inserter](items/logistics/bulk_inserter.md)
   * [Steel crate](items/logistics/steel_crate.md)
   * [Silo](items/logistics/silo.md)
+  * [Component feeder](items/logistics/component_feeder.md)
+  * [Route gate](items/logistics/route_gate.md)
 * [Fluids](items/fluids/README.md)
   * [Tree tap](items/fluids/tree_tap.md)
   * [Water intake](items/fluids/water_intake.md)
@@ -898,3 +1033,10 @@
   * [Computer](items/electronics/computer.md)
   * [Monitoring station](items/electronics/monitoring_station.md)
   * [Data hub](items/electronics/data_hub.md)
+  * [Design desk](items/electronics/design_desk.md)
+  * [Control rack](items/electronics/control_rack.md)
+  * [Machine interface](items/electronics/machine_interface.md)
+  * [Item reader](items/electronics/item_reader.md)
+  * [Operator panel](items/electronics/operator_panel.md)
+  * [Signal tower](items/electronics/signal_tower.md)
+  * [Signal terminal](items/electronics/signal_terminal.md)

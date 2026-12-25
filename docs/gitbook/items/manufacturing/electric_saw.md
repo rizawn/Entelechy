@@ -46,6 +46,7 @@ Cuts plate and rebar, and logs with less waste. Plate, rebar and logs.
 - 1 [Steel plate](../materials/steel_plate.md) → 5 [Rebar](../materials/rebar.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
 - 2 [Wood](../resources/wood.md) → 5 [Planks](../materials/planks.md) (26.0 N·m, 15.0 runs a minute at 60 rpm)
 - 1 [Porcelain insulator](../materials/porcelain.md) → 6 [Ceramic plate](../materials/ceramic_substrate.md) (10.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Dense ceramic](../materials/dense_ceramic.md) → 8 [Ceramic plate](../materials/ceramic_substrate.md) (12.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 

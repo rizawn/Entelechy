@@ -49,6 +49,9 @@ A flywheel and a crank press casings and brackets out of sheet in one stroke. Th
 - 3 [Steel sheet](../materials/steel_sheet.md), 1 [Industrial seal](../materials/industrial_seal.md) → 2 [Switch box](../materials/electrical_enclosure.md) (50.0 N·m, 15.0 runs a minute at 60 rpm)
 - 2 [Copper strip](../materials/copper_strip.md), 1 [Tin ingot](../materials/tin_ingot.md) → 8 [Lead frame](../materials/lead_frame.md) (40.0 N·m, 15.0 runs a minute at 60 rpm)
 - 1 [Copper bar](../materials/copper_bar.md) → 4 [Cooling plate](../materials/heat_plate.md) (35.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Refined rubber](../materials/refined_rubber.md) → 4 [Sealing gasket](../materials/sealing_gasket.md) (25.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Copper bar](../materials/copper_bar.md) → 3 [Heat sink blank](../materials/heat_sink_blank.md) (40.0 N·m, 15.0 runs a minute at 60 rpm)
+- 1 [Copper strip](../materials/copper_strip.md), 1 [Refined tin](../materials/refined_tin.md) → 24 [Connector pins](../materials/connector_pins.md) (25.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 

@@ -19,11 +19,7 @@ func _init(p: InventoryPanel) -> void:
 	add_child(bar)
 	_pick = OptionButton.new()
 	_pick.focus_mode = Control.FOCUS_NONE
-	for id: String in ItemDB.ids():
-		if RecipeDB.making(id).any(func(r: String) -> bool: return not RecipeDB.by_hand(r) and RecipeDB.RECIPES[r]["at"] != RecipeDB.SITE and not RecipeDB.RECIPES[r].has("vein")):
-			_ids.append(id)
-			_pick.add_item(ItemDB.item_name(id))
-	_pick.select(_ids.find(item))
+	_list()
 	_pick.item_selected.connect(func(i: int) -> void:
 		item = _ids[i]
 		_draw_result())
@@ -32,6 +28,19 @@ func _init(p: InventoryPanel) -> void:
 	_spin(bar, "shaft speed, rpm", RecipeDB.MIN_RPM, 400.0, rpm, func(v: float) -> void: rpm = v)
 	_result = VBoxContainer.new()
 	add_child(_result)
+
+
+## Everything a machine makes. Boards of one's own come and go, each revision by itself; the steps on their way do not count.
+func _list() -> void:
+	_ids.clear()
+	_pick.clear()
+	for id: String in ItemDB.ids():
+		if RecipeDB.making(id).any(func(r: String) -> bool: return not RecipeDB.by_hand(r) and RecipeDB.RECIPES[r]["at"] != RecipeDB.SITE and not RecipeDB.RECIPES[r].has("vein") and not RecipeDB.RECIPES[r].has("lost")) \
+				and (id.begins_with("board_") or not Designs.STEPS.keys().any(func(x: String) -> bool: return id.begins_with(x) and not Designs.of(id).is_empty())):
+			_ids.append(id)
+			_pick.add_item(ItemDB.item_name(id))
+	item = item if _ids.has(item) else "gear_wood"
+	_pick.select(_ids.find(item))
 
 
 func _spin(bar: Control, text: String, lo: float, hi: float, v: float, changed: Callable) -> void:
@@ -47,6 +56,7 @@ func _spin(bar: Control, text: String, lo: float, hi: float, v: float, changed: 
 
 
 func refresh() -> String:
+	_list()
 	_draw_result()
 	return "Counts from the same recipes the machines use. By-products such as gravel are not reused."
 
@@ -75,8 +85,22 @@ func _draw_result() -> void:
 		said.append("%.0f W of current while all of it works." % needs["current"])
 	if litres > 0.0:
 		said.append("%.1f litres of water a minute." % litres)
+	if item.begins_with("board_"):
+		said.append(for_boards(p["on_the_way"]))
 	for text: String in said:
 		_result.add_child(UiKit.label(text, 14, UiKit.ACCENT))
+
+
+## What goes into the boards of a plan, in one sentence.
+static func for_boards(way: Dictionary) -> String:
+	var parts: float = 0.0
+	var out: PackedStringArray = []
+	for id: String in way:
+		if ElParts.PARTS.has(id) or ElChips.INFO.has(id) or id.begins_with("chip_"):
+			parts += way[id]
+		elif id in ["copper_foil", "fine_copper_foil", "solder_paste"] or EraFive.STUFFS.values().any(func(x: Dictionary) -> bool: return x["blank"] == id):
+			out.append("%.1f %s" % [way[id], ItemDB.item_name(id).to_lower()])
+	return "Into the boards go %.1f components%s a minute." % [parts, ", " + ", ".join(out) if not out.is_empty() else ""]
 
 
 func _row(icon: String, text: String, more: String) -> void:

@@ -19,10 +19,10 @@ Makes 5 V out of the mains.
 
 ## Main uses
 
-- Goes into: [Computer](../electronics/computer.md), [Monitoring station](../electronics/monitoring_station.md)
+- Goes into: [Computer](../electronics/computer.md), [Monitoring station](../electronics/monitoring_station.md), [Design desk](../electronics/design_desk.md)
 
 ## Related
 
-[Bench transformer](../electrical/bench_transformer.md), [Power diode](../components/power_diode.md), [Voltage regulator](../components/voltage_regulator.md), [Reservoir capacitor](../components/reservoir_capacitor.md), [Steel sheet](../materials/steel_sheet.md), [Computer](../electronics/computer.md), [Monitoring station](../electronics/monitoring_station.md)
+[Bench transformer](../electrical/bench_transformer.md), [Power diode](../components/power_diode.md), [Voltage regulator](../components/voltage_regulator.md), [Reservoir capacitor](../components/reservoir_capacitor.md), [Steel sheet](../materials/steel_sheet.md), [Computer](../electronics/computer.md), [Monitoring station](../electronics/monitoring_station.md), [Design desk](../electronics/design_desk.md)
 
 [All electronics and computers](README.md)

@@ -20,7 +20,12 @@ static var LOOPS: Dictionary = BuildingDB.shared({"gears": "gears_loop", "gearbo
 	"wafer_saw": "saw_loop", "die_saw": "saw_loop", "pcb_drill": "saw_loop", "wafer_polisher": "fine_loop", "pcb_printer": "fine_loop", "component_placer": "fine_loop", "board_tester": "fine_loop",
 	"pattern_projector": "fine_loop", "die_bonder": "fine_loop", "chip_tester": "fine_loop", "packaging_press": "gears_loop", "laminator": "gears_loop", "electronics_assembler": "gears_loop",
 	"silicon_furnace": "oven_loop", "crystal_grower": "oven_loop", "process_chamber": "oven_loop", "pcb_finisher": "oven_loop", "reflow_oven": "oven_loop", "wafer_furnace": "oven_loop",
-	"computer": "fan_loop", "monitoring_station": "fan_loop"})
+	"computer": "fan_loop", "monitoring_station": "fan_loop",
+	"polymer_processor": "kettle_loop", "resin_reactor": "kettle_loop", "curing_chamber": "oven_loop", "composite_press": "oven_loop", "solder_station": "oven_loop",
+	"fibre_loom": "loom_loop", "foil_mill": "gears_loop", "industrial_electronics_assembler": "fine_loop", "signal_tower": "horn_loop"})
+## Voices of machines without a shaft that are heard while they work.
+const STILL: PackedStringArray = ["oven_loop", "fan_loop", "kettle_loop"]
+const HORN: int = 8 # the fourth signal of a tower
 const HUMS: Array = [CircuitNet.TRAFO, CircuitNet.TRAFO3, CircuitNet.CHARGER]
 const RIVER_RANGE: float = 30.0
 ## contact -> [sound, variants, volume dB]
@@ -166,7 +171,7 @@ func _machines() -> void:
 		if away < MACHINE_RANGE:
 			near.append([away, cell, 60.0])
 	for p: CircuitNet.Part in world.sim.plant.current.parts:
-		if p.index < 0 and absf(p.volts) > 5.0 and (HUMS.has(p.type) or p.kind == "alarm_bell"):
+		if p.index < 0 and absf(p.volts) > 5.0 and (HUMS.has(p.type) or p.kind == "alarm_bell" or p.kind == "signal_tower" and int(world.session.buildings.get(p.cell, {}).get("lit", 0)) & HORN):
 			var away: float = world.build.model_position(p.cell).distance_to(ear)
 			if away < MACHINE_RANGE:
 				near.append([away, p.cell, 60.0])

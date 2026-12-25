@@ -293,6 +293,33 @@ static void test_field_effect(void)
     NEAR(u(3, 0), 12.0, 0.05);
 }
 
+/* A NAND of four MOSFETs as a board makes it: the node between the two lower ones hangs on nothing else, and
+   from a cold start Newton used to run away for some loads. */
+static void test_gate_of_mosfets(void)
+{
+    static const double LOAD[] = {1e9, 1e6, 1e5, 47e3, 1e4, 4.7e3, 2.2e3, 1e3, 470.0, 100.0};
+    for (int n = 0; n < 10 * 4 * 3; ++n) {
+        const int a = n & 1, b = n >> 1 & 1;
+        const double volts = n / 40 == 0 ? 10.0 : n / 40 == 1 ? 5.0 : 15.0;
+        fresh(7); /* 0 minus, 1 plus, 2 A, 3 B, 4 Y, 5 middle */
+        add(ANA_SOURCE, 1, 0, 0, volts, 0.05, 3.0, 0.0);
+        add(ANA_SOURCE, 2, 0, 0, a ? volts : 0.0, 100.0, 0.0, 0.0);
+        add(ANA_SOURCE, 3, 0, 0, b ? volts : 0.0, 100.0, 0.0, 0.0);
+        add(ANA_PMOS, 2, 4, 1, 1.8, 0.08, 0.01, 6e-11);
+        add(ANA_PMOS, 3, 4, 1, 1.8, 0.08, 0.01, 6e-11);
+        add(ANA_NMOS, 2, 4, 5, 1.8, 0.12, 0.01, 5e-11);
+        add(ANA_NMOS, 3, 5, 0, 1.8, 0.12, 0.01, 5e-11);
+        dio(4, 1);
+        dio(5, 4);
+        dio(0, 5);
+        res(2, 0, 1e6);
+        res(3, 0, 1e6);
+        res(4, 0, LOAD[n / 4 % 10]);
+        CHECK(go(0.1, 1));
+        CHECK(a && b ? u(4, 0) < 0.4 : u(4, 0) > volts * (LOAD[n / 4 % 10] < 400.0 ? 0.6 : 0.8));
+    }
+}
+
 static void test_amplifier_and_regulator(void)
 {
     /* 0.1 V in, 1 kohm and 9 kohm: ten times as much out */
@@ -510,6 +537,7 @@ int main(void)
     test_rectifiers();
     test_transistors();
     test_field_effect();
+    test_gate_of_mosfets();
     test_amplifier_and_regulator();
     test_limited_supply();
     test_transformer();

@@ -62,7 +62,7 @@ func fixed() -> bool:
 
 
 func of_kind() -> Array:
-	return session.designs.keys().filter(func(x: String) -> bool: return session.designs[x]["kind"] == "board")
+	return session.designs.keys().filter(func(x: String) -> bool: return session.designs[x]["kind"] == "board" and not session.designs[x].get("lost", false))
 
 
 func show_page() -> void:
@@ -330,6 +330,8 @@ func refresh() -> void:
 					_turn = 0
 					refresh())
 				_loose.add_child(slot)
+		_row([["Of %s" % String(Pcb.stuff_of(d())["name"]).to_lower(), other_stuff]])
+		_side.add_child(BenchView._wrapped(UiKit.label(Pcb.stuff_of(d())["desc"], 11, UiKit.DIM)))
 		_row([["Smaller", resize_to.bind(-1)], ["Bigger", resize_to.bind(1)], ["Copper: %s" % ("front" if canvas.layer == 0 else "back"), _other_side]])
 		_row([["Set the parts", arrange], ["Lay the copper", route]])
 		_row([["Do it all", all_of_it], ["Take copper off", func() -> void:
@@ -341,6 +343,8 @@ func refresh() -> void:
 	_side.add_child(BenchView._wrapped(_said))
 	_side.add_child(UiKit.label("Rules", 15, UiKit.ACCENT))
 	_side.add_child(BenchView._wrapped(UiKit.label("All kept: this board does what your circuit does." if good else "\n".join(why), 13, UiKit.GOOD if good else UiKit.WARN)))
+	if session.designs[id].has("from"):
+		_drawn(good)
 	if fixed():
 		_side.add_child(BenchView._wrapped(UiKit.label("Released. By hand: etch and drill the bare board, then solder it, both at the electronics workbench. By machine: board printer, drill, finisher, component placer, soldering oven, board tester.", 13)))
 		_row([["Copy to change it", copy], ["Delete", remove]])
@@ -350,6 +354,37 @@ func refresh() -> void:
 		_side.add_child(go)
 		_row([["Copy", copy], ["Delete", remove]])
 	note = ""
+
+
+## A board that was made after a drawing: whether its copper still joins the same, and the tests on the copper itself.
+func _drawn(good: bool) -> void:
+	var e: Dictionary = session.designs[id]
+	_side.add_child(BenchView._wrapped(UiKit.label("After %s, revision %d" % [session.designs.get(e["from"], {}).get("name", "a drawing that is gone"), e["rev"]], 13, UiKit.DIM)))
+	var off: PackedStringArray = SheetDesigns.compare_board(session, id)
+	if not off.is_empty():
+		_side.add_child(BenchView._wrapped(UiKit.label("\n".join(off), 12, UiKit.BAD)))
+	elif good:
+		_row([["Try its tests on this copper", func() -> void:
+			var all: Array = SheetDesigns.test_board(session, id)
+			var bad: Array = all.filter(func(t: Dictionary) -> bool: return not t["ok"])
+			note = "It passes every test on this copper too" if bad.is_empty() else "%s: %s" % [bad[0]["n"], bad[0]["why"]]
+			refresh()]])
+
+
+## The next material the board could be made of; copper that finds no room there is taken off.
+func other_stuff() -> void:
+	var all: Array = EraFive.STUFFS.keys()
+	var next: String = all[(all.find(d().get("stuff", "")) + 1) % all.size()]
+	if next == "":
+		d().erase("stuff")
+	else:
+		d()["stuff"] = next
+	if int(Pcb.stuff_of(d())["layers"]) != int(d()["layers"]):
+		d()["layers"] = Pcb.stuff_of(d())["layers"]
+		d()["tracks"] = []
+		d()["vias"] = []
+		canvas.layer = 0
+	_done()
 
 
 func _row(all: Array) -> void:

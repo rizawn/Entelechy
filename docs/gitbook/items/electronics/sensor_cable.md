@@ -16,6 +16,8 @@ Three thin cores: plus, minus and signal. 60 V, 2 A, 16 m.
 
 - Electronics workbench: 2 [Copper wire](../materials/copper_wire.md), 1 [Rubber sheet](../materials/rubber_sheet.md) → 8 [Sensor cable](../electronics/sensor_cable.md) (needs a [Flush cutter](../tools/precision_cutter.md) in the bag)
 - Electronics assembler: 2 [Copper wire](../materials/copper_wire.md), 1 [Rubber sheet](../materials/rubber_sheet.md) → 12 [Sensor cable](../electronics/sensor_cable.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Electronics workbench: 2 [Copper wire](../materials/copper_wire.md), 1 [Cable jacket](../materials/cable_jacket.md) → 12 [Sensor cable](../electronics/sensor_cable.md) (needs a [Flush cutter](../tools/precision_cutter.md) in the bag)
+- Electronics assembler: 2 [Copper wire](../materials/copper_wire.md), 1 [Cable jacket](../materials/cable_jacket.md) → 18 [Sensor cable](../electronics/sensor_cable.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
 
 ## Main uses
 
@@ -23,6 +25,6 @@ Three thin cores: plus, minus and signal. 60 V, 2 A, 16 m.
 
 ## Related
 
-[Copper wire](../materials/copper_wire.md), [Rubber sheet](../materials/rubber_sheet.md)
+[Copper wire](../materials/copper_wire.md), [Rubber sheet](../materials/rubber_sheet.md), [Cable jacket](../materials/cable_jacket.md)
 
 [All electronics and computers](README.md)

@@ -19,10 +19,10 @@ Rolled so thin that it winds up into a capacitor.
 
 ## Main uses
 
-- Goes into: [Circuit mask](../electronics/circuit_mask.md), [Precision resistor](../components/precision_resistor.md), [Ceramic capacitor](../components/ceramic_capacitor.md), [Film capacitor](../components/film_capacitor.md), [Electrolytic capacitor](../components/electrolytic_capacitor.md), [Reservoir capacitor](../components/reservoir_capacitor.md), [Data cable](../electronics/data_cable.md)
+- Goes into: [Circuit mask](../electronics/circuit_mask.md), [Precision resistor](../components/precision_resistor.md), [Ceramic capacitor](../components/ceramic_capacitor.md), [Film capacitor](../components/film_capacitor.md), [Electrolytic capacitor](../components/electrolytic_capacitor.md), [Reservoir capacitor](../components/reservoir_capacitor.md), [Data cable](../electronics/data_cable.md), [Low-drop diode](../materials/schottky_diode.md)
 
 ## Related
 
-[Tin ingot](../materials/tin_ingot.md), [Circuit mask](../electronics/circuit_mask.md), [Precision resistor](../components/precision_resistor.md), [Ceramic capacitor](../components/ceramic_capacitor.md), [Film capacitor](../components/film_capacitor.md), [Electrolytic capacitor](../components/electrolytic_capacitor.md), [Reservoir capacitor](../components/reservoir_capacitor.md), [Data cable](../electronics/data_cable.md)
+[Tin ingot](../materials/tin_ingot.md), [Circuit mask](../electronics/circuit_mask.md), [Precision resistor](../components/precision_resistor.md), [Ceramic capacitor](../components/ceramic_capacitor.md), [Film capacitor](../components/film_capacitor.md), [Electrolytic capacitor](../components/electrolytic_capacitor.md), [Reservoir capacitor](../components/reservoir_capacitor.md), [Data cable](../electronics/data_cable.md), [Low-drop diode](../materials/schottky_diode.md)
 
 [All materials and parts](README.md)

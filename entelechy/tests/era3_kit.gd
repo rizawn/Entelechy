@@ -62,6 +62,14 @@ func mount(kind: String) -> Vector2i:
 	return cell
 
 
+## Nor while a machine is made ready and works: it would be taken down for another in the middle of it.
+func process(way: String, runs: int) -> void:
+	var was: bool = _growing
+	_growing = true
+	await super(way, runs)
+	_growing = was
+
+
 ## A set of things made and held back until they are used.
 func have_ready(items: Dictionary) -> void:
 	for id: String in items:

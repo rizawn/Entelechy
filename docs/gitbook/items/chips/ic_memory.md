@@ -40,10 +40,10 @@ Inside: 180 gates.
 
 ## Main uses
 
-- Used by hand, as described above.
+- Goes into: [Design desk](../electronics/design_desk.md)
 
 ## Related
 
-[NPN transistor](../components/npn_transistor.md), [Carbon resistor](../components/carbon_resistor.md), [Ceramic plate](../materials/ceramic_substrate.md), [Lead frame](../materials/lead_frame.md), [Mounted logic die](../materials/mounted_logic_die.md), [Chip package](../materials/ic_package.md)
+[NPN transistor](../components/npn_transistor.md), [Carbon resistor](../components/carbon_resistor.md), [Ceramic plate](../materials/ceramic_substrate.md), [Lead frame](../materials/lead_frame.md), [Mounted logic die](../materials/mounted_logic_die.md), [Chip package](../materials/ic_package.md), [Design desk](../electronics/design_desk.md)
 
 [All integrated circuits](README.md)

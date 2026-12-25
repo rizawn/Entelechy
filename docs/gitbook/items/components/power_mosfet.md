@@ -41,10 +41,10 @@ N-channel, 20 A. At 10 V on its gate only a hundredth of an ohm is left. Switche
 
 ## Main uses
 
-- Goes into: [Motor bridge](../components/motor_bridge.md), [Motor drive](../electronics/motor_drive.md)
+- Goes into: [Motor bridge](../components/motor_bridge.md), [Motor drive](../electronics/motor_drive.md), [Cooled power MOSFET](../materials/cooled_mosfet.md)
 
 ## Related
 
-[Transistor die](../materials/transistor_die.md), [Lead frame](../materials/lead_frame.md), [Bonding wire](../materials/bonding_wire.md), [Cooling plate](../materials/heat_plate.md), [Quartz powder](../materials/quartz_powder.md), [Motor bridge](../components/motor_bridge.md), [Motor drive](../electronics/motor_drive.md)
+[Transistor die](../materials/transistor_die.md), [Lead frame](../materials/lead_frame.md), [Bonding wire](../materials/bonding_wire.md), [Cooling plate](../materials/heat_plate.md), [Quartz powder](../materials/quartz_powder.md), [Motor bridge](../components/motor_bridge.md), [Motor drive](../electronics/motor_drive.md), [Cooled power MOSFET](../materials/cooled_mosfet.md)
 
 [All electronic components](README.md)

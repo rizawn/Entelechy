@@ -37,11 +37,42 @@ static func contents(b: Dictionary, out: Dictionary) -> void:
 		for id: String in on_board(b["bread"]):
 			_add(out, id, on_board(b["bread"])[id])
 	elif b.has("made"):
-		_add(out, b["made"], 1)
+		_made(out, b["made"], b.get("live", []))
+	for x: Variant in b.get("rack", []):
+		if x is Dictionary:
+			_made(out, x["made"], x["live"])
 	for id: String in b.get("tools", []):
 		_add(out, id, 1)
 	for id: String in b.get("slots", {}):
 		_add(out, id, int(b["slots"][id]))
+
+
+## A finished board, or, when something on it has burnt out, the bare board and what still works.
+static func _made(out: Dictionary, item: String, live: Array) -> void:
+	if not live.any(func(p: Dictionary) -> bool: return p.get("burnt", false)):
+		_add(out, item, 1)
+		return
+	_add(out, "bare_" + Designs.id_of(item), 1)
+	for p: Dictionary in live:
+		_add(out, p["k"], int(not p.get("burnt", false)))
+
+
+## Puts new parts in place of the burnt ones of a finished board. live: its parts.
+static func mend(s: GameSession, live: Array) -> String:
+	var need: Dictionary = {}
+	for p: Dictionary in live:
+		_add(need, p["k"], int(p.get("burnt", false)))
+	if need.is_empty():
+		return "Nothing on it has burnt out"
+	if not s.is_creative() and s.inventory.count("fine_soldering_iron") < 1:
+		return "It takes a fine soldering iron"
+	var why: String = pay(s, need)
+	if why == "":
+		for p: Dictionary in live:
+			p.erase("burnt")
+			p.erase("hot")
+		s.dirty = true
+	return why
 
 
 static func _add(out: Dictionary, id: String, n: int) -> void:
@@ -84,7 +115,7 @@ static func lay_board(s: GameSession, b: Dictionary, item: String) -> String:
 ## Takes the board with everything on it.
 static func take_board(s: GameSession, b: Dictionary) -> String:
 	var out: Dictionary = {}
-	contents({"bread": b["bread"]} if b.has("bread") else {"made": b.get("made", "")}, out)
+	contents({"bread": b["bread"]} if b.has("bread") else {"made": b["made"], "live": b.get("live", [])} if b.has("made") else {}, out)
 	if not b.has("bread") and not b.has("made"):
 		return "There is no board"
 	var why: String = give(s, out)
@@ -252,6 +283,8 @@ static func desolder(s: GameSession, item: String) -> String:
 	var d: Dictionary = Designs.of(item)
 	if d.is_empty() or not item.begins_with("board_"):
 		return "This is no soldered board"
+	if d.get("lost", false):
+		return "Its design is missing: nobody knows what is on it"
 	if not s.is_creative() and s.inventory.count("desoldering_pump") < 1:
 		return "It takes a desoldering pump"
 	var back: Dictionary = Pcb.bill(d["pcb"])

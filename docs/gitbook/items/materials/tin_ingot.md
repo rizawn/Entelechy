@@ -19,10 +19,10 @@ Soft, white, melts easily.
 
 ## Main uses
 
-- Goes into: [Pyrometer](../instrumentation/thermometer.md), [Bronze ingot](../materials/bronze_ingot.md), [Contact set](../materials/contact_tip.md), [Paper capacitor](../electrical/capacitor.md), [Lead frame](../materials/lead_frame.md), [Component leads](../materials/component_lead.md), [Tin foil](../materials/tin_foil.md), [Solder wire](../materials/solder_wire.md), [Solder paste](../materials/solder_paste.md)
+- Goes into: [Pyrometer](../instrumentation/thermometer.md), [Bronze ingot](../materials/bronze_ingot.md), [Contact set](../materials/contact_tip.md), [Paper capacitor](../electrical/capacitor.md), [Lead frame](../materials/lead_frame.md), [Component leads](../materials/component_lead.md), [Tin foil](../materials/tin_foil.md), [Solder wire](../materials/solder_wire.md), [Solder paste](../materials/solder_paste.md), [Refined tin](../materials/refined_tin.md)
 
 ## Related
 
-[Tin ore](../resources/tin_ore.md), [Pyrometer](../instrumentation/thermometer.md), [Bronze ingot](../materials/bronze_ingot.md), [Contact set](../materials/contact_tip.md), [Paper capacitor](../electrical/capacitor.md), [Lead frame](../materials/lead_frame.md), [Component leads](../materials/component_lead.md), [Tin foil](../materials/tin_foil.md), [Solder wire](../materials/solder_wire.md), [Solder paste](../materials/solder_paste.md)
+[Tin ore](../resources/tin_ore.md), [Pyrometer](../instrumentation/thermometer.md), [Bronze ingot](../materials/bronze_ingot.md), [Contact set](../materials/contact_tip.md), [Paper capacitor](../electrical/capacitor.md), [Lead frame](../materials/lead_frame.md), [Component leads](../materials/component_lead.md), [Tin foil](../materials/tin_foil.md), [Solder wire](../materials/solder_wire.md), [Solder paste](../materials/solder_paste.md) and 1 more
 
 [All materials and parts](README.md)

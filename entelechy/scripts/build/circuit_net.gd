@@ -8,10 +8,10 @@ const VOLTMETER_OHM: float = 1.0e5
 const ROLLING: int = 1000 # index of what moves on rails
 const SYNC_HZ: float = 2.2 # how close a second alternator has to be to join: as far as a governor lets it wander
 
-enum {JOINT, LOAD, COIL, CAPACITOR, DC_MOTOR, MOTOR, MOTOR3, DYNAMO, ALTERNATOR, ALTERNATOR3, STEAM, BATTERY, CONTACT, TRAFO, TRAFO3, METER, CHARGER, DRAW, SENSOR, HOUSING, DRIVE}
+enum {JOINT, LOAD, COIL, CAPACITOR, DC_MOTOR, MOTOR, MOTOR3, DYNAMO, ALTERNATOR, ALTERNATOR3, STEAM, BATTERY, CONTACT, TRAFO, TRAFO3, METER, CHARGER, DRAW, SENSOR, HOUSING, DRIVE, GADGET}
 const TYPES: Dictionary = {"joint": JOINT, "load": LOAD, "coil": COIL, "capacitor": CAPACITOR, "dc_motor": DC_MOTOR, "motor": MOTOR, "motor3": MOTOR3, "dynamo": DYNAMO,
 	"alternator": ALTERNATOR, "alternator3": ALTERNATOR3, "steam": STEAM, "battery": BATTERY, "contact": CONTACT, "trafo": TRAFO, "trafo3": TRAFO3, "meter": METER, "charger": CHARGER, "draw": DRAW,
-	"sensor": SENSOR, "housing": HOUSING, "drive": DRIVE} # the last three: see ElPorts
+	"sensor": SENSOR, "housing": HOUSING, "drive": DRIVE, "gadget": GADGET} # the last four: see ElPorts
 const SOURCES: Array = [DYNAMO, ALTERNATOR, ALTERNATOR3, STEAM, BATTERY, CHARGER, HOUSING, DRIVE]
 const TWO_SIDED: Array = [CHARGER, HOUSING, DRIVE] # they take from one line and give to another
 const NEEDS_AC: Array = [MOTOR, MOTOR3, TRAFO, TRAFO3, CHARGER]
@@ -46,6 +46,8 @@ class Part extends RefCounted:
 	var debt: float = 0.0 # joules a motor's shaft took before the wire gave them
 	var line: Vector2 = Vector2.ZERO # torque at rest and its fall per rad/s, for the shaft
 	var posts: Array[ElPost] = [] # signal posts of a housing
+	var told: PackedFloat64Array = [] # volts at the posts of a gadget, against minus
+	var gives: PackedFloat64Array = [] # volts it sets at those it drives
 	var ask: float = 0.0 # share of full a motor drive is told to give, below 0 backwards
 
 
@@ -197,7 +199,7 @@ func _add(c: Vector2i, index: int, kind: String, b: Dictionary) -> Part:
 				_branch(p.node + int(p.el["across"][0]), p.node + int(p.el["across"][1]), VOLTMETER_OHM)
 			for x: Array in p.el.get("series", []):
 				_branch(p.node + int(x[0]), p.node + int(x[1]), CONTACT_OHM)
-		SENSOR, HOUSING, DRIVE:
+		SENSOR, HOUSING, DRIVE, GADGET:
 			ElPorts.lay(self, p)
 	_alternators += int(p.type in [ALTERNATOR, ALTERNATOR3])
 	parts.append(p)
@@ -428,7 +430,9 @@ func line_of(c: Vector2i) -> Vector2:
 	return p.line if p != null else Vector2.ZERO
 
 
-## {cap, wanted, given, used, volts, hz, ac, fault, source} of everything joined to this machine.
+## {cap, wanted, given, used, volts, hz, ac, fault, source, over} of everything joined to this machine.
+## over: more is asked for than there is, and it shows. A motor asks for what stands on its plate also while it turns
+## freely, so the sum alone says nothing.
 func island(cell: Vector2i) -> Dictionary:
 	var out: Dictionary = {"cap": 0.0, "wanted": 0.0, "given": 0.0, "used": 0.0, "fault": "", "source": "", "hz": 0.0, "ac": false, "sources": 0, "loads": 0}
 	var own: Part = by_cell.get(cell)
@@ -449,8 +453,9 @@ func island(cell: Vector2i) -> Dictionary:
 			out["given"] += maxf(-p.watts, 0.0) if p.type == BATTERY else p.va if TWO_SIDED.has(p.type) else p.watts
 			out["source"] = p.kind if out["source"] == "" or p.type != BATTERY else out["source"]
 			out["sources"] += 1
-		elif p.type in [LOAD, DRAW, DC_MOTOR, MOTOR, MOTOR3, SENSOR]:
+		elif p.type in [LOAD, DRAW, DC_MOTOR, MOTOR, MOTOR3, SENSOR, GADGET]:
 			out["wanted"] += p.want
 			out["used"] += p.watts
 			out["loads"] += 1
+	out["over"] = float(out["wanted"]) > float(out["cap"]) + 1.0 and (float(out["given"]) > 0.9 * float(out["cap"]) or absf(own.volts) < 0.6 * float(own.el.get("v", 0.0)))
 	return out

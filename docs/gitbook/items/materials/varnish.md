@@ -18,10 +18,10 @@ Coal tar and latex. A thin skin of it keeps wire from wire.
 
 ## Main uses
 
-- Goes into: [Magnet wire](../materials/magnet_wire.md), [Electrical sheet](../materials/electrical_sheet.md), [Insulating paper](../materials/insulating_paper.md), [Moulding resin](../materials/moulding_resin.md), [Photo lacquer](../materials/photo_lacquer.md), [Resistor paste](../materials/resistor_paste.md), [Track ink](../materials/etch_resist.md), [Green coat](../materials/solder_mask.md)
+- Goes into: [Magnet wire](../materials/magnet_wire.md), [Electrical sheet](../materials/electrical_sheet.md), [Insulating paper](../materials/insulating_paper.md), [Moulding resin](../materials/moulding_resin.md), [Photo lacquer](../materials/photo_lacquer.md), [Resistor paste](../materials/resistor_paste.md), [Track ink](../materials/etch_resist.md), [Green coat](../materials/solder_mask.md), [Resin feedstock](../materials/resin_precursor.md)
 
 ## Related
 
-[Coal tar](../materials/coal_tar.md), [Raw latex](../resources/latex.md), [Magnet wire](../materials/magnet_wire.md), [Electrical sheet](../materials/electrical_sheet.md), [Insulating paper](../materials/insulating_paper.md), [Moulding resin](../materials/moulding_resin.md), [Photo lacquer](../materials/photo_lacquer.md), [Resistor paste](../materials/resistor_paste.md), [Track ink](../materials/etch_resist.md), [Green coat](../materials/solder_mask.md)
+[Coal tar](../materials/coal_tar.md), [Raw latex](../resources/latex.md), [Magnet wire](../materials/magnet_wire.md), [Electrical sheet](../materials/electrical_sheet.md), [Insulating paper](../materials/insulating_paper.md), [Moulding resin](../materials/moulding_resin.md), [Photo lacquer](../materials/photo_lacquer.md), [Resistor paste](../materials/resistor_paste.md), [Track ink](../materials/etch_resist.md), [Green coat](../materials/solder_mask.md) and 1 more
 
 [All materials and parts](README.md)

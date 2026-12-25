@@ -6,6 +6,8 @@ extends Control
 signal toggled(open: bool)
 signal worked(sound: String)
 
+const DESK: Array = ["Blueprints", "Drawing", "Tests", "Logic"] # what a drawing goes through before it is a board
+
 var world: WorldView = null
 var session: GameSession = null
 var cell: Vector2i = Vector2i.ZERO
@@ -15,6 +17,11 @@ var boards: PcbPage = null
 var library: LibraryPage = null
 var program: ProgramPage = null
 var station: StationPage = null
+var designs: DesignsPage = null
+var sheet: SheetPage = null
+var tests: TestPage = null
+var logic: LogicPage = null
+var device: DevicePage = null
 
 var _tabs: HBoxContainer = HBoxContainer.new()
 var _title: Label = UiKit.label("", 17, UiKit.ACCENT)
@@ -72,7 +79,13 @@ func _init(w: WorldView, s: GameSession) -> void:
 	library = LibraryPage.new(session, bench)
 	program = ProgramPage.new(world.sim.plant, session)
 	station = StationPage.new(world.sim.plant, session)
-	_pages = {"Circuit": bench, "Circuit boards": boards, "Library": library, "Program": program, "Measurements": station}
+	designs = DesignsPage.new(session)
+	designs.boards_back.connect(world.sim.mark_dirty)
+	sheet = SheetPage.new(session)
+	tests = TestPage.new(session)
+	logic = LogicPage.new(session)
+	device = DevicePage.new(world, session)
+	_pages = {"Circuit": bench, "Blueprints": designs, "Drawing": sheet, "Tests": tests, "Logic": logic, "Circuit boards": boards, "Library": library, "Program": program, "Measurements": station, "Settings": device}
 	for name: String in _pages:
 		_pages[name].worked.connect(func(sound: String) -> void: worked.emit(sound))
 		_pages[name].visible = false
@@ -82,6 +95,14 @@ func _init(w: WorldView, s: GameSession) -> void:
 		show_page("Program"))
 	bench.board_asked.connect(make_board)
 	library.board_asked.connect(make_board)
+	designs.chosen_design.connect(draw_design)
+	logic.drawn.connect(draw_design)
+	sheet.opened.connect(func(kind: String) -> void:
+		show_page("Blueprints")
+		designs.open(kind))
+	designs.board_made.connect(func(id: String) -> void:
+		boards.id = id
+		show_page("Circuit boards"))
 
 
 func _b() -> Dictionary:
@@ -92,11 +113,15 @@ func _b() -> Dictionary:
 func pages_of(kind: String) -> Array:
 	if kind == "monitoring_station":
 		return ["Measurements"]
+	if BuildingDB.INFO[kind].has("gadget") or BuildingDB.INFO[kind].has("rack"):
+		return ["Settings"]
+	if kind == "design_desk":
+		return DESK + ["Circuit boards"]
 	if kind == "computer" or BuildingDB.INFO[kind].has("own"):
 		return ["Program"]
 	var out: Array = ["Circuit"]
 	if kind == "electronics_workbench":
-		out.append_array(["Circuit boards", "Library"])
+		out.append_array((DESK if session.is_creative() or Quests.tier(session) > Quests.ERA_FOUR else []) + ["Circuit boards", "Library"])
 	else:
 		out.append("Library")
 	if _controller() >= 0:
@@ -154,6 +179,17 @@ func show_page(name: String) -> void:
 			boards.show_page()
 		"Library":
 			library.refresh()
+		"Blueprints":
+			designs.open(designs.chosen if designs.chosen != "" else sheet.id)
+		"Drawing":
+			sheet.open(sheet.id)
+		"Tests":
+			tests.open(sheet.id)
+		"Logic":
+			logic.id = sheet.id
+			logic.refresh()
+		"Settings":
+			device.open(cell)
 		"Program":
 			program.open(cell, _controller() if BuildingDB.INFO[_b()["kind"]].has("bench") else -1)
 		"Measurements":
@@ -175,6 +211,12 @@ func _bar() -> void:
 	_address.visible = _tag.visible
 	_address.text = "Address %d%s" % [int(_b().get("node", 0)), ", taken twice!" if world.sim.plant.boards.data.same_address(cell) else ""]
 	_tag.text = _b().get("tag", "")
+
+
+## Opens a drawing for work.
+func draw_design(id: String) -> void:
+	sheet.id = id
+	show_page("Drawing")
 
 
 func make_board() -> void:
@@ -200,7 +242,7 @@ func _input(event: InputEvent) -> void:
 			get_viewport().gui_release_focus()
 			get_viewport().set_input_as_handled()
 		return
-	var done: bool = page == "Circuit" and bench.key(event) or page == "Circuit boards" and boards.key(event)
+	var done: bool = page == "Circuit" and bench.key(event) or page == "Circuit boards" and boards.key(event) or page == "Drawing" and sheet.key(event)
 	if not done and event.pressed and not event.echo and event.physical_keycode in [KEY_ESCAPE, KEY_E, KEY_TAB]:
 		close()
 		done = true
@@ -222,5 +264,7 @@ func _process(delta: float) -> void:
 		program.show_now()
 	elif page == "Measurements":
 		station.show_now()
+	elif page == "Settings":
+		device.show_now()
 	elif page == "Circuit" and _tabs.get_child_count() != pages_of(_b()["kind"]).size():
 		_bar()

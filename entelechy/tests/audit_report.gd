@@ -20,6 +20,7 @@ func _initialize() -> void:
 	_read_runs(args[0])
 	var played: Dictionary = SaveManager.load_game(args[1])
 	stats = played["session"].stats if played.get("ok", played.has("session")) else {}
+	Designs.open(GameSession.new()) # boards and chips the player drew there are not items of the game
 	DirAccess.make_dir_recursive_absolute(_path(OUT))
 	for id: String in ItemDB.ids():
 		rows[id] = _row(id)

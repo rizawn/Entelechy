@@ -1,13 +1,14 @@
 extends "res://tests/bench.gd"
 ## Measures electronics. Asserts nothing.
 ##   godot --headless --path <game> -s res://tests/bench_electronics.gd -- solver        circuits, chips and programs by themselves
+##   godot --headless --path <game> -s res://tests/bench_electronics.gd -- control       drawings, modules and industrial controllers
 ##   godot --path <game> --resolution 1920x1080 -s res://tests/bench_electronics.gd -- era4 [preset] [soak seconds]
 ## A step of the game is a tenth of a second long. "load" is the time a circuit takes of the time it lives through.
 
 
 func _run():
-	if OS.get_cmdline_user_args()[0] == "solver":
-		_solver()
+	if OS.get_cmdline_user_args()[0] in ["solver", "control"]:
+		call("_" + OS.get_cmdline_user_args()[0])
 		quit()
 		return
 	await super()
@@ -94,6 +95,53 @@ func _solver() -> void:
 	_programs()
 
 
+## Era V: how long a drawing takes to be opened, checked and laid out, and what controllers cost while they work.
+func _control() -> void:
+	print("BENCH %s, headless" % OS.get_processor_name())
+	Designs.open(GameSession.create_new(1, "creative"))
+	for n: int in [10, 50, 100]: # single components: ten in each
+		_circuit("single components, %d" % (n * 10), ElExamples.lay("blinker"), n)
+	for id: String in ["BP-009", "BP-015", "BP-024", "BP-030"]:
+		var t0: int = Time.get_ticks_usec()
+		var sheet: Dictionary = Modules.sheet_of(id, 0, BlueprintBook.values(id, {}))
+		var t1: int = Time.get_ticks_usec()
+		var flat: Dictionary = SheetFlat.of(sheet)
+		var t2: int = Time.get_ticks_usec()
+		SheetRules.of(sheet, id)
+		var t3: int = Time.get_ticks_usec()
+		var pcb: Dictionary = SheetFlat.to_pcb(flat)
+		var fits: bool = Pcb.make_all(pcb)
+		print("BENCH %s %-22s %3d parts drawn, %3d after opening: read %.1f ms, opened %.1f ms, checked %.1f ms, laid out as a board %.0f ms%s" % [id, BlueprintBook.of(id)["name"], (sheet["parts"] as Array).size(), (flat["parts"] as Array).size(),
+			(t1 - t0) / 1000.0, (t2 - t1) / 1000.0, (t3 - t2) / 1000.0, (Time.get_ticks_usec() - t3) / 1000.0, "" if fits else ", no room on the largest board"])
+	var kinds: PackedStringArray = ["BP-021", "BP-022", "BP-023", "BP-024", "BP-025", "BP-026", "BP-027", "BP-028", "BP-029", "BP-030"]
+	for id: String in kinds:
+		_controllers("%s %s" % [id, BlueprintBook.of(id)["name"]], [id], 10)
+	for n: int in [10, 50, 100]:
+		_controllers("one of each kind in turn", kinds, n)
+
+
+func _controllers(name_: String, ids: PackedStringArray, many: int) -> void:
+	var all: Array = []
+	var parts: int = 0
+	for i in many:
+		var b: SheetBench = SheetBench.new(Modules.sheet_of(ids[i % ids.size()], 0, BlueprintBook.values(ids[i % ids.size()], {})))
+		for q: Dictionary in b.flat["ports"]:
+			if q["d"] == "in":
+				b.put(q["n"], 10.0 if q["n"] in ["ENABLE", "AUTO", "RUN", "SOURCE_OK", "READY"] else 6.0 if String(q["n"]).contains("LEVEL") or q["n"] in ["TEMPERATURE", "PRESSURE", "SPEED", "MEASUREMENT"] else 0.0)
+		b.run(1.0)
+		parts += (b.flat["parts"] as Array).size()
+		all.append(b)
+	var worst: float = 0.0
+	var t0: int = Time.get_ticks_usec()
+	for _i in 30:
+		var t1: int = Time.get_ticks_usec()
+		for b: SheetBench in all:
+			b.c.run(0.1)
+		worst = maxf(worst, (Time.get_ticks_usec() - t1) / 1000.0)
+	var ms: float = (Time.get_ticks_usec() - t0) / 30000.0
+	print("BENCH %3d controllers, %-34s %5d components: a step of all %.2f ms, at most %.2f ms, load %.1f %%" % [many, name_, parts, ms, worst, ms])
+
+
 func _programs() -> void:
 	var busy: String = "loop: INC\n STA 0x800\n LDX 0x800\n DEX\n JMP loop\n" # never waits: the worst a program can do
 	for n: int in [1, 8, 32, 100]:
@@ -175,6 +223,15 @@ func _industry():
 			w.sim.plant.boards.begin()
 			w.sim.plant.boards.step()
 		var boards = (Time.get_ticks_usec() - t) / 60000.0
+		for i in 1200: # those steps had no power network beside them and drank the stores empty
+			if i % 60 == 0:
+				_steam_for(works)
+			w.sim.advance(1.0 / 60.0)
+			if i == 600:
+				for n in works:
+					var pc = w.sim.plant.boards.runs[Vector2i((n % 5) * 13 - 25, (n / 5) * 5 - 15) + Vector2i(5, 2)]
+					if pc.on:
+						pc.load_text(ProgramBook.ALL["count"]["text"])
 		var pc0 = w.sim.plant.boards.runs[o0 + Vector2i(5, 2)]
 		var station = w.sim.plant.boards.runs[o0 + Vector2i(7, 2)]
 		var live = "computer %s \"%s\", station has %d lines, housing takes %.2f W" % ["on" if pc0.on else "off", pc0.screen.right(3), station.now.size(), float(s.buildings[o0 + Vector2i(8, 0)].get("took", 0.0))]

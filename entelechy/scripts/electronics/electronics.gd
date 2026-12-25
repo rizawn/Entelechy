@@ -4,8 +4,12 @@ extends RefCounted
 ## monitoring stations. Each lives in steps of a tenth of a second. They take turns in the ticks between two steps of
 ## the power network, so that a hall full of boards does not hold up a single picture.
 
+const ALL_SOLVES: int = 4000 # solutions of all boards together in a tenth of a second
+const LEAST_SOLVES: int = 40
+
 var plant: PlantSim = null
 var data: DataNet = null
+var gadgets: ElGadgets = null
 var runs: Dictionary = {} # cell -> ElHouse, ElBrain, ElComputer or ElStation
 
 var _due: Array = [] # cells whose board has not lived through this step yet
@@ -18,6 +22,7 @@ var _fires: Array[Vector2i] = []
 func _init(p: PlantSim) -> void:
 	plant = p
 	data = DataNet.new(self)
+	gadgets = ElGadgets.new(p)
 	p.session.keeper = keep
 
 
@@ -38,7 +43,7 @@ func refresh(cells: Array) -> void:
 		var is_new: bool = not old.has(c) or not is_same(old[c].b, b)
 		var info: Dictionary = BuildingDB.INFO[kind]
 		if info.has("bench"):
-			if b.has("bread") or b.has("made"):
+			if b.has("bread") or b.has("made") or b.has("rack"):
 				runs[c] = ElHouse.new(plant, c) if is_new or not old[c] is ElHouse else old[c]
 		elif info.has("own"):
 			runs[c] = ElBrain.new(plant, c) if is_new else old[c]
@@ -53,11 +58,18 @@ func refresh(cells: Array) -> void:
 		if k.z % BuildParts.SLOT_COUNT == BuildParts.SLOTS["roof"] and s.structures[k]["kind"] != "glass_roof":
 			_roofs[Vector2i(k.x, k.y)] = maxi(int(_roofs.get(Vector2i(k.x, k.y), -1)), k.z / BuildParts.SLOT_COUNT)
 	data.refresh(cells)
+	gadgets.refresh(cells)
 
 
 ## After the power network was worked out: every board has a step to live through again.
 func begin() -> void:
 	_due = runs.keys()
+	var busy: int = 0
+	for r: Object in runs.values():
+		busy += int(r is ElHouse and (r as ElHouse)._still < 5)
+	for r: Object in runs.values():
+		if r is ElHouse: # many boards that never rest share what one tick can bear: they run behind, and say so
+			(r as ElHouse).budget = clampi(ALL_SOLVES / maxi(busy, 1), LEAST_SOLVES, 3000)
 	_share = ceili(_due.size() / float(PlantSim.TICKS - 1))
 
 
@@ -72,6 +84,7 @@ func tick(most: int = _share) -> void:
 func step() -> void:
 	tick(_due.size())
 	data.step()
+	gadgets.step()
 
 
 ## Writes what is on its way into the buildings, before a save.
@@ -93,15 +106,14 @@ func contacts(cell: Vector2i, b: Dictionary, now: int, thinks: bool) -> void:
 	s.dirty = true
 	s.count_stat("relay_switched", 1)
 	plant.sim.switched.emit(cell)
-	if not thinks:
-		return
-	s.count_stat("controller_switched", 1)
+	if thinks:
+		s.count_stat("controller_switched", 1)
 	var own: CircuitNet.Part = plant.current.by_cell.get(cell)
 	if own == null:
 		return
 	var feels: bool = plant.current.parts.any(func(p: CircuitNet.Part) -> bool: return p.type == CircuitNet.SENSOR and p.zone == own.zone and BuildingDB.INFO[p.kind]["reads"] == "level")
 	if feels and plant.current.parts.any(func(p: CircuitNet.Part) -> bool: return p.index < 0 and (BuildingDB.like(p.kind) == "beam_water_pump" or BuildingDB.INFO[p.kind].has("lift"))):
-		s.count_stat("smart_water", 1)
+		s.count_stat("smart_water" if thinks else "board_water", 1)
 
 
 ## Whether a sensor that feels something hangs on the same wires.

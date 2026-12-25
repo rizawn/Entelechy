@@ -52,10 +52,10 @@
 
 ## Main uses
 
-- Goes into: [Motor kit, 230 V](../materials/motor_kit.md), [Battery charger](../electrical/battery_charger.md), [Rotary converter](../electrical/rotary_converter.md), [Electric inserter](../electrical/electric_inserter.md), [Electric pump](../electrical/electric_pump.md), [Crystal grower](../thermal/crystal_grower.md), [Wafer saw](../manufacturing/wafer_saw.md), [Wafer polisher](../manufacturing/wafer_polisher.md), [Die saw](../manufacturing/die_saw.md), [Packaging press](../manufacturing/packaging_press.md), [Laminator](../manufacturing/laminator.md), [Board printer](../manufacturing/pcb_printer.md), [Board drill](../manufacturing/pcb_drill.md), [Component placer](../manufacturing/component_placer.md) and 4 more
+- Goes into: [Motor kit, 230 V](../materials/motor_kit.md), [Battery charger](../electrical/battery_charger.md), [Rotary converter](../electrical/rotary_converter.md), [Electric inserter](../electrical/electric_inserter.md), [Electric pump](../electrical/electric_pump.md), [Crystal grower](../thermal/crystal_grower.md), [Wafer saw](../manufacturing/wafer_saw.md), [Wafer polisher](../manufacturing/wafer_polisher.md), [Die saw](../manufacturing/die_saw.md), [Packaging press](../manufacturing/packaging_press.md), [Laminator](../manufacturing/laminator.md), [Board printer](../manufacturing/pcb_printer.md), [Board drill](../manufacturing/pcb_drill.md), [Component placer](../manufacturing/component_placer.md) and 7 more
 
 ## Related
 
-[Cage rotor](../materials/cage_rotor.md), [Wound stator](../materials/wound_stator.md), [Housing casting](../materials/housing_casting.md), [Terminal block](../materials/terminal_block.md), [Motor kit, 230 V](../materials/motor_kit.md), [Battery charger](../electrical/battery_charger.md), [Rotary converter](../electrical/rotary_converter.md), [Electric inserter](../electrical/electric_inserter.md), [Electric pump](../electrical/electric_pump.md), [Crystal grower](../thermal/crystal_grower.md) and 12 more
+[Cage rotor](../materials/cage_rotor.md), [Wound stator](../materials/wound_stator.md), [Housing casting](../materials/housing_casting.md), [Terminal block](../materials/terminal_block.md), [Motor kit, 230 V](../materials/motor_kit.md), [Battery charger](../electrical/battery_charger.md), [Rotary converter](../electrical/rotary_converter.md), [Electric inserter](../electrical/electric_inserter.md), [Electric pump](../electrical/electric_pump.md), [Crystal grower](../thermal/crystal_grower.md) and 15 more
 
 [All electrical](README.md)

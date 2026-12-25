@@ -40,10 +40,10 @@ Backwards it lets through as much current as light falls on it, 1 milliampere in
 
 ## Main uses
 
-- Goes into: [Flow sensor](../electronics/flow_sensor.md)
+- Goes into: [Flow sensor](../electronics/flow_sensor.md), [Machine interface](../electronics/machine_interface.md), [Item reader](../electronics/item_reader.md), [Route gate](../logistics/route_gate.md)
 
 ## Related
 
-[Junction die](../materials/junction_die.md), [Clear glass](../materials/electronic_glass.md), [Lead frame](../materials/lead_frame.md), [Flow sensor](../electronics/flow_sensor.md)
+[Junction die](../materials/junction_die.md), [Clear glass](../materials/electronic_glass.md), [Lead frame](../materials/lead_frame.md), [Flow sensor](../electronics/flow_sensor.md), [Machine interface](../electronics/machine_interface.md), [Item reader](../electronics/item_reader.md), [Route gate](../logistics/route_gate.md)
 
 [All electronic components](README.md)

@@ -48,10 +48,10 @@ g0=AND(e3,e2,e1,A0,n0)  g=OR(g3,g2,g1,g0)  GT=AND(g,E)  l=NOR(g,EQ)  LT=AND(l,E)
 
 ## Main uses
 
-- Goes into: [Board tester](../manufacturing/board_tester.md), [Wafer tester](../manufacturing/chip_tester.md)
+- Goes into: [Board tester](../manufacturing/board_tester.md), [Wafer tester](../manufacturing/chip_tester.md), [Item reader](../electronics/item_reader.md)
 
 ## Related
 
-[NPN transistor](../components/npn_transistor.md), [Carbon resistor](../components/carbon_resistor.md), [Ceramic plate](../materials/ceramic_substrate.md), [Lead frame](../materials/lead_frame.md), [Mounted logic die](../materials/mounted_logic_die.md), [Chip package](../materials/ic_package.md), [Board tester](../manufacturing/board_tester.md), [Wafer tester](../manufacturing/chip_tester.md)
+[NPN transistor](../components/npn_transistor.md), [Carbon resistor](../components/carbon_resistor.md), [Ceramic plate](../materials/ceramic_substrate.md), [Lead frame](../materials/lead_frame.md), [Mounted logic die](../materials/mounted_logic_die.md), [Chip package](../materials/ic_package.md), [Board tester](../manufacturing/board_tester.md), [Wafer tester](../manufacturing/chip_tester.md), [Item reader](../electronics/item_reader.md)
 
 [All integrated circuits](README.md)

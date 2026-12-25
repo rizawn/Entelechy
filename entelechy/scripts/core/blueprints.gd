@@ -3,14 +3,15 @@ extends RefCounted
 ## Plans of factories: what stands where and how it is set, never what it holds.
 ## A plan: {name, w, d, pieces: [{kind, x, z, level, rot, ...settings}]}, x and z from its corner.
 ## Settings of a piece: the plain ones in KEEP, recipe, and belt / links as indices of other pieces. "holds" names the
-## design of a finished circuit board; it is put in when the world has such a design and the bag has a board of it.
+## design of a finished circuit board, "rack" those in a rack with the lines they are led to; they are put in when the
+## world has such a design and the bag has a board of it.
 
 const FILE: String = "user://blueprints.json"
 const SIDE_MAX: int = 24
 const PIECES_MAX: int = 200
 const PLANS_MAX: int = 60
 const FILE_MAX: int = 4_000_000
-const KEEP: PackedStringArray = ["on", "gear", "limit", "turn", "filter", "drop", "reach", "gears", "set", "board", "bread", "text", "tag", "watch"]
+const KEEP: PackedStringArray = ["on", "gear", "limit", "turn", "filter", "drop", "reach", "gears", "set", "board", "bread", "text", "tag", "watch", "mode", "picks", "springs"]
 
 
 ## The plan of everything that stands completely between two corners, or {why}.
@@ -38,6 +39,8 @@ static func capture(s: GameSession, a: Vector2i, b: Vector2i, name_: String) -> 
 				p[prop] = Board.copy(m[prop], true) if prop == "board" else ElWork.plan(m[prop]) if prop == "bread" else m[prop].duplicate(true) if m[prop] is Array or m[prop] is Dictionary else m[prop]
 		if m.has("made"):
 			p["holds"] = Designs.title(m["made"])
+		if m.has("rack"):
+			p["rack"] = (m["rack"] as Array).map(func(x: Variant) -> Array: return [] if x == null else [Designs.title(x["made"]), x["to"].duplicate()])
 		if s.crushers.has(cell) and not BuildingDB.digs(m["kind"]):
 			p["recipe"] = s.crushers[cell]["recipe"]
 		at[cell] = pieces.size()
@@ -205,10 +208,13 @@ static func _set_up(build: BuildManager, pieces: Array, p: Dictionary, at: Vecto
 	for id: String in board:
 		_pay(s, id, board[id])
 	if p.has("holds"):
-		for id: String in s.designs:
-			if s.designs[id]["name"] == p["holds"] and s.designs[id].get("ok", false) and (s.is_creative() or s.inventory.count("board_" + id) > 0) and ElWork.lay_board(s, s.buildings[cell], "board_" + id) == "":
-				build.configure(cell, "lab", null)
-				break
+		if _named(s, p["holds"], func(item: String) -> String: return ElWork.lay_board(s, s.buildings[cell], item)):
+			build.configure(cell, "lab", null)
+	var rack: Array = p.get("rack", [])
+	for i in rack.size():
+		if not (rack[i] as Array).is_empty() and _named(s, rack[i][0], func(item: String) -> String: return ElRack.put(s, s.buildings[cell], i, item)):
+			s.buildings[cell]["rack"][i]["to"] = (rack[i][1] as Array).duplicate()
+			build.configure(cell, "lab", null)
 	if p.has("belt"):
 		build.configure(cell, "link", cell_of(pieces[p["belt"]], at))
 	if p.has("links"):
@@ -218,6 +224,14 @@ static func _set_up(build: BuildManager, pieces: Array, p: Dictionary, at: Vecto
 			return PlantUse._new_link(to, l[1], Ports.link_length(cell, to), l[2], l[3])))
 	if p.has("recipe") and Quests.unlocked_recipe(s, p["recipe"]):
 		Processing.set_recipe(s, cell, p["recipe"])
+
+
+## Lays a finished board of this name with `lay` (item -> "" or why not). Two designs may have one name.
+static func _named(s: GameSession, name_: String, lay: Callable) -> bool:
+	for id: String in s.designs:
+		if s.designs[id]["name"] == name_ and s.designs[id].get("ok", false) and (s.is_creative() or s.inventory.count("board_" + id) > 0) and lay.call("board_" + id) == "":
+			return true
+	return false
 
 
 static func _pay(s: GameSession, item: String, n: int) -> void:
@@ -291,6 +305,17 @@ static func _read_settings(e: Dictionary, p: Dictionary, count: int) -> bool:
 	p.merge(probe)
 	if e.get("holds") is String and p["kind"] == "electronics_housing":
 		p["holds"] = Designs.clean(e["holds"])
+	if e.has("rack"):
+		if not BuildingDB.INFO[p["kind"]].has("rack") or not e["rack"] is Array or (e["rack"] as Array).size() != EraFive.RACK:
+			return false
+		p["rack"] = []
+		for x: Variant in e["rack"]:
+			if not x is Array or not (x as Array).is_empty() and ((x as Array).size() != 2 or not x[0] is String or not x[1] is Array or (x[1] as Array).size() != ElRack.LINES):
+				return false
+			var to: Array = [] if (x as Array).is_empty() else (x[1] as Array).map(func(l: Variant) -> Variant: return GameSession._int_in(l, 0, ElRack.LINES))
+			if to.has(null):
+				return false
+			(p["rack"] as Array).append([] if to.is_empty() else [Designs.clean(x[0]), to])
 	if e.has("recipe"):
 		if typeof(e["recipe"]) != TYPE_STRING or not BuildingDB.is_station(p["kind"]) or not RecipeDB.at(p["kind"]).has(e["recipe"]):
 			return false

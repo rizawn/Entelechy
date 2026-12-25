@@ -51,7 +51,8 @@ static var VENTS: Dictionary = BuildingDB.shared({"steam_crank": Vector3(-0.22, 
 	"steam_assembler": Vector3(-0.5, 2.05, 0.5), "steam_exhaust": Vector3(0.0, 1.4, 0.0), "steam_relief": Vector3(0.0, 0.75, 0.18),
 	"boiler": Vector3(-0.16, 2.2, 0.0), "stone_furnace": Vector3(0.0, 1.65, 0.0), "brick_kiln": Vector3(0.0, 1.45, 0.0), "charcoal_kiln": Vector3(0.0, 1.0, 0.0),
 	"industrial_boiler": Vector3(-1.16, 2.9, 0.5), "industrial_engine": Vector3(-1.24, 1.85, 0.0), "steam_turbine": Vector3(-0.80, 1.35, 0.0), "industrial_kiln": Vector3(-1.15, 2.4, 0.0),
-	"industrial_furnace": Vector3(-0.5, 2.95, 0.5), "blast_furnace": Vector3(-0.5, 3.45, 0.5), "steel_furnace": Vector3(-0.2, 2.2, 0.5), "foundry": Vector3(-0.98, 2.6, 0.0), "steam_drill": Vector3(0.0, 1.65, 0.0)})
+	"industrial_furnace": Vector3(-0.5, 2.95, 0.5), "blast_furnace": Vector3(-0.5, 3.45, 0.5), "steel_furnace": Vector3(-0.2, 2.2, 0.5), "foundry": Vector3(-0.98, 2.6, 0.0), "steam_drill": Vector3(0.0, 1.65, 0.0),
+	"curing_chamber": Vector3(-0.20, 1.46, -0.20), "polymer_processor": Vector3(-1.02, 1.08, -0.14)})
 
 var world: WorldView = null
 var _things: Array[Node] = [] # hoses and fittings of the last refresh
@@ -340,6 +341,14 @@ func _show(c: Vector2i, b: Dictionary, node: Node3D, delta: float) -> void:
 			_turn(c, node, delta * 5.0 if world.sim.is_crank_driven(c) else 0.0)
 		"fuse_module":
 			BuildManager.models.configure(node, b)
+	if BuildingDB.INFO[b["kind"]].has("gadget"):
+		for i in 4:
+			if parts.has("Lamp%d" % i):
+				(parts["Lamp%d" % i] as Node3D).visible = int(b.get("lit", 0)) >> i & 1 == 1
+			if parts.has("Key%d" % i): # a pressed key goes in
+				(parts["Key%d" % i] as Node3D).position = Vector3(-0.012, -0.005, 0.0) * float(int(b.get("keys", 0)) >> i & 1)
+		if parts.has("Vane"): # shows where the next piece goes
+			(parts["Vane"] as Node3D).rotation.y = lerp_angle((parts["Vane"] as Node3D).rotation.y, [0.0, 1.1, 0.0, -1.1][int(b.get("route", 0))], minf(delta * 10.0, 1.0))
 	if parts.has("Glow"):
 		(parts["Glow"] as Node3D).visible = _lit(c, b)
 	if MachineMotion.LEVERS.has(b["kind"]) and EraThree.el_of(b["kind"]).get("type", "") == "contact":
@@ -403,7 +412,7 @@ func _works(c: Vector2i, b: Dictionary) -> bool:
 func busy() -> Array[Vector2i]:
 	return _live.filter(func(c: Vector2i) -> bool:
 		var b: Dictionary = world.session.buildings.get(c, {})
-		return b.has("kind") and (VENTS.has(b["kind"]) or Soundscape.LOOPS.get(b["kind"], "") in ["oven_loop", "fan_loop"]) and not BuildingDB.turns(b["kind"]) and _works(c, b))
+		return b.has("kind") and (VENTS.has(b["kind"]) or Soundscape.STILL.has(Soundscape.LOOPS.get(b["kind"], ""))) and not BuildingDB.turns(b["kind"]) and _works(c, b))
 
 
 ## Vapour or smoke for the machines close by that really let some out.

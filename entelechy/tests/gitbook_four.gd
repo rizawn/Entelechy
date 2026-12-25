@@ -209,11 +209,16 @@ static func instructions() -> PackedStringArray:
 
 
 static func catalogues(write: Callable, table: Callable, new: Array, ref: Callable, stage: Callable) -> void:
-	table.call("ERA_IV_COMPONENT_CATALOG.md", "Era IV: electronic components and chips", "| Name | Id | Stage | Pins | What for | Limits |", new.filter(func(id: String) -> bool: return ElParts.PARTS.has(id) or ElChips.INFO.has(id)), func(id: String) -> String:
+	var row: Callable = func(id: String) -> String:
 		var e: Dictionary = ElParts.of(id)
 		var ends: PackedStringArray = []
 		for k: String in ["w", "a", "v"]:
 			if e.has(k):
 				ends.append(_figure(float(e[k]), k.to_upper()))
-		return "| %s | %d | %s | %s | %s |" % [ref.call(id), stage.call(id), " ".join(e["pins"]), e["desc"], ", ".join(ends) if not ends.is_empty() else "-"])
+		return "| %s | %d | %s | %s | %s |" % [ref.call(id), stage.call(id), " ".join(e["pins"]), e["desc"], ", ".join(ends) if not ends.is_empty() else "-"]
+	for era: String in ["IV", "V"]:
+		table.call("ERA_%s_COMPONENT_CATALOG.md" % era, "Era %s: electronic components and chips" % era, "| Name | Id | Stage | Pins | What for | Limits |",
+			new.filter(func(id: String) -> bool: return (ElParts.PARTS.has(id) or ElChips.INFO.has(id) or EraFiveItems.PARTS.has(id)) and EraFive.owns(id) == (era == "V")), row)
+	table.call("ERA_IV_TOOL_CATALOG.md", "Era IV: tools and instruments", "| Name | Id | Stage | What for |", new.filter(func(id: String) -> bool: return EraFourItems.ITEMS.get(id, {}).get("group", "") == "tool"), func(id: String) -> String:
+		return "| %s | %d | %s |" % [ref.call(id), stage.call(id), EraFourItems.ITEMS[id]["desc"]])
 	write.call("INSTRUCTION_SET_REFERENCE.md", instructions())

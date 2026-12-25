@@ -16,6 +16,8 @@ Carries bytes between controllers, computers and stations. 24 m from one to the 
 
 - Electronics workbench: 2 [Copper wire](../materials/copper_wire.md), 1 [Rubber sheet](../materials/rubber_sheet.md), 1 [Tin foil](../materials/tin_foil.md) → 12 [Data cable](../electronics/data_cable.md) (needs a [Flush cutter](../tools/precision_cutter.md) in the bag)
 - Electronics assembler: 2 [Copper wire](../materials/copper_wire.md), 1 [Rubber sheet](../materials/rubber_sheet.md), 1 [Tin foil](../materials/tin_foil.md) → 18 [Data cable](../electronics/data_cable.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
+- Electronics workbench: 2 [Copper wire](../materials/copper_wire.md), 1 [Cable jacket](../materials/cable_jacket.md), 1 [Tin foil](../materials/tin_foil.md) → 18 [Data cable](../electronics/data_cable.md) (needs a [Flush cutter](../tools/precision_cutter.md) in the bag)
+- Electronics assembler: 2 [Copper wire](../materials/copper_wire.md), 1 [Cable jacket](../materials/cable_jacket.md), 1 [Tin foil](../materials/tin_foil.md) → 27 [Data cable](../electronics/data_cable.md) (24.0 N·m, 7.5 runs a minute at 60 rpm)
 
 ## Main uses
 
@@ -23,6 +25,6 @@ Carries bytes between controllers, computers and stations. 24 m from one to the 
 
 ## Related
 
-[Copper wire](../materials/copper_wire.md), [Rubber sheet](../materials/rubber_sheet.md), [Tin foil](../materials/tin_foil.md)
+[Copper wire](../materials/copper_wire.md), [Rubber sheet](../materials/rubber_sheet.md), [Tin foil](../materials/tin_foil.md), [Cable jacket](../materials/cable_jacket.md)
 
 [All electronics and computers](README.md)

@@ -41,10 +41,10 @@ NPN for 10 A and 40 W on its plate, but it wants a fiftieth of that at its base.
 
 ## Main uses
 
-- Goes into: [Laboratory supply](../electronics/lab_supply.md)
+- Goes into: [Laboratory supply](../electronics/lab_supply.md), [Cooled power transistor](../materials/cooled_transistor.md)
 
 ## Related
 
-[Transistor die](../materials/transistor_die.md), [Lead frame](../materials/lead_frame.md), [Bonding wire](../materials/bonding_wire.md), [Cooling plate](../materials/heat_plate.md), [Laboratory supply](../electronics/lab_supply.md)
+[Transistor die](../materials/transistor_die.md), [Lead frame](../materials/lead_frame.md), [Bonding wire](../materials/bonding_wire.md), [Cooling plate](../materials/heat_plate.md), [Laboratory supply](../electronics/lab_supply.md), [Cooled power transistor](../materials/cooled_transistor.md)
 
 [All electronic components](README.md)

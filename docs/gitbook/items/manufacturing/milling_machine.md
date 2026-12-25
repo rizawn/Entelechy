@@ -33,6 +33,7 @@ Cuts gears. Machined gears from castings, precision gears from solid steel.
 
 - 1 [Gear casting](../materials/gear_casting.md) → 1 [Machined gear](../materials/steel_gear.md), 1 [Steel scrap](../materials/steel_scrap.md) (32.0 N·m, 7.5 runs a minute at 60 rpm)
 - 1 [Steel ingot](../materials/steel_ingot.md) → 1 [Precision gear](../materials/precision_gear.md), 1 [Steel scrap](../materials/steel_scrap.md) (38.0 N·m, 3.8 runs a minute at 60 rpm)
+- 1 [Heat sink blank](../materials/heat_sink_blank.md) → 1 [Heat sink](../materials/heat_sink.md) (20.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 

@@ -32,6 +32,16 @@ func lab_site() -> Vector2i:
 	return _mark("Electronics works")
 
 
+## Whether a machine stands for good in a works of its own, and is fed by cable.
+func _settled(kind: String) -> bool:
+	return EraFour.owns(kind)
+
+
+## Its works and its place there. The next era has works of its own.
+func _home_of(kind: String) -> Array:
+	return [lab_site(), PLACES[kind]]
+
+
 ## A cell of the electronics works.
 func e4(p: Vector2i) -> Vector2i:
 	return lab_site() + p
@@ -40,7 +50,7 @@ func e4(p: Vector2i) -> Vector2i:
 func _find_own() -> void:
 	super()
 	for c: Vector2i in s.buildings:
-		if EraFour.owns(s.buildings[c]["kind"]) and BuildingDB.is_station(s.buildings[c]["kind"]):
+		if _settled(s.buildings[c]["kind"]) and BuildingDB.is_station(s.buildings[c]["kind"]):
 			yard[s.buildings[c]["kind"]] = c
 
 
@@ -53,12 +63,12 @@ func desk() -> Vector2i:
 
 ## A machine of this era is made, set on its place in the works and tied to its busbar.
 func own(kind: String) -> void:
-	if not EraFour.owns(kind):
+	if not _settled(kind):
 		site = _mark("Foundry works")
 		await super(kind)
 		return
-	site = lab_site()
-	var p: Vector2i = PLACES[kind]
+	site = _home_of(kind)[0]
+	var p: Vector2i = _home_of(kind)[1]
 	if s.buildings.has(at(p.x, p.y)): # a phase goes on where it was left
 		return
 	var info: Dictionary = BuildingDB.INFO[kind]
@@ -90,13 +100,13 @@ func own(kind: String) -> void:
 ## Loads a machine of the electronics works and lets it run on current until the work is done.
 func process(way: String, runs: int) -> void:
 	var r: Dictionary = RecipeDB.RECIPES[way]
-	if not EraFour.owns(r["at"]):
+	if not _settled(r["at"]):
 		var was: Vector2i = site
 		site = _mark("Foundry works")
 		await super(way, runs)
 		site = was
 		return
-	print("ERA4 . %s x%d at %d s" % [way, runs, int(machine_seconds)])
+	note(". %s x%d at %d s" % [way, runs, int(machine_seconds)])
 	var cell: Vector2i = yard[r["at"]]
 	var b: Dictionary = s.buildings[cell]
 	for part_: String in r["in"]:
@@ -265,7 +275,7 @@ func data_line(a: Vector2i, b: Vector2i) -> void:
 
 ## Buckets out of one tank into another.
 func bail(from: Vector2i, to: Vector2i, until_: float) -> void:
-	for _i in 12:
+	for _i in 24:
 		if float(s.buildings[from].get("water", 0.0)) <= until_:
 			return
 		await make("empty_bucket", 1)

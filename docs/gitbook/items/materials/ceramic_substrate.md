@@ -16,6 +16,7 @@ Thin white tiles that small circuits are built on.
 
 - Workbench: 1 [Porcelain insulator](../materials/porcelain.md) → 4 [Ceramic plate](../materials/ceramic_substrate.md) (needs a [Chisel](../tools/chisel.md) in the bag)
 - Industrial saw: 1 [Porcelain insulator](../materials/porcelain.md) → 6 [Ceramic plate](../materials/ceramic_substrate.md) (10.0 N·m, 15.0 runs a minute at 60 rpm)
+- Industrial saw: 1 [Dense ceramic](../materials/dense_ceramic.md) → 8 [Ceramic plate](../materials/ceramic_substrate.md) (12.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ## Main uses
 
@@ -23,6 +24,6 @@ Thin white tiles that small circuits are built on.
 
 ## Related
 
-[Porcelain insulator](../materials/porcelain.md), [Ceramic chip package](../materials/ceramic_package.md), [Carbon resistor](../components/carbon_resistor.md), [Precision resistor](../components/precision_resistor.md), [Variable resistor](../components/trimmer_resistor.md), [Potentiometer 10 kilohm](../components/potentiometer.md), [Ceramic capacitor](../components/ceramic_capacitor.md), [Voltage regulator](../components/voltage_regulator.md), [Operational amplifier](../components/operational_amplifier.md), [Inverter chip](../chips/ic_inverter.md) and 29 more
+[Porcelain insulator](../materials/porcelain.md), [Dense ceramic](../materials/dense_ceramic.md), [Ceramic chip package](../materials/ceramic_package.md), [Carbon resistor](../components/carbon_resistor.md), [Precision resistor](../components/precision_resistor.md), [Variable resistor](../components/trimmer_resistor.md), [Potentiometer 10 kilohm](../components/potentiometer.md), [Ceramic capacitor](../components/ceramic_capacitor.md), [Voltage regulator](../components/voltage_regulator.md), [Operational amplifier](../components/operational_amplifier.md) and 30 more
 
 [All materials and parts](README.md)

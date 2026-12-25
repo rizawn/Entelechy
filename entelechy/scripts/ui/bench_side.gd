@@ -88,6 +88,12 @@ func refresh() -> void:
 	if has:
 		_col.add_child(UiKit.label("What is wrong", 15, UiKit.ACCENT))
 		_col.add_child(_faults)
+		if b.has("made") and (b.get("live", []) as Array).any(func(p: Dictionary) -> bool: return p.get("burnt", false)):
+			_row([["Solder in new parts for the burnt ones", func() -> void:
+				var why: String = ElWork.mend(page.session, b["live"])
+				page.worked.emit("place" if why == "" else "operate")
+				page.say(why if why != "" else "It is whole again")
+				page.changed()]])
 		_row([["Take the board out", _out]] if b.has("made") or not ElWork.bench(b) else [["Clear the board", _clear], ["Take the breadboard", _out]])
 	else:
 		_col.add_child(BenchView._wrapped(UiKit.label("There is no board here. Click one in your bag: a breadboard%s." % ("" if ElWork.bench(b) else ", or a finished circuit board"), 14)))

@@ -135,7 +135,7 @@ func make(kind: String) -> Node3D:
 	var parts: Dictionary = {}
 	for g: String in MachineMotion.PARTS.get(k, {}):
 		parts[g] = _pivot_on(body, g, MachineMotion.PARTS[k][g])
-		(parts[g] as Node3D).visible = not g in ["Glow", "Fit"]
+		(parts[g] as Node3D).visible = not g in ["Glow", "Fit"] and not g.begins_with("Lamp")
 	root.set_meta("parts", parts)
 	var ports: Array = BuildingDB.INFO.get(k, {}).get("ports", [])
 	if ports.has(2) or k == "crank":

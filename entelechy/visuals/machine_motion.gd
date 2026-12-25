@@ -90,6 +90,8 @@ static var SPIN: Dictionary = BuildingDB.shared({
 	"pcb_drill": {"Spin_Rod": [6.0, Vector3(0.08, 0.0, 0.0), false, "y"]},
 	"pattern_projector": {"Spin_Rod": [0.25, Vector3(0.12, 0.0, 0.0), false, "y"]},
 	"die_bonder": {"Spin_Side": [0.25, Vector3(-0.10, 1.18, 0.0), false, "z"]},
+	"fibre_loom": {"Spin_Side": [0.1, Vector3(0.30, 0.60, 0.0), false, "z"]},
+	"foil_mill": {"Spin_Side": [1.0, Vector3(0.14, 0.785, 0.0), false, "z"]},
 })
 const PUMPS: PackedStringArray = ["electric_pump", "electric_industrial_pump", "high_capacity_pump"] # they have no beam
 ## Parts that the shaft shakes or lifts: kind -> [pivot, turn (rad) or move (m) at the top, times per
@@ -115,6 +117,8 @@ static var ROCKS: Dictionary = BuildingDB.shared({
 	"board_tester": [Vector3.ZERO, Vector3(0.0, -0.14, 0.0), 0.5, true],
 	"die_bonder": [Vector3.ZERO, Vector3(0.0, -0.06, 0.0), 2.0, true],
 	"chip_tester": [Vector3.ZERO, Vector3(0.0, 0.03, 0.0), 2.0, true],
+	"fibre_loom": [Vector3.ZERO, Vector3(0.0, 0.05, 0.0), 1.0, true],
+	"industrial_electronics_assembler": [Vector3.ZERO, Vector3(0.0, -0.16, 0.0), 1.0, true],
 }, PUMPS)
 const DIAL: Dictionary = {"Needle": Vector3(0.112, 1.0, 0.0)}
 ## Parts that show an amount or a state; PlantViews moves them. kind -> group -> pivot.
@@ -148,7 +152,7 @@ static var PARTS: Dictionary = BuildingDB.shared({
 	"voltmeter": DIAL, "ammeter": DIAL, "wattmeter": DIAL, "frequency_meter": DIAL, "power_factor_meter": DIAL,
 	"energy_meter": {"Needle": Vector3(0.04, 0.98, 0.0)},
 	"gable_wall": {"Slope": Vector3.ZERO, "Fill": Vector3.ZERO},
-}.merged(EraFour.MACHINES.keys().filter(func(k: String) -> bool: return BuildingDB.group(k) == "Electronics" or BuildingDB.INFO[k].has("fire")).reduce(func(all: Dictionary, k: String) -> Dictionary:
+}.merged(EraFive.LIGHTS).merged(EraFour.MACHINES.merged(EraFive.MACHINES).keys().filter(func(k: String) -> bool: return BuildingDB.group(k) == "Electronics" or BuildingDB.INFO[k].has("fire")).reduce(func(all: Dictionary, k: String) -> Dictionary:
 	return all.merged({k: {"Glow": Vector3.ZERO, "Needle": Vector3(0.282, 0.74, 0.0)} if k == "motor_drive" else {"Glow": Vector3.ZERO}}), {})))
 ## kind -> [lever pivot, axis, and for simple switches: property, its resting value, angle (or way it slides) otherwise]
 static var LEVERS: Dictionary = BuildingDB.shared({"gearbox": [Vector3(0.0, 0.66, 0.0), Vector3(0, 0, 1)],

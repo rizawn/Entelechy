@@ -27,10 +27,10 @@
 
 ## Main uses
 
-- Goes into: [Solenoid valve](../electrical/solenoid_valve.md), [Magnetic steam valve](../electrical/steam_solenoid_valve.md), [Rail signal](../railway/rail_signal.md), [Component placer](../manufacturing/component_placer.md), [Die bonder](../manufacturing/die_bonder.md)
+- Goes into: [Solenoid valve](../electrical/solenoid_valve.md), [Magnetic steam valve](../electrical/steam_solenoid_valve.md), [Rail signal](../railway/rail_signal.md), [Component placer](../manufacturing/component_placer.md), [Die bonder](../manufacturing/die_bonder.md), [Industrial electronics assembler](../manufacturing/industrial_electronics_assembler.md), [Component feeder](../logistics/component_feeder.md), [Route gate](../logistics/route_gate.md)
 
 ## Related
 
-[Electromagnet](../materials/electromagnet.md), [Steel rod](../materials/steel_rod.md), [Spring](../materials/steel_spring.md), [Solenoid valve](../electrical/solenoid_valve.md), [Magnetic steam valve](../electrical/steam_solenoid_valve.md), [Rail signal](../railway/rail_signal.md), [Component placer](../manufacturing/component_placer.md), [Die bonder](../manufacturing/die_bonder.md)
+[Electromagnet](../materials/electromagnet.md), [Steel rod](../materials/steel_rod.md), [Spring](../materials/steel_spring.md), [Solenoid valve](../electrical/solenoid_valve.md), [Magnetic steam valve](../electrical/steam_solenoid_valve.md), [Rail signal](../railway/rail_signal.md), [Component placer](../manufacturing/component_placer.md), [Die bonder](../manufacturing/die_bonder.md), [Industrial electronics assembler](../manufacturing/industrial_electronics_assembler.md), [Component feeder](../logistics/component_feeder.md) and 1 more
 
 [All electrical](README.md)

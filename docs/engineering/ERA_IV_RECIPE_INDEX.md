@@ -1,6 +1,6 @@
 # Era IV: recipes
 
-Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit by hand. 317 entries.
+Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit by hand. 324 entries.
 
 | Id | Stage | Where | In | Out | Work |
 |---|---|---|---|---|---|
@@ -321,3 +321,10 @@ Written by `entelechy/tests/gitbook.gd` from the game's registries. Do not edit 
 | `assemble_computer` | 34 | Electronics assembler | 1 computer case, 1 motherboard, 1 computer supply, 1 keyboard, 1 picture tube | 1 computer | 24.0 N·m, 24 turns |
 | `assemble_monitoring_station` | 35 | Electronics assembler | 1 computer case, 1 microcontroller, 1 serial interface, 2 picture tube, 1 computer supply, 4 push button, closing | 1 monitoring station | 24.0 N·m, 24 turns |
 | `assemble_data_hub` | 35 | Electronics assembler | 2 serial interface, 4 three-state buffer chip, 1 switch box | 1 data hub | 24.0 N·m, 24 turns |
+| `cut_ceramic_substrate` | 30 | Industrial saw | 1 dense ceramic | 8 ceramic plate | 12.0 N·m, 4 turns |
+| `jacket_sensor_cable` | 30 | Electronics workbench | 2 copper wire, 1 cable jacket | 12 sensor cable | - |
+| `jacket_data_cable` | 35 | Electronics workbench | 2 copper wire, 1 cable jacket, 1 tin foil | 18 data cable | - |
+| `film_capacitor_polymer` | 30 | Electronics workbench | 1 insulating film, 1 tin foil, 6 component leads | 6 film capacitor | - |
+| `assemble_jacket_sensor_cable` | 30 | Electronics assembler | 2 copper wire, 1 cable jacket | 18 sensor cable | 24.0 N·m, 8 turns |
+| `assemble_jacket_data_cable` | 35 | Electronics assembler | 2 copper wire, 1 cable jacket, 1 tin foil | 27 data cable | 24.0 N·m, 8 turns |
+| `assemble_film_capacitor_polymer` | 30 | Electronics assembler | 1 insulating film, 1 tin foil, 6 component leads | 9 film capacitor | 24.0 N·m, 8 turns |

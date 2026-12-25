@@ -2,17 +2,24 @@ class_name ElText
 extends RefCounted
 ## What electronic machines say about themselves in words, and what a click on them with a tool in the hand means.
 
-const LAB: PackedStringArray = ["computer", "monitoring_station"] # opened like a bench, without being one
+const LAB: PackedStringArray = ["computer", "monitoring_station", "design_desk"] # opened like a bench, without being one
+const SETS: PackedStringArray = ["interface", "reader", "panel"] # devices with something to set on them
 const LOW_V: float = 1.0 / 3.0 # share of the supply below which a post counts as low, above two of them as high
 
 
 ## Whether a click opens the laboratory view (LabView).
 static func opens(kind: String) -> bool:
-	return BuildingDB.INFO[kind].has("bench") or BuildingDB.INFO[kind].has("own") or LAB.has(kind)
+	return BuildingDB.INFO[kind].has("bench") or BuildingDB.INFO[kind].has("own") or LAB.has(kind) or SETS.has(BuildingDB.INFO[kind].get("gadget", ""))
 
 
 ## What the hint says about a click with nothing special in the hand.
 static func does(b: Dictionary) -> String:
+	if BuildingDB.INFO[b["kind"]].has("gadget"):
+		return "Press its keys" if b["kind"] == "operator_panel" else "Set it"
+	if b["kind"] == "design_desk":
+		return "Draw and test circuits"
+	if BuildingDB.INFO[b["kind"]].has("rack"):
+		return "Put boards in or take them out"
 	if BuildingDB.INFO[b["kind"]].has("bench"):
 		return "Work on the board" if b.has("bread") or b.has("made") else "Put a board on it"
 	return "Look at the measurements" if b["kind"] == "monitoring_station" else "Look into its program"
@@ -23,6 +30,8 @@ static func diagnose(plant: PlantSim, cell: Vector2i, b: Dictionary) -> String:
 	var info: Dictionary = BuildingDB.INFO[kind]
 	if info.has("reads"):
 		return ElSensors.text(plant, cell, b)
+	if info.has("gadget"):
+		return ElGadgets.text(plant, cell, b)
 	var p: CircuitNet.Part = plant.current.by_cell.get(cell)
 	var run: Object = plant.boards.runs.get(cell)
 	var data: DataNet = plant.boards.data
@@ -30,6 +39,8 @@ static func diagnose(plant: PlantSim, cell: Vector2i, b: Dictionary) -> String:
 		return _house(b, run as ElHouse)
 	if p == null:
 		return "NOT CONNECTED: tie a cable to it"
+	if kind == "design_desk":
+		return "READY" if float(b.get("heat", 0.0)) > 1.0 else "NO CURRENT: it wants 230 V. One can draw on it all the same"
 	if kind == "motor_drive":
 		if float(b.get("heat", 0.0)) < 1.0:
 			return "NO CURRENT: it wants 230 V at L and N"
@@ -67,8 +78,14 @@ static func _thinks(b: Dictionary, cpu: Processor) -> String:
 
 static func _house(b: Dictionary, run: ElHouse) -> String:
 	var bench: bool = b["kind"] == "electronics_workbench"
+	if ElRack.all_in(b).any(func(x: Array) -> bool: return Designs.of(x[0]).get("lost", false)):
+		return "DESIGN MISSING: nobody knows what is on the board. Read in its file at the desk, and it works again"
 	if run == null:
+		if not ElRack.all_in(b).is_empty():
+			return "SWITCHED OFF: no cable brings it 24 V"
 		return "FREE: click it and lay a breadboard on it" if bench else "EMPTY: click it and put a board in"
+	if b.has("rack") and run.c.status != 0:
+		return "THE BOARDS DISAGREE: two of them drive one line, or something chases itself"
 	var burnt: PackedStringArray = []
 	for i in run.c.parts.size():
 		if run.c.parts[i].get("burnt", false):
@@ -79,6 +96,8 @@ static func _house(b: Dictionary, run: ElHouse) -> String:
 		return "SWITCHED OFF"
 	if not run.fed():
 		return "NO CURRENT: it wants 230 V at L and N" if bench else "NO SUPPLY: it wants 12 to 60 V at L and N"
+	if run.c.behind > 0.05:
+		return "RUNS BEHIND: it swings faster than can be followed, so it lives at %d %% of its pace" % roundi(100.0 * (1.0 - run.c.behind))
 	return "WORKS"
 
 
@@ -92,6 +111,9 @@ static func lines(plant: PlantSim, cell: Vector2i, out: Array[String]) -> void:
 		if p != null:
 			out.append("Supply %.1f V, signal %.2f V" % [absf(p.volts), p.va])
 		return
+	if info.has("gadget"):
+		_gadget(b, p, out)
+		return
 	if p != null:
 		out.append("%.1f V at L and N, %.1f W taken" % [absf(p.volts), absf(p.watts)])
 	if b["kind"] == "motor_drive" and p != null:
@@ -103,6 +125,9 @@ static func lines(plant: PlantSim, cell: Vector2i, out: Array[String]) -> void:
 		out.append("Posts: %s" % ControllerBook.wiring(info["own"]))
 	if info.has("data") and b["kind"] != "data_hub":
 		out.append("Data address %d%s, %d others on its cable" % [int(b.get("node", 0)), " (%s)" % b["tag"] if b.has("tag") else "", plant.boards.data.others(cell)])
+	for k in (b.get("rack", []) as Array).size():
+		if b["rack"][k] != null:
+			out.append("Place %d: %s" % [k + 1, ItemDB.item_name(b["rack"][k]["made"])])
 	if b.has("made"):
 		out.append("Holds %s" % ItemDB.item_name(b["made"]))
 	elif b.has("bread"):
@@ -114,12 +139,24 @@ static func lines(plant: PlantSim, cell: Vector2i, out: Array[String]) -> void:
 			out.append("%s: %s" % [name if name != "" else l, run.read(l)])
 
 
+static func _gadget(b: Dictionary, p: CircuitNet.Part, out: Array[String]) -> void:
+	if p != null:
+		out.append("Supply %.1f V" % absf(p.volts))
+		var all: PackedStringArray = ElGadgets.posts(p)
+		for i in range(0, all.size(), 4):
+			out.append(", ".join(all.slice(i, i + 4)))
+	if b.has("picks"):
+		for i in 3:
+			if b["picks"][i] != "":
+				out.append("Class %d: %s" % [i + 1, ItemDB.item_name(b["picks"][i])])
+
+
 # ---------------------------------------------------------------- tools in the hand
 
 ## "" when this tool has nothing to say here.
 static func tool(cell: Vector2i, b: Dictionary, id: String) -> String:
 	var kind: String = b["kind"]
-	if id == "logic_probe" and EraThree.el_of(kind).get("type", "") == "housing":
+	if id == "logic_probe" and EraThree.el_of(kind).get("type", "") in ["housing", "gadget"]:
 		return "probe"
 	if id == "inspection_lens" and (b.has("bread") or b.has("made")):
 		return "lens"
@@ -134,6 +171,8 @@ static func tool(cell: Vector2i, b: Dictionary, id: String) -> String:
 static func probe(plant: PlantSim, cell: Vector2i) -> String:
 	var p: CircuitNet.Part = plant.current.by_cell.get(cell)
 	var tied: Dictionary = plant.current.tied(cell) if p != null else {}
+	if BuildingDB.INFO[plant.session.buildings[cell]["kind"]].has("gadget"):
+		return "Logic probe: %s" % (", ".join(ElGadgets.posts(p)) if p != null else "no cable is tied to it")
 	var out: PackedStringArray = []
 	for i in (p.posts.size() if p != null else 0):
 		if tied.has(EraFour.FIRST_SIGNAL + i):
@@ -170,7 +209,11 @@ static func desolder(s: GameSession, b: Dictionary) -> String:
 
 ## kind -> [middle of its row of posts, from there to the last one]
 const POSTS: Dictionary = {"electronics_workbench": [Vector3(0.30, 0.885, -0.12), Vector3(0.42, 0.0, 0.0)], "motor_drive": [Vector3(0.0, 1.04, 0.0), Vector3(0.0, 0.0, 0.20)],
-	"computer": [Vector3(1.10, 1.32, -0.24), Vector3(0.0, 0.0, 0.07)], "monitoring_station": [Vector3(1.20, 1.72, -0.30), Vector3(0.0, 0.0, 0.07)], "data_hub": [Vector3(0.0, 1.13, 0.0), Vector3(0.0, 0.0, 0.07)]}
+	"computer": [Vector3(1.10, 1.32, -0.24), Vector3(0.0, 0.0, 0.07)], "monitoring_station": [Vector3(1.20, 1.72, -0.30), Vector3(0.0, 0.0, 0.07)], "data_hub": [Vector3(0.0, 1.13, 0.0), Vector3(0.0, 0.0, 0.07)],
+	"design_desk": [Vector3(1.12, 1.27, -0.20), Vector3(0.0, 0.0, 0.07)], "control_rack": [Vector3(0.0, 1.52, 0.0), Vector3(0.0, 0.0, 0.21)],
+	"machine_interface": [Vector3(0.0, 1.04, 0.0), Vector3(0.0, 0.0, 0.14)], "item_reader": [Vector3(0.0, 1.04, 0.0), Vector3(0.0, 0.0, 0.14)],
+	"route_gate": [Vector3(-0.24, 1.01, 0.0), Vector3(0.0, 0.0, 0.12)], "operator_panel": [Vector3(-0.08, 1.25, 0.0), Vector3(0.0, 0.0, 0.18)],
+	"signal_tower": [Vector3(0.05, 1.11, 0.0), Vector3(0.0, 0.0, 0.05)], "signal_terminal": [Vector3(0.0, 0.91, 0.0), Vector3(0.0, 0.0, 0.22)]}
 
 
 static func hook(kind: String, way: int) -> Vector3:
@@ -184,6 +227,8 @@ static func hook(kind: String, way: int) -> Vector3:
 ## Lamp or screen of an electronic machine.
 static func lit(plant: PlantSim, cell: Vector2i, b: Dictionary) -> bool:
 	var run: Object = plant.boards.runs.get(cell)
+	if BuildingDB.INFO[b["kind"]].has("gadget"):
+		return ElGadgets.supplied(plant.current.by_cell.get(cell))
 	if BuildingDB.INFO[b["kind"]].has("reads"):
 		var p: CircuitNet.Part = plant.current.by_cell.get(cell)
 		return p != null and absf(p.volts) >= ElSensors.LEAST_V

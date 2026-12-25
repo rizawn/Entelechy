@@ -92,7 +92,7 @@ static var _all: Dictionary = {}
 ## Everything that can stand on an electronic board: {id: entry}.
 static func all() -> Dictionary:
 	if _all.is_empty():
-		_all = PARTS.duplicate()
+		_all = PARTS.merged(EraFiveItems.PARTS)
 		for id: String in ElChips.INFO:
 			_all[id] = ElChips.entry(id)
 		for id: String in OLDER:

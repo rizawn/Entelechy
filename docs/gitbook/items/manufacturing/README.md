@@ -81,3 +81,11 @@
 | [Die bonder](die_bonder.md) | 33 | Glues a die onto its frame and sews it to the leads with wire as thin as a hair. |
 | [Wafer tester](chip_tester.md) | 33 | Needles feel every circuit on a wafer and mark the bad ones. What passed gives a third more good dies. |
 
+## Era V, Advanced Materials and Circuit Design
+
+| Item | Stage | What for |
+|---|---|---|
+| [Fibre loom](fibre_loom.md) | 36 | Draws threads out of clear glass and weaves them into cloth. |
+| [Foil mill](foil_mill.md) | 36 | Six ground rolls behind each other. Copper foil and film of one even thickness, half as much again as a rolling mill makes of a strip. |
+| [Industrial electronics assembler](industrial_electronics_assembler.md) | 39 | Prints, drills, places, solders and tests in one housing. Give it orders: which board, which revision, how many. It takes the parts from belts, arms and component feeders beside it and stops when an order is done. |
+

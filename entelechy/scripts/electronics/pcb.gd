@@ -9,9 +9,10 @@ extends RefCounted
 ## Track layers: 0 the side of the parts, 1 the back.
 
 const EDGE: int = ElExamples.HOUSING
-const SIZES: Array = [[36, 24], [48, 32], [64, 44], [84, 56], [110, 76], [150, 110]]
+const SIZES: Array = [[36, 24], [48, 32], [64, 44], [84, 56], [110, 76], [150, 110], [200, 140]] # the last only on a reinforced board
 const NET_MAX: int = 200
 const PART_MAX: int = 100
+const PART_MOST: int = 160 # on a reinforced board
 const TRACK_MAX: int = 6000
 const TRIES: int = 40
 
@@ -135,8 +136,15 @@ static func check(d: Dictionary, spots: Array = []) -> PackedStringArray:
 		names.append(name)
 	if loose > 0:
 		out.append("%d parts are not on the board yet" % loose)
-	if not SIZES.any(func(s: Array) -> bool: return s[0] == d["w"] and s[1] == d["h"]) or not d["layers"] in [1, 2]:
+	var stuff: Dictionary = stuff_of(d)
+	if SIZES.find([int(d["w"]), int(d["h"])]) < 0 or not d["layers"] in [1, 2]:
 		out.append("Boards of this size are not made")
+	elif SIZES.find([int(d["w"]), int(d["h"])]) >= int(stuff["size"]):
+		out.append("%s boards are not made that large: %d by %d steps are the most" % [stuff["name"], SIZES[int(stuff["size"]) - 1][0], SIZES[int(stuff["size"]) - 1][1]])
+	if int(d["layers"]) > int(stuff["layers"]):
+		out.append("%s boards have copper on one side only: lay all tracks there" % stuff["name"])
+	if (d["parts"] as Array).size() > parts_max(d):
+		out.append("%d parts are too many: %s boards carry %d" % [(d["parts"] as Array).size(), String(stuff["name"]).to_lower(), parts_max(d)])
 	for pin in 2:
 		if not (d["nets"] as Array).any(func(x: Array) -> bool: return x.has([-1, pin])) and (d["parts"] as Array).any(func(p: Dictionary) -> bool: return ElParts.of(p["k"])["as"] == "chip"):
 			out.append("Nothing leads to %s of its edge connector: the chips would have no supply" % ["plus", "minus"][pin])
@@ -303,7 +311,8 @@ static func route(d: Dictionary) -> int:
 
 ## Smallest board on which everything finds room and a way. The design is changed; false when there is none.
 static func make_all(d: Dictionary) -> bool:
-	for s: Array in SIZES:
+	d["layers"] = mini(int(d["layers"]), int(stuff_of(d)["layers"]))
+	for s: Array in SIZES.slice(0, int(stuff_of(d)["size"])):
 		d["w"] = s[0]
 		d["h"] = s[1]
 		d["place"] = (d["parts"] as Array).map(func(_p: Dictionary) -> Array: return [])
@@ -341,6 +350,15 @@ static func bill(d: Dictionary) -> Dictionary:
 	return out
 
 
+## What it is made of, see EraFive.STUFFS.
+static func stuff_of(d: Dictionary) -> Dictionary:
+	return EraFive.STUFFS[d.get("stuff", "")]
+
+
+static func parts_max(d: Dictionary) -> int:
+	return PART_MOST if d.get("stuff", "") == "strong" else PART_MAX
+
+
 ## Square centimetres, for what a blank board costs.
 static func area(d: Dictionary) -> int:
 	return int(d["w"]) * int(d["h"]) / 64
@@ -355,7 +373,9 @@ static func read(v: Variant) -> Dictionary:
 		if v.get("w") == s[0] and v.get("h") == s[1]:
 			d["w"] = s[0]
 			d["h"] = s[1]
-	if (v["parts"] as Array).size() > PART_MAX or (v["nets"] as Array).size() > NET_MAX or (v["place"] as Array).size() != (v["parts"] as Array).size() or (v["tracks"] as Array).size() > TRACK_MAX or (v["vias"] as Array).size() > TRACK_MAX:
+	if v.get("stuff") is String and v["stuff"] != "" and EraFive.STUFFS.has(v["stuff"]):
+		d["stuff"] = v["stuff"]
+	if (v["parts"] as Array).size() > PART_MOST or (v["nets"] as Array).size() > NET_MAX or (v["place"] as Array).size() != (v["parts"] as Array).size() or (v["tracks"] as Array).size() > TRACK_MAX or (v["vias"] as Array).size() > TRACK_MAX:
 		return {}
 	for raw: Variant in v["parts"]:
 		var p: Dictionary = Bread.read_part(raw)

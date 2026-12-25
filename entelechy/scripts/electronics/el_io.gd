@@ -2,7 +2,7 @@ class_name ElIo
 extends RefCounted
 ## Saving what is electronic in a machine, and strict reading of it from an untrusted file.
 
-const KEYS: PackedStringArray = ["bread", "made", "live", "lab", "tools", "core", "rel", "duty", "node", "tag", "text", "cpu", "slots", "screen", "up", "watch", "log"]
+const KEYS: PackedStringArray = ["bread", "made", "live", "lab", "tools", "core", "rel", "duty", "node", "tag", "text", "cpu", "slots", "rack", "screen", "up", "watch", "log"]
 const TAG: int = 24 # signs in the name of a device
 
 
@@ -79,6 +79,10 @@ static func _bench(e: Dictionary, b: Dictionary) -> String:
 			if not p.is_empty() and p["k"] == parts[i]["k"]:
 				p.erase("h")
 				b["live"][i] = p
+	if BuildingDB.INFO[b["kind"]].has("rack"):
+		var bad: String = ElRack.read(e, b)
+		if bad != "":
+			return bad
 	if e.get("core") is String and String(e["core"]).length() < 400000:
 		b["core"] = String(e["core"])
 	if e.has("tools"):

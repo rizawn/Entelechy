@@ -19,6 +19,7 @@ const CABLES: Dictionary = {
 	"railway_cable": {"cores": 2, "ohm": 0.002, "amps": 80.0, "volts": 750.0, "span": 16},
 	"feeder_cable": {"cores": 3, "ohm": 0.001, "amps": 200.0, "volts": 600.0, "span": 12},
 	"sensor_cable": {"cores": 3, "ohm": 0.08, "amps": 2.0, "volts": 60.0, "span": 16},
+	"bus_cable": {"cores": 5, "ohm": 0.1, "amps": 1.0, "volts": 60.0, "span": 24},
 }
 
 ## How a part behaves (Circuits.TYPES), its posts, and:
@@ -226,6 +227,8 @@ static func el_of(kind: String) -> Dictionary:
 			_el[k] = EraThreeParts.PARTS[k]["el"]
 		for k: String in EraFour.MACHINES:
 			_el[k] = EraFour.el_of(k)
+		for k: String in EraFive.MACHINES:
+			_el[k] = EraFive.el_of(k)
 	return _el.get(kind, {})
 
 
@@ -244,6 +247,8 @@ static func ways_of(kind: String, cores: int) -> Array:
 		return range(posts.size()).map(func(i: int) -> Array: return [posts[i], [i]])
 	if el_of(kind)["type"] == "housing":
 		return EraFour.ways_of(posts, cores)
+	if el_of(kind)["type"] == "gadget":
+		return EraFive.ways_of(posts, cores)
 	if el_of(kind).has("ways"):
 		return (el_of(kind)["ways"] as Array).map(func(x: Array) -> Array: return [x[0], (x[1] as Array).slice(0, cores)])
 	if cores == 2 and posts.size() == 3: # any two of three

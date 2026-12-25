@@ -19,10 +19,10 @@ Comes out of coal when it turns to coke. Base of grease and tough rubber.
 
 ## Main uses
 
-- Goes into: [Grease](../materials/lubricant.md), [Insulating varnish](../materials/varnish.md), [Insulating oil](../materials/insulating_oil.md), [Moulding resin](../materials/moulding_resin.md), [Track ink](../materials/etch_resist.md), [Flux](../materials/flux.md)
+- Goes into: [Grease](../materials/lubricant.md), [Insulating varnish](../materials/varnish.md), [Insulating oil](../materials/insulating_oil.md), [Moulding resin](../materials/moulding_resin.md), [Track ink](../materials/etch_resist.md), [Flux](../materials/flux.md), [Polymer feedstock](../materials/polymer_precursor.md), [Resin feedstock](../materials/resin_precursor.md)
 
 ## Related
 
-[Coal](../resources/coal.md), [Grease](../materials/lubricant.md), [Insulating varnish](../materials/varnish.md), [Insulating oil](../materials/insulating_oil.md), [Moulding resin](../materials/moulding_resin.md), [Track ink](../materials/etch_resist.md), [Flux](../materials/flux.md)
+[Coal](../resources/coal.md), [Grease](../materials/lubricant.md), [Insulating varnish](../materials/varnish.md), [Insulating oil](../materials/insulating_oil.md), [Moulding resin](../materials/moulding_resin.md), [Track ink](../materials/etch_resist.md), [Flux](../materials/flux.md), [Polymer feedstock](../materials/polymer_precursor.md), [Resin feedstock](../materials/resin_precursor.md)
 
 [All materials and parts](README.md)

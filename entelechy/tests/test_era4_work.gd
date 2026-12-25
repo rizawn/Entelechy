@@ -166,7 +166,7 @@ func test_a_blueprint_builds_electronics_again() -> void:
 ## All screens in one frame, without a window: every page opens on every machine that has it.
 func test_every_machine_says_something() -> void:
 	_desk()
-	for x_ in range(0, 60, 3): # level ground
+	for x_ in range(0, 90, 3): # level ground
 		for z_ in range(3, 7):
 			for n in 3:
 				s.terrain[Vector2i(x_ + n, z_)] = 8.0
@@ -183,5 +183,6 @@ func test_every_machine_says_something() -> void:
 		check(text != "", "%s says what is the matter" % kind)
 		var lines: Array[String] = []
 		ElText.lines(sim.plant, c, lines)
-		eq(ElText.opens(kind), kind in ["electronics_workbench", "electronics_housing", "sensor_controller", "motor_controller", "industrial_controller", "computer", "monitoring_station"], "%s opens" % kind)
+		eq(ElText.opens(kind), kind in ["electronics_workbench", "electronics_housing", "sensor_controller", "motor_controller", "industrial_controller", "computer", "monitoring_station",
+			"design_desk", "control_rack", "machine_interface", "item_reader", "operator_panel"], "%s opens" % kind)
 		check(ElText.hook(kind, 0).is_finite() and ElText.hook(kind, 99).is_finite(), "%s has a place for cables" % kind)

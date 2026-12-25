@@ -4,6 +4,7 @@ extends RefCounted
 ## out of the store that the power network fills (ElPorts), its screws are the signal posts of the machine.
 ##
 ## building: bread: a Bread design, or made: item of a finished board with live: its parts
+##   rack: up to four finished boards, see ElRack
 ##   lab: {volts, amps, on, in: [what each signal screw gets], hz, peak, shape}   only on a workbench
 ##   rel: contacts that are closed, one bit each;  core: what the circuit remembers, for the save
 
@@ -64,6 +65,16 @@ static func layout(building: Dictionary) -> Dictionary:
 			return {}
 		out = Pcb.nodes(d["pcb"])
 		out["parts"] = building["live"]
+		out["cool"] = _cool(d["pcb"])
+	elif building.has("rack"):
+		out = ElRack.layout(building["rack"])
+	return out
+
+
+static func _cool(pcb: Dictionary) -> PackedFloat32Array:
+	var out: PackedFloat32Array = []
+	out.resize((pcb["parts"] as Array).size())
+	out.fill(Pcb.stuff_of(pcb)["cool"])
 	return out
 
 
@@ -84,6 +95,7 @@ func setup() -> void:
 			_tie_of[i] = ties.size()
 			ties.append([ElParts.SOURCE, [strip[2 + i], strip[1]], [0.0, 1.0e7, 0.0, 0.0, 0.0]])
 	c.setup(n["parts"], n["pins"], ties, n["count"])
+	c.cool = n.get("cool", PackedFloat32Array())
 	modules = []
 	brains = {}
 	for i in (n["parts"] as Array).size():
@@ -110,14 +122,16 @@ func step(dt: float) -> void:
 			go_dark(p)
 		return
 	var ask: Array = _feed(p)
-	if _still >= 5 and ask == _asked and probes.is_empty():
+	var felt: Array = [ask, plant.boards.light(cell) if bench else 0.0, snappedf(plant.boards.warmth(cell), 0.1)]
+	if _still >= 5 and felt == _asked and probes.is_empty():
+		_book(dt) # it takes what it took before
 		return
-	_asked = ask
+	_asked = felt
 	var before: PackedFloat64Array = c.state
 	for t in ask.size():
 		c.tie(t, ask[t])
-	c.env["light"] = plant.boards.light(cell) if bench else 0.0
-	c.env["temp"] = plant.boards.warmth(cell)
+	c.env["light"] = felt[1]
+	c.env["temp"] = felt[2]
 	c.run(dt, budget, 0 if probes.is_empty() else SAMPLES, probes)
 	_record()
 	_book(dt)
@@ -146,7 +160,7 @@ func _feed(p: CircuitNet.Part) -> Array:
 		var gen: bool = on and lab["on"] and tools.has("function_generator")
 		out.append([0.0, 50.0, 0.0, lab["peak"] if gen else 0.0, lab["hz"] * (-1.0 if int(lab["shape"]) == 1 else 1.0)])
 	else:
-		out.append([EraFour.GIVES if on else 0.0, 0.05, clampf(watts / EraFour.GIVES, 0.001, BOARD_A)])
+		out.append([EraFour.GIVES if on else 0.0, 0.05, clampf(watts / EraFour.GIVES, 0.001, BOARD_A * (EraFive.RACK if b.has("rack") else 1))])
 	var tied: Dictionary = plant.current.tied(cell) if p != null else {}
 	for i: int in _tie_of:
 		if p != null and i < p.posts.size() and tied.has(EraFour.FIRST_SIGNAL + i):
@@ -175,7 +189,9 @@ func _switch() -> void:
 
 ## Whether the circuit stands still, so that it need not be worked out again until something reaches it.
 func _rests(before: PackedFloat64Array) -> bool:
-	if c._fine or c._a[4] > 0.0 or before.size() != c.state.size() or c.status != 0 or (bench and lab_of(b)["on"]):
+	if c.restless or c._a[4] > 0.0 or before.size() != c.state.size() or c.status != 0 or (bench and lab_of(b)["on"]):
+		return false
+	if c.parts.any(func(p: Dictionary) -> bool: return p.has("hot") or float(p.get("push", 0.0)) > 0.0): # it is getting too hot, or a button is on its way back
 		return false
 	for i in range(1, before.size()):
 		if absf(before[i] - c.state[i]) > 1.0e-5:

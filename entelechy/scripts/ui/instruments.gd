@@ -206,7 +206,8 @@ func _plot() -> void:
 			_levels(s, font)
 		"digital_multimeter", "frequency_counter":
 			var big: String = _said().get_slice("    ", 0)
-			_screen.draw_string(font, Vector2(20, s.y * 0.58), big, HORIZONTAL_ALIGNMENT_LEFT, s.x - 40.0, 30, Color("9fe6b0"))
+			var tall: int = 30 if font.get_string_size(big, HORIZONTAL_ALIGNMENT_LEFT, -1, 30).x <= s.x - 40.0 else 16 # a reading is large, a sentence has to fit
+			_screen.draw_multiline_string(font, Vector2(20, s.y * 0.5 if tall == 16 else s.y * 0.58), big, HORIZONTAL_ALIGNMENT_LEFT, s.x - 40.0, tall, 3, Color("9fe6b0"))
 		"component_tester":
 			_strain(s, font)
 

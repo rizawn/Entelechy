@@ -51,6 +51,7 @@ A drum of iron balls. Grinds limestone and clay into raw mix, and clinker into c
 - 2 [Clay](../resources/clay.md), 1 [Ash](../materials/ash.md) → 2 [Acceptor material](../materials/acceptor_material.md) (8.0 N·m, 15.0 runs a minute at 60 rpm)
 - 2 [Coal tar](../materials/coal_tar.md), 1 [Insulating varnish](../materials/varnish.md), 2 [Limestone powder](../materials/limestone_powder.md) → 8 [Moulding resin](../materials/moulding_resin.md) (8.0 N·m, 15.0 runs a minute at 60 rpm)
 - 1 [Charcoal](../materials/charcoal.md), 1 [Insulating varnish](../materials/varnish.md) → 6 [Resistor paste](../materials/resistor_paste.md) (6.0 N·m, 15.0 runs a minute at 60 rpm)
+- 2 [Clay](../resources/clay.md), 1 [Quartz powder](../materials/quartz_powder.md) → 4 [Ceramic powder](../materials/ceramic_powder.md) (12.0 N·m, 15.0 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 

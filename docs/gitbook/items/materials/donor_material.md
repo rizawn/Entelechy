@@ -18,10 +18,10 @@ Gives silicon spare electrons: N-type.
 
 ## Main uses
 
-- Goes into: [Junction wafer](../materials/junction_wafer.md), [Transistor wafer](../materials/transistor_wafer.md), [Logic wafer](../materials/logic_wafer.md), [Memory wafer](../materials/memory_wafer.md), [Processor wafer](../materials/processor_wafer.md), [Zener diode](../components/zener_diode.md)
+- Goes into: [Junction wafer](../materials/junction_wafer.md), [Transistor wafer](../materials/transistor_wafer.md), [Logic wafer](../materials/logic_wafer.md), [Memory wafer](../materials/memory_wafer.md), [Processor wafer](../materials/processor_wafer.md), [Zener diode](../components/zener_diode.md), [Surge diode](../materials/surge_diode.md)
 
 ## Related
 
-[Ash](../materials/ash.md), [Limestone powder](../materials/limestone_powder.md), [Junction wafer](../materials/junction_wafer.md), [Transistor wafer](../materials/transistor_wafer.md), [Logic wafer](../materials/logic_wafer.md), [Memory wafer](../materials/memory_wafer.md), [Processor wafer](../materials/processor_wafer.md), [Zener diode](../components/zener_diode.md)
+[Ash](../materials/ash.md), [Limestone powder](../materials/limestone_powder.md), [Junction wafer](../materials/junction_wafer.md), [Transistor wafer](../materials/transistor_wafer.md), [Logic wafer](../materials/logic_wafer.md), [Memory wafer](../materials/memory_wafer.md), [Processor wafer](../materials/processor_wafer.md), [Zener diode](../components/zener_diode.md), [Surge diode](../materials/surge_diode.md)
 
 [All materials and parts](README.md)

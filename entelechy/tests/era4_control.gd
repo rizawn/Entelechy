@@ -66,6 +66,7 @@ func _phase_7() -> void:
 	site = lab_site()
 	await own("monitoring_station")
 	var st: Vector2i = e4(PLACES["monitoring_station"])
+	await make("data_hub", 1) # it may lie in a crate by now
 	var hub: Vector2i = _free_near("data_hub", e4(Vector2i(4, 1)))
 	await go(w.build.model_position(hub))
 	place("data_hub", hub, 0)
@@ -112,6 +113,7 @@ func _phase_8() -> void:
 	var low: Vector2i = await build("control_transformer", 7, 8)
 	var ctl: Vector2i = await build("motor_controller", 10, 9)
 	var feel: Vector2i = await against("level_sensor", e4(Vector2i(13, 13)), goods)
+	yard.erase("electronics_assembler") # it belongs to the line now: from here on it stands until its controller lets it run
 	await unwire(e4(BAR), tool, "three_core_cable")
 	await wire(e4(BAR), k, "three_core_cable")
 	await wire(k, tool, "three_core_cable", 1, 0)
@@ -121,16 +123,15 @@ func _phase_8() -> void:
 	await wire(e4(HOT), ctl, "control_wire", 0, 16)
 	await wire(ctl, k, "control_wire", 17, 6)
 	await wire(k, e4(HOT), "control_wire", 7, 1)
-	yard.erase("electronics_assembler") # it belongs to the line now
 	await machines(3.0)
 	check("line.has_current", volts(tool) > 330.0, "%s; %s" % [why(tool), why(ctl)])
-	await make("resistor_paste", 10)
-	await make("ceramic_substrate", 10)
-	await make("component_lead", 80)
+	await make("resistor_paste", 15) # twelve resistors of each: more than the eight tenths of the crate where it stops
+	await make("ceramic_substrate", 15)
+	await make("component_lead", 120)
 	await go(w.build.model_position(tool))
 	hand("")
 	recipe(tool, "assemble_carbon_resistor")
-	for x: Array in [["resistor_paste", 10], ["ceramic_substrate", 10], ["component_lead", 80]]:
+	for x: Array in [["resistor_paste", 15], ["ceramic_substrate", 15], ["component_lead", 120]]:
 		await go(w.build.model_position(source))
 		stock(source, x[0], x[1])
 	var took: float = await until(900.0, func() -> bool: return int(s.buildings[ctl].get("rel", 0)) == 0)
@@ -152,6 +153,34 @@ func _phase_8() -> void:
 	app.save_game()
 	file.store_string(JSON.stringify({"all": everything(), "digest": digest(), "parts": s.structures.size(), "designs": s.designs.keys(), "minds": _minds()}))
 	file.close()
+
+
+## The assembler stands in a line now: its parts go into the crate before it, what it makes lies in the one behind it.
+func process(way: String, runs: int) -> void:
+	var r: Dictionary = RecipeDB.RECIPES[way]
+	var source: Vector2i = e4(Vector2i(8, 12))
+	var goods: Vector2i = e4(Vector2i(13, 12))
+	if r["at"] != "electronics_assembler" or s.buildings.get(source, {}).get("kind", "") != "crate" or s.buildings.get(goods, {}).get("kind", "") != "crate":
+		await super(way, runs)
+		return
+	var tool: Vector2i = e4(PLACES["electronics_assembler"])
+	note(". %s x%d in the line at %d s" % [way, runs, int(machine_seconds)])
+	for x: String in r["in"]:
+		kept[x] = int(kept.get(x, 0)) + int(r["in"][x]) * runs
+	await keep_fire()
+	for x: String in r["in"]:
+		kept[x] = int(kept[x]) - int(r["in"][x]) * runs
+	await go(w.build.model_position(tool))
+	hand("")
+	recipe(tool, way)
+	await go(w.build.model_position(source))
+	for x: String in r["in"]:
+		stock(source, x, int(r["in"][x]) * runs)
+	var id: String = RecipeDB.product(way)
+	var want: int = int(r["out"][id]) * runs
+	await until(900.0, func() -> bool: return int(Logistics.crate_items(s.buildings[goods]).get(id, 0)) >= want)
+	await go(w.build.model_position(goods))
+	stock(goods, id, -int(Logistics.crate_items(s.buildings[goods]).get(id, 0)))
 
 
 func _second_line(tool: Vector2i) -> void:
@@ -247,7 +276,7 @@ func _phase_9() -> void:
 	await keep_fire()
 	await machines(20.0)
 	var minds: Dictionary = JSON.parse_string(JSON.stringify(_minds()))
-	check("reload.minds", want["minds"].keys().all(func(c: String) -> bool: return minds.get(c, {}).get("rom") == want["minds"][c]["rom"] and minds[c]["node"] == want["minds"][c]["node"] and String(minds[c]["screen"]).contains(String(want["minds"][c]["screen"]).left(11))), "%d programs, addresses and screens" % minds.size())
+	check("reload.minds", want["minds"].keys().all(func(c: String) -> bool: return minds.get(c, {}).get("rom") == want["minds"][c]["rom"] and minds[c]["node"] == want["minds"][c]["node"] and String(minds[c]["screen"]).begins_with(String(want["minds"][c]["screen"]).left(11))), "%d programs, addresses and screens: %s" % [minds.size(), str(minds).c_escape()])
 	# production goes on
 	var goods: Vector2i = e4(Vector2i(13, 12))
 	var source: Vector2i = e4(Vector2i(8, 12))
