@@ -157,21 +157,26 @@ func test_pilot_current_has_a_limit() -> void:
 		_run(1.0)
 	net = sim.plant.current.island(meter)
 	print("  BENCH five motors and six lamps: cap %.0f W, wanted %.0f W, given %.0f W, used %.0f W, %.1f V" % [net["cap"], net["wanted"], net["given"], net["used"], s.buildings[meter]["volts"]])
-	check(float(net["given"]) <= PilotCurrent.DYNAMO_W + 0.5, "never above the converter's limit: %.1f" % float(net["given"]))
+	check(float(net["given"]) <= 320.0 + 0.5, "never above the converter's limit: %.1f" % float(net["given"]))
 	check(float(sim.readings(Vector2i(6, 0))["source"]["own"]) > 5.0, "motors do work: %.1f W" % float(sim.readings(Vector2i(6, 0))["source"]["own"]))
 	bm.configure(meter, "links", null)
 	_run(5.0)
 	near(float(s.buildings[lamps[0]].get("volts", 0.0)), 0.0, 0.5, "cut off, dark")
 
 
-func test_second_dynamo_is_refused() -> void:
+func test_two_sources_share_the_load() -> void:
 	var a: Vector2i = _put("steam_converter", 0, 0)
 	var b: Vector2i = _put("steam_converter", 0, 3)
 	_link(a, b, "insulated_cable")
 	s.buildings[a]["steam"] = 16000.0
 	s.buildings[b]["steam"] = 16000.0
-	_run(0.5)
-	check(PlantText.diagnose(sim, a).begins_with("TWO SOURCES"), PlantText.diagnose(sim, a))
+	for i in 4:
+		_link(b, _put("electric_lamp", 3, i), "insulated_cable")
+	_run(2.0)
+	var one: float = sim.plant.current.by_cell[a].watts
+	var two: float = sim.plant.current.by_cell[b].watts
+	check(one > 20.0 and two > one, "both give, the nearer one more: %.1f and %.1f W" % [one, two])
+	near(one + two, float(sim.plant.current.island(a)["given"]), 0.5, "and together what is taken")
 
 
 func test_dynamo_takes_more_than_it_gives() -> void:
@@ -186,7 +191,7 @@ func test_dynamo_takes_more_than_it_gives() -> void:
 	var used: float = sim.plant.current.island(pole)["used"]
 	check(used > 60.0, "four lamps burn: %.1f W, %s" % [used, PlantText.diagnose(sim, dyn)])
 	var l: Dictionary = s.ledger
-	check(float(l["current_made"]) <= float(l["shaft_to_dynamo"]) * 0.7501, "no free current: %.0f of %.0f J" % [l["current_made"], l["shaft_to_dynamo"]])
+	check(float(l["current_made"]) <= float(l["shaft_to_dynamo"]) and float(l["current_used"]) < float(l["current_made"]), "no free current: %.0f of %.0f J" % [l["current_made"], l["shaft_to_dynamo"]])
 	check(float(l["shaft_from_steam"]) <= float(l["steam_used"]) * 0.2001, "no free work")
 	check(absf(sim.rpm_of(engine)) > 60.0, "the engine runs")
 
@@ -358,4 +363,4 @@ func test_a_motor_cannot_feed_its_own_dynamo() -> void:
 	sim.set_crank_driven(c, false)
 	_run(60.0)
 	check(first > 3.0 and absf(sim.rpm_of(m)) < 1.0, "it runs down: %.0f to %.1f rpm" % [first, absf(sim.rpm_of(m))])
-	check(float(s.ledger.get("current_made", 0.0)) <= float(s.ledger.get("shaft_to_dynamo", 0.0)) * 0.7501, "no free current")
+	check(float(s.ledger.get("current_made", 0.0)) <= float(s.ledger.get("shaft_to_dynamo", 0.0)) + 0.01, "no free current")

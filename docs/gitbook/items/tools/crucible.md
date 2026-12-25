@@ -18,10 +18,10 @@ Holds glowing metal. A furnace needs one built in.
 
 ## Main uses
 
-- Goes into: [Foundry](../thermal/foundry.md)
+- Goes into: [Foundry](../thermal/foundry.md), [Solder works](../thermal/solder_station.md)
 
 ## Related
 
-[Clay](../resources/clay.md), [Sand](../resources/sand.md), [Foundry](../thermal/foundry.md)
+[Clay](../resources/clay.md), [Sand](../resources/sand.md), [Foundry](../thermal/foundry.md), [Solder works](../thermal/solder_station.md)
 
 [All tools](README.md)

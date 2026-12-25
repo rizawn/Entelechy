@@ -18,7 +18,7 @@ Rolls strips into rods on the workbench.
 
 ## Main uses
 
-- Tool for making: [Copper rod](../materials/copper_rod.md)
+- Tool for making: [Copper rod](../materials/copper_rod.md), [Tin foil](../materials/tin_foil.md)
 
 ## Related
 

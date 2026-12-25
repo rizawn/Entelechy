@@ -19,10 +19,10 @@ Four holes and an exact face.
 
 ## Main uses
 
-- Goes into: [Steel machine frame](../materials/steel_frame.md), [Industrial motor](../power/industrial_motor.md)
+- Goes into: [Steel machine frame](../materials/steel_frame.md), [Industrial motor](../power/industrial_motor.md), [Motor kit, 230 V](../materials/motor_kit.md), [Motor kit, 400 V](../materials/heavy_motor_kit.md), [Direct current motor](../electrical/dc_motor.md), [Control cabinet](../electrical/control_cabinet.md)
 
 ## Related
 
-[Steel plate](../materials/steel_plate.md), [Steel machine frame](../materials/steel_frame.md), [Industrial motor](../power/industrial_motor.md)
+[Steel plate](../materials/steel_plate.md), [Steel machine frame](../materials/steel_frame.md), [Industrial motor](../power/industrial_motor.md), [Motor kit, 230 V](../materials/motor_kit.md), [Motor kit, 400 V](../materials/heavy_motor_kit.md), [Direct current motor](../electrical/dc_motor.md), [Control cabinet](../electrical/control_cabinet.md)
 
 [All materials and parts](README.md)

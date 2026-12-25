@@ -26,7 +26,7 @@ A rocking beam lifts water while a shaft turns it. The higher the lift, the more
 | Output ports | as input, both ways |
 | Energy | passes the shaft on, friction 0.8 N·m |
 | Buffer | none |
-| Replaced in place by | [Industrial pump](../fluids/industrial_pump.md) |
+| Replaced in place by | [Industrial pump](../fluids/industrial_pump.md), [Electric pump](../electrical/electric_pump.md), [Industrial electric pump](../electrical/electric_industrial_pump.md), [High-capacity pump](../electrical/high_capacity_pump.md) |
 | Automation | part of a line |
 
 ### What its panel says, and what to do

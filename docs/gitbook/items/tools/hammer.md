@@ -18,7 +18,7 @@ Beats copper at a workbench. A trip hammer wastes less.
 
 ## Main uses
 
-- Tool for making: [Copper plate](../materials/copper_plate.md), [Copper nails](../materials/nails.md), [Bearing](../materials/bearing.md), [Iron plate](../materials/iron_plate.md), [Iron rod](../materials/iron_rod.md), [Fastener pack](../materials/iron_fastener_pack.md), [Metal tube](../materials/metal_tube.md), [Iron shovel](../tools/iron_shovel.md), [Iron hoe](../tools/iron_hoe.md), [Masonry hammer](../tools/masonry_hammer.md), [Carpenter's hammer](../tools/carpenter_hammer.md), [Trowel](../tools/trowel.md), [Construction bucket](../tools/construction_bucket.md), [Crowbar](../tools/crowbar.md) and 9 more
+- Tool for making: [Copper plate](../materials/copper_plate.md), [Copper nails](../materials/nails.md), [Bearing](../materials/bearing.md), [Iron plate](../materials/iron_plate.md), [Iron rod](../materials/iron_rod.md), [Fastener pack](../materials/iron_fastener_pack.md), [Metal tube](../materials/metal_tube.md), [Iron shovel](../tools/iron_shovel.md), [Iron hoe](../tools/iron_hoe.md), [Masonry hammer](../tools/masonry_hammer.md), [Carpenter's hammer](../tools/carpenter_hammer.md), [Trowel](../tools/trowel.md), [Construction bucket](../tools/construction_bucket.md), [Crowbar](../tools/crowbar.md) and 23 more
 
 ## Related
 

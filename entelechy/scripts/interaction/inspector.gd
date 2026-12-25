@@ -21,6 +21,8 @@ static func describe(s: GameSession, sim: MechSim, cell: Vector2i) -> Dictionary
 		var e: Dictionary = s.crusher_entry(cell)
 		var rec: Dictionary = Processing.recipe_of(e)
 		lines.append("Makes %s" % ItemDB.cost_text(rec["out"]))
+		if e.has("left"):
+			lines.append("Order: %d of %d done%s" % [int(e.get("of", 0)) - int(e["left"]), int(e.get("of", 0)), ", %d more orders wait" % (e.get("queue", []) as Array).size() if not (e.get("queue", []) as Array).is_empty() else ""])
 		if not (rec["in"] as Dictionary).is_empty():
 			lines.append("In: " + _buffer(rec["in"], e["in"]))
 		lines.append("Out: " + _buffer(rec["out"], e["out"]))

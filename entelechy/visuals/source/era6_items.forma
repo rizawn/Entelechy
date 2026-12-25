@@ -1,0 +1,216 @@
+# v0.8.0 items: parts of controllers, motion and robots. Tools hang below their flange, whose face is at z = 0.25.
+%include era2_common.forma
+&S(px,py,pz,sx,sy,sz) = box(sx,sy,sz,z0=pz) | bevel(all,0.0025) | move(px,py,0)
+&C(px,py,pz,rr,ln) = cyl(rr,ln,segs=28,z0=pz) | move(px,py,0)
+&LX(px,py,pz,rr,ln) = cyl(rr,ln,segs=28,axis=x,at=(px,py,pz))
+&LY(px,py,pz,rr,ln) = cyl(rr,ln,segs=28,axis=y,at=(px,py,pz))
+&BOLT4(hx,hy,pz,rr) = Q4(C(hx,hy,pz,rr,0.008))
+%% card
+board = box(0.20,0.14,0.006,z0=0.004) !paint_green Static
+edge = [box(0.010,0.012,0.007) | move(-0.075+0.015*i,-0.064,0.007) for i in range(11)] !bronze Static
+rim = box(0.012,0.14,0.022,z0=0) | move(0.102,0,0) !sheet Static
+%% flange_
+flange = C(0,0,0.226,0.050,0.024) | add(Q4(C(0.030,0.030,0.248,0.006,0.006))) !steel Static
+neck = C(0,0,0.196,0.036,0.032) !iron_cast Static
+%% motor_
+can = LX(0,0,0.060,0.050,0.15) | bevel(outer_rim,0.006) !paint_slate Static
+nose = box(0.016,0.108,0.108) | bevel(all,0.004) | move(0.080,0,0.060) !iron_cast Static
+shaft = LX(0.115,0,0.060,0.012,0.06) !steel Static
+holes_ = [LX(0.0885,0.044*cos(45+90*i),0.060+0.044*sin(45+90*i),0.006,0.004) for i in range(4)] !steel Static
+== mounting_rail
+strip = B(0,0,0,0.34,0.050,0.004) | add(TW(B(0,0.024,0,0.34,0.004,0.016))) | add(TW(B(0,0.030,0.012,0.34,0.012,0.004))) | cut([box(0.026,0.010,0.02) | move(-0.135+0.045*i,0,0) for i in range(7)]) !steel Static
+== module_casing
+case = box(0.07,0.16,0.17,z0=0) | bevel(all,0.005) | cut(box(0.058,0.17,0.15) | move(0,0.02,0.085)) !paint_slate Static
+slits = [box(0.05,0.004,0.004) | move(0,-0.081,0.03+0.012*i) for i in range(10)] !rubber Static
+hook_ = S(0,0.02,-0.010,0.05,0.03,0.014) !paint_ochre Static
+== backplane_connector
+body = S(0,0,0,0.12,0.034,0.030) !rubber Static
+pins = [box(0.004,0.004,0.030) | move(-0.048+0.012*(i%9),-0.007+0.014*int(i/9),0.042) for i in range(18)] !bronze Static
+ears = TU(S(0.066,0,0,0.022,0.030,0.012)) !paint_ochre Static
+== core_board
+%card
+chip = S(-0.03,0.02,0.010,0.052,0.052,0.010) !rubber Static
+legs = TW([box(0.003,0.008,0.004) | move(-0.052+0.0055*i,0.050,0.012) for i in range(9)]) | move(0,0,0) !steel Static
+mems = [S(0.030+0.028*i,0.035,0.010,0.020,0.040,0.008) for i in range(2)] !rubber Static
+can = LX(0.044,-0.020,0.018,0.008,0.030) !sheet Static
+cell_ = C(-0.066,-0.028,0.010,0.020,0.006) !steel Static
+== input_board
+%card
+chips = [S(-0.070+0.040*(i%4),0.012+0.034*int(i/4),0.010,0.022,0.018,0.010) for i in range(8)] !rubber Static
+dots = [C(-0.077+0.040*(i%4),0.017+0.034*int(i/4),0.020,0.002,0.001) for i in range(8)] !ceramic Static
+res = [LX(-0.070+0.040*(i%4),-0.012-0.014*int(i/4),0.013,0.004,0.018) for i in range(8)] !paint_ochre Static
+== output_board
+%card
+drivers = [S(-0.077+0.022*i,0.036,0.010,0.012,0.010,0.030) for i in range(8)] !rubber Static
+tabs = [B(-0.077+0.022*i,0.042,0.018,0.012,0.003,0.034) for i in range(8)] !copper Static
+fuses = [LY(-0.077+0.022*i,-0.006,0.017,0.006,0.034) for i in range(8)] !glass Static
+== converter_board
+%card
+shield = S(-0.040,0.018,0.010,0.080,0.070,0.018) !sheet Static
+chip = S(0.045,0.022,0.010,0.046,0.026,0.009) !rubber Static
+pots = [S(0.030+0.018*i,-0.024,0.010,0.013,0.013,0.013) for i in range(3)] !paint_slate Static
+screws = [C(0.030+0.018*i,-0.024,0.022,0.004,0.003) for i in range(3)] !bronze Static
+== isolator_chip
+body = S(0,0,0.014,0.060,0.042,0.022) !paint_slate Static
+legs = TW([box(0.006,0.016,0.004) | move(-0.018+0.018*i,0.028,0.018) for i in range(3)]) | add(TW([box(0.006,0.004,0.020) | move(-0.018+0.018*i,0.036,0.010) for i in range(3)])) !steel Static
+split_ = B(0,0,0.0355,0.004,0.036,0.001) !ceramic Static
+eyes = TU(C(0.014,0,0.0350,0.005,0.002)) !paint_red Static
+== plc_memory
+body = S(0,0,0,0.050,0.090,0.018) !paint_ochre Static
+label_ = B(0,0.006,0.0178,0.036,0.044,0.001) !ceramic Static
+teeth = [B(-0.018+0.006*i,-0.050,0.004,0.004,0.014,0.006) for i in range(7)] !bronze Static
+grip = [B(0,0.034+0.005*i,0.0178,0.036,0.002,0.002) for i in range(3)] !rubber Static
+== touch_glass
+pane = box(0.26,0.17,0.005,z0=0.003) | bevel(all,0.0015) !glass Static
+frame_ = box(0.27,0.18,0.004,z0=0) | cut(box(0.234,0.144,0.02)) !rubber Static
+tail = B(0.05,-0.115,0.002,0.050,0.060,0.0015) !paint_ochre Static
+lines_ = [B(-0.108+0.024*i,0,0.0082,0.0008,0.140,0.0004) for i in range(10)] !copper Static
+== load_cell
+bar = box(0.18,0.036,0.040,z0=0) | bevel(all,0.002) | cut(LY(-0.020,0,0.020,0.013,0.1)) | cut(LY(0.020,0,0.020,0.013,0.1)) | cut(box(0.04,0.1,0.010) | move(0,0,0.020)) !steel Static
+holes_ = TU(C(0.066,0,0.0395,0.008,0.002)) !rubber Static
+foil = B(0,0,0.0398,0.050,0.024,0.001) !copper Static
+wires = [tube([(-0.02+0.012*i,0.010,0.041),(-0.05,0.030+0.004*i,0.050),(-0.11,0.034+0.004*i,0.010)],r=0.002) for i in range(4)] !paint_red Static
+== servo_motor
+%motor_
+back = LX(-0.092,0,0.060,0.042,0.036) | bevel(outer_rim,0.004) !rubber Static
+plugs = TU(C(0.022,0,0.106,0.014,0.030)) | move(-0.03,0,0) !bronze Static
+band = LX(0.02,0,0.060,0.0505,0.014) !paint_ochre Static
+== stepper_motor
+stack_ = box(0.070,0.104,0.104) | bevel(all,0.010) | move(0,0,0.056) !steel Static
+ends = TU(box(0.026,0.108,0.108) | bevel(all,0.010) | move(0.046,0,0.056)) !iron_cast Static
+seams = [box(0.0012,0.1045,0.1045) | bevel(all,0.010) | move(-0.028+0.008*i,0,0.056) for i in range(8)] !rubber Static
+shaft = LX(0.086,0,0.056,0.010,0.060) !steel Static
+tail = [tube([(-0.05,-0.012+0.008*i,0.02),(-0.09,-0.016+0.010*i,0.010),(-0.13,-0.018+0.012*i,0.006)],r=0.0026) for i in range(4)] !paint_red Static
+== encoder_disc
+disc = PZ(0,0,0,0.090,0.014,0.003) !glass Static
+marks = [box(0.018,0.0018,0.0008) | move(0.076,0,0.0034) | rot(0,0,6*i) for i in range(60)] !rubber Static
+hub = PZ(0,0,0,0.024,0.013,0.010) !bronze Static
+== position_encoder
+case = LX(0,0,0.050,0.048,0.040) | bevel(outer_rim,0.004) !sheet Static
+face = LX(0.022,0,0.050,0.030,0.006) !iron_cast Static
+shaft = LX(0.040,0,0.050,0.007,0.040) !steel Static
+plug = LY(0,-0.055,0.050,0.013,0.030) !bronze Static
+mark = B(-0.0,0,0.0975,0.030,0.010,0.001) !paint_green Static
+== motor_brake
+ring_ = LX(0,0,0.060,0.060,0.024) | cut(LX(0,0,0.060,0.018,0.1)) !iron_cast Static
+lining = LX(0.016,0,0.060,0.052,0.008) | cut(LX(0.016,0,0.060,0.024,0.1)) !handle Static
+plate = LX(0.026,0,0.060,0.056,0.010) | cut(LX(0.026,0,0.060,0.018,0.1)) !steel Static
+springs = [LX(0.006,0.040*cos(60*i),0.060+0.040*sin(60*i),0.007,0.052) for i in range(6)] !paint_red Static
+tail = tube([(-0.01,0.045,0.030),(-0.03,0.080,0.012),(-0.05,0.120,0.006)],r=0.004) !rubber Static
+== ball_screw
+shaft = LX(0,0,0.040,0.014,0.40) !steel Static
+thread_ = [torus(0.0145,0.0022) | rot(0,90,0) | move(-0.170+0.011*i,0,0.040) for i in range(32)] !sheet Static
+nut = LX(0.03,0,0.040,0.030,0.070) | add(LX(0.068,0,0.040,0.044,0.012)) !bronze Static
+balls = [sphere(0.0045,segs=10) | move(-0.008,0.024*cos(45*i),0.040+0.024*sin(45*i)) for i in range(8)] !sheet Static
+== linear_rail
+rail = B(0,0,0,0.38,0.030,0.026) | cut(TW(LX(0,0.017,0.016,0.006,1.0))) !steel Static
+holes_ = [C(-0.16+0.064*i,0,0.0245,0.007,0.002) for i in range(6)] !rubber Static
+car = B(0.03,0,0.008,0.090,0.066,0.036) | bevel(all,0.003) | cut(B(0.03,0,0,0.2,0.032,0.029)) !iron_cast Static
+ends = TU(B(0.049,0,0.010,0.008,0.062,0.032) | cut(B(0.049,0,0,0.1,0.032,0.027))) | move(0.03,0,0) !paint_green Static
+%% drive_
+case = S(0,0,0,0.080,0.13,0.20) !paint_slate Static
+fins = [B(-0.050,-0.054+0.012*i,0.010,0.024,0.003,0.18) for i in range(10)] !sheet Static
+blocks = S(0.044,0,0.014,0.016,0.10,0.030) !paint_green Static
+heads = [LX(0.053,-0.040+0.016*i,0.030,0.005,0.003) for i in range(6)] !bronze Static
+== servo_drive
+%drive_
+window = B(0.040,0,0.150,0.003,0.070,0.026) !glass Static
+keys_ = [LX(0.042,-0.027+0.018*i,0.130,0.006,0.005) for i in range(4)] !ceramic Static
+socket = B(0.041,0,0.075,0.004,0.060,0.024) !rubber Static
+== stepper_drive
+%drive_
+dips = [B(0.041,-0.032+0.0092*i,0.120,0.005,0.006,0.016) for i in range(8)] !ceramic Static
+knob = LX(0.044,0,0.080,0.014,0.010) !paint_red Static
+== reduction_gear
+ring_ = PZ(0,0,0,0.080,0.058,0.050) | bevel(outer_rim,0.003) !iron_cast Static
+flex = PZ(0,0,0.004,0.054,0.046,0.050) !steel Static
+teeth = [box(0.004,0.003,0.044,z0=0.004) | move(0.056,0,0) | rot(0,0,9*i) for i in range(40)] !bronze Static
+cam = C(0,0,0.010,0.034,0.040) | scale(1.2,0.95,1) !paint_slate Static
+bolts = [C(0.069,0,0.048,0.005,0.006) | rot(0,0,30*i) for i in range(12)] !steel Static
+== robot_foot
+plate = S(0,0,0,0.22,0.22,0.020) !iron_cast Static
+cone_ = cone(0.090,0.066,0.090) | move(0,0,0.065) !paint_ochre Static
+ring_ = PZ(0,0,0.108,0.074,0.040,0.018) !steel Static
+bolts = BOLT4(0.092,0.092,0.020,0.009) !steel Static
+== robot_link
+body = LY(-0.12,0,0.050,0.046,0.060) | add(LY(0.12,0,0.050,0.036,0.060)) | add(extrude2d([(-0.12,0.006),(0.12,0.016),(0.12,0.084),(-0.12,0.094)],-0.022,0.022) | rot(90,0,0)) | cut(LY(-0.12,0,0.050,0.028,0.2)) | cut(LY(0.12,0,0.050,0.020,0.2)) !paint_ochre Static
+rims = TW(PZ(0,0,0,0.034,0.028,0.003) | rot(90,0,0) | move(-0.12,0.033,0.050)) | add(TW(PZ(0,0,0,0.026,0.020,0.003) | rot(90,0,0) | move(0.12,0.033,0.050))) !steel Static
+%% joint_
+body = LX(0,0,0.070,0.066,0.10) | bevel(outer_rim,0.008) !paint_ochre Static
+ring_ = LX(0.058,0,0.070,0.056,0.020) !steel Static
+back = LX(-0.070,0,0.070,0.044,0.050) | bevel(outer_rim,0.006) !rubber Static
+bolts = [LX(0.070,0.044*cos(45*i),0.070+0.044*sin(45*i),0.005,0.006) for i in range(8)] !iron_cast Static
+plug = C(0,0,0.132,0.013,0.024) !bronze Static
+== robot_joint
+%joint_
+== heavy_joint
+%joint_
+foot = S(0,0,0,0.12,0.16,0.024) | add(TW(S(0,0.060,0.02,0.08,0.020,0.050))) !iron_cast Static
+twin = LX(-0.070,0.062,0.110,0.030,0.090) !paint_slate Static
+== cable_harness
+loom = [tube([(-0.16,-0.010+0.005*(i%4),0.010+0.006*int(i/4)),(-0.06,0.050+0.005*(i%4),0.012+0.006*int(i/4)),(0.05,-0.040+0.005*(i%4),0.012+0.006*int(i/4)),(0.16,0.010+0.005*(i%4),0.010+0.006*int(i/4))],r=0.0032) for i in range(8)] !rubber Static
+ties = B(-0.06,0.052,0.004,0.012,0.032,0.022) | add(B(0.05,-0.034,0.004,0.012,0.032,0.022)) !ceramic Static
+plugs = TU(LX(0.178,0,0.014,0.016,0.044)) !bronze Static
+== robot_controller
+case = S(0,0,0,0.16,0.24,0.17) !paint_slate Static
+face = B(0.081,0,0.012,0.004,0.22,0.146) !sheet Static
+fan = LX(0.083,0.060,0.115,0.034,0.004) | cut([box(0.02,0.004,0.060) | rot(30*i,0,0) | move(0.084,0.060,0.115) for i in range(6)]) !iron_cast Static
+sockets = [LX(0.086,-0.080+0.036*(i%5),0.044,0.012,0.010) for i in range(5)] !bronze Static
+window = B(0.083,-0.050,0.095,0.003,0.080,0.040) !glass Static
+stop = LX(0.090,-0.050,0.078,0.010,0.016) !paint_red Static
+== tool_flange
+%flange_
+== gripper_jaw
+bar = S(0,0,0.06,0.030,0.050,0.090) !steel Static
+finger = S(0.010,0,0,0.014,0.044,0.070) !steel Static
+pad = B(0.0185,0,0.004,0.006,0.040,0.044) !rubber Static
+bolts = TW(LX(0.016,0.014,0.120,0.005,0.006)) !iron_cast Static
+== suction_cup
+cup = revolve([(0.0,0.040),(0.012,0.040),(0.016,0.030),(0.024,0.028),(0.020,0.020),(0.030,0.018),(0.026,0.010),(0.044,0.0),(0.040,0.0),(0.018,0.014),(0.0,0.014)],segs=40) !rubber Static
+stem = C(0,0,0.038,0.010,0.040) !bronze Static
+hexa = cyl(0.017,0.010,segs=6,z0=0.050) !steel Static
+== teach_pendant
+case = S(0,0,0,0.15,0.24,0.030) !paint_ochre Static
+face = B(0,0.030,0.029,0.120,0.120,0.002) !rubber Static
+window = B(0,0.040,0.0308,0.106,0.088,0.001) !glass Static
+keys_ = [C(-0.045+0.022*(i%5),-0.052-0.020*int(i/5),0.029,0.007,0.005) for i in range(15)] !ceramic Static
+stop = C(0.052,0.106,0.029,0.012,0.014) !paint_red Static
+cable_ = tube([(0,-0.12,0.015),(0.02,-0.17,0.010),(0.09,-0.18,0.006),(0.14,-0.12,0.006)],r=0.006) !rubber Static
+== gantry_beam
+box_ = B(0,0,0,0.42,0.10,0.10) | cut(B(0,0,0.010,0.5,0.080,0.080)) | cut([LY(-0.15+0.10*i,0,0.050,0.024,0.3) for i in range(4)]) !paint_ochre Static
+ends = TU(B(0.208,0,-0.012,0.010,0.13,0.124)) | cut(B(0,0,0.010,0.5,0.080,0.080)) !iron_cast Static
+rail = B(0,0,0.100,0.40,0.022,0.014) !steel Static
+== electric_gripper
+%flange_
+body = S(0,0,0.110,0.080,0.120,0.088) !paint_slate Static
+slide_ = B(0,0,0.098,0.040,0.150,0.014) !steel Static
+fingers = TW(S(0,0.056,0.0,0.030,0.014,0.100)) !steel Static
+pads = TW(B(0,0.0475,0.006,0.026,0.004,0.040)) !rubber Static
+plug = LX(0.050,0.020,0.160,0.010,0.024) !bronze Static
+== heavy_gripper
+%flange_
+body = S(0,0,0.120,0.18,0.24,0.078) !paint_ochre Static
+rams = TW(LY(0,0.140,0.150,0.026,0.060)) !steel Static
+arms = TW(S(0,0.160,0.0,0.16,0.022,0.170)) !iron_cast Static
+teeth = TW([B(-0.060+0.040*i,0.143,0.004,0.024,0.012,0.040) for i in range(4)]) !rubber Static
+== vacuum_gripper
+%flange_
+plate = S(0,0,0.150,0.24,0.24,0.020) !sheet Static
+box_ = S(0,0,0.168,0.12,0.12,0.030) !paint_slate Static
+stems = Q4(C(0.085,0.085,0.060,0.009,0.095)) !bronze Static
+cups = Q4(cone(0.040,0.012,0.055) | move(0.085,0.085,0.030)) !rubber Static
+hose = [tube([(0.04,0.04,0.190),(0.085,0.085,0.215),(0.085,0.085,0.165)],r=0.007) | rot(0,0,90*i) for i in range(4)] !rubber Static
+== camera_tool
+%flange_
+body = S(0,0,0.090,0.080,0.080,0.108) !paint_slate Static
+tube_ = C(0,0,0.030,0.028,0.062) !iron_cast Static
+lens = C(0,0,0.024,0.022,0.010) !glass Static
+ring_ = PZ(0,0,0.036,0.052,0.036,0.012) !ceramic Static
+plug = LX(0.050,0,0.160,0.010,0.024) !bronze Static
+== assembly_tool
+%flange_
+body = C(0,0,0.110,0.044,0.088) | bevel(outer_rim,0.006) !paint_green Static
+driver = C(0,0,0.040,0.012,0.072) | add(cyl(0.007,0.045,segs=6,z0=0.0)) !steel Static
+iron_ = C(0.050,0,0.070,0.010,0.090) | add(cone(0.003,0.010,0.050) | move(0.050,0,0.045)) !bronze Static
+reel = LY(-0.056,0,0.150,0.030,0.030) !handle Static
+wire_ = LY(-0.056,0,0.150,0.022,0.032) !sheet Static

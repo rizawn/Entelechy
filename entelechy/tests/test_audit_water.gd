@@ -20,7 +20,7 @@ func _give(c: Vector2i, medium: String) -> void:
 func _every_side(medium: String, source: String) -> void:
 	for kind: String in BuildingDB.kinds():
 		var info: Dictionary = BuildingDB.INFO[kind]
-		if info.get(medium) == null or BuildingDB.digs(kind) or kind in ["water_intake", "waterwheel"] or PlantSim.capacity({"kind": kind}, medium) <= 0.0:
+		if info.get(medium) == null or BuildingDB.digs(kind) or kind in ["water_intake", "waterwheel", "hydro_turbine"] or PlantSim.capacity({"kind": kind}, medium) <= 0.0:
 			continue
 		var why: String = ""
 		for rot in 4:

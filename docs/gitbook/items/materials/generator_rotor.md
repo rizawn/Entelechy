@@ -18,10 +18,10 @@ The turning half of a dynamo or motor.
 
 ## Main uses
 
-- Goes into: [Small dynamo](../power/small_dynamo.md), [Small motor](../power/small_motor.md)
+- Goes into: [Small dynamo](../power/small_dynamo.md), [Small motor](../power/small_motor.md), [Hand generator](../electrical/hand_generator.md)
 
 ## Related
 
-[Copper coil](../materials/coil.md), [Iron rod](../materials/iron_rod.md), [Bearing](../materials/bearing.md), [Iron gear](../materials/iron_gear.md), [Small dynamo](../power/small_dynamo.md), [Small motor](../power/small_motor.md)
+[Copper coil](../materials/coil.md), [Iron rod](../materials/iron_rod.md), [Bearing](../materials/bearing.md), [Iron gear](../materials/iron_gear.md), [Small dynamo](../power/small_dynamo.md), [Small motor](../power/small_motor.md), [Hand generator](../electrical/hand_generator.md)
 
 [All materials and parts](README.md)

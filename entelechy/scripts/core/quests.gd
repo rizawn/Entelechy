@@ -1,13 +1,13 @@
 class_name Quests
 extends RefCounted
-## The roadmap: Era I has seven stages, the bridge to steam (Era 1.5) six phases, Era II eight stages, each with goals that are checked against what the player
+## The roadmap: Era I has seven stages, the bridge to steam (Era 1.5) six phases, Era II eight stages, Era III seven, each with goals that are checked against what the player
 ## really did (GameSession.stats) and what the machines really do (MechSim). Finishing a stage
 ## unlocks the machines of the next. Creative worlds have everything unlocked and no goals.
 ## What a phase's own experiment needs is unlocked by the phase before it or by itself, never later.
-## Each phase of the bridge ends with a record at the research desk. Eras III to V are announced, not playable.
+## Each phase of the bridge ends with a record at the research desk. Eras IV and V are announced, not playable.
 
 ## goal: [id, text, stat or "live", needed amount]
-static var TIERS: Array[Dictionary] = FIRST_TIERS + EraTwo.STAGES
+static var TIERS: Array[Dictionary] = FIRST_TIERS + EraTwo.STAGES + EraThree.STAGES + EraFour.STAGES + EraFive.STAGES + EraSix.STAGES
 const FIRST_TIERS: Array[Dictionary] = [
 	{"name": "Primitive workshop", "unlocks": ["workbench", "crank", "shaft", "crusher", "load", "foundation", "post", "wall_log", "fence", "gate", "floor_stone", "ramp_stone"],
 		"why": "Hands and raw materials. A crank turns muscle into rotation.",
@@ -106,22 +106,37 @@ const FIRST_TIERS: Array[Dictionary] = [
 const ERA_ONE: int = 7
 ## The last phase of the bridge; what follows is Era II.
 const BRIDGE: int = 13
+## Last stage of Era II.
+const ERA_TWO: int = 21
+## Last phase of Era III.
+const ERA_THREE: int = 28
+## Where one era ends and the next begins.
+## Last phase of Era IV.
+const ERA_FOUR: int = 35
+const ENDS: Array = [ERA_ONE, BRIDGE, ERA_TWO, ERA_THREE, ERA_FOUR]
 
 const ERAS: Array[Dictionary] = [
 	{"name": "Era I: Mechanical industry", "text": "Rotation, gears, water power and the first automatic line."},
 	{"name": "Era 1.5: Steambridge", "text": "Fire, water, steam and the first current, built on the shafts you have."},
 	{"name": "Era II: Industrial Revolution", "text": "Concrete, steel, kilowatts and machines that make machines."},
-	{"name": "Era III: Electrical age", "text": "Planned for v0.5.0. Not in this version."},
-	{"name": "Era IV: Electronic and digital age", "text": "Planned for v0.6.0. Not in this version."},
+	{"name": "Era III: Electrical Revolution", "text": "Generators, motors, transformers, relays, batteries and an electric railway, on the steam you have."},
+	{"name": "Era IV: Electronic and digital age", "text": "Silicon, transistors, chips, circuit boards, a computer you program yourself and controllers in every machine."},
+	{"name": "Era V: Advanced materials and programmable circuits", "text": "New boards and insulation, logic from single gates, circuits you draw, prove, make by the dozen and set to work."},
 ]
 
 
-## "Era I, stage 3 of 7", "Era 1.5, phase A" or "Era II, stage 1 of 8".
+## "Era I, stage 3 of 7", "Era 1.5, phase A", "Era II, stage 1 of 8", "Era III, phase A" or "Era IV, phase A".
 static func place_name(t: int) -> String:
 	if t > TIERS.size():
-		return "Era II complete"
+		return "Era V complete"
+	if t > ERA_FOUR:
+		return "Era V, phase %s" % "ABCDEFG"[t - ERA_FOUR - 1]
+	if t > ERA_THREE:
+		return "Era IV, phase %s" % "ABCDEFG"[t - ERA_THREE - 1]
+	if t > ERA_TWO:
+		return "Era III, phase %s" % "ABCDEFG"[t - ERA_TWO - 1]
 	if t > BRIDGE:
-		return "Era II, stage %d of %d" % [t - BRIDGE, TIERS.size() - BRIDGE]
+		return "Era II, stage %d of %d" % [t - BRIDGE, ERA_TWO - BRIDGE]
 	return "Era I, stage %d of %d" % [t, ERA_ONE] if t <= ERA_ONE else "Era 1.5, phase %s" % "ABCDEF"[t - ERA_ONE - 1]
 
 
@@ -131,7 +146,7 @@ static func record(s: GameSession, sim: MechSim) -> Dictionary:
 	if s.is_creative():
 		return {"ok": false, "reason": "Creative world: everything is known already"}
 	if t <= ERA_ONE or t > BRIDGE:
-		return {"ok": false, "reason": "Finish Era I first" if t <= ERA_ONE else "Every phase is recorded. The goals of Era II count while you work."}
+		return {"ok": false, "reason": "Finish Era I first" if t <= ERA_ONE else "Every phase is recorded. The goals of later eras count while you work."}
 	for g: Dictionary in goals_of(s, t, sim):
 		if not g["done"] and not String(g["key"]).ends_with(".record") and int(g["have"]) < int(g["need"]):
 			return {"ok": false, "reason": "Not proved yet: %s" % g["text"]}
@@ -196,13 +211,27 @@ static func grant_legacy(s: GameSession) -> void:
 			s.goals[goal_key(t + 1, g[0])] = true
 
 
+## "any:item" counts what was made by hand and by machine; boards and chips count whatever their design.
+static func _counted(s: GameSession, stat: String) -> int:
+	if stat in ["made_board", "made_chip"]:
+		var of: PackedStringArray = ["made:board_d", "crafted:board_d"] if stat == "made_board" else ["made:ic_", "made:chip_d"]
+		var sum: int = 0
+		for key: String in s.stats:
+			if (key.begins_with(of[0]) or key.begins_with(of[1])) and not key in ["made:ic_package", "made:ic_socket", "made:board_d0", "crafted:board_d0"]:
+				sum += int(s.stats[key])
+		return sum
+	if stat.begins_with("any:"):
+		return int(s.stats.get("made:" + stat.substr(4), 0)) + int(s.stats.get("crafted:" + stat.substr(4), 0))
+	return int(s.stats.get(stat, 0))
+
+
 ## [{key, text, have, need, done}] of a stage.
 static func goals_of(s: GameSession, t: int, sim: MechSim) -> Array[Dictionary]:
 	var out: Array[Dictionary] = []
 	for g: Array in TIERS[t - 1]["goals"]:
 		var key: String = goal_key(t, g[0])
 		var done: bool = s.goals.has(key)
-		var have: int = int(g[3]) if done else mini(_live(g[0], s, sim) if g[2] == "live" else int(s.stats.get(g[2], 0)), int(g[3]))
+		var have: int = int(g[3]) if done else mini(_live(g[0], s, sim) if g[2] == "live" else _counted(s, g[2]), int(g[3]))
 		out.append({"key": key, "text": g[1], "have": have, "need": int(g[3]), "done": done})
 	return out
 
@@ -236,11 +265,14 @@ static func _live(id: String, s: GameSession, sim: MechSim) -> int:
 		return best
 	if id == "steam":
 		return int(s.buildings.keys().any(func(c: Vector2i) -> bool: return s.buildings[c]["kind"] == "boiler" and PlantSim.pressure(s.buildings[c]) > 0.5))
-	if id in ["volts", "watts"]:
-		for c: Vector2i in sim.plant.seen:
-			var used: float = float(sim.plant.seen[c].get("used", 0.0))
-			best = best + int(used) if id == "watts" else maxi(best, int(used > 5.0 and s.buildings[c]["kind"] == "electric_lamp"))
-		return best
+	if EraSixGoals.IDS.has(id):
+		return EraSixGoals.have(id, s, sim)
+	if EraFiveGoals.IDS.has(id):
+		return EraFiveGoals.have(id, s, sim)
+	if EraFourGoals.IDS.has(id):
+		return EraFourGoals.have(id, s, sim)
+	if CircuitGoals.IDS.has(id):
+		return CircuitGoals.have(id, s, sim)
 	if id in ["boiler", "accumulate", "tank", "hall"]:
 		for c: Vector2i in s.buildings:
 			var b: Dictionary = s.buildings[c]
@@ -253,10 +285,6 @@ static func _live(id: String, s: GameSession, sim: MechSim) -> int:
 					best = maxi(best, int(float(b.get("water", 0.0))))
 		for k: Vector3i in (s.structures if id == "hall" else {}):
 			best += int(s.structures[k]["kind"] in ["steel_roof", "glass_roof"])
-		return best
-	if id == "kilowatt":
-		for c: Vector2i in sim.plant.seen:
-			best += int(sim.plant.seen[c].get("used", 0.0))
 		return best
 	var working: Dictionary = {} # network id -> {cell: kind} of processing machines at work
 	for cell: Vector2i in sim.net.node_of:

@@ -18,10 +18,10 @@ Milled teeth that mesh without play.
 
 ## Main uses
 
-- Goes into: [Turbine rotor](../materials/turbine_rotor.md), [Industrial gearbox](../power/industrial_gearbox.md), [Industrial assembler](../manufacturing/industrial_assembler.md)
+- Goes into: [Turbine rotor](../materials/turbine_rotor.md), [Industrial gearbox](../power/industrial_gearbox.md), [Industrial assembler](../manufacturing/industrial_assembler.md), [Crystal grower](../thermal/crystal_grower.md), [Electronics assembler](../manufacturing/electronics_assembler.md), [Component placer](../manufacturing/component_placer.md), [Pattern projector](../manufacturing/pattern_projector.md), [Die bonder](../manufacturing/die_bonder.md), [Foil mill](../manufacturing/foil_mill.md), [Industrial electronics assembler](../manufacturing/industrial_electronics_assembler.md)
 
 ## Related
 
-[Steel ingot](../materials/steel_ingot.md), [Turbine rotor](../materials/turbine_rotor.md), [Industrial gearbox](../power/industrial_gearbox.md), [Industrial assembler](../manufacturing/industrial_assembler.md)
+[Steel ingot](../materials/steel_ingot.md), [Turbine rotor](../materials/turbine_rotor.md), [Industrial gearbox](../power/industrial_gearbox.md), [Industrial assembler](../manufacturing/industrial_assembler.md), [Crystal grower](../thermal/crystal_grower.md), [Electronics assembler](../manufacturing/electronics_assembler.md), [Component placer](../manufacturing/component_placer.md), [Pattern projector](../manufacturing/pattern_projector.md), [Die bonder](../manufacturing/die_bonder.md), [Foil mill](../manufacturing/foil_mill.md) and 1 more
 
 [All materials and parts](README.md)

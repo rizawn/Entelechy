@@ -5,12 +5,14 @@ extends RefCounted
 ## native core has worked out.
 
 const COOL_W: float = 6000.0 # of a condenser, and of every radiator on it
+const TOWER_W: float = 24000.0 # of a forced cooler while its fan runs
 const CATCH: float = 0.7 # share of a fire's loss that a heat exchanger gets hold of
 const LITRE_J: float = 272000.0 # carried by the steam of one litre, PLANT_STEAM_J_L
 
 var plant: PlantSim = null
 var _condensers: Dictionary = {} # engine cell -> [condenser cells]
 var _cooling: Dictionary = {} # condenser cell -> W
+var _towers: Dictionary = {} # condenser cell -> [forced coolers]
 var _exchangers: Dictionary = {} # fire cell -> its heat exchanger
 var _left: Dictionary = {} # condenser cell -> J it can still take away in this step
 
@@ -22,6 +24,7 @@ func _init(p: PlantSim) -> void:
 func refresh(cells: Array) -> void:
 	_condensers.clear()
 	_cooling.clear()
+	_towers.clear()
 	_exchangers.clear()
 	for c: Vector2i in cells:
 		var kind: String = plant.session.buildings[c]["kind"]
@@ -31,6 +34,8 @@ func refresh(cells: Array) -> void:
 				var other: String = BuildingDB.like(plant.session.buildings[n]["kind"])
 				if other == "radiator":
 					_cooling[c] += COOL_W
+				elif other == "cooling_tower":
+					(_towers.get_or_add(c, []) as Array).append(n)
 				elif other in ["steam_crank", "steam_engine"]:
 					(_condensers.get_or_add(n, []) as Array).append(c)
 		elif kind == "heat_exchanger":
@@ -55,7 +60,7 @@ func source_of(c: Vector2i) -> Variant:
 
 
 func cooling_of(c: Vector2i) -> float:
-	return _cooling.get(c, 0.0)
+	return float(_cooling.get(c, 0.0)) + TOWER_W * (_towers.get(c, []) as Array).filter(func(t: Vector2i) -> bool: return Circuits.runs(plant.session.buildings[t])).size()
 
 
 ## Has an engine, or this one, beside it to take exhaust from.
@@ -72,11 +77,11 @@ func condense(engine: Vector2i, joules: float, work: float) -> void:
 		if exhaust <= 0.0:
 			return
 		var b: Dictionary = plant.session.buildings[c]
-		var share: float = minf(float(_left.get(c, _cooling[c] * PlantSim.STEP)) / exhaust, 1.0)
+		var share: float = minf(float(_left.get(c, cooling_of(c) * PlantSim.STEP)) / exhaust, 1.0)
 		var got: float = minf(litres * share, PlantSim.capacity(b, "water") - float(b.get("water", 0.0)))
 		if got <= 0.0:
 			continue
-		_left[c] = float(_left.get(c, _cooling[c] * PlantSim.STEP)) - exhaust * got / litres
+		_left[c] = float(_left.get(c, cooling_of(c) * PlantSim.STEP)) - exhaust * got / litres
 		b["water"] = float(b.get("water", 0.0)) + got
 		var before: int = int(plant.session.ledger.get("condensed", 0.0))
 		plant.count("condensed", got)

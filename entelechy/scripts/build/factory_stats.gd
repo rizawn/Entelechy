@@ -133,22 +133,33 @@ func bottlenecks() -> PackedStringArray:
 
 # ---------------------------------------------------------------- planning
 
-## What it takes to make `per_minute` of an item with every shaft at `rpm`:
-## {steps: [{recipe, runs, machines, exact, watts}], raw: {item: per minute}}.
+## What it takes to make `per_minute` of an item with every shaft at `rpm`; machines with a motor of their own turn
+## as fast as that does. {steps: [{recipe, runs, machines, exact, by, watts, litres}], raw: {item: per minute}}.
+## `by`: shaft, steam, fire or current, with the watts it takes of it; `litres` of water a minute. `on_the_way`: every
+## good that is made and used up again, {item: per minute}.
 static func plan(item: String, per_minute: float, rpm: float) -> Dictionary:
 	var runs: Dictionary = {}
 	var raw: Dictionary = {}
-	_plan_into(item, per_minute, runs, raw, [])
+	var between: Dictionary = {}
+	_plan_into(item, per_minute, runs, raw, [], between)
+	between.erase(item)
 	var steps: Array[Dictionary] = []
 	for id: String in runs:
-		var rate: float = RecipeDB.rate(id, rpm)
+		var r: Dictionary = RecipeDB.RECIPES[id]
+		var info: Dictionary = BuildingDB.INFO.get(r["at"], {})
+		var el: Dictionary = EraThree.el_of(r["at"])
+		var turns: float = float(el["rpm"]) if el.has("rpm") else 60.0 if info.has("watts") else rpm
+		var rate: float = RecipeDB.rate(id, turns)
 		var exact: float = runs[id] / rate if rate > 0.0 else INF
-		steps.append({"recipe": id, "runs": runs[id], "exact": exact, "machines": ceili(exact - 1.0e-6) if rate > 0.0 else -1,
-			"watts": float(RecipeDB.RECIPES[id].get("load", 0.0)) * rpm * TAU / 60.0 * exact if rate > 0.0 else 0.0})
-	return {"steps": steps, "raw": raw}
+		var one: float = 2400.0 * float(info.get("scale", 1.0)) if r.has("heat") else float(info["watts"]) if info.has("watts") else float(r.get("load", 0.0)) * turns * TAU / 60.0
+		if el.has("rpm"):
+			one = (one + float(info.get("friction", 0.0)) * turns * TAU / 60.0) / float(el["eff"])
+		steps.append({"recipe": id, "runs": runs[id], "exact": exact, "machines": ceili(exact - 1.0e-6) if rate > 0.0 else -1, "watts": one * exact if rate > 0.0 else 0.0,
+			"by": "current" if not el.is_empty() else "fire" if r.has("heat") else "steam" if info.has("watts") else "shaft", "litres": float(r.get("litres", 0.0)) * runs[id]})
+	return {"steps": steps, "raw": raw, "on_the_way": between}
 
 
-static func _plan_into(item: String, amount: float, runs: Dictionary, raw: Dictionary, above: Array) -> void:
+static func _plan_into(item: String, amount: float, runs: Dictionary, raw: Dictionary, above: Array, between: Dictionary) -> void:
 	var id: String = ""
 	for r: String in RecipeDB.making(item):
 		if not RecipeDB.by_hand(r) and not RecipeDB.RECIPES[r].has("vein") and not above.has(r):
@@ -159,5 +170,6 @@ static func _plan_into(item: String, amount: float, runs: Dictionary, raw: Dicti
 		return
 	var n: float = amount / int(RecipeDB.RECIPES[id]["out"][item])
 	runs[id] = float(runs.get(id, 0.0)) + n
+	between[item] = float(between.get(item, 0.0)) + amount
 	for i: String in RecipeDB.RECIPES[id]["in"]:
-		_plan_into(i, n * int(RecipeDB.RECIPES[id]["in"][i]), runs, raw, above + [id])
+		_plan_into(i, n * int(RecipeDB.RECIPES[id]["in"][i]), runs, raw, above + [id], between)

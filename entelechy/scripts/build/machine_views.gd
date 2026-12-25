@@ -7,7 +7,7 @@ const CARGO_RANGE: float = 60.0
 const BELT_R: float = 0.30
 const BELT_W: float = 0.14
 ## Height of what a piece lies on, above the model's origin.
-static var ITEM_Y: Dictionary = BuildingDB.shared({"conveyor": 0.363, "conveyor_corner": 0.364, "inclined_conveyor": 0.37, "chute": 0.48, "hopper": 0.396, "splitter": 0.361, "merger": 0.361, "sorter": 0.361})
+static var ITEM_Y: Dictionary = BuildingDB.shared({"conveyor": 0.363, "conveyor_corner": 0.364, "inclined_conveyor": 0.37, "chute": 0.48, "hopper": 0.396, "splitter": 0.361, "merger": 0.361, "sorter": 0.361, "route_gate": 0.363})
 const OVERLAY_COLORS: Dictionary = {"running": Color(0.25, 0.95, 0.40), "idle": Color(1.0, 0.75, 0.25),
 	"stalled": Color(1.0, 0.25, 0.18), "invalid": Color(1.0, 0.25, 0.75)}
 

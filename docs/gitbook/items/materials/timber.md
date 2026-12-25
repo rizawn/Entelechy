@@ -19,10 +19,10 @@ A squared beam that carries load.
 
 ## Main uses
 
-- Goes into: [Sloped roof](../construction/roof_slope.md), [Roof corner](../construction/roof_corner.md), [Roof ridge](../construction/roof_ridge.md), [Stone window](../construction/window_stone.md), [Stone doorway](../construction/doorway_stone.md), [Gable wall](../construction/gable_wall.md), [Machine floor mount](../construction/upper_floor_mount.md), [Wooden rod](../materials/rod.md), [Coupling](../materials/coupling.md), [Bearing](../materials/bearing.md), [Machine frame](../materials/frame.md), [Brake](../power/brake.md), [Waterwheel](../power/waterwheel.md), [Open bin](../logistics/bin.md) and 17 more
+- Goes into: [Sloped roof](../construction/roof_slope.md), [Roof corner](../construction/roof_corner.md), [Roof ridge](../construction/roof_ridge.md), [Stone window](../construction/window_stone.md), [Stone doorway](../construction/doorway_stone.md), [Gable wall](../construction/gable_wall.md), [Machine floor mount](../construction/upper_floor_mount.md), [Wooden rod](../materials/rod.md), [Coupling](../materials/coupling.md), [Bearing](../materials/bearing.md), [Machine frame](../materials/frame.md), [Brake](../power/brake.md), [Waterwheel](../power/waterwheel.md), [Open bin](../logistics/bin.md) and 19 more
 
 ## Related
 
-[Wood](../resources/wood.md), [Sloped roof](../construction/roof_slope.md), [Roof corner](../construction/roof_corner.md), [Roof ridge](../construction/roof_ridge.md), [Stone window](../construction/window_stone.md), [Stone doorway](../construction/doorway_stone.md), [Gable wall](../construction/gable_wall.md), [Machine floor mount](../construction/upper_floor_mount.md), [Wooden rod](../materials/rod.md), [Coupling](../materials/coupling.md) and 22 more
+[Wood](../resources/wood.md), [Sloped roof](../construction/roof_slope.md), [Roof corner](../construction/roof_corner.md), [Roof ridge](../construction/roof_ridge.md), [Stone window](../construction/window_stone.md), [Stone doorway](../construction/doorway_stone.md), [Gable wall](../construction/gable_wall.md), [Machine floor mount](../construction/upper_floor_mount.md), [Wooden rod](../materials/rod.md), [Coupling](../materials/coupling.md) and 24 more
 
 [All materials and parts](README.md)

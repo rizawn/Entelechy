@@ -26,13 +26,17 @@ Winds coils evenly, the thick ones too.
 | Output ports | goods at the front |
 | Energy | shaft: every recipe below says its torque; friction 0.6 N·m on top |
 | Buffer | 20 pieces of each material from belts and arms |
-| Replaced in place by | none |
+| Replaced in place by | [Electric coil winder](../manufacturing/electric_coil_winder.md) |
 | Automation | belts dock to it by themselves, arms reach it |
 
 ### Recipes
 
 - 4 [Copper wire](../materials/copper_wire.md), 1 [Rubber sheet](../materials/rubber_sheet.md) → 1 [Copper coil](../materials/coil.md) (14.0 N·m, 7.5 runs a minute at 60 rpm)
 - 8 [Copper wire](../materials/copper_wire.md), 2 [Rubber sheet](../materials/rubber_sheet.md) → 1 [Heavy coil](../materials/heavy_coil.md) (20.0 N·m, 5.0 runs a minute at 60 rpm)
+- 4 [Magnet wire](../materials/magnet_wire.md), 1 [Magnetic core](../materials/magnet_core.md), 1 [Insulating paper](../materials/insulating_paper.md) → 3 [Electromagnet](../materials/electromagnet.md) (12.0 N·m, 7.5 runs a minute at 60 rpm)
+- 1 [Laminated core](../materials/laminated_core.md), 6 [Magnet wire](../materials/magnet_wire.md), 1 [Insulating paper](../materials/insulating_paper.md) → 1 [Wound stator](../materials/wound_stator.md) (16.0 N·m, 7.5 runs a minute at 60 rpm)
+- 2 [Laminated core](../materials/laminated_core.md), 9 [Magnet wire](../materials/magnet_wire.md), 2 [Insulating paper](../materials/insulating_paper.md) → 1 [Three-phase stator](../materials/three_phase_stator.md) (20.0 N·m, 5.0 runs a minute at 60 rpm)
+- 6 [Magnet wire](../materials/magnet_wire.md), 1 [Copper bar](../materials/copper_bar.md), 1 [Insulating paper](../materials/insulating_paper.md) → 1 [Transformer winding](../materials/transformer_coil.md) (18.0 N·m, 7.5 runs a minute at 60 rpm)
 
 ### What its panel says, and what to do
 
@@ -47,10 +51,10 @@ Winds coils evenly, the thick ones too.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric coil winder](../manufacturing/electric_coil_winder.md)
 
 ## Related
 
-[Steel machine frame](../materials/steel_frame.md), [Machine spindle](../materials/spindle.md), [Machined gear](../materials/steel_gear.md), [Coil winder](../tools/bench_winder.md)
+[Steel machine frame](../materials/steel_frame.md), [Machine spindle](../materials/spindle.md), [Machined gear](../materials/steel_gear.md), [Coil winder](../tools/bench_winder.md), [Electric coil winder](../manufacturing/electric_coil_winder.md)
 
 [All manufacturing](README.md)

@@ -1,12 +1,12 @@
 # Era content roadmap
-Era I and the bridge to steam (Era 1.5) exist in the game. **Everything under Eras II to VII is PLANNED**, except what Era 1.5 took over in a small form: charcoal, coal, clay, brick, refined copper and iron, a boiler, a small steam engine, 48 V pilot current. The rest is not in v0.3.6, and each era needs its own directive.
+Eras I, 1.5, II and III exist in the game. **Everything under Eras IV to VII is PLANNED.** What was once planned for II and III is kept below as it was written; what was built is in the catalogues `docs/engineering/ERA_II_*` and `ERA_III_*`.
 
 | Era | Status | Version |
 |---|---|---|
 | I Mechanical | Playable, see `MECHANICAL_CONTENT_CATALOG.md` | 0.3.5 |
 | 1.5 Steambridge | Playable, stages 8 to 13 in the same catalogue | 0.3.6 |
-| II Thermal | PLANNED | 0.4.0 |
-| III Electrical | PLANNED | 0.5.0 |
+| II Industrial revolution (was: Thermal) | Playable, stages 14 to 21 | 0.4.0 |
+| III Electrical | Playable, stages 22 to 28 | 0.5.0 |
 | IV Electronic and digital | PLANNED | 0.6.0 |
 | V Chemical and materials, VI Automation, VII Advanced industry | PLANNED | none set |
 

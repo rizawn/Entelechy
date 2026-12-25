@@ -19,10 +19,10 @@ Sleeve a shaft turns in.
 
 ## Main uses
 
-- Goes into: [Industrial bearing](../materials/industrial_bearing.md), [Connecting rod](../materials/connecting_rod.md), [Tachometer](../instrumentation/tachometer.md)
+- Goes into: [Industrial bearing](../materials/industrial_bearing.md), [Connecting rod](../materials/connecting_rod.md), [Tachometer](../instrumentation/tachometer.md), [Slip rings](../materials/slip_rings.md), [Precision screwdriver](../tools/precision_screwdriver.md), [Inspection lens](../tools/inspection_lens.md)
 
 ## Related
 
-[Bronze ingot](../materials/bronze_ingot.md), [Foundry sand](../materials/foundry_sand.md), [Industrial bearing](../materials/industrial_bearing.md), [Connecting rod](../materials/connecting_rod.md), [Tachometer](../instrumentation/tachometer.md)
+[Bronze ingot](../materials/bronze_ingot.md), [Foundry sand](../materials/foundry_sand.md), [Industrial bearing](../materials/industrial_bearing.md), [Connecting rod](../materials/connecting_rod.md), [Tachometer](../instrumentation/tachometer.md), [Slip rings](../materials/slip_rings.md), [Precision screwdriver](../tools/precision_screwdriver.md), [Inspection lens](../tools/inspection_lens.md)
 
 [All materials and parts](README.md)

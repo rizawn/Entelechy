@@ -64,6 +64,40 @@ func _init() -> void:
 	_check("plant_flow", flow.size() == 7 and _near(flow[0], 4.0) and _near(flow[2], 4.0) and _near(flow[4], 4.0), str(flow))
 	_check("plant_rejects", MechanicalBridge.plant_step(0, PackedFloat64Array([1, NAN, 0, 0, 0]), PackedFloat64Array()).is_empty()
 		and MechanicalBridge.plant_step(1, tanks, pipe).is_empty() and MechanicalBridge.plant_step(9, tanks, pipe).is_empty(), "")
+	# ---- circuit: 24 V behind 1 ohm on 5 and 6 ohm in line; a motor on a stiff 48 V ----
+	var lamp: PackedFloat64Array = PackedFloat64Array([3, 1, 0, 1, 0, 24, 0, -1, -1, 1, 2, 5, 0, 0, 0, -1, -1, 2, 0, 6, 0, 0, 0, -1, -1])
+	var amps: PackedFloat64Array = MechanicalBridge.plant_step(4, lamp, PackedFloat64Array())
+	_check("circuit", amps.size() == 19 and amps[0] == 0.0 and _near(amps[10], -2.0) and _near(amps[13], 2.0) and _near(amps[7] - amps[1], 12.0), str(amps))
+	var motor: PackedFloat64Array = MechanicalBridge.plant_step(5, PackedFloat64Array([0, 48, 400, 15, 0.8, 48, 0, 15]), PackedFloat64Array())
+	_check("motor", motor.size() == 7 and _near(motor[4] - motor[5] * 15.0, 400.0 / 15.0, 1e-9), str(motor))
+	_check("circuit_rejects", MechanicalBridge.plant_step(4, PackedFloat64Array([2, 0, 5, 1, 0, 0, 0, -1, -1]), PackedFloat64Array()).is_empty()
+		and MechanicalBridge.plant_step(5, PackedFloat64Array([7, 48, 400, 15, 0.8, 48, 0, 15]), PackedFloat64Array()).is_empty(), "")
+	# ---- board: 9 V on 1 and 2 kohm; the state goes back in and gives the same; a broken one is refused ----
+	var board: PackedFloat64Array = PackedFloat64Array([3, 3, 0, 0, 0, 0, 0, 0, 3, 1, 0, 0, 0, 0, 9, 0.01, 0, 0, 0,
+		0, 1, 2, 0, 0, 0, 1000, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2000, 0, 0, 0, 0])
+	var first: PackedFloat64Array = MechanicalBridge.plant_step(7, board, PackedFloat64Array([0.1, 1000, 0, 0]))
+	_check("board", first.size() == 6 + 7 + 15 and first[0] == 0.0 and first[5] == 7.0 and _near(first[12] - first[10], 6.0, 1e-3), str(first))
+	var again: PackedFloat64Array = PackedFloat64Array([0.1, 1000, 4, 1, 2])
+	again.append_array(first.slice(6, 13))
+	first = MechanicalBridge.plant_step(7, board, again)
+	_check("board_goes_on", first.size() == 6 + 7 + 15 + 4 and _near(first[31] - first[10], 6.0, 1e-3), str(first))
+	again[6] = NAN
+	_check("board_rejects", MechanicalBridge.plant_step(7, board, again).is_empty() and MechanicalBridge.plant_step(7, board.slice(1), PackedFloat64Array([0.1, 1000, 0, 0])).is_empty(), "")
+	var nand: PackedFloat64Array = MechanicalBridge.plant_step(8, PackedFloat64Array([3, 1, 2, 4, 0, 2, 2, 10, 0, 1]), PackedFloat64Array([1000, 100, 1, 1, 3]))
+	_check("logic", nand.size() == 4 + 3 + 1 and nand[0] == 0.0 and nand[6] == 0.0, str(nand))
+	# ---- computer: LDA #7, OUT 4, HLT ----
+	var pc: PackedFloat64Array = PackedFloat64Array()
+	pc.resize(18 + 32 + 4 * 65 + 64 + 256 + 256)
+	pc[0] = 256
+	pc[1] = 256
+	var code: PackedFloat64Array = PackedFloat64Array([0x10, 7, 0x71, 4, 1])
+	for i: int in code.size():
+		pc[374 + i] = code[i]
+	pc = MechanicalBridge.plant_step(9, pc, PackedFloat64Array([1, 0, 0, 0, 0]))
+	_check("computer_resets", pc.size() == 887 and pc[9] == 0x900, "sp=%s size=%d" % [pc[9] if pc.size() > 9 else -1.0, pc.size()])
+	pc = MechanicalBridge.plant_step(9, pc.slice(1), PackedFloat64Array([0, 1000, 0.1, 1e6, 0]))
+	_check("computer_runs", pc.size() == 887 and pc[1 + 12] == 1.0 and pc[1 + 18 + 16 + 4] == 7.0, "")
+	_check("computer_rejects", MechanicalBridge.plant_step(9, pc, PackedFloat64Array([0, 1000, 0.1, 1e6, 0])).is_empty(), "")
 	_check("net_survives_bad_build", MechanicalBridge.net_step(0, PackedFloat64Array([0, 0, 0, 0]), 1).size() == 14, "slot 0 still runs")
 	_check("net_step_bad_size", MechanicalBridge.net_step(0, PackedFloat64Array([0]), 1).is_empty(), "size 1")
 	_check("net_step_nan", MechanicalBridge.net_step(0, PackedFloat64Array([NAN, 0, 0, 0]), 1).is_empty(), "nan")

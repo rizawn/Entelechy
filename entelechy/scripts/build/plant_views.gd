@@ -9,16 +9,41 @@ const RANGE: float = 60.0
 const LIGHT_RANGE: float = 30.0
 const LIGHTS: int = 8
 const PUFFS: int = 10
-## Where a cable or hose is tied on, in the machine's own frame. Everything else: HOOK.
+## Where a cable or hose is tied on, in the machine's own frame; a list has a place for each way. Everything else: HOOK.
 static var HOOKS: Dictionary = BuildingDB.shared({"power_pole": Vector3(0.05, 2.28, 0.0), "electric_lamp": Vector3(0.0, 1.92, 0.0), "wall_terminal": Vector3(0.08, 0.95, 0.0),
 	"dc_switch": Vector3(0.06, 1.06, 0.0), "fuse_module": Vector3(0.06, 1.05, 0.0), "electric_meter": Vector3(0.0, 1.14, 0.0),
 	"small_dynamo": Vector3(0.06, 0.88, 0.0), "small_motor": Vector3(-0.10, 0.82, 0.0), "steam_converter": Vector3(-0.10, 0.93, 0.0),
 	"siphon_valve": Vector3(0.0, 0.58, -0.16), "water_tank": Vector3(0.0, 0.95, 0.0), "water_intake": Vector3(0.0, 0.55, 0.0),
 	"utility_pole": Vector3(0.05, 2.33, 0.40), "junction_box": Vector3(0.0, 1.17, 0.0), "disconnect_switch": Vector3(0.0, 1.23, 0.0), "circuit_breaker": Vector3(0.0, 1.27, 0.0),
-	"distribution_panel": Vector3(-0.02, 1.65, 0.0), "industrial_dynamo": Vector3(0.30, 1.10, 0.0), "industrial_motor": Vector3(-0.10, 0.87, 0.0), "industrial_tank": Vector3(-0.5, 2.5, 0.5)})
+	"distribution_panel": Vector3(-0.02, 1.65, 0.0), "industrial_dynamo": Vector3(0.30, 1.10, 0.0), "industrial_motor": Vector3(-0.10, 0.87, 0.0), "industrial_tank": Vector3(-0.5, 2.5, 0.5),
+	"dc_generator": Vector3(0.30, 1.0, 0.0), "alternator": Vector3(0.30, 1.0, 0.0), "three_phase_alternator": Vector3(0.30, 1.08, 0.0), "turbo_alternator": Vector3(1.66, 1.15, 0.0),
+	"dc_motor": Vector3(-0.04, 0.81, 0.0), "heavy_dc_motor": Vector3(-0.34, 0.95, 0.0), "induction_motor": Vector3(-0.06, 0.77, -0.17), "three_phase_motor": Vector3(-0.30, 0.99, 0.0), "great_motor": Vector3(-0.22, 1.05, 0.0),
+	"battery_bank": Vector3(0.0, 1.03, 0.0), "battery_rack": Vector3(0.0, 1.20, 0.0), "battery_charger": [Vector3(0.0, 0.77, -0.12), Vector3(0.0, 0.77, 0.12)], "rotary_converter": [Vector3(0.30, 0.91, -0.10), Vector3(0.30, 0.91, 0.10)],
+	"power_factor_bank": Vector3(0.0, 1.03, 0.0), "distribution_pole": Vector3(0.10, 4.70, 0.0), "transmission_tower": Vector3(0.5, 5.90, 0.5), "cable_marker": Vector3(0.06, 0.45, 0.0), "busbar": Vector3(0.09, 0.92, 0.0),
+	"grounding_rod": Vector3(0.05, 0.27, 0.0), "control_transformer": [Vector3(0.0, 1.19, -0.10), Vector3(0.0, 1.19, 0.10)], "lighting_transformer": [Vector3(0.0, 0.93, -0.13), Vector3(0.0, 0.93, 0.13)],
+	"step_up_transformer": [Vector3(-0.02, 1.32, 0.0), Vector3(0.62, 1.54, 0.0)], "step_down_transformer": [Vector3(-0.02, 1.54, 0.0), Vector3(0.62, 1.32, 0.0)], "pole_transformer": [Vector3(-0.14, 4.15, 0.0), Vector3(0.50, 2.52, 0.0)],
+	"main_breaker": [Vector3(0.0, 1.70, 0.0), Vector3(1.0, 1.70, 0.0)], "emergency_stop": Vector3(0.0, 1.08, 0.0), "push_button_station": Vector3(0.0, 1.10, 0.0), "selector_station": Vector3(0.0, 1.06, 0.0),
+	"float_switch": Vector3(0.0, 0.90, 0.0), "pressure_switch": Vector3(0.0, 0.90, 0.0), "temperature_switch": Vector3(0.0, 0.90, 0.0), "speed_switch": Vector3(0.0, 0.90, 0.0), "limit_switch": Vector3(0.0, 0.90, 0.0),
+	"solenoid_valve": Vector3(0.08, 0.50, 0.0), "steam_solenoid_valve": Vector3(0.10, 0.58, 0.0), "signal_lamp": Vector3(0.0, 1.60, 0.0), "alarm_bell": Vector3(0.0, 1.16, 0.0),
+	"factory_lamp": Vector3(0.0, 2.65, 0.0), "arc_floodlight": Vector3(0.09, 1.05, 0.0), "street_lamp": Vector3(0.0, 2.90, 0.0), "ventilation_fan": Vector3(0.0, 1.08, 0.0), "cooling_tower": Vector3(-0.42, 1.23, 0.0),
+	"rail_signal": Vector3(0.05, 1.33, 0.0), "rail_feeder": Vector3(0.0, 1.30, -0.10), "traction_substation": [Vector3(-0.18, 1.60, -0.36), Vector3(0.66, 1.60, -0.36)],
+	"electrical_workstation": Vector3(0.5, 0.90, 0.32), "control_cabinet": Vector3(0.0, 1.66, -0.10), "electric_inserter": Vector3(-0.22, 0.44, -0.18), "electric_pump": Vector3(0.0, 0.98, 0.0),
+	"electric_industrial_pump": Vector3(0.0, 0.81, -0.24), "high_capacity_pump": Vector3(0.0, 1.01, 0.98), "resistance_furnace": Vector3(0.0, 1.15, 0.0), "electric_arc_furnace": Vector3(-1.32, 2.17, 0.5)}
+	.merged(_motor_hooks()))
+const STAND: Vector3 = Vector3(0.0, 1.22, 0.0) # switchgear and meters on their stand
+## Overhead line: a place for each of its three wires.
+const OVERHEAD: Dictionary = {"distribution_pole": [Vector3(0.02, 5.04, -0.64), Vector3(0.02, 5.04, 0.0), Vector3(0.02, 5.04, 0.64)],
+	"transmission_tower": [Vector3(0.5, 5.98, -1.18), Vector3(0.5, 7.58, -1.18), Vector3(0.5, 5.98, 2.18)],
+	"step_up_transformer": [Vector3(0.62, 1.56, -0.20), Vector3(0.62, 1.56, 0.0), Vector3(0.62, 1.56, 0.20)],
+	"step_down_transformer": [Vector3(-0.02, 1.56, -0.20), Vector3(-0.02, 1.56, 0.0), Vector3(-0.02, 1.56, 0.20)],
+	"pole_transformer": [Vector3(-0.14, 4.16, -0.46), Vector3(-0.14, 4.16, 0.0), Vector3(-0.14, 4.16, 0.46)]}
+## lamp -> [colour, energy, range]
+const LAMPS: Dictionary = {"electric_lamp": [Color(1.0, 0.86, 0.62), 2.2, 9.0], "factory_lamp": [Color(1.0, 0.88, 0.68), 3.5, 14.0], "arc_floodlight": [Color(0.95, 0.96, 1.0), 6.0, 30.0],
+	"street_lamp": [Color(1.0, 0.86, 0.62), 3.5, 16.0], "signal_lamp": [Color(1.0, 0.25, 0.12), 0.8, 3.0], "rail_signal": [Color(0.75, 1.0, 0.8), 0.6, 3.0]}
 const HOOK: Vector3 = Vector3(0.0, 0.45, 0.0)
 ## item -> [material, radius, sag per metre]
-const LINES: Dictionary = {"water_hose": ["ent_rubber", 0.03, 0.05], "steam_hose": ["ent_cloth", 0.045, 0.04], "insulated_cable": ["ent_rubber", 0.012, 0.05], "reinforced_cable": ["ent_rubber", 0.026, 0.035]}
+const LINES: Dictionary = {"water_hose": ["ent_rubber", 0.03, 0.05], "steam_hose": ["ent_cloth", 0.045, 0.04], "insulated_cable": ["ent_rubber", 0.012, 0.05], "reinforced_cable": ["ent_rubber", 0.026, 0.035],
+	"sensor_cable": ["ent_rubber", 0.009, 0.05], "data_cable": ["ent_paint_red", 0.008, 0.05], "control_wire": ["ent_paint_red", 0.007, 0.05], "three_core_cable": ["ent_rubber", 0.020, 0.04], "feeder_cable": ["ent_rubber", 0.038, 0.03], "overhead_line": ["ent_copper", 0.014, 0.02], "contact_wire": ["ent_copper", 0.010, 0.002], "railway_cable": ["ent_rubber", 0.030, 0.03]}
 ## Belts and trays a machine can dock to with a lip.
 const DOCKS: PackedStringArray = ["conveyor", "conveyor_corner", "inclined_conveyor", "splitter", "merger", "sorter", "fast_conveyor", "fast_corner"]
 ## Where vapour leaves a machine, in its own frame.
@@ -26,7 +51,8 @@ static var VENTS: Dictionary = BuildingDB.shared({"steam_crank": Vector3(-0.22, 
 	"steam_assembler": Vector3(-0.5, 2.05, 0.5), "steam_exhaust": Vector3(0.0, 1.4, 0.0), "steam_relief": Vector3(0.0, 0.75, 0.18),
 	"boiler": Vector3(-0.16, 2.2, 0.0), "stone_furnace": Vector3(0.0, 1.65, 0.0), "brick_kiln": Vector3(0.0, 1.45, 0.0), "charcoal_kiln": Vector3(0.0, 1.0, 0.0),
 	"industrial_boiler": Vector3(-1.16, 2.9, 0.5), "industrial_engine": Vector3(-1.24, 1.85, 0.0), "steam_turbine": Vector3(-0.80, 1.35, 0.0), "industrial_kiln": Vector3(-1.15, 2.4, 0.0),
-	"industrial_furnace": Vector3(-0.5, 2.95, 0.5), "blast_furnace": Vector3(-0.5, 3.45, 0.5), "steel_furnace": Vector3(-0.2, 2.2, 0.5), "foundry": Vector3(-0.98, 2.6, 0.0), "steam_drill": Vector3(0.0, 1.65, 0.0)})
+	"industrial_furnace": Vector3(-0.5, 2.95, 0.5), "blast_furnace": Vector3(-0.5, 3.45, 0.5), "steel_furnace": Vector3(-0.2, 2.2, 0.5), "foundry": Vector3(-0.98, 2.6, 0.0), "steam_drill": Vector3(0.0, 1.65, 0.0),
+	"curing_chamber": Vector3(-0.20, 1.46, -0.20), "polymer_processor": Vector3(-1.02, 1.08, -0.14)})
 
 var world: WorldView = null
 var _things: Array[Node] = [] # hoses and fittings of the last refresh
@@ -34,6 +60,7 @@ var _live: Array[Vector2i] = [] # machines with something to show
 var _phase: Dictionary = {} # machines that move without a shaft -> angle
 var _puffs: Dictionary = {} # cell -> GPUParticles3D
 var _lights: Dictionary = {} # cell -> OmniLight3D
+var _boards: Dictionary = {} # cell -> BoardDisplay or LabDisplay
 var _held: Dictionary = {} # inserter -> what its gripper shows
 var _clock: float = 0.0
 
@@ -54,15 +81,29 @@ func refresh() -> void:
 			if not world.session.buildings.has(c):
 				(box[c] as Node).queue_free()
 				box.erase(c)
+	for c: Vector2i in _boards.keys():
+		if not is_instance_valid(_boards[c]): # it goes with its machine
+			_boards.erase(c)
 	var all: Dictionary = world.session.buildings
 	for c: Vector2i in all:
 		var b: Dictionary = all[c]
 		var kind: String = b["kind"]
-		if MachineMotion.PARTS.has(kind) or VENTS.has(kind) or BuildingDB.INFO[kind].has("watts") or BuildingDB.like(kind) in ["hand_water_pump", "fuse_module", "custom_drive", "steam_pump"]:
+		if MachineMotion.PARTS.has(kind) or VENTS.has(kind) or BuildingDB.INFO[kind].has("watts") or BuildingDB.like(kind) in ["hand_water_pump", "fuse_module", "custom_drive", "steam_pump"] \
+				or kind in ["ventilation_fan", "cooling_tower", "rotary_converter", "traction_substation"] or EraThree.el_of(kind).get("type", "") == "contact" or b.has("board"):
 			_live.append(c)
 		for l: Dictionary in b.get("links", []):
 			if all.has(l["to"]):
-				_hang(hook(c), hook(l["to"]), l["item"])
+				_tie(c, l)
+		if b.has("board"):
+			_show_board(c, b)
+		if LabDisplay.PLACE.has(kind):
+			if not _boards.has(c):
+				_boards[c] = LabDisplay.new()
+				(world.build.nodes[c] as Node3D).add_child(_boards[c])
+			_boards[c].show_all(b)
+		if ScreenDisplay.PANES.has(kind) and not _boards.has(c):
+			_boards[c] = ScreenDisplay.new(kind)
+			(world.build.nodes[c] as Node3D).add_child(_boards[c])
 		for medium: String in PlantSim.LINES:
 			if BuildingDB.INFO[kind].has(medium) and not (PlantSim.LINES[medium] as Array).has(kind) and not BuildingDB.INFO[kind].has("lift"):
 				for side: Array in BuildingDB.pipe_sides(c, b, medium):
@@ -106,20 +147,85 @@ func _fit(what: String, cell: Vector2i, side: int, owner_: Vector2i) -> void:
 	_things.append(mi)
 
 
-func hook(c: Vector2i) -> Vector3:
-	var b: Dictionary = world.session.buildings[c]
-	return world.build.model_position(c) + Basis(Vector3.UP, -int(b["rot"]) * PI * 0.5) * (HOOKS.get(b["kind"], HOOK) as Vector3)
+func hook(c: Vector2i, way: int = 0) -> Vector3:
+	var kind: String = world.session.buildings[c]["kind"]
+	if BuildingDB.group(kind) == "Electronics":
+		return _out(c, ElText.hook(kind, way))
+	var own: Variant = HOOKS.get(kind, STAND if BuildingDB.group(kind) in ["Switchgear", "Meters", "Automation"] else HOOK)
+	if own is Array:
+		return _out(c, own[mini(way, (own as Array).size() - 1)])
+	var ways: int = maxi((EraThree.el_of(kind).get("posts", []) as Array).size() / 2, 1)
+	return _out(c, (own as Vector3) + (Vector3(0.0, 0.0, 0.10 * (mini(way, ways) - (ways - 1) * 0.5)) if ways > 1 else Vector3.ZERO))
+
+
+func _out(c: Vector2i, at: Vector3) -> Vector3:
+	return world.build.model_position(c) + Basis(Vector3.UP, -int(world.session.buildings[c]["rot"]) * PI * 0.5) * at
+
+
+## Machines that were given a motor: the cable ends on it.
+static func _motor_hooks() -> Dictionary:
+	var out: Dictionary = {}
+	for kind: String in EraThree.ELECTRIFIED:
+		var side: Vector2i = BuildingDB.DIRS[BuildingDB.INFO[EraThree.ELECTRIFIED[kind][0]]["ports"][0]]
+		out[kind] = Vector3(side.x * MachineMotion.MOTOR_OUT, 0.70, side.y * MachineMotion.MOTOR_OUT)
+	return out
+
+
+func _tie(c: Vector2i, l: Dictionary) -> void:
+	if l["item"] == "armoured_cable": # it lies in the ground
+		return
+	if l["item"] == "contact_wire":
+		var ends: Array = [c, l["to"]].map(func(x: Vector2i) -> Vector3: return world.sim.plant.trains.rails.over(x) if world.session.buildings[x]["kind"] == "catenary_mast" else hook(x))
+		_hang(ends[0], ends[1], l["item"], l.get("burnt", false))
+		return
+	if l["item"] != "overhead_line":
+		_hang(hook(c, int(l.get("a", 0))), hook(l["to"], int(l.get("b", 0))), l["item"], l.get("burnt", false))
+		return
+	var a: Array = _wires_of(c)
+	var b: Array = _wires_of(l["to"])
+	if (a[0] as Vector3).distance_to(b[0]) + (a[2] as Vector3).distance_to(b[2]) > (a[0] as Vector3).distance_to(b[2]) + (a[2] as Vector3).distance_to(b[0]):
+		b.reverse() # the poles look opposite ways: the wires must not cross
+	for i in 3:
+		_hang(a[i], b[i], l["item"], l.get("burnt", false))
+
+
+func _wires_of(c: Vector2i) -> Array:
+	var kind: String = world.session.buildings[c]["kind"]
+	if OVERHEAD.has(kind):
+		return (OVERHEAD[kind] as Array).map(func(at: Vector3) -> Vector3: return _out(c, at))
+	return [-0.12, 0.0, 0.12].map(func(z: float) -> Vector3: return hook(c) + Basis(Vector3.UP, -int(world.session.buildings[c]["rot"]) * PI * 0.5) * Vector3(0.0, 0.0, z))
+
+
+func _show_board(c: Vector2i, b: Dictionary) -> void:
+	var state: int = hash([b["board"]["wires"], (b["board"]["parts"] as Array).map(func(p: Dictionary) -> Array: return [p["kind"], p["x"], p["y"], p["r"]])])
+	if not _boards.has(c):
+		_boards[c] = BoardDisplay.new()
+		(world.build.nodes[c] as Node3D).add_child(_boards[c])
+	var d: BoardDisplay = _boards[c]
+	if d.get_meta("state", 0) != state:
+		d.set_meta("state", state)
+		d.show_board(b)
 
 
 ## A tube that sags between two points.
-func _hang(a: Vector3, b: Vector3, item: String) -> void:
+func _hang(a: Vector3, b: Vector3, item: String, burnt: bool = false) -> void:
 	var look: Array = LINES[item]
+	var mi: MeshInstance3D = MeshInstance3D.new()
+	mi.mesh = tube(a, b, look[1], look[2])
+	mi.material_override = BuildManager.models.material(look[0] if not burnt else "ent_ember")
+	add_child(mi)
+	mi.position = a
+	_things.append(mi)
+
+
+## Mesh of a tube from a to b, seen from a; sag in metres per metre, below zero it arches up.
+static func tube(a: Vector3, b: Vector3, radius: float, sag: float) -> Mesh:
 	var st: SurfaceTool = SurfaceTool.new()
 	st.begin(Mesh.PRIMITIVE_TRIANGLES)
 	var points: Array[Vector3] = []
 	for i in 13:
 		var t: float = i / 12.0
-		points.append((b - a) * t - Vector3.UP * 4.0 * t * (1.0 - t) * a.distance_to(b) * float(look[2]))
+		points.append((b - a) * t - Vector3.UP * 4.0 * t * (1.0 - t) * a.distance_to(b) * sag)
 	var flat: Vector3 = (b - a).cross(Vector3.UP).normalized() if (b - a).cross(Vector3.UP).length() > 0.01 else Vector3.RIGHT
 	for i in points.size():
 		var along: Vector3 = (points[mini(i + 1, 12)] - points[maxi(i - 1, 0)]).normalized()
@@ -127,18 +233,13 @@ func _hang(a: Vector3, b: Vector3, item: String) -> void:
 		for k in 7:
 			var n: Vector3 = flat * cos(TAU * k / 6.0) + up * sin(TAU * k / 6.0)
 			st.set_normal(n)
-			st.add_vertex(points[i] + n * float(look[1]))
+			st.add_vertex(points[i] + n * radius)
 	for i in 12:
 		for k in 6:
 			var v: int = i * 7 + k
 			for q: int in [v, v + 7, v + 1, v + 1, v + 7, v + 8]:
 				st.add_index(q)
-	var mi: MeshInstance3D = MeshInstance3D.new()
-	mi.mesh = st.commit()
-	mi.material_override = BuildManager.models.material(look[0])
-	add_child(mi)
-	mi.position = a
-	_things.append(mi)
+	return st.commit()
 
 
 func _show_gears(c: Vector2i, b: Dictionary) -> void:
@@ -173,6 +274,10 @@ func _process(delta: float) -> void:
 			continue
 		var away: float = node.position.distance_to(eye)
 		var near: bool = away < RANGE and node.visible
+		if near and look and away < 6.0 and _boards.get(c) is LabDisplay:
+			_boards[c].draw_now(world.session.buildings[c], world.sim.plant.boards.runs.get(c) as ElHouse)
+		if near and look and _boards.get(c) is ScreenDisplay:
+			_boards[c].update(world.sim.plant.boards.runs.get(c))
 		if near and (look or not CALM.has(BuildingDB.like(world.session.buildings[c]["kind"]))):
 			_show(c, world.session.buildings[c], node, delta)
 		if look:
@@ -187,7 +292,7 @@ func _show(c: Vector2i, b: Dictionary, node: Node3D, delta: float) -> void:
 			(parts["Needle"] as Node3D).rotation.z = lerpf(2.1, -2.1, PlantSim.pressure(b)) * (-1.0 if b["kind"] == "industrial_boiler" else 1.0) # its dial is on the other side
 		"electric_meter":
 			var net: Dictionary = world.sim.plant.current.island(c)
-			(parts["Needle"] as Node3D).rotation.x = lerpf(1.4, -1.4, clampf(float(net["given"]) / (PilotCurrent.DYNAMO_W if b["kind"] == "electric_meter" else 2400.0), 0.0, 1.0))
+			(parts["Needle"] as Node3D).rotation.x = lerpf(1.4, -1.4, clampf(float(net["given"]) / (320.0 if b["kind"] == "electric_meter" else 2400.0), 0.0, 1.0))
 		"water_tank":
 			(parts["Level"] as Node3D).position.y = 0.13 + (0.78 if b["kind"] == "water_tank" else 2.2) * float(b.get("water", 0.0)) / PlantSim.capacity(b, "water")
 			(parts["Level"] as Node3D).visible = float(b.get("water", 0.0)) > 0.5
@@ -198,6 +303,16 @@ func _show(c: Vector2i, b: Dictionary, node: Node3D, delta: float) -> void:
 				if world.session.buildings.has(n) and BuildingDB.INFO[world.session.buildings[n]["kind"]].has("fire"):
 					hot = maxi(hot, PlantText.degrees(world.session.buildings[n]))
 			(parts["Needle"] as Node3D).rotation.z = lerpf(2.1, -2.1, hot / 1600.0)
+		"voltmeter", "ammeter", "wattmeter", "frequency_meter", "power_factor_meter", "motor_drive":
+			var p: CircuitNet.Part = world.sim.plant.current.by_cell.get(c)
+			(parts["Needle"] as Node3D).rotation.x = lerp_angle((parts["Needle"] as Node3D).rotation.x, lerpf(1.4, -1.4, clampf(CircuitText.needle(p), 0.0, 1.0) if p != null else 0.0), minf(delta * 8.0, 1.0))
+		"energy_meter":
+			var p: CircuitNet.Part = world.sim.plant.current.by_cell.get(c)
+			(parts["Needle"] as Node3D).rotation.y += delta * (minf(p.watts / 200.0, 12.0) if p != null else 0.0)
+		"ventilation_fan", "cooling_tower", "rotary_converter", "traction_substation":
+			_turn(c, node, delta * 14.0 if Circuits.runs(b) else 0.0)
+		"rail_signal": # the arm drops while it has current
+			(node.get_meta("hinge") as Node3D).rotation.x = move_toward((node.get_meta("hinge") as Node3D).rotation.x, 0.8 if Circuits.runs(b) else 0.0, delta * 2.0)
 		"tachometer":
 			(parts["Needle"] as Node3D).rotation.x = lerpf(1.4, -1.4, minf(absf(world.sim.rpm_of(c)) / 400.0, 1.0))
 		"water_meter":
@@ -226,8 +341,28 @@ func _show(c: Vector2i, b: Dictionary, node: Node3D, delta: float) -> void:
 			_turn(c, node, delta * 5.0 if world.sim.is_crank_driven(c) else 0.0)
 		"fuse_module":
 			BuildManager.models.configure(node, b)
+	if BuildingDB.INFO[b["kind"]].has("gadget"):
+		for i in 4:
+			if parts.has("Lamp%d" % i):
+				(parts["Lamp%d" % i] as Node3D).visible = int(b.get("lit", 0)) >> i & 1 == 1
+			if parts.has("Key%d" % i): # a pressed key goes in
+				(parts["Key%d" % i] as Node3D).position = Vector3(-0.012, -0.005, 0.0) * float(int(b.get("keys", 0)) >> i & 1)
+		if parts.has("Vane"): # shows where the next piece goes
+			(parts["Vane"] as Node3D).rotation.y = lerp_angle((parts["Vane"] as Node3D).rotation.y, [0.0, 1.1, 0.0, -1.1][int(b.get("route", 0))], minf(delta * 10.0, 1.0))
+	if parts.has("Tool"):
+		ArmView.arm(node, parts, world.sim.plant.boards.runs.get(c) as RobotUnit, delta)
+	elif parts.has("Car"):
+		ArmView.axis(b, parts, delta)
+	elif parts.has("Disc"):
+		ArmView.table(b, parts, delta)
+	if parts.has("Screen"):
+		(parts["Screen"] as Node3D).visible = false # the letters of ScreenDisplay stand in its place
 	if parts.has("Glow"):
 		(parts["Glow"] as Node3D).visible = _lit(c, b)
+	if MachineMotion.LEVERS.has(b["kind"]) and EraThree.el_of(b["kind"]).get("type", "") == "contact":
+		BuildManager.models.configure(node, b)
+	if _boards.get(c) is BoardDisplay:
+		(_boards[c] as BoardDisplay).update(b)
 
 
 ## Turns a machine that has no shaft of its own in the network.
@@ -238,8 +373,10 @@ func _turn(c: Vector2i, node: Node3D, by: float) -> void:
 
 
 func _lit(c: Vector2i, b: Dictionary) -> bool:
-	if b["kind"] == "electric_lamp":
-		return float(b.get("volts", 0.0)) > 12.0
+	if LAMPS.has(b["kind"]):
+		return not b.get("tripped", false) and float(b.get("volts", 0.0)) > float(EraThree.el_of(b["kind"])["v"]) * 0.25
+	if BuildingDB.group(b["kind"]) == "Electronics":
+		return ElText.lit(world.sim.plant, c, b)
 	return float(world.sim.plant.seen.get(c, {}).get("burn", 0.0)) > 0.0
 
 
@@ -283,7 +420,7 @@ func _works(c: Vector2i, b: Dictionary) -> bool:
 func busy() -> Array[Vector2i]:
 	return _live.filter(func(c: Vector2i) -> bool:
 		var b: Dictionary = world.session.buildings.get(c, {})
-		return VENTS.has(b.get("kind")) and not BuildingDB.turns(b["kind"]) and _works(c, b))
+		return b.has("kind") and (VENTS.has(b["kind"]) or Soundscape.STILL.has(Soundscape.LOOPS.get(b["kind"], ""))) and not BuildingDB.turns(b["kind"]) and _works(c, b))
 
 
 ## Vapour or smoke for the machines close by that really let some out.
@@ -356,15 +493,15 @@ static func _make_puff(smoke: bool) -> GPUParticles3D:
 ## Fire and lamps light their surroundings, the nearest few only.
 func _glow(c: Vector2i, node: Node3D, near: bool) -> void:
 	var parts: Dictionary = node.get_meta("parts")
-	if not parts.has("Glow"):
+	if not parts.has("Glow") or BuildingDB.group(world.session.buildings[c]["kind"]) == "Electronics": # a pilot lamp lights nothing up
 		return
 	var on: bool = near and _lit(c, world.session.buildings[c])
 	if on and not _lights.has(c) and _lights.size() < LIGHTS:
-		var lamp: bool = world.session.buildings[c]["kind"] == "electric_lamp"
+		var lamp: Array = LAMPS.get(world.session.buildings[c]["kind"], [])
 		var l: OmniLight3D = OmniLight3D.new()
-		l.light_color = Color(1.0, 0.86, 0.62) if lamp else Color(1.0, 0.45, 0.15)
-		l.light_energy = 2.2 if lamp else 1.2
-		l.omni_range = 9.0 if lamp else 4.0
+		l.light_color = lamp[0] if lamp else Color(1.0, 0.45, 0.15)
+		l.light_energy = lamp[1] if lamp else 1.2
+		l.omni_range = lamp[2] if lamp else 4.0
 		add_child(l)
 		l.global_position = (parts["Glow"] as Node3D).global_position + node.global_basis.x * (0.0 if lamp else 0.6)
 		_lights[c] = l

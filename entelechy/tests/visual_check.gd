@@ -66,8 +66,12 @@ func _api_checks() -> void:
 			if BuildingDB.turns(kind) and BuildingDB.like(kind) != "conveyor_corner": # the belt drags a corner along, it has no shaft
 				var pivots: Array = m.get_meta("spin_pivots", [])
 				var rest: Array = pivots.map(func(p: Node3D) -> Basis: return p.basis)
+				var head: Node3D = m.get_meta("rock") if m.has_meta("rock") else null # goes up and down, its shaft is inside
+				var from: Transform3D = head.transform if head != null else Transform3D.IDENTITY
 				mv.animate(m, 0.7, 0.3)
-				_ok("api.%s_turns" % kind, not pivots.is_empty() and pivots.all(func(p: Node3D) -> bool: return not p.basis.is_equal_approx(rest[pivots.find(p)])))
+				_ok("api.%s_turns" % kind, (not pivots.is_empty() or head != null) and pivots.all(func(p: Node3D) -> bool: return not p.basis.is_equal_approx(rest[pivots.find(p)])))
+				if head != null:
+					_ok("api.%s_head_moves" % kind, not head.transform.is_equal_approx(from) and head.get_child_count() > 0)
 			for prop: Dictionary in [{"on": true, "gear": 0}, {"on": false, "gear": 3}]:
 				mv.configure(m, prop)
 			m.free()
@@ -189,6 +193,10 @@ func _chain_checks(world: Node3D) -> void:
 
 
 func _feature_checks(world: Node3D) -> void:
+	var tank: Node = (load("res://visuals/models/industrial_tank.glb") as PackedScene).instantiate()
+	var wall: AABB = (tank.find_child("shell", true, false) as MeshInstance3D).get_aabb()
+	_ok("feature.tank_wall_stands", wall.position.y >= 0.0 and wall.end.y > (tank.find_child("bands", true, false) as MeshInstance3D).get_aabb().end.y, str(wall))
+	tank.free()
 	var a := mv.make("shaft")
 	var b := mv.make("shaft")
 	world.add_child(a)

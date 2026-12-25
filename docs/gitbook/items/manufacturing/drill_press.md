@@ -26,7 +26,7 @@ Drills flanges and mounting plates.
 | Output ports | goods at the front |
 | Energy | shaft: every recipe below says its torque; friction 0.8 N·m on top |
 | Buffer | 20 pieces of each material from belts and arms |
-| Replaced in place by | none |
+| Replaced in place by | [Electric drill press](../manufacturing/electric_drill_press.md) |
 | Automation | belts dock to it by themselves, arms reach it |
 
 ### Recipes
@@ -47,10 +47,10 @@ Drills flanges and mounting plates.
 
 ## Main uses
 
-- Placed in the world.
+- Goes into: [Electric drill press](../manufacturing/electric_drill_press.md)
 
 ## Related
 
-[Steel machine frame](../materials/steel_frame.md), [Machine spindle](../materials/spindle.md), [Machined gear](../materials/steel_gear.md), [Cutting tool](../materials/cutting_tool.md)
+[Steel machine frame](../materials/steel_frame.md), [Machine spindle](../materials/spindle.md), [Machined gear](../materials/steel_gear.md), [Cutting tool](../materials/cutting_tool.md), [Electric drill press](../manufacturing/electric_drill_press.md)
 
 [All manufacturing](README.md)

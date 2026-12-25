@@ -1,6 +1,6 @@
 # Industrial steam engine
 
-2400 W from 10 kW of steam. Its governor lets it idle on almost nothing. Needs a heavy foundation.
+2400 W from 10 kW of steam. Needs a heavy foundation. [T] sets its governor, which holds a steady speed.
 
 | | |
 |---|---|
