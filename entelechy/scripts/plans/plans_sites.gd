@@ -1685,4 +1685,207 @@ const ALL: Dictionary = {
 			""",
 		"tests": [["The ore gets to the other end", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 ORE=ore*120 wait=250 TRACK.train=electric_locomotive+ore_wagon wait=400 STORE?ore*120 ORE?0 LOADING?0 SENDER.SENT?>0"],
 			["Not worth a trip yet", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 POWER:TANK2.water=190 POWER:COAL2=coal*40 POWER:BOILER2.water=120 ORE=ore*{least-1} wait=250 TRACK.train=electric_locomotive+ore_wagon wait={long/3} PORT1.TRAIN?1 STORE?0 ORE=ore*30 wait=300 STORE?>ore*{least-2}"]]},
+	"BP-239": {"name": "PLC assembly workshop", "tier": 19, "family": "controllers", "sort": "site", "with": ["electric_assembler", "machine_interface", "plc_cpu", "plc_counter", "plc_memory", "component_feeder"], "purpose": "Two assemblers in a row make bearings and then shafts, exactly as many as were ordered at the panel.",
+		"use": ["Shafts for the next machines", "Any two steps where one feeds the other"], "limits": "Shafts come in twos, so an odd number gives one more. When parts run out the workshop waits and says which bench waits; when they come it goes on where it was, also after a loss of current.",
+		"params": {"wait": [15, 5, 120, "Seconds without work until it calls"]},
+		"text": """
+			fill concrete_foundation 1 2 2 3
+			fill concrete_foundation 4 2 5 3
+			fill foundation 1 1 7 1
+			fill foundation 3 2 3 3
+			fill foundation 6 2 7 3
+			put component_feeder PARTS 1 1
+			put machine_interface GATE1 2 1 north
+			put electric_assembler BEARINGS 1 2 east recipe=assemble_bearing
+			put hopper - 3 2 east
+			put component_feeder RODS 4 1
+			put machine_interface GATE2 5 1 north
+			put electric_assembler SHAFTS 4 2 east recipe=assemble_shaft
+			put hopper - 6 2 east
+			put crate GOODS 7 2
+			put plc_supply SUPPLY 1 6 north
+			put plc_cpu CPU 2 6 north
+			fit CPU plc_memory
+			put plc_inputs INPUTS 3 6 north
+			put plc_counter COUNTER 4 6 north
+			put plc_outputs OUTPUTS 5 6 north
+			put hmi_panel PANEL 6 6 north
+			program CPU
+			in RUNS1 1.1
+			in RUNS2 1.2
+			in MADE 2.1 count
+			out LET1 3.1
+			out LET2 3.2
+			set BATCH 1..200 = 10 "How many shafts"
+			key START "Start the order"
+			key STOP "Give it up"
+			keep num LEFT
+			keep num TOTAL
+			num SEEN
+			num CAME
+			bit READY
+			CAME = 0
+			CAME = max(MADE - SEEN, 0) if READY
+			SEEN = MADE
+			READY set if !READY
+			TOTAL = TOTAL + CAME
+			LEFT = max(LEFT - CAME, 0)
+			LEFT = BATCH if rise(START) & LEFT == 0
+			LEFT = 0 if rise(STOP)
+			LET1 = LEFT > 0
+			LET2 = LEFT > 0
+			LACK1 on {wait}s if LEFT > 0 & !RUNS1 & !RUNS2
+			show LEFT "Still to make"
+			show TOTAL "Made so far"
+			lamp LET2 "It works on an order"
+			alarm WAITS if LACK1 "Parts are missing"
+			done
+			cable sensor_cable GATE1 "+, - and RUN" INPUTS "+, - and 1"
+			cable sensor_cable GATE2 "+, - and RUN" INPUTS "+, - and 2"
+			cable control_wire GATE2 "DONE" COUNTER "1"
+			cable control_wire OUTPUTS "1" GATE1 "ENABLE"
+			cable control_wire OUTPUTS "2" GATE2 "ENABLE"
+			put busbar BUS 8 5
+			put lighting_transformer SMALL 8 7
+			cable three_core_cable BUS BEARINGS
+			cable three_core_cable BUS SHAFTS
+			cable reinforced_cable BUS "L1-L2" SMALL "400 V"
+			cable insulated_cable SMALL "230 V" SUPPLY "supply L N"
+			trial
+			site POWER BP-224 0 8
+			cable feeder_cable POWER:BUS BUS
+			""",
+		"tests": [["As many as were ordered", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 PARTS=housing_casting*8+bronze_bushing*8+lubricant*8 RODS=steel_rod*8 wait=30 GOODS?0 CPU.BATCH=6 CPU.START^ wait=250 GOODS?steel_shaft*6 CPU.LEFT?0 wait=60 GOODS?steel_shaft*6"],
+			["Parts run out and come", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 PARTS=housing_casting*2+bronze_bushing*2+lubricant*2 RODS=steel_rod*1 CPU.BATCH=4 CPU.START^ wait=150 GOODS?steel_shaft*2 CPU.WAITS?1 RODS=steel_rod*1 wait=80 GOODS?steel_shaft*4 CPU.WAITS?0 CPU.LEFT?0"],
+			["The current goes in the middle of an order", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 PARTS=housing_casting*3+bronze_bushing*3+lubricant*3 RODS=steel_rod*3 CPU.BATCH=6 CPU.START^ wait=50 POWER:BREAKER.on=0 wait=20 save POWER:BREAKER.on=1 wait=220 GOODS?steel_shaft*6 CPU.LEFT?0"]]},
+	"BP-240": {"name": "Robotic PCB assembly line", "tier": 19, "family": "robots", "sort": "site", "with": ["scara_robot", "assembly_station", "tool_rack", "vacuum_gripper", "assembly_tool", "plc_cpu"], "purpose": "An arm lays every part on its board, changes its tool and solders it. Boards fall in on one side and leave on the other.",
+		"use": ["Input boards for controllers", "Other boards after a change of the program and of the bench"], "limits": "It makes input boards. What it lays on the board is gone from the box it came from. When a part is missing it waits with the board half done, calls, and goes on when the part is there; nothing is thrown away. When the current comes back the arm stands until somebody clicks it.",
+		"text": """
+			put crate BLANKS 4 0
+			put hopper - 4 1 south
+			put crate BOARDS 4 2
+			put crate PASTE 3 2
+			put crate GATES 3 1
+			put crate CHIPS 5 3
+			put scara_robot ARM 3 3 east
+			fit ARM vacuum_gripper
+			put crate OUT 4 3
+			put assembly_station BENCH 4 4 recipe=robot_assemble_input_board
+			put tool_rack RACK 3 5
+			fit RACK assembly_tool
+			program ARM
+			arm scara
+			use vacuum_gripper
+			place BOARDS any 1 -1
+			place CHIPS any 2 0
+			place GATES any 0 -2
+			place PASTE any 0 -1
+			place BENCH assembly_station 1 1
+			place RACK tool_rack 0 2
+			place OUT any 1 0
+			output SHORT 1
+			num MADE
+			num STAGE
+			home
+			NEXT:
+			if STAGE == 0
+			pick BOARDS copper_clad_board
+			put BENCH
+			set STAGE = 1
+			end
+			if STAGE == 1
+			pick PASTE solder_paste for 5s else LACKS
+			off SHORT
+			put BENCH
+			set STAGE = 2
+			end
+			if STAGE >= 2 & STAGE < 6
+			pick CHIPS isolator_chip for 5s else LACKS
+			off SHORT
+			put BENCH
+			set STAGE = STAGE + 1
+			go NEXT
+			end
+			if STAGE >= 6 & STAGE < 8
+			pick GATES ic_schmitt for 5s else LACKS
+			off SHORT
+			put BENCH
+			set STAGE = STAGE + 1
+			go NEXT
+			end
+			if STAGE == 8
+			change assembly_tool at RACK
+			work BENCH
+			set STAGE = 9
+			end
+			change vacuum_gripper at RACK
+			pick BENCH input_board
+			put OUT
+			set MADE = MADE + 1
+			set STAGE = 0
+			go NEXT
+			LACKS:
+			on SHORT
+			go NEXT
+			RECOVER:
+			home
+			if HOLDS
+			back
+			end
+			go NEXT
+			done
+			put plc_supply SUPPLY 6 6 north
+			put plc_cpu CPU 7 6 north
+			put plc_inputs INPUTS 8 6 north
+			put hmi_panel PANEL 9 6 north
+			program CPU
+			in LACKS 1.1
+			num TIMES
+			TIMES = TIMES + 1 if rise(LACKS)
+			show TIMES "Times a part was missing"
+			alarm SHORT if LACKS "A part is missing at the arm"
+			done
+			cable insulated_cable ARM "OUT1 and -" INPUTS "1 and -"
+			put line_breaker MAINS 7 2 on=on
+			put wall_terminal BAR 6 4
+			cable insulated_cable MAINS load BAR
+			cable insulated_cable BAR "1-2" ARM "supply L N"
+			cable insulated_cable BAR "1-2" SUPPLY "supply L N"
+			trial
+			site POWER BP-224 0 8
+			put lighting_transformer T230 11 7
+			cable reinforced_cable POWER:BUS "L1-L2" T230 "400 V"
+			cable reinforced_cable T230 "230 V" MAINS line
+			""",
+		"tests": [["Every part once", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 ARM.RESET=1 BLANKS=copper_clad_board*2 CHIPS=isolator_chip*8 GATES=ic_schmitt*4 PASTE=solder_paste*3 wait=200 OUT?input_board*2 CHIPS?0 GATES?0 PASTE?solder_paste*1 BLANKS?0 BOARDS?0 CPU.LACKS?0"],
+			["A part is missing and comes", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 ARM.RESET=1 BLANKS=copper_clad_board*1 CHIPS=isolator_chip*3 GATES=ic_schmitt*2 PASTE=solder_paste*1 wait=60 OUT?0 CPU.LACKS?1 CHIPS=isolator_chip*1 wait=60 OUT?input_board*1 CPU.LACKS?0"],
+			["The current goes with a part in the hand", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 ARM.RESET=1 BLANKS=copper_clad_board*1 CHIPS=isolator_chip*4 GATES=ic_schmitt*2 PASTE=solder_paste*1 wait=14 MAINS.on=0 wait=10 save MAINS.on=1 wait=3 ARM.RESET=1 wait=100 OUT?input_board*1 CHIPS?0 GATES?0 PASTE?0"]]},
+	"BP-241": {"name": "Robotic machine tending cell", "tier": 19, "family": "robots", "sort": "site", "with": ["sixaxis_robot", "heavy_gripper", "electric_press", "machine_interface"], "purpose": "An arm loads a press, waits outside while it works, and lays what it made into a box.",
+		"use": ["Mounting rails through the night"], "limits": "The arm holds the press while it reaches in and stays out while it runs. When the box is full it waits with the pieces in its hand and the press gets no more. When the current comes back the arm stands until somebody clicks it.",
+		"params": {"batch": [2, 1, 10, "Sheets at a time"]},
+		"text": """
+			fill heavy_foundation 5 3 6 4
+			put crate SHEETS 4 0
+			put hopper - 4 1 south
+			put crate RAW 4 2
+			put sixaxis_robot ARM 3 3 east
+			fit ARM heavy_gripper
+			put electric_press PRESS 5 3 east recipe=mounting_rail
+			put machine_interface GATE 7 3 east
+			put crate OUT 4 4
+			program ARM BP-108:ARM batch={batch}
+			cable insulated_cable ARM "+ and -" GATE "+ and -"
+			cable control_wire GATE "RUN" ARM "IN1"
+			cable control_wire GATE "INPUT" ARM "IN2"
+			cable control_wire ARM "OUT1" GATE "STOP"
+			cable control_wire ARM "+" GATE "ENABLE"
+			put busbar BUS 8 5
+			cable reinforced_cable BUS "L1-L2" ARM "supply L N"
+			cable three_core_cable BUS PRESS
+			trial
+			site POWER BP-224 0 7
+			cable feeder_cable POWER:BUS BUS
+			""",
+		"tests": [["Loads, works, empties", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 ARM.RESET=1 SHEETS=steel_sheet*4 wait=250 OUT?mounting_rail*16 SHEETS?0 RAW?0 PRESS?0"],
+			["The current goes with the arm in the press", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 ARM.RESET=1 SHEETS=steel_sheet*2 wait=12 POWER:BREAKER.on=0 wait=10 save POWER:BREAKER.on=1 wait=3 ARM.RESET=1 wait=200 OUT?mounting_rail*8 PRESS?0"]]},
 }

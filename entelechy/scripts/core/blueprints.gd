@@ -247,7 +247,7 @@ static func fits(kind: String, id: String) -> bool:
 	var info: Dictionary = BuildingDB.INFO.get(kind, {})
 	if info.get("fit", "") == id:
 		return id != ""
-	if info.has("robot"):
+	if info.has("robot") or kind == "tool_rack":
 		return RobotText.TOOLS.has(id)
 	if kind == "computer":
 		return ElComputer.SLOTS.has(id)
@@ -276,6 +276,8 @@ static func _fit(s: GameSession, cell: Vector2i, id: String) -> void:
 	var b: Dictionary = s.buildings[cell]
 	if BuildingDB.INFO[b["kind"]].get("fit", "") == id:
 		b["fit"] = true
+	elif b["kind"] == "tool_rack":
+		Processing._change(Logistics.crate_items(b), id, 1)
 	elif RobotText.TOOLS.has(id):
 		b["robot"] = RobotCore.fresh(BuildingDB.INFO[b["kind"]]["robot"]).merged({"tool": id}, true)
 	elif id == "cutting_fluid":
