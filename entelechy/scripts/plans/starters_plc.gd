@@ -57,6 +57,32 @@ const ALL: Dictionary = {
 			alarm BLIND if !valid(LEVEL) "The level sensor gives nothing"
 			""",
 		"tests": [["Between the marks all stays", "AUTO=1 LEVEL={low-2}% PUMP?1 LEVEL={low+2}% PUMP?1 LEVEL={high+1}% PUMP?0 LEVEL={low+2}% PUMP?0 LEVEL={low-2}% PUMP?1"], ["The sensor breaks", "AUTO=1 LEVEL={low-2}% PUMP?1 LEVEL=~ PUMP?0 BLIND?1"], ["Not switched on", "LEVEL=1% PUMP?0"]]},
+	"ST-P4": {"name": "Keep a tank full, in structured text", "lang": "plc", "level": 2, "for": CPU, "does": "The same as \"Keep a tank full\", written with IF and names under VAR. It counts how often the pump has started as well.",
+		"needs": ["A controller with its supply, an analog input and a relay module", "A level sensor at 1.1"], "gives": ["2.1 PUMP to the contactor of a pump"], "fails": "A broken sensor or a cut wire: the pump stands and the alarm comes. Without current it stands as well.",
+		"params": {"low": [30, 5, 80, "Begin below, %"], "high": [90, 20, 95, "Stop at, %"]}, "rule": [["low+5<high", "The two marks are too close"]],
+		"text": """
+			PROGRAM Tank
+			VAR
+			  LEVEL AT %IW1.1 : INT;        (* 1000 is full *)
+			  PUMP AT %QX2.1 : BOOL;
+			  STARTS : INT;
+			END_VAR
+			# switch AUTO "Runs by itself"
+			# bar LEVEL 0..1000 "Tank"
+			# lamp PUMP "Pump"
+			# show STARTS "Starts"
+			# alarm BLIND if !valid(LEVEL) "The level sensor gives nothing"
+			IF NOT AUTO OR BLIND OR LEVEL >= {high*10} THEN
+			  PUMP := FALSE;
+			ELSIF LEVEL < {low*10} THEN
+			  PUMP := TRUE;                 // between the marks nothing is written: it stays as it was
+			END_IF;
+			IF RISE(PUMP) THEN
+			  STARTS := STARTS + 1;
+			END_IF;
+			END_PROGRAM
+			""",
+		"tests": [["Between the marks all stays", "AUTO=1 LEVEL={low-2}% PUMP?1 LEVEL={low+2}% PUMP?1 LEVEL={high+1}% PUMP?0 LEVEL={low+2}% PUMP?0 LEVEL={low-2}% PUMP?1 STARTS?2"], ["The sensor breaks", "AUTO=1 LEVEL={low-2}% PUMP?1 LEVEL=~ PUMP?0 BLIND?1"], ["Not switched on", "LEVEL=1% PUMP?0"]]},
 	# ------------------------------------------------ drills
 	"ST-D1": {"name": "Drill without a break", "lang": "plc", "level": 1, "for": DRILLS, "does": "Lets a drill dig while there is ore, current and room, and says what is missing when it stands.",
 		"needs": [CABLE], "gives": ["ENABLE of the drill"], "fails": SILENT + "Is the belt full the drill waits by itself; is the ground used up it says so.",

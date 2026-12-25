@@ -21,6 +21,7 @@ extends RefCounted
 ##   first goes)   STOCK drop N if A   STOCK clear if A     find(STOCK, 5) find(ITEM, X, STATE, 0) count(STOCK, 0)
 ##   sum(STOCK) most(STOCK) least(STOCK)     item IRON iron_plate    the number a kind of thing goes by on a cable
 ##   page "Water"   bar LEVEL 0..1000 "Tank"   trend A, B "words" (of one unit)   plot PAST "words"   show X "words" in "%"
+## A program that begins with PROGRAM is structured text, see StText.
 ## Numbers: 50% is 500, 5s is 50 (tenths). valid(X) tells whether a reading or node can be trusted.
 ## Known without saying: FIRST, MATH, SECOND, SCAN, ACK.
 
@@ -78,6 +79,10 @@ func _read(text: String) -> void:
 	if rows.size() > LINES:
 		_bad("more than %d lines" % LINES)
 		return
+	if StText.is_it(text):
+		StText.new(self).read(text)
+		_all_read()
+		return
 	var later: Array = []
 	for n in rows.size(): # names first: a rung may ask for a coil further down
 		_line = n + 1
@@ -101,6 +106,10 @@ func _read(text: String) -> void:
 		if _written.has(name):
 			_line = _written[name]
 			_bad("%s is switched by a step and by a rung" % name)
+	_all_read()
+
+
+func _all_read() -> void:
 	if tags.size() > TAGS:
 		_bad("more than %d names" % TAGS)
 	if size > CELLS:
@@ -366,8 +375,8 @@ func _rung() -> void:
 		"alarm":
 			_at = 2
 			var e: Dictionary = _when("if")
+			rungs.append({"line": _line, "k": "alarm", "name": _w[1] if _w.size() > 1 else "", "if": e, "says": String(_w[_at]).trim_prefix("\"").trim_suffix("\"") if _more() else ""})
 			_text()
-			rungs.append({"line": _line, "k": "alarm", "name": _w[1] if _w.size() > 1 else "", "if": e})
 			return
 		"sequence":
 			_at = 2
@@ -402,7 +411,7 @@ func _rung() -> void:
 				return
 			var e: Dictionary = _or()
 			var cond: Dictionary = _when("if") if _more() and _w[_at] == "if" else {}
-			if not e.is_empty() and e["t"] != t["t"]:
+			if not e.is_empty() and not e["t"] in [t["t"], ""]:
 				_bad("%s is %s, but what is given is %s" % [name, _kind_word(t["t"]), _kind_word(e["t"])])
 			if t["t"] == "b" and cond.is_empty() or t["k"] == "far":
 				if _written.has(name):
@@ -523,13 +532,13 @@ func _when(word: String) -> Dictionary:
 
 
 func _yes(e: Dictionary) -> Dictionary:
-	if not e.is_empty() and e["t"] != "b":
+	if not e.is_empty() and not e["t"] in ["b", ""]:
 		_bad("a yes or no is needed here, not a number")
 	return e
 
 
 func _num(e: Dictionary) -> Dictionary:
-	if not e.is_empty() and e["t"] != "n":
+	if not e.is_empty() and not e["t"] in ["n", ""]:
 		_bad("a number is needed here, not a yes or no")
 	return e
 
@@ -589,6 +598,11 @@ func _one() -> Dictionary:
 		if not _is(")"):
 			_bad("a ) is missing")
 		return e
+	if w in ["TRUE", "FALSE"] and not tags.has(w):
+		return {"op": PUSH, "t": "b", "x": int(w == "TRUE"), "w": w}
+	if w == "?":
+		_bad("something is still open here: choose what decides")
+		return {"op": LOAD, "t": "", "x": 0, "w": "?"}
 	if w == "-":
 		return {"op": NEG, "t": "n", "a": _num(_one())}
 	var x: Variant = value(w)
@@ -647,7 +661,7 @@ func _over(what: String) -> Dictionary:
 				return {}
 			if not _is(","):
 				_bad("find needs a number for the second list too")
-			out.merge({"op": BOTH, "b": _num(_sum()), "x": span + WIDE * WIDE * int(m["i"])}, true)
+			out.merge({"op": BOTH, "with": m["name"], "b": _num(_sum()), "x": span + WIDE * WIDE * int(m["i"])}, true)
 	if not _is(")"):
 		_bad("a ) is missing")
 	return out
@@ -658,7 +672,7 @@ func _list_here() -> Dictionary:
 	if not tags.has(name) or tags[name]["t"] != "l":
 		_bad("%s is no list" % name)
 		return {}
-	return tags[name]
+	return tags[name].merged({"name": name})
 
 
 ## valid(LEVEL), valid(MILL): whether what it tells is fresh and can be.

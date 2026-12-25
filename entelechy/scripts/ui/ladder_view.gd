@@ -1,9 +1,12 @@
 class_name LadderView
 extends Control
 ## The rungs of a PlcText drawn as electricians draw them: contacts from the left rail, coil at the right one. The same
-## trees the controller works by; what is on now is lit. A click on a rung tells its line.
+## trees the controller works by; what is on now is lit. A click on a rung tells its line; with `edits` a click chooses a
+## place in it (see RungEdit) and names can be drawn onto it.
 
 signal picked(line: int)
+signal chosen(place: Array)
+signal dropped(place: Array, name: String)
 
 const CELL: Vector2 = Vector2(124.0, 46.0)
 const EDGE: float = 14.0
@@ -12,8 +15,11 @@ const OFF: Color = Color("8d9490")
 
 var prog: PlcText = null
 var core: PlcCore = null # null when nobody runs it
+var edits: bool = false
+var place: Array = [] # the chosen one
 
 var _rows: Array = [] # [top, height, rung]
+var _hits: Array = [] # [rect, place, name to draw from here]
 var _font: Font = null
 
 
@@ -41,11 +47,11 @@ func show_program(p: PlcText, c: PlcCore = null) -> void:
 
 ## What decides over a rung: its condition, and the one that sets it back.
 static func _parts(r: Dictionary) -> Array:
-	var out: Array = []
-	for k: String in ["if", "of", "reset"]:
-		if r.get(k) is Dictionary and not (r[k] as Dictionary).is_empty() and (k != "of" or r["k"] == "coil"):
-			out.append(r[k])
-	return out
+	return _keys(r).map(func(k: String) -> Dictionary: return r[k])
+
+
+static func _keys(r: Dictionary) -> Array:
+	return ["if", "of", "reset"].filter(func(k: String) -> bool: return r.get(k) is Dictionary and not (r[k] as Dictionary).is_empty() and (k != "of" or r["k"] == "coil"))
 
 
 ## Cells it takes: side by side for "and", below each other for "or".
@@ -112,9 +118,11 @@ func worth(e: Dictionary) -> int:
 
 
 func _draw() -> void:
+	_hits.clear()
 	if prog == null:
 		return
 	_font = get_theme_default_font()
+	draw_rect(Rect2(Vector2.ZERO, size), Color(0.05, 0.055, 0.055, 0.86))
 	var right: float = maxf(size.x, custom_minimum_size.x) - EDGE
 	draw_line(Vector2(EDGE, 0.0), Vector2(EDGE, size.y), UiKit.DIM, 3.0)
 	draw_line(Vector2(right, 0.0), Vector2(right, size.y), UiKit.DIM, 3.0)
@@ -123,32 +131,34 @@ func _draw() -> void:
 		_word(Vector2(EDGE + 6.0, float(row[0]) + 13.0), "%d  %s" % [r["line"], _what(r)], 220.0, UiKit.DIM, 11)
 		var y: float = float(row[0]) + 18.0
 		var coil: float = right - CELL.x * 1.35
-		for e: Dictionary in _parts(r):
+		for k: String in _keys(r):
+			var e: Dictionary = r[k]
 			var s: Vector2 = _size(e) * CELL
 			var mid: float = y + CELL.y * 0.5
-			_branch(e, Vector2(EDGE, y))
+			_branch(e, Vector2(EDGE, y), [r["line"], k, []])
 			draw_line(Vector2(EDGE + s.x, mid), Vector2(coil, mid), ON if worth(e) != 0 else OFF, 2.0)
 			y += s.y
 		_coil(r, Vector2(coil, float(row[0]) + 18.0 + CELL.y * 0.5), right)
 
 
 ## Draws a branch with its left end at the rail or the branch before it.
-func _branch(e: Dictionary, at: Vector2) -> void:
+func _branch(e: Dictionary, at: Vector2, here: Array) -> void:
 	var op: int = e.get("op", -1)
+	_mark(Rect2(at, _size(e) * CELL), here, op in [PlcText.AND, PlcText.OR])
 	if op == PlcText.AND:
-		_branch(e["a"], at)
-		_branch(e["b"], at + Vector2(_size(e["a"]).x * CELL.x, 0.0))
+		_branch(e["a"], at, down(here, "a"))
+		_branch(e["b"], at + Vector2(_size(e["a"]).x * CELL.x, 0.0), down(here, "b"))
 		return
 	var lit: Color = ON if worth(e) != 0 else OFF
 	if op == PlcText.OR:
 		var wide: float = _size(e).x * CELL.x
-		var down: float = _size(e["a"]).y * CELL.y
-		for x: Array in [[e["a"], 0.0], [e["b"], down]]:
-			_branch(x[0], at + Vector2(0.0, x[1]))
+		var low: float = _size(e["a"]).y * CELL.y
+		for x: Array in [[e["a"], 0.0, "a"], [e["b"], low, "b"]]:
+			_branch(x[0], at + Vector2(0.0, x[1]), down(here, x[2]))
 			var y: float = at.y + float(x[1]) + CELL.y * 0.5
 			draw_line(Vector2(at.x + _size(x[0]).x * CELL.x, y), Vector2(at.x + wide, y), ON if worth(x[0]) != 0 else OFF, 2.0)
 		for x: float in [at.x, at.x + wide]:
-			draw_line(Vector2(x, at.y + CELL.y * 0.5), Vector2(x, at.y + down + CELL.y * 0.5), lit, 2.0)
+			draw_line(Vector2(x, at.y + CELL.y * 0.5), Vector2(x, at.y + low + CELL.y * 0.5), lit, 2.0)
 		return
 	var mid: Vector2 = at + CELL * Vector2(0.5, 0.5)
 	var not_: bool = op == PlcText.NOT and int(e["a"].get("op", -1)) == PlcText.LOAD
@@ -167,8 +177,24 @@ func _branch(e: Dictionary, at: Vector2) -> void:
 	_word(Vector2(at.x + 9.0, mid.y + 4.0), PlcText.word(e), CELL.x - 18.0, UiKit.TEXT, 11)
 
 
+static func down(here: Array, side: String) -> Array:
+	return [here[0], here[1], here[2] + [side]]
+
+
+## Remembers where a place is drawn, and shows the chosen one.
+func _mark(at: Rect2, here: Array, group: bool = false, name: String = "") -> void:
+	if not edits:
+		return
+	if not group:
+		_hits.append([at, here, name])
+	if here == place:
+		draw_rect(at.grow(-2.0), Color(UiKit.ACCENT, 0.16))
+		draw_rect(at.grow(-2.0), UiKit.ACCENT, false, 1.5)
+
+
 func _coil(r: Dictionary, at: Vector2, right: float) -> void:
 	var name: String = r["name"]
+	_mark(Rect2(at.x, at.y - CELL.y * 0.5, right - at.x, CELL.y), [r["line"], "", []], false, name)
 	var v: int = core.get_(name) if core != null and prog.tags.has(name) else 0
 	var lit: Color = ON if v != 0 else OFF
 	var mid: Vector2 = Vector2((at.x + right) * 0.5, at.y)
@@ -214,7 +240,38 @@ func _word(at: Vector2, text: String, wide: float, color: Color, px: int) -> voi
 	draw_string(_font, at, text, HORIZONTAL_ALIGNMENT_LEFT, wide, px, color, TextServer.JUSTIFICATION_NONE)
 
 
+func _hit(at: Vector2) -> Array:
+	for i in range(_hits.size() - 1, -1, -1):
+		if (_hits[i][0] as Rect2).has_point(at):
+			return _hits[i]
+	return []
+
+
+func _get_drag_data(at: Vector2) -> Variant:
+	var h: Array = _hit(at)
+	if h.is_empty() or h[2] == "":
+		return null
+	set_drag_preview(UiKit.label(h[2], 14, UiKit.ACCENT))
+	return {"name": h[2]}
+
+
+func _can_drop_data(at: Vector2, data: Variant) -> bool:
+	var h: Array = _hit(at)
+	return data is Dictionary and data.has("name") and not h.is_empty() and h[1][1] != ""
+
+
+func _drop_data(at: Vector2, data: Variant) -> void:
+	dropped.emit(_hit(at)[1], data["name"])
+
+
 func _gui_input(e: InputEvent) -> void:
+	if edits and e is InputEventMouseButton and e.button_index == MOUSE_BUTTON_LEFT:
+		if e.pressed:
+			var h: Array = _hit(e.position)
+			place = h[1] if not h.is_empty() else []
+			chosen.emit(place)
+			queue_redraw()
+		return
 	if e is InputEventMouseButton and e.pressed and e.button_index == MOUSE_BUTTON_LEFT:
 		for row: Array in _rows:
 			if e.position.y >= float(row[0]) and e.position.y < float(row[0]) + float(row[1]):

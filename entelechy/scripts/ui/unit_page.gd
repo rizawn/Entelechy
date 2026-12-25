@@ -8,14 +8,13 @@ var plant: PlantSim = null
 var cell: Vector2i = Vector2i.ZERO
 
 var _code: CodeEdit = CodeEdit.new()
-var _scroll: ScrollContainer = ScrollContainer.new()
-var _ladder: LadderView = LadderView.new()
+var _rungs: RungPanel = RungPanel.new()
 var _said: Label = UiKit.label("", 13)
 var _help: Label = UiKit.label("", 12, UiKit.DIM)
 var _live: Label = UiKit.label("", 14)
 var _values: Label = UiKit.label("", 13)
 var _head: HFlowContainer = HFlowContainer.new()
-var _as_ladder: bool = false
+var _look: String = "Text" # or "Ladder", "Blocks"
 var _line: int = -1
 
 
@@ -30,17 +29,14 @@ func _init(w: WorldView, s: GameSession) -> void:
 	_code.highlight_current_line = true
 	_code.syntax_highlighter = colours()
 	middle.add_child(_code)
-	_scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
-	_scroll.add_child(_ladder)
-	middle.add_child(_scroll)
+	_rungs.changed.connect(func(text: String) -> void:
+		_code.text = text
+		_said.text = "Not loaded yet: this is only written here.")
+	middle.add_child(_rungs)
 	middle.add_child(BenchView._wrapped(_help))
 	middle.add_child(BenchView._wrapped(_said))
 	_code.caret_changed.connect(func() -> void: _help.text = LineHelp.say(sort(), _code.get_line(_code.get_caret_line())))
 	_said.custom_minimum_size.y = 36.0
-	_ladder.picked.connect(func(line: int) -> void:
-		_as_ladder = false
-		refresh()
-		_code.set_caret_line(clampi(line - 1, 0, _code.get_line_count() - 1)))
 
 
 static func colours() -> CodeHighlighter:
@@ -49,7 +45,7 @@ static func colours() -> CodeHighlighter:
 	h.symbol_color = Color("b7b0a3")
 	h.function_color = UiKit.TEXT
 	h.member_variable_color = UiKit.TEXT
-	for w: String in Array(PlcText.KEYWORDS) + Array(RobotText.WORDS) + ["unit", "wire", "robot", "plc", "machine", "store"]:
+	for w: String in Array(StText.WORDS) + Array(PlcText.KEYWORDS) + Array(RobotText.WORDS) + ["unit", "wire", "robot", "plc", "machine", "store"]:
 		h.add_keyword_color(w, Color("8fd0c8"))
 	h.add_color_region("//", "", Color("7f8a80"), true)
 	h.add_color_region("\"", "\"", Color("ef9f86"))
@@ -74,7 +70,7 @@ func sort() -> String:
 
 func open(at: Vector2i) -> void:
 	cell = at
-	_as_ladder = false
+	_look = "Text"
 	_code.text = b().get("text", "")
 	_code.clear_undo_history()
 	_said.text = ""
@@ -120,17 +116,19 @@ func refresh() -> void:
 				hold(true)
 			run().one_scan()
 			show_now()))
-		var l: Button = InventoryPanel.small_button("Ladder", func() -> void:
-			_as_ladder = not _as_ladder
-			refresh())
-		l.toggle_mode = true
-		l.button_pressed = _as_ladder
-		_head.add_child(l)
+		for look: String in ["Text", "Ladder", "Blocks"]:
+			var l: Button = InventoryPanel.small_button(look, func() -> void:
+				_look = look
+				refresh())
+			l.toggle_mode = true
+			l.button_pressed = _look == look
+			_head.add_child(l)
 	_head.add_child(InventoryPanel.small_button("Keep as a plan", keep))
-	_code.visible = not _as_ladder
-	_scroll.visible = _as_ladder
-	if _as_ladder:
-		_draw_ladder()
+	_code.visible = _look == "Text" or is_robot()
+	_help.visible = _code.visible
+	_rungs.visible = not _code.visible
+	if _rungs.visible:
+		_rungs.show_text(_code.text, run().core if _code.text == b().get("text", "") else null, _look == "Blocks")
 	DeskPage.head(side, "Now")
 	side.add_child(BenchView._wrapped(_live))
 	side.add_child(BenchView._wrapped(_values))
@@ -142,13 +140,6 @@ func refresh() -> void:
 		DeskPage.say(left, note, 14, UiKit.WARN)
 	note = ""
 	show_now()
-
-
-func _draw_ladder() -> void:
-	var p: PlcText = PlcText.read(_code.text)
-	if not p.good():
-		_said.text = "Line %d: %s" % p.faults[0]
-	_ladder.show_program(p, run().core if _code.text == b().get("text", "") else null)
 
 
 func hold(yes: bool) -> void:
@@ -277,9 +268,9 @@ func show_now() -> void:
 			_line = l
 	for name: String in core.prog.tags:
 		var t: Dictionary = core.prog.tags[name]
-		if t["k"] == "own" and name != "MATH" or name.contains(".") and core.get_(name) == 0:
+		if t["k"] == "own" and name != "MATH" or name.begins_with("_") or name.contains(".") and core.get_(name) == 0:
 			continue
 		rows.append("%s  %s" % [name, str(core.get_(name)) if t["t"] == "n" else "on" if core.get_(name) != 0 else "-"])
 	_values.text = "\n".join(rows.slice(0, 60))
-	if _as_ladder:
-		_ladder.queue_redraw()
+	if _rungs.visible:
+		_rungs.view.queue_redraw()
