@@ -282,3 +282,39 @@ func test_the_melting_furnace_wants_a_power_station() -> void:
 		print("  BENCH melting furnace with %d turbines: %.0f W at %.0f V, %d runs in 120 s" % [n, _watts(c), _part(c).volts, speed[-1]])
 		_balanced("%d turbines" % n)
 	check(speed[1] >= 2.0 and speed[1] > speed[0], "three turbines melt, one does not in this time: %s" % [speed])
+
+
+## What holds itself on goes on holding when a saved world is opened (D-037): no coil may see a moment without volts.
+func test_what_holds_itself_still_holds_after_loading() -> void:
+	_pad(-8, -3, 14, 8)
+	var g: Vector2i = _mains("alternator")
+	var t: Vector2i = _put("control_transformer", 1, 0)
+	var push: Vector2i = _put("push_button_station", 5, 0)
+	var k: Vector2i = _put("control_contactor", 5, 2)
+	var bell: Vector2i = _put("alarm_bell", 3, 3)
+	_cable(g, t)
+	for x: Array in [[t, push, 2, 0], [push, k, 1, 6], [k, t, 7, 3], [t, k, 2, 8], [k, push, 9, 1], [push, bell, 1, 0], [bell, t, 1, 3]]:
+		_cable(x[0], x[1], "control_wire", x[2], x[3])
+	var box: Vector2i = _put("control_cabinet", 9, 0)
+	_board(box, ["battery_cell", "battery_cell", "push_button_no", "industrial_relay", "indicator_lamp"],
+		[[0, 1, 1, 0], [0, 0, 2, 0], [2, 1, 3, 0], [3, 1, 1, 1], [0, 0, 3, 2], [3, 3, 3, 0], [0, 0, 3, 4], [3, 5, 4, 0], [4, 1, 1, 1]])
+	for i in 2:
+		s.buildings[box]["board"]["parts"][i]["charge"] = 40000.0
+	_go(20.0)
+	check(_watts(bell) < 0.01 and _on(box, 4).watts < 0.01, "silent and dark at rest")
+	s.buildings[push]["push"] = 0.6
+	s.buildings[box]["board"]["parts"][2]["push"] = 0.4
+	_go(3.0)
+	check(_watts(bell) > 5.0 and _on(box, 4).watts > 3.0, "both hold themselves after the buttons are let go")
+	for turn in 2:
+		var switched: int = int(s.stats.get("relay_switched", 0))
+		if turn == 1: # as a world of 0.5.0 has it
+			for p: Dictionary in s.buildings[box]["board"]["parts"]:
+				p.erase("volts")
+		sim.store_spin() # the game does it before it saves
+		_reload()
+		_go(3.0)
+		check(_watts(bell) > 5.0, "the contactor holds after loading: %.1f W" % _watts(bell))
+		check(_on(box, 4).watts > 3.0, "so does the relay on the board: %.1f W" % _on(box, 4).watts)
+		eq(int(s.stats.get("relay_switched", 0)), switched, "and nothing switched")
+	_balanced("held")

@@ -7,6 +7,7 @@ param(
     [Parameter(Mandatory)][string]$Exe,
     [Parameter(Mandatory)][string]$World,
     [int]$Seconds = 120,
+    [switch]$Idle, # the world has no material left: do not ask for production
     [string[]]$GameArgs = @()
 )
 . (Join-Path $PSScriptRoot 'common.ps1')
@@ -26,6 +27,7 @@ public static class Win {
   [StructLayout(LayoutKind.Sequential)] public struct Rect { public int L, T, R, B; }
   [DllImport("user32.dll")] public static extern IntPtr GetForegroundWindow();
   [DllImport("user32.dll")] public static extern bool SetForegroundWindow(IntPtr h);
+  [DllImport("user32.dll")] public static extern uint GetWindowThreadProcessId(IntPtr h, out uint id);
   [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out Rect r);
   [DllImport("user32.dll")] public static extern bool SetProcessDPIAware();
   [DllImport("user32.dll")] public static extern uint MapVirtualKey(uint code, uint kind);
@@ -43,6 +45,7 @@ function Wait-For([scriptblock]$Test, [int]$Limit, [string]$What) {
         Start-Sleep -Milliseconds 300
     }
 }
+function Get-FrontName { $id = [uint32]0; [Win]::GetWindowThreadProcessId([Win]::GetForegroundWindow(), [ref]$id) | Out-Null; (Get-Process -Id $id -ErrorAction SilentlyContinue).ProcessName }
 function Test-Front { $game.Refresh(); $game.MainWindowHandle -ne 0 -and [Win]::GetForegroundWindow() -eq $game.MainWindowHandle }
 # Keys go to the game or nowhere.
 function Send-Key([byte]$Vk) {
@@ -84,7 +87,7 @@ function Invoke-Play {
     $end = (Get-Date).AddSeconds($Seconds)
     while ((Get-Date) -lt $end) {
         if ($game.HasExited) { throw "the game ended by itself, exit code $($game.ExitCode)" }
-        if (-not (Test-Front)) { throw 'the window lost the focus, so the game paused' }
+        if (-not (Test-Front)) { throw "the window lost the focus to '$(Get-FrontName)' after $([int]($Seconds - ($end - (Get-Date)).TotalSeconds)) s, so the game paused" }
         Start-Sleep 1
     }
 }
@@ -116,7 +119,7 @@ try {
     if ($game -and -not $game.HasExited) { $game.Kill() }
     Write-Host "files: $dir"; exit 1
 }
-& $python (Join-Path $PSScriptRoot 'compare_saves.py') $dir
+& $python (Join-Path $PSScriptRoot 'compare_saves.py') $dir $(if ($Idle) { 'idle' })
 $code = $LASTEXITCODE
 Write-Host "files: $dir"
 if ($code -ne 0 -or $errors) { exit 1 }

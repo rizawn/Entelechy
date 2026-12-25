@@ -6,7 +6,7 @@
 * [Performance settings](3-performance-settings.md)
 * [Research](4-research.md)
 * [Known issues](5-known-issues.md)
-* [Changelog](6-changelog.md)
+* [Changelog](6-changelog.md)
 
 ## Technology eras
 
