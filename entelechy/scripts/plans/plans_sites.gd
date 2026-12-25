@@ -892,4 +892,221 @@ const ALL: Dictionary = {
 		"tests": [["From cold to steam", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 TANK.water=200 COAL=coal*40 wait=150 CPU.UP?0 ENGINE.rpm?0 START.on=1 wait=400 ENGINE.rpm?>50 CPU.ON_LINE?1 BOILER.water?>50 COAL?<coal*40"],
 			["Too little water, then enough", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 TANK.water=200 COAL=coal*40 wait=150 START.on=1 wait=300 CPU.ON_LINE?1 TANK.water=0 BOILER.water=15 wait=2 CPU.DRY?1 CPU.FUEL?0 TANK.water=200 wait=60 CPU.DRY?0 BOILER.water?>50 wait=100 ENGINE.rpm?>50"],
 			["Stopped by hand and started again", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 TANK.water=200 COAL=coal*40 wait=150 START.on=1 wait=300 STOP.on=1 START.on=0 wait=60 ENGINE.rpm?<20 CPU.STEAM?0 STOP.on=0 START.on=1 wait=100 ENGINE.rpm?>50"]]},
+	"BP-234": {"name": "Computer assembly workshop", "tier": 19, "family": "electronics", "sort": "site", "with": ["electronics_assembler", "component_feeder", "computer", "processor_chip"], "purpose": "Motherboards on one side, power supplies on the other, whole computers in the middle, and one beside them that shows what they can do.",
+		"use": ["Computers for control rooms and desks"], "limits": "Chips are not put in here: a computer leaves with empty sockets. The one on the test stand has its own and adds two numbers when the current comes on.",
+		"text": """
+			put component_feeder BOARD_PARTS 0 0
+			put electronics_assembler BOARDS 0 1 east recipe=assemble_motherboard
+			put hopper - 2 1 east
+			put electronics_assembler FINAL 3 1 east recipe=assemble_computer
+			put component_feeder CASES 4 0
+			put crate COMPUTERS 5 1
+			put component_feeder SUPPLY_PARTS 0 4
+			put electronics_assembler SUPPLIES 0 3 east recipe=assemble_computer_supply
+			put hopper - 2 3 east
+			put chute - 3 3 north
+			put chute - 3 2 north
+			put computer PC 7 1
+			fit PC processor_chip rom_chip ram_chip
+			program PC add
+			put busbar BUS 5 3
+			put lighting_transformer SMALL 7 3
+			cable three_core_cable BUS BOARDS
+			cable three_core_cable BUS FINAL
+			cable three_core_cable BUS SUPPLIES
+			cable reinforced_cable BUS "L1-L2" SMALL "400 V"
+			cable insulated_cable SMALL "230 V" PC
+			trial
+			site POWER BP-224 0 5
+			cable feeder_cable POWER:BUS BUS
+			""",
+		"tests": [["Two computers out of parts", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 PC.screen?027+015=042 BOARD_PARTS=copper_clad_board*8+ic_socket*14+ic_decoder*4+ic_bus*4+crystal_clock*2+ceramic_capacitor*24 SUPPLY_PARTS=bench_transformer*2+power_diode*8+voltage_regulator*4+reservoir_capacitor*4+steel_sheet*4 CASES=computer_case*2+keyboard*2+screen_tube*2 wait=250 COMPUTERS?computer*2 BOARD_PARTS?0 SUPPLY_PARTS?0 CASES?0"],
+			["No screens, no computers", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 BOARD_PARTS=copper_clad_board*4+ic_socket*7+ic_decoder*2+ic_bus*2+crystal_clock*1+ceramic_capacitor*12 SUPPLY_PARTS=bench_transformer*1+power_diode*4+voltage_regulator*2+reservoir_capacitor*2+steel_sheet*2 CASES=computer_case*1+keyboard*1 wait=200 COMPUTERS?0 CASES=screen_tube*1 wait=60 COMPUTERS?computer*1"]]},
+	"BP-235": {"name": "Embedded sensor network lab", "tier": 19, "family": "network", "sort": "site", "with": ["plc_cpu", "bus_node", "data_hub", "level_sensor", "temperature_sensor"], "purpose": "Two nodes at the ends of data cables measure a tank and a boiler; the head shows both and says when a reading has gone stale.",
+		"use": ["Learning how readings travel", "The first network of a works"], "limits": "The last good reading stays on the screen, and FRESH tells whether it still counts. A node without current is silent, not zero.",
+		"text": """
+			put plc_supply SUPPLY 0 1 north
+			put plc_cpu HEAD 1 1 north
+			put hmi_panel PANEL 2 1 north
+			program HEAD
+			node TANK_NODE 7
+			node BOILER_NODE 8
+			num LEVEL
+			num HEAT
+			bit FRESH_L
+			bit FRESH_H
+			FRESH_L = valid(TANK_NODE) & TANK_NODE.OK1
+			FRESH_H = valid(BOILER_NODE) & BOILER_NODE.OK1
+			LEVEL = TANK_NODE.N_IN1 if FRESH_L
+			HEAT = BOILER_NODE.N_IN1 if FRESH_H
+			STALE_L on 3s if !FRESH_L
+			STALE_H on 3s if !FRESH_H
+			show LEVEL "Tank"
+			show HEAT "Boiler"
+			lamp FRESH_L "The tank is fresh"
+			lamp FRESH_H "The boiler is fresh"
+			alarm TANK_SILENT if STALE_L "No reading from the tank"
+			alarm BOILER_SILENT if STALE_H "No reading from the boiler"
+			done
+			put data_hub HUB 4 1
+			put water_tank TANK 9 0
+			put level_sensor LEVEL 8 0
+			put plc_supply SUPPLY1 7 1 north
+			put bus_node NODE1 8 1 north node=7
+			put boiler BOILER 9 4 east
+			put temperature_sensor HEAT 8 4
+			put plc_supply SUPPLY2 7 5 north
+			put bus_node NODE2 8 5 north node=8
+			cable data_cable HEAD HUB
+			cable data_cable HUB NODE1
+			cable data_cable HUB NODE2
+			cable sensor_cable LEVEL NODE1 "+, - and IN1"
+			cable sensor_cable HEAT NODE2 "+, - and IN1"
+			cable insulated_cable SUPPLY1 "+ and -" NODE1 "+ and -"
+			cable insulated_cable SUPPLY2 "+ and -" NODE2 "+ and -"
+			put line_breaker MAINS 1 3 on=on
+			put wall_terminal BAR 4 3
+			put knife_switch CUT 5 2 on=on
+			cable insulated_cable MAINS load BAR
+			cable insulated_cable BAR SUPPLY "supply L N"
+			cable insulated_cable BAR HUB
+			cable insulated_cable BAR CUT line
+			cable insulated_cable CUT load SUPPLY1 "supply L N"
+			cable insulated_cable BAR SUPPLY2 "supply L N"
+			trial
+			site POWER BP-224 0 7
+			put lighting_transformer T230 11 8
+			put wall_terminal W230 5 6
+			cable reinforced_cable POWER:BUS "L1-L2" T230 "400 V"
+			cable reinforced_cable T230 "230 V" W230
+			cable reinforced_cable W230 MAINS line
+			""",
+		"tests": [["What is measured arrives", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 TANK.water=150 wait=150 HEAD.LEVEL?>700 HEAD.LEVEL?<800 HEAD.FRESH_H?1 TANK.water=20 wait=5 HEAD.LEVEL?<150 HEAD.HEAT?<50 BOILER=coal*5 BOILER.water=15 wait=120 HEAD.HEAT?>90"],
+			["Silent is not empty", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 TANK.water=150 wait=150 HEAD.FRESH_L?1 CUT.on=0 wait=10 HEAD.FRESH_L?0 HEAD.LEVEL?>700 HEAD.TANK_SILENT?1 HEAD.FRESH_H?1 CUT.on=1 wait=10 HEAD.FRESH_L?1 HEAD.TANK_SILENT?0"]]},
+	"BP-238": {"name": "Industrial cooling utility", "tier": 19, "family": "thermal", "sort": "site", "with": ["condenser", "cooling_tower", "electric_pump", "plc_cpu"], "purpose": "Cools a big engine's steam back into water with a tower, pumps the water home, and stops both when there is nothing to cool.",
+		"use": ["Behind every big engine and turbine", "Where water is scarce"], "limits": "One tower takes 24 kilowatts besides the 6 of the condenser. The boiler here is the heat load: put your own engine in its place.",
+		"text": """
+			fill heavy_foundation 0 1 8 5
+			fill foundation 0 6 8 8
+			put crate COAL 0 4
+			put hopper - 1 4 east
+			put industrial_boiler BOILER 3 4 east
+			put steam_main_junction STEAM 4 4
+			put industrial_engine ENGINE 7 4 east set=3
+			put condenser CONDENSER 5 3
+			put cooling_tower TOWER 5 2
+			put electric_pump RETURN 4 3 west
+			put fluid_junction - 3 3
+			put water_tank TANK 3 2
+			put fill_funnel FUNNEL 3 1
+			put level_sensor WATER 6 3
+			put pressure_sensor PRESSURE 4 5
+			put plc_supply SUPPLY 1 8 north
+			put plc_cpu CPU 2 8 north
+			put plc_analog_in READINGS 3 8 north
+			put plc_relays RELAYS 4 8 north
+			put hmi_panel PANEL 5 8 north
+			program CPU
+			in WATER 1.1 analog
+			in STEAM 1.2 analog
+			out COOLER 2.1
+			out RETURN 2.2
+			bit HOT
+			HOT set if STEAM > 20% | !valid(STEAM)
+			HOT reset if valid(STEAM) & STEAM < 10%
+			COOLER = HOT
+			RETURN set if WATER > 20%
+			RETURN reset if WATER < 5% | !valid(WATER)
+			STUCK on 60s if WATER > 90%
+			show WATER "Water won back"
+			show STEAM "Steam"
+			lamp COOLER "Tower"
+			lamp RETURN "Return pump"
+			alarm FULL if STUCK "The water does not flow back"
+			done
+			cable sensor_cable WATER READINGS "+, - and 1"
+			cable sensor_cable PRESSURE READINGS "+, - and 2"
+			put line_breaker MAINS 7 7 on=on
+			put wall_terminal BAR 7 6
+			cable insulated_cable MAINS load BAR
+			cable insulated_cable BAR "1-2" SUPPLY "supply L N"
+			cable control_wire BAR "1" RELAYS "K1"
+			cable control_wire RELAYS "K1'" TOWER "L"
+			cable control_wire TOWER "N" BAR "2"
+			cable control_wire BAR "1" RELAYS "K2"
+			cable control_wire RELAYS "K2'" RETURN "L"
+			cable control_wire RETURN "N" BAR "2"
+			trial
+			fill heavy_foundation 9 4 17 4
+			put industrial_flywheel - 8 4 east
+			fill load 9 4 16 4 east
+			site POWER BP-224 0 9
+			put lighting_transformer T230 10 8
+			cable reinforced_cable POWER:BUS "L1-L2" T230 "400 V"
+			cable reinforced_cable T230 "230 V" MAINS line
+			""",
+		"tests": [["Cools and brings the water home", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 TANK.water=100 COAL=coal*20 BOILER.water=120 wait=800 TOWER.watts?>450 ENGINE.rpm?>140 BOOK.condensed?>0.006 CONDENSER.water?<9 TANK.water?>95 BOILER.water?>100"],
+			["Nothing to cool, no current used", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 TANK.water=100 BOILER.water=120 wait=150 TOWER.watts?0 COAL=coal*3 wait=200 TOWER.watts?>450 ENGINE.on=0 BOILER.steam=0 BOILER.heat=0 COAL?0 wait=3 TOWER.watts?0 CPU.COOLER?0"]]},
+	"BP-245": {"name": "SCADA utility control room", "tier": 19, "family": "monitoring", "sort": "site", "with": ["control_station", "wall_display", "plc_cpu", "electric_pump", "level_sensor"], "purpose": "From the desk you wish for a level; the controller at the tank checks the wish, does it with a real pump, and answers.",
+		"use": ["Water, heat or speed of a hall far away", "The first desk of a control room"], "limits": "ANSWER 1 is on its way, 2 taken, 3 outside its limits, 4 run from beside it. A tank that does not answer goes on by its last order.",
+		"params": {"least": [100, 0, 400, "Least it takes, thousandths"], "most": [800, 500, 900, "Most it takes, thousandths"]},
+		"text": """
+			ground river
+			put water_intake - 9 0
+			put electric_pump PUMP 9 1 south
+			put water_tank TANK 9 2
+			put level_sensor LEVEL 8 2
+			put plc_supply SUPPLY 5 4 north
+			put plc_cpu LOCAL 6 4 north node=2
+			put plc_analog_in READINGS 7 4 north
+			put plc_relays RELAYS 8 4 north
+			program LOCAL
+			in WATER 1.1 analog
+			out PUMP 2.1
+			switch BESIDE "Run from here"
+			num N_ASKED
+			num N_NO
+			num N_SEEN
+			num N_SAID
+			num N_LEVEL
+			keep num N_TARGET = 300
+			bit NEW
+			NEW = N_NO != N_SEEN
+			N_SAID = 2 if NEW
+			N_SAID = 3 if NEW & (N_ASKED < {least} | N_ASKED > {most})
+			N_SAID = 4 if NEW & BESIDE
+			N_TARGET = N_ASKED if NEW & N_SAID == 2
+			N_SEEN = N_NO if NEW
+			N_LEVEL = WATER if valid(WATER)
+			PUMP = valid(WATER) & WATER < N_TARGET
+			show N_TARGET "Target"
+			show N_LEVEL "Tank"
+			done
+			put control_station ROOM 1 4 node=1
+			program ROOM BP-129:ROOM
+			put wall_display WALL 3 2
+			cable data_cable ROOM LOCAL
+			cable data_cable WALL ROOM
+			cable sensor_cable LEVEL READINGS "+, - and 1"
+			put line_breaker MAINS 1 1 on=on
+			put wall_terminal BAR 4 1
+			put knife_switch CUT 5 1 on=on
+			cable insulated_cable MAINS load BAR
+			cable insulated_cable BAR "1-2" ROOM "supply L N"
+			cable insulated_cable BAR "1-2" WALL "supply L N"
+			cable insulated_cable BAR "1-2" CUT line
+			cable insulated_cable CUT load SUPPLY "supply L N"
+			cable control_wire BAR "1" RELAYS "K1"
+			cable control_wire RELAYS "K1'" PUMP "L"
+			cable control_wire PUMP "N" BAR "2"
+			trial
+			site POWER BP-224 0 7
+			put lighting_transformer T230 10 6
+			put wall_terminal W230 5 6
+			cable reinforced_cable POWER:BUS "L1-L2" T230 "400 V"
+			cable reinforced_cable T230 "230 V" W230
+			cable reinforced_cable W230 MAINS line
+			""",
+		"tests": [["A wish is done by a real pump", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 ROOM.WISH=600 ROOM.SEND^ wait=3 ROOM.ANSWER?2 wait=200 LOCAL.N_LEVEL?>580 LOCAL.N_LEVEL?<640 TANK.water?>110"], ["Outside the limits, or run from beside it", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 ROOM.WISH={most+50} ROOM.SEND^ wait=3 ROOM.ANSWER?3 LOCAL.N_TARGET?300 LOCAL.BESIDE=1 ROOM.WISH=600 ROOM.SEND^ wait=3 ROOM.ANSWER?4 LOCAL.N_TARGET?300"],
+			["The tank does not answer", "POWER:TANK1.water=190 POWER:COAL1=coal*40 POWER:BOILER1.water=120 wait=200 CUT.on=0 wait=5 ROOM.WISH=500 ROOM.SEND^ wait=5 ROOM.ANSWER?1 CUT.on=1 wait=10 ROOM.ANSWER?2 LOCAL.N_TARGET?500"]]},
 }
