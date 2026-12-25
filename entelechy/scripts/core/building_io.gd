@@ -68,9 +68,9 @@ static func _read_plant(e: Dictionary, b: Dictionary) -> String:
 	var info: Dictionary = BuildingDB.INFO[b["kind"]]
 	for prop: Array in [["water", info.get("litres", 0.0)], ["steam", info.get("joules", 0.0)], ["heat", 1.0e7], ["fuel", 1.0e7], ["burnt", 1.0e7], ["volts", 20000.0], ["charge", 1.0e8], ["hot", 1.0e6], ["wait", 1000.0], ["push", 100.0], ["sum", 1.0e15], ["cycle", 100.0], ["ooze", 10.0]]:
 		if e.has(prop[0]):
-			if not GameSession._number(e[prop[0]], float(prop[1]) * 1.000001) or float(e[prop[0]]) < 0.0:
+			if not GameSession._number(e[prop[0]], float(prop[1]) * 1.000001) or float(e[prop[0]]) < 0.0 and prop[0] != "volts": # up to 0.9.5 a switch tied the other way round wrote them below 0
 				return "%s out of range" % prop[0]
-			b[prop[0]] = minf(float(e[prop[0]]), float(prop[1]))
+			b[prop[0]] = minf(absf(float(e[prop[0]])), float(prop[1]))
 	if e.has("vein"):
 		if not (BuildingDB.digs(b["kind"]) or b["kind"] == "tree_tap") or typeof(e["vein"]) != TYPE_STRING or not RegEx.create_from_string("^-?\\d{1,6}:-?\\d{1,6}:\\d{4}$").search(e["vein"]):
 			return "invalid deposit"

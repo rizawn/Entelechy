@@ -119,9 +119,9 @@ static func read(v: Variant, kind: String) -> Variant:
 				return null
 		for prop: Array in [["charge", 1000.0 * float(EraThree.el_of(p["kind"]).get("kj", 0.0))], ["hot", 1.0e6], ["volts", 20000.0], ["sum", 1.0e15], ["wait", 1000.0]]:
 			if e.has(prop[0]):
-				if not GameSession._number(e[prop[0]], float(prop[1]) * 1.000001) or float(e[prop[0]]) < 0.0:
+				if not GameSession._number(e[prop[0]], float(prop[1]) * 1.000001) or float(e[prop[0]]) < 0.0 and prop[0] != "volts":
 					return null
-				p[prop[0]] = minf(float(e[prop[0]]), prop[1])
+				p[prop[0]] = minf(absf(float(e[prop[0]])), prop[1])
 		(out["parts"] as Array).append(p)
 	for w: Variant in v["wires"]:
 		if typeof(w) != TYPE_ARRAY or (w as Array).size() != 4:

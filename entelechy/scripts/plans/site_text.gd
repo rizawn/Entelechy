@@ -15,6 +15,8 @@ extends RefCounted
 ##   program LINE ... done               or one written here, line by line
 ##   fit ARM electric_gripper            a tool, oil, a vehicle: put in when it is built
 ##   circuit PUMPS BP-033 low=2          a finished board of this circuit
+##   make PRINTER BP-033 low=2           a board machine is set to the board of this circuit
+##   order LINE 5 BP-033 low=2           five of them for a machine that works by the order
 ##   site POWER BP-224 0 12 boilers=2    another works of the book inside this one; its parts are called POWER:NAME
 ##   trial                               what follows stands only while the plan is tried: the power house, tank or
 ##                                       mine that is there already where the works is really built
@@ -154,6 +156,16 @@ func _row(w: PackedStringArray) -> void:
 				return
 			circuits[a] = [w[2], BlueprintBook.values(w[2], _given(w.slice(3)))]
 			pieces[a]["holds"] = BlueprintBook.of(w[2])["name"]
+		"make", "order":
+			var a: int = _named(w, 1)
+			var i: int = 3 if w[0] == "order" else 2
+			if a < 0:
+				return
+			if w.size() <= i or not BlueprintBook.has(w[i]) or Blueprints.step_for(pieces[a]["kind"]) == "" or i == 3 and (w[2].to_int() < 1 or w[2].to_int() > Orders.MOST):
+				_bad("a board is asked for: make PRINTER BP-033, or: order LINE 5 BP-033")
+				return
+			circuits[a] = [w[i], BlueprintBook.values(w[i], _given(w.slice(i + 1)))]
+			pieces[a]["makes"] = [BlueprintBook.of(w[i])["name"], w[2].to_int() if i == 3 else 1]
 		"site":
 			if w.size() < 5 or not PlanBook.has(w[2]) or PlanBook.of(w[2])["sort"] != "site" or names.has(w[1]) or not _cell(w[3], w[4]) or _depth > 2:
 				_bad("another works is written: site POWER BP-224 0 12")
@@ -306,6 +318,9 @@ static func ways(kind: String, item: String) -> Array:
 
 ## A program of the book. In one with several units ":NAME" says which.
 func _official(what: String, given: PackedStringArray) -> void:
+	if ProgramBook.ALL.has(what):
+		_give_program(ProgramBook.ALL[what]["text"])
+		return
 	var id: String = what.get_slice(":", 0)
 	if not PlanBook.has(id):
 		_program = ""
@@ -332,6 +347,8 @@ func _give_program(text: String) -> void:
 		wrong = RobotText.read_robot(text).faults
 	elif p["kind"] in ["plc_cpu", "control_station"]:
 		wrong = PlcText.read(text).faults
+	elif p["kind"] == "computer" or BuildingDB.INFO[p["kind"]].has("own"):
+		wrong = Assembler.build(text, 1024)["errors"]
 	else:
 		_bad("the %s takes no program" % BuildingDB.display_name(p["kind"]).to_lower())
 		return

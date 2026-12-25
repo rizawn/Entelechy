@@ -377,6 +377,11 @@ func _ask(name_: String, want: String) -> String:
 	var got: float = 0.0
 	var need: float = 0.0
 	var what: String = name_
+	if name_.ends_with(".screen"): # what a computer has written, _ for a blank
+		var at_: Variant = cell_of(name_.get_slice(".", 0))
+		var run: Object = null if at_ == null else sim.plant.boards.runs.get(at_)
+		var shown: String = run.screen if run is ElComputer else ""
+		return "" if shown.contains(want.replace("_", " ")) else "%s shows \"%s\"%s" % [name_, shown.strip_edges(), _state(name_.get_slice(".", 0))]
 	if name_.contains("."):
 		var v: Variant = reading(name_.get_slice(".", 0), name_.get_slice(".", 1))
 		if v == null:
@@ -388,11 +393,12 @@ func _ask(name_: String, want: String) -> String:
 		if c == null:
 			return "nothing here is called %s" % name_
 		var id: String = x.get_slice("*", 0)
-		if x != "0" and not ItemDB.is_item(id):
+		if x != "0" and id != "any" and not ItemDB.is_item(id):
 			return "there is no %s" % id
-		if x == "0":
+		if x == "0" or id == "any":
 			for n: int in Logistics.contents(s, c).values():
 				got += n
+			need = maxf(x.get_slice("*", 1).to_float(), 1.0) if id == "any" else 0.0
 		else:
 			got = float(Logistics.contents(s, c).get(id, 0))
 			need = x.get_slice("*", 1).to_float() if x.contains("*") else 1.0

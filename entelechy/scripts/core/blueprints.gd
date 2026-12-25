@@ -209,6 +209,8 @@ static func _set_up(build: BuildManager, pieces: Array, p: Dictionary, at: Vecto
 	for prop: String in KEEP:
 		if p.has(prop):
 			build.configure(cell, prop, p[prop].duplicate(true) if p[prop] is Array or p[prop] is Dictionary else p[prop])
+	if p["kind"] == "computer" and p.has("text"):
+		s.buildings[cell]["cpu"] = ElExamples.compiled(p["text"])
 	for g: String in p.get("gears", []):
 		_pay(s, g, 1)
 	for g: String in p.get("fit", []):
@@ -236,6 +238,8 @@ static func _set_up(build: BuildManager, pieces: Array, p: Dictionary, at: Vecto
 			return PlantUse._new_link(to, l[1], Ports.link_length(cell, to), l[2], l[3])))
 	if p.has("recipe") and Quests.unlocked_recipe(s, p["recipe"]):
 		Processing.set_recipe(s, cell, p["recipe"])
+	if p.has("makes"):
+		_give_order(s, cell, p["makes"][0], p["makes"][1])
 
 
 ## What may be put into a machine together with building it.
@@ -245,6 +249,8 @@ static func fits(kind: String, id: String) -> bool:
 		return id != ""
 	if info.has("robot"):
 		return RobotText.TOOLS.has(id)
+	if kind == "computer":
+		return ElComputer.SLOTS.has(id)
 	if kind in ["cnc_lathe", "cnc_mill"]:
 		return id == "cutting_fluid" or CncText.TOOLS.has(id) and id != ("end_mill" if kind == "cnc_lathe" else "turning_tool")
 	return id == "hydraulic_oil" and info.has("oil_l") or id == "guided_vehicle" and kind == "agv_stop"
@@ -255,6 +261,12 @@ static func _fitted(m: Dictionary) -> Array:
 		return [BuildingDB.INFO[m["kind"]]["fit"]]
 	if m.get("robot", {}).get("tool", "") != "":
 		return [m["robot"]["tool"]]
+	if m.has("slots"):
+		var chips: Array = []
+		for id: String in m["slots"]:
+			for _i in int(m["slots"][id]):
+				chips.append(id)
+		return chips
 	return (m.get("bits", {}) as Dictionary).keys().filter(func(id: String) -> bool: return fits(m["kind"], id))
 
 
@@ -270,6 +282,9 @@ static func _fit(s: GameSession, cell: Vector2i, id: String) -> void:
 		b["oil"] = minf(float(b.get("oil", 0.0)) + FluidNet.CAN_L, float(BuildingDB.INFO[b["kind"]]["oil_l"]))
 	elif id == "guided_vehicle":
 		FleetUnit.put(s, cell)
+	elif ElComputer.SLOTS.has(id):
+		var in_it: Dictionary = b.get_or_add("slots", {})
+		in_it[id] = mini(int(in_it.get(id, 0)) + 1, ElComputer.SLOTS[id])
 	else:
 		b.get_or_add("bits", {})[id] = 0.0
 
@@ -280,6 +295,26 @@ static func _named(s: GameSession, name_: String, lay: Callable) -> bool:
 		if s.designs[id]["name"] == name_ and s.designs[id].get("ok", false) and (s.is_creative() or s.inventory.count("board_" + id) > 0) and lay.call("board_" + id) == "":
 			return true
 	return false
+
+
+## Sets a board machine to the released design of this name. One that works by the order gets an order for so many.
+static func _give_order(s: GameSession, cell: Vector2i, name_: String, many: int) -> void:
+	var kind: String = s.buildings[cell]["kind"]
+	for id: String in s.designs:
+		if s.designs[id]["name"] == name_ and s.designs[id].get("ok", false):
+			var recipe: String = step_for(kind) + id
+			if not RecipeDB.at(kind).has(recipe) or not Quests.unlocked_recipe(s, recipe):
+				continue
+			if Orders.takes(kind):
+				Orders.add(s, cell, recipe, many)
+			else:
+				Processing.set_recipe(s, cell, recipe)
+			return
+
+
+## What a machine makes of a board design: "etched_", "make_" ..., "" for none.
+static func step_for(kind: String) -> String:
+	return "make_" if Orders.takes(kind) else str(Designs.MAKERS.find_key(kind)) if Designs.MAKERS.values().has(kind) else ""
 
 
 static func _pay(s: GameSession, item: String, n: int) -> void:
@@ -355,6 +390,11 @@ static func _read_settings(e: Dictionary, p: Dictionary, count: int) -> bool:
 	p.merge(probe)
 	if e.get("holds") is String and p["kind"] == "electronics_housing":
 		p["holds"] = Designs.clean(e["holds"])
+	if e.has("makes"):
+		var m: Variant = e["makes"]
+		if step_for(p["kind"]) == "" or not m is Array or (m as Array).size() != 2 or not m[0] is String or GameSession._int_in(m[1], 1, Orders.MOST) == null:
+			return false
+		p["makes"] = [Designs.clean(m[0]), int(m[1])]
 	if e.has("rack"):
 		if not BuildingDB.INFO[p["kind"]].has("rack") or not e["rack"] is Array or (e["rack"] as Array).size() != EraFive.RACK:
 			return false

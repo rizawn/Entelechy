@@ -381,7 +381,7 @@ func _read_contact(p: Part) -> void:
 				p.amps = maxf(p.amps, a)
 				plant.count("wire_loss", a * a * CONTACT_OHM * STEP)
 				i += 1
-	p.b["volts"] = p.volts
+	p.b["volts"] = absf(p.volts)
 	if p.el.has("amps"):
 		_trip(p, p.el["sets"][int(p.b.get("set", 0)) % (p.el["sets"] as Array).size()] if p.el.has("sets") else p.el["amps"], p.el.get("tau", 10.0))
 
