@@ -65,10 +65,12 @@ func shot(name_: String) -> void:
 func go(at: Vector3) -> void:
 	w.rig.focus = at
 	w.rig.fp_pos = Vector3(at.x, w.gen.height(at.x, at.z), at.z)
-	for _i in 600:
+	var until_: int = Time.get_ticks_msec() + 60000 # what stands on ground that is not loaded cannot be clicked, and a busy PC loads slowly
+	while Time.get_ticks_msec() < until_:
 		await frames(1)
 		if w.chunks.is_ready_around(at, 1):
 			return
+	print("CAREER the ground at %s did not load" % at)
 
 
 ## Points the camera ray straight down at a cell.

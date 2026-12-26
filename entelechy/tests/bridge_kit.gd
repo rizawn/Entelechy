@@ -194,8 +194,6 @@ func process(way: String, runs: int) -> void:
 	await go(w.build.model_position(cell))
 	hand("")
 	recipe(cell, way)
-	if not s.crusher_entry(cell)["out"].is_empty(): # ash of a fire that burnt on since: the first click takes it
-		use(cell)
 	use(cell, runs)
 	if Logistics.fuel_count(s.buildings[cell]) < need:
 		give(cell, "coal")

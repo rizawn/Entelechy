@@ -21,31 +21,81 @@ Two worlds were used:
 | Is the bottleneck shown? | the drill says "OUTPUT BLOCKED: full, 118 of 120 copper ore. Collect it or lead it away" | PASS |
 | Does making the narrow place wider help? | a second furnace: iron 2.2 to 4.8, copper 2.6 to 5.6 a minute | PASS |
 
-@@FACNEW@@
+The new world came to the same numbers: iron 2.2 to 4.8, copper 2.6 to 5.6 a minute, 0 pieces through the bag.
 
 ## The parts of chapter 29
 
 | Part | What was done | World | Result |
 |---|---|---|---|
 | Primitive workshop | empty hands, tools, crank, gears, clutch, flywheel, water, steam | new | PASS, 44 checks |
-| First automated mining factory | see above | @@FACWORLD@@ | PASS |
-| Industrial expansion | second furnace; slope of 1.5 m made level by charges, 57 m³; 18 of 18 concrete poured by machine in 135 s; floor of 9 cells carries an industrial tank; steam excavator moves 173 m³ in 275 s | @@FACWORLD@@ | PASS |
-| Electrical factory | generators, transformers, motors, overhead line, electric drill beside the steam works | @@W3@@ | @@E3@@ |
-| Electronic manufacturing | wafers, chips, a NAND circuit, a board of the player's own etched, assembled, tested and used | @@W4@@ | @@E4@@ |
-| Stores, network, vehicles, hydraulics, CAD and CNC | lathe and mill cut a drawn part, carts and shelves, desk, controllers | @@W5@@ | @@E5@@ |
-| Programmable automation | controller with a template, screen, axis, robot with Right to front, Left to front and both sides in turn, and a program the player changed | older | @@E6@@ |
+| First automated mining factory | see above | older; metals in both | PASS |
+| Industrial expansion | second furnace; slope of 1.5 m made level by charges, 57 m³; 18 of 18 concrete poured by machine in 135 s; floor of 9 cells carries an industrial tank; steam excavator moves 173 m³ in 275 s | older; metals in both | PASS |
+| Electrical factory | generators, transformers, motors, overhead line, electric drill beside the steam works | new | chapters 1 to 4 PASS, the rest NOT TESTED in the new world |
+| Electronic manufacturing | wafers, chips, a NAND circuit, a board of the player's own etched, assembled, tested and used | new; older under an earlier version | NOT TESTED in the new world |
+| Stores, network, vehicles, hydraulics, CAD and CNC | lathe and mill cut a drawn part, carts and shelves, desk, controllers | new; older | NOT TESTED in the new world; older world: chapters 4, 5 PASS |
+| Programmable automation | controller with a template, screen, axis, robot with Right to front, Left to front and both sides in turn, and a program the player changed | older | NOT TESTED |
 | Final Genesis factory (stages 50 to 63) | built and tried as official plans BP-211 to BP-250 with real machines on the bench; not raised from gathered goods | - | NOT TESTED as one chain from empty hands |
-| Save, close the exported program, start it again, load | see [FINAL_RELEASE_REPORT.md](FINAL_RELEASE_REPORT.md) | copy | @@EXE@@ |
+| Save, close the exported program, start it again, load | see [FINAL_RELEASE_REPORT.md](FINAL_RELEASE_REPORT.md) | copy | PASS |
 
 ## Every chapter
 
-@@TABLE@@
+| Chapter | New world | Older world |
+|---|---|---|
+| Workshop, era I | PASS, 44 checks, 320 hits by hand, 4079 s of machine time | played under an earlier version |
+| Loading of it | PASS, 5 checks, 0 hits by hand, 120 s of machine time | played under an earlier version |
+| Steambridge A | PASS, 5 checks, 66 hits by hand, 256 s of machine time | played under an earlier version |
+| Steambridge B | PASS, 6 checks, 67 hits by hand, 667 s of machine time | played under an earlier version |
+| Steambridge C | PASS, 14 checks, 23 hits by hand, 1447 s of machine time | played under an earlier version |
+| Steambridge D | PASS, 10 checks, 259 hits by hand, 5159 s of machine time | played under an earlier version |
+| Steambridge E | PASS, 10 checks, 421 hits by hand, 8722 s of machine time | played under an earlier version |
+| Steambridge F | PASS, 6 checks, 273 hits by hand, 6142 s of machine time | played under an earlier version |
+| Steambridge G | PASS, 9 checks, 53 hits by hand, 837 s of machine time | played under an earlier version |
+| Steambridge H | PASS, 6 checks, 20 hits by hand, 200 s of machine time | played under an earlier version |
+| Era II, chapter 1 | PASS, 7 checks, 206 hits by hand, 4386 s of machine time | played under an earlier version |
+| Era II, chapter 2 | PASS, 10 checks, 79 hits by hand, 2326 s of machine time | played under an earlier version |
+| Era II, chapter 3 | PASS, 9 checks, 175 hits by hand, 4406 s of machine time | played under an earlier version |
+| Era II, chapter 4 | PASS, 14 checks, 195 hits by hand, 5696 s of machine time | played under an earlier version |
+| Era II, chapter 5 | PASS, 11 checks, 342 hits by hand, 9761 s of machine time | played under an earlier version |
+| Era II, chapter 6 | PASS, 8 checks, 142 hits by hand, 5456 s of machine time | played under an earlier version |
+| Era II, chapter 7 | PASS, 7 checks, 329 hits by hand, 9811 s of machine time | played under an earlier version |
+| Era II, chapter 8 | PASS, 12 checks, 223 hits by hand, 6826 s of machine time | played under an earlier version |
+| Era II, chapter 9 | PASS, 5 checks, 7 hits by hand, 240 s of machine time | played under an earlier version |
+| Era III, chapter 1 | PASS, 12 checks, 208 hits by hand, 5721 s of machine time | played under an earlier version |
+| Era III, chapter 2 | PASS, 7 checks, 88 hits by hand, 3006 s of machine time | played under an earlier version |
+| Era III, chapter 3 | PASS, 10 checks, 184 hits by hand, 5088 s of machine time | played under an earlier version |
+| Era III, chapter 4 | PASS, 15 checks, 116 hits by hand, 3279 s of machine time | played under an earlier version |
+| Era III, chapter 5 | NOT TESTED | played under an earlier version |
+| Era III, chapter 6 | NOT TESTED | played under an earlier version |
+| Era III, chapter 7 | NOT TESTED | played under an earlier version |
+| Era III, chapter 8 | NOT TESTED | played under an earlier version |
+| Era III, chapter 9 | NOT TESTED | played under an earlier version |
+| Era IV, chapter 1 | NOT TESTED | played under an earlier version |
+| Era IV, chapter 2 | NOT TESTED | played under an earlier version |
+| Era IV, chapter 3 | NOT TESTED | played under an earlier version |
+| Era IV, chapter 4 | NOT TESTED | played under an earlier version |
+| Era IV, chapter 5 | NOT TESTED | played under an earlier version |
+| Era IV, chapter 6 | NOT TESTED | played under an earlier version |
+| Era IV, chapter 7 | NOT TESTED | played under an earlier version |
+| Era IV, chapter 8 | NOT TESTED | played under an earlier version |
+| Era IV, chapter 9 | NOT TESTED | played under an earlier version |
+| Era V, chapter 1 | NOT TESTED | played under an earlier version |
+| Era V, chapter 2 | NOT TESTED | played under an earlier version |
+| Era V, chapter 3 | NOT TESTED | played under an earlier version |
+| Era V, chapter 4 | NOT TESTED | PASS, 22 checks, 378 hits by hand, 9837 s of machine time |
+| Era V, chapter 5 | NOT TESTED | PASS, 15 checks, 0 hits by hand, 2 s of machine time |
+| Era V, chapter 6 | NOT TESTED | NOT TESTED |
+| Era V, chapter 7 | NOT TESTED | NOT TESTED |
+| Era V, chapter 8 | NOT TESTED | NOT TESTED |
+| Era V, chapter 9 | NOT TESTED | NOT TESTED |
+| Factory, chapters 1 and 2 (automatic iron and copper) | PASS, 8 checks and none failed | PASS |
+| Factory, chapters 3 and 4 (level ground, concrete floor, excavator) | NOT TESTED | PASS, 15 checks |
+| Era VI, six chapters (controllers, screen, axis, robot) | NOT TESTED | NOT TESTED |
 
 ## What went wrong on the way
 
 | Seen | What it was |
 |---|---|
-| New world, twice: a furnace gave no refined iron, in chapter 8 of Era II and in the floor chapter | the fire had burnt on and left ash, so the first click took the ash and no ore went in. A player sees "+1 ash" and clicks again; the script did not. It does now |
+| New world, three times: a furnace gave no refined iron, in chapter 8 of Era II and in the floor chapter | the script waited at most 600 pictures for the ground after it had travelled. The PC was busy with other runs, the ground was not there yet, and the click went through the furnace. It waits up to a minute now. A player sees that the ground is missing |
 | Older world, chapter 6 of Era V: polymer sheets missing | no loss: an electric arm had put them into the crate beside the mill. The script now looks there |
 
 ## What this does not show

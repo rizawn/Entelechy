@@ -6,7 +6,7 @@ Scripted. Revision `f22c4ad` for everything, `a5c8325` for what was changed afte
 |---|---|---|---|---|---|---|
 | BP-001 to BP-070 | circuits | every one with every setting it offers, laid as a board of real parts, all its tests | `sheet_test.gd -- all` | all good | 4514 passed, 0 failed | PASS |
 | BP-071 to BP-210 | programs for controllers, robots, axes, stores, vehicles, machine tools | on the bench of their machine, with the smallest and the largest of every setting | `plan_test.gd -- all sweep` | all good | first run: 4 of 445 combinations failed, all four in works, see below; all of them good now | PASS |
-| BP-211 to BP-250 | whole works | built with real machines in a world of their own, with real fuel, water and goods, all their tests, among them loss of current and saving | `site_all.gd -- BP-...` and the sweep above | all good | first run: BP-241 failed; @@SITES@@ | PASS |
+| BP-211 to BP-250 | whole works | built with real machines in a world of their own, with real fuel, water and goods, all their tests, among them loss of current and saving | `site_all.gd -- BP-...` and the sweep above | all good | first run: BP-241 failed; all 40 good now, 111 tests | PASS |
 
 ## What the run found
 
@@ -27,13 +27,15 @@ The report of 1.0.0 said that every plan holds at both ends of its settings. For
 
 Built from goods that were gathered, made and paid for, and used there:
 
-@@SURVIVAL@@
+- the boards of Era IV and V that `era4_check`, `era5_check` and `era5_control` order: drawn or copied, etched, assembled, tested and built in (see the table there)
+- BP-250 as a whole was only raised in a creative world and on the bench
+- the 40 works BP-211 to BP-250 were not raised from gathered goods: NOT TESTED
 
 ## A player's own designs
 
 | | Where | Result |
 |---|---|---|
-| A circuit out of NAND, tested, made into a board, etched, assembled and put to work | `era4_check.gd`, `era4_control.gd` | @@ERA4@@ |
-| A robot program out of the template "Right to front", changed by the player: two to the left, one to the right | `era6_check.gd`, chapter 5 | @@ERA6@@ |
+| A circuit out of NAND, tested, made into a board, etched, assembled and put to work | `era4_check.gd`, `era4_control.gd` | PASS under 0.7.0; under 1.0.1 NOT TESTED in the new world |
+| A robot program out of the template "Right to front", changed by the player: two to the left, one to the right | `era6_check.gd`, chapter 5 | NOT TESTED |
 | A line of the player's own with the new drill, belts, two furnaces, sorting and crates | `factory_check.gd`, chapters 1 and 2 | PASS |
 | A floor on levelled ground, poured by machine | `factory_check.gd`, chapter 3 | PASS |
