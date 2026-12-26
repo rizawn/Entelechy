@@ -31,8 +31,8 @@ The new world came to the same numbers: iron 2.2 to 4.8, copper 2.6 to 5.6 a min
 | First automated mining factory | see above | both | PASS |
 | Industrial expansion | second furnace; slope of 1.5 m made level by charges, 57 m³; 18 of 18 concrete poured by machine in 135 s; floor of 9 cells carries an industrial tank; steam excavator moves 173 m³ in 275 s | both | PASS |
 | Electrical factory | generators, transformers, motors, overhead line, electric drill beside the steam works | new | PASS |
-| Electronic manufacturing | wafers, chips, a NAND circuit, a board of the player's own etched, assembled, tested and used | new; older under an earlier version | NOT TESTED in the new world |
-| Stores, network, vehicles, hydraulics, CAD and CNC | lathe and mill cut a drawn part, carts and shelves, desk, controllers | new; older | NOT TESTED in the new world; older world: chapters 4, 5 PASS |
+| Electronic manufacturing | wafers, chips, a NAND circuit, a board of the player's own etched, assembled, tested and used | new; older under an earlier version | chapters 1 to 7 PASS, the rest NOT TESTED in the new world |
+| Stores, network, vehicles, hydraulics, CAD and CNC | lathe and mill cut a drawn part, carts and shelves, desk, controllers | new; older | NOT TESTED in the new world; older world: chapters 4, 5, 6 PASS |
 | Programmable automation | controller with a template, screen, axis, robot with Right to front, Left to front and both sides in turn, and a program the player changed | older | NOT TESTED |
 | Final Genesis factory (stages 50 to 63) | built and tried as official plans BP-211 to BP-250 with real machines on the bench; not raised from gathered goods | - | NOT TESTED as one chain from empty hands |
 | Save, close the exported program, start it again, load | see [FINAL_RELEASE_REPORT.md](FINAL_RELEASE_REPORT.md) | copy | PASS |
@@ -69,13 +69,13 @@ The new world came to the same numbers: iron 2.2 to 4.8, copper 2.6 to 5.6 a min
 | Era III, chapter 7 | PASS, 25 checks, 408 hits by hand, 13103 s of machine time | played under an earlier version |
 | Era III, chapter 8 | PASS, 5 checks, 67 hits by hand, 1810 s of machine time | played under an earlier version |
 | Era III, chapter 9 | PASS, 8 checks, 0 hits by hand, 120 s of machine time | played under an earlier version |
-| Era IV, chapter 1 | NOT TESTED | played under an earlier version |
-| Era IV, chapter 2 | NOT TESTED | played under an earlier version |
-| Era IV, chapter 3 | NOT TESTED | played under an earlier version |
-| Era IV, chapter 4 | NOT TESTED | played under an earlier version |
-| Era IV, chapter 5 | NOT TESTED | played under an earlier version |
-| Era IV, chapter 6 | NOT TESTED | played under an earlier version |
-| Era IV, chapter 7 | NOT TESTED | played under an earlier version |
+| Era IV, chapter 1 | PASS, 20 checks, 383 hits by hand, 9741 s of machine time | played under an earlier version |
+| Era IV, chapter 2 | PASS, 14 checks, 130 hits by hand, 3675 s of machine time | played under an earlier version |
+| Era IV, chapter 3 | PASS, 8 checks, 5 hits by hand, 361 s of machine time | played under an earlier version |
+| Era IV, chapter 4 | PASS, 11 checks, 83 hits by hand, 2581 s of machine time | played under an earlier version |
+| Era IV, chapter 5 | PASS, 27 checks, 589 hits by hand, 17306 s of machine time | played under an earlier version |
+| Era IV, chapter 6 | PASS, 10 checks, 161 hits by hand, 4820 s of machine time | played under an earlier version |
+| Era IV, chapter 7 | PASS, 10 checks, 180 hits by hand, 5118 s of machine time | played under an earlier version |
 | Era IV, chapter 8 | NOT TESTED | played under an earlier version |
 | Era IV, chapter 9 | NOT TESTED | played under an earlier version |
 | Era V, chapter 1 | NOT TESTED | played under an earlier version |
@@ -83,7 +83,7 @@ The new world came to the same numbers: iron 2.2 to 4.8, copper 2.6 to 5.6 a min
 | Era V, chapter 3 | NOT TESTED | played under an earlier version |
 | Era V, chapter 4 | NOT TESTED | PASS, 22 checks, 378 hits by hand, 9837 s of machine time |
 | Era V, chapter 5 | NOT TESTED | PASS, 15 checks, 0 hits by hand, 2 s of machine time |
-| Era V, chapter 6 | NOT TESTED | NOT TESTED |
+| Era V, chapter 6 | NOT TESTED | PASS, 28 checks, 533 hits by hand, 14485 s of machine time |
 | Era V, chapter 7 | NOT TESTED | NOT TESTED |
 | Era V, chapter 8 | NOT TESTED | NOT TESTED |
 | Era V, chapter 9 | NOT TESTED | NOT TESTED |
@@ -101,6 +101,9 @@ The new world came to the same numbers: iron 2.2 to 4.8, copper 2.6 to 5.6 a min
 | New world, chapter 7 of Era III: turbines, power station and 6000 W passed, then no row for the railway was found, and once 3 bushings were counted as none | faults of the script. Its own copper line of chapter 5 lay across the way, and the next row was refused for 4 sloping cells on the platform side, where nothing has to stand. The bushings: older ones went into a crate at the moment new ones were taken. The chapter goes on from its save with both mended |
 | New world, chapter 9 of Era III: "same trains" after loading failed once | not a defect: the rest of heat in the motor of the locomotive, 3e-14 degrees, came back with another last digit out of the text of the save. Place, direction, couplings, cargo and the rest are equal. The check compared all 17 digits and now compares 14 decimals; everything else it asks for is unchanged |
 | Older world, chapter 6 of Era V: stopped after 13 checks of boards had passed (water, reservoir, motor, jam, cooling board installed) with 4 failures: "No room for 3 wood, 2 branch, 1 bark" | the yard of the script was full: about 7000 pieces of slag, gravel, branches and bark in eight crates. The script knew only how to put a steel crate over a wooden one. A steel crate takes the place of a plain crate only, not of a reinforced one, so the script now sets up a ninth crate beside them. Not a defect: slag makes cement and lead, gravel concrete and rails, branches burn. But in a long world more comes in than is used, and the game has no way to throw goods away. A question of design for the Founder |
+| Older world, chapter 7 of Era V, first try: the sorter moved 9 pieces of 36; then no board housing could be made | faults of the script. It had gathered coal and gravel first and burnt or stored them while it made the devices, so 9 pieces were in the crate; all 9 went the right way. And it had put a machine interface at the assembler before its board was wired: the interface holds the machine then, as it should |
+| Older world, chapter 7 of Era V, second try: the sorter passed with 36 of 36. The first batch had 12 resistors in place of 18; the second pumping station stood without its board | faults of the script: the counter had counted a piece made by hand before, and the board lay in a crate and not in the bag. But the game did not say that the plan was built without its board: repaired, R-21 |
+| New world, chapter 7 of Era IV: no sensor controller to set up | fault of the script: it had put it into a crate while tidying the bag. It fetches it again now; passed 10 of 10 |
 | Older world, chapter 6 of Era V: polymer sheets missing | no loss: an electric arm had put them into the crate beside the mill. The script now looks there |
 
 ## What this does not show

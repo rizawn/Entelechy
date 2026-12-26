@@ -2,7 +2,7 @@
 
 **Class: RELEASE CANDIDATE**
 
-Program: `builds/windows/v1.0.1/Entelechy.exe`, commit `a54d475`, see [v1.0.1.md](../releases/v1.0.1.md). Commits after it change only tests and texts.
+Program: `builds/windows/v1.0.1/Entelechy.exe`, commit `32a5207`, see [v1.0.1.md](../releases/v1.0.1.md). Commits after it change only tests and texts.
 
 **Who tried what:** everything below was done by scripts or by the agent that wrote the game. No person has played 1.0.1. There was no independent review.
 
@@ -11,7 +11,7 @@ Program: `builds/windows/v1.0.1/Entelechy.exe`, commit `a54d475`, see [v1.0.1.md
 | What | Command | Expected | Found | Result |
 |---|---|---|---|---|
 | Native part | `scripts/server/build_native.ps1` | all pass | 13 of 13 | PASS |
-| Game, all suites | `scripts/server/run_tests.ps1` | all pass | 581 of 581 in 82 parts, revision `b6f21ca` | PASS |
+| Game, all suites | `scripts/server/run_tests.ps1` | all pass | 581 of 581 in 82 parts, revision `32a5207` | PASS |
 | Pictures of every model and screen | `visual_check.gd`, window | all pass | 895 of 895 | PASS |
 | Play, founder's list, modes, laboratory, desk, templates, editors, planner | `*_check.gd`, window | all pass | 41, 59, 11, 48, 69, 40, 29, 28; none failed | PASS |
 | 250 official blueprints | [BLUEPRINT_REGRESSION_REPORT.md](BLUEPRINT_REGRESSION_REPORT.md) | all pass | circuits 4514 of 4514; 445 combinations of programs and works, five faulty ones repaired | PASS |
@@ -20,7 +20,7 @@ Program: `builds/windows/v1.0.1/Entelechy.exe`, commit `a54d475`, see [v1.0.1.md
 | Old worlds | [SAVE_MIGRATION_REPORT.md](SAVE_MIGRATION_REPORT.md) | open, save, open again, nothing lost | 7 copies from 0.4.0 to 1.0.0 | PASS |
 | Every item | [ITEM_FUNCTIONAL_AUDIT.csv](../qa/ITEM_FUNCTIONAL_AUDIT.csv) | every cell passes | 1026 items made, placed, used, saved; 979 of them also in use together with other things | PASS, integration of the rest NOT TESTED |
 | Automatic metal in the steam age, from empty hands | [SURVIVAL_PLAYTEST_REPORT.md](SURVIVAL_PLAYTEST_REPORT.md) | metal without a hand | iron 4.8, copper 5.6 a minute, none through the bag | PASS |
-| Whole survival way | the same | every chapter | new world: 28 of 46 chapters up to the end of Era V without a failure; older world: Era V chapters 4, 5 | PASS as far as it went; the rest is running or NOT TESTED |
+| Whole survival way | the same | every chapter | new world: 35 of 46 chapters up to the end of Era V without a failure; older world: Era V chapters 4, 5, 6 | PASS as far as it went; the rest is running or NOT TESTED |
 | Performance | [PERFORMANCE_COMPARISON.md](PERFORMANCE_COMPARISON.md) | measured in both versions | 0 to 13 % longer frames on the laptop; more in a mining works of 1000 machines, which brings up four times as much | PASS as a measurement, no gain |
 
 ## The exported program
@@ -36,7 +36,7 @@ Program: `builds/windows/v1.0.1/Entelechy.exe`, commit `a54d475`, see [v1.0.1.md
 
 ## Faults found and repaired
 
-20 faults of the game (R-01 to R-20) and the findings of the main PC are in [DEFECT_LEDGER.md](DEFECT_LEDGER.md), each with its cause and the test that watches it. The last two were found by this last round: robots that stood still for ever after a loss of current with a piece in the hand, and drills far away that slowed the game.
+21 faults of the game (R-01 to R-21) and the findings of the main PC are in [DEFECT_LEDGER.md](DEFECT_LEDGER.md), each with its cause and the test that watches it. The last three were found by the last rounds: a plan that did not say which circuit boards it was built without, robots that stood still for ever after a loss of current with a piece in the hand, and drills far away that slowed the game.
 
 ## Open
 
