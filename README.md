@@ -8,7 +8,11 @@ Windows build. The Godot project is entelechy/. Evidence is in docs/reports, pla
 3. From the repository root, with the Godot console:
    - `--headless --path entelechy --import`
    - `--headless --path entelechy -s res://tests/run_tests.gd`, then the same with `visual_check.gd`
-   - `--headless --path entelechy --export-release "Windows Desktop" ../builds/windows/v0.5.0/Entelechy.exe` (create the folder first)
+   - `--headless --path entelechy --export-release "Windows Desktop" ../builds/windows/v<version>/Entelechy.exe` (create the folder first)
+
+## 1.0.1 | 2026-12-26
+Factory refinement: ore fields, fifteen drills, fast belts, levelling, concrete by machine, programs to begin with, new menus. See CHANGELOG.md, docs/releases/v1.0.1.md and docs/refinement/README.md, which leads to all evidence. The versions between 0.5.0 and 1.0.1 are in CHANGELOG.md.
+Extra checks: `factory_check.gd -- <folder> <first> <last>` after `era2_check.gd` 7 (survival, 1 to 4), `era6_check.gd` after `era5_control.gd` (survival, 1 to 6), `starters_check.gd`, `editors_check.gd`, `planner_check.gd`, `modes_check.gd` (real window), `migration_check.gd -- <folder of saves>`, `bench.gd -- factory`.
 
 ## 0.5.0 | 2026-12-24
 Era III, the Electrical Revolution. See docs/releases/v0.5.0.md, docs/gitbook, docs/engineering/ERA_III_ARCHITECTURE.md, docs/reports/V050_RELEASE_REPORT.md.

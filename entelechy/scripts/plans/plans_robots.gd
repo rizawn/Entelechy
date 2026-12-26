@@ -16,6 +16,9 @@ const ALL: Dictionary = {
 			output BUSY 1
 			num LEFT = {lot}
 			home
+			if HOLDS
+			back
+			end
 			NEXT:
 			wait RUN & LEFT > 0
 			on BUSY
@@ -83,19 +86,23 @@ const ALL: Dictionary = {
 			num DONE1
 			num DONE2
 			home
+			if HOLDS
+			back
+			end
 			NEXT:
-			repeat {row*rows*layers}
 			wait RUN
+			if DONE1 < {row*rows*layers}
 			pick BELT any
 			put PALLET1
 			set DONE1 = DONE1 + 1
+			go NEXT
 			end
 			on FULL1
-			repeat {row*rows*layers}
-			wait RUN
+			if DONE2 < {row*rows*layers}
 			pick BELT any
 			put PALLET2
 			set DONE2 = DONE2 + 1
+			go NEXT
 			end
 			on FULL2
 			wait TAKEN
@@ -104,7 +111,7 @@ const ALL: Dictionary = {
 			set DONE1 = 0
 			set DONE2 = 0
 			go NEXT""",
-		"tests": [["Fills the first pallet", "PALLET1.room=200 BELT.room=9999 BELT.is=belt BELT=cement_sack*{row*rows*layers+1} RUN=1 wait={row*rows*layers*12+10} PALLET1?{row*rows*layers} FULL1?1 FULL2?0"],
+		"tests": [["Fills the first pallet", "PALLET1.room=200 BELT.room=9999 BELT.is=belt BELT=cement_sack*{row*rows*layers+1} RUN=1 wait={row*rows*layers*12+10} PALLET1?{row*rows*layers} FULL1?1 FULL2?0"], ["Counts on after a loss of current", "PALLET1.room=200 BELT.room=9999 BELT.is=belt BELT=cement_sack*{row*rows*layers+1} RUN=1 wait=20 power=0 wait=2 power=1 reset^ wait={row*rows*layers*12+20} PALLET1?{row*rows*layers} FULL1?1 lost?0"],
 			["Then the second, and waits", "PALLET1.room=200 PALLET2.room=200 BELT.room=9999 BELT.is=belt BELT=cement_sack*{row*rows*layers*2+5} RUN=1 wait={row*rows*layers*24+20} PALLET2?{row*rows*layers} FULL2?1 BELT?5 TAKEN=1 wait=1 FULL1?0"]]},
 	"BP-099": {"name": "Six-axis orientation cell", "tier": 12, "family": "robots", "sort": "robot", "with": ["sixaxis_robot", "electric_gripper"], "purpose": "Turns every piece the right way in the air before it goes into the machine through its door.",
 		"use": ["Machines that want a part one way round", "Reaching in from the side"], "limits": "20 kg, 2.4 m around. An arm that would have to bend further than its joints go says so when the program is written.",
@@ -120,6 +127,9 @@ const ALL: Dictionary = {
 			input READY 1
 			output LOADED 1
 			home
+			if HOLDS
+			back
+			end
 			NEXT:
 			wait READY
 			pick BELT any
@@ -146,6 +156,9 @@ const ALL: Dictionary = {
 			output MOVES 1
 			num MOVED
 			home
+			if HOLDS
+			back
+			end
 			NEXT:
 			wait RUN
 			pick FROM any
@@ -284,6 +297,9 @@ const ALL: Dictionary = {
 			output WANT 1
 			output INSIDE 2
 			home
+			if HOLDS
+			back
+			end
 			NEXT:
 			pick MINE any
 			on WANT
@@ -304,6 +320,9 @@ const ALL: Dictionary = {
 			output WANT 1
 			output INSIDE 2
 			home
+			if HOLDS
+			back
+			end
 			NEXT:
 			pick OTHERS any
 			on WANT
@@ -462,7 +481,15 @@ const ALL: Dictionary = {
 			input HAS_WORK 2
 			output HOLD 1
 			num LOADS
+			num EMPTIES
 			home
+			if HOLDS
+			if EMPTIES > 0
+			put OUT
+			else
+			back
+			end
+			end
 			NEXT:
 			wait !RUNS & !HAS_WORK
 			on HOLD
@@ -479,11 +506,13 @@ const ALL: Dictionary = {
 			wait !HAS_WORK & !RUNS
 			on HOLD
 			pause 200ms
+			set EMPTIES = 1
 			EMPTY:
 			pick PRESS mounting_rail x 4 for 500ms else CLEAN
 			put OUT
 			go EMPTY
 			CLEAN:
+			set EMPTIES = 0
 			move OUTSIDE
 			off HOLD
 			go NEXT

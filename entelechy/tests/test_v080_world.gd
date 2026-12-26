@@ -261,3 +261,37 @@ func test_the_lists_hold_together() -> void:
 		for item: String in PlanBook.of(id)["with"]:
 			check(ItemDB.is_item(item), "%s names %s" % [id, item])
 		check(BlueprintBook.FAMILIES.has(PlanBook.of(id)["family"]), "%s has a family" % id)
+
+
+## The current goes while a robot carries: with it back and RESET, no official program stands there with full hands.
+func test_official_robots_go_on_after_the_current_was_gone() -> void:
+	for id: String in PlanBook.all():
+		var sort: String = PlanBook.of(id)["sort"]
+		var v: Dictionary = PlanBook.values(id, {})
+		if not sort in ["cell", "robot"] or CellBench.new(sort, PlanBook.text(id, v)).robots.is_empty():
+			continue
+		for nth in [1, 3]:
+			var b: CellBench = CellBench.new(sort, PlanBook.text(id, v))
+			b.step()
+			for word: String in String(PlanBook.tests(id, v)[0]["x"]).split(" ", false):
+				if word.begins_with("wait=") or word.contains("?"):
+					break
+				b.token(word)
+			for name: String in b.robots:
+				var r: RobotCore = b.robots[name]
+				var seen: int = 0
+				var was: String = r.s["held"]
+				for _i in 900:
+					b.step()
+					seen += int(r.s["held"] != "" and was == "")
+					was = r.s["held"]
+					if seen == nth:
+						break
+				if seen < nth:
+					continue
+				b.token("power=0")
+				b.token("wait=2")
+				b.token("power=1")
+				b.token("%s.reset^" % name)
+				b.token("wait=100")
+				check(not r.s["fault"].contains("holds something"), "%s %s, piece %d: %s" % [id, name, nth, r.state()])

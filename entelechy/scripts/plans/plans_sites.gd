@@ -312,7 +312,7 @@ const ALL: Dictionary = {
 			put industrial_drill DRILL 7 1 east
 			put crate_large STORE 8 1 limit={limit}
 			""",
-		"tests": [["Ore until the store is full", "TANK.water=150 COAL=coal*20 wait={limit*12+60} STORE?iron_ore*{limit}"], ["No steam", "TANK.water=150 wait=30 STORE?0 COAL=coal*20 wait=120 STORE?>iron_ore*3"], ["Saved", "TANK.water=150 COAL=coal*20 wait=100 save wait={limit*12} STORE?iron_ore*{limit}"]]},
+		"tests": [["Ore until the store is full", "TANK.water=150 COAL=coal*20 wait={limit*3+240} STORE?iron_ore*{limit}"], ["No steam", "TANK.water=150 wait=30 STORE?0 COAL=coal*20 wait=120 STORE?>iron_ore*3"], ["Saved", "TANK.water=150 COAL=coal*20 wait=100 save wait={limit*3+240} STORE?iron_ore*{limit}"]]},
 	"BP-222": {"name": "Industrial steam power plant", "tier": 19, "family": "energy", "sort": "site", "with": ["industrial_boiler", "industrial_engine", "condenser", "steam_pump"], "purpose": "Two kilowatts at the shaft, and the steam comes back as water: boiler, engine, condenser and a pump between them.",
 		"use": ["The line shaft of a big hall", "Before an alternator"], "limits": "Its governor holds 150 turns a minute. The tank makes good what the condenser does not win back. Hang more on the shaft than it has and it slows down, nothing breaks.",
 		"text": """
