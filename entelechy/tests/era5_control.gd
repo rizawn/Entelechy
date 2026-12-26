@@ -422,6 +422,8 @@ func _batch_rig() -> void:
 	var n: Callable = func() -> int: return int(Logistics.crate_items(s.buildings[goods]).get("carbon_resistor", 0))
 	var had: int = n.call()
 	check("batch.waits", s.buildings[tool].get("halt", false), "nobody has pressed START: %s" % why(feel))
+	await press_key(k, 3) # it has counted what the assembler made by hand since it was wired
+	await machines(1.0)
 	for turn in 2:
 		await press_key(k, 1)
 		await until(300.0, func() -> bool: return lit(k, 1))
@@ -492,6 +494,7 @@ func _second_station() -> void:
 					spot = c
 	if not check("station.place", spot != null, "%s" % [spot]):
 		return
+	var item: String = await ordered(WATER) # the plan puts the board in when the bag has one
 	var before: int = s.buildings.size()
 	await go(w.build.model_position(spot))
 	plans.start(plan)
@@ -505,7 +508,6 @@ func _second_station() -> void:
 		return
 	var h: Vector2i = find.call("electronics_housing")[0]
 	var pump: Vector2i = find.call("electric_pump")[0]
-	var item: String = await ordered(WATER, 0)
 	check("station.has_its_board", s.buildings[h].get("made", "") == item, "the plan asked for the board as well: %s" % Designs.title(String(s.buildings[h].get("made", "nothing"))))
 	# only the current from outside is still to be led there
 	var bars: Array = [ch(5, 2), ch(6, 13), ch(16, 2)]
