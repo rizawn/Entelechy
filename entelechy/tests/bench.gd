@@ -5,6 +5,7 @@ extends SceneTree
 ##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- steam [preset] [soak seconds]
 ##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- era2 [preset]
 ##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- era3 [preset] [soak seconds]
+##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- factory [preset]
 ##   godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- save [preset] <world.json>
 ## Untyped on purpose: the "world" part also runs against the released v0.2.0 sources.
 
@@ -12,6 +13,7 @@ const SHOP = ["crank", "shaft", "gears", "shaft", "crusher"]
 
 var app
 var w
+var fed = []
 
 
 func _initialize():
@@ -35,6 +37,8 @@ func _run():
 		await _world()
 	elif args[0] == "steam":
 		await _steam(int(args[2]) if args.size() > 2 else 0)
+	elif args[0] == "factory":
+		await _factory()
 	elif args[0] == "save":
 		await _look(false, Vector3(w.session.buildings.keys()[-1].x, 0, w.session.buildings.keys()[-1].y), 35, 40, 45.0)
 		await _measure("played world", "| %d machines, %d parts, %d trains" % [w.session.buildings.size(), w.session.structures.size(), w.session.trains.size()])
@@ -331,3 +335,114 @@ func _steam_for(works):
 	for n in works:
 		var e = w.session.buildings[Vector2i((n % 5) * 13 - 25, (n / 5) * 5 - 15) + Vector2i(2, 0)]
 		e["steam"] = PlantSim.capacity(e, "steam")
+
+
+## Drills on ore with belts to crates, robots that carry from crate to crate, the Genesis campus. Runs on the sources of
+## 1.0.0 as well, on the same land with the same machines, so the two can be compared.
+func _factory():
+	process_frame.connect(_feed)
+	await _look(false, Vector3(10, 0, 10), 35, 50, 45.0)
+	var s = w.session
+	w.sim.set_physics_process(false)
+	var vein = ""
+	for ring in range(0, 200):
+		for x in range(-ring, ring + 1):
+			for z in [-ring, ring]:
+				if vein == "":
+					vein = w.build.where.vein_id(Vector2i(x, z), ["copper_ore", "iron_ore", "ore"])
+	var n = 0
+	for target in [100, 500, 1000]: # five pieces a line: crank, drill, two belts, crate
+		while n * 5 < target:
+			var o = Vector2i((n % 8) * 6 - 24, (n / 8) * 2 - 24)
+			for i in 5:
+				s.buildings[o + Vector2i(i, 0)] = {"kind": ["crank", "drill", "conveyor", "conveyor", "crate"][i], "rot": 0}
+			s.buildings[o + Vector2i(1, 0)]["vein"] = vein
+			s.crusher_entry(o + Vector2i(1, 0))["recipe"] = "drill_copper_ore" if RecipeDB.RECIPES.has("drill_copper_ore") else RecipeDB.RECIPES.keys().filter(func(k): return RecipeDB.RECIPES[k]["at"] == "drill")[0]
+			for i in 5:
+				w.build._spawn(o + Vector2i(i, 0))
+			n += 1
+		await _go_on("mining, %d machines" % (n * 5), func(): return s.crushers.values().reduce(func(a, e): return a + int(e.get("sum", 0)), 0))
+	await _new_world()
+	s = w.session
+	var arms = []
+	fed = arms
+	for target in [10, 50, 100]: # five pieces a cell: robot, three crates, terminal
+		while arms.size() < target:
+			var o = Vector2i((arms.size() % 10) * 6 - 24, (arms.size() / 10) * 5 - 20)
+			arms.append(o)
+			for p in [[0, 0, "cartesian_robot"], [1, 1, "steel_crate"], [1, -1, "steel_crate"], [2, 0, "steel_crate"], [-2, 0, "wall_terminal"]]:
+				s.buildings[o + Vector2i(p[0], p[1])] = {"kind": p[2], "rot": 0}
+			s.buildings[o + Vector2i(2, 0)]["items"] = {"copper_plate": 400}
+			s.buildings[o]["links"] = [{"to": o + Vector2i(-2, 0), "item": "insulated_cable", "n": 2, "fill": 0.0}]
+			for p in [[0, 0], [1, 1], [1, -1], [2, 0], [-2, 0]]:
+				w.build._spawn(o + Vector2i(p[0], p[1]))
+			s.index_covers()
+			w.build.buildings_changed.emit()
+			w.sim.refresh()
+			var u = w.sim.plant.boards.runs[o]
+			var why = u.deploy("arm cartesian\nuse electric_gripper\nplace A any 2 0\nplace B any 1 1\nplace C any 1 -1\nhome\nN:\npick A any\nput B\npick A any\nput C\ngo N")
+			if why != "":
+				print("BENCH robot: ", why)
+			u.core.s["tool"] = "electric_gripper"
+		await _go_on("robots, %d machines" % (arms.size() * 5), func(): return s.buildings.values().filter(func(b): return b["kind"] == "cartesian_robot").reduce(func(a, b): return a + int(b["robot"]["sum"]), 0))
+	fed = []
+	await _new_world()
+	s = w.session
+	var site = SiteBench.new(PlanBook.text("BP-250", PlanBook.values("BP-250", {})))
+	s.designs = site.s.designs.duplicate(true)
+	Designs.open(s)
+	var plan = site.text.plan("campus", true)
+	site.close()
+	var spot = Vector2i(8, 8)
+	var flat = {}
+	for x in range(-2, int(plan["w"]) + 3):
+		for z in range(-2, int(plan["d"]) + 3):
+			flat[spot + Vector2i(x, z)] = w.gen.cell_height(spot)
+	w.chunks.reshape(flat)
+	for x in range(-1, int(plan["w"]) / 32 + 2):
+		for z in range(-1, int(plan["d"]) / 32 + 2):
+			for r in w.gen.chunk_resources(Vector2i(x, z)):
+				w.chunks.clear(r["id"])
+	await _look(false, Vector3(spot.x + plan["w"] / 2, 0, spot.y + plan["d"] / 2), 35, 50, 45.0)
+	var built = Blueprints.build_all(w.build, plan, spot)
+	print("BENCH campus: ", built["ok"], " ", built.get("reason", ""))
+	await _go_on("campus, %d machines" % s.buildings.size(), func(): return 0)
+
+
+## As if a cable fed the robots.
+func _feed():
+	for c in fed:
+		w.session.buildings[c]["heat"] = 300.0
+
+
+func _new_world():
+	w.queue_free()
+	await process_frame
+	w = WorldView.new()
+	root.add_child(w)
+	w.start(GameSession.create_new(42, "creative"))
+	w.sim.set_physics_process(false)
+	await _look(false, Vector3(10, 0, 10), 35, 50, 45.0)
+
+
+## Ten seconds of the works without pictures for its own time, then the frames with it at work.
+func _go_on(name_, made):
+	w.session.index_covers()
+	w.build.buildings_changed.emit()
+	w.sim.refresh()
+	for c in w.session.buildings:
+		if w.session.buildings[c]["kind"] == "crank":
+			w.sim.set_crank_driven(c, true)
+	var had = made.call()
+	var worst = 0.0
+	var t = Time.get_ticks_usec()
+	for i in 1800:
+		_feed()
+		var a = Time.get_ticks_usec()
+		w.sim.advance(1.0 / 60.0)
+		worst = maxf(worst, (Time.get_ticks_usec() - a) / 1000.0)
+	var tick = (Time.get_ticks_usec() - t) / 1800000.0
+	var got = made.call() - had
+	w.sim.set_physics_process(true)
+	await _measure(name_, "| whole tick %.3f ms, at most %.1f ms, %d pieces in 30 s" % [tick, worst, got])
+	w.sim.set_physics_process(false)
