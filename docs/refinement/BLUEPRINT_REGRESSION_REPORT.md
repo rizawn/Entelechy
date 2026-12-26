@@ -35,7 +35,7 @@ Built from goods that were gathered, made and paid for, and used there:
 
 | | Where | Result |
 |---|---|---|
-| A circuit out of NAND, tested, made into a board, etched, assembled and put to work | `era4_check.gd`, `era4_control.gd` | PASS under 0.7.0; under 1.0.1 chapters 1 to 7 PASS, the rest NOT TESTED in the new world |
+| A circuit out of NAND, tested, made into a board, etched, assembled and put to work | `era4_check.gd`, `era4_control.gd` | PASS under 0.7.0; under 1.0.1 PASS |
 | A robot program out of the template "Right to front", changed by the player: two to the left, one to the right | `era6_check.gd`, chapter 5 | NOT TESTED |
 | A line of the player's own with the new drill, belts, two furnaces, sorting and crates | `factory_check.gd`, chapters 1 and 2 | PASS |
 | A floor on levelled ground, poured by machine | `factory_check.gd`, chapter 3 | PASS |
