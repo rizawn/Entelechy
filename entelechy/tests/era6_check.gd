@@ -120,7 +120,7 @@ func _phase_1() -> void:
 		for t in range(Quests.tier(s), 43):
 			for g: Dictionary in Quests.goals_of(s, t, w.sim):
 				s.goals[g["key"]] = true
-	check("era5.so_far", Quests.tier(s) == 43, "stage %d: %s" % [Quests.tier(s), HudText.quest_text(s, w.sim)])
+	check("era5.so_far", Quests.tier(s) in [43, 44], "stage %d: %s" % [Quests.tier(s), HudText.quest_text(s, w.sim)]) # 44 when it goes on from the middle of this chapter
 	await keep_fire()
 	for id: String in ["BP-032", "BP-031", "BP-041", "BP-043", "BP-046"]:
 		await proved_circuit(id)
