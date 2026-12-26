@@ -56,6 +56,33 @@ func test_a_row_becomes_one_controller() -> void:
 	check(not u.runs(), "without current it stands")
 
 
+## Nobody lets a key go but the controller: START, STOP, START has to work, and a seen alarm must not hide the next one.
+func test_a_key_on_the_glass_comes_up_again() -> void:
+	_pad(-6, -6, 6, 6)
+	var sup: Vector2i = _put("plc_supply", 0, -1)
+	var cpu: Vector2i = _put("plc_cpu", 0, 0)
+	var pan: Vector2i = _put("hmi_panel", 0, 1)
+	sim.refresh()
+	var u: PlcUnit = sim.plant.boards.runs[cpu]
+	eq(u.deploy("key START \"Start\"\nkey STOP \"Stop\"\nswitch HOT \"Hot\"\nbit RUN\nnum TIMES\nRUN = (START | RUN) & !STOP\nTIMES = TIMES + 1 if rise(RUN)\nalarm WARM if HOT \"Warm\""), "", "it takes a program")
+	_live([sup], 2.0)
+	var glass: PanelUnit = sim.plant.boards.runs[pan]
+	for k: String in ["START", "STOP", "START", "STOP", "START"]:
+		glass.say(k, 1)
+		_live([sup], 1.0)
+		eq(u.core.get_("RUN"), int(k == "START"), k)
+	eq(u.core.get_("TIMES"), 3, "three times on")
+	for turn in 2:
+		glass.say("HOT", 1)
+		_live([sup], 1.0)
+		eq(u.core.get_("WARM.new"), 1, "alarm %d asks to be seen" % (turn + 1))
+		glass.say("ACK", 1)
+		_live([sup], 1.0)
+		eq(u.core.get_("WARM.new"), 0, "and is seen")
+		glass.say("HOT", 0)
+		_live([sup], 1.0)
+
+
 func test_controllers_speak_over_a_cable() -> void:
 	_pad(-6, -6, 6, 6)
 	var cells: Array = []

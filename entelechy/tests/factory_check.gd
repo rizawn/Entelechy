@@ -149,6 +149,8 @@ func _pour() -> void:
 	await set_up("steam_engine", 2, 1)
 	var mixer: Vector2i = await set_up("concrete_mixer", 3, 1)
 	var hopper: Vector2i = await set_up("concrete_hopper", 4, 1)
+	for id: String in ["cement", "sand", "gravel"]: # some of it may have gone into the machines
+		await make(id, 0)
 	recipe(mixer, "wet_concrete")
 	while float(s.buildings[mixer].get("water", 0.0)) < runs * 10.0:
 		var was: float = float(s.buildings[mixer].get("water", 0.0))

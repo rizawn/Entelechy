@@ -432,8 +432,8 @@ func _phase_7() -> void:
 	var b2: Vector2i = await set_up("boiler", -1, 0)
 	var ore: Vector2i = await set_up("crate", 1, 0)
 	await fire_up(b2, 2, 20)
-	await until(1800.0, func() -> bool: return Logistics.crate_total(s.buildings[ore]) >= 60)
-	check("drill.iron", Logistics.crate_total(s.buildings[ore]) >= 60, "%d ore, %s" % [Logistics.crate_total(s.buildings[ore]), say(drill)])
+	await until(1800.0, func() -> bool: return Logistics.crate_total(s.buildings[ore]) >= 125)
+	check("drill.iron", Logistics.crate_total(s.buildings[ore]) >= 125, "%d ore, %s" % [Logistics.crate_total(s.buildings[ore]), say(drill)])
 	await view(drill, 6.0, 30, 30, "7_steam_drill")
 	site = works
 	await stage_done(n)

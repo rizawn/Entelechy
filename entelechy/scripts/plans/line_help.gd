@@ -8,7 +8,7 @@ const PLC: Dictionary = {
 	"node": "Another device on the data cable, by its address. NAME.X is what it tells or takes, valid(NAME) whether it answers.",
 	"bit": "A place for on or off that only this program knows.", "num": "A place for a whole number.", "keep": "Stays when the current goes, with a memory module.",
 	"list": "Numbers in a row, counted from 1.", "item": "Gives a kind of thing a name: on a cable every kind goes by a number.",
-	"key": "A key on the panel: on while it is pressed.", "switch": "A switch on the panel: it stays as it was put.", "set": "A number one can change at the panel, between its two ends.",
+	"key": "A key on the panel: on for one round each time it is pressed.", "switch": "A switch on the panel: it stays as it was put.", "set": "A number one can change at the panel, between its two ends.",
 	"show": "Writes a number on the panel.", "lamp": "A lamp on the panel.", "bar": "A bar on the panel, from its lower to its upper end.", "trend": "A line over the last minutes on the panel.", "plot": "Draws a list on the panel.",
 	"page": "What comes below stands on a page of its own.", "alarm": "Comes when what stands behind \"if\" is so, stays until somebody has seen it.",
 	"sequence": "Steps one after the other. \"if\" starts it, \"stop if\" holds it, \"reset if\" brings it back to the beginning.", "step": "A step: \"do\" is on during it, \"when\" ends it, \"fail after\" gives up."}

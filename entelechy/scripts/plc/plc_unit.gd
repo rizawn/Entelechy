@@ -106,6 +106,7 @@ func step(_dt: float) -> void:
 	_wait = scan_steps()
 	_look()
 	core.scan(_wait)
+	_let_go()
 	_alarms()
 	b["kept"] = core.kept(b.get("memory", false))
 	_outputs(true)
@@ -120,6 +121,14 @@ func one_scan() -> void:
 	if _on and good():
 		_look()
 		core.scan(1)
+		_let_go()
+
+
+## A key on the glass is a press and not a switch: it is on for one round.
+func _let_go() -> void:
+	for name: String in core.prog.tags:
+		if core.prog.tags[name]["k"] == "key" or name == "ACK":
+			core.put(name, 0)
 
 
 # ---------------------------------------------------------------- the picture of the inputs

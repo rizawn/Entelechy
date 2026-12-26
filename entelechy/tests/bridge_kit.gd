@@ -315,6 +315,7 @@ func everything() -> Dictionary:
 				b.erase(k) # an empty crate is saved without a list
 		b.erase("took") # what it draws at this moment: a reading, not kept
 		b.erase("sum_out") # pieces since the world was opened; who counts along goes on from any number, see ElGadgets
+		b.erase("halt") # held by an interface: it says so again a tenth of a second after loading
 		b.erase("lit") # the lamps of a panel follow their wires a tenth of a second after loading
 		for k: String in ["rel", "route"]: # no contact closed, no way chosen: a save leaves that out
 			if int(b.get(k, 0)) == 0:

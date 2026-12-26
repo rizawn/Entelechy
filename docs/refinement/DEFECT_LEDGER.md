@@ -31,6 +31,7 @@ Status: FIXED (changed, with a test that fails on the old code), OPEN, NOT OURS.
 | R-14 | The bucket wheels of the electric excavator and the earthmover stood still while they worked | the engine takes nodes whose name ends in `_Wheel` for vehicle wheels and renames them on import | the part is called `Spin_Rotor`, both models rebuilt | `visual_check.gd` 895 of 895 | FIXED |
 | R-15 | A splitter that was blocked named the engine beside it as what blocks it | it looked at every neighbour and not only at those that take pieces | only ways that take the piece are named | `test_a_splitter_names_the_way_that_is_full_and_not_a_shaft_beside_it` | FIXED |
 | R-16 | A robot that lost its current while it looked for home went on as if it had found it | came in with the repair of A-03 | it looks for home again | plan BP-103, which found it; BP-096 to BP-110 | FIXED |
+| R-17 | A key on the screen of a controller never came up again: after START and STOP nothing could be started, and once an alarm had been seen every later one counted as seen. Since 0.8.0 | nothing put the value back; the trial bench did, so no test of a program showed it | a key and ACK are on for one round of the controller | `test_a_key_on_the_glass_comes_up_again`; found by `era6_check.gd` in survival | FIXED |
 
 ## Checks that were out of date
 
@@ -42,3 +43,4 @@ These failed while the game was right. What they ask was changed for the reason 
 | `founder_check.gd`, names of buttons | the exact letters of the old menu | the new menu writes them in capitals |
 | `bridge_kit.gd`, state after loading | that `sum_out` is the same | this counter begins anew on purpose, its reader allows for it |
 | `era2_kit`, `find_field` | patches found by their old names | patches have numbers since the new deposits |
+| `era2_check.gd`, chapter 7 | 60 pieces of iron ore are 60 runs of a steam drill | a run brings four pieces now; it waits for thirty runs |
