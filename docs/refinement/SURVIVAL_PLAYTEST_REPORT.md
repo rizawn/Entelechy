@@ -28,8 +28,8 @@ The new world came to the same numbers: iron 2.2 to 4.8, copper 2.6 to 5.6 a min
 | Part | What was done | World | Result |
 |---|---|---|---|
 | Primitive workshop | empty hands, tools, crank, gears, clutch, flywheel, water, steam | new | PASS, 44 checks |
-| First automated mining factory | see above | older; metals in both | PASS |
-| Industrial expansion | second furnace; slope of 1.5 m made level by charges, 57 m³; 18 of 18 concrete poured by machine in 135 s; floor of 9 cells carries an industrial tank; steam excavator moves 173 m³ in 275 s | older; metals in both | PASS |
+| First automated mining factory | see above | both | PASS |
+| Industrial expansion | second furnace; slope of 1.5 m made level by charges, 57 m³; 18 of 18 concrete poured by machine in 135 s; floor of 9 cells carries an industrial tank; steam excavator moves 173 m³ in 275 s | both | PASS |
 | Electrical factory | generators, transformers, motors, overhead line, electric drill beside the steam works | new | chapters 1 to 4 PASS, the rest NOT TESTED in the new world |
 | Electronic manufacturing | wafers, chips, a NAND circuit, a board of the player's own etched, assembled, tested and used | new; older under an earlier version | NOT TESTED in the new world |
 | Stores, network, vehicles, hydraulics, CAD and CNC | lathe and mill cut a drawn part, carts and shelves, desk, controllers | new; older | NOT TESTED in the new world; older world: chapters 4, 5 PASS |
@@ -88,7 +88,7 @@ The new world came to the same numbers: iron 2.2 to 4.8, copper 2.6 to 5.6 a min
 | Era V, chapter 8 | NOT TESTED | NOT TESTED |
 | Era V, chapter 9 | NOT TESTED | NOT TESTED |
 | Factory, chapters 1 and 2 (automatic iron and copper) | PASS, 8 checks and none failed | PASS |
-| Factory, chapters 3 and 4 (level ground, concrete floor, excavator) | NOT TESTED | PASS, 15 checks |
+| Factory, chapters 3 and 4 (level ground, concrete floor, excavator) | PASS, 13 checks, 171 hits by hand, 4735 s of machine time | PASS, 15 checks |
 | Era VI, six chapters (controllers, screen, axis, robot) | NOT TESTED | NOT TESTED |
 
 ## What went wrong on the way
@@ -96,6 +96,7 @@ The new world came to the same numbers: iron 2.2 to 4.8, copper 2.6 to 5.6 a min
 | Seen | What it was |
 |---|---|
 | New world, three times: a furnace gave no refined iron, in chapter 8 of Era II and in the floor chapter | the script waited at most 600 pictures for the ground after it had travelled. The PC was busy with other runs, the ground was not there yet, and the click went through the furnace. It waits up to a minute now. A player sees that the ground is missing |
+| New world, chapter 5 of Era III: an electric belt was refused, "Not level with the neighbouring machine" | the game was right: the row of the script lay on a slope. The script levels the row with spirit level and hoe first, as a player has to |
 | Older world, chapter 6 of Era V: polymer sheets missing | no loss: an electric arm had put them into the crate beside the mill. The script now looks there |
 
 ## What this does not show

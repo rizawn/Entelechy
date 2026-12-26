@@ -281,7 +281,13 @@ func _phase_5() -> void:
 	var d: Vector2i = BuildingDB.dir_of(spot[1])
 	var o: Vector2i = spot[0] - site
 	var kinds: Array = [["electric_drill", spot[1]], ["electric_conveyor", spot[1]], ["fast_conveyor", spot[1]], ["steel_crate", 0], ["electric_inserter", spot[1] + 2], ["resistance_furnace", 0], ["electric_inserter", spot[1] + 2], ["steel_crate", 0]]
-	for i in range(1, kinds.size()): # the bank falls towards the lake: stone footings carry the row at the height of the drill
+	var mine: Vector2i = site
+	site = spot[0]
+	turn_ = 0
+	var even: bool = await _even(range(kinds.size()).map(func(i: int) -> Vector2i: return d * i))
+	site = mine
+	print("ERA3 row: %s" % ("made level with the hoe" if even else "too steep for the hoe, stone footings carry it at the height of the drill"))
+	for i in range(1, 1 if even else kinds.size()):
 		await build("foundation", o.x + d.x * i, o.y + d.y * i)
 	var line: Array[Vector2i] = []
 	for i in kinds.size():
