@@ -23,6 +23,7 @@ func _phase_7() -> void:
 	var feel: Vector2i = await against("level_sensor", tank + Vector2i(1, 0), tank)
 	var ctl: Vector2i = _free_near("motor_controller", works + Vector2i(16, 3))
 	await tidy()
+	await make("motor_controller", 1) # tidying may have put it away
 	await go(w.build.model_position(ctl))
 	place("motor_controller", ctl, 0)
 	await unwire(box, k2, "control_wire", 3, 6)
@@ -57,6 +58,7 @@ func _phase_7() -> void:
 	site = _mark("Power station")
 	var tell: Vector2i = _free_near("sensor_controller", fire + Vector2i(-2, 4))
 	await tidy()
+	await make("sensor_controller", 1) # tidying may have put it away
 	await go(w.build.model_position(tell))
 	place("sensor_controller", tell, 0)
 	var small: Array = s.buildings.keys().filter(func(c: Vector2i) -> bool: return s.buildings[c]["kind"] == "control_transformer" and (c - fire).length() < 12)
