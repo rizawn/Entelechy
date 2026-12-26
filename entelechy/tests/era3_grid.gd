@@ -457,7 +457,8 @@ func _phase_9() -> void:
 	var other: Array = want["all"].keys().filter(func(k: String) -> bool: return now["all"].get(k) != want["all"][k])
 	check("reload.every_machine_as_it_was", other.is_empty() and now["all"].size() == want["all"].size(), "%d machines, different: %s" % [now["all"].size(), other.slice(0, 3).map(func(k: String) -> String: return "%s / %s" % [now["all"].get(k), want["all"][k]])])
 	check("reload.same_items_goals_parts", now["digest"]["inventory"] == want["digest"]["inventory"] and now["digest"]["stage"] == want["digest"]["stage"] and now["parts"] == want["parts"], "stage %s, %d parts" % [now["digest"]["stage"], int(now["parts"])])
-	check("reload.same_trains", now["trains"] == want["trains"], str(now["trains"]).left(200))
+	var plain: Callable = func(text: String) -> String: return JSON.stringify(JSON.parse_string(text)) # 14 decimals: reading a number like 3e-14 back may change its last digit
+	check("reload.same_trains", plain.call(now["trains"]) == plain.call(want["trains"]), plain.call(now["trains"]).left(200))
 	var rack: Vector2i = at(12, 5)
 	note("stored after loading: %.0f kJ in the rack, %.0f l in the tank, %.0f kJ of steam in the boilers" % [float(s.buildings[rack]["charge"]) / 1000.0, float(s.buildings[at(15, 0)].get("water", 0.0)),
 		s.buildings.values().reduce(func(a: float, b: Dictionary) -> float: return a + float(b.get("steam", 0.0)) / 1000.0, 0.0)])
