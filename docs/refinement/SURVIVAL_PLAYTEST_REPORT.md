@@ -97,6 +97,7 @@ The new world came to the same numbers: iron 2.2 to 4.8, copper 2.6 to 5.6 a min
 |---|---|
 | New world, three times: a furnace gave no refined iron, in chapter 8 of Era II and in the floor chapter | the script waited at most 600 pictures for the ground after it had travelled. The PC was busy with other runs, the ground was not there yet, and the click went through the furnace. It waits up to a minute now. A player sees that the ground is missing |
 | New world, chapter 5 of Era III: an electric belt was refused, "Not level with the neighbouring machine" | the game was right: the row of the script lay on a slope. The script levels the row with spirit level and hoe first, as a player has to |
+| New world, chapter 5 of Era III, second try: 3 failures after the copper line had passed. The rolling mill was started while the works still had 81 of 400 V; its motor stalled and held the alternator down, so no steel plate and no steel crate were made | fault of the script. The game says LOW VOLTAGE at the motor. The script now waits until the works are above 300 V again and checks that they get there |
 | Older world, chapter 6 of Era V: polymer sheets missing | no loss: an electric arm had put them into the crate beside the mill. The script now looks there |
 
 ## What this does not show

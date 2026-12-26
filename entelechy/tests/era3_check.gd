@@ -321,6 +321,9 @@ func _phase_5() -> void:
 	# electrical parts made by the third assembler, fed and emptied by electric arms
 	site = works
 	await _mine_switch(false) # the furnace pulls the whole works down to 35 Hz
+	await keep_fire()
+	await until(300.0, func() -> bool: return volts(_works(6, 0)) > 300.0) # a motor started before that stalls and holds the alternator down
+	check("works.recovers", volts(_works(6, 0)) > 300.0, "%.0f V" % volts(_works(6, 0)))
 	await cast("concrete_foundation", 10, 11, 11, 12)
 	var tool: Vector2i = await build("electric_assembler", 10, 11)
 	var source: Vector2i = await build("crate", 8, 11)
