@@ -79,18 +79,25 @@ func _try(which: Callable) -> void:
 			continue
 		var seen: Dictionary = {}
 		for kind: String in e["for"]:
+			var got: Array[int] = [0, 0, 0, 0] # settings read, benches run, tests run, faults
 			for v: Dictionary in _settings(id, kind):
 				var text: String = Starters.text(id, kind, v)
 				eq(Starters.faults(id, text), [], "%s for %s %s can be read" % [id, kind, v])
+				got[0] += 1
+				got[3] += int(not Starters.faults(id, text).is_empty())
 				var on: Array = Starters.bench(id, kind, v)
 				if seen.has(on[1]):
 					continue
 				seen[on[1]] = true
+				got[1] += 1
 				var tests: Array = Starters.tests(id, kind, v)
 				check(not tests.is_empty(), "%s %s: is tried" % [id, v])
 				for t: Dictionary in tests:
 					var said: Dictionary = _board(text, t["x"], e["for"].has("computer")) if e["lang"] == "asm" else Plans.try(on[0], on[1], t["x"])
 					check(said["ok"], "%s for %s %s, %s: %s" % [id, kind, v, t["n"], said["why"]])
+					got[2] += 1
+					got[3] += int(not said["ok"])
+			print("COMBO %s %s %s %d %d %d %d" % ([id, kind, e["lang"]] + got)) # read by refinement_doc.gd
 
 
 ## As it comes, and with every setting once lower and once higher.

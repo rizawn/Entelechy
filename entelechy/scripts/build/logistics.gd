@@ -459,6 +459,9 @@ func diagnose(cell: Vector2i) -> String:
 	if b["kind"] == "route_gate" and int(b.get("route", 0)) == 0:
 		return "WAITING: ROUTE is 0, no board has told it where to" if not items.is_empty() else "EMPTY"
 	var next: Array[Vector2i] = outs(cell, b, items[0][0] if not items.is_empty() else "")
+	if b["kind"] == "splitter" and not items.is_empty(): # an engine beside it never was a way out
+		var ways: Array[Vector2i] = next.filter(func(n: Vector2i) -> bool: return accepts(n, items[0][0], cell, false))
+		next = ways if not ways.is_empty() else next
 	var ahead: Vector2i = session.covers.get(next[0], next[0]) if not next.is_empty() else cell
 	if next.is_empty() or not session.buildings.has(ahead):
 		return "OPEN END: nothing %s to receive items" % ("to the right" if not next.is_empty() and next[0] != cell + BuildingDB.dir_of(b["rot"]) else "ahead")

@@ -1,14 +1,16 @@
 extends SceneTree
 ## Writes the tables of 1.0.1 out of the data of the game: docs/refinement/MINING_DRILLS.md and PRODUCTION_CHAINS.md.
-##   godot --headless --path <game> -s res://tests/refinement_doc.gd -- <file with the MEASURED lines of test_drills.gd and test_drill_rates.gd>
+##   godot --headless --path <game> -s res://tests/refinement_doc.gd -- <file with the MEASURED lines of test_drills.gd and test_drill_rates.gd and the COMBO lines of test_starters.gd>
 
 const OUT: String = "../docs/refinement/"
 ## Goods whose way from the ground is written out.
-const CHAINS: PackedStringArray = ["iron_plate", "steel_plate", "copper_wire", "gears", "conveyor", "steam_drill", "cement", "wet_concrete", "ic_nand", "microcontroller", "plc_cpu", "robot_arm", "extraction_station"]
+const CHAINS: PackedStringArray = ["iron_plate", "steel_plate", "copper_wire", "gears", "conveyor", "steam_drill", "cement", "wet_concrete", "ic_nand", "microcontroller", "plc_cpu", "sixaxis_robot", "extraction_station"]
 
 
 func _initialize() -> void:
-	_drills(FileAccess.get_file_as_string(OS.get_cmdline_user_args()[0]))
+	var log: String = FileAccess.get_file_as_string(OS.get_cmdline_user_args()[0])
+	_drills(log)
+	_templates(log)
 	_chains()
 	quit()
 
@@ -17,6 +19,23 @@ func _write(name: String, lines: PackedStringArray) -> void:
 	var f: FileAccess = FileAccess.open(ProjectSettings.globalize_path("res://") + OUT + name, FileAccess.WRITE)
 	f.store_string("\n".join(lines) + "\n")
 	print(name, " ", lines.size(), " lines")
+
+
+## Every template on every device it is offered for, as test_starters.gd found it.
+func _templates(log: String) -> void:
+	var out: PackedStringArray = ["device,template,name,language,level,settings_read,benches_run,tests_run,faults,result"]
+	var count: Dictionary = {}
+	var good: int = 0
+	for l: String in log.split("\n"):
+		if not l.begins_with("COMBO "):
+			continue
+		var w: PackedStringArray = l.strip_edges().split(" ")
+		var ok: bool = w[7] == "0" and int(w[4]) > 0
+		good += int(ok)
+		count[w[2]] = int(count.get(w[2], 0)) + 1
+		out.append('%s,%s,"%s",%s,%d,%s,%s,%s,%s,%s' % [w[2], w[1], Starters.of(w[1])["name"], w[3], Starters.of(w[1])["level"], w[4], w[5], w[6], w[7], "FAIL" if not ok else "PASS" if int(w[5]) > 0 else "PASS (same program and bench as another device)"])
+	_write("PROGRAM_TEMPLATE_AUDIT.csv", out)
+	print("TEMPLATES devices %d, with three or more %d, templates %d, combinations %d, good %d" % [Starters.devices().size(), Array(Starters.devices()).filter(func(k: String) -> bool: return int(count.get(k, 0)) >= 3).size(), Starters.all().size(), out.size() - 1, good])
 
 
 func _drills(log: String) -> void:

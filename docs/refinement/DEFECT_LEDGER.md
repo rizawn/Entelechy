@@ -28,3 +28,17 @@ Status: FIXED (changed, with a test that fails on the old code), OPEN, NOT OURS.
 | R-11 | In one order of loading the recipes of every drill were missing | the recipes are put together while classes load and asked a function of a class that was not there yet | they ask its list instead | survival run `bridge_check` A, which showed it; `test_drills.gd` | FIXED |
 | R-12 | A world with an axis or an indexing table was not saved, or the machine stood in another column afterwards. Since 0.8.0 | the way it had gone was written over the column of its cell | its place has a name of its own in the file. A file of 1.0.0 in which the column is lost already cannot be mended | `test_an_axis_stays_where_it_stands`, the world with every machine | FIXED |
 | R-13 | A hydraulic drill without oil said that its steam machine gets none, and was said to be satisfied by one unit | one text for every kind of flow; not measured | it says oil; the text says "close to its full speed": 153 of 180 rpm, 312 of 360 pieces | `test_drill_rates.gd` | FIXED |
+| R-14 | The bucket wheels of the electric excavator and the earthmover stood still while they worked | the engine takes nodes whose name ends in `_Wheel` for vehicle wheels and renames them on import | the part is called `Spin_Rotor`, both models rebuilt | `visual_check.gd` 895 of 895 | FIXED |
+| R-15 | A splitter that was blocked named the engine beside it as what blocks it | it looked at every neighbour and not only at those that take pieces | only ways that take the piece are named | `test_a_splitter_names_the_way_that_is_full_and_not_a_shaft_beside_it` | FIXED |
+| R-16 | A robot that lost its current while it looked for home went on as if it had found it | came in with the repair of A-03 | it looks for home again | plan BP-103, which found it; BP-096 to BP-110 | FIXED |
+
+## Checks that were out of date
+
+These failed while the game was right. What they ask was changed for the reason given, not to make them pass.
+
+| Check | What it asked | Why that no longer holds |
+|---|---|---|
+| `visual_check.gd`, patches of gravel and tin | that every patch stands 0.25 m high | shallow patches lie flat on purpose; it now asks that the patch is higher than the place that is pointed at |
+| `founder_check.gd`, names of buttons | the exact letters of the old menu | the new menu writes them in capitals |
+| `bridge_kit.gd`, state after loading | that `sum_out` is the same | this counter begins anew on purpose, its reader allows for it |
+| `era2_kit`, `find_field` | patches found by their old names | patches have numbers since the new deposits |

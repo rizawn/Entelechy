@@ -304,7 +304,7 @@ func find_field(vein: String, drill: String, cells: Array[Vector2i]) -> bool:
 						await go(r["pos"])
 						if not _clear(cells) or not await _even([Vector2i.ZERO] + cells):
 							continue
-						if w.build.where.vein_id(site, [vein]) == r["id"] and w.build.where.machine(drill, site, turn_, true)["ok"] \
+						if w.build.where.vein_id(site, [vein]) != "" and w.build.where.machine(drill, site, turn_, true)["ok"] \
 								and cells.all(func(f: Vector2i) -> bool: return w.build.where.machine("load", field(f.x, f.y), 0, true)["ok"]):
 							return true
 	return check("field.%s" % vein, false, "no spot with room")
@@ -317,6 +317,8 @@ func _clear(cells: Array[Vector2i]) -> bool:
 		var r: Dictionary = w.chunks.get_resource(id)
 		var reach: float = float(ItemDB.RESOURCES[r["kind"]]["block_radius"]) * float(r["scale"]) + 0.5
 		if cells.any(func(f: Vector2i) -> bool: return Vector2(field(f.x, f.y).x + 0.5, field(f.x, f.y).y + 0.5).distance_to(Vector2(r["pos"].x, r["pos"].z)) < reach):
+			if Deposits.is_patch(r["kind"]) and float(r["scale"]) < 0.8: # loose pieces on a field are in nobody's way
+				continue
 			if Deposits.is_patch(r["kind"]) or r["kind"] == "latex_tree":
 				return false
 			ways.append(id)

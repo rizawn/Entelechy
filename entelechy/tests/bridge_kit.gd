@@ -118,6 +118,8 @@ func _deposit(kind: String) -> Variant:
 func _dig(c: Vector2i, kind: String, item: String, want: int) -> bool:
 	await go(Vector3(c.x * 32 + 16, 0, c.y * 32 + 16))
 	var before: int = have(item)
+	while w.chunks.get_chunk(c) == null: # a busy PC takes longer than go() waits
+		await frames(1)
 	var res: Dictionary = w.chunks.get_chunk(c).resources
 	for id: String in res.keys():
 		if res.has(id) and res[id]["kind"] == kind:
@@ -312,6 +314,7 @@ func everything() -> Dictionary:
 			if (b[k] is Dictionary or b[k] is Array) and b[k].is_empty():
 				b.erase(k) # an empty crate is saved without a list
 		b.erase("took") # what it draws at this moment: a reading, not kept
+		b.erase("sum_out") # pieces since the world was opened; who counts along goes on from any number, see ElGadgets
 		b.erase("lit") # the lamps of a panel follow their wires a tenth of a second after loading
 		for k: String in ["rel", "route"]: # no contact closed, no way chosen: a save leaves that out
 			if int(b.get(k, 0)) == 0:

@@ -66,6 +66,17 @@ func test_a_splitter_shares_fairly_and_goes_around_a_full_way() -> void:
 	eq(ends.map(_in).reduce(func(a: int, n: int) -> int: return a + n, 0) + _on_belts(), given, "none lost, none new")
 
 
+func test_a_splitter_names_the_way_that_is_full_and_not_a_shaft_beside_it() -> void:
+	_put("fast_conveyor", 0, 0)
+	var split: Vector2i = _put("splitter", 1, 0)
+	_put("shaft", 1, -1)
+	bm.configure(_put("crate", 2, 0), "limit", 1)
+	_steps(200, 60.0, [Vector2i.ZERO])
+	for turn: int in 3:
+		s.buildings[split]["turn"] = turn
+		check(sim.diagnose(split).contains("crate ahead cannot take more"), sim.diagnose(split))
+
+
 func test_a_merger_takes_turns_and_a_full_store_stops_the_line() -> void:
 	var ways: Array[Vector2i] = [_put("fast_conveyor", 0, 0), _put("fast_conveyor", 1, 1, 3), _put("fast_conveyor", 1, -1, 1)]
 	_put("merger", 1, 0)

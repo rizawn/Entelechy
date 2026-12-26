@@ -1,0 +1,148 @@
+device,template,name,language,level,settings_read,benches_run,tests_run,faults,result
+microcontroller,ST-B1,"Blink",asm,1,1,1,1,0,PASS
+sensor_controller,ST-B1,"Blink",asm,1,1,0,0,0,PASS (same program and bench as another device)
+microcontroller,ST-B2,"Keep between two marks",asm,2,5,5,10,0,PASS
+motor_controller,ST-B2,"Keep between two marks",asm,2,5,0,0,0,PASS (same program and bench as another device)
+sensor_controller,ST-B2,"Keep between two marks",asm,2,5,0,0,0,PASS (same program and bench as another device)
+microcontroller,ST-B3,"Run for a while",asm,2,1,1,2,0,PASS
+sensor_controller,ST-B3,"Run for a while",asm,2,1,0,0,0,PASS (same program and bench as another device)
+microcontroller,ST-B4,"Count and stop",asm,3,1,1,2,0,PASS
+industrial_controller,ST-B4,"Count and stop",asm,3,1,0,0,0,PASS (same program and bench as another device)
+motor_controller,ST-B4,"Count and stop",asm,3,1,0,0,0,PASS (same program and bench as another device)
+sensor_controller,ST-B5,"Tell four readings",asm,1,1,1,1,0,PASS
+microcontroller,ST-B5,"Tell four readings",asm,1,1,0,0,0,PASS (same program and bench as another device)
+sensor_controller,ST-B6,"Lamp when something is wrong",asm,2,3,3,9,0,PASS
+industrial_controller,ST-B6,"Lamp when something is wrong",asm,2,3,0,0,0,PASS (same program and bench as another device)
+sensor_controller,ST-B7,"Four limits",asm,3,4,4,8,0,PASS
+industrial_controller,ST-B7,"Four limits",asm,3,4,0,0,0,PASS (same program and bench as another device)
+motor_controller,ST-B8,"Start and stop",asm,1,3,2,4,0,PASS
+industrial_controller,ST-B8,"Start and stop",asm,1,5,5,10,0,PASS
+motor_controller,ST-B9,"Hold a speed",asm,3,1,1,3,0,PASS
+motor_controller,ST-BA,"Stop at a limit",asm,2,3,3,6,0,PASS
+microcontroller,ST-BA,"Stop at a limit",asm,2,3,0,0,0,PASS (same program and bench as another device)
+industrial_controller,ST-BB,"Go when all is ready",asm,1,1,1,2,0,PASS
+industrial_controller,ST-BC,"Forward and back",asm,2,1,1,3,0,PASS
+computer,ST-E1,"Add two numbers",asm,1,1,1,1,0,PASS
+computer,ST-E2,"Show a measurement",asm,2,1,1,1,0,PASS
+computer,ST-E3,"Watch and give orders",asm,3,3,3,6,0,PASS
+plc_cpu,ST-P1,"Start and stop",plc,1,1,1,4,0,PASS
+plc_cpu,ST-P2,"A belt that waits",plc,2,3,3,9,0,PASS
+plc_cpu,ST-P3,"Keep a tank full",plc,2,5,5,15,0,PASS
+plc_cpu,ST-P4,"Keep a tank full, in structured text",plc,2,5,5,15,0,PASS
+plc_cpu,ST-D1,"Drill without a break",plc,1,3,3,9,0,PASS
+smart_drill,ST-D1,"Drill without a break",plc,1,3,0,0,0,PASS (same program and bench as another device)
+plc_drill,ST-D1,"Drill without a break",plc,1,3,0,0,0,PASS (same program and bench as another device)
+multi_drill,ST-D1,"Drill without a break",plc,1,3,0,0,0,PASS (same program and bench as another device)
+cnc_rig,ST-D1,"Drill without a break",plc,1,3,0,0,0,PASS (same program and bench as another device)
+extraction_station,ST-D1,"Drill without a break",plc,1,3,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-D2,"Drill what the store needs",plc,2,7,7,21,0,PASS
+smart_drill,ST-D2,"Drill what the store needs",plc,2,7,0,0,0,PASS (same program and bench as another device)
+plc_drill,ST-D2,"Drill what the store needs",plc,2,7,0,0,0,PASS (same program and bench as another device)
+multi_drill,ST-D2,"Drill what the store needs",plc,2,7,0,0,0,PASS (same program and bench as another device)
+cnc_rig,ST-D2,"Drill what the store needs",plc,2,7,0,0,0,PASS (same program and bench as another device)
+extraction_station,ST-D2,"Drill what the store needs",plc,2,7,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-D3,"Drill a lot",plc,3,5,5,15,0,PASS
+smart_drill,ST-D3,"Drill a lot",plc,3,5,0,0,0,PASS (same program and bench as another device)
+plc_drill,ST-D3,"Drill a lot",plc,3,5,0,0,0,PASS (same program and bench as another device)
+multi_drill,ST-D3,"Drill a lot",plc,3,5,0,0,0,PASS (same program and bench as another device)
+cnc_rig,ST-D3,"Drill a lot",plc,3,5,0,0,0,PASS (same program and bench as another device)
+extraction_station,ST-D3,"Drill a lot",plc,3,5,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-G1,"Level a square",plc,1,5,4,12,0,PASS
+grading_rig,ST-G1,"Level a square",plc,1,5,0,0,0,PASS (same program and bench as another device)
+earthmover,ST-G1,"Level a square",plc,1,5,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-G2,"Dig while the soil has a place",plc,2,7,7,21,0,PASS
+grading_rig,ST-G2,"Dig while the soil has a place",plc,2,7,0,0,0,PASS (same program and bench as another device)
+earthmover,ST-G2,"Dig while the soil has a place",plc,2,7,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-G3,"Slowly at the end",plc,3,5,5,15,0,PASS
+grading_rig,ST-G3,"Slowly at the end",plc,3,5,0,0,0,PASS (same program and bench as another device)
+earthmover,ST-G3,"Slowly at the end",plc,3,5,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-F1,"Pump concrete",plc,1,3,3,9,0,PASS
+concrete_pump,ST-F1,"Pump concrete",plc,1,3,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-F2,"Pump whole loads",plc,2,5,5,15,0,PASS
+concrete_pump,ST-F2,"Pump whole loads",plc,2,5,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-F3,"Pour so many",plc,3,5,5,15,0,PASS
+concrete_pump,ST-F3,"Pour so many",plc,3,5,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-M1,"Work while there is work",plc,1,1,1,3,0,PASS
+machine_interface,ST-M1,"Work while there is work",plc,1,1,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-M2,"Make a lot",plc,2,5,4,15,0,PASS
+machine_interface,ST-M2,"Make a lot",plc,2,5,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-M3,"Two machines in a row",plc,3,3,3,6,0,PASS
+machine_interface,ST-M3,"Two machines in a row",plc,3,3,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-S1,"Sort by kind",plc,1,1,1,2,0,PASS
+route_gate,ST-S1,"Sort by kind",plc,1,1,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-S2,"Left and right in turn",plc,2,1,1,2,0,PASS
+route_gate,ST-S2,"Left and right in turn",plc,2,1,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-S3,"The best way first",plc,2,1,1,3,0,PASS
+route_gate,ST-S3,"The best way first",plc,2,1,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-H1,"Keys and lamps",plc,1,1,1,2,0,PASS
+hmi_panel,ST-H1,"Keys and lamps",plc,1,1,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-H2,"A reading and its mark",plc,2,3,3,6,0,PASS
+hmi_panel,ST-H2,"A reading and its mark",plc,2,3,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-H3,"Alarms that have to be seen",plc,2,1,1,2,0,PASS
+hmi_panel,ST-H3,"Alarms that have to be seen",plc,2,1,0,0,0,PASS (same program and bench as another device)
+control_station,ST-C1,"Do the machines run",plc,1,4,4,8,0,PASS
+wall_display,ST-C1,"Do the machines run",plc,1,4,0,0,0,PASS (same program and bench as another device)
+control_station,ST-C2,"Water and energy",plc,2,5,5,10,0,PASS
+wall_display,ST-C2,"Water and energy",plc,2,5,0,0,0,PASS (same program and bench as another device)
+control_station,ST-C3,"What the works makes",plc,3,1,1,4,0,PASS
+wall_display,ST-C3,"What the works makes",plc,3,1,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-L1,"Free or not",plc,1,3,3,9,0,PASS
+rail_signal,ST-L1,"Free or not",plc,1,3,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-L2,"One train in a section",plc,2,3,3,9,0,PASS
+rail_signal,ST-L2,"One train in a section",plc,2,3,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-L3,"Single track from both ends",plc,3,3,3,9,0,PASS
+rail_signal,ST-L3,"Single track from both ends",plc,3,3,0,0,0,PASS (same program and bench as another device)
+cnc_lathe,ST-N1,"Turn a shaft",job,1,1,1,5,0,PASS
+cnc_lathe,ST-N2,"Turn and drill",job,2,1,1,4,0,PASS
+cnc_lathe,ST-N3,"Rough first, then fine",job,3,1,1,3,0,PASS
+cnc_mill,ST-N4,"Plate with four holes",job,1,1,1,3,0,PASS
+cnc_mill,ST-N5,"Round with a bore",job,2,1,1,3,0,PASS
+cnc_mill,ST-N6,"Cut a gear",job,3,1,1,3,0,PASS
+polymer_printer,ST-N7,"Print a bracket",job,1,1,1,3,0,PASS
+polymer_printer,ST-N8,"Print a housing",job,2,1,1,3,0,PASS
+polymer_printer,ST-N9,"Print a drilling jig",job,3,1,1,3,0,PASS
+machine_stand,ST-O1,"Belt that brings so many",machine,1,1,1,4,0,PASS
+machine_stand,ST-O2,"Out and back by a screw",machine,2,1,1,4,0,PASS
+machine_stand,ST-O3,"A press of its own",machine,3,1,1,4,0,PASS
+cartesian_robot,ST-R1,"Right to front",robot,1,6,4,16,0,PASS
+scara_robot,ST-R1,"Right to front",robot,1,6,4,16,0,PASS
+palletizer_robot,ST-R1,"Right to front",robot,1,9,6,24,0,PASS
+sixaxis_robot,ST-R1,"Right to front",robot,1,8,6,24,0,PASS
+gantry_robot,ST-R1,"Right to front",robot,1,7,4,16,0,PASS
+inspection_robot,ST-R1,"Right to front",robot,1,6,3,12,0,PASS
+cartesian_robot,ST-R2,"Left to front",robot,1,6,4,12,0,PASS
+scara_robot,ST-R2,"Left to front",robot,1,6,4,12,0,PASS
+palletizer_robot,ST-R2,"Left to front",robot,1,9,6,18,0,PASS
+sixaxis_robot,ST-R2,"Left to front",robot,1,8,6,18,0,PASS
+gantry_robot,ST-R2,"Left to front",robot,1,7,4,12,0,PASS
+inspection_robot,ST-R2,"Left to front",robot,1,6,3,9,0,PASS
+cartesian_robot,ST-R3,"Front to both sides in turn",robot,2,4,3,15,0,PASS
+scara_robot,ST-R3,"Front to both sides in turn",robot,2,4,3,15,0,PASS
+palletizer_robot,ST-R3,"Front to both sides in turn",robot,2,7,5,25,0,PASS
+sixaxis_robot,ST-R3,"Front to both sides in turn",robot,2,6,5,25,0,PASS
+gantry_robot,ST-R3,"Front to both sides in turn",robot,2,5,3,15,0,PASS
+inspection_robot,ST-R3,"Front to both sides in turn",robot,2,4,2,10,0,PASS
+cartesian_robot,ST-R4,"A lot when it is told",robot,3,6,5,10,0,PASS
+scara_robot,ST-R4,"A lot when it is told",robot,3,6,5,10,0,PASS
+palletizer_robot,ST-R4,"A lot when it is told",robot,3,9,7,14,0,PASS
+sixaxis_robot,ST-R4,"A lot when it is told",robot,3,8,7,14,0,PASS
+gantry_robot,ST-R4,"A lot when it is told",robot,3,7,5,10,0,PASS
+inspection_robot,ST-R4,"A lot when it is told",robot,3,6,4,8,0,PASS
+plc_cpu,ST-K1,"Carry from one place to another",plc,1,4,4,12,0,PASS
+stacker_crane,ST-K1,"Carry from one place to another",plc,1,4,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-K2,"Empty a place",plc,2,2,2,4,0,PASS
+stacker_crane,ST-K2,"Empty a place",plc,2,2,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-K3,"Fetch by kind",plc,3,1,1,4,0,PASS
+stacker_crane,ST-K3,"Fetch by kind",plc,3,1,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-V1,"Send a vehicle",plc,1,5,4,8,0,PASS
+agv_control,ST-V1,"Send a vehicle",plc,1,5,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-V2,"To and fro",plc,2,4,4,12,0,PASS
+agv_control,ST-V2,"To and fro",plc,2,4,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-V3,"Bring what is called for",plc,3,4,4,8,0,PASS
+agv_control,ST-V3,"Bring what is called for",plc,3,4,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-T1,"Load until it is worth it",plc,1,1,1,3,0,PASS
+freight_port,ST-T1,"Load until it is worth it",plc,1,1,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-T2,"Unload until it is empty",plc,1,1,1,3,0,PASS
+freight_port,ST-T2,"Unload until it is empty",plc,1,1,0,0,0,PASS (same program and bench as another device)
+plc_cpu,ST-T3,"Leave by the clock",plc,2,3,3,6,0,PASS
+freight_port,ST-T3,"Leave by the clock",plc,2,3,0,0,0,PASS (same program and bench as another device)

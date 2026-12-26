@@ -113,9 +113,13 @@ func step(power: bool) -> void:
 		if s["dark"] >= VACUUM and s["held"] != "" and s["tool"] == "vacuum_gripper":
 			cell.drops(s["held"], s["many"])
 			s.merge({"held": "", "many": 0, "lost": true}, true)
-		if s["dark"] >= DARK and s["fault"] == "" and s["homed"]:
-			s["homed"] = false
-			fault("the current was gone")
+		if s["dark"] >= DARK and s["fault"] == "":
+			if s["homed"]:
+				s["homed"] = false
+				fault("the current was gone")
+			elif String(prog.ops[s["at"]][0]) == "home": # half way home it begins to look for it again
+				s["step"] = 0
+				s["to"] = []
 		_keep()
 		return
 	s["dark"] = 0.0
