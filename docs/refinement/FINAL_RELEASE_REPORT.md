@@ -18,9 +18,9 @@ Program: `builds/windows/v1.0.1/Entelechy.exe`, commit `32a5207`, see [v1.0.1.md
 | Templates | [PROGRAMMABLE_DEVICES.md](PROGRAMMABLE_DEVICES.md) | at least 3 for each device | 33 devices, 68 programs, 147 of 147 combinations | PASS |
 | Fifteen drills, measured | [MINING_DRILLS.md](MINING_DRILLS.md) | the rate they name | see there | PASS |
 | Old worlds | [SAVE_MIGRATION_REPORT.md](SAVE_MIGRATION_REPORT.md) | open, save, open again, nothing lost | 7 copies from 0.4.0 to 1.0.0 | PASS |
-| Every item | [ITEM_FUNCTIONAL_AUDIT.csv](../qa/ITEM_FUNCTIONAL_AUDIT.csv) | every cell passes | 1026 items made, placed, used, saved; 979 of them also in use together with other things | PASS, integration of the rest NOT TESTED |
+| Every item | [ITEM_FUNCTIONAL_AUDIT.csv](../qa/ITEM_FUNCTIONAL_AUDIT.csv) | every cell passes | 1026 items made, placed, used, saved; 980 of them also in use together with other things | PASS, integration of the rest NOT TESTED |
 | Automatic metal in the steam age, from empty hands | [SURVIVAL_PLAYTEST_REPORT.md](SURVIVAL_PLAYTEST_REPORT.md) | metal without a hand | iron 4.8, copper 5.6 a minute, none through the bag | PASS |
-| Whole survival way | the same | every chapter | new world: 42 of 46 chapters up to the end of Era V without a failure; older world: Era V chapters 4, 5, 6, 7, 8, 9 | PASS as far as it went; the rest is running or NOT TESTED |
+| Whole survival way | the same | every chapter | new world: 46 of 46 chapters up to the end of Era V without a failure; older world: Era V chapters 4, 5, 6, 7, 8, 9 | PASS up to stage 49; stages 50 to 63 NOT TESTED as one chain |
 | Performance | [PERFORMANCE_COMPARISON.md](PERFORMANCE_COMPARISON.md) | measured in both versions | 0 to 13 % longer frames on the laptop; more in a mining works of 1000 machines, which brings up four times as much | PASS as a measurement, no gain |
 
 ## The exported program

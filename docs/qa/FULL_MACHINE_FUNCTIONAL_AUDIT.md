@@ -1,6 +1,6 @@
 # Every machine and network part
 
-Written by `entelechy/tests/audit_report.gd` from the results of the last run of all suites. 372 ids, 340 pass every test that applies. NA: does not apply.
+Written by `entelechy/tests/audit_report.gd` from the results of the last run of all suites. 372 ids, 341 pass every test that applies. NA: does not apply.
 
 | Id | Era | Got | Recipe | Placed | Clicked | Works | With others | Saved | Status | Evidence |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -114,7 +114,7 @@ Written by `entelechy/tests/audit_report.gd` from the results of the last run of
 | `steam_pump` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd_0; test_audit.gd_3; test_steam_and_industrial_pumps_lift |
 | `check_valve` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd_1; test_audit.gd_4; test_a_factory_works_on_while_nobody_is_near; test_water_parts_keep_every_litre |
 | `drain_valve` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd_1; test_audit.gd_0; test_drain_valve_empties_a_line |
-| `water_meter` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd_1; test_audit.gd_1; test_water_parts_keep_every_litre |
+| `water_meter` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd_1; test_audit.gd_1; test_water_parts_keep_every_litre; survival play |
 | `industrial_engine` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd_0; test_audit.gd_2; test_heavy_machines_need_their_class; test_plans_mark_concrete_instead_of_conjuring_it; test_condenser_wins_water_back; test_engines_carry_what_their_page_says |
 | `steam_turbine` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit_water.gd_0; test_audit.gd_2; test_engines_carry_what_their_page_says; test_breaker_opens_and_resets; test_electrified_machines_furnace_and_arm_work_on_current; test_the_melting_furnace_wants_a_power_station |
 | `industrial_motor` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_industrial_current; test_breaker_opens_and_resets; test_a_motor_drive_follows_a_signal; test_a_board_turns_a_motor_both_ways; test_a_level_sets_the_speed_of_a_motor |
@@ -206,7 +206,7 @@ Written by `entelechy/tests/audit_report.gd` from the results of the last run of
 | `factory_lamp` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_4; test_frequency_follows_the_shaft; test_three_phases_drive_and_one_missing_stops_it; test_currents_do_not_mix; test_control_and_lighting_voltage; test_transfer_switch_and_load_shedder |
 | `arc_floodlight` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_0; test_a_second_alternator_joins_only_in_step; test_only_a_real_overload_is_called_one; test_sensors_follow_their_machines; test_without_current_or_board_the_pump_stands; survival play |
 | `street_lamp` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_1; test_a_street_lamp_at_the_end_of_towers_and_a_buried_cable |
-| `ventilation_fan` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_fan_and_forced_cooler; test_a_board_cools_what_gets_warm |
+| `ventilation_fan` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_fan_and_forced_cooler; test_a_board_cools_what_gets_warm; survival play |
 | `cooling_tower` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_4; test_a_forced_cooler_wins_more_water_back |
 | `electrical_workstation` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_0; test_latching_and_time_relay; test_solenoid_valve_and_sensors; test_ohm_series_and_parallel_on_a_board; test_an_open_circuit_carries_nothing_and_a_short_opens_the_fuse; test_a_motor_turns_the_other_way_with_its_wires_swapped |
 | `electric_inserter` | III | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_1; test_electrified_machines_furnace_and_arm_work_on_current; test_a_newer_machine_moves_like_its_older_kind; test_a_board_looks_after_a_boiler; test_an_interface_holds_an_arm; survival play |
@@ -256,17 +256,17 @@ Written by `entelechy/tests/audit_report.gd` from the results of the last run of
 | `sensor_controller` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_4; test_sensors_follow_their_machines; test_instruments_on_a_running_circuit; test_a_blueprint_builds_electronics_again; test_every_machine_says_something; test_a_sensor_tells_a_controller_how_full_a_tank_is |
 | `motor_controller` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_0; test_a_river_feeds_a_computer_that_fills_a_tank; test_every_machine_says_something; test_a_controller_keeps_a_tank_between_two_limits; survival play |
 | `industrial_controller` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_1; test_every_machine_says_something; test_electronics_survive_a_save |
-| `motor_drive` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_a_motor_drive_follows_a_signal; test_a_board_turns_a_motor_both_ways; test_a_level_sets_the_speed_of_a_motor |
+| `motor_drive` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_a_motor_drive_follows_a_signal; test_a_board_turns_a_motor_both_ways; test_a_level_sets_the_speed_of_a_motor; survival play |
 | `temperature_sensor` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_4; test_a_board_looks_after_a_boiler; test_a_board_cools_what_gets_warm; survival play |
 | `light_sensor` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_0; test_light_and_warmth_reach_a_sensor |
 | `level_sensor` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_1; test_a_river_feeds_a_computer_that_fills_a_tank; test_a_level_sets_the_speed_of_a_motor; test_a_board_moves_water_between_two_tanks; test_a_board_looks_after_a_boiler; test_a_board_cools_what_gets_warm |
 | `pressure_sensor` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_a_board_looks_after_a_boiler; survival play |
-| `speed_sensor` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_4; test_sensors_follow_their_machines |
+| `speed_sensor` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_4; test_sensors_follow_their_machines; survival play |
 | `position_sensor` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_0; test_sensors_follow_their_machines |
 | `proximity_sensor` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_1; test_sensors_follow_their_machines |
 | `current_sensor` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_sensors_follow_their_machines; test_a_board_stops_a_machine_that_draws_too_much |
 | `voltage_sensor` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_4; test_sensors_follow_their_machines; test_a_board_stops_a_machine_that_draws_too_much |
-| `flow_sensor` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_0; test_sensors_follow_their_machines; test_a_board_moves_water_between_two_tanks |
+| `flow_sensor` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_0; test_sensors_follow_their_machines; test_a_board_moves_water_between_two_tanks; survival play |
 | `computer` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_1; test_a_river_feeds_a_computer_that_fills_a_tank; test_histories_and_budgets_have_an_end; test_a_computer_takes_its_chips; test_every_machine_says_something; test_a_computer_boots_from_its_chips |
 | `monitoring_station` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_histories_and_budgets_have_an_end; test_every_machine_says_something; test_measurements_travel_over_data_cables; survival play |
 | `data_hub` | IV | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_4; survival play |
@@ -283,25 +283,25 @@ Written by `entelechy/tests/audit_report.gd` from the results of the last run of
 | `control_rack` | V | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_4; test_every_machine_says_something; test_old_boards_do_not_change_with_their_drawing; test_a_board_whose_design_is_gone; test_boards_in_a_rack_share_their_lines; test_a_plan_copies_racks_and_settings |
 | `machine_interface` | V | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_0; test_every_machine_says_something; test_a_board_stops_a_machine_that_draws_too_much; test_a_board_finds_a_jam; test_a_board_ends_a_batch; test_an_interface_holds_and_frees_a_machine |
 | `item_reader` | V | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_1; test_every_machine_says_something; test_a_board_finds_a_jam; test_a_board_sorts_by_kind; test_a_reader_and_a_gate_sort_pieces; test_a_plan_copies_racks_and_settings |
-| `route_gate` | V | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_a_board_sorts_by_kind; test_a_reader_and_a_gate_sort_pieces; test_every_device_has_three |
+| `route_gate` | V | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_a_board_sorts_by_kind; test_a_reader_and_a_gate_sort_pieces; test_every_device_has_three; survival play |
 | `operator_panel` | V | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_4; test_every_machine_says_something; test_a_board_turns_a_motor_both_ways; test_a_level_sets_the_speed_of_a_motor; test_a_board_stops_a_machine_that_draws_too_much; test_a_board_moves_water_between_two_tanks |
 | `signal_tower` | V | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd_0 |
 | `signal_terminal` | V | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd_1 |
-| `governor_drive` | V | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_a_governor_drive_sets_the_speed_of_an_engine |
+| `governor_drive` | V | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_a_governor_drive_sets_the_speed_of_an_engine; survival play |
 | `plc_cpu` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_4; test_a_controller_leads_a_drill_by_a_template; test_a_program_goes_to_the_next_controller; test_every_program_comes_back_the_same; test_every_device_has_three; test_arranging_does_not_stop_the_controller |
 | `plc_supply` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_0; test_a_controller_leads_a_drill_by_a_template; test_a_row_becomes_one_controller; test_a_key_on_the_glass_comes_up_again; test_controllers_speak_over_a_cable; test_a_station_rules_a_node |
-| `plc_inputs` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_1; test_a_row_becomes_one_controller |
+| `plc_inputs` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_1; test_a_row_becomes_one_controller; survival play |
 | `plc_outputs` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_a_row_becomes_one_controller |
-| `plc_relays` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_4; test_a_row_becomes_one_controller |
+| `plc_relays` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_4; test_a_row_becomes_one_controller; survival play |
 | `plc_analog_in` | 1.5 | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd_0 |
-| `plc_analog_out` | 1.5 | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd_1 |
+| `plc_analog_out` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_1; survival play |
 | `plc_counter` | 1.5 | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd_3 |
 | `plc_link` | 1.5 | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd_4 |
-| `hmi_panel` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_0; test_every_device_has_three; test_a_row_becomes_one_controller; test_a_key_on_the_glass_comes_up_again |
-| `linear_axis` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_1; test_an_axis_stays_where_it_stands; test_an_axis_and_a_table |
+| `hmi_panel` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_0; test_every_device_has_three; test_a_row_becomes_one_controller; test_a_key_on_the_glass_comes_up_again; survival play |
+| `linear_axis` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_1; test_an_axis_stays_where_it_stands; test_an_axis_and_a_table; survival play |
 | `stepper_axis` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_an_axis_stays_where_it_stands |
 | `indexing_table` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_4; test_an_axis_stays_where_it_stands; test_an_axis_and_a_table |
-| `cartesian_robot` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_0; test_a_robot_carries_and_is_saved; test_the_first_programs_in_every_direction; test_twenty_stay_twenty_and_it_knows_whose_turn_it_is |
+| `cartesian_robot` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_0; test_a_robot_carries_and_is_saved; test_the_first_programs_in_every_direction; test_twenty_stay_twenty_and_it_knows_whose_turn_it_is; survival play |
 | `scara_robot` | 1.5 | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd_1 |
 | `palletizer_robot` | 1.5 | PASS | PASS | PASS | PASS | PASS | not run | PASS | **NOT_RUN** | test_audit.gd_2 |
 | `sixaxis_robot` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_a_line_of_all_ages_without_current |

@@ -32,7 +32,7 @@ The new world came to the same numbers: iron 2.2 to 4.8, copper 2.6 to 5.6 a min
 | Industrial expansion | second furnace; slope of 1.5 m made level by charges, 57 m³; 18 of 18 concrete poured by machine in 135 s; floor of 9 cells carries an industrial tank; steam excavator moves 173 m³ in 275 s | both | PASS |
 | Electrical factory | generators, transformers, motors, overhead line, electric drill beside the steam works | new | PASS |
 | Electronic manufacturing | wafers, chips, a NAND circuit, a board of the player's own etched, assembled, tested and used | new; older under an earlier version | PASS |
-| Stores, network, vehicles, hydraulics, CAD and CNC | lathe and mill cut a drawn part, carts and shelves, desk, controllers | new; older | chapters 1 to 5 PASS, the rest NOT TESTED in the new world; older world: chapters 4, 5, 6, 7, 8, 9 PASS |
+| Stores, network, vehicles, hydraulics, CAD and CNC | lathe and mill cut a drawn part, carts and shelves, desk, controllers | new; older | PASS; older world: chapters 4, 5, 6, 7, 8, 9 PASS |
 | Programmable automation | controller with a template, screen, axis, robot with Right to front, Left to front and both sides in turn, and a program the player changed | older | PASS, 72 checks, 700 hits by hand, 20221 s of machine time |
 | Final Genesis factory (stages 50 to 63) | built and tried as official plans BP-211 to BP-250 with real machines on the bench; not raised from gathered goods | - | NOT TESTED as one chain from empty hands |
 | Save, close the exported program, start it again, load | see [FINAL_RELEASE_REPORT.md](FINAL_RELEASE_REPORT.md) | copy | PASS |
@@ -83,10 +83,10 @@ The new world came to the same numbers: iron 2.2 to 4.8, copper 2.6 to 5.6 a min
 | Era V, chapter 3 | PASS, 16 checks, 0 hits by hand, 2 s of machine time | played under an earlier version |
 | Era V, chapter 4 | PASS, 24 checks, 375 hits by hand, 10207 s of machine time | PASS, 22 checks, 378 hits by hand, 9837 s of machine time |
 | Era V, chapter 5 | PASS, 15 checks, 0 hits by hand, 2 s of machine time | PASS, 15 checks, 0 hits by hand, 2 s of machine time |
-| Era V, chapter 6 | NOT TESTED | PASS, 28 checks, 533 hits by hand, 14485 s of machine time |
-| Era V, chapter 7 | NOT TESTED | PASS, 23 checks, 305 hits by hand, 8495 s of machine time |
-| Era V, chapter 8 | NOT TESTED | PASS, 10 checks, 0 hits by hand, 209 s of machine time |
-| Era V, chapter 9 | NOT TESTED | PASS, 9 checks, 83 hits by hand, 2500 s of machine time |
+| Era V, chapter 6 | PASS, 67 checks, 1181 hits by hand, 32956 s of machine time | PASS, 28 checks, 533 hits by hand, 14485 s of machine time |
+| Era V, chapter 7 | PASS, 29 checks, 508 hits by hand, 13465 s of machine time | PASS, 23 checks, 305 hits by hand, 8495 s of machine time |
+| Era V, chapter 8 | PASS, 10 checks, 0 hits by hand, 209 s of machine time | PASS, 10 checks, 0 hits by hand, 209 s of machine time |
+| Era V, chapter 9 | PASS, 9 checks, 69 hits by hand, 2400 s of machine time | PASS, 9 checks, 83 hits by hand, 2500 s of machine time |
 | Factory, chapters 1 and 2 (automatic iron and copper) | PASS, 8 checks and none failed | PASS |
 | Factory, chapters 3 and 4 (level ground, concrete floor, excavator) | PASS, 13 checks, 171 hits by hand, 4735 s of machine time | PASS, 15 checks |
 | Era VI, six chapters (controllers, screen, axis, robot) | NOT TESTED | PASS, 72 checks, 700 hits by hand, 20221 s of machine time |
