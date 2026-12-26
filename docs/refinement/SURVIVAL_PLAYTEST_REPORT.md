@@ -45,7 +45,7 @@ Two worlds were used:
 
 | Seen | What it was |
 |---|---|
-| New world, chapter 8 of Era II: a furnace gave no refined iron once | not reproduced; the same chapter passed from the same save. Suspected: a click of the script that hit nothing just after it had travelled. The script now prints what the furnace says when this happens |
+| New world, twice: a furnace gave no refined iron, in chapter 8 of Era II and in the floor chapter | the fire had burnt on and left ash, so the first click took the ash and no ore went in. A player sees "+1 ash" and clicks again; the script did not. It does now |
 | Older world, chapter 6 of Era V: polymer sheets missing | no loss: an electric arm had put them into the crate beside the mill. The script now looks there |
 
 ## What this does not show

@@ -35,5 +35,8 @@
 - **Known limitation:** goods put from crate to crate by an arm count again for the goal "products put into crates".
 - **Known limitation:** English only, no gamepad, tested on two PCs, one with an RTX 5060 and one with Intel Iris Xe graphics. AMD graphics were never tried.
 - **Known limitation:** no progress for the time the game was closed.
+- **Known limitation:** on a laptop with built-in graphics a mining works of 1000 machines runs below 30 pictures a second.
+- **Known limitation:** six official robot programs of 1.0.0 stood still after a loss of current with a piece in the hand. The book has them repaired; a copy you made before keeps the old text. Take a new copy, or add "if HOLDS / back / end" after the first "home".
+- **Known limitation:** in a world saved by 1.0.0 an axis or an indexing table that had moved may stand in another column. Take it up and put it down again.
 
 The full list is in the known-issues report of the release.

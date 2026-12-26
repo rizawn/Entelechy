@@ -35,7 +35,7 @@ Written by `entelechy/tests/audit_report.gd` from the results of the last run of
 | `gable_wall` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3 |
 | `upper_floor_mount` | 1.5 | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_audit.gd_3; test_belt_climbs_a_storey; survival play |
 | `concrete_foundation` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_era2_civil.gd; test_every_part_is_placed_saved_and_taken_away; test_every_tool_on_right_and_wrong_targets; test_tools_of_the_building_site; test_wheel_intake_and_tap_at_their_own_places; test_an_upper_slab_is_cast_in_one_piece |
-| `reinforced_foundation` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_era2_civil.gd; test_a_slab_goes_through_every_state_and_survives_saving_in_each; test_heavy_machines_need_their_class; survival play |
+| `reinforced_foundation` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_era2_civil.gd; test_every_drill_on_every_deposit; test_a_slab_goes_through_every_state_and_survives_saving_in_each; test_heavy_machines_need_their_class; survival play |
 | `heavy_foundation` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_era2_civil.gd; test_curing_time_follows_the_volume; test_heavy_machines_need_their_class; test_plans_mark_concrete_instead_of_conjuring_it; test_metal_line_works_by_itself; survival play |
 | `concrete_floor` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_era2_civil.gd; test_curing_time_follows_the_volume; test_an_upper_slab_is_cast_in_one_piece |
 | `concrete_platform` | II | PASS | PASS | PASS | PASS | PASS | PASS | PASS | **PASS** | test_era2_civil.gd |

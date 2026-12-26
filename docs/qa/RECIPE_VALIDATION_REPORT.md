@@ -1,6 +1,6 @@
 # Every recipe
 
-Written by `entelechy/tests/audit_report.gd`. Each was run with exactly its materials; hand recipes also with one piece short and with the stage locked. 1021 recipes, 1021 passed.
+Written by `entelechy/tests/audit_report.gd`. Each was run with exactly its materials; hand recipes also with one piece short and with the stage locked. 1794 recipes, 1794 passed.
 
 | Recipe | Where | Stage | Result | Test |
 |---|---|---|---|---|
@@ -197,17 +197,17 @@ Written by `entelechy/tests/audit_report.gd`. Each was run with exactly its mate
 | `build_crate` | Mechanical assembler | 7 | PASS | test_era2_recipes.gd |
 | `build_shaft` | Mechanical assembler | 7 | PASS | test_era2_recipes.gd |
 | `build_conveyor` | Mechanical assembler | 7 | PASS | test_era2_recipes.gd |
-| `drill_ore` | Rock drill | 7 | PASS | test_audit_parts.gd_0 |
-| `drill_stone` | Rock drill | 7 | PASS | test_audit_parts.gd_0 |
+| `drill_ore` | Shaft drill | 7 | PASS | test_audit_parts.gd_0 |
+| `drill_stone` | Shaft drill | 7 | PASS | test_audit_parts.gd_0 |
 | `grind_slag` | Crusher | 1 | PASS | test_era2_recipes.gd |
 | `press_copper` | Trip hammer | 4 | PASS | test_era2_recipes.gd |
 | `press_iron` | Trip hammer | 9 | PASS | test_era2_recipes.gd |
 | `turn_iron` | Lathe | 9 | PASS | test_era2_recipes.gd |
-| `drill_coal` | Rock drill | 7 | PASS | test_audit_parts.gd_0 |
-| `drill_iron_ore` | Rock drill | 7 | PASS | test_audit_parts.gd_0 |
-| `drill_copper_ore` | Rock drill | 7 | PASS | test_audit_parts.gd_0 |
-| `drill_clay` | Rock drill | 7 | PASS | test_audit_parts.gd_0 |
-| `drill_sand` | Rock drill | 7 | PASS | test_audit_parts.gd_0 |
+| `drill_coal` | Shaft drill | 7 | PASS | test_audit_parts.gd_0 |
+| `drill_iron_ore` | Shaft drill | 7 | PASS | test_audit_parts.gd_0 |
+| `drill_copper_ore` | Shaft drill | 7 | PASS | test_audit_parts.gd_0 |
+| `drill_clay` | Shaft drill | 7 | PASS | test_audit_parts.gd_0 |
+| `drill_sand` | Shaft drill | 7 | PASS | test_audit_parts.gd_0 |
 | `steam_cable` | Steam assembler | 13 | PASS | test_era2_recipes.gd |
 | `steam_coil` | Steam assembler | 13 | PASS | test_era2_recipes.gd |
 | `steam_fasteners` | Steam assembler | 13 | PASS | test_era2_recipes.gd |
@@ -436,11 +436,11 @@ Written by `entelechy/tests/audit_report.gd`. Each was run with exactly its mate
 | `assemble_pulley` | Industrial assembler | 19 | PASS | test_era2_recipes.gd |
 | `assemble_rotor` | Industrial assembler | 19 | PASS | test_era2_recipes.gd |
 | `assemble_panel` | Industrial assembler | 19 | PASS | test_era2_recipes.gd |
-| `drill_limestone` | Rock drill | 7 | PASS | test_audit_parts.gd_0 |
-| `drill_gravel` | Rock drill | 7 | PASS | test_audit_parts.gd_0 |
-| `drill_tin` | Rock drill | 7 | PASS | test_audit_parts.gd_0 |
-| `drill_silica` | Rock drill | 7 | PASS | test_audit_parts.gd_0 |
-| `drill_fireclay` | Rock drill | 7 | PASS | test_audit_parts.gd_0 |
+| `drill_limestone` | Shaft drill | 7 | PASS | test_audit_parts.gd_0 |
+| `drill_gravel` | Shaft drill | 7 | PASS | test_audit_parts.gd_0 |
+| `drill_tin` | Shaft drill | 7 | PASS | test_audit_parts.gd_0 |
+| `drill_silica` | Shaft drill | 7 | PASS | test_audit_parts.gd_0 |
+| `drill_fireclay` | Shaft drill | 7 | PASS | test_audit_parts.gd_0 |
 | `clinker` | Industrial kiln | 14 | PASS | test_era2_recipes.gd |
 | `kiln_brick` | Industrial kiln | 14 | PASS | test_era2_recipes.gd |
 | `kiln_refractory` | Industrial kiln | 14 | PASS | test_era2_recipes.gd |
@@ -990,33 +990,806 @@ Written by `entelechy/tests/audit_report.gd`. Each was run with exactly its mate
 | `assemble_computer` | Electronics assembler | 34 | PASS | test_era2_recipes.gd |
 | `assemble_monitoring_station` | Electronics assembler | 35 | PASS | test_era2_recipes.gd |
 | `assemble_data_hub` | Electronics assembler | 35 | PASS | test_era2_recipes.gd |
+| `polymer_precursor` | Polymer processor | 36 | PASS | test_era2_recipes.gd |
+| `polymer_pellets` | Polymer processor | 36 | PASS | test_era2_recipes.gd |
+| `flexible_polymer` | Polymer processor | 36 | PASS | test_era2_recipes.gd |
+| `rigid_polymer` | Polymer processor | 36 | PASS | test_era2_recipes.gd |
+| `insulation_polymer` | Polymer processor | 36 | PASS | test_era2_recipes.gd |
+| `heat_polymer` | Curing chamber | 36 | PASS | test_era2_recipes.gd |
+| `polymer_sheet` | Foil mill | 36 | PASS | test_era2_recipes.gd |
+| `polymer_casing` | Curing chamber | 36 | PASS | test_era2_recipes.gd |
+| `refined_rubber` | Polymer processor | 36 | PASS | test_era2_recipes.gd |
+| `electrical_rubber` | Polymer processor | 36 | PASS | test_era2_recipes.gd |
+| `reinforced_insulation` | Composite press | 36 | PASS | test_era2_recipes.gd |
+| `cable_jacket` | Polymer processor | 36 | PASS | test_era2_recipes.gd |
+| `heat_cable_jacket` | Polymer processor | 36 | PASS | test_era2_recipes.gd |
+| `insulating_sleeve` | Electronics workbench | 36 | PASS | test_audit.gd_0 |
+| `sealing_gasket` | Industrial press | 36 | PASS | test_era2_recipes.gd |
+| `resin_precursor` | Resin reactor | 36 | PASS | test_era2_recipes.gd |
+| `industrial_resin` | Resin reactor | 36 | PASS | test_era2_recipes.gd |
+| `cured_resin` | Curing chamber | 36 | PASS | test_era2_recipes.gd |
+| `encapsulation_resin` | Resin reactor | 36 | PASS | test_era2_recipes.gd |
+| `substrate_resin` | Resin reactor | 36 | PASS | test_era2_recipes.gd |
+| `cleaning_fluid` | Resin reactor | 36 | PASS | test_era2_recipes.gd |
+| `protective_coating` | Resin reactor | 36 | PASS | test_era2_recipes.gd |
+| `stir_solder_mask` | Resin reactor | 36 | PASS | test_era2_recipes.gd |
+| `stir_etch_resist` | Resin reactor | 36 | PASS | test_era2_recipes.gd |
+| `spin_glass_fibre` | Fibre loom | 36 | PASS | test_era2_recipes.gd |
+| `glass_cloth` | Fibre loom | 36 | PASS | test_era2_recipes.gd |
+| `ceramic_powder` | Ball mill | 36 | PASS | test_era2_recipes.gd |
+| `dense_ceramic` | Industrial kiln | 36 | PASS | test_era2_recipes.gd |
+| `cut_ceramic_substrate` | Industrial saw | 30 | PASS | test_era2_recipes.gd |
+| `paper_board` | Composite press | 36 | PASS | test_era2_recipes.gd |
+| `press_fibreglass_board` | Composite press | 36 | PASS | test_era2_recipes.gd |
+| `reinforced_substrate` | Composite press | 36 | PASS | test_era2_recipes.gd |
+| `heat_substrate` | Composite press | 36 | PASS | test_era2_recipes.gd |
+| `metal_substrate` | Composite press | 36 | PASS | test_era2_recipes.gd |
+| `clad_paper_board` | Composite press | 36 | PASS | test_era2_recipes.gd |
+| `press_copper_clad_board` | Composite press | 36 | PASS | test_era2_recipes.gd |
+| `clad_reinforced_board` | Composite press | 36 | PASS | test_era2_recipes.gd |
+| `clad_heat_board` | Composite press | 36 | PASS | test_era2_recipes.gd |
+| `clad_metal_board` | Composite press | 36 | PASS | test_era2_recipes.gd |
+| `fine_copper_foil` | Foil mill | 36 | PASS | test_era2_recipes.gd |
+| `insulating_film` | Foil mill | 36 | PASS | test_era2_recipes.gd |
+| `thermal_pad` | Composite press | 36 | PASS | test_era2_recipes.gd |
+| `heat_sink_blank` | Industrial press | 36 | PASS | test_era2_recipes.gd |
+| `heat_sink` | Milling machine | 36 | PASS | test_era2_recipes.gd |
+| `file_heat_sink` | Workbench | 36 | PASS | test_audit.gd_0 |
+| `refined_tin` | Solder works | 36 | PASS | test_era2_recipes.gd |
+| `solder_alloy` | Solder works | 36 | PASS | test_era2_recipes.gd |
+| `cast_solder_wire` | Solder works | 36 | PASS | test_era2_recipes.gd |
+| `cast_solder_paste` | Solder works | 36 | PASS | test_era2_recipes.gd |
+| `cook_flux` | Solder works | 36 | PASS | test_era2_recipes.gd |
+| `mould_ic_package` | Curing chamber | 36 | PASS | test_era2_recipes.gd |
+| `jacket_sensor_cable` | Electronics workbench | 30 | PASS | test_audit.gd_0 |
+| `jacket_data_cable` | Electronics workbench | 35 | PASS | test_audit.gd_0 |
+| `film_capacitor_polymer` | Electronics workbench | 30 | PASS | test_audit.gd_0 |
+| `feeder_cable_heat` | Workbench | 23 | PASS | test_audit.gd_0 |
+| `connector_pins` | Industrial press | 38 | PASS | test_era2_recipes.gd |
+| `edge_connector` | Electronics workbench | 38 | PASS | test_audit.gd_0 |
+| `backplane` | Electronics workbench | 41 | PASS | test_audit.gd_0 |
+| `sealed_casing` | Electronics workbench | 38 | PASS | test_audit.gd_0 |
+| `electronics_enclosure` | Electronics workbench | 39 | PASS | test_audit.gd_0 |
+| `panel_key` | Electronics workbench | 40 | PASS | test_audit.gd_0 |
+| `coloured_lens` | Electronics workbench | 40 | PASS | test_audit.gd_0 |
+| `bus_cable` | Electronics workbench | 39 | PASS | test_audit.gd_0 |
+| `cooled_transistor` | Electronics workbench | 37 | PASS | test_audit.gd_0 |
+| `cooled_mosfet` | Electronics workbench | 37 | PASS | test_audit.gd_0 |
+| `cooled_regulator` | Electronics workbench | 37 | PASS | test_audit.gd_0 |
+| `schottky_diode` | Electronics workbench | 37 | PASS | test_audit.gd_0 |
+| `surge_diode` | Electronics workbench | 37 | PASS | test_audit.gd_0 |
+| `board_fuse` | Electronics workbench | 37 | PASS | test_audit.gd_0 |
+| `polymer_processor` | Workbench | 36 | PASS | test_audit.gd_0 |
+| `resin_reactor` | Workbench | 36 | PASS | test_audit.gd_0 |
+| `curing_chamber` | Workbench | 36 | PASS | test_audit.gd_0 |
+| `fibre_loom` | Workbench | 36 | PASS | test_audit.gd_0 |
+| `foil_mill` | Workbench | 36 | PASS | test_audit.gd_0 |
+| `composite_press` | Workbench | 36 | PASS | test_audit.gd_0 |
+| `solder_station` | Workbench | 36 | PASS | test_audit.gd_0 |
+| `design_desk` | Electronics workbench | 37 | PASS | test_audit.gd_0 |
+| `industrial_electronics_assembler` | Workbench | 39 | PASS | test_audit.gd_0 |
+| `component_feeder` | Workbench | 39 | PASS | test_audit.gd_0 |
+| `control_rack` | Electronics workbench | 41 | PASS | test_audit.gd_0 |
+| `machine_interface` | Electronics workbench | 41 | PASS | test_audit.gd_0 |
+| `item_reader` | Electronics workbench | 41 | PASS | test_audit.gd_0 |
+| `route_gate` | Electronics workbench | 42 | PASS | test_audit.gd_0 |
+| `operator_panel` | Electronics workbench | 40 | PASS | test_audit.gd_0 |
+| `signal_tower` | Electronics workbench | 40 | PASS | test_audit.gd_0 |
+| `governor_drive` | Electronics workbench | 43 | PASS | test_audit.gd_0 |
+| `signal_terminal` | Electronics workbench | 39 | PASS | test_audit.gd_0 |
+| `assemble_insulating_sleeve` | Electronics assembler | 36 | PASS | test_era2_recipes.gd |
+| `assemble_jacket_sensor_cable` | Electronics assembler | 30 | PASS | test_era2_recipes.gd |
+| `assemble_jacket_data_cable` | Electronics assembler | 35 | PASS | test_era2_recipes.gd |
+| `assemble_film_capacitor_polymer` | Electronics assembler | 30 | PASS | test_era2_recipes.gd |
+| `assemble_edge_connector` | Electronics assembler | 38 | PASS | test_era2_recipes.gd |
+| `assemble_backplane` | Electronics assembler | 41 | PASS | test_era2_recipes.gd |
+| `assemble_sealed_casing` | Electronics assembler | 38 | PASS | test_era2_recipes.gd |
+| `assemble_electronics_enclosure` | Electronics assembler | 39 | PASS | test_era2_recipes.gd |
+| `assemble_panel_key` | Electronics assembler | 40 | PASS | test_era2_recipes.gd |
+| `assemble_coloured_lens` | Electronics assembler | 40 | PASS | test_era2_recipes.gd |
+| `assemble_bus_cable` | Electronics assembler | 39 | PASS | test_era2_recipes.gd |
+| `assemble_cooled_transistor` | Electronics assembler | 37 | PASS | test_era2_recipes.gd |
+| `assemble_cooled_mosfet` | Electronics assembler | 37 | PASS | test_era2_recipes.gd |
+| `assemble_cooled_regulator` | Electronics assembler | 37 | PASS | test_era2_recipes.gd |
+| `assemble_schottky_diode` | Electronics assembler | 37 | PASS | test_era2_recipes.gd |
+| `assemble_surge_diode` | Electronics assembler | 37 | PASS | test_era2_recipes.gd |
+| `assemble_board_fuse` | Electronics assembler | 37 | PASS | test_era2_recipes.gd |
+| `assemble_design_desk` | Electronics assembler | 37 | PASS | test_era2_recipes.gd |
+| `assemble_control_rack` | Electronics assembler | 41 | PASS | test_era2_recipes.gd |
+| `assemble_machine_interface` | Electronics assembler | 41 | PASS | test_era2_recipes.gd |
+| `assemble_item_reader` | Electronics assembler | 41 | PASS | test_era2_recipes.gd |
+| `assemble_route_gate` | Electronics assembler | 42 | PASS | test_era2_recipes.gd |
+| `assemble_operator_panel` | Electronics assembler | 40 | PASS | test_era2_recipes.gd |
+| `assemble_signal_tower` | Electronics assembler | 40 | PASS | test_era2_recipes.gd |
+| `assemble_governor_drive` | Electronics assembler | 43 | PASS | test_era2_recipes.gd |
+| `assemble_signal_terminal` | Electronics assembler | 39 | PASS | test_era2_recipes.gd |
+| `mounting_rail` | Industrial press | 45 | PASS | test_era2_recipes.gd |
+| `module_casing` | Electronics workbench | 45 | PASS | test_audit.gd_0 |
+| `backplane_connector` | Electronics workbench | 45 | PASS | test_audit.gd_0 |
+| `isolator_chip` | Electronics workbench | 45 | PASS | test_audit.gd_0 |
+| `core_board` | Electronics workbench | 45 | PASS | test_audit.gd_0 |
+| `input_board` | Electronics workbench | 45 | PASS | test_audit.gd_0 |
+| `output_board` | Electronics workbench | 45 | PASS | test_audit.gd_0 |
+| `converter_board` | Electronics workbench | 45 | PASS | test_audit.gd_0 |
+| `plc_memory` | Electronics workbench | 45 | PASS | test_audit.gd_0 |
+| `plc_cpu` | Electronics workbench | 45 | PASS | test_audit.gd_0 |
+| `plc_supply` | Electronics workbench | 45 | PASS | test_audit.gd_0 |
+| `plc_inputs` | Electronics workbench | 45 | PASS | test_audit.gd_0 |
+| `plc_outputs` | Electronics workbench | 45 | PASS | test_audit.gd_0 |
+| `plc_relays` | Electronics workbench | 45 | PASS | test_audit.gd_0 |
+| `plc_analog_in` | Electronics workbench | 45 | PASS | test_audit.gd_0 |
+| `plc_analog_out` | Electronics workbench | 45 | PASS | test_audit.gd_0 |
+| `plc_counter` | Electronics workbench | 45 | PASS | test_audit.gd_0 |
+| `plc_link` | Electronics workbench | 45 | PASS | test_audit.gd_0 |
+| `touch_glass` | Laminator | 47 | PASS | test_era2_recipes.gd |
+| `hmi_panel` | Electronics workbench | 47 | PASS | test_audit.gd_0 |
+| `load_cell` | Electronics workbench | 47 | PASS | test_audit.gd_0 |
+| `load_sensor` | Electronics workbench | 47 | PASS | test_audit.gd_0 |
+| `encoder_disc` | Pattern projector | 48 | PASS | test_era2_recipes.gd |
+| `position_encoder` | Electronics workbench | 48 | PASS | test_audit.gd_0 |
+| `motor_brake` | Workbench | 48 | PASS | test_audit.gd_0 |
+| `servo_motor` | Workbench | 48 | PASS | test_audit.gd_0 |
+| `stepper_motor` | Workbench | 48 | PASS | test_audit.gd_0 |
+| `ball_screw` | Precision lathe | 48 | PASS | test_era2_recipes.gd |
+| `linear_rail` | Milling machine | 48 | PASS | test_era2_recipes.gd |
+| `servo_drive` | Electronics workbench | 48 | PASS | test_audit.gd_0 |
+| `stepper_drive` | Electronics workbench | 48 | PASS | test_audit.gd_0 |
+| `reduction_gear` | Milling machine | 48 | PASS | test_era2_recipes.gd |
+| `linear_axis` | Workbench | 48 | PASS | test_audit.gd_0 |
+| `stepper_axis` | Workbench | 48 | PASS | test_audit.gd_0 |
+| `indexing_table` | Workbench | 48 | PASS | test_audit.gd_0 |
+| `robot_foot` | Foundry | 49 | PASS | test_era2_recipes.gd |
+| `robot_link` | Industrial press | 49 | PASS | test_era2_recipes.gd |
+| `robot_joint` | Workbench | 49 | PASS | test_audit.gd_0 |
+| `heavy_joint` | Workbench | 49 | PASS | test_audit.gd_0 |
+| `cable_harness` | Electronics workbench | 49 | PASS | test_audit.gd_0 |
+| `robot_controller` | Electronics workbench | 49 | PASS | test_audit.gd_0 |
+| `tool_flange` | Workbench | 49 | PASS | test_audit.gd_0 |
+| `gripper_jaw` | Milling machine | 49 | PASS | test_era2_recipes.gd |
+| `suction_cup` | Industrial press | 49 | PASS | test_era2_recipes.gd |
+| `teach_pendant` | Electronics workbench | 49 | PASS | test_audit.gd_0 |
+| `gantry_beam` | Workbench | 50 | PASS | test_audit.gd_0 |
+| `electric_gripper` | Workbench | 49 | PASS | test_audit.gd_0 |
+| `heavy_gripper` | Workbench | 50 | PASS | test_audit.gd_0 |
+| `vacuum_gripper` | Workbench | 50 | PASS | test_audit.gd_0 |
+| `camera_tool` | Electronics workbench | 51 | PASS | test_audit.gd_0 |
+| `assembly_tool` | Electronics workbench | 50 | PASS | test_audit.gd_0 |
+| `cartesian_robot` | Workbench | 49 | PASS | test_audit.gd_0 |
+| `scara_robot` | Workbench | 50 | PASS | test_audit.gd_0 |
+| `palletizer_robot` | Workbench | 50 | PASS | test_audit.gd_0 |
+| `sixaxis_robot` | Workbench | 50 | PASS | test_audit.gd_0 |
+| `gantry_robot` | Workbench | 50 | PASS | test_audit.gd_0 |
+| `inspection_robot` | Workbench | 51 | PASS | test_audit.gd_0 |
+| `assembly_station` | Workbench | 50 | PASS | test_audit.gd_0 |
+| `fixture_table` | Workbench | 49 | PASS | test_audit.gd_0 |
+| `pallet` | Workbench | 49 | PASS | test_audit.gd_0 |
+| `tool_rack` | Workbench | 50 | PASS | test_audit.gd_0 |
+| `zone_marker` | Electronics workbench | 49 | PASS | test_audit.gd_0 |
+| `assemble_module_casing` | Electronics assembler | 45 | PASS | test_era2_recipes.gd |
+| `assemble_backplane_connector` | Electronics assembler | 45 | PASS | test_era2_recipes.gd |
+| `assemble_isolator_chip` | Electronics assembler | 45 | PASS | test_era2_recipes.gd |
+| `assemble_core_board` | Electronics assembler | 45 | PASS | test_era2_recipes.gd |
+| `assemble_input_board` | Electronics assembler | 45 | PASS | test_era2_recipes.gd |
+| `assemble_output_board` | Electronics assembler | 45 | PASS | test_era2_recipes.gd |
+| `assemble_converter_board` | Electronics assembler | 45 | PASS | test_era2_recipes.gd |
+| `assemble_plc_memory` | Electronics assembler | 45 | PASS | test_era2_recipes.gd |
+| `assemble_plc_cpu` | Electronics assembler | 45 | PASS | test_era2_recipes.gd |
+| `assemble_plc_supply` | Electronics assembler | 45 | PASS | test_era2_recipes.gd |
+| `assemble_plc_inputs` | Electronics assembler | 45 | PASS | test_era2_recipes.gd |
+| `assemble_plc_outputs` | Electronics assembler | 45 | PASS | test_era2_recipes.gd |
+| `assemble_plc_relays` | Electronics assembler | 45 | PASS | test_era2_recipes.gd |
+| `assemble_plc_analog_in` | Electronics assembler | 45 | PASS | test_era2_recipes.gd |
+| `assemble_plc_analog_out` | Electronics assembler | 45 | PASS | test_era2_recipes.gd |
+| `assemble_plc_counter` | Electronics assembler | 45 | PASS | test_era2_recipes.gd |
+| `assemble_plc_link` | Electronics assembler | 45 | PASS | test_era2_recipes.gd |
+| `assemble_hmi_panel` | Electronics assembler | 47 | PASS | test_era2_recipes.gd |
+| `assemble_load_cell` | Electronics assembler | 47 | PASS | test_era2_recipes.gd |
+| `assemble_load_sensor` | Electronics assembler | 47 | PASS | test_era2_recipes.gd |
+| `assemble_position_encoder` | Electronics assembler | 48 | PASS | test_era2_recipes.gd |
+| `assemble_motor_brake` | Industrial assembler | 48 | PASS | test_era2_recipes.gd |
+| `assemble_servo_motor` | Industrial assembler | 48 | PASS | test_era2_recipes.gd |
+| `assemble_stepper_motor` | Industrial assembler | 48 | PASS | test_era2_recipes.gd |
+| `assemble_servo_drive` | Electronics assembler | 48 | PASS | test_era2_recipes.gd |
+| `assemble_stepper_drive` | Electronics assembler | 48 | PASS | test_era2_recipes.gd |
+| `assemble_linear_axis` | Industrial assembler | 48 | PASS | test_era2_recipes.gd |
+| `assemble_stepper_axis` | Industrial assembler | 48 | PASS | test_era2_recipes.gd |
+| `assemble_indexing_table` | Industrial assembler | 48 | PASS | test_era2_recipes.gd |
+| `assemble_robot_joint` | Industrial assembler | 49 | PASS | test_era2_recipes.gd |
+| `assemble_heavy_joint` | Industrial assembler | 49 | PASS | test_era2_recipes.gd |
+| `assemble_cable_harness` | Electronics assembler | 49 | PASS | test_era2_recipes.gd |
+| `assemble_robot_controller` | Electronics assembler | 49 | PASS | test_era2_recipes.gd |
+| `assemble_tool_flange` | Industrial assembler | 49 | PASS | test_era2_recipes.gd |
+| `assemble_teach_pendant` | Electronics assembler | 49 | PASS | test_era2_recipes.gd |
+| `assemble_gantry_beam` | Industrial assembler | 50 | PASS | test_era2_recipes.gd |
+| `assemble_electric_gripper` | Industrial assembler | 49 | PASS | test_era2_recipes.gd |
+| `assemble_heavy_gripper` | Industrial assembler | 50 | PASS | test_era2_recipes.gd |
+| `assemble_vacuum_gripper` | Industrial assembler | 50 | PASS | test_era2_recipes.gd |
+| `assemble_camera_tool` | Electronics assembler | 51 | PASS | test_era2_recipes.gd |
+| `assemble_assembly_tool` | Electronics assembler | 50 | PASS | test_era2_recipes.gd |
+| `assemble_cartesian_robot` | Industrial assembler | 49 | PASS | test_era2_recipes.gd |
+| `assemble_scara_robot` | Industrial assembler | 50 | PASS | test_era2_recipes.gd |
+| `assemble_palletizer_robot` | Industrial assembler | 50 | PASS | test_era2_recipes.gd |
+| `assemble_sixaxis_robot` | Industrial assembler | 50 | PASS | test_era2_recipes.gd |
+| `assemble_gantry_robot` | Industrial assembler | 50 | PASS | test_era2_recipes.gd |
+| `assemble_inspection_robot` | Industrial assembler | 51 | PASS | test_era2_recipes.gd |
+| `assemble_assembly_station` | Industrial assembler | 50 | PASS | test_era2_recipes.gd |
+| `assemble_fixture_table` | Industrial assembler | 49 | PASS | test_era2_recipes.gd |
+| `assemble_pallet` | Industrial assembler | 49 | PASS | test_era2_recipes.gd |
+| `assemble_tool_rack` | Industrial assembler | 50 | PASS | test_era2_recipes.gd |
+| `assemble_zone_marker` | Electronics assembler | 49 | PASS | test_era2_recipes.gd |
+| `network_board` | Electronics workbench | 52 | PASS | test_audit.gd_0 |
+| `bus_node` | Electronics workbench | 52 | PASS | test_audit.gd_0 |
+| `plc_port` | Electronics workbench | 52 | PASS | test_audit.gd_0 |
+| `large_display` | Laminator | 53 | PASS | test_era2_recipes.gd |
+| `control_station` | Electronics workbench | 53 | PASS | test_audit.gd_0 |
+| `wall_display` | Electronics workbench | 53 | PASS | test_audit.gd_0 |
+| `rack_beam` | Rolling mill | 54 | PASS | test_era2_recipes.gd |
+| `storage_rack` | Workbench | 54 | PASS | test_audit.gd_0 |
+| `crane_rail` | Workbench | 54 | PASS | test_audit.gd_0 |
+| `crane_mast` | Workbench | 54 | PASS | test_audit.gd_0 |
+| `telescopic_fork` | Workbench | 54 | PASS | test_audit.gd_0 |
+| `stacker_crane` | Workbench | 54 | PASS | test_audit.gd_0 |
+| `guide_wire` | Electronics workbench | 55 | PASS | test_audit.gd_0 |
+| `agv_lane` | Workbench | 55 | PASS | test_audit.gd_0 |
+| `agv_stop` | Electronics workbench | 55 | PASS | test_audit.gd_0 |
+| `drive_wheel` | Workbench | 55 | PASS | test_audit.gd_0 |
+| `vehicle_battery` | Workbench | 55 | PASS | test_audit.gd_0 |
+| `lane_reader` | Electronics workbench | 55 | PASS | test_audit.gd_0 |
+| `guided_vehicle` | Workbench | 55 | PASS | test_audit.gd_0 |
+| `agv_charger` | Electronics workbench | 55 | PASS | test_audit.gd_0 |
+| `agv_control` | Electronics workbench | 55 | PASS | test_audit.gd_0 |
+| `freight_port` | Electronics workbench | 56 | PASS | test_audit.gd_0 |
+| `assemble_network_board` | Electronics assembler | 52 | PASS | test_era2_recipes.gd |
+| `assemble_bus_node` | Electronics assembler | 52 | PASS | test_era2_recipes.gd |
+| `assemble_plc_port` | Electronics assembler | 52 | PASS | test_era2_recipes.gd |
+| `assemble_control_station` | Electronics assembler | 53 | PASS | test_era2_recipes.gd |
+| `assemble_wall_display` | Electronics assembler | 53 | PASS | test_era2_recipes.gd |
+| `assemble_storage_rack` | Industrial assembler | 54 | PASS | test_era2_recipes.gd |
+| `assemble_crane_rail` | Industrial assembler | 54 | PASS | test_era2_recipes.gd |
+| `assemble_crane_mast` | Industrial assembler | 54 | PASS | test_era2_recipes.gd |
+| `assemble_telescopic_fork` | Industrial assembler | 54 | PASS | test_era2_recipes.gd |
+| `assemble_stacker_crane` | Industrial assembler | 54 | PASS | test_era2_recipes.gd |
+| `assemble_guide_wire` | Electronics assembler | 55 | PASS | test_era2_recipes.gd |
+| `assemble_agv_lane` | Industrial assembler | 55 | PASS | test_era2_recipes.gd |
+| `assemble_agv_stop` | Electronics assembler | 55 | PASS | test_era2_recipes.gd |
+| `assemble_drive_wheel` | Industrial assembler | 55 | PASS | test_era2_recipes.gd |
+| `assemble_vehicle_battery` | Industrial assembler | 55 | PASS | test_era2_recipes.gd |
+| `assemble_lane_reader` | Electronics assembler | 55 | PASS | test_era2_recipes.gd |
+| `assemble_guided_vehicle` | Industrial assembler | 55 | PASS | test_era2_recipes.gd |
+| `assemble_agv_charger` | Electronics assembler | 55 | PASS | test_era2_recipes.gd |
+| `assemble_agv_control` | Electronics assembler | 55 | PASS | test_era2_recipes.gd |
+| `assemble_freight_port` | Electronics assembler | 56 | PASS | test_era2_recipes.gd |
+| `hydraulic_oil` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `hydraulic_hose` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `honed_tube` | Precision lathe | 57 | PASS | test_era2_recipes.gd |
+| `piston_rod` | Precision lathe | 57 | PASS | test_era2_recipes.gd |
+| `hydraulic_cylinder` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `gear_pump` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `valve_spool` | Precision lathe | 57 | PASS | test_era2_recipes.gd |
+| `valve_block` | Milling machine | 57 | PASS | test_era2_recipes.gd |
+| `filter_element` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `gas_bladder` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `press_frame` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `press_die` | Milling machine | 57 | PASS | test_era2_recipes.gd |
+| `clamp_arm` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `hydraulic_unit` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `relief_manifold` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `oil_valve` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `flow_regulator` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `oil_junction` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `oil_filter` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `oil_cooler` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `oil_accumulator` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `hydraulic_press` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `hydraulic_lift` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `hydraulic_clamp` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `hydraulic_motor` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `pressure_transmitter` | Electronics workbench | 57 | PASS | test_audit.gd_0 |
+| `flow_transmitter` | Electronics workbench | 57 | PASS | test_audit.gd_0 |
+| `air_hose` | Workbench | 58 | PASS | test_audit.gd_0 |
+| `compressor_head` | Workbench | 58 | PASS | test_audit.gd_0 |
+| `air_cylinder` | Workbench | 58 | PASS | test_audit.gd_0 |
+| `air_jaws` | Workbench | 58 | PASS | test_audit.gd_0 |
+| `silencer` | Industrial press | 58 | PASS | test_era2_recipes.gd |
+| `air_compressor` | Workbench | 58 | PASS | test_audit.gd_0 |
+| `air_tank` | Workbench | 58 | PASS | test_audit.gd_0 |
+| `air_service_unit` | Workbench | 58 | PASS | test_audit.gd_0 |
+| `air_junction` | Workbench | 58 | PASS | test_audit.gd_0 |
+| `air_valve` | Workbench | 58 | PASS | test_audit.gd_0 |
+| `air_pusher` | Workbench | 58 | PASS | test_audit.gd_0 |
+| `air_gate` | Workbench | 58 | PASS | test_audit.gd_0 |
+| `air_gripper` | Workbench | 58 | PASS | test_audit.gd_0 |
+| `air_clamp` | Workbench | 58 | PASS | test_audit.gd_0 |
+| `pressed_panel` | Hydraulic press | 57 | PASS | test_era2_recipes.gd |
+| `pressed_shell` | Hydraulic press | 57 | PASS | test_era2_recipes.gd |
+| `bearing_set` | Hydraulic press | 57 | PASS | test_era2_recipes.gd |
+| `coined_contact` | Hydraulic press | 57 | PASS | test_era2_recipes.gd |
+| `press_machine_casing` | Hydraulic press | 57 | PASS | test_era2_recipes.gd |
+| `press_electrical_enclosure` | Hydraulic press | 57 | PASS | test_era2_recipes.gd |
+| `steel_stock` | Rolling mill | 60 | PASS | test_era2_recipes.gd |
+| `bronze_stock` | Rolling mill | 60 | PASS | test_era2_recipes.gd |
+| `polymer_stock` | Polymer processor | 61 | PASS | test_era2_recipes.gd |
+| `cutting_fluid` | Workbench | 60 | PASS | test_audit.gd_0 |
+| `carbide_insert` | Industrial press | 60 | PASS | test_era2_recipes.gd |
+| `turning_tool` | Workbench | 60 | PASS | test_audit.gd_0 |
+| `twist_drill` | Precision lathe | 60 | PASS | test_era2_recipes.gd |
+| `end_mill` | Milling machine | 60 | PASS | test_era2_recipes.gd |
+| `gear_cutter` | Milling machine | 60 | PASS | test_era2_recipes.gd |
+| `tool_holder` | Precision lathe | 60 | PASS | test_era2_recipes.gd |
+| `tool_magazine` | Workbench | 60 | PASS | test_audit.gd_0 |
+| `main_spindle` | Workbench | 60 | PASS | test_audit.gd_0 |
+| `machine_bed` | Foundry | 60 | PASS | test_era2_recipes.gd |
+| `feed_axis` | Workbench | 60 | PASS | test_audit.gd_0 |
+| `power_chuck` | Workbench | 60 | PASS | test_audit.gd_0 |
+| `measuring_probe` | Electronics workbench | 61 | PASS | test_audit.gd_0 |
+| `cnc_lathe` | Workbench | 60 | PASS | test_audit.gd_0 |
+| `cnc_mill` | Workbench | 60 | PASS | test_audit.gd_0 |
+| `measuring_station` | Workbench | 61 | PASS | test_audit.gd_0 |
+| `cnc_piston_rod` | CNC lathe | 60 | PASS | test_era2_recipes.gd |
+| `cnc_spindle` | CNC lathe | 60 | PASS | test_era2_recipes.gd |
+| `cnc_bronze_bushing` | CNC lathe | 60 | PASS | test_era2_recipes.gd |
+| `cnc_pipe_flange` | CNC mill | 60 | PASS | test_era2_recipes.gd |
+| `cnc_precision_gear` | CNC mill | 60 | PASS | test_era2_recipes.gd |
+| `cnc_machine_plate` | CNC mill | 60 | PASS | test_era2_recipes.gd |
+| `cnc_press_die` | CNC mill | 60 | PASS | test_era2_recipes.gd |
+| `cnc_polymer_casing` | Polymer printer | 61 | PASS | test_era2_recipes.gd |
+| `print_wire` | Polymer processor | 61 | PASS | test_era2_recipes.gd |
+| `print_head` | Electronics workbench | 61 | PASS | test_audit.gd_0 |
+| `heated_plate` | Electronics workbench | 61 | PASS | test_audit.gd_0 |
+| `polymer_printer` | Workbench | 61 | PASS | test_audit.gd_0 |
+| `frame_rail` | Rolling mill | 59 | PASS | test_era2_recipes.gd |
+| `machine_plate` | Drill press | 59 | PASS | test_era2_recipes.gd |
+| `drive_kit` | Workbench | 62 | PASS | test_audit.gd_0 |
+| `machine_stand` | Machine assembly bench | 62 | PASS | test_era2_recipes.gd |
+| `machine_bench` | Workbench | 62 | PASS | test_audit.gd_0 |
+| `assemble_hydraulic_oil` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_hydraulic_hose` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_hydraulic_cylinder` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_gear_pump` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_filter_element` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_gas_bladder` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_press_frame` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_clamp_arm` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_hydraulic_unit` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_relief_manifold` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_oil_valve` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_flow_regulator` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_oil_junction` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_oil_filter` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_oil_cooler` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_oil_accumulator` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_hydraulic_press` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_hydraulic_lift` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_hydraulic_clamp` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_hydraulic_motor` | Industrial assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_pressure_transmitter` | Electronics assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_flow_transmitter` | Electronics assembler | 57 | PASS | test_era2_recipes.gd |
+| `assemble_air_hose` | Industrial assembler | 58 | PASS | test_era2_recipes.gd |
+| `assemble_compressor_head` | Industrial assembler | 58 | PASS | test_era2_recipes.gd |
+| `assemble_air_cylinder` | Industrial assembler | 58 | PASS | test_era2_recipes.gd |
+| `assemble_air_jaws` | Industrial assembler | 58 | PASS | test_era2_recipes.gd |
+| `assemble_air_compressor` | Industrial assembler | 58 | PASS | test_era2_recipes.gd |
+| `assemble_air_tank` | Industrial assembler | 58 | PASS | test_era2_recipes.gd |
+| `assemble_air_service_unit` | Industrial assembler | 58 | PASS | test_era2_recipes.gd |
+| `assemble_air_junction` | Industrial assembler | 58 | PASS | test_era2_recipes.gd |
+| `assemble_air_valve` | Industrial assembler | 58 | PASS | test_era2_recipes.gd |
+| `assemble_air_pusher` | Industrial assembler | 58 | PASS | test_era2_recipes.gd |
+| `assemble_air_gate` | Industrial assembler | 58 | PASS | test_era2_recipes.gd |
+| `assemble_air_gripper` | Industrial assembler | 58 | PASS | test_era2_recipes.gd |
+| `assemble_air_clamp` | Industrial assembler | 58 | PASS | test_era2_recipes.gd |
+| `assemble_cutting_fluid` | Industrial assembler | 60 | PASS | test_era2_recipes.gd |
+| `assemble_turning_tool` | Industrial assembler | 60 | PASS | test_era2_recipes.gd |
+| `assemble_tool_magazine` | Industrial assembler | 60 | PASS | test_era2_recipes.gd |
+| `assemble_main_spindle` | Industrial assembler | 60 | PASS | test_era2_recipes.gd |
+| `assemble_feed_axis` | Industrial assembler | 60 | PASS | test_era2_recipes.gd |
+| `assemble_power_chuck` | Industrial assembler | 60 | PASS | test_era2_recipes.gd |
+| `assemble_measuring_probe` | Electronics assembler | 61 | PASS | test_era2_recipes.gd |
+| `assemble_cnc_lathe` | Industrial assembler | 60 | PASS | test_era2_recipes.gd |
+| `assemble_cnc_mill` | Industrial assembler | 60 | PASS | test_era2_recipes.gd |
+| `assemble_measuring_station` | Industrial assembler | 61 | PASS | test_era2_recipes.gd |
+| `assemble_print_head` | Electronics assembler | 61 | PASS | test_era2_recipes.gd |
+| `assemble_heated_plate` | Electronics assembler | 61 | PASS | test_era2_recipes.gd |
+| `assemble_polymer_printer` | Industrial assembler | 61 | PASS | test_era2_recipes.gd |
+| `assemble_drive_kit` | Industrial assembler | 62 | PASS | test_era2_recipes.gd |
+| `assemble_machine_bench` | Industrial assembler | 62 | PASS | test_era2_recipes.gd |
+| `steam_piston_drill` | Workbench | 11 | PASS | test_audit.gd_0 |
+| `reinforced_drill` | Workbench | 20 | PASS | test_audit.gd_0 |
+| `dc_drill` | Workbench | 22 | PASS | test_audit.gd_0 |
+| `geared_drill` | Workbench | 25 | PASS | test_audit.gd_0 |
+| `precision_drill` | Workbench | 35 | PASS | test_audit.gd_0 |
+| `smart_drill` | Workbench | 41 | PASS | test_audit.gd_0 |
+| `plc_drill` | Workbench | 47 | PASS | test_audit.gd_0 |
+| `multi_drill` | Workbench | 50 | PASS | test_audit.gd_0 |
+| `hydraulic_drill` | Workbench | 57 | PASS | test_audit.gd_0 |
+| `crown_body` | CNC lathe | 60 | PASS | test_era2_recipes.gd |
+| `rock_crown` | Workbench | 60 | PASS | test_audit.gd_0 |
+| `cnc_rig` | Workbench | 60 | PASS | test_audit.gd_0 |
+| `extraction_station` | Workbench | 63 | PASS | test_audit.gd_0 |
+| `rapid_conveyor` | Workbench | 36 | PASS | test_audit.gd_0 |
+| `rapid_corner` | Workbench | 36 | PASS | test_audit.gd_0 |
+| `precision_conveyor` | Workbench | 50 | PASS | test_audit.gd_0 |
+| `heavy_conveyor` | Workbench | 63 | PASS | test_audit.gd_0 |
+| `assemble_rapid_belt` | Industrial assembler | 36 | PASS | test_era2_recipes.gd |
+| `blasting_charge` | Workbench | 11 | PASS | test_audit.gd_0 |
+| `laser_level` | Workbench | 35 | PASS | test_audit.gd_0 |
+| `steam_excavator` | Workbench | 20 | PASS | test_audit.gd_0 |
+| `electric_excavator` | Workbench | 25 | PASS | test_audit.gd_0 |
+| `grading_rig` | Workbench | 47 | PASS | test_audit.gd_0 |
+| `earthmover` | Workbench | 63 | PASS | test_audit.gd_0 |
+| `concrete_hopper` | Workbench | 15 | PASS | test_audit.gd_0 |
+| `mixer_wagon` | Workbench | 28 | PASS | test_audit.gd_0 |
+| `concrete_pump` | Workbench | 26 | PASS | test_audit.gd_0 |
+| `concrete_hose` | Workbench | 26 | PASS | test_audit.gd_0 |
+| `pouring_boom` | Workbench | 26 | PASS | test_audit.gd_0 |
+| `robot_assemble_bearing` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_frame` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_shaft` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_belt` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_cage` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_mesh` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_pulley` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_rotor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_panel` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_photo_lacquer` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_circuit_mask` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_ic_package` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_ceramic_package` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_ic_socket` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_carbon_resistor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_precision_resistor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_power_resistor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_trimmer_resistor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_potentiometer` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_thermistor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_photoresistor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_ceramic_capacitor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_film_capacitor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_electrolytic_capacitor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_reservoir_capacitor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_signal_inductor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_power_inductor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_board_transformer` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_voltage_regulator` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_operational_amplifier` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_signal_relay` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_crystal_clock` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_clock_module` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_dip_switch` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_pulse_button` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_led_array` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_seven_segment` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_binary_display` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_character_display` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_line_driver` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_motor_bridge` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_relay_board` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_serial_interface` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_etch_resist` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_solder_mask` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_flux` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_solder_wire` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_solder_paste` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_breadboard_small` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_breadboard` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_breadboard_large` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_breadboard_lab` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_jumper_wire` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_sensor_cable` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_data_cable` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_motherboard` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_computer_supply` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_computer_case` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_keyboard` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_screen_tube` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_electronics_housing` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_sensor_controller` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_motor_controller` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_industrial_controller` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_motor_drive` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_temperature_sensor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_light_sensor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_level_sensor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_pressure_sensor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_speed_sensor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_position_sensor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_proximity_sensor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_current_sensor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_voltage_sensor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_flow_sensor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_computer` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_monitoring_station` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_data_hub` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_insulating_sleeve` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_jacket_sensor_cable` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_jacket_data_cable` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_film_capacitor_polymer` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_edge_connector` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_backplane` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_sealed_casing` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_electronics_enclosure` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_panel_key` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_coloured_lens` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_bus_cable` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_cooled_transistor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_cooled_mosfet` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_cooled_regulator` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_schottky_diode` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_surge_diode` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_board_fuse` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_design_desk` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_control_rack` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_machine_interface` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_item_reader` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_route_gate` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_operator_panel` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_signal_tower` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_governor_drive` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_signal_terminal` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_module_casing` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_backplane_connector` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_isolator_chip` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_core_board` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_input_board` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_output_board` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_converter_board` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_plc_memory` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_plc_cpu` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_plc_supply` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_plc_inputs` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_plc_outputs` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_plc_relays` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_plc_analog_in` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_plc_analog_out` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_plc_counter` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_plc_link` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_hmi_panel` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_load_cell` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_load_sensor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_position_encoder` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_motor_brake` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_servo_motor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_stepper_motor` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_servo_drive` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_stepper_drive` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_linear_axis` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_stepper_axis` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_indexing_table` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_robot_joint` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_heavy_joint` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_cable_harness` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_robot_controller` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_tool_flange` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_teach_pendant` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_gantry_beam` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_electric_gripper` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_heavy_gripper` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_vacuum_gripper` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_camera_tool` | Assembly station | 51 | PASS | test_era2_recipes.gd |
+| `robot_assemble_assembly_tool` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_cartesian_robot` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_scara_robot` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_palletizer_robot` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_sixaxis_robot` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_gantry_robot` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_inspection_robot` | Assembly station | 51 | PASS | test_era2_recipes.gd |
+| `robot_assemble_assembly_station` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_fixture_table` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_pallet` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_tool_rack` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_zone_marker` | Assembly station | 50 | PASS | test_era2_recipes.gd |
+| `robot_assemble_network_board` | Assembly station | 52 | PASS | test_era2_recipes.gd |
+| `robot_assemble_bus_node` | Assembly station | 52 | PASS | test_era2_recipes.gd |
+| `robot_assemble_plc_port` | Assembly station | 52 | PASS | test_era2_recipes.gd |
+| `robot_assemble_control_station` | Assembly station | 53 | PASS | test_era2_recipes.gd |
+| `robot_assemble_wall_display` | Assembly station | 53 | PASS | test_era2_recipes.gd |
+| `robot_assemble_storage_rack` | Assembly station | 54 | PASS | test_era2_recipes.gd |
+| `robot_assemble_crane_rail` | Assembly station | 54 | PASS | test_era2_recipes.gd |
+| `robot_assemble_crane_mast` | Assembly station | 54 | PASS | test_era2_recipes.gd |
+| `robot_assemble_telescopic_fork` | Assembly station | 54 | PASS | test_era2_recipes.gd |
+| `robot_assemble_stacker_crane` | Assembly station | 54 | PASS | test_era2_recipes.gd |
+| `robot_assemble_guide_wire` | Assembly station | 55 | PASS | test_era2_recipes.gd |
+| `robot_assemble_agv_lane` | Assembly station | 55 | PASS | test_era2_recipes.gd |
+| `robot_assemble_agv_stop` | Assembly station | 55 | PASS | test_era2_recipes.gd |
+| `robot_assemble_drive_wheel` | Assembly station | 55 | PASS | test_era2_recipes.gd |
+| `robot_assemble_vehicle_battery` | Assembly station | 55 | PASS | test_era2_recipes.gd |
+| `robot_assemble_lane_reader` | Assembly station | 55 | PASS | test_era2_recipes.gd |
+| `robot_assemble_guided_vehicle` | Assembly station | 55 | PASS | test_era2_recipes.gd |
+| `robot_assemble_agv_charger` | Assembly station | 55 | PASS | test_era2_recipes.gd |
+| `robot_assemble_agv_control` | Assembly station | 55 | PASS | test_era2_recipes.gd |
+| `robot_assemble_freight_port` | Assembly station | 56 | PASS | test_era2_recipes.gd |
+| `robot_assemble_hydraulic_oil` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_hydraulic_hose` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_hydraulic_cylinder` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_gear_pump` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_filter_element` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_gas_bladder` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_press_frame` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_clamp_arm` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_hydraulic_unit` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_relief_manifold` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_oil_valve` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_flow_regulator` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_oil_junction` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_oil_filter` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_oil_cooler` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_oil_accumulator` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_hydraulic_press` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_hydraulic_lift` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_hydraulic_clamp` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_hydraulic_motor` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_pressure_transmitter` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_flow_transmitter` | Assembly station | 57 | PASS | test_era2_recipes.gd |
+| `robot_assemble_air_hose` | Assembly station | 58 | PASS | test_era2_recipes.gd |
+| `robot_assemble_compressor_head` | Assembly station | 58 | PASS | test_era2_recipes.gd |
+| `robot_assemble_air_cylinder` | Assembly station | 58 | PASS | test_era2_recipes.gd |
+| `robot_assemble_air_jaws` | Assembly station | 58 | PASS | test_era2_recipes.gd |
+| `robot_assemble_air_compressor` | Assembly station | 58 | PASS | test_era2_recipes.gd |
+| `robot_assemble_air_tank` | Assembly station | 58 | PASS | test_era2_recipes.gd |
+| `robot_assemble_air_service_unit` | Assembly station | 58 | PASS | test_era2_recipes.gd |
+| `robot_assemble_air_junction` | Assembly station | 58 | PASS | test_era2_recipes.gd |
+| `robot_assemble_air_valve` | Assembly station | 58 | PASS | test_era2_recipes.gd |
+| `robot_assemble_air_pusher` | Assembly station | 58 | PASS | test_era2_recipes.gd |
+| `robot_assemble_air_gate` | Assembly station | 58 | PASS | test_era2_recipes.gd |
+| `robot_assemble_air_gripper` | Assembly station | 58 | PASS | test_era2_recipes.gd |
+| `robot_assemble_air_clamp` | Assembly station | 58 | PASS | test_era2_recipes.gd |
+| `robot_assemble_cutting_fluid` | Assembly station | 60 | PASS | test_era2_recipes.gd |
+| `robot_assemble_turning_tool` | Assembly station | 60 | PASS | test_era2_recipes.gd |
+| `robot_assemble_tool_magazine` | Assembly station | 60 | PASS | test_era2_recipes.gd |
+| `robot_assemble_main_spindle` | Assembly station | 60 | PASS | test_era2_recipes.gd |
+| `robot_assemble_feed_axis` | Assembly station | 60 | PASS | test_era2_recipes.gd |
+| `robot_assemble_power_chuck` | Assembly station | 60 | PASS | test_era2_recipes.gd |
+| `robot_assemble_measuring_probe` | Assembly station | 61 | PASS | test_era2_recipes.gd |
+| `robot_assemble_cnc_lathe` | Assembly station | 60 | PASS | test_era2_recipes.gd |
+| `robot_assemble_cnc_mill` | Assembly station | 60 | PASS | test_era2_recipes.gd |
+| `robot_assemble_measuring_station` | Assembly station | 61 | PASS | test_era2_recipes.gd |
+| `robot_assemble_print_head` | Assembly station | 61 | PASS | test_era2_recipes.gd |
+| `robot_assemble_heated_plate` | Assembly station | 61 | PASS | test_era2_recipes.gd |
+| `robot_assemble_polymer_printer` | Assembly station | 61 | PASS | test_era2_recipes.gd |
+| `robot_assemble_drive_kit` | Assembly station | 62 | PASS | test_era2_recipes.gd |
+| `robot_assemble_machine_bench` | Assembly station | 62 | PASS | test_era2_recipes.gd |
+| `robot_assemble_rapid_belt` | Assembly station | 50 | PASS | test_era2_recipes.gd |
 | `steam_drill_ore` | Steam drill | 20 | PASS | test_audit_parts.gd_0 |
 | `industrial_drill_ore` | Industrial drill | 20 | PASS | test_audit_parts.gd_0 |
 | `steam_drill_stone` | Steam drill | 20 | PASS | test_audit_parts.gd_0 |
 | `industrial_drill_stone` | Industrial drill | 20 | PASS | test_audit_parts.gd_0 |
 | `quarry_machine_stone` | Quarry machine | 20 | PASS | test_audit_parts.gd_0 |
+| `steam_piston_drill_coal` | Steam piston drill | 11 | PASS | test_audit_parts.gd_0 |
 | `steam_drill_coal` | Steam drill | 20 | PASS | test_audit_parts.gd_0 |
+| `reinforced_drill_coal` | Reinforced steam drill | 20 | PASS | test_audit_parts.gd_0 |
 | `industrial_drill_coal` | Industrial drill | 20 | PASS | test_audit_parts.gd_0 |
+| `dc_drill_coal` | Direct current drill | 22 | PASS | test_audit_parts.gd_0 |
+| `geared_drill_coal` | Geared electric drill | 25 | PASS | test_audit_parts.gd_0 |
+| `precision_drill_coal` | Precision drill | 35 | PASS | test_audit_parts.gd_0 |
+| `smart_drill_coal` | Smart drill | 41 | PASS | test_audit_parts.gd_0 |
+| `plc_drill_coal` | Controlled drill | 47 | PASS | test_audit_parts.gd_0 |
+| `multi_drill_coal` | Multi-head drill | 50 | PASS | test_audit_parts.gd_0 |
+| `hydraulic_drill_coal` | Hydraulic deep drill | 57 | PASS | test_audit_parts.gd_0 |
+| `cnc_rig_coal` | CNC mining rig | 60 | PASS | test_audit_parts.gd_0 |
+| `extraction_station_coal` | Extraction station | 63 | PASS | test_audit_parts.gd_0 |
+| `steam_piston_drill_iron_ore` | Steam piston drill | 11 | PASS | test_audit_parts.gd_0 |
 | `steam_drill_iron_ore` | Steam drill | 20 | PASS | test_audit_parts.gd_0 |
+| `reinforced_drill_iron_ore` | Reinforced steam drill | 20 | PASS | test_audit_parts.gd_0 |
 | `industrial_drill_iron_ore` | Industrial drill | 20 | PASS | test_audit_parts.gd_0 |
+| `dc_drill_iron_ore` | Direct current drill | 22 | PASS | test_audit_parts.gd_0 |
+| `geared_drill_iron_ore` | Geared electric drill | 25 | PASS | test_audit_parts.gd_0 |
+| `precision_drill_iron_ore` | Precision drill | 35 | PASS | test_audit_parts.gd_0 |
+| `smart_drill_iron_ore` | Smart drill | 41 | PASS | test_audit_parts.gd_0 |
+| `plc_drill_iron_ore` | Controlled drill | 47 | PASS | test_audit_parts.gd_0 |
+| `multi_drill_iron_ore` | Multi-head drill | 50 | PASS | test_audit_parts.gd_0 |
+| `hydraulic_drill_iron_ore` | Hydraulic deep drill | 57 | PASS | test_audit_parts.gd_0 |
+| `cnc_rig_iron_ore` | CNC mining rig | 60 | PASS | test_audit_parts.gd_0 |
+| `extraction_station_iron_ore` | Extraction station | 63 | PASS | test_audit_parts.gd_0 |
+| `steam_piston_drill_copper_ore` | Steam piston drill | 11 | PASS | test_audit_parts.gd_0 |
 | `steam_drill_copper_ore` | Steam drill | 20 | PASS | test_audit_parts.gd_0 |
+| `reinforced_drill_copper_ore` | Reinforced steam drill | 20 | PASS | test_audit_parts.gd_0 |
 | `industrial_drill_copper_ore` | Industrial drill | 20 | PASS | test_audit_parts.gd_0 |
+| `dc_drill_copper_ore` | Direct current drill | 22 | PASS | test_audit_parts.gd_0 |
+| `geared_drill_copper_ore` | Geared electric drill | 25 | PASS | test_audit_parts.gd_0 |
+| `precision_drill_copper_ore` | Precision drill | 35 | PASS | test_audit_parts.gd_0 |
+| `smart_drill_copper_ore` | Smart drill | 41 | PASS | test_audit_parts.gd_0 |
+| `plc_drill_copper_ore` | Controlled drill | 47 | PASS | test_audit_parts.gd_0 |
+| `multi_drill_copper_ore` | Multi-head drill | 50 | PASS | test_audit_parts.gd_0 |
+| `hydraulic_drill_copper_ore` | Hydraulic deep drill | 57 | PASS | test_audit_parts.gd_0 |
+| `cnc_rig_copper_ore` | CNC mining rig | 60 | PASS | test_audit_parts.gd_0 |
+| `extraction_station_copper_ore` | Extraction station | 63 | PASS | test_audit_parts.gd_0 |
+| `steam_piston_drill_clay` | Steam piston drill | 11 | PASS | test_audit_parts.gd_0 |
 | `steam_drill_clay` | Steam drill | 20 | PASS | test_audit_parts.gd_0 |
+| `reinforced_drill_clay` | Reinforced steam drill | 20 | PASS | test_audit_parts.gd_0 |
 | `industrial_drill_clay` | Industrial drill | 20 | PASS | test_audit_parts.gd_0 |
+| `dc_drill_clay` | Direct current drill | 22 | PASS | test_audit_parts.gd_0 |
+| `geared_drill_clay` | Geared electric drill | 25 | PASS | test_audit_parts.gd_0 |
+| `precision_drill_clay` | Precision drill | 35 | PASS | test_audit_parts.gd_0 |
+| `smart_drill_clay` | Smart drill | 41 | PASS | test_audit_parts.gd_0 |
+| `plc_drill_clay` | Controlled drill | 47 | PASS | test_audit_parts.gd_0 |
+| `multi_drill_clay` | Multi-head drill | 50 | PASS | test_audit_parts.gd_0 |
+| `hydraulic_drill_clay` | Hydraulic deep drill | 57 | PASS | test_audit_parts.gd_0 |
+| `cnc_rig_clay` | CNC mining rig | 60 | PASS | test_audit_parts.gd_0 |
+| `extraction_station_clay` | Extraction station | 63 | PASS | test_audit_parts.gd_0 |
+| `steam_piston_drill_sand` | Steam piston drill | 11 | PASS | test_audit_parts.gd_0 |
 | `steam_drill_sand` | Steam drill | 20 | PASS | test_audit_parts.gd_0 |
+| `reinforced_drill_sand` | Reinforced steam drill | 20 | PASS | test_audit_parts.gd_0 |
 | `industrial_drill_sand` | Industrial drill | 20 | PASS | test_audit_parts.gd_0 |
+| `dc_drill_sand` | Direct current drill | 22 | PASS | test_audit_parts.gd_0 |
+| `geared_drill_sand` | Geared electric drill | 25 | PASS | test_audit_parts.gd_0 |
+| `precision_drill_sand` | Precision drill | 35 | PASS | test_audit_parts.gd_0 |
+| `smart_drill_sand` | Smart drill | 41 | PASS | test_audit_parts.gd_0 |
+| `plc_drill_sand` | Controlled drill | 47 | PASS | test_audit_parts.gd_0 |
+| `multi_drill_sand` | Multi-head drill | 50 | PASS | test_audit_parts.gd_0 |
+| `hydraulic_drill_sand` | Hydraulic deep drill | 57 | PASS | test_audit_parts.gd_0 |
+| `cnc_rig_sand` | CNC mining rig | 60 | PASS | test_audit_parts.gd_0 |
+| `extraction_station_sand` | Extraction station | 63 | PASS | test_audit_parts.gd_0 |
+| `steam_piston_drill_limestone` | Steam piston drill | 11 | PASS | test_audit_parts.gd_0 |
 | `steam_drill_limestone` | Steam drill | 20 | PASS | test_audit_parts.gd_0 |
+| `reinforced_drill_limestone` | Reinforced steam drill | 20 | PASS | test_audit_parts.gd_0 |
 | `industrial_drill_limestone` | Industrial drill | 20 | PASS | test_audit_parts.gd_0 |
+| `dc_drill_limestone` | Direct current drill | 22 | PASS | test_audit_parts.gd_0 |
+| `geared_drill_limestone` | Geared electric drill | 25 | PASS | test_audit_parts.gd_0 |
+| `precision_drill_limestone` | Precision drill | 35 | PASS | test_audit_parts.gd_0 |
+| `smart_drill_limestone` | Smart drill | 41 | PASS | test_audit_parts.gd_0 |
+| `plc_drill_limestone` | Controlled drill | 47 | PASS | test_audit_parts.gd_0 |
+| `multi_drill_limestone` | Multi-head drill | 50 | PASS | test_audit_parts.gd_0 |
+| `hydraulic_drill_limestone` | Hydraulic deep drill | 57 | PASS | test_audit_parts.gd_0 |
+| `cnc_rig_limestone` | CNC mining rig | 60 | PASS | test_audit_parts.gd_0 |
+| `extraction_station_limestone` | Extraction station | 63 | PASS | test_audit_parts.gd_0 |
 | `quarry_machine_limestone` | Quarry machine | 20 | PASS | test_audit_parts.gd_0 |
+| `steam_piston_drill_gravel` | Steam piston drill | 11 | PASS | test_audit_parts.gd_0 |
 | `steam_drill_gravel` | Steam drill | 20 | PASS | test_audit_parts.gd_0 |
+| `reinforced_drill_gravel` | Reinforced steam drill | 20 | PASS | test_audit_parts.gd_0 |
 | `industrial_drill_gravel` | Industrial drill | 20 | PASS | test_audit_parts.gd_0 |
+| `dc_drill_gravel` | Direct current drill | 22 | PASS | test_audit_parts.gd_0 |
+| `geared_drill_gravel` | Geared electric drill | 25 | PASS | test_audit_parts.gd_0 |
+| `precision_drill_gravel` | Precision drill | 35 | PASS | test_audit_parts.gd_0 |
+| `smart_drill_gravel` | Smart drill | 41 | PASS | test_audit_parts.gd_0 |
+| `plc_drill_gravel` | Controlled drill | 47 | PASS | test_audit_parts.gd_0 |
+| `multi_drill_gravel` | Multi-head drill | 50 | PASS | test_audit_parts.gd_0 |
+| `hydraulic_drill_gravel` | Hydraulic deep drill | 57 | PASS | test_audit_parts.gd_0 |
+| `cnc_rig_gravel` | CNC mining rig | 60 | PASS | test_audit_parts.gd_0 |
+| `extraction_station_gravel` | Extraction station | 63 | PASS | test_audit_parts.gd_0 |
 | `quarry_machine_gravel` | Quarry machine | 20 | PASS | test_audit_parts.gd_0 |
+| `steam_piston_drill_tin` | Steam piston drill | 11 | PASS | test_audit_parts.gd_0 |
 | `steam_drill_tin` | Steam drill | 20 | PASS | test_audit_parts.gd_0 |
+| `reinforced_drill_tin` | Reinforced steam drill | 20 | PASS | test_audit_parts.gd_0 |
 | `industrial_drill_tin` | Industrial drill | 20 | PASS | test_audit_parts.gd_0 |
+| `dc_drill_tin` | Direct current drill | 22 | PASS | test_audit_parts.gd_0 |
+| `geared_drill_tin` | Geared electric drill | 25 | PASS | test_audit_parts.gd_0 |
+| `precision_drill_tin` | Precision drill | 35 | PASS | test_audit_parts.gd_0 |
+| `smart_drill_tin` | Smart drill | 41 | PASS | test_audit_parts.gd_0 |
+| `plc_drill_tin` | Controlled drill | 47 | PASS | test_audit_parts.gd_0 |
+| `multi_drill_tin` | Multi-head drill | 50 | PASS | test_audit_parts.gd_0 |
+| `hydraulic_drill_tin` | Hydraulic deep drill | 57 | PASS | test_audit_parts.gd_0 |
+| `cnc_rig_tin` | CNC mining rig | 60 | PASS | test_audit_parts.gd_0 |
+| `extraction_station_tin` | Extraction station | 63 | PASS | test_audit_parts.gd_0 |
+| `steam_piston_drill_silica` | Steam piston drill | 11 | PASS | test_audit_parts.gd_0 |
 | `steam_drill_silica` | Steam drill | 20 | PASS | test_audit_parts.gd_0 |
+| `reinforced_drill_silica` | Reinforced steam drill | 20 | PASS | test_audit_parts.gd_0 |
 | `industrial_drill_silica` | Industrial drill | 20 | PASS | test_audit_parts.gd_0 |
+| `dc_drill_silica` | Direct current drill | 22 | PASS | test_audit_parts.gd_0 |
+| `geared_drill_silica` | Geared electric drill | 25 | PASS | test_audit_parts.gd_0 |
+| `precision_drill_silica` | Precision drill | 35 | PASS | test_audit_parts.gd_0 |
+| `smart_drill_silica` | Smart drill | 41 | PASS | test_audit_parts.gd_0 |
+| `plc_drill_silica` | Controlled drill | 47 | PASS | test_audit_parts.gd_0 |
+| `multi_drill_silica` | Multi-head drill | 50 | PASS | test_audit_parts.gd_0 |
+| `hydraulic_drill_silica` | Hydraulic deep drill | 57 | PASS | test_audit_parts.gd_0 |
+| `cnc_rig_silica` | CNC mining rig | 60 | PASS | test_audit_parts.gd_0 |
+| `extraction_station_silica` | Extraction station | 63 | PASS | test_audit_parts.gd_0 |
+| `steam_piston_drill_fireclay` | Steam piston drill | 11 | PASS | test_audit_parts.gd_0 |
 | `steam_drill_fireclay` | Steam drill | 20 | PASS | test_audit_parts.gd_0 |
+| `reinforced_drill_fireclay` | Reinforced steam drill | 20 | PASS | test_audit_parts.gd_0 |
 | `industrial_drill_fireclay` | Industrial drill | 20 | PASS | test_audit_parts.gd_0 |
+| `dc_drill_fireclay` | Direct current drill | 22 | PASS | test_audit_parts.gd_0 |
+| `geared_drill_fireclay` | Geared electric drill | 25 | PASS | test_audit_parts.gd_0 |
+| `precision_drill_fireclay` | Precision drill | 35 | PASS | test_audit_parts.gd_0 |
+| `smart_drill_fireclay` | Smart drill | 41 | PASS | test_audit_parts.gd_0 |
+| `plc_drill_fireclay` | Controlled drill | 47 | PASS | test_audit_parts.gd_0 |
+| `multi_drill_fireclay` | Multi-head drill | 50 | PASS | test_audit_parts.gd_0 |
+| `hydraulic_drill_fireclay` | Hydraulic deep drill | 57 | PASS | test_audit_parts.gd_0 |
+| `cnc_rig_fireclay` | CNC mining rig | 60 | PASS | test_audit_parts.gd_0 |
+| `extraction_station_fireclay` | Extraction station | 63 | PASS | test_audit_parts.gd_0 |
+| `shift_steam_excavator` | Steam excavator | 20 | PASS | test_ground.gd |
+| `shift_electric_excavator` | Electric excavator | 25 | PASS | test_ground.gd |
+| `shift_grading_rig` | Grading rig | 47 | PASS | test_ground.gd |
+| `shift_earthmover` | Earthmover | 63 | PASS | test_ground.gd |
+| `make_d0` | Industrial electronics assembler | 39 | PASS | test_era2_recipes.gd |
 | `etched_d0` | Board printer | 33 | PASS | test_era2_recipes.gd |
 | `drilled_d0` | Board drill | 33 | PASS | test_era2_recipes.gd |
 | `bare_d0` | Board finisher | 33 | PASS | test_era2_recipes.gd |
