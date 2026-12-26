@@ -255,9 +255,9 @@ func _railway(works: Vector2i) -> void:
 	var x1: int = works.x - 4
 	var row: int = -1
 	var fewest: int = 99
-	for z in range(mine.y + 9, works.y + 12): # the straight row that is free all along and has the fewest steps
+	for z in range(mine.y + 9, works.y + 12): # the straight row that is free all along, with room for the masts, and has the fewest steps; the platforms look for their own place
 		await go(Vector3((x0 + x1) / 2, 0, z))
-		if range(x0, x1 + 1).all(func(x: int) -> bool: return [0, -1, 1].all(func(d: int) -> bool: return w.build.where.machine("rail", Vector2i(x, z + d), 0, true)["ok"])):
+		if range(x0, x1 + 1).all(func(x: int) -> bool: return [0, -1].all(func(d: int) -> bool: return w.build.where.machine("rail", Vector2i(x, z + d), 0, true)["ok"])):
 			var steep: int = range(x0, x1).filter(func(x: int) -> bool: return absf(w.build.model_position(Vector2i(x + 1, z)).y - w.build.model_position(Vector2i(x, z)).y) > 0.1).size()
 			if steep < fewest:
 				fewest = steep

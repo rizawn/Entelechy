@@ -42,15 +42,13 @@ func tidy(free: int = 16) -> void:
 		room += int(BuildingDB.CRATES[s.buildings[c]["kind"]]) - Logistics.crate_total(s.buildings[c])
 	if room < 400 and not _growing:
 		_growing = true
-		var size: Callable = func(c: Vector2i) -> int: return int(BuildingDB.CRATES[s.buildings[c]["kind"]])
-		var old: Array = stores().filter(func(c: Vector2i) -> bool: return size.call(c) < 1200)
-		old.sort_custom(func(a: Vector2i, b: Vector2i) -> bool: return size.call(a) < size.call(b) or size.call(a) == size.call(b) and a.x < b.x)
+		var old: Array = stores().filter(func(c: Vector2i) -> bool: return s.buildings[c]["kind"] == "crate")
 		if not old.is_empty():
 			await make("steel_crate", 1)
 			await go(w.build.model_position(old[0]))
 			var had: int = Logistics.crate_total(s.buildings[old[0]]) # making the new one may have taken from it
 			place("steel_crate", old[0], int(s.buildings[old[0]]["rot"]))
-			check("yard.grows", s.buildings[old[0]]["kind"] == "steel_crate" and Logistics.crate_total(s.buildings[old[0]]) == had, "a steel crate over a smaller one, %d of %d pieces kept in it" % [Logistics.crate_total(s.buildings[old[0]]), had])
+			check("yard.grows", s.buildings[old[0]]["kind"] == "steel_crate" and Logistics.crate_total(s.buildings[old[0]]) == had, "a steel crate over a crate, %d of %d pieces kept in it" % [Logistics.crate_total(s.buildings[old[0]]), had])
 		else:
 			await make("steel_crate", 1)
 			var row: Array = range(1, 20).map(func(i: int) -> Vector2i: return stores()[-1] + Vector2i(i, 0)).filter(func(c: Vector2i) -> bool: return w.build.where.machine("steel_crate", c, 0, true)["ok"])

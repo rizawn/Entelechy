@@ -156,7 +156,7 @@ func make(id: String, n: int) -> bool:
 			await by_hand(way, runs)
 		else:
 			await process(way, runs)
-		if have(id) == before:
+		if have(id) == before and not (have(id) > 0 and said().begins_with("Collected")): # what was there went into a crate meanwhile
 			break
 	return check("make.%s" % id, false, said())
 
