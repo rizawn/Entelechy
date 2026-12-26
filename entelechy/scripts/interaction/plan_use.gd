@@ -104,11 +104,13 @@ func click() -> void:
 			return
 		i.hand.remember(r["built"])
 		i.acted.emit("place", Vector3(_at.x + 0.5, i.build.base_y(_at), _at.y + 0.5))
+		var bare: String = ", ".join((r["boards"] as Dictionary).keys().map(func(n: String) -> String: return "%d %s" % [r["boards"][n], n]))
+		bare = "" if bare == "" else ". Boards that were not in the bag, still to be put in: %s" % bare
 		if r["waits"] > 0: # the plan stays in the air, right where it is
-			i._toast("Built %d pieces of %s, %d pieces and cables are still to come. Bring them and place the plan here again." % [(r["built"] as Array).size(), plan["name"], r["waits"]], 1)
+			i._toast("Built %d pieces of %s, %d pieces and cables are still to come. Bring them and place the plan here again%s" % [(r["built"] as Array).size(), plan["name"], r["waits"], bare if bare != "" else "."], 1)
 			return
 		i.session.count_stat("plan_built", 1)
-		i._toast("Built %s: %d pieces" % [plan["name"], (r["built"] as Array).size()], 1)
+		i._toast("Built %s: %d pieces%s" % [plan["name"], (r["built"] as Array).size(), bare], 1)
 		cancel()
 		return
 	if corner == null:

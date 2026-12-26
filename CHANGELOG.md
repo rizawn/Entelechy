@@ -13,6 +13,7 @@
 - Mended: a robot that never had current began with a fault. Alarm texts were cut. Far rivers were steps. Five minerals looked like bushes and were missing on the map. A merger with three ways in left one waiting for ever.
 - Mended: a key on the screen of a controller never came up again. Belts and splitters carried less than they should. Two excavator wheels stood still. The ground came through floors that lie level with it.
 - Mended: a robot that carried something when the current went brings it back after the reset, in six official programs. A drill on a deposit far away slowed the game at every stroke.
+- Mended: a plan that was built without its circuit boards in the bag said nothing. It names the boards that are still to be put in.
 
 # 1.0.0 | 2026-12-25 | Genesis (built, not played, not reviewed)
 - 40 whole works, BP-211 to BP-250, from a workbench with a kiln to a campus with a train, vehicles, a crane, robots and controllers. They use nothing that was not there before.

@@ -177,6 +177,17 @@ func test_a_plan_copies_racks_and_settings() -> void:
 	eq(s.buildings[Vector2i(8, 12)].get("picks"), ["gravel", "", "sand"], "what the reader looks for")
 	eq(int(s.buildings[Vector2i(8, 14)].get("mode", 0)), ElGadgets.HAND, "how the interface is set")
 	check(s.is_creative() or s.inventory.count(not_) == was - 2, "the boards came out of the bag")
+	eq(done["boards"], {}, "none is missing")
+	s.mode = GameSession.MODE_SURVIVAL
+	for t in Quests.TIERS.size():
+		for goal: Array in Quests.TIERS[t]["goals"]:
+			s.goals[Quests.goal_key(t + 1, goal[0])] = true
+	Blueprints.cost(plan).keys().map(func(id: String) -> void: s.inventory.add(id, Blueprints.cost(plan)[id]))
+	s.inventory.remove(not_, s.inventory.count(not_) - 1)
+	_pad(-2, 19, 14, 8)
+	done = Blueprints.build_all(bm, plan, Vector2i(0, 22))
+	check(done["ok"], "with one board too few the rest is built: %s" % done["reason"])
+	eq(done.get("boards"), {Designs.title(not_): 1}, "and the board that was not in the bag is named")
 	for broken: Variant in [[], "x", [[], [], [], ["a", [1]]], [[], [], [], ["a", [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 99]]]]:
 		var bad: Dictionary = plan.duplicate(true)
 		for q: Dictionary in bad["pieces"]:
