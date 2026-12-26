@@ -1,0 +1,16 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.286 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+BENCH Intel(R) Iris(R) Xe Graphics, 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz, (1370, 749), preset 5
+BENCH mining, 100 machines   avg 19.84 ms (50 fps) p95 23.46 p99 26.79 max 42.4 | cpu 2.20 gpu 19.16 | draws 703 prims 0.91M chunks 37 | ram 217 vram 223 MB | whole tick 0.623 ms, at most 1.8 ms, 14 pieces in 30 s
+BENCH mining, 500 machines   avg 22.61 ms (44 fps) p95 27.14 p99 46.79 max 126.4 | cpu 3.17 gpu 21.38 | draws 787 prims 1.47M chunks 37 | ram 240 vram 224 MB | whole tick 3.156 ms, at most 6.4 ms, 74 pieces in 30 s
+BENCH mining, 1000 machines  avg 29.93 ms (33 fps) p95 38.25 p99 90.89 max 187.6 | cpu 5.42 gpu 26.32 | draws 890 prims 2.63M chunks 37 | ram 259 vram 228 MB | whole tick 7.077 ms, at most 16.6 ms, 142 pieces in 30 s
+BENCH robots, 50 machines    avg 18.23 ms (55 fps) p95 21.96 p99 26.28 max 38.7 | cpu 2.25 gpu 17.46 | draws 696 prims 0.83M chunks 37 | ram 235 vram 232 MB | whole tick 0.200 ms, at most 1.7 ms, 70 pieces in 30 s
+BENCH robots, 250 machines   avg 22.79 ms (44 fps) p95 31.48 p99 33.92 max 153.1 | cpu 2.74 gpu 21.77 | draws 831 prims 1.12M chunks 37 | ram 241 vram 232 MB | whole tick 1.006 ms, at most 6.7 ms, 360 pieces in 30 s
+BENCH robots, 500 machines   avg 23.37 ms (43 fps) p95 34.50 p99 42.08 max 159.5 | cpu 3.61 gpu 21.82 | draws 999 prims 1.64M chunks 37 | ram 252 vram 232 MB | whole tick 2.007 ms, at most 13.4 ms, 700 pieces in 30 s
+BENCH campus: true 
+BENCH campus, 327 machines   avg 20.62 ms (49 fps) p95 25.32 p99 28.19 max 143.7 | cpu 4.45 gpu 19.50 | draws 1978 prims 1.08M chunks 44 | ram 266 vram 245 MB | whole tick 0.621 ms, at most 6.3 ms, 0 pieces in 30 s
+WARNING: 2262 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 30 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

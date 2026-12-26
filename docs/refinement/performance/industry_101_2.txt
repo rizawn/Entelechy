@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.286 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+BENCH Intel(R) Iris(R) Xe Graphics, 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz, (1370, 749), preset 5
+BENCH 10 components          avg 19.51 ms (51 fps) p95 28.17 p99 35.56 max 37.3 | cpu 2.10 gpu 18.85 | draws 676 prims 0.80M chunks 37 | ram 233 vram 222 MB | networks 1, rebuild 0.95 ms, whole tick 0.068 ms, native step 0.0030 ms, 1 pieces in 10 s
+BENCH 20 components          avg 17.36 ms (58 fps) p95 21.24 p99 23.48 max 33.6 | cpu 2.33 gpu 16.61 | draws 677 prims 0.82M chunks 37 | ram 234 vram 222 MB | networks 2, rebuild 1.24 ms, whole tick 0.153 ms, native step 0.0031 ms, 3 pieces in 10 s
+BENCH 100 components         avg 18.75 ms (53 fps) p95 20.98 p99 23.08 max 82.7 | cpu 2.24 gpu 17.85 | draws 679 prims 0.97M chunks 37 | ram 240 vram 222 MB | networks 10, rebuild 6.19 ms, whole tick 0.524 ms, native step 0.0091 ms, 12 pieces in 10 s
+BENCH 500 components         avg 24.16 ms (41 fps) p95 29.59 p99 32.34 max 158.4 | cpu 4.26 gpu 22.92 | draws 919 prims 1.90M chunks 37 | ram 270 vram 224 MB | networks 50, rebuild 26.02 ms, whole tick 2.833 ms, native step 0.0403 ms, 61 pieces in 10 s
+BENCH 1000 components        avg 29.45 ms (34 fps) p95 35.18 p99 45.54 max 188.3 | cpu 6.40 gpu 27.59 | draws 1050 prims 3.48M chunks 37 | ram 296 vram 228 MB | networks 100, rebuild 56.36 ms, whole tick 7.294 ms, native step 0.0678 ms, 153 pieces in 10 s
+WARNING: 17 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 8 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

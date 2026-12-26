@@ -1,0 +1,19 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.286 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+BENCH Intel(R) Iris(R) Xe Graphics, 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz, (1370, 749), preset 5
+BENCH mining, 100 machines   avg 20.82 ms (48 fps) p95 24.35 p99 26.29 max 45.0 | cpu 2.13 gpu 20.14 | draws 696 prims 0.89M chunks 37 | ram 239 vram 225 MB | whole tick 0.807 ms, at most 2.2 ms, 50 pieces in 30 s
+BENCH mining, 500 machines   avg 23.39 ms (43 fps) p95 30.81 p99 32.98 max 128.8 | cpu 3.15 gpu 22.17 | draws 781 prims 1.45M chunks 37 | ram 260 vram 226 MB | whole tick 4.296 ms, at most 10.3 ms, 260 pieces in 30 s
+BENCH mining, 1000 machines  avg 41.71 ms (24 fps) p95 50.21 p99 65.03 max 165.7 | cpu 4.03 gpu 26.64 | draws 880 prims 2.62M chunks 37 | ram 281 vram 230 MB | whole tick 10.021 ms, at most 24.6 ms, 500 pieces in 30 s
+BENCH mining a field, 100 machines avg 20.22 ms (49 fps) p95 23.25 p99 24.22 max 106.0 | cpu 2.20 gpu 19.27 | draws 696 prims 0.89M chunks 37 | ram 257 vram 230 MB | whole tick 0.731 ms, at most 2.2 ms, 20 pieces in 30 s
+BENCH mining a field, 500 machines avg 23.17 ms (43 fps) p95 30.89 p99 35.52 max 149.3 | cpu 3.47 gpu 21.89 | draws 781 prims 1.45M chunks 37 | ram 268 vram 230 MB | whole tick 3.853 ms, at most 12.0 ms, 90 pieces in 30 s
+BENCH mining a field, 1000 machines avg 31.89 ms (31 fps) p95 39.65 p99 48.71 max 233.1 | cpu 5.59 gpu 26.50 | draws 884 prims 2.62M chunks 37 | ram 282 vram 230 MB | whole tick 8.258 ms, at most 21.8 ms, 160 pieces in 30 s
+BENCH robots, 50 machines    avg 19.84 ms (50 fps) p95 25.30 p99 42.66 max 62.5 | cpu 2.20 gpu 19.07 | draws 690 prims 0.82M chunks 37 | ram 257 vram 234 MB | whole tick 0.258 ms, at most 2.2 ms, 70 pieces in 30 s
+BENCH robots, 250 machines   avg 21.65 ms (46 fps) p95 28.94 p99 34.67 max 131.2 | cpu 2.65 gpu 20.60 | draws 819 prims 1.11M chunks 37 | ram 264 vram 234 MB | whole tick 0.963 ms, at most 6.4 ms, 360 pieces in 30 s
+BENCH robots, 500 machines   avg 23.71 ms (42 fps) p95 34.64 p99 36.25 max 178.0 | cpu 3.56 gpu 22.31 | draws 992 prims 1.62M chunks 37 | ram 274 vram 234 MB | whole tick 2.002 ms, at most 10.8 ms, 710 pieces in 30 s
+BENCH campus: true 
+BENCH campus, 327 machines   avg 20.54 ms (49 fps) p95 24.55 p99 27.38 max 141.4 | cpu 4.39 gpu 19.38 | draws 1976 prims 1.06M chunks 44 | ram 289 vram 253 MB | whole tick 0.631 ms, at most 4.7 ms, 0 pieces in 30 s
+WARNING: 2275 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 31 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

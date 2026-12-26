@@ -1,0 +1,13 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.286 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+BENCH Intel(R) Iris(R) Xe Graphics, 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz, (1370, 749), preset 5
+BENCH era 3, 20 machines     avg 18.84 ms (53 fps) p95 22.43 p99 23.82 max 51.4 | cpu 2.39 gpu 18.24 | draws 812 prims 0.79M chunks 37 | ram 235 vram 223 MB | rebuild 1.4 ms, whole tick 0.104 ms, one current step 0.295 ms, 17 parts, motor 150 rpm, lamp 50 W
+BENCH era 3, 100 machines    avg 19.61 ms (51 fps) p95 24.56 p99 28.74 max 73.5 | cpu 2.63 gpu 18.86 | draws 1057 prims 0.89M chunks 37 | ram 241 vram 223 MB | rebuild 6.0 ms, whole tick 0.415 ms, one current step 1.359 ms, 85 parts, motor 150 rpm, lamp 50 W
+BENCH era 3, 500 machines    avg 23.39 ms (43 fps) p95 34.52 p99 40.22 max 176.9 | cpu 4.30 gpu 22.02 | draws 1928 prims 1.51M chunks 37 | ram 264 vram 226 MB | rebuild 29.5 ms, whole tick 2.129 ms, one current step 6.619 ms, 425 parts, motor 150 rpm, lamp 50 W
+BENCH era 3, 1000 machines   avg 32.00 ms (31 fps) p95 50.43 p99 61.35 max 155.5 | cpu 6.45 gpu 26.61 | draws 3033 prims 2.50M chunks 37 | ram 290 vram 231 MB | rebuild 59.7 ms, whole tick 4.356 ms, one current step 13.954 ms, 850 parts, motor 150 rpm, lamp 50 W
+BENCH at the end: motor 150 rpm, lamp 50 W
+WARNING: 270 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 9 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

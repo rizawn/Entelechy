@@ -1,0 +1,17 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.286 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+BENCH Intel(R) Iris(R) Xe Graphics, 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz, (1370, 749), preset 5
+BENCH grassland, first person avg 23.18 ms (43 fps) p95 26.56 p99 27.54 max 28.2 | cpu 2.63 gpu 22.43 | draws 1141 prims 1.40M chunks 37 | ram 232 vram 211 MB 
+BENCH forest, first person   avg 15.43 ms (65 fps) p95 16.78 p99 17.50 max 17.7 | cpu 1.72 gpu 14.71 | draws 555 prims 0.62M chunks 43 | ram 237 vram 214 MB 
+BENCH river valley           avg 14.62 ms (68 fps) p95 16.41 p99 18.18 max 19.3 | cpu 2.07 gpu 13.92 | draws 774 prims 0.70M chunks 41 | ram 232 vram 213 MB 
+BENCH small workshop         avg 21.06 ms (47 fps) p95 23.21 p99 25.25 max 25.9 | cpu 2.13 gpu 20.30 | draws 1024 prims 1.23M chunks 42 | ram 238 vram 225 MB 
+BENCH machine, first person  avg 24.46 ms (41 fps) p95 27.27 p99 30.58 max 31.1 | cpu 2.76 gpu 23.74 | draws 1318 prims 1.60M chunks 42 | ram 238 vram 225 MB 
+BENCH altitude 500 m         avg 20.47 ms (49 fps) p95 22.66 p99 23.41 max 24.4 | cpu 2.71 gpu 19.84 | draws 853 prims 0.60M chunks 42 | ram 235 vram 224 MB 
+BENCH altitude 3000 m        avg 23.73 ms (42 fps) p95 28.09 p99 29.44 max 30.9 | cpu 3.30 gpu 23.05 | draws 1217 prims 0.89M chunks 42 | ram 237 vram 232 MB 
+BENCH altitude 10000 m       avg 23.32 ms (43 fps) p95 25.13 p99 25.42 max 25.8 | cpu 3.69 gpu 22.62 | draws 1380 prims 1.10M chunks 42 | ram 237 vram 232 MB 
+BENCH flight 20 m per frame  avg 10.25 ms (98 fps) p95 12.86 p99 21.63 max 26.6 | cpu 0.55 gpu 9.56 | draws 9 prims 0.01M chunks 0 | ram 218 vram 209 MB 
+WARNING: 17 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 8 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

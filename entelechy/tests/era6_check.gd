@@ -2,7 +2,7 @@ extends "res://tests/era5_control.gd"
 ## Era VI in survival, from the end of era5_control.gd: what Era V still asks, a controller with its row and a template in it, plans proved,
 ## a screen, an axis, a robot with the templates right to front, left to front and both sides in turn and with a program
 ## changed by hand, everything the same after loading. Args: shots dir, first phase, last phase (1 to 6).
-## The phases build on each other's files; see docs/refinement/SURVIVAL_PLAYTEST.md for what it does not cover.
+## The phases build on each other's files; see docs/refinement/SURVIVAL_PLAYTEST_REPORT.md for what it does not cover.
 
 const AUTOMATION: String = "Automation hall"
 const PIECE: String = "copper_plate"

@@ -15,6 +15,7 @@ var gen: WorldGen = WorldGen.new()
 ## Shared with GameSession.depleted: resource id -> remaining hits.
 var depleted: Dictionary = {}
 var _fields: Dictionary = {}
+var _far: Dictionary = {} # the same for what a drill draws from in a chunk that is not loaded: working a chunk out costs milliseconds
 var render_distance: int = 4
 var max_builds_per_update: int = 2
 var chunks: Dictionary = {}
@@ -33,6 +34,7 @@ func setup(generator: WorldGen, depleted_ref: Dictionary, distance: int) -> void
 	gen = generator
 	depleted = depleted_ref
 	_fields.clear()
+	_far.clear()
 	var worked: Dictionary = {}
 	for id: String in depleted:
 		if Fields.is_id(id):
@@ -406,7 +408,9 @@ func _show_worked(f: Dictionary) -> void:
 func draw(id: String) -> bool:
 	if get_chunk(_chunk_of_id(id)) != null:
 		return gather(id)["ok"]
-	var r: Dictionary = Deposits.find(gen, id)
+	if not _far.has(id):
+		_far[id] = Deposits.find(gen, id)
+	var r: Dictionary = _far[id]
 	if r.is_empty() or left(id, r["kind"]) <= 0:
 		return false
 	depleted[id] = left(id, r["kind"]) - 1

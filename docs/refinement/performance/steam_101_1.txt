@@ -1,0 +1,11 @@
+Godot Engine v4.7.2.stable.official.ed1daf0bf - https://godotengine.org
+Vulkan 1.3.286 - Forward+ - Using Device #0: Intel - Intel(R) Iris(R) Xe Graphics
+
+BENCH Intel(R) Iris(R) Xe Graphics, 11th Gen Intel(R) Core(TM) i7-1165G7 @ 2.80GHz, (1370, 749), preset 5
+BENCH steam, 100 machines    avg 20.67 ms (48 fps) p95 24.67 p99 58.67 max 60.3 | cpu 2.45 gpu 19.96 | draws 917 prims 0.87M chunks 37 | ram 239 vram 227 MB | whole tick 0.435 ms, 15 pieces so far
+BENCH steam, 500 machines    avg 23.11 ms (43 fps) p95 30.25 p99 33.22 max 162.6 | cpu 3.61 gpu 22.01 | draws 1323 prims 1.35M chunks 37 | ram 261 vram 228 MB | whole tick 2.132 ms, 115 pieces so far
+BENCH steam, 1000 machines   avg 34.36 ms (29 fps) p95 46.70 p99 67.44 max 140.9 | cpu 5.71 gpu 25.20 | draws 1884 prims 2.16M chunks 37 | ram 282 vram 233 MB | whole tick 4.359 ms, 390 pieces so far
+WARNING: 120 ObjectDB instances were leaked at exit (run with `--verbose` for details).
+   at: cleanup (core/object/object.cpp:2536)
+ERROR: 9 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:822)

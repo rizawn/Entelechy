@@ -344,24 +344,23 @@ func _factory():
 	await _look(false, Vector3(10, 0, 10), 35, 50, 45.0)
 	var s = w.session
 	w.sim.set_physics_process(false)
-	var vein = ""
-	for ring in range(0, 200):
-		for x in range(-ring, ring + 1):
-			for z in [-ring, ring]:
-				if vein == "":
-					vein = w.build.where.vein_id(Vector2i(x, z), ["copper_ore", "iron_ore", "ore"])
-	var n = 0
-	for target in [100, 500, 1000]: # five pieces a line: crank, drill, two belts, crate
-		while n * 5 < target:
-			var o = Vector2i((n % 8) * 6 - 24, (n / 8) * 2 - 24)
-			for i in 5:
-				s.buildings[o + Vector2i(i, 0)] = {"kind": ["crank", "drill", "conveyor", "conveyor", "crate"][i], "rot": 0}
-			s.buildings[o + Vector2i(1, 0)]["vein"] = vein
-			s.crusher_entry(o + Vector2i(1, 0))["recipe"] = "drill_copper_ore" if RecipeDB.RECIPES.has("drill_copper_ore") else RecipeDB.RECIPES.keys().filter(func(k): return RecipeDB.RECIPES[k]["at"] == "drill")[0]
-			for i in 5:
-				w.build._spawn(o + Vector2i(i, 0))
-			n += 1
-		await _go_on("mining, %d machines" % (n * 5), func(): return s.crushers.values().reduce(func(a, e): return a + int(e.get("sum", 0)), 0))
+	# One far deposit without end for every drill: 1.0.0 knows no other ground, and a loaded one would be redrawn at every stroke.
+	var loose = ""
+	for x in range(40, 90):
+		for r in w.gen.chunk_resources(Vector2i(x, 40)):
+			if r["kind"] == "copper_ore":
+				loose = r["id"]
+	s.depleted[loose] = 1000000000
+	await _mine("mining", loose)
+	if w.chunks.has_method("dig"): # fields of ore came with 1.0.1
+		await _new_world()
+		s = w.session
+		var field = ""
+		for x in range(-300, 300, 4):
+			for z in range(-300, 300, 4):
+				if field == "" and w.build.where.vein_id(Vector2i(x, z), ["copper_ore"]).get_slice(":", 2).length() == 4 and w.gen.fields_in(WorldGen.chunk_of(Vector3(x, 0, z))).any(func(f): return f["id"] == w.build.where.vein_id(Vector2i(x, z), ["copper_ore"])):
+					field = w.build.where.vein_id(Vector2i(x, z), ["copper_ore"])
+		await _mine("mining a field", field)
 	await _new_world()
 	s = w.session
 	var arms = []
@@ -402,11 +401,35 @@ func _factory():
 	for x in range(-1, int(plan["w"]) / 32 + 2):
 		for z in range(-1, int(plan["d"]) / 32 + 2):
 			for r in w.gen.chunk_resources(Vector2i(x, z)):
-				w.chunks.clear(r["id"])
+				var chunk = w.chunks.get_chunk(Vector2i(x, z))
+				if chunk != null and chunk.resources.has(r["id"]):
+					chunk.resources[r["id"]]["remaining"] = 1
+					chunk.hit(r["id"])
+				s.depleted[r["id"]] = 0
 	await _look(false, Vector3(spot.x + plan["w"] / 2, 0, spot.y + plan["d"] / 2), 35, 50, 45.0)
 	var built = Blueprints.build_all(w.build, plan, spot)
 	print("BENCH campus: ", built["ok"], " ", built.get("reason", ""))
 	await _go_on("campus, %d machines" % s.buildings.size(), func(): return 0)
+
+
+func _mine(name_, vein):
+	var s = w.session
+	var n = 0
+	for target in [100, 500, 1000]: # five pieces a line: crank, drill, two belts, crate
+		while n * 5 < target:
+			var o = Vector2i((n % 8) * 6 - 24, (n / 8) * 2 - 24)
+			for i in 5:
+				s.buildings[o + Vector2i(i, 0)] = {"kind": ["crank", "drill", "conveyor", "conveyor", "crate"][i], "rot": 0}
+			s.buildings[o + Vector2i(1, 0)]["vein"] = vein
+			s.crusher_entry(o + Vector2i(1, 0))["recipe"] = "drill_copper_ore"
+			for i in 5:
+				w.build._spawn(o + Vector2i(i, 0))
+			n += 1
+		await _go_on("%s, %d machines" % [name_, n * 5], func(): return s.crushers.values().reduce(func(a, e): return a + _sum(e["out"]) + 2.0 * int(e["done"]) / RecipeDB.work(e["recipe"]), 0.0) + s.buildings.values().reduce(func(a, b): return a + (_sum(b.get("items", {})) if b["kind"] == "crate" else 0), 0))
+
+
+func _sum(items):
+	return items.values().reduce(func(a, x): return a + int(x), 0)
 
 
 ## As if a cable fed the robots.
