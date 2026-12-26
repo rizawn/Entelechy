@@ -11,9 +11,9 @@ Measured on 2026-12-26 by a script, on the server PC. Raw output: [performance/]
 | Command | `godot --path <game> --resolution 1920x1080 -s res://tests/bench.gd -- <scene> 5` |
 | How | the same script for both versions, by turns, two rounds, the mean of both is shown; all other work on the PC stood still |
 | 1.0.0 | sources of `69cb988` with the library that was released |
-| 1.0.1 | `a5c8325`; the scenes of works after the repair below |
+| 1.0.1 | `a5c8325`; the two scenes of mining at `b6f21ca`, after the repair below and in rounds of their own |
 
-**In short:** 1.0.1 is no faster than 1.0.0. On this laptop the same view takes 0 to 12 % longer, mostly about 1 ms, and 20 MB more memory. The campus of 327 machines is the one exception. A large graphics card was not measured for 1.0.1; the audit of the main PC (RTX 5060) was made with 1.0.0.
+**In short:** 1.0.1 is no faster than 1.0.0. On this laptop the same view takes 0 to 13 % longer, mostly about 1 ms, and 20 MB more memory. The campus of 327 machines comes out better only because one round of 1.0.0 had a single stall of 1.5 s; without it both are alike. A large graphics card was not measured for 1.0.1; the audit of the main PC (RTX 5060) was made with 1.0.0.
 
 ## Works
 
@@ -25,10 +25,10 @@ Measured on 2026-12-26 by a script, on the server PC. Raw output: [performance/]
 | mining a field, 100 machines | - | 18.8 ms (53) | new | - | 22.3 / 24.4 / 79 | - / 2.4 | - / 18.0 | - / 258 | - / 0.75 | - / 20 |
 | mining a field, 500 machines | - | 22.2 ms (45) | new | - | 27.5 / 30.3 / 113 | - / 3.2 | - / 21.2 | - / 269 | - / 3.38 | - / 90 |
 | mining a field, 1000 machines | - | 30.1 ms (33) | new | - | 37.7 / 39.8 / 217 | - / 5.3 | - / 25.4 | - / 283 | - / 7.30 | - / 170 |
-| robots, 50 machines | 17.4 ms (57) | 18.3 ms (55) | +5 % | 20.3 / 25.0 / 39 | 22.3 / 24.3 / 40 | 2.3 / 2.3 | 16.7 / 17.6 | 234 / 258 | 0.19 / 0.21 | 70 / 70 |
-| robots, 250 machines | 20.9 ms (48) | 19.2 ms (52) | -8 % | 28.0 / 30.6 / 134 | 25.0 / 27.7 / 114 | 2.7 / 2.7 | 19.9 / 18.3 | 240 / 265 | 0.94 / 0.87 | 360 / 360 |
-| robots, 500 machines | 22.8 ms (44) | 22.5 ms (45) | -1 % | 33.4 / 37.8 / 153 | 32.6 / 37.5 / 137 | 3.5 / 3.4 | 21.4 / 21.2 | 250 / 276 | 1.89 / 1.80 | 725 / 742 |
-| campus, 327 machines | 22.6 ms (44) | 19.4 ms (51) | -14 % | 25.1 / 29.3 / 845 | 23.8 / 27.0 / 131 | 6.8 / 4.3 | 19.2 / 18.5 | 266 / 290 | 0.59 / 0.58 | 0 / 0 |
+| robots, 50 machines | 17.4 ms (57) | 19.7 ms (51) | +13 % | 20.3 / 25.0 / 39 | 24.4 / 34.3 / 66 | 2.3 / 2.2 | 16.7 / 18.9 | 234 / 255 | 0.19 / 0.23 | 70 / 70 |
+| robots, 250 machines | 20.9 ms (48) | 21.4 ms (47) | +3 % | 28.0 / 30.6 / 134 | 28.1 / 31.6 / 132 | 2.7 / 2.7 | 19.9 / 20.3 | 240 / 262 | 0.94 / 0.96 | 360 / 360 |
+| robots, 500 machines | 22.8 ms (44) | 23.9 ms (42) | +5 % | 33.4 / 37.8 / 153 | 34.7 / 37.9 / 176 | 3.5 / 3.5 | 21.4 / 22.5 | 250 / 272 | 1.89 / 2.00 | 725 / 705 |
+| campus, 327 machines | 22.6 ms (44) | 20.8 ms (48) | -8 % | 25.1 / 29.3 / 845 | 24.8 / 30.3 / 147 | 6.8 / 4.5 | 19.2 / 19.6 | 266 / 288 | 0.59 / 0.63 | 0 / 0 |
 
 "Mining" is cranks, drills, belts and crates, five machines a line. "Robots" are cells of a robot, three crates and a terminal. "Campus" is the official plan BP-250, the integrated Genesis works. "Works" is the time of one step of all machines, sixty a second.
 
@@ -38,7 +38,7 @@ Measured on 2026-12-26 by a script, on the server PC. Raw output: [performance/]
 
 ### Found and repaired
 
-The first measurement of 1.0.1 had 42.8 ms a frame and 11.4 ms a step for 1000 mining machines. A drill on a deposit in a part of the land that is not loaded worked that land out anew at every stroke. It is looked up once now: 39.9 ms a frame, 8.5 ms a step. 1.0.0 did the same, but its drills are slower. (R-20)
+The first measurement of 1.0.1 had 42.8 ms a frame and 10.2 ms a step for 1000 mining machines. A drill on a deposit in a part of the land that is not loaded worked that land out anew at every stroke. It is looked up once now: 39.9 ms a frame, 8.5 ms a step. 1.0.0 did the same, but its drills are slower. (R-20)
 
 ## Mechanical works
 
