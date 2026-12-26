@@ -14,6 +14,7 @@
 - Machines say in the same words what they wait for, and name what stands in their way.
 - Mended: a world with an axis or an indexing table could not be saved, or the machine stood elsewhere afterwards.
 - Mended: a robot that never had current began with a fault. Alarm texts were cut. Far rivers were steps. Five minerals looked like bushes and were missing on the map. A merger with three ways in left one waiting for ever.
+- Mended: a key on the screen of a controller never came up again. Belts and splitters carried less than they should. Two excavator wheels stood still. The ground came through floors that lie level with it.
 
 ## 1.0.0 Genesis (built, not played, not reviewed)
 

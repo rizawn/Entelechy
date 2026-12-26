@@ -292,6 +292,32 @@ func test_industrial_works_at_the_lake() -> void:
 	note("functional", "water_intake", drawn > 50.0, "draws nothing")
 
 
+func test_without_fuel_the_works_run_down() -> void:
+	if not _shore():
+		return
+	var w: Dictionary = _works(false)
+	var boiler: Dictionary = s.buildings[w["boiler"]]
+	boiler["water"] = 3.0
+	s.buildings[w["tank"]]["water"] = 30.0
+	s.crusher_entry(w["mill"])["in"] = {"ore": 2000}
+	Logistics.stoke(boiler, "coal", 1)
+	_run(180.0)
+	var fast: float = absf(sim.rpm_of(w["mill"]))
+	check(fast > 10.0, "the mill turns: %.0f rpm" % fast)
+	var after: float = 180.0
+	while absf(sim.rpm_of(w["mill"])) > 1.0 and after < 7200.0:
+		s.crusher_entry(w["mill"])["out"] = {}
+		_run(60.0)
+		after += 60.0
+	var made: int = int(s.crusher_entry(w["mill"])["sum"])
+	print("  AUDIT one coal, %.0f kJ: %.0f rpm after three minutes, stands after %.0f s with %d ore crushed, %.0f kJ of steam used, %.0f kJ still in water and fire; %s" % [float(s.ledger["fuel"]) / 1000.0, fast, after, made, float(s.ledger.get("steam_used", 0.0)) / 1000.0, sim.plant.stocks()["energy"] / 1000.0, PlantText.diagnose(sim, w["boiler"])])
+	check(after < 7200.0, "it stands in the end")
+	s.crusher_entry(w["mill"])["out"] = {}
+	_run(300.0)
+	check(int(s.crusher_entry(w["mill"])["sum"]) == made and absf(sim.rpm_of(w["mill"])) < 1.0, "and stays so")
+	near(_energy_gap(), 0.0, 500.0, "the energy book")
+
+
 # ---------------------------------------------------------------- several consumers
 
 func test_one_boiler_never_gives_more_than_it_makes() -> void:

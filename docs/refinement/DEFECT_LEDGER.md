@@ -32,6 +32,7 @@ Status: FIXED (changed, with a test that fails on the old code), OPEN, NOT OURS.
 | R-15 | A splitter that was blocked named the engine beside it as what blocks it | it looked at every neighbour and not only at those that take pieces | only ways that take the piece are named | `test_a_splitter_names_the_way_that_is_full_and_not_a_shaft_beside_it` | FIXED |
 | R-16 | A robot that lost its current while it looked for home went on as if it had found it | came in with the repair of A-03 | it looks for home again | plan BP-103, which found it; BP-096 to BP-110 | FIXED |
 | R-17 | A key on the screen of a controller never came up again: after START and STOP nothing could be started, and once an alarm had been seen every later one counted as seen. Since 0.8.0 | nothing put the value back; the trial bench did, so no test of a program showed it | a key and ACK are on for one round of the controller | `test_a_key_on_the_glass_comes_up_again`; found by `era6_check.gd` in survival | FIXED |
+| R-18 | The ground came through floors that lie level with it: concrete, formwork and machine-poured floors showed patches of earth | both lie at the same height to the millimetre since ground can be levelled; on natural ground up to 5 cm of earth could stand above a floor | the ground is drawn 12 cm further back along the line of sight, by its depth only: position, light and shadow are the same (`terrain.gdshader`) | pictures of the same floor before and after, `pictures/floor_with_a_machine.jpg`; found by looking at the pictures of `factory_check.gd` | FIXED |
 
 ## Checks that were out of date
 
@@ -44,3 +45,4 @@ These failed while the game was right. What they ask was changed for the reason 
 | `bridge_kit.gd`, state after loading | that `sum_out` is the same | this counter begins anew on purpose, its reader allows for it |
 | `era2_kit`, `find_field` | patches found by their old names | patches have numbers since the new deposits |
 | `era2_check.gd`, chapter 7 | 60 pieces of iron ore are 60 runs of a steam drill | a run brings four pieces now; it waits for thirty runs |
+| `era5_kit.gd`, goods of a machine | that they lie in the machine | an electric arm beside the foil mill had put the sheet into its crate already, as it should; the script looks there too |

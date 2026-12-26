@@ -35,6 +35,12 @@ void vertex() {
 	wpos = (MODEL_MATRIX * vec4(VERTEX, 1.0)).xyz;
 	wnrm = NORMAL;
 	ore = vec4(pow(CUSTOM0.rgb, vec3(2.2)), CUSTOM0.a);
+	// Drawn a hand further back along the line of sight, which nobody sees: floors that lie level with the ground stay in front of it.
+	vec4 eye = VIEW_MATRIX * vec4(wpos, 1.0);
+	if (PROJECTION_MATRIX[3][3] == 0.0) { // not for the shadow of the sun
+		eye.xyz += normalize(eye.xyz) * 0.12;
+	}
+	POSITION = PROJECTION_MATRIX * eye;
 }
 
 struct Acc { vec3 col; vec3 nrm; float rough; float ao; float w; };

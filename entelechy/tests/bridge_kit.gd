@@ -201,7 +201,10 @@ func process(way: String, runs: int) -> void:
 		if not Processing.can_work(s.crusher_entry(cell)):
 			break
 		await machines(10.0)
+	var made: Dictionary = s.crusher_entry(cell)["out"].duplicate()
 	use(cell, 2) # the ash, then the goods
+	if made.is_empty():
+		print("BRIDGE nothing made of %s: %s, %s, fuel %s, %s" % [way, say(cell), s.crusher_entry(cell), s.buildings[cell], said()])
 
 
 ## Ten litres from the nearest open water, until there are `n` full buckets.

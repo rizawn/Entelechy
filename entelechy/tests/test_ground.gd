@@ -30,6 +30,15 @@ func _sum(lo: Vector2i, hi: Vector2i) -> float:
 	return n
 
 
+## Every field of ore around here, with what has been taken from each layer.
+func _fields() -> Array:
+	var out: Array = []
+	for z in range(-6, 7):
+		for x in range(-6, 7):
+			out.append_array(Fields.of(cm.gen, Vector2i(x, z)))
+	return out + s.depleted.keys().filter(Fields.is_id)
+
+
 func test_a_charge_levels_and_a_second_one_finds_nothing() -> void:
 	var lo: Vector2i = _hill(8)
 	var hi: Vector2i = lo + Vector2i(7, 7)
@@ -41,7 +50,9 @@ func test_a_charge_levels_and_a_second_one_finds_nothing() -> void:
 	check(float(w["volume"]) > 20.0, "a slope: %.1f m3" % w["volume"])
 	eq(LevelUse.why(w), "", "there is something to do")
 	var before: float = _sum(lo, hi)
+	var ore: Array = _fields()
 	var got: float = Earthworks.cut(bm, w, INF)
+	check(not ore.is_empty() and _fields() == ore, "the ore below stays as it was: %d fields" % ore.size())
 	near(before - _sum(lo, hi), got, 0.05, "what is counted is what is gone")
 	near(got, w["volume"], 0.05, "and all of what was measured")
 	for z in 9:

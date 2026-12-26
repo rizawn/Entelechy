@@ -77,8 +77,16 @@ func stage_done(n: int) -> void:
 func process(way: String, runs: int) -> void:
 	if RecipeDB.RECIPES[way]["at"] == "industrial_electronics_assembler":
 		await order(RecipeDB.product(way), runs)
-	else:
-		await super(way, runs)
+		return
+	var id: String = RecipeDB.product(way)
+	var had: int = have(id)
+	await super(way, runs)
+	if have(id) == had and yard.has(RecipeDB.RECIPES[way]["at"]): # an arm beside the machine was faster
+		await machines(10.0)
+		for c: Vector2i in s.buildings.keys():
+			if BuildingDB.is_crate(s.buildings[c]["kind"]) and (c - (yard[RecipeDB.RECIPES[way]["at"]] as Vector2i)).length() < 4.0 and int(Logistics.crate_items(s.buildings[c]).get(id, 0)) > 0:
+				await go(w.build.model_position(c))
+				stock(c, id, -int(Logistics.crate_items(s.buildings[c])[id]))
 
 
 # ------------------------------------------------------------------ the design desk

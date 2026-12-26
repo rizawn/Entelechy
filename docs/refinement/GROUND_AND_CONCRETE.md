@@ -41,3 +41,20 @@ mixer -> belt -> hopper            (3 m, by its own weight)
 - The pump and the two large excavators are led over the data cable: programs ST-F1 to ST-F3 and ST-G1 to ST-G3.
 
 Not simulated: wet concrete that sets in a store or a wagon; pressure and length of the hose.
+
+## Seen in a survival world
+
+`tests/factory_check.gd`, chapters 3 and 4, in the window, in a world played by script from empty hands to the seventh stage of Era II. Nothing was given.
+
+| | Expected | Found | Result |
+|---|---|---|---|
+| A slope of 1.50 m, 8 by 8 cells | level | 4 charges, 57 m3 taken away, 57 soil in the bag, 0.00 m between highest and lowest | PASS |
+| Wet concrete for a floor of 3 by 3, two pieces a cell | poured by the hopper, none by hand | 18 of 18 after 135 s | PASS |
+| The floor | cures, stands, carries a machine | 9 of 9 cells, an industrial tank stands on them | PASS |
+| Steam excavator on a hill | digs down to its foot and stops | 173 m3 in 275 s, 173 soil in the crate, then "LEVEL" | PASS |
+
+| Before | After |
+|---|---|
+| ![](pictures/ground_before.jpg) | ![](pictures/ground_after.jpg) |
+| ![](pictures/pour_by_machine.jpg) | ![](pictures/floor_with_a_machine.jpg) |
+| ![](pictures/dig_before.jpg) | ![](pictures/dig_after.jpg) |
