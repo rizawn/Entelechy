@@ -41,7 +41,7 @@ Program: `builds/windows/v1.0.1/Entelechy.exe`, commit `32a5207`, see [v1.0.1.md
 ## Open
 
 - A-09: some source files are longer than they should be. No effect on play.
-- A-10: `LICENSE.txt` of the game exists neither in Git nor on this PC. The Founder has to supply it before anything is published. BLOCKED.
+- A-10: `LICENSE.txt` of the game exists neither in Git nor on this PC. The Founder has to supply it. Release 1.0.1 lies in the private repository without it, on the word of the Founder; needed before the repository or a build goes public. BLOCKED.
 - 1000 machines that all carry much: below 30 fps on Intel Iris Xe.
 - Not tried on the main PC with its RTX 5060, nor on AMD graphics.
 - A world of 1.0.0 in which an axis had moved cannot be mended by the program.
