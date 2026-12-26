@@ -172,14 +172,19 @@ func _governed() -> void:
 	await make("operator_panel", 1)
 	var near_: Vector2i = _free_near("electronics_housing", (lows[0] + engine) / 2) - site
 	var h: Vector2i = await housing(lows[0], near_.x, near_.y, item)
-	var drive: Vector2i = await against("governor_drive", beside[0][0], beside[0][1])
-	await feed_from(h, drive)
-	await lead(h, screw_of("BP-058", "GOVERNOR"), drive, "SPEED")
-	await lead(drive, "STEAM", h, screw_of("BP-058", "READY"))
 	await sense("speed_sensor", beside[-1][0], beside[-1][1], h, "BP-058", "SPEED")
 	var p: Vector2i = _free_near("operator_panel", h) - site
 	var k: Vector2i = await panel(h, p.x, p.y, "BP-058", ["ENABLE"], ["AT_SPEED", "LIMIT"])
 	await lead(k, "KEY2", h, screw_of("BP-058", "LOAD")) # nothing measures the load here: the key stays off
+	# the drive last, with its wires at hand: until the board asks for a speed it holds the turbine still, and with it the works
+	var far: int = Ports.link_length(h, beside[0][0])
+	var wires: Dictionary = {"insulated_cable": far, "control_wire": 2 * far}
+	await have_ready(wires)
+	var drive: Vector2i = await against("governor_drive", beside[0][0], beside[0][1])
+	let_go(wires)
+	await feed_from(h, drive)
+	await lead(h, screw_of("BP-058", "GOVERNOR"), drive, "SPEED")
+	await lead(drive, "STEAM", h, screw_of("BP-058", "READY"))
 	await press_key(k, 1)
 	await until(300.0, func() -> bool: return int(s.stats.get("governed", 0)) >= 60)
 	check("governor.holds", int(s.stats.get("governed", 0)) >= 60, "%d s at speed, %.0f rpm; %s; %s; %s" % [int(s.stats.get("governed", 0)), w.sim.rpm_of(engine), why(drive), why(engine), screws(h)])
