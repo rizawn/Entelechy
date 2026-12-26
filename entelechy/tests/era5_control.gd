@@ -318,25 +318,53 @@ func _phase_7() -> void:
 
 ## Coal one way, stone another: a gate that a board turns.
 func _sorter_rig() -> void:
-	if s.buildings.has(ch(15, 5)):
+	if int(s.stats.get("gate_moves", 0)) >= 36:
 		return
+	site = _mark(HALL)
+	if not s.buildings.has(ch(15, 5)):
+		await _sorter_built()
+	var k: Vector2i = ch(15, 5)
+	var from: Vector2i = ch(13, 8)
+	var out_: Array[Vector2i] = [ch(17, 7), ch(18, 8)]
+	if int(s.buildings[k].get("keys", 0)) & 1 == 1: # as an attempt before this one left it
+		await press_key(k, 1)
+	for c: Vector2i in [from] + out_:
+		await go(w.build.model_position(c))
+		for id: String in Logistics.crate_items(s.buildings[c]).keys():
+			stock(c, id, -int(Logistics.crate_items(s.buildings[c])[id]))
+	for id: String in ["coal", "gravel"]: # only now: making the devices burns coal and puts gravel away
+		await gather(id, 18)
+	await go(w.build.model_position(from))
+	check("sorter.has_goods", stock(from, "coal", 18) == 18 and stock(from, "gravel", 18) == 18, "18 coal, 18 gravel")
+	await machines(10.0)
+	check("sorter.waits", Logistics.crate_total(s.buildings[out_[0]]) + Logistics.crate_total(s.buildings[out_[1]]) == 0, "not enabled, nothing passes")
+	await press_key(k, 1)
+	await until(400.0, func() -> bool: return Logistics.crate_total(s.buildings[out_[0]]) + Logistics.crate_total(s.buildings[out_[1]]) >= 36)
+	var left: Dictionary = Logistics.crate_items(s.buildings[out_[0]])
+	var ahead: Dictionary = Logistics.crate_items(s.buildings[out_[1]])
+	check("sorter.by_a_board", int(left.get("coal", 0)) == 18 and left.size() == 1 and int(ahead.get("gravel", 0)) == 18 and ahead.size() == 1, "to the left %s, ahead %s; %d pieces told where to go" % [left, ahead, int(s.stats.get("gate_moves", 0))])
+	save_ready()
+
+
+func _sorter_built() -> void:
 	var item: String = await ordered(SORT)
 	site = _mark(HALL)
 	var bar: Vector2i = ch(16, 2)
 	var h: Vector2i = await housing(ch(12, 3), 13, 5, item)
-	var from: Vector2i = await build("crate", 13, 8)
+	await build("crate", 13, 8)
 	var arm: Vector2i = await build("electric_inserter", 14, 8, 2)
 	await short_arm(arm)
 	await build("electric_conveyor", 15, 8)
 	await build("electric_conveyor", 16, 8)
 	var gate: Vector2i = await build("route_gate", 17, 8)
-	var out_: Array[Vector2i] = [await build("crate", 17, 7), await build("crate", 18, 8)]
+	await build("crate", 17, 7)
+	await build("crate", 18, 8)
 	await wire(bar, arm, "reinforced_cable")
 	await wire(bar, ch(15, 8), "reinforced_cable")
 	var eye: Vector2i = await against("item_reader", ch(17, 9), gate)
 	var v: LabView = await sit(eye)
-	await gather("coal", 40)
-	await gather("gravel", 18)
+	await gather("coal", 1)
+	await gather("gravel", 1)
 	v.device._pick = 0
 	for id: String in ["coal", "gravel"]:
 		v.device.pick(id)
@@ -348,18 +376,7 @@ func _sorter_rig() -> void:
 	for n in 2:
 		await lead(gate, "READY%d" % (n + 1), h, screw_of(SORT, "READY%d" % (n + 1)))
 		await lead(h, screw_of(SORT, "ROUTE%d" % n), gate, "ROUTE%d" % n)
-	var k: Vector2i = await panel(h, 15, 5, SORT, ["ENABLE"], ["BLOCKED"])
-	await go(w.build.model_position(from))
-	stock(from, "coal", 18)
-	stock(from, "gravel", 18)
-	await machines(10.0)
-	check("sorter.waits", Logistics.crate_total(s.buildings[out_[0]]) + Logistics.crate_total(s.buildings[out_[1]]) == 0, "not enabled, nothing passes")
-	await press_key(k, 1)
-	await until(400.0, func() -> bool: return Logistics.crate_total(s.buildings[out_[0]]) + Logistics.crate_total(s.buildings[out_[1]]) >= 36)
-	var left: Dictionary = Logistics.crate_items(s.buildings[out_[0]])
-	var ahead: Dictionary = Logistics.crate_items(s.buildings[out_[1]])
-	check("sorter.by_a_board", int(left.get("coal", 0)) == 18 and left.size() == 1 and int(ahead.get("gravel", 0)) == 18 and ahead.size() == 1, "to the left %s, ahead %s; %d pieces told where to go" % [left, ahead, int(s.stats.get("gate_moves", 0))])
-	save_ready()
+	await panel(h, 15, 5, SORT, ["ENABLE"], ["BLOCKED"])
 
 
 ## The line of resistors that the last era built stops after a batch, though it has material left.
@@ -377,6 +394,7 @@ func _batch_rig() -> void:
 	if not check("batch.place", not spot.is_empty(), "beside the assembler"):
 		return
 	var feel: Vector2i = await against("machine_interface", spot[0], spot[1])
+	await mode(feel, ElGadgets.HAND) # it would hold the assembler, which still has parts of the housing to make
 	var h: Vector2i = _free_near("electronics_housing", tool + Vector2i(-4, 3))
 	h = await housing(e4(Vector2i(7, 8)), h.x - site.x, h.y - site.y, item)
 	await feed_from(h, feel)
@@ -387,15 +405,19 @@ func _batch_rig() -> void:
 	var v: LabView = await sit(k)
 	v.device.set_value("springs", 7)
 	await rise()
+	var source: Vector2i = e4(Vector2i(8, 12))
+	var goods: Vector2i = e4(Vector2i(13, 12))
+	var need: Dictionary = {"resistor_paste": 6, "ceramic_substrate": 6, "component_lead": 48}
+	_asked = 1 # no saving half way: the next run would take this rig for finished
+	await have_ready(need)
+	let_go(need)
+	await mode(feel, ElGadgets.AUTO)
 	await go(w.build.model_position(tool))
 	hand("")
 	recipe(tool, "assemble_carbon_resistor")
-	var source: Vector2i = e4(Vector2i(8, 12))
-	var goods: Vector2i = e4(Vector2i(13, 12))
-	for x: Array in [["resistor_paste", 6], ["ceramic_substrate", 6], ["component_lead", 48]]:
-		await make(x[0], x[1])
-		await go(w.build.model_position(source))
-		stock(source, x[0], x[1])
+	await go(w.build.model_position(source))
+	for x: String in need:
+		stock(source, x, need[x])
 	await machines(5.0)
 	var n: Callable = func() -> int: return int(Logistics.crate_items(s.buildings[goods]).get("carbon_resistor", 0))
 	var had: int = n.call()
@@ -412,9 +434,7 @@ func _batch_rig() -> void:
 	await go(w.build.model_position(goods))
 	stock(goods, "carbon_resistor", -had)
 	# from now on it works for the boards as before: by hand
-	v = await sit(feel)
-	v.device.set_value("mode", ElGadgets.HAND)
-	await rise()
+	await mode(feel, ElGadgets.HAND)
 	save_ready()
 
 
