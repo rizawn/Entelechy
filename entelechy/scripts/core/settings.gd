@@ -10,7 +10,7 @@ const SENSITIVITY_MIN: float = 0.25
 const SENSITIVITY_MAX: float = 3.0
 const FOV_MIN: float = 60.0
 const FOV_MAX: float = 100.0
-const FPS_STEPS: PackedInt32Array = [0, 30, 45, 60, 90, 120]
+const FPS_STEPS: PackedInt32Array = [0, 30, 45, 60, 75, 90, 120, 144, 165]
 const UI_SCALE_MIN: float = 0.8
 const UI_SCALE_MAX: float = 1.5
 
@@ -33,6 +33,7 @@ const PRESETS: Dictionary = {
 	"global_illumination": [0, 0, 1, 1, 0],
 	"reflections": [0, 0, 1, 2, 0],
 	"atmosphere": [0, 1, 1, 2, 0],
+	"glow": [false, true, true, true, false],
 }
 ## key -> [config section, minimum, maximum]. Numbers are clamped to the range; booleans
 ## use null. Order and names here are the file format: do not rename.
@@ -59,6 +60,7 @@ const SCHEMA: Dictionary = {
 	"global_illumination": ["graphics", 0, 2],
 	"reflections": ["graphics", 0, 2],
 	"atmosphere": ["graphics", 0, 2],
+	"glow": ["graphics", null, null],
 	"volume_master": ["audio", 0.0, 1.0],
 	"volume_ambience": ["audio", 0.0, 1.0],
 	"volume_machines": ["audio", 0.0, 1.0],
@@ -98,6 +100,7 @@ static var ambient_occlusion: int = 1
 static var global_illumination: int = 1 # off, SSIL, SDFGI
 static var reflections: int = 1
 static var atmosphere: int = 1 # plain fog, + aerial perspective, + volumetric
+static var glow: bool = true
 static var volume_master: float = 0.8
 static var volume_ambience: float = 0.6
 static var volume_machines: float = 1.0
@@ -174,8 +177,12 @@ static func load_from(path: String = DEFAULT_PATH) -> bool:
 	if err != OK:
 		AppLog.warn("settings", "unreadable settings file (%s), using defaults" % error_string(err))
 		return false
+	var used: Variant = cfg.get_value("graphics", "preset", CUSTOM)
 	for key: String in SCHEMA:
-		var v: Variant = cfg.get_value(SCHEMA[key][0], key, value(key))
+		var missing: Variant = value(key)
+		if PRESETS.has(key) and used is int and used != CUSTOM and used >= 0 and used <= LAPTOP: # a setting newer than the file
+			missing = PRESETS[key][mini(used, CUSTOM)]
+		var v: Variant = cfg.get_value(SCHEMA[key][0], key, missing)
 		match typeof(value(key)):
 			TYPE_FLOAT:
 				if (v is float and is_finite(v)) or v is int:
@@ -228,7 +235,7 @@ static func apply(window: Window) -> void:
 	window.screen_space_aa = Viewport.SCREEN_SPACE_AA_FXAA if antialiasing == 1 else Viewport.SCREEN_SPACE_AA_DISABLED
 	window.use_taa = antialiasing >= 2
 	window.msaa_3d = Viewport.MSAA_2X if antialiasing == 3 else Viewport.MSAA_DISABLED
-	window.mesh_lod_threshold = [3.0, 1.6, 1.0, 0.7][terrain_detail]
+	window.mesh_lod_threshold = [3.0, 2.4, 1.0, 0.7][terrain_detail]
 	window.texture_mipmap_bias = [1.5, 0.5, 0.0][texture_quality]
 	window.anisotropic_filtering_level = [Viewport.ANISOTROPY_2X, Viewport.ANISOTROPY_4X, Viewport.ANISOTROPY_16X][texture_quality]
 	RenderingServer.directional_shadow_atlas_set_size([2048, 2048, 4096, 8192][shadow_quality], shadow_quality < 2)

@@ -18,9 +18,7 @@ func setup(water_level: float, river: Vector3 = Vector3.ZERO) -> void:
 	sun.rotation_degrees = Vector3(SUN_PITCH, SUN_YAW, 0.0)
 	sun.light_color = Color(1.0, 0.945, 0.86)
 	sun.light_energy = 2.1
-	sun.light_angular_distance = 0.5
 	sun.shadow_enabled = true
-	sun.directional_shadow_blend_splits = true
 	sun.directional_shadow_fade_start = 0.85
 	sun.shadow_bias = 0.04
 	sun.shadow_normal_bias = 1.4
@@ -51,7 +49,6 @@ func setup(water_level: float, river: Vector3 = Vector3.ZERO) -> void:
 	env.volumetric_fog_albedo = Color(0.85, 0.9, 1.0)
 	env.volumetric_fog_length = 120.0
 	env.volumetric_fog_sky_affect = 0.0
-	env.glow_enabled = true
 	env.glow_intensity = 0.25
 	env.glow_bloom = 0.02
 	env.glow_hdr_threshold = 1.4
@@ -71,7 +68,7 @@ func setup(water_level: float, river: Vector3 = Vector3.ZERO) -> void:
 func _make_water(y: float, river: Vector3) -> void:
 	_water_y = y
 	var m: ShaderMaterial = ShaderMaterial.new()
-	m.shader = load("res://visuals/shaders/water.gdshader")
+	m.shader = load("res://visuals/shaders/water_plain.gdshader")
 	m.set_shader_parameter("ripple", WorldAssets.noise_texture(true, 0.03))
 	m.set_shader_parameter("river", river)
 	var plane: PlaneMesh = PlaneMesh.new()
@@ -90,6 +87,10 @@ func apply_settings() -> void:
 	sun.directional_shadow_max_distance = Settings.shadow_distance
 	sun.directional_shadow_mode = DirectionalLight3D.SHADOW_PARALLEL_4_SPLITS if Settings.shadow_quality > 0 \
 		else DirectionalLight3D.SHADOW_PARALLEL_2_SPLITS
+	# Both read the shadow map many more times for every pixel of the picture.
+	sun.directional_shadow_blend_splits = Settings.shadow_quality > 1
+	sun.light_angular_distance = 0.5 if Settings.shadow_quality > 1 else 0.0
+	env.glow_enabled = Settings.glow
 	env.tonemap_exposure = Settings.brightness
 	env.ssao_enabled = Settings.ambient_occlusion > 0
 	RenderingServer.environment_set_ssao_quality(
@@ -100,7 +101,9 @@ func apply_settings() -> void:
 	env.ssr_enabled = Settings.reflections > 0
 	env.ssr_max_steps = 48 if Settings.reflections < 2 else 96
 	if _water != null:
-		(_water.mesh.surface_get_material(0) as ShaderMaterial).set_shader_parameter("reflection_steps", [0, 24, 48][Settings.reflections])
+		var m: ShaderMaterial = _water.mesh.surface_get_material(0)
+		m.shader = load("res://visuals/shaders/water.gdshader" if Settings.reflections > 0 else "res://visuals/shaders/water_plain.gdshader")
+		m.set_shader_parameter("reflection_steps", [0, 24, 48][Settings.reflections])
 	env.volumetric_fog_enabled = Settings.atmosphere == 2
 	env.fog_aerial_perspective = 0.0 if Settings.atmosphere == 0 else 0.55
 

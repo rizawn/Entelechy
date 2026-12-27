@@ -6,6 +6,7 @@ extends Node3D
 ## What changes slowly is brought up to date five times a second, needles and arms every frame.
 const CALM: PackedStringArray = ["electric_lamp", "water_tank", "charcoal_kiln", "brick_kiln", "stone_furnace", "tree_tap", "fuse_module"]
 const RANGE: float = 60.0
+const CLOSE: float = 25.0 # up to here needles and arms move in every frame, farther off in every third
 const LIGHT_RANGE: float = 30.0
 const LIGHTS: int = 8
 const PUFFS: int = 10
@@ -63,6 +64,8 @@ var _lights: Dictionary = {} # cell -> OmniLight3D
 var _boards: Dictionary = {} # cell -> BoardDisplay or LabDisplay
 var _held: Dictionary = {} # inserter -> what its gripper shows
 var _clock: float = 0.0
+var _quarter: int = 0
+var _slot: int = -1
 
 
 func setup(w: WorldView) -> void:
@@ -274,22 +277,34 @@ func _process(delta: float) -> void:
 	if world == null or world.sim.net == null:
 		return
 	var eye: Vector3 = world.rig.camera.global_position
+	# Every machine is looked at once in 0.2 s, a quarter of them at a time.
 	_clock -= delta
-	var look: bool = _clock <= 0.0
-	if look:
-		_clock = 0.2
+	_slot = -1
+	if _clock <= 0.0:
+		_clock = maxf(_clock + 0.05, 0.0)
+		_quarter = (_quarter + 1) % 4
+		_slot = _quarter
+	var ahead: Vector3 = -world.rig.camera.global_basis.z
+	var n: int = 0
 	for c: Vector2i in _live:
+		n += 1
+		var look: bool = n % 4 == _slot
 		var node: Node3D = world.build.nodes.get(c)
 		if node == null:
 			continue
-		var away: float = node.position.distance_to(eye)
+		var to: Vector3 = node.position - eye
+		var behind: bool = to.dot(ahead) < -4.0
+		var far: bool = to.length_squared() > CLOSE * CLOSE
+		if not look and (behind or (far and n % 3 != Engine.get_process_frames() % 3)):
+			continue
+		var away: float = to.length()
 		var near: bool = away < RANGE and node.visible
 		if near and look and away < 6.0 and _boards.get(c) is LabDisplay:
 			_boards[c].draw_now(world.session.buildings[c], world.sim.plant.boards.runs.get(c) as ElHouse)
 		if near and look and _boards.get(c) is ScreenDisplay:
 			_boards[c].update(world.sim.plant.boards.runs.get(c))
 		if near and (look or not CALM.has(BuildingDB.like(world.session.buildings[c]["kind"]))):
-			_show(c, world.session.buildings[c], node, delta)
+			_show(c, world.session.buildings[c], node, 0.2 if behind else delta * 3.0 if far else delta)
 		if look:
 			_breathe(c, node, near and away < LIGHT_RANGE * 1.5)
 			_glow(c, node, near and away < LIGHT_RANGE)

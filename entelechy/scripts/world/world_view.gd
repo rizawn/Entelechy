@@ -99,6 +99,9 @@ func apply_settings() -> void:
 	chunks.set_render_distance(Settings.render_distance)
 	far.tree_radius = Settings.terrain_detail + 2
 	Chunk.tree_end = far.tree_end()
+	Chunk.tree_lod = [0.5, 0.5, 1.0, 1.0][Settings.terrain_detail]
+	for c: Chunk in chunks.chunks.values():
+		c.apply_settings()
 	RenderingServer.global_shader_parameter_set("tree_end", Chunk.tree_end)
 	cover.configure(Settings.vegetation_density, Settings.vegetation_distance)
 	sky.apply_settings()

@@ -27,12 +27,15 @@ const REQUIRED: PackedStringArray = ["net_build", "net_step", "source_curve", "p
 const EXPECTED_TICK_HZ: int = 60
 
 static var provider: Object = null
+static var _found: Dictionary = {} # methods the loaded class is known to have
 
 
 static func _has(method: String) -> bool:
 	if provider != null:
 		return provider.has_method(method)
-	return ClassDB.class_exists(BRIDGE_CLASS) and ClassDB.class_has_method(BRIDGE_CLASS, method)
+	if not _found.has(method) and ClassDB.class_exists(BRIDGE_CLASS) and ClassDB.class_has_method(BRIDGE_CLASS, method):
+		_found[method] = true
+	return _found.has(method)
 
 
 static func _call(method: String, args: Array) -> Variant:

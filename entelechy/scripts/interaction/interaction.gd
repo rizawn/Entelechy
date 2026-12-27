@@ -33,6 +33,8 @@ var build_rot: int = 0
 var prompt: String = ""
 var inspector: Dictionary = {} # {title: String, lines: Array[String]}
 var hover: Dictionary = {} # {type: "resource"|"building"|"cell", ...}
+var _lazy: bool = false # the search of every frame, not one a test or an action asked for
+var _told: Dictionary = {} # the machine described last
 
 var _target_cell: Vector2i = Vector2i.ZERO
 var _has_target: bool = false
@@ -426,7 +428,9 @@ func _update_hover() -> void:
 		build.hide_preview()
 		return
 	var ray: Dictionary = rig.pick_ray(vp.get_mouse_position())
+	_lazy = true
 	pick(ray["origin"], ray["dir"])
+	_lazy = false
 	if prompt != old_prompt:
 		state_changed.emit()
 
@@ -502,9 +506,15 @@ func _hide_marks() -> void:
 
 
 func _describe_building(cell: Vector2i, kind: String) -> void:
+	var now: int = Time.get_ticks_msec()
+	if _lazy and not _told.is_empty() and _told["cell"] == cell and _told["kind"] == kind and now - int(_told["at"]) < 100: # its figures change ten times a second
+		inspector = _told["inspector"]
+		prompt = _told["prompt"]
+		return
 	inspector = Inspector.describe(session, sim, cell)
 	sim.watch(cell if BuildingDB.turns(kind) else null)
 	prompt = "%s   [X] remove" % use.prompt(cell, kind)
+	_told = {"cell": cell, "kind": kind, "at": now, "inspector": inspector, "prompt": prompt}
 
 
 ## The kinds of benches that stand within reach.

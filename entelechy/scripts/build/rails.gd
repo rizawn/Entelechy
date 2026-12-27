@@ -26,6 +26,7 @@ const CARS: Dictionary = {
 
 var session: GameSession = null
 var height: Callable = Callable() # cell -> ground a machine stands on
+var _heights: Dictionary = {} # what it said since the last change, for it is slow to work out
 var group: Dictionary = {} # piece -> number of the track it belongs to
 var feeders: Dictionary = {} # number of a track -> [rail feeders bonded to it]
 var stations: Array = [] # [station, piece beside it]
@@ -41,6 +42,7 @@ static func is_track(kind: String) -> bool:
 
 ## Call when buildings changed.
 func refresh() -> void:
+	_heights.clear()
 	_ends.clear()
 	group.clear()
 	feeders.clear()
@@ -89,7 +91,7 @@ func beside(c: Vector2i) -> Variant:
 ## Where a mast holds its wire.
 func over(mast: Vector2i) -> Vector3:
 	var d: Vector2i = BuildingDB.dir_of(session.buildings[mast]["rot"])
-	return Vector3(mast.x + 0.5 + d.x, float(height.call(mast)) + WIRE_Y, mast.y + 0.5 + d.y)
+	return Vector3(mast.x + 0.5 + d.x, float(_height(mast)) + WIRE_Y, mast.y + 0.5 + d.y)
 
 
 func _end(c: Vector2i, e: Array) -> Array:
@@ -102,7 +104,7 @@ func _beyond(c: Vector2i, e: Array) -> Variant:
 		return null
 	var end: Array = _end(c, e)
 	var n: Variant = _ends.get([end[0] + BuildingDB.DIRS[end[1]], posmod(int(end[1]) + 2, 4)])
-	return n if n != null and absf(float(height.call(n)) - float(height.call(c))) <= STEP_MAX else null
+	return n if n != null and absf(_height(n) - _height(c)) <= STEP_MAX else null
 
 
 # ---------------------------------------------------------------- places
@@ -121,6 +123,12 @@ func path(at: Array, by: int, far: float) -> Dictionary:
 		if walk(here, rest + 0.0001) > 0.0:
 			return {"segs": segs, "end": way}
 	return {"segs": segs, "end": INF}
+
+
+func _height(c: Vector2i) -> float:
+	if not _heights.has(c):
+		_heights[c] = float(height.call(c))
+	return _heights[c]
 
 
 func length(at: Array) -> float:
@@ -181,9 +189,9 @@ func point(at: Array) -> Vector3:
 
 ## Height of the rail where two pieces meet.
 func _edge(c: Vector2i, e: Array) -> float:
-	var y: float = height.call(c)
+	var y: float = _height(c)
 	var n: Variant = _beyond(c, e)
-	return y if n == null else (y + float(height.call(n))) * 0.5
+	return y if n == null else (y + _height(n)) * 0.5
 
 
 ## Metres gained per metre along the way it looks.

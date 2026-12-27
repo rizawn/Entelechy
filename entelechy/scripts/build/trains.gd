@@ -30,6 +30,8 @@ func _init(p: PlantSim) -> void:
 	session = p.session
 	rails.session = session
 	rails.height = func(c: Vector2i) -> float: return p.sim.build.base_y(c)
+	if p.sim.build.chunks != null:
+		p.sim.build.chunks.reshaped.connect(func(_c: Vector2i) -> void: rails._heights.clear())
 
 
 func refresh() -> void:

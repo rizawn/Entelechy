@@ -19,6 +19,7 @@ var stumps: Array[Vector3] = []
 ## worker thread.
 const ORE_FORMAT: int = Mesh.ARRAY_CUSTOM_RGBA8_UNORM << Mesh.ARRAY_FORMAT_CUSTOM0_SHIFT
 static var tree_end: float = 1024.0 # FarTerrain.tree_end()
+static var tree_lod: float = 1.0
 
 
 static func compute(c: Vector2i, gen: WorldGen) -> Dictionary:
@@ -62,12 +63,24 @@ func build(c: Vector2i, gen: WorldGen, depleted: Dictionary, data: Dictionary = 
 		if kind == "bush":
 			node.lod_bias = 2.0
 		if kind in TREES: # seen from high up they thin out like the far trees around them
-			node.visibility_range_end = tree_end * lerpf(0.55, 0.95, fposmod(float(r["yaw"]) * 7.13, 1.0))
+			_tree_ranges(node, r["yaw"])
 		add_child(node)
 		resources[id] = {
 			"kind": kind, "pos": r["pos"], "scale": sc, "yaw": r["yaw"],
 			"node": node, "remaining": remaining, "solid": _solid(kind, node.mesh, sc),
 		}
+
+
+static func _tree_ranges(node: MeshInstance3D, yaw: float) -> void:
+	node.visibility_range_end = tree_end * lerpf(0.55, 0.95, fposmod(yaw * 7.13, 1.0))
+	node.lod_bias = tree_lod
+
+
+## Shows changed settings on the trees that already stand.
+func apply_settings() -> void:
+	for r: Dictionary in resources.values():
+		if r["kind"] in TREES:
+			_tree_ranges(r["node"], r["yaw"])
 
 
 ## (radius, height) a walker cannot pass through; zero for bushes, patches and small stones.

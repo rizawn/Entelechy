@@ -7,6 +7,7 @@ extends RefCounted
 ## when both are possible, so a machine never holds half a product.
 
 const BUFFER_MAX: int = 99
+const NOBODY: Dictionary = {}
 
 
 static func recipe_of(e: Dictionary) -> Dictionary:
@@ -28,7 +29,7 @@ static func feed_limit(e: Dictionary, id: String) -> int:
 
 ## Pieces of one kind that find room in a machine.
 static func limit(e: Dictionary) -> int:
-	return BuildingDB.INFO.get((e.get("host", {}) as Dictionary).get("kind", ""), {}).get("holds", BUFFER_MAX)
+	return BuildingDB.INFO.get((e.get("host", NOBODY) as Dictionary).get("kind", ""), NOBODY).get("holds", BUFFER_MAX)
 
 
 ## The largest pile of one thing inside a machine.
@@ -37,17 +38,29 @@ static func most(e: Dictionary, id: String) -> int:
 
 
 static func has_room(e: Dictionary) -> bool:
-	var out: Dictionary = recipe_of(e)["out"]
-	if recipe_of(e).get("vein") == "earth": # what finds no room is tipped away
+	var r: Dictionary = recipe_of(e)
+	if r.get("vein") == "earth": # what finds no room is tipped away
 		return true
+	var out: Dictionary = r["out"]
+	var most_here: int = limit(e)
 	for id: String in out:
-		if int(e["out"].get(id, 0)) + int(out[id]) > limit(e):
+		if int(e["out"].get(id, 0)) + int(out[id]) > most_here:
 			return false
 	return true
 
 
+## Asked of every machine several times in every tick, so it looks nothing up twice.
 static func can_work(e: Dictionary) -> bool:
-	return not e.get("spent", false) and int(e.get("left", 1)) > 0 and not recipe_of(e).has("lost") and not (e.get("host", {}) as Dictionary).get("halt", false) and not (e.get("host", {}) as Dictionary).get("loose", false) and has_inputs(e) and has_room(e) and has_water(e)
+	if e.get("spent", false) or int(e.get("left", 1)) <= 0:
+		return false
+	var r: Dictionary = RecipeDB.RECIPES[e["recipe"]]
+	var need: Dictionary = r["in"]
+	var has: Dictionary = e["in"]
+	for id: String in need:
+		if int(has.get(id, 0)) < int(need[id]):
+			return false
+	var host: Dictionary = e.get("host", NOBODY)
+	return not r.has("lost") and not host.get("halt", false) and not host.get("loose", false) and has_room(e) and float(r.get("litres", 0.0)) <= float(host.get("water", 0.0))
 
 
 ## Litres one run takes out of the machine's own tank are there.

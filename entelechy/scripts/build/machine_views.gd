@@ -153,10 +153,12 @@ func _show_cargo(delta: float) -> void:
 			continue
 		var b: Dictionary = all[cell]
 		var items: Array = Logistics.items_of(b)
+		var shown: Array = _cargo.get_or_add(cell, [])
+		if items.is_empty() and shown.is_empty():
+			continue
 		var at: Vector3 = world.build.model_position(cell)
 		if at.distance_squared_to(eye) > CARGO_RANGE * CARGO_RANGE:
 			items = []
-		var shown: Array = _cargo.get_or_add(cell, [])
 		while shown.size() > items.size():
 			(shown.pop_front() as Node).queue_free() # the front piece leaves first
 		var turn: Basis = Basis(Vector3.UP, -int(b["rot"]) * PI * 0.5)

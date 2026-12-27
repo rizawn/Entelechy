@@ -16,6 +16,7 @@ const MAX_TICKS_PER_FRAME: int = 5
 const OUT: int = 7 # doubles per node from net_step
 const RPM: float = 60.0 / TAU
 const SEEN: float = 160.0 # m from the camera within which machines are animated
+const NEAR: float = 50.0 # m; farther machines turn on in every fourth frame only
 const LAMP_TICKS: int = 12 # every lamp is looked at once in so many frames
 const HISTORY: int = 120 # samples kept for the inspected machine, 10 per second
 
@@ -43,7 +44,9 @@ var _drivers: Dictionary = {} # network id -> node indices of its sources
 var _plant_driven: Array[Vector2i] = [] # steam and electric sources
 var _rich: Dictionary = {} # drill -> quality of its ore
 var _ground: Dictionary = {} # excavator -> what Earthworks.survey found before it
-var _loaded: Array[Vector2i] = [] # machines that can resist
+var _loaded: Dictionary = {} # machines that can resist -> where their load goes in _inputs
+var _carriers: Dictionary = {} # the same for belts, which only feel what lies on them
+var _shafted: Dictionary = {} # machine that works at the speed of its shaft -> where _out has it
 var _lamps: Dictionary = {} # cell -> what its lamp shows
 var _views: Array[Array] = [] # [cell, model, output index of the input half, of the output half, posed once?]
 var _acc: float = 0.0
@@ -172,13 +175,20 @@ func _rebuild() -> void:
 	_drivers.clear()
 	_plant_driven.clear()
 	_loaded.clear()
+	_carriers.clear()
+	_shafted.clear()
 	_rich.clear()
 	_ground.clear()
 	_lamps.clear()
 	for cell: Vector2i in net.node_of:
 		var kind: String = BuildingDB.like(session.buildings[cell]["kind"])
-		if kind in ["load", "brake", "conveyor", "conveyor_corner", "inclined_conveyor", "small_dynamo", "beam_water_pump"] or BuildingDB.is_station(kind):
-			_loaded.append(cell)
+		if kind in ["conveyor", "conveyor_corner", "inclined_conveyor"]:
+			_carriers[cell] = net.node_of[cell].y * 3 + 1
+		elif kind in ["load", "brake", "small_dynamo", "beam_water_pump"] or BuildingDB.is_station(kind):
+			_loaded[cell] = net.node_of[cell].y * 3 + 1
+			var info: Dictionary = BuildingDB.INFO[session.buildings[cell]["kind"]]
+			if not info.has("watts") and not info.has("shop"):
+				_shafted[cell] = net.node_of[cell].y * OUT
 	for cell: Vector2i in session.crushers:
 		if session.buildings[cell].has("vein"):
 			_note_patch(cell)
@@ -239,8 +249,11 @@ func _gather_inputs() -> void:
 			_inputs[at] = plant.input_of(cell)
 	for cell: Vector2i in _flow:
 		_inputs[(net.node_of[cell] as Vector2i).x * 3] = _flow[cell]
+	var all: Dictionary = session.buildings
+	for cell: Vector2i in _carriers:
+		_inputs[_carriers[cell]] = 0.4 * (Logistics.items_of(all[cell])).size()
 	for cell: Vector2i in _loaded:
-		_inputs[(net.node_of[cell] as Vector2i).y * 3 + 1] = load_of(cell)
+		_inputs[_loaded[cell]] = load_of(cell)
 
 
 ## Resisting torque a machine asks for right now, N*m.
@@ -253,8 +266,6 @@ func load_of(cell: Vector2i) -> float:
 			return BuildingDB.BRAKE_NM if b.get("on", false) else 0.0
 		"small_dynamo", "beam_water_pump":
 			return plant.loads.get(cell, 0.0)
-		"conveyor", "conveyor_corner", "inclined_conveyor":
-			return 0.4 * (b.get("items", []) as Array).size()
 	var e: Dictionary = session.crushers.get(cell, {})
 	return float(Processing.recipe_of(e)["load"]) * float(session.rules["load"]) if not e.is_empty() and Processing.can_work(e) else 0.0
 
@@ -262,9 +273,13 @@ func load_of(cell: Vector2i) -> float:
 func _process_machines() -> void:
 	for cell: Vector2i in session.crushers:
 		var e: Dictionary = session.crushers[cell]
-		if BuildingDB.INFO[session.buildings[cell]["kind"]].has("fire"):
+		var b: Dictionary = session.buildings[cell]
+		if BuildingDB.INFO[b["kind"]].has("fire"):
 			continue # PlantSim heats those
-		var runs: int = Processing.step(session, e, speed_of(cell) * float(_rich.get(cell, 1.0)), 1, _dig.bind(cell) if session.buildings[cell].has("vein") else _shift.bind(cell) if Processing.recipe_of(e).get("vein") == "earth" else Callable())
+		var turns: float = _out[_shafted[cell]] * RPM if _shafted.has(cell) else speed_of(cell)
+		if turns == 0.0:
+			continue
+		var runs: int = Processing.step(session, e, turns * float(_rich.get(cell, 1.0)), 1, _dig.bind(cell) if b.has("vein") else _shift.bind(cell) if Processing.recipe_of(e).get("vein") == "earth" else Callable())
 		if runs > 0:
 			finished(cell, runs)
 
@@ -391,6 +406,7 @@ func _animate() -> void:
 	var cam: Camera3D = get_viewport().get_camera_3d() if is_inside_tree() else null
 	var eye: Vector3 = cam.global_position if cam != null else Vector3.ZERO
 	var ahead: Vector3 = -cam.global_basis.z if cam != null else Vector3.ZERO
+	var frame: int = Engine.get_process_frames()
 	var i: int = 0
 	for v: Array in _views:
 		i += 1
@@ -400,6 +416,8 @@ func _animate() -> void:
 		if cam != null:
 			var to: Vector3 = node.position - eye
 			if absf(to.x) > SEEN or absf(to.z) > SEEN or to.dot(ahead) < -4.0: # far away, or behind the viewer
+				continue
+			if v[4] and (i + frame) % 4 != 0 and to.length_squared() > NEAR * NEAR:
 				continue
 		if not v[4] or _out[v[2]] != 0.0 or _out[v[3]] != 0.0:
 			v[4] = true

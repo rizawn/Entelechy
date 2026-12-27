@@ -27,7 +27,7 @@ const TREE_LINE: float = 85.0
 const WATER_Y: float = -7.0
 
 ## Rivers (version 3): channels at lake level that wind roughly north-south, one in every
-## RIVER_SPACING metres. water.gdshader repeats _river_offset() with the same numbers.
+## RIVER_SPACING metres. water.gdshaderinc repeats _river_offset() with the same numbers.
 const RIVER_X: float = 150.0
 const RIVER_SPACING: float = 6000.0
 const RIVER_SHIFT: float = 5171.0
