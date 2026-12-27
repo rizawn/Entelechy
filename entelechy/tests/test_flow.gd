@@ -344,3 +344,48 @@ func test_map_markers_waypoint_and_mouse() -> void:
 	if river != Vector2.INF:
 		var c: Color = img.get_pixel(int(river.x / 8.0), int(river.y / 8.0))
 		check(c.b > c.r, "rivers are blue on the map (%s)" % c)
+
+
+func test_the_map_rests_the_world_and_finds_deposits_on_a_thread() -> void:
+	_start(5, GameSession.MODE_SURVIVAL)
+	var map: WorldMap = app.map
+	map.toggle()
+	check(tree.root.disable_3d, "nothing is drawn behind the map")
+	var chunk: Vector2i = Vector2i.MAX
+	for x in 60: # one with a patch that is no part of a field
+		if not WorldMap.deposits_of(app.world.gen, Vector2i(x, 3)).is_empty():
+			chunk = Vector2i(x, 3)
+			break
+	if chunk != Vector2i.MAX:
+		eq(WorldMap.deposits_of(app.world.gen.untouched(), chunk), WorldMap.deposits_of(app.world.gen, chunk), "the thread's copy of the land has the same deposits")
+	map.toggle()
+	check(not tree.root.disable_3d, "and it is drawn again after it")
+
+
+func test_the_factory_list_stays_and_its_words_change() -> void:
+	_start(5, GameSession.MODE_CREATIVE)
+	var s: GameSession = app.session
+	var cell: Vector2i = Vector2i(3, 3)
+	s.buildings[cell] = {"kind": "crusher", "rot": 0}
+	app.world.build._spawn(cell)
+	s.crusher_entry(cell)["in"] = {}
+	app.hud.open_tab("Factory")
+	var tab: FactoryTab = app.hud.inventory_panel().pages["Factory"]
+	var words: Label = tab._grid.get_child(3)
+	var before: String = words.text
+	s.crusher_entry(cell)["in"] = {"ore": 50}
+	tab.refresh()
+	check(tab._grid.get_child(3) == words and words.text != before, "the same label, other words: %s, %s" % [before, words.text])
+	app.world.build.remove(cell)
+	tab.refresh()
+	eq(tab._grid.visible, false, "nothing left to list")
+
+
+func test_the_stage_is_right_after_every_goal() -> void:
+	var s: GameSession = GameSession.create_new(1, GameSession.MODE_SURVIVAL)
+	for t in 3:
+		eq(Quests.tier(s), t + 1, "stage %d" % (t + 1))
+		for g: Array in Quests.TIERS[t]["goals"]:
+			eq(Quests.tier(s), t + 1, "still stage %d" % (t + 1))
+			s.goals[Quests.goal_key(t + 1, g[0])] = true
+	eq(Quests.tier(GameSession.create_new(1, GameSession.MODE_SURVIVAL)), 1, "another world has its own stage")

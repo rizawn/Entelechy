@@ -4,6 +4,8 @@ extends "res://tests/bench.gd"
 ##   godot --path <game> -s res://tests/perf.gd -- views <preset> [scale] [1920x1080]    the same views of land and works, as a player sees them
 ##   godot --path <game> -s res://tests/perf.gd -- walk <preset> [scale] [1920x1080]     a run over the land, frame by frame
 ##   godot --path <game> -s res://tests/perf.gd -- played <preset> <scale> <1920x1080> <world.json> [soak seconds]
+##   godot --path <game> -s res://tests/perf.gd -- works <preset> <scale> <1920x1080> <500,2000>    works of so many machines
+##   godot --path <game> -s res://tests/perf.gd -- scene <preset> <scale> <1920x1080> <steam|era2|era3|campus>    the scenes of bench.gd
 ## Also runs on the sources of 1.0.1.
 
 const VIEWS = {"meadow": [Vector3(4, 0, 4), 200, -4], "forest": [Vector3(-60, 0, -40), 60, 2], "river": [Vector3(142, 0, 0), 180, -3]}
@@ -191,13 +193,23 @@ func _views():
 		_picture(v)
 	await _look(false, Vector3(10, 0, 10), 35, 50, 45.0)
 	await _measure("land from above")
+	await _works([100, 500, 1000])
+
+
+func _scene():
+	var name_ = OS.get_cmdline_user_args()[4]
+	await callv("_" + name_, [0] if name_ in ["steam", "era3"] else [])
+
+
+func _works(counts = OS.get_cmdline_user_args()[4].split(",")):
+	await _look(false, Vector3(10, 0, 10), 35, 50, 45.0)
 	fed = []
 	w.sim.set_physics_process(false)
 	var s = w.session
-	for target in [100, 500, 1000]:
-		_line_up(target)
-		await _go_on("works, %d machines" % target, func(): return int(s.stats.get("made:crushed_ore", 0)))
-		_picture("works%d" % target)
+	for target in counts:
+		_line_up(int(target))
+		await _go_on("works, %d machines" % int(target), func(): return int(s.stats.get("made:crushed_ore", 0)))
+		_picture("works%d" % int(target))
 
 
 ## Into user://perf, to see that nothing was lost.

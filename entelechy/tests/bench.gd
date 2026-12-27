@@ -384,9 +384,13 @@ func _factory():
 				print("BENCH robot: ", why)
 			u.core.s["tool"] = "electric_gripper"
 		await _go_on("robots, %d machines" % (arms.size() * 5), func(): return s.buildings.values().filter(func(b): return b["kind"] == "cartesian_robot").reduce(func(a, b): return a + int(b["robot"]["sum"]), 0))
+	await _campus()
+
+
+func _campus():
 	fed = []
 	await _new_world()
-	s = w.session
+	var s = w.session
 	var site = SiteBench.new(PlanBook.text("BP-250", PlanBook.values("BP-250", {})))
 	s.designs = site.s.designs.duplicate(true)
 	Designs.open(s)
