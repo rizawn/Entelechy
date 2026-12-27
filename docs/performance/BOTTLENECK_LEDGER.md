@@ -4,7 +4,7 @@ Found by switching parts off and on by turns (`tests/perf.gd -- parts`), by the 
 
 | Nr | Where | Cause | State | Saved |
 |---|---|---|---|---|
-| P-01 | Shadows on Laptop and Performance | The sun had a size, so every pixel searched for soft edges with many reads; steps of the shadow were blended, which reads twice | mended: from preset High on only | up to 13 ms in the meadow |
+| P-01 | Shadows on Laptop and Performance | The sun had a size, so every pixel searched for soft edges with many reads; steps of the shadow were blended, which reads twice | mended: from preset High on only | meadow at full scale 46.9 to 29.1 ms, together with P-02 and P-03 |
 | P-02 | Water | The shader read the finished picture even with reflections off. That forced a copy of the screen in every frame, also with no water in sight | mended: a second shader without it | 1.6 ms |
 | P-03 | Glow | Could not be switched off | mended: own setting, off on Laptop and Performance | 1.9 to 2.5 ms |
 | P-04 | Trees and rocks | Full shape as far as on High | mended: the ranges follow "Terrain and model detail" | part of 13.7 ms in the meadow |

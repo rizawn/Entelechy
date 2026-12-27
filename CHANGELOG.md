@@ -1,5 +1,5 @@
 # 1.0.2 | 2026-12-27 | Performance and stability
-- Smoother on graphics inside the processor: about a third less time for a picture on land and in works, preset Laptop, 1920 x 1080. Works of 2000 machines run at twice the pictures a second.
+- Smoother on graphics inside the processor: a picture takes a quarter to a third less time on land and about a fifth less in works, preset Laptop, 1920 x 1080. Works of 2000 machines run at twice the pictures a second.
 - The first start picks the preset Laptop on such a PC. Settings you have saved stay as they are.
 - Presets are called Performance, Balanced, High, Ultra and Laptop. High and Ultra look as before.
 - New setting: Glow. More steps for the frame rate limit: 45, 75, 90, 165.
