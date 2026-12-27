@@ -1,3 +1,13 @@
+# 1.0.2 | 2026-12-27 | Performance and stability
+- Smoother on graphics inside the processor: about a third less time for a picture on land and in works, preset Laptop, 1920 x 1080. Works of 2000 machines run at twice the pictures a second.
+- The first start picks the preset Laptop on such a PC. Settings you have saved stay as they are.
+- Presets are called Performance, Balanced, High, Ultra and Laptop. High and Ultra look as before.
+- New setting: Glow. More steps for the frame rate limit: 45, 75, 90, 165.
+- Trees, needles, arms and lamps that are far or behind you take less time. No machine works less for it.
+- The recipe book, the journal, the map and the page Factory open without a long stop. The world is not drawn while the map covers it.
+- F3 shows what is measured: pictures a second, the slowest hundredth of them, processor, graphics, the slowest step of the simulation, visible objects, machines with work.
+- Items, recipes, power, programs, plans and saves are as in 1.0.1.
+
 # 1.0.1 | 2026-12-26 | Factory refinement
 - Ore lies in the ground: coloured fields in four sizes with up to three layers and three qualities, from tens of thousands to millions of pieces. Worlds of 1.0.0 keep the ground you know; new ground has fields.
 - Fifteen drills, 8 to 600 pieces a minute, from a shaft to an extraction station. A steam-age line from ore to iron runs by itself without any electronics.

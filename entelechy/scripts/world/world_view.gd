@@ -92,6 +92,7 @@ func start(s: GameSession, ui_hover: Callable = Callable()) -> void:
 	interaction.toast.connect(func(t: String, l: int) -> void: toast.emit(t, l))
 	rig.camera.current = true
 	apply_settings()
+	rig.mode_changed.connect(_shape_trees)
 	chunks.update_focus(rig.stream_point(), 0)
 
 
@@ -99,12 +100,17 @@ func apply_settings() -> void:
 	chunks.set_render_distance(Settings.render_distance)
 	far.tree_radius = Settings.terrain_detail + 2
 	Chunk.tree_end = far.tree_end()
-	Chunk.tree_lod = [0.5, 0.5, 1.0, 1.0][Settings.terrain_detail]
-	for c: Chunk in chunks.chunks.values():
-		c.apply_settings()
+	_shape_trees(rig.first_person)
 	RenderingServer.global_shader_parameter_set("tree_end", Chunk.tree_end)
 	cover.configure(Settings.vegetation_density, Settings.vegetation_distance)
 	sky.apply_settings()
+
+
+## On the ground trees may take a simpler shape early; from above the gaps between their branches would show.
+func _shape_trees(on_foot: bool) -> void:
+	Chunk.tree_lod = ([0.5, 0.5, 1.0, 1.0] if on_foot else [1.0, 1.5, 1.0, 1.0])[Settings.terrain_detail]
+	for c: Chunk in chunks.chunks.values():
+		c.apply_settings()
 
 
 func is_running() -> bool:

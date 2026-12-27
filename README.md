@@ -10,6 +10,10 @@ Windows build. The Godot project is entelechy/. Evidence is in docs/reports, pla
    - `--headless --path entelechy -s res://tests/run_tests.gd`, then the same with `visual_check.gd`
    - `--headless --path entelechy --export-release "Windows Desktop" ../builds/windows/v<version>/Entelechy.exe` (create the folder first)
 
+## 1.0.2 | 2026-12-27
+Performance and stability, measured on Intel Iris Xe. See CHANGELOG.md, docs/releases/v1.0.2.md and docs/performance/FINAL_RELEASE_REPORT.md.
+Measuring: `perf.gd` (real window, any size), `prof.gd` (cost of a tick, checksum of a world).
+
 ## 1.0.1 | 2026-12-26
 Factory refinement: ore fields, fifteen drills, fast belts, levelling, concrete by machine, programs to begin with, new menus. See CHANGELOG.md, docs/releases/v1.0.1.md and docs/refinement/README.md, which leads to all evidence. The versions between 0.5.0 and 1.0.1 are in CHANGELOG.md.
 Extra checks: `factory_check.gd -- <folder> <first> <last>` after `era2_check.gd` 7 (survival, 1 to 4), `era6_check.gd` after `era5_control.gd` (survival, 1 to 6), `starters_check.gd`, `editors_check.gd`, `planner_check.gd`, `modes_check.gd` (real window), `migration_check.gd -- <folder of saves>`, `bench.gd -- factory`.

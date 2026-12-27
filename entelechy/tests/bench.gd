@@ -71,6 +71,8 @@ func _look(fp, at, yaw, pitch, dist = 20.0):
 	rig.pitch = deg_to_rad(pitch)
 	rig.distance = dist
 	rig._target_distance = dist
+	if w.has_method("_shape_trees"): # since 1.0.2; the game does it when the view is switched
+		w._shape_trees(fp)
 	await _settle()
 
 
