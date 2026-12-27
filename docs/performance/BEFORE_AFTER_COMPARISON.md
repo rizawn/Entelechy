@@ -109,6 +109,10 @@ Land and works at this size, 1.0.2 only:
 
 1.0.2 holds the pictures of all items from the start (about 60 MB). 1.0.1 loaded them when the journal was opened.
 
+## The exported games
+
+Both exe files, the same world of 517 machines, the same settings (Laptop, no limit), window 1280 x 720, the panel of F3 after 25 seconds: 39 FPS in 1.0.1, 50 FPS in 1.0.2. One reading each. Everything else on this page was measured from the sources with the same engine, because the exe takes no script.
+
 ## Noise and discarded runs
 
 - The same scene differs by up to 10 % between runs an hour apart. Why was not looked into; warmth is likely. Pairs were therefore taken close together.

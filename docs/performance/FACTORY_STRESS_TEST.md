@@ -32,6 +32,8 @@ Preset Laptop, 1920 x 1080 at 75 %, Iris Xe. All machines run all the time, near
 | era 3, 500 machines | 34.1 | 32.8 | 29 to 30 | 46.0 to 47.3 | 51.4 to 54.0 | 4 % |
 | era 3, 1000 machines | 41.7 | 35.0 | 24 to 29 | 71.3 to 54.5 | 74.8 to 66.8 | 16 % |
 
+The line of 500 machines in 1.0.2 was a stray: the scene was measured twice more in both versions, one after the other, and gave 33.9 to 27.7 and 33.9 to 27.2 ms, 99 % 51.8 to 45.7 and 51.4 to 44.5 ms. The other lines came out the same within 4 %. With 20 machines 1.0.2 has three slow frames of 55 to 75 ms right after the works are set up, which make up its 99 %; 1.0.1 has one or two.
+
 ## Genesis campus BP-250
 
 | Scene | Mean ms, 1.0.1 | 1.0.2 | FPS | 95 % ms | 99 % ms | Time saved |
@@ -55,4 +57,16 @@ Preset Laptop, 1920 x 1080 at 75 %, Iris Xe. All machines run all the time, near
 - Up to about 500 machines the graphics unit is the limit. Around 1000 both are. At 2000 it is the simulation, which runs on one core.
 - At 2000 machines a tick took 16.7 ms in 1.0.1 and takes 11.5 ms in 1.0.2, with the same 2400 pieces in 30 seconds. 1.0.1 had no time left there to draw; the game would run slower than the clock. 1.0.2 keeps up, at 15 FPS.
 - So 2000 machines work, but are not pleasant to play on this PC.
-SOAK
+
+## Half an hour without a pause
+
+The played world with 517 machines, `perf.gd played ... 1620`: the program ran 33 minutes, 27 of them measured minute by minute.
+
+| | First minute | Last minute |
+|---|---|---|
+| Mean | 33.1 ms | 31.9 ms |
+| 99 % | 46.9 ms | 44.0 ms |
+| Memory, graphics memory | 380, 375 MB | 380, 375 MB |
+| Nodes, objects | 15103, 26151 | 15103, 26151 |
+
+The slowest minute was the third with 37.1 ms. Its cause is not known. Nothing grew and nothing became slower. The world stood ready but mostly idle: its deposits are used up, only boards, programs, network and train ran.
