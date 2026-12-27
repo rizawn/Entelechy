@@ -28,6 +28,10 @@ var wave: WaveView = null
 
 var _loading_time: float = 0.0
 var smoke: bool = false
+var _frames: PackedFloat32Array = [] # ms of the last frames, only while the F3 panel is open
+var _frame_at: int = 0
+var _debug_said: String = ""
+var _debug_at: int = -1000
 
 
 func _ready() -> void:
@@ -36,7 +40,8 @@ func _ready() -> void:
 			(n as BaseButton).pressed.connect(_click))
 	get_tree().auto_accept_quit = false # closing the window must not lose unsaved play
 	InputSetup.register()
-	Settings.load_from()
+	if not Settings.load_from():
+		Settings.fit_card()
 	Settings.apply(get_window())
 	AppLog.info("app", "Entelechy starting, Godot %s, display %s" % [
 		Engine.get_version_info()["string"], DisplayServer.get_name()])
@@ -233,6 +238,8 @@ func finish_loading() -> void:
 	hud.visible = true
 	world.set_playing(true)
 	loading.fade_to(0.0, 0.3)
+	if DisplayServer.get_name() != "headless":
+		Icons.warm()
 	AppLog.info("app", "world ready: %d chunks, seed %d" % [world.chunks.loaded_count(), session.world_seed])
 
 
@@ -311,6 +318,7 @@ func _settings_open() -> bool:
 # ------------------------------------------------------------------ per frame / input
 
 func _process(delta: float) -> void:
+	_measure()
 	# Menus and the pause screen need few frames, a window in the background even fewer.
 	Settings.pace(0 if state in [State.PLAYING, State.LOADING] else 60 if get_window().has_focus() else 15)
 	if state == State.LOADING and world != null:
@@ -370,9 +378,35 @@ func request_close() -> bool:
 	return true
 
 
+## Takes the time of every frame while the F3 panel is open; closed, it costs nothing.
+func _measure() -> void:
+	var looks: bool = hud != null and hud.debug_open
+	if looks != (_frame_at > 0):
+		RenderingServer.viewport_set_measure_render_time(get_viewport().get_viewport_rid(), looks)
+		_frames.clear()
+		_frame_at = 0
+	if looks:
+		var now: int = Time.get_ticks_usec()
+		if _frame_at > 0:
+			_frames.append((now - _frame_at) / 1000.0)
+			if _frames.size() > 600:
+				_frames.remove_at(0)
+		_frame_at = now
+
+
 func _debug_text() -> String:
+	if Time.get_ticks_msec() - _debug_at < 250: # the panel asks in every frame
+		return _debug_said
+	_debug_at = Time.get_ticks_msec()
 	var lines: PackedStringArray = []
-	lines.append("FPS %d   frame %.1f ms" % [Engine.get_frames_per_second(), 1000.0 / maxf(Engine.get_frames_per_second(), 1.0)])
+	lines.append(HudText.frame_line(_frames))
+	var view: RID = get_viewport().get_viewport_rid()
+	lines.append("Processor %.1f ms for drawing   graphics %.1f ms   slowest simulation step %.1f ms" % [
+		RenderingServer.viewport_get_measured_render_time_cpu(view) + RenderingServer.get_frame_setup_time_cpu(),
+		RenderingServer.viewport_get_measured_render_time_gpu(view), Performance.get_monitor(Performance.TIME_PHYSICS_PROCESS) * 1000.0])
+	lines.append("Visible objects %d   draw calls %d   triangles %.2f M   %s at scale %.2f" % [
+		int(Performance.get_monitor(Performance.RENDER_TOTAL_OBJECTS_IN_FRAME)), int(Performance.get_monitor(Performance.RENDER_TOTAL_DRAW_CALLS_IN_FRAME)),
+		Performance.get_monitor(Performance.RENDER_TOTAL_PRIMITIVES_IN_FRAME) / 1.0e6, get_window().size, get_viewport().scaling_3d_scale])
 	lines.append("Memory %.0f MB static   objects %d   nodes %d" % [
 		OS.get_static_memory_usage() / 1048576.0,
 		int(Performance.get_monitor(Performance.OBJECT_COUNT)),
@@ -385,14 +419,16 @@ func _debug_text() -> String:
 		lines.append("Seed %d  %s  %s  at %.1f, %.1f, %.1f" % [
 			session.world_seed, session.mode, "first person" if world.rig.first_person else "engineering",
 			p.x, p.y, p.z])
-		lines.append("Machines %d  parts %d  lines %d  rebuilds %d  sim ticks %d" % [session.buildings.size(),
+		lines.append("Machines %d  with work %d of %d  parts %d  lines %d  rebuilds %d  sim ticks %d" % [session.buildings.size(),
+			session.crushers.values().reduce(func(n: int, e: Dictionary) -> int: return n + int(Processing.can_work(e)), 0), session.crushers.size(),
 			session.structures.size(), world.sim.net_count, world.sim.rebuilds, world.sim.ticks_run])
 	lines.append("Simulation: %s" % SimBridge.source_name())
 	lines.append("UI theme: %s" % UiKit.theme_source)
 	lines.append("Log: %d errors, %d warnings" % [AppLog.error_count(), AppLog.warn_count()])
 	for l: String in AppLog.recent(5):
 		lines.append("  " + l.left(110))
-	return "\n".join(lines)
+	_debug_said = "\n".join(lines)
+	return _debug_said
 
 
 func _click() -> void:

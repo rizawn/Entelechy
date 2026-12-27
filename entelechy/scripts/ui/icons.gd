@@ -14,6 +14,13 @@ static func of(item: String) -> Texture2D:
 	return _cache[id]
 
 
+## Asks for all pictures on the loader's threads, so that the first look at a full window does not wait for a thousand files.
+static func warm() -> void:
+	for id: String in ItemDB.ids():
+		if ResourceLoader.exists(DIR + id + ".png"):
+			ResourceLoader.load_threaded_request(DIR + id + ".png")
+
+
 static func rect(id: String, side: float) -> TextureRect:
 	var t: TextureRect = TextureRect.new()
 	t.texture = of(id)

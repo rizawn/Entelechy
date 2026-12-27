@@ -51,6 +51,20 @@ func test_settings_clamps_and_survives_garbage() -> void:
 	eq(Settings.render_distance, 4, "defaults after garbage")
 	near(Settings.fov, 70.0, 0.0001, "fov default after garbage")
 	check(not Settings.load_from("user://does_not_exist.cfg"), "missing file is fine")
+	f = FileAccess.open(TMP_SETTINGS, FileAccess.WRITE)
+	f.store_string("[graphics]\npreset=0\n") # written before the setting `glow` existed
+	f.close()
+	Settings.load_from(TMP_SETTINGS)
+	eq(Settings.glow, false, "a setting newer than the file takes the value of the preset in use")
+
+
+func test_frame_times_name_the_slow_frames() -> void:
+	var ms: PackedFloat32Array = []
+	ms.resize(100)
+	ms.fill(10.0)
+	ms[50] = 60.0
+	var line: String = HudText.frame_line(ms)
+	check(line.contains("FPS 95") and line.contains("1% low 17") and line.contains("99% 10.0") and line.contains("worst 60.0"), line)
 
 
 func test_logger_ring_and_counters() -> void:

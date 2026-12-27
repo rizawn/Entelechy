@@ -9,11 +9,11 @@ const LEVELS: PackedStringArray = ["Low", "Medium", "High", "Ultra"]
 const PAGES: PackedStringArray = ["Graphics", "Display", "Camera", "Sound", "Help on screen", "Controls"]
 const ABOUT: String = "Point at a setting to read what it does. Changes show at once and are kept when you close this page."
 const NOTES: Dictionary = {
-	"preset": "Sets everything on this page together. Laptop is for graphics inside the processor and holds 60 frames a second at most.",
+	"preset": "Sets everything on this page together. Laptop is for graphics inside the processor and starts with a limit of %d frames a second." % Settings.LAPTOP_FPS,
 	"render_distance": "How many chunks of land of 32 m are built in full around you. Costs processor, memory and graphics.",
-	"render_scale": "Below 1 the world is drawn smaller and enlarged: the strongest help for a slow graphics card. The interface stays sharp.",
+	"render_scale": "Below 1 the world is drawn smaller and enlarged (FSR 1): the strongest help for a slow graphics card on a large screen. The interface stays sharp.",
 	"antialiasing": "Smooths edges. TAA also calms grass and wires, MSAA costs the most.",
-	"shadow_quality": "Sharpness of shadows.",
+	"shadow_quality": "Sharpness of shadows. From High on their edges grow softer with distance, which costs a slow graphics card a lot.",
 	"shadow_distance": "How far from you things still throw shadows.",
 	"terrain_detail": "Up to what distance land and machines keep their fine shape.",
 	"vegetation_density": "How much grass and small plants grow. Trees stay, they are wood.",
@@ -21,15 +21,16 @@ const NOTES: Dictionary = {
 	"texture_quality": "Sharpness of surfaces. Costs graphics memory.",
 	"ambient_occlusion": "Soft dark in corners and under machines.",
 	"global_illumination": "Light thrown back by lit surfaces. SDFGI is heavy even for a fast card.",
-	"reflections": "Mirrored surroundings on water and metal.",
+	"reflections": "Mirrored surroundings on water and metal. Off also makes water much cheaper.",
 	"atmosphere": "Haze and light in the air. Volumetric shows beams of light.",
+	"glow": "Light spreads a little around bright things. Costs about as much as smoothing edges.",
 	"resolution": "Size of the window when it does not fill the screen.",
 	"fullscreen": "Fills the whole screen.",
 	"vsync": "Waits for the screen, so no picture is torn, and the card does not run faster than it has to.",
 	"fps_limit": "Upper bound of frames a second. 60 keeps a PC cool and quiet.",
 	"brightness": "Brightness of the world, not of the interface.",
 	"ui_scale": "Size of all text and panels.",
-	"show_fps": "Frames a second in a corner of the screen.",
+	"show_fps": "Frames a second in a corner of the screen. F3 shows the full measurement: frame times, processor, graphics, simulation.",
 	"show_goals": "The goals of the present stage at the edge of the screen.",
 	"electrical_help": "On: advice on cables and short readings. Off: engineering figures.",
 	"mouse_sensitivity": "How far the view turns when the mouse moves.",
@@ -126,6 +127,7 @@ func _fill(page: String, t: VBoxContainer) -> void:
 			_choice(t, "Indirect light", "global_illumination", ["Off", "Screen space", "SDFGI (heavy)"])
 			_choice(t, "Reflections", "reflections", ["Off", "Medium", "High"])
 			_choice(t, "Atmosphere", "atmosphere", ["Simple haze", "Aerial perspective", "Volumetric"])
+			_toggle(t, "Glow", "glow")
 			_head(t, "Plants")
 			_number(t, "Vegetation density", "vegetation_density", 0.05, "%.2f")
 			_number(t, "Vegetation distance (m)", "vegetation_distance", 5.0, "%d")
@@ -254,10 +256,12 @@ func _toggle(parent: Control, text: String, key: String) -> void:
 	cb.button_pressed = Settings.value(key)
 	cb.toggled.connect(func(on: bool) -> void: _changed(key, on))
 	_put(_row(parent, text, key), cb, key)
+	_refresh[key] = func() -> void: cb.set_pressed_no_signal(Settings.value(key))
 
 
 func _reset() -> void:
 	Settings.reset_defaults()
+	Settings.fit_card()
 	Settings.apply(get_window())
 	var parent: Node = get_parent()
 	var again: SettingsMenu = SettingsMenu.new()

@@ -179,6 +179,14 @@ static func is_goal(key: String) -> bool:
 
 ## Stage the player works on, 1..TIERS.size(); TIERS.size() + 1 when all are complete.
 static func tier(s: GameSession) -> int:
+	if not is_same(_known_goals, s.goals) or _known_size != s.goals.size(): # goals are only ever added
+		_known_goals = s.goals
+		_known_size = s.goals.size()
+		_known_tier = _tier(s)
+	return _known_tier
+
+
+static func _tier(s: GameSession) -> int:
 	for t in TIERS.size():
 		for g: Array in TIERS[t]["goals"]:
 			if not s.goals.has(goal_key(t + 1, g[0])):
@@ -187,6 +195,9 @@ static func tier(s: GameSession) -> int:
 
 
 static var _opens: Dictionary = {}
+static var _known_goals: Dictionary = {}
+static var _known_size: int = -1
+static var _known_tier: int = 1
 
 
 ## Stage that unlocks a kind (1 when it is always available).

@@ -36,6 +36,11 @@ func test_presets_fill_every_value_and_custom_keeps_them() -> void:
 		for key: String in Settings.PRESETS:
 			check(is_equal_approx(float(Settings.value(key)), float(Settings.PRESETS[key][mini(i, 4)])), "%s in preset %d" % [key, i])
 	eq(Settings.fps_limit, Settings.LAPTOP_FPS, "a laptop does not draw more frames than it needs")
+	Settings.reset_defaults()
+	Settings.fit_card(RenderingDevice.DEVICE_TYPE_DISCRETE_GPU)
+	eq(Settings.preset, 2, "a graphics card begins with High")
+	Settings.fit_card(RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU)
+	eq(Settings.preset, Settings.LAPTOP, "graphics inside the processor begin with Laptop")
 	Settings.fps_limit = 0
 	Settings.shadow_distance = 77.0
 	Settings.apply_preset(Settings.CUSTOM)

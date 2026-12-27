@@ -31,6 +31,20 @@ static func memory_line(static_bytes: int = -1) -> String:
 		int(Performance.get_monitor(Performance.OBJECT_NODE_COUNT))]
 
 
+## Real times of the last frames in ms. The mean hides a stutter, so the slow ones are told apart.
+static func frame_line(ms: PackedFloat32Array) -> String:
+	if ms.is_empty():
+		return "FPS: measuring"
+	var sorted: PackedFloat32Array = ms.duplicate()
+	sorted.sort()
+	var n: int = sorted.size()
+	var mean: float = Array(sorted).reduce(func(a: float, x: float) -> float: return a + x, 0.0) / n
+	var slow: PackedFloat32Array = sorted.slice(n - ceili(n * 0.01))
+	var low: float = Array(slow).reduce(func(a: float, x: float) -> float: return a + x, 0.0) / slow.size()
+	return "FPS %.0f   1%% low %.0f   frame %.1f ms   95%% %.1f   99%% %.1f   worst %.1f   (last %d frames)" % [
+		1000.0 / maxf(mean, 0.001), 1000.0 / maxf(low, 0.001), mean, sorted[ceili(n * 0.95) - 1], sorted[ceili(n * 0.99) - 1], sorted[n - 1], n]
+
+
 ## Replaces the "Memory ..." line of the debug text supplied by Main with memory_line().
 static func patch_debug_text(text: String, static_bytes: int = -1) -> String:
 	var lines: PackedStringArray = text.split("\n")

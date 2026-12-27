@@ -14,11 +14,11 @@ const FPS_STEPS: PackedInt32Array = [0, 30, 45, 60, 75, 90, 120, 144, 165]
 const UI_SCALE_MIN: float = 0.8
 const UI_SCALE_MAX: float = 1.5
 
-const PRESET_NAMES: PackedStringArray = ["Low", "Medium", "High", "Ultra", "Custom", "Laptop"]
+const PRESET_NAMES: PackedStringArray = ["Performance", "Balanced", "High", "Ultra", "Custom", "Laptop"]
 const CUSTOM: int = 4
 const LAPTOP: int = 5 # after Custom, so that older settings files keep their meaning
 const LAPTOP_FPS: int = 45
-## Everything a graphics preset controls, in the order Low, Medium, High, Ultra, Laptop.
+## Everything a graphics preset controls, in the order Performance, Balanced, High, Ultra, Laptop.
 const PRESETS: Dictionary = {
 	"render_distance": [2, 3, 4, 6, 3],
 	"render_scale": [0.7, 0.85, 1.0, 1.0, 0.75],
@@ -143,6 +143,12 @@ static func apply_preset(index: int) -> void:
 			assign(key, PRESETS[key][mini(preset, CUSTOM)])
 	if preset == LAPTOP and (fps_limit == 0 or fps_limit > 60):
 		fps_limit = LAPTOP_FPS
+
+
+## What a new player begins with: graphics inside the processor get the preset made for them.
+static func fit_card(type: int = RenderingServer.get_video_adapter_type()) -> void:
+	if type == RenderingDevice.DEVICE_TYPE_INTEGRATED_GPU:
+		apply_preset(LAPTOP)
 
 
 static func clamp_all() -> void:

@@ -29,6 +29,7 @@ var _where: Label = UiKit.label("", 13, UiKit.DIM)
 var _drag: Vector2 = Vector2.INF
 var _moved: bool = false
 var _clock: float = 0.0
+var _search: Dictionary = {} # {task, out}: the deposits a thread is looking up
 var _spots: Dictionary = {} # chunk -> [kind, x and z of the middle]
 
 
@@ -73,6 +74,8 @@ func _init(w: WorldView, s: GameSession) -> void:
 
 func toggle() -> void:
 	visible = not visible
+	if is_inside_tree():
+		get_viewport().disable_3d = visible # nothing of the world shows behind the map
 	if visible:
 		centre = _player()
 		_refresh_list()
@@ -119,6 +122,11 @@ func _process(delta: float) -> void:
 			_tiles[key] = [ImageTexture.create_from_image(_jobs[key]["out"]["image"]), Engine.get_process_frames()]
 			_jobs.erase(key)
 			queue_redraw()
+	if not _search.is_empty() and WorkerThreadPool.is_task_completed(_search["task"]):
+		WorkerThreadPool.wait_for_task_completion(_search["task"])
+		_spots.merge(_search["out"])
+		_search = {}
+		queue_redraw()
 	if not visible:
 		return
 	_clock -= delta
@@ -129,12 +137,16 @@ func _process(delta: float) -> void:
 	_where.text = "%d m per 100 px    x %d  z %d  height %d m" % [int(ZOOMS[zoom] * 100.0), int(m.x), int(m.y), int(world.gen.height(m.x, m.y))]
 
 
+func _untouched() -> WorldGen:
+	if _plain == null or _plain.world_seed != world.gen.world_seed:
+		_plain = world.gen.untouched()
+	return _plain
+
+
 func _want(key: Vector3i) -> void:
 	if _jobs.size() < MAX_JOBS and not _jobs.has(key):
 		var out: Dictionary = {}
-		if _plain == null or _plain.world_seed != world.gen.world_seed:
-			_plain = world.gen.untouched()
-		var gen: WorldGen = _plain
+		var gen: WorldGen = _untouched()
 		_jobs[key] = {"out": out, "task": WorkerThreadPool.add_task(func() -> void: out["image"] = paint(gen, key))}
 	if _tiles.size() > MAX_TILES:
 		var old: Array = _tiles.keys()
@@ -203,9 +215,13 @@ func _draw() -> void:
 		var up: Vector3i = Vector3i(floori(key.x / 2.0), floori(key.y / 2.0), key.z + 1)
 		if _tiles.has(up): # a quarter of the coarser tile until the fine one is there
 			draw_texture_rect_region(_tiles[up][0], rect.grow(0.5), Rect2(Vector2(posmod(key.x, 2), posmod(key.y, 2)) * SIDE * 0.5, Vector2.ONE * SIDE * 0.5))
+	var asked: Array[Vector2i] = [] # chunks whose deposits nobody has looked up yet
 	for c: Vector2i in session.found:
 		var at: Vector2 = to_screen(Vector2(c) * WorldGen.CHUNK_SIZE)
 		if at.x < PANEL_W - 20.0 or at.x > size.x or at.y < -20.0 or at.y > size.y:
+			continue
+		if not _spots.has(c):
+			asked.append(c)
 			continue
 		for spot: Array in _spot(c):
 			var r: float = maxf(spot[2] / ZOOMS[zoom], 5.0)
@@ -213,6 +229,12 @@ func _draw() -> void:
 			draw_circle(to_screen(spot[1]), r, DEPOSITS[spot[0]])
 			if spot[3] != "" and ZOOMS[zoom] <= 0.5:
 				_text(get_theme_default_font(), to_screen(spot[1]) + Vector2(r + 5.0, 5.0), spot[3], UiKit.TEXT)
+	if _search.is_empty() and not asked.is_empty():
+		var out: Dictionary = {}
+		var gen: WorldGen = _untouched()
+		_search = {"out": out, "task": WorkerThreadPool.add_task(func() -> void:
+			for c: Vector2i in asked:
+				out[c] = deposits_of(gen, c))}
 	var dot: float = maxf(1.0 / ZOOMS[zoom], 3.0)
 	for c: Vector2i in session.buildings:
 		var p: Vector2 = to_screen(Vector2(c))
@@ -234,6 +256,12 @@ func _draw() -> void:
 	draw_polyline([here + ahead * 13.0, here + ahead.rotated(2.5) * 10.0, here + ahead.rotated(-2.5) * 10.0, here + ahead * 13.0], UiKit.BG, 1.5, true)
 
 
+## Thread-safe: the older patches of a chunk that are no part of a field.
+static func deposits_of(gen: WorldGen, c: Vector2i) -> Array:
+	var fields: Array[Dictionary] = gen.fields_in(c)
+	return gen.chunk_resources(c).filter(func(r: Dictionary) -> bool: return DEPOSITS.has(r["kind"]) and not fields.any(func(f: Dictionary) -> bool: return f["kind"] == r["kind"]))
+
+
 ## [kind, middle, radius, text] of the fields and older patches of a chunk that still hold something.
 func _spot(c: Vector2i) -> Array:
 	var out: Array = []
@@ -241,8 +269,6 @@ func _spot(c: Vector2i) -> Array:
 	for f: Dictionary in fields:
 		if Fields.used(f, session.depleted) < 1.0:
 			out.append([f["kind"], f["pos"], f["r"], "%s  %s" % [Fields.title(f), Fields.stock(f, session.depleted)]])
-	if not _spots.has(c):
-		_spots[c] = world.gen.chunk_resources(c).filter(func(r: Dictionary) -> bool: return DEPOSITS.has(r["kind"]) and not fields.any(func(f: Dictionary) -> bool: return f["kind"] == r["kind"]))
 	for r: Dictionary in _spots[c]:
 		if int(session.depleted.get(r["id"], 1)) > 0 and not out.any(func(o: Array) -> bool: return o[0] == r["kind"]):
 			out.append([r["kind"], Vector2(r["pos"].x, r["pos"].z), 0.0, ""])
@@ -350,9 +376,14 @@ static func metres(d: float) -> String:
 
 
 func _exit_tree() -> void:
+	if visible:
+		get_viewport().disable_3d = false
 	for key: Vector3i in _jobs:
 		WorkerThreadPool.wait_for_task_completion(_jobs[key]["task"])
 	_jobs.clear()
+	if not _search.is_empty():
+		WorkerThreadPool.wait_for_task_completion(_search["task"])
+		_search = {}
 
 
 ## The chosen marker in the world view, held at the edge of the screen when it is out of sight.
